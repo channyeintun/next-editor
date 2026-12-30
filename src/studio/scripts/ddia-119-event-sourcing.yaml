@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-119-event-sourcing
-  title: DDIA 119 · နေရာယူပေးပါလို့ တောင်းရင် ရပြီလား
+  title: DDIA 119 · သင်တန်းက နုတ်ထွက်တာကို ဘယ်လို မှတ်ကြမလဲ။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,251 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        commands = [("book", "A"), ("book", "B"), ("cancel", "A")]
-        seat = None
-        events = []
-        for action, user in commands:
-            if action == "book" and seat is None:
-                seat = user
-                events.append(("booked", user))
-            elif action == "cancel" and user == seat:
-                seat = None
-                events.append(("cancelled", user))
-        print(events, seat)
+        # Martin Kleppmann · First edition (2017) · Chapter 11 · pp. 457–459
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: နေရာယူပေးပါလို့ တောင်းရင် ရပြီလား
+    - id: focus
+      name: သင်တန်းက နုတ်ထွက်တာကို ဘယ်လို မှတ်ကြမလဲ။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 11　·　119</span><b>Event sourcing</b></header><article data-fit>နေရာယူပေးပါလို့ တောင်းရင် ရပြီလား</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="24" y="138" width="164" height="76" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:0.45s" text-anchor="middle" x="106" y="184" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">COMMAND</text><rect class="node" x="315" y="84" width="174" height="71" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.66s" d="M192 174H248V119H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.46s" text-anchor="middle" x="402" y="128" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">BOOK</text><rect class="node" x="315" y="189" width="174" height="71" rx="12" style="--at:0.36s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.02s" d="M192 174H248V224H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.82s" text-anchor="middle" x="402" y="233" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">CANCEL</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 457-459</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>11  /  119</strong></header>
+         <section><h1>သင်တန်းက နုတ်ထွက်တာကို ဘယ်လို မှတ်ကြမလဲ။</h1><div class="topics"><article style="--delay:0s"><b>Enrollments</b></article><article style="--delay:0.21s"><b>Student feedback</b></article><article style="--delay:0.42s"><b>Cancellation event</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 11 · pp. 457–459</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 11　·　119</span><b>Event sourcing</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ကားပေါ်က ထိုင်ခုံ ခုနစ်ကို လူနှစ်ယောက် တစ်ပြိုင်တည်း တောင်းတယ်။ နှစ်ယောက်စလုံးအတွက် ခုံရပြီးပြီဆိုတဲ့ ဖြစ်ရပ်ကို အရင်ရေးပြီးမှ စစ်လို့ရမလား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">ရတယ်၊ နောက်မှ တစ်ခု ပယ်မယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">အတည်မပြုမီ စစ်ရမယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 457-459</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 11　·　119</span><b>Event sourcing</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">အဆုံးမှာ ခုံလွတ်ကြောင်းပဲ သိမ်းရင် ခုံပယ်တဲ့နှုန်းကို တွက်လို့ရမလား။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 457-459</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 11　·　119</span><b>Event sourcing</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">တောင်းဆိုချက်ကို စစ်ပါ။ အတည်ဖြစ်ပြီးသားကို ဖြစ်ရပ်အဖြစ် မှတ်ပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Request A</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Booked A</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Request B</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Reject</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Cancel A</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Seat free</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 457-459</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Event sourcing</strong></header>
+         <section><h1>နောက်ပိုင်းမှာ လစ်လပ်သွားတဲ့ နေရာအတွက် စောင့်နေသူကို ကမ်းလှမ်းချင်လာရင် ဘယ်အချက်ကို ယူသုံးမလဲ။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 11 · pp. 457–459</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Request A
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Enrollments
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Booked A
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Student feedback
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Request B
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Cancellation event
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Reject
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Cancel A
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Seat free
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -270,56 +123,28 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          [('booked', 'A'), ('cancelled', 'A')] None
-      rerun:
-        status: success
-        output: |
-          [('booked', 'A'), ('cancelled', 'A'), ('booked', 'B')] B
+    results: {}
 scenes:
-  - id: predict
-    chapter: နေရာယူပေးပါလို့ တောင်းရင် ရပြီလား
-    narration: ကားပေါ်က ထိုင်ခုံ ခုနစ်ကို လူနှစ်ယောက် တစ်ပြိုင်တည်း တောင်းတယ်ဆိုပါစို့။ [[mark:choice]] နှစ်ယောက်စလုံးအတွက် ခုံရပြီးပြီဆိုတဲ့ ဖြစ်ရပ်ကို အရင်ရေးပြီးမှ စစ်လို့ရမလား။ [[mark:think]] လက်မှတ်မှာတဲ့သူကို ဘယ်အချိန်မှာ စိတ်ချလက်ချ အဖြေပြန်နိုင်မလဲပေါ့။ [[mark:clue]] နေရာယူပေးပါဆိုတာနဲ့ နေရာရပြီးပြီဆိုတာ တူသလားဆိုတာ အရင် ခွဲကြည့်ရအောင်။
+  - id: focus
+    chapter: သင်တန်းက နုတ်ထွက်တာကို ဘယ်လို မှတ်ကြမလဲ။
+    narration: ကျောင်းသားတစ်ယောက် သင်တန်းက နုတ်ထွက်လိုက်ပါတယ်။ ဇယားနှစ်ခုမှာ ဘာပြောင်းသွားသလဲ ရေးထားတာနဲ့ သူဘာလုပ်လိုက်သလဲ မှတ်ထားတာ ဘာကွာမလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 457-459
+      - title: Martin Kleppmann · First edition (2017) · Chapter 11 · pp. 457–459
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 457 · Event Sourcing
     narration: အောက်နားက နမူနာမှာ ကျောင်းသားတစ်ယောက် သင်တန်းမတက်တော့ဘူးဆိုပါစို့။ စာရင်းကနေ ဖျက်ပြီး မှတ်ချက်ထည့်တာနဲ့ သင်တန်းအပ်ထားတာ ပြန်ပယ်လိုက်တယ်လို့ မှတ်တာ၊ နောက်မှ စောင့်စာရင်းထဲကလူကို ခေါ်ချင်ရင် ဘယ်ဟာက အဓိပ္ပာယ် ပိုရှင်းမလဲ။
@@ -327,7 +152,7 @@ scenes:
       - title: DDIA · 2017 · Ch. 11 · p. 457 · Event Sourcing
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -354,7 +179,7 @@ scenes:
         y: 0.321
   - id: read-3
     chapter: p. 459 · Commands and events
-    narration: အပေါ်က ခုံမှာတဲ့ ဥပမာမှာ တောင်းတုန်းက ငြင်းလို့ရသေးပြီး အတည်ဖြစ်ပြီးသားကို နောက်မှ ခရီးသည်က ပယ်ရင် ပယ်တဲ့ဖြစ်ရပ် သီးခြားထပ်ရေးပါတယ်။ ဒါကြောင့် ချက်ချင်း မစစ်နိုင်ရင် ယာယီယူထားတာနဲ့ အတည်ရတာ နှစ်ဆင့် ခွဲထားတဲ့ အောက်ကနည်းကို ကြည့်စေချင်ပါတယ်။
+    narration: ဒီမှာ လေယာဉ်ပေါ်က ထိုင်ခုံတစ်နေရာ ယူချင်တယ်ဆိုတာ တောင်းဆိုချက်ပဲ ရှိသေးတာမို့ နေရာရှိမရှိ စစ်ပြီးမှ အတည်ပြုနိုင်ပါတယ်။ အတည်ပြုပြီးမှ ပြန်ဖျက်တယ်ဆိုရင်တော့ အရင်က နေရာယူခဲ့ဖူးတာလည်း မှန်နေတုန်းပဲလေ။ ဖျက်လိုက်ကြောင်း နောက်ထပ် ဖြစ်ရပ်တစ်ခု ထည့်ရမှာပါ။
     sources:
       - title: DDIA · 2017 · Ch. 11 · p. 459 · Commands and events
         url: https://dataintensive.net/
@@ -366,180 +191,75 @@ scenes:
         page: 3
         zoom: 1.68
         y: 0
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: ထိုင်ခုံ ခုနစ်ကို A တောင်းတဲ့အချိန်မှာ ခုံလွတ်ပါတယ်။ ခုံစစ်ပြီး ရကြောင်းမှတ်တဲ့ အလုပ်နှစ်ခုကို တစ်ယောက်ချင်းစီ လုပ်သလို ဖြစ်စေတဲ့ transaction တစ်ခုထဲမှာ ထည့်ထားမယ်။ [[mark:next]] B ရဲ့ အလှည့်ရောက်တော့ ခုံမလွတ်တော့လို့ သူ့တောင်းဆိုချက်ကို ငြင်းလိုက်ရပါတယ်။ ဒါကြောင့် B ခုံရတယ်ဆိုတဲ့ event မရှိဘူးနော်။ [[mark:last]] A က ပယ်လိုက်ရင် ခုံရဖူးတာ မဖျက်ဘဲ ပယ်တဲ့ဖြစ်ရပ် ထပ်ရေးပါတယ်။ ဒါဆို နှစ်ခုလုံး အစဉ်လိုက် ဖတ်ရင် အခုခုံ ပြန်လွတ်ပြီလို့ သိမယ်။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      စာရင်းသွင်းထားတဲ့ ဇယားထဲက တစ်ကြောင်း ပျောက်သွားတာကိုပဲ ကြည့်ရင် ဘာဖြစ်သွားမှန်း အပြည့်အစုံ မသိရသေးပါဘူး။
+      [[mark:board-1]] နုတ်ထွက်ရတဲ့ အကြောင်းရင်းကို နောက်ဇယားမှာ ထပ်ဖြည့်တယ်။ ဒီတော့ လုပ်ရပ်တစ်ခုတည်းကနေ ဇယားမှာ ပြောင်းတာ နှစ်ခု ရလာပါတယ်။
+      [[mark:board-2]] Event sourcing မှာတော့ သင်တန်းက နုတ်ထွက်သွားတယ်ဆိုတဲ့ ဖြစ်ရပ်ကိုပဲ မှတ်ထားပြီး လိုအပ်တဲ့ အပြောင်းအလဲတွေကို အဲဒီကနေ ဆက်လုပ်နိုင်ပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 457-459
+      - title: Martin Kleppmann · First edition (2017) · Chapter 11 · pp. 457–459
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: ဒီတော့ ဒုတိယအဖြေအတိုင်း အတည်မပြုမီ စစ်ရပါမယ်။ တောင်းဆိုချက်ကို command လို့ ခေါ်ပြီး ငြင်းလို့ရသေးပါတယ်။ နေရာရပြီးပြီဆိုတဲ့ event က ဖြစ်ခဲ့တာကို အတည်ပြုထားပြီမို့ တခြားစနစ်က ဖတ်ပြီး လက်မှတ် ထုတ်မိနိုင်လို့ပါ။ [[mark:notes]] Event sourcing မှာ လုပ်ငန်းရဲ့ ဖြစ်ရပ်တွေကို မူရင်းအဖြစ် သိမ်းတဲ့အတွက် ဇယားက တစ်ကြောင်းဖျက်တာကို ဖမ်းယူတဲ့ CDC ထက် ခရီးသည်က ခုံပယ်လိုက်ကြောင်း သိရတာ စောင့်စာရင်းထဲက လူကို ကမ်းလှမ်းဖို့ ပိုအသုံးဝင်ပါတယ်။ ချက်ချင်း စစ်မရရင် တောင်းဆိုမှု လက်ခံရရှိကြောင်းနဲ့ နေရာအတည်ပြုကြောင်း ဖြစ်ရပ်နှစ်ခု ခွဲထားလို့ရသလို လက်ရှိအခြေအနေ အမြန်ဖတ်ဖို့ ကြားမိတ္တူတွေ ထားနိုင်ပါတယ်။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      နောက်ပိုင်းမှာ လစ်လပ်သွားတဲ့ နေရာအတွက် စောင့်နေသူကို ကမ်းလှမ်းချင်လာရင် ဘယ်အချက်ကို ယူသုံးမလဲ။
+      [[mark:answer]] နုတ်ထွက်သွားတဲ့ ဖြစ်ရပ်ကိုပဲ ယူသုံးနိုင်ပါတယ်။ ဇယားနှစ်ခုမှာ ပြောင်းတာတွေကနေ ဘာဖြစ်ခဲ့သလဲ ပြန်ခန့်မှန်းစရာ မလိုတော့ဘူးလေ။
+
+      ဖြစ်ရပ်မှာ မူလလုပ်ရပ်ကို ရှင်းရှင်း မှတ်ထားရင် နောက်မှ လိုလာတဲ့ အလုပ်နဲ့ပါ ဆက်စပ်လို့ ရပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 457-459
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အခု Python မှာ တောင်းဆိုချက်စာရင်းနဲ့ တကယ်အတည်ဖြစ်တဲ့ မှတ်တမ်းကို ခွဲထားတာ တွေ့ရမယ်။ ခုံလွတ်မှ ယူခွင့်ပေးပြီး ယူထားတဲ့သူပဲ ပြန်ပယ်ခွင့် ရမယ်ဆိုတဲ့ စည်းမျဉ်းနဲ့ တစ်ယောက်ချင်းစီ စစ်ထားပါတယ်။ [[mark:select]] A က ခုံယူပြီး B က တောင်းတဲ့အချိန်မှာ A မပယ်ရသေးဘူးနော်။ [[mark:run]] ဒီအတိုင်း Run နှိပ်ကြည့်လိုက်ပါမယ်။ [[mark:baseline]] ဒီတော့ A ခုံရတာနဲ့ ပြန်ပယ်တာပဲ ကျန်ပြီး နောက်ဆုံး None ဆိုတာ ခုံလွတ်သွားတယ်လို့ ပြောတာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 457-459
+      - title: Martin Kleppmann · First edition (2017) · Chapter 11 · pp. 457–459
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: ("book", "B"), ("cancel", "A")
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: "[('booked', 'A'), ('cancelled', 'A')] None"
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: "[('booked', 'A'), ('cancelled', 'A')] None"
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: ဒီတစ်ခါ A ပယ်ပြီးမှ B တောင်းအောင် နောက်ဆုံးနှစ်ခု နေရာလဲကြည့်ရင် ဘယ်သူ ခုံရမလဲ။ [[mark:change]] ခဏရပ်ပြီး ကိုယ်တိုင်လည်း ပြင်ကြည့်ပါနော်။ [[mark:insert]] နောက်ဆုံးနှစ်ခုကို နေရာလဲလိုက်လို့ အခု B တောင်းတာက A ပယ်ပြီးမှ ဖြစ်သွားပြီ။ [[mark:rerun]] ပြင်ပြီးပြီဆိုတော့ Run နှိပ်ကြည့်မယ်။ [[mark:compare]] မူလက B ငြင်းခံရပြီး A ပယ်တော့ အလွတ် ကျန်ပေမဲ့ နေရာလဲလိုက်ရင် A ပယ်ပြီးမှ B တောင်းလို့ B ရပါတယ်၊ ဒါကြောင့် event လည်း တစ်ခု ထပ်တိုးလာပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 457-459
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: ("book", "B"), ("cancel", "A")
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: ""
-        text: 'commands = [("book", "A"), ("cancel", "A"), ("book", "B")]
-
-          # '
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: "[('booked', 'A'), ('cancelled', 'A'), ('booked', 'B')] B"
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: "[('booked', 'A'), ('cancelled', 'A'), ('booked', 'B')] B"
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: ဒါနဲ့ အဆုံးမှာ ခုံလွတ်ကြောင်းပဲ သိမ်းရင် ခုံပယ်တဲ့နှုန်းကို တွက်လို့ရမလား။ [[mark:pause]] ခုံလွတ်သွားပုံ နှစ်မျိုး စဉ်းစားကြည့်ပါဦး။ [[mark:solution]] အစကတည်းက ဘယ်သူမှ မယူတာလည်း ခုံလွတ်တယ်၊ ယူပြီး ပြန်ပယ်တာလည်း ခုံလွတ်တယ်။ ဒါကြောင့် ဒီနှုန်းကို တွက်ဖို့ ယူခဲ့တဲ့အကြိမ်နဲ့ ပယ်ခဲ့တဲ့အကြိမ် မှတ်တမ်းတွေ လိုပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 457-459
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: ထိုင်ခုံ မှာပေးပါဆိုတဲ့ command ကို ငြင်းလို့ ရသေးပေမဲ့ ရပြီးပြီဆိုတဲ့ event ကတော့ တကယ် အတည်ဖြစ်ပြီးမှ မှတ်ရပါမယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 457-459
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

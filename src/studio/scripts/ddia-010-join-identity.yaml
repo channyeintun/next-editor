@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-010-join-identity
-  title: DDIA 010 · စာရေးသူ ကလောင်အမည် ပြောင်းသွားရင်
+  title: DDIA 010 · နာမည်တူတိုင်း record တစ်ခုတည်းလား
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,243 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        names = {7: "May", 9: "Ko"}
-        links = [("A", 7), ("B", 7), ("B", 9)]
-        print([(b, names[w]) for b, w in links])
+        # Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 33–36
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: စာရေးသူ ကလောင်အမည် ပြောင်းသွားရင်
+    - id: focus
+      name: နာမည်တူတိုင်း record တစ်ခုတည်းလား
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 02　·　010</span><b>Normalization</b></header><article data-fit>စာရေးသူ ကလောင်အမည် ပြောင်းသွားရင်</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="24" y="138" width="164" height="76" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:0.45s" text-anchor="middle" x="106" y="184" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">WRITER 7</text><rect class="node" x="315" y="84" width="174" height="71" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.66s" d="M192 174H248V119H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.46s" text-anchor="middle" x="402" y="128" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">BOOK A</text><rect class="node" x="315" y="189" width="174" height="71" rx="12" style="--at:0.36s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.02s" d="M192 174H248V224H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.82s" text-anchor="middle" x="402" y="233" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">BOOK B</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 33-36</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>2  /  010</strong></header>
+         <section><h1>နာမည်တူတိုင်း record တစ်ခုတည်းလား</h1><div class="topics"><article style="--delay:0s"><b>Meaningful text</b></article><article style="--delay:0.21s"><b>Reference an entity</b></article><article style="--delay:0.42s"><b>Many-to-many</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 33–36</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 02　·　010</span><b>Normalization</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">စာရေးသူတစ်ယောက်က စာအုပ်နှစ်အုပ် ရေးထားတယ်။ ကလောင်အမည်ပြောင်းရင် နှစ်အုပ်လုံးမှာ အမည်သစ် ပေါ်ချင်တယ်။ ဘယ်အချက်ကို စာအုပ်ထဲ သိမ်းမလဲ။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">လက်ရှိကလောင်အမည်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">မပြောင်းတဲ့ စာရေးသူအမှတ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 33-36</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 02　·　010</span><b>Normalization</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">ပထမအကြိမ် ပုံနှိပ်ခဲ့တုန်းက အမည်ကိုပါ ပြန်ပြချင်ရင်ရော။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 33-36</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 02　·　010</span><b>Normalization</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">တစ်ယောက်တည်းကို ညွှန်းဖို့ အမှတ်သုံးပါ။ အဲဒီအချိန်ကို မှတ်ဖို့ အဲဒီတုန်းက တန်ဖိုးသိမ်းပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Book A</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Writer 7</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Book B</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">7 and 9</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Join on ID</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">Current name</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 33-36</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Normalization</strong></header>
+         <section><h1>Recommendation ရေးသူရဲ့ profile ပုံ အသစ်ကို ပြချင်ရင် ရေးခဲ့တုန်းကပုံကို ကူးသိမ်းထားတာ လုံလောက်မလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 33–36</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Book A
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Meaningful text
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Writer 7
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Reference an entity
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Book B
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Many-to-many
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 7 and 9
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Join on ID
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Current name
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -262,69 +123,36 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          [('A', 'May'), ('B', 'May'), ('B', 'Ko')]
-      rerun:
-        status: success
-        output: |
-          [('A', 'Moe'), ('B', 'Moe'), ('B', 'Ko')]
+    results: {}
 scenes:
-  - id: predict
-    chapter: စာရေးသူ ကလောင်အမည် ပြောင်းသွားရင်
-    narration: |-
-      အရင်က စာအုပ်တစ်အုပ်နဲ့ သူ့မာတိကာ အတူပိုင်တဲ့ ဥပမာကို ကြည့်ခဲ့တယ်။ ဒီတစ်ခါတော့ တူညီတဲ့ စာရေးသူတစ်ယောက်ကို စာအုပ်နှစ်အုပ်က ညွှန်းထားပါတယ်။
-      [[mark:choice]] ကလောင်အမည်ပြောင်းရင် နှစ်အုပ်လုံးမှာ အမည်သစ် ပေါ်ချင်တယ်။ ဘယ်အချက်ကို စာအုပ်ထဲ သိမ်းမလဲ။
-      [[mark:think]] အဖြေ မကြည့်ခင် အခုအခြေအနေကို ကိုယ်တိုင် ကြုံရတယ်လို့ တွေးကြည့်ပါ။
-      [[mark:clue]] အမည်တူ စာရေးသူ နှစ်ယောက်လည်း ရှိနိုင်တယ်။
+  - id: focus
+    chapter: နာမည်တူတိုင်း record တစ်ခုတည်းလား
+    narration: ပုံ ၂-၃ မှာ ကုမ္ပဏီနာမည်ကို profile ထဲ စာလုံးနဲ့ ကူးရေးမယ့်အစား ကုမ္ပဏီရဲ့ ကိုယ်ပိုင် record ဆီ ညွှန်းထားပါတယ်။ အဲဒီ link က ဘာကို လုပ်ပေးသလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 33-36
+      - title: Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 33–36
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 33 · Many-to-One and Many-to-Many Relationships
-    narration: |-
-      ခုနက document တစ်ခုထဲမှာ အကုန် ရှိနေတာ ဖတ်ရလွယ်တယ်လို့ မြင်ခဲ့တယ်။ အခု အဲဒီ document အများကြီးမှာ Philanthropy ဆိုတဲ့ စာလုံးတစ်ခု ထပ်နေရင် ဆိုပါစို့။ ဘာသာပြန်တစ်ခု ထပ်ထည့်တဲ့နေ့မှာ profile တိုင်း ပြင်ရမှာလား။ ID တစ်ခုတည်းကို ညွှန်းထားရင် ဖော်ပြမယ့်အမည်ကို တစ်နေရာတည်းမှာ ပြင်လို့ရပါတယ်။
+    narration: ခုနက document တစ်ခုထဲမှာ အကုန် ရှိနေတာ ဖတ်ရလွယ်တယ်လို့ မြင်ခဲ့တယ်။ အခု အဲဒီ document အများကြီးမှာ Philanthropy ဆိုတဲ့ စာလုံးတစ်ခု ထပ်နေရင် ဆိုပါစို့။ ဘာသာပြန်တစ်ခု ထပ်ထည့်တဲ့နေ့မှာ profile တိုင်း ပြင်ရမှာလား။ ID တစ်ခုတည်းကို ညွှန်းထားရင် ဖော်ပြမယ့်အမည်ကို တစ်နေရာတည်းမှာ ပြင်လို့ရပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 33 · Many-to-One and Many-to-Many Relationships
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -337,8 +165,7 @@ scenes:
         y: 0
   - id: read-2
     chapter: p. 34 · Recommendations
-    narration: |-
-      Recommendation ရေးတဲ့သူရဲ့ ပုံကို ပြချင်တဲ့ နမူနာမှာလည်း အလားတူပါပဲ။ စာတစ်စောင် ပို့တုန်းက ဓာတ်ပုံကို ကူးထားရင် နောက်မှ အဲဒီလူ ပုံအသစ်တင်တာကို စာဟောင်းက သိမှာ မဟုတ်ဘူးလေ။ ရေးတဲ့သူရဲ့ profile ကို ပြန်ညွှန်းထားမှ စာတိုင်းမှာ လက်ရှိပုံကို ပြပေးနိုင်ပါတယ်။
+    narration: Recommendation ရေးတဲ့သူရဲ့ ပုံကို ပြချင်တဲ့ နမူနာမှာလည်း အလားတူပါပဲ။ စာတစ်စောင် ပို့တုန်းက ဓာတ်ပုံကို ကူးထားရင် နောက်မှ အဲဒီလူ ပုံအသစ်တင်တာကို စာဟောင်းက သိမှာ မဟုတ်ဘူးလေ။ ရေးတဲ့သူရဲ့ profile ကို ပြန်ညွှန်းထားမှ စာတိုင်းမှာ လက်ရှိပုံကို ပြပေးနိုင်ပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 34 · Recommendations
         url: https://dataintensive.net/
@@ -352,8 +179,7 @@ scenes:
         y: 1
   - id: read-3
     chapter: p. 35 · Figure 2-3
-    narration: |-
-      ဒီအပေါ်ပုံမှာ ကုမ္ပဏီနာမည်ကြည့်ရုံနဲ့ အဆုံးမသတ်ဘဲ ကုမ္ပဏီရဲ့ ကိုယ်ပိုင် record ဆီ link လုပ်ထားတာကို တွေ့ရမယ်။ အဲဒီလို link ချိတ်လိုက်ရင် နာမည်တူတဲ့ ကုမ္ပဏီနှစ်ခုကို ID နဲ့ ခွဲနိုင်သလို၊ နာမည်ပြောင်းသွားရင်လည်း အဖွဲ့အစည်း တစ်ခုတည်းပဲဆိုတာ ဆက်သိထားနိုင်ပါတယ်။
+    narration: ဒီအပေါ်ပုံမှာ ကုမ္ပဏီနာမည်ကြည့်ရုံနဲ့ အဆုံးမသတ်ဘဲ ကုမ္ပဏီရဲ့ ကိုယ်ပိုင် record ဆီ link လုပ်ထားတာကို တွေ့ရမယ်။ အဲဒီလို link ချိတ်လိုက်ရင် နာမည်တူတဲ့ ကုမ္ပဏီနှစ်ခုကို ID နဲ့ ခွဲနိုင်သလို၊ နာမည်ပြောင်းသွားရင်လည်း အဖွဲ့အစည်း တစ်ခုတည်းပဲဆိုတာ ဆက်သိထားနိုင်ပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 35 · Figure 2-3
         url: https://dataintensive.net/
@@ -367,8 +193,7 @@ scenes:
         y: 0.009
   - id: read-4
     chapter: p. 35 · Figure 2-4
-    narration: |-
-      အောက်ပုံမှာ ချိတ်ထားတဲ့ မြားကို လူတစ်ယောက်ကနေ အဖွဲ့အစည်းဆီ လိုက်ကြည့်ပါ။ အဲဒီအဖွဲ့အစည်းကနေ နောက်တစ်ယောက်ဆီ ပြန်သွားလို့လည်း ရနေပြီ။ လူတစ်ယောက်မှာ အဖွဲ့အစည်း အများကြီးရှိသလို အဖွဲ့အစည်းတစ်ခုမှာလည်း လူအများကြီးရှိလို့ many-to-many ဖြစ်သွားတာပါ။
+    narration: အောက်ပုံမှာ ချိတ်ထားတဲ့ မြားကို လူတစ်ယောက်ကနေ အဖွဲ့အစည်းဆီ လိုက်ကြည့်ပါ။ အဲဒီအဖွဲ့အစည်းကနေ နောက်တစ်ယောက်ဆီ ပြန်သွားလို့လည်း ရနေပြီ။ လူတစ်ယောက်မှာ အဖွဲ့အစည်း အများကြီးရှိသလို အဖွဲ့အစည်းတစ်ခုမှာလည်း လူအများကြီးရှိလို့ many-to-many ဖြစ်သွားတာပါ။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 35 · Figure 2-4
         url: https://dataintensive.net/
@@ -382,8 +207,7 @@ scenes:
         y: 0.827
   - id: read-5
     chapter: p. 36 · Are Document Databases Repeating History?
-    narration: |-
-      ဒီအခြေအနေကို အရင်က IMS ထဲက သစ်ပင်ပုံစံနဲ့ ပြန်လုပ်ကြည့်ပါ။ အလုပ် record ကို ပိုင်ရှင်တစ်ယောက်အောက်မှာ ထည့်တာ ရှင်းတယ်။ အခု အဖွဲ့အစည်းတစ်ခုကို လူအများကြီးက သုံးလာရင်တော့ ဘယ်တစ်ယောက်အောက် ထားရမလဲ မေးစရာ ရှိလာပြီ။ စာရေးသူ နှစ်ယောက်ရဲ့ ID ကို ဘယ်လိုသိမ်းရမလဲဆိုတာ ဒီပြဿနာမျိုးပါပဲ။
+    narration: ဒီအခြေအနေကို အရင်က IMS ထဲက သစ်ပင်ပုံစံနဲ့ ပြန်လုပ်ကြည့်ပါ။ အလုပ် record ကို ပိုင်ရှင်တစ်ယောက်အောက်မှာ ထည့်တာ ရှင်းတယ်။ အခု အဖွဲ့အစည်းတစ်ခုကို လူအများကြီးက သုံးလာရင်တော့ ဘယ်တစ်ယောက်အောက် ထားရမလဲ မေးစရာ ရှိလာပြီ။ စာရေးသူ နှစ်ယောက်ရဲ့ ID ကို ဘယ်လိုသိမ်းရမလဲဆိုတာ ဒီပြဿနာမျိုးပါပဲ။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 36 · Are Document Databases Repeating History?
         url: https://dataintensive.net/
@@ -395,196 +219,75 @@ scenes:
         page: 4
         zoom: 1.68
         y: 0
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
     narration: |-
-      စာအုပ်ထဲက ပုံစံကို အစက ဥပမာဆီ ပြန်ယူလာကြမယ်။ ပထမစာအုပ်က စာရေးသူ ခုနစ်ကို ညွှန်းတယ်။ ဒုတိယစာအုပ်လည်း ခုနစ်ကိုပဲ ညွှန်းရင် အများကနေ တစ်ခုကို ဆက်ထားတာပါ။
-      [[mark:next]] ဒုတိယစာအုပ်ကို နှစ်ယောက်တွဲရေးတော့ စာအုပ်တစ်အုပ်မှာလည်း ရေးသူအများ ရှိလာတယ်။ စာအုပ်နဲ့ စာရေးသူ အတွဲတစ်ခုကို တစ်တန်းစီ သိမ်းနိုင်တယ်။
-      [[mark:last]] ခုနစ်နဲ့ကိုက်တဲ့ အတန်းကို ရှာပြီး အမည်ကို ယူတယ်။ ဒီလို ကိုက်တဲ့အချက်နဲ့ ဇယားချင်း ပေါင်းဖတ်တာ join ပါ။
+      Philanthropy လို့ လူတိုင်းရဲ့ profile ထဲ ကူးရေးထားရင် ဖော်ပြပုံကို ပြောင်းမယ့်အခါ မိတ္တူတွေ အများကြီး ထိရပါတယ်။
+      [[mark:board-1]] ID နဲ့ ညွှန်းလိုက်ရင် နာမည် တူနေပေမဲ့ ကုမ္ပဏီနှစ်ခုကို ခွဲလို့ရတယ်။ Company record မှာ နာမည်ပြောင်းတာကိုလည်း တစ်နေရာတည်း ပြင်လို့ရပါတယ်။
+      [[mark:board-2]] ပုံ ၂-၄ မှာ လူအများကြီးက အဖွဲ့အစည်းတစ်ခုနဲ့ ဆက်နိုင်သလို လူတစ်ယောက်က အဖွဲ့အစည်းအများကြီးနဲ့ ဆက်နိုင်ပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 33-36
+      - title: Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 33–36
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
     narration: |-
-      ဒီအဆင့်တွေကို ပြန်ဆက်ကြည့်လိုက်တော့ ခ ကို ရွေးရတဲ့ အကြောင်း ပေါ်လာတယ်။ နံပါတ်က ဘယ်သူလဲ ခွဲပေးတယ်။ ကလောင်အမည်ကို စာရေးသူစာရင်းမှာပဲ ပြင်ပြီး စာအုပ်ဖတ်ချိန် အမှတ်နဲ့ တွဲရင် နှစ်အုပ်စလုံး မှန်သွားမယ်။
-      [[mark:notes]] တူညီတဲ့အချက်ကို နေရာတိုင်းမှာ ကူးထားရင် ပြင်ရင်း ကျန်ခဲ့တဲ့အခါ ဘယ်အမည်ကို ယုံရမှန်း မသိတော့ဘူး။ သက်ဆိုင်တဲ့အရာနဲ့သာ တွဲသိမ်းပြီး ထပ်နေတာ လျှော့တာ normalization ပါ။ တွဲဖတ်ဖို့ ဈေးကြီးတဲ့အခါ ရည်ရွယ်ပြီး ပြန်ပွားသိမ်းတာ denormalization ပါ။ ဒေတာဘေ့စ်က တွဲမပေးရင် အပလီကေးရှင်းက ထပ်ဖတ်ပေးရမယ်။ ဘာသာစကားအလိုက် အမည်ပြောင်းပြချင်ရင်လည်း တည်ငြိမ်တဲ့ နံပါတ်က အသုံးဝင်တယ်။
+      Recommendation ရေးသူရဲ့ profile ပုံ အသစ်ကို ပြချင်ရင် ရေးခဲ့တုန်းကပုံကို ကူးသိမ်းထားတာ လုံလောက်မလား။
+      [[mark:answer]] ကူးထားတဲ့ပုံက profile ပြောင်းတဲ့အခါ လိုက်မပြောင်းပါဘူး။ ရေးသူရဲ့ profile ကို ညွှန်းထားရင် လက်ရှိပုံကို ယူပြလို့ ရပါတယ်။
+
+      အမည်ကို သိမ်းတာနဲ့ အဲဒီအမည်ရှိတဲ့ entity ကို ညွှန်းတာ ခွဲကြည့်ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 33-36
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: |-
-      ခုနက ပုံနဲ့ ဒီ code ကို ဆက်ကြည့်ပါ။ စာရေးသူအမှတ်နဲ့ နာမည်ကို အဘိဓာန်ပုံစံ ထားတယ်။ အတွဲတစ်ခုချင်း ဖတ်ရင်း အဲဒီအမှတ်နဲ့ နာမည်ကို သွားယူလိုက်တာဟာ ဇယားချင်း တွဲတဲ့သဘောပါ။
-      [[mark:select]] စာအုပ်နှစ်အုပ်က မေ ဆိုတဲ့ နာမည်ကို နေရာနှစ်ခုမှာ သီးသန့် သိမ်းထားသလား၊ author ID တူတာကြောင့် တစ်နေရာကိုပဲ လှမ်းယူနေတာလား။
-      [[mark:run]] တစ်ခါ Run ပြီး ထွက်လာတဲ့အဖြေနဲ့ တိုက်ကြည့်မယ်။
-      [[mark:baseline]] ပထမစာအုပ် A မှာ မေ၊ B မှာ မေနဲ့ ကို ဆိုပြီး ထွက်တယ်။ နာမည်က စာအုပ်ဇယားကနေ တန်းယူတာ မဟုတ်ဘဲ author ID ကနေ ဆက်ယူထားတာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 33-36
+      - title: Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 33–36
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: '"May"'
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: "[('A', 'May'), ('B', 'May'), ('B', 'Ko')]"
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: "[('A', 'May'), ('B', 'May'), ('B', 'Ko')]"
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: |-
-      အခု မေ ရဲ့နာမည်ကို မိုးလို့ တစ်နေရာတည်းမှာ ပြင်ကြည့်ပါ။ စာအုပ် ဘယ်နှအုပ်မှာ နာမည် ပြောင်းသွားမလဲ။
-      [[mark:change]] အဖြေကို မကြည့်သေးဘဲ ဒီတစ်ချက် ပြောင်းပြီး စမ်းကြည့်ပါ။
-      [[mark:insert]] အရင်စာကြောင်းကိုပါ ထားခဲ့တော့ နှစ်ခုကို ယှဉ်လို့ရပါတယ်။
-      [[mark:rerun]] ကဲ၊ ရလဒ်ကို ပြန်ကြည့်ပါမယ်။
-      [[mark:compare]] A နဲ့ B နှစ်ခုလုံးမှာ မိုးလို့ ပြောင်းသွားပြီး B ရဲ့ ဒုတိယစာရေးသူ ကို ကတော့ အရင်အတိုင်းပါပဲ။ ID ပြန်သုံးတဲ့နေရာတွေမှာ နာမည်အသစ် တစ်ပြိုင်နက် ပေါ်လာတာကို မြင်ရပြီ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 33-36
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: '"May"'
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "names = "
-        text: '{7: "Moe", 9: "Ko"}  # '
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: "[('A', 'Moe'), ('B', 'Moe'), ('B', 'Ko')]"
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: "[('A', 'Moe'), ('B', 'Moe'), ('B', 'Ko')]"
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: |-
-      ပထမအကြိမ် ပုံနှိပ်ခဲ့တုန်းက အမည်ကိုပါ ပြန်ပြချင်ရင်ရော။
-      [[mark:pause]] ခုနက ဆွဲခဲ့တဲ့ပုံကို သုံးပြီး ကိုယ့်ဘာသာ တစ်ခါ ဖြေကြည့်ပါ။
-      [[mark:solution]] ထုတ်ဝေမှုမှတ်တမ်းမှာ ပုံနှိပ်စဉ်က အမည်ကို ထပ်သိမ်းပါ။ လက်ရှိအမည်နဲ့ သမိုင်းမှတ်တမ်းဟာ မတူတဲ့ အချက်နှစ်ချက်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 33-36
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: |-
-      စာရေးသူနာမည်ကို အားလုံးမှာ တစ်ပြိုင်နက် ပြောင်းချင်ရင် ID နဲ့ ပြန်ညွှန်းထားတာ အသုံးဝင်ပါတယ်။ အရင်နေ့က ပြေစာလို အဲဒီတုန်းက အချက်အလက်ကို ပြန်သိချင်ရင်တော့ သက်ဆိုင်တဲ့ တန်ဖိုးကို သိမ်းထားရမယ်။ လိုချင်တဲ့ အဖြေက လက်ရှိတန်ဖိုးလား၊ အဲဒီတုန်းက တန်ဖိုးလား အရင်မေးပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 33-36
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

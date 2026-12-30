@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-017-triple-store
-  title: DDIA 017 · မိုးဆိုတာ စာသားလား စာအုပ်လား
+  title: DDIA 017 · RDF မှာ စာသားနဲ့ vertex ကို ဘယ်လိုခွဲလဲ
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,244 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        facts = [(8,"title","Rain"), (7,"name","Rain"), (7,"wrote",8)]
-        predicate = "title"
-        ids = {s for s, p, o in facts if p == predicate and o == "Rain"}
-        print([s for s, p, o in facts if p == "wrote" and o in ids])
+        # Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 55–60
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: မိုးဆိုတာ စာသားလား စာအုပ်လား
+    - id: focus
+      name: RDF မှာ စာသားနဲ့ vertex ကို ဘယ်လိုခွဲလဲ
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 02　·　017</span><b>RDF and SPARQL</b></header><article data-fit>မိုးဆိုတာ စာသားလား စာအုပ်လား</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle class="node" style="--at:0.00s" cx="76" cy="193" r="35" stroke="#ffbb6c" fill="#14384a" stroke-width="4"/><text class="label" style="--at:1.60s" text-anchor="middle" x="76" y="202" font-family="Arial" font-size="28" font-weight="700" fill="#ffbb6c">A</text><circle class="node" style="--at:0.10s" cx="193" cy="81" r="35" stroke="#a3c8ee" fill="#14384a" stroke-width="4"/><text class="label" style="--at:1.70s" text-anchor="middle" x="193" y="90" font-family="Arial" font-size="28" font-weight="700" fill="#a3c8ee">B</text><circle class="node" style="--at:0.20s" cx="355" cy="68" r="35" stroke="#a3c8ee" fill="#14384a" stroke-width="4"/><text class="label" style="--at:1.80s" text-anchor="middle" x="355" y="77" font-family="Arial" font-size="28" font-weight="700" fill="#a3c8ee">C</text><circle class="node" style="--at:0.30s" cx="273" cy="205" r="35" stroke="#ffbb6c" fill="#14384a" stroke-width="4"/><text class="label" style="--at:1.90s" text-anchor="middle" x="273" y="214" font-family="Arial" font-size="28" font-weight="700" fill="#ffbb6c">D</text><circle class="node" style="--at:0.40s" cx="438" cy="242" r="35" stroke="#ffbb6c" fill="#14384a" stroke-width="4"/><text class="label" style="--at:2.00s" text-anchor="middle" x="438" y="251" font-family="Arial" font-size="28" font-weight="700" fill="#ffbb6c">E</text><circle class="node" style="--at:0.50s" cx="144" cy="306" r="35" stroke="#a3c8ee" fill="#14384a" stroke-width="4"/><text class="label" style="--at:2.10s" text-anchor="middle" x="144" y="315" font-family="Arial" font-size="28" font-weight="700" fill="#a3c8ee">F</text><path class="wire" style="--at:0.70s" d="M102 168L167 106" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><path class="wire" style="--at:0.81s" d="M231 79L317 70" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><path class="wire" style="--at:0.92s" d="M370 102L423 206" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><path class="wire" style="--at:1.03s" d="M336 101L294 173" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><path class="wire" style="--at:1.14s" d="M91 226L127 274" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><path class="wire" style="--at:1.25s" d="M173 283L244 229" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><path class="wire" style="--at:1.36s" d="M114 196L235 203" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><path class="wire" style="--at:1.47s" d="M311 211L401 233" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 55-60</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>2  /  017</strong></header>
+         <section><h1>RDF မှာ စာသားနဲ့ vertex ကို ဘယ်လိုခွဲလဲ</h1><div class="topics"><article style="--delay:0s"><b>Subject predicate object</b></article><article style="--delay:0.21s"><b>Literal or vertex</b></article><article style="--delay:0.42s"><b>SPARQL matching</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 55–60</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 02　·　017</span><b>RDF and SPARQL</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ဆိုင်နှစ်ဆိုင်က စာရင်းပေါင်းမယ်။ တစ်ဆိုင်ရဲ့ မိုးက စာအုပ်ခေါင်းစဉ်၊ နောက်တစ်ဆိုင်ရဲ့ မိုးက လူနာမည်ပါ။ စာသားတူလို့ တစ်ခုတည်းလို့ တွဲလို့ရမလား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">အမှတ်နဲ့ အဓိပ္ပာယ် ခွဲရမယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">စာသားချင်း တူရင်ရပြီ</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 55-60</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 02　·　017</span><b>RDF and SPARQL</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">ဆိုင်နှစ်ဆိုင်က အမှာနံပါတ် တစ်ကို ကိုယ်စီသုံးရင် ဘယ်လိုခွဲမလဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 55-60</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 02　·　017</span><b>RDF and SPARQL</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">သုံးပိုင်းတွဲရဲ့ နောက်ဆုံးအချက်ဟာ တန်ဖိုးလား နောက်ဆက်လိုက်ရမယ့် အရာလား စစ်ပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Book 8</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Title: Rain</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Person 7</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">Wrote book 8</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="23" font-weight="700" fill="#a3c8ee">Match book 8</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Writer 7</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 55-60</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>RDF and SPARQL</strong></header>
+         <section><h1>Lucy ရဲ့ bornIn ကို Idaho vertex အစား Idaho ဆိုတဲ့ literal string ထားရင် အမေရိကန်ဆီ WITHIN ဆက်လိုက်လို့ရသေးလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 55–60</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Book 8
-      fontSize: 36
+      x: 515
+      y: 195
+      width: 410
+      height: 35
+      text: Subject predicate object
+      fontSize: 28
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: "Title: Rain"
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Literal or vertex
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Person 7
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: SPARQL matching
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Wrote book 8
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Match book 8
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Writer 7
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -263,69 +123,36 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          [7]
-      rerun:
-        status: success
-        output: |
-          []
+    results: {}
 scenes:
-  - id: predict
-    chapter: မိုးဆိုတာ စာသားလား စာအုပ်လား
-    narration: |-
-      စာအုပ်တစ်အုပ်ကို နာမည်နဲ့ ရှာတယ်ဆိုတာ ဖတ်လိုက်ရင် ရှင်းသလိုပါပဲ။ ဒါပေမဲ့ နာမည်ဆိုတဲ့ စာလုံးတန်ဖိုးချင်း တူနေပြီး ညွှန်းတဲ့အရာ မတူတာမျိုး ရှိတတ်ပါတယ်။
-      [[mark:choice]] တစ်ဆိုင်ရဲ့ မိုးက စာအုပ်ခေါင်းစဉ်၊ နောက်တစ်ဆိုင်ရဲ့ မိုးက လူနာမည်ပါ။ စာသားတူလို့ တစ်ခုတည်းလို့ တွဲလို့ရမလား။
-      [[mark:think]] အခု options နှစ်ခုကို ကြည့်ရင်း တစ်ခုကို စမ်းရွေးလိုက်ပါ။ ခဏနေ အကြောင်းရင်းကို စစ်ကြမယ်။
-      [[mark:clue]] နာမည်တပ်တဲ့ စာသားနဲ့ နာမည်အတပ်ခံရတဲ့ အရာကို ခွဲစဉ်းစားပါ။
+  - id: focus
+    chapter: RDF မှာ စာသားနဲ့ vertex ကို ဘယ်လိုခွဲလဲ
+    narration: Turtle နမူနာထဲမှာ Lucy ရဲ့ နာမည်နဲ့ မွေးရပ်ကို စာကြောင်းနှစ်ကြောင်းနဲ့ ရေးထားတယ်။ အဲဒီတန်ဖိုးနှစ်ခုထဲက ဘယ်ဟာက နောက်ထပ် ဆက်လိုက်လို့ရလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 55-60
+      - title: Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 55–60
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 55 · Triple-Stores
-    narration: |-
-      တူတဲ့ graph ကို triples နဲ့လည်း ရေးလို့ရတယ်။ Lucy မွေးရပ် Idaho ဆိုတာမှာ Lucy က ဘယ်သူ့အကြောင်းလဲ၊ born in က ဘယ်လိုဆက်နွှယ်လဲ၊ Idaho က ဘာနဲ့ဆက်နွှယ်လဲဆိုတဲ့ အချက်သုံးချက်ကို ကိုယ်စားပြုပါတယ်။ မေးခွန်းတစ်ခုပဲ ပြောင်းပြီး ဒီအချက်သုံးခုထဲက ဘယ်တစ်ခုကို ရွေးရသလဲဆိုတာက နောက်မှာ လိုလာမယ်။
+    narration: တူတဲ့ graph ကို triples နဲ့လည်း ရေးလို့ရတယ်။ Lucy မွေးရပ် Idaho ဆိုတာမှာ Lucy က ဘယ်သူ့အကြောင်းလဲ၊ born in က ဘယ်လိုဆက်နွှယ်လဲ၊ Idaho က ဘာနဲ့ဆက်နွှယ်လဲဆိုတဲ့ အချက်သုံးချက်ကို ကိုယ်စားပြုပါတယ်။ မေးခွန်းတစ်ခုပဲ ပြောင်းပြီး ဒီအချက်သုံးခုထဲက ဘယ်တစ်ခုကို ရွေးရသလဲဆိုတာက နောက်မှာ လိုလာမယ်။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 55 · Triple-Stores
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -338,8 +165,7 @@ scenes:
         y: 1
   - id: read-2
     chapter: p. 56 · Example 2-6
-    narration: |-
-      ဒီ Turtle နမူနာမှာ Lucy ရဲ့ name က စာသားတန်ဖိုး ဖြစ်ပြီး born in ဘက်က Idaho ဆိုတဲ့ vertex ကို ညွှန်းပါတယ်။ Name ဘက်ကနေ ဆက်လိုက်လို့ ရစရာ မရှိပေမဲ့ Idaho ထိ ရောက်သွားရင် အဲဒီ vertex ဆီက WITHIN link ကို နောက်တစ်ဆင့် ဆက်လိုက်နိုင်တယ်လေ။
+    narration: ဒီ Turtle နမူနာမှာ Lucy ရဲ့ name က စာသားတန်ဖိုး ဖြစ်ပြီး born in ဘက်က Idaho ဆိုတဲ့ vertex ကို ညွှန်းပါတယ်။ Name ဘက်ကနေ ဆက်လိုက်လို့ ရစရာ မရှိပေမဲ့ Idaho ထိ ရောက်သွားရင် အဲဒီ vertex ဆီက WITHIN link ကို နောက်တစ်ဆင့် ဆက်လိုက်နိုင်တယ်လေ။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 56 · Example 2-6
         url: https://dataintensive.net/
@@ -353,8 +179,7 @@ scenes:
         y: 0.684
   - id: read-3
     chapter: p. 57 · Example 2-7
-    narration: |-
-      ဒီပုံစံမှာတော့ Lucy လို့ တစ်ခါပဲ ရေးပြီး သူနဲ့ဆိုင်တဲ့ predicate နဲ့ object တွေကို ဆက်ရေးထားပါတယ်။ စာပိုတိုသွားလို့ အချက်လျော့သွားတာ မဟုတ်ပါဘူး။ ပုဒ်ဖြတ်ထားတဲ့နေရာ တစ်ခုစီကို ခွဲလိုက်ရင် ခုနက သီးသန့် triples တွေ ပြန်ရတာပါ။
+    narration: ဒီပုံစံမှာတော့ Lucy လို့ တစ်ခါပဲ ရေးပြီး သူနဲ့ဆိုင်တဲ့ predicate နဲ့ object တွေကို ဆက်ရေးထားပါတယ်။ စာပိုတိုသွားလို့ အချက်လျော့သွားတာ မဟုတ်ပါဘူး။ ပုဒ်ဖြတ်ထားတဲ့နေရာ တစ်ခုစီကို ခွဲလိုက်ရင် ခုနက သီးသန့် triples တွေ ပြန်ရတာပါ။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 57 · Example 2-7
         url: https://dataintensive.net/
@@ -368,8 +193,7 @@ scenes:
         y: 0
   - id: read-4
     chapter: p. 58 · Example 2-8
-    narration: |-
-      နောက်ဥပမာမှာ အဲဒီဆက်စပ်မှုတွေကို RDF/XML နဲ့ ပြန်ရေးပြထားတယ်။ Lucy ရဲ့ နာမည်နဲ့ မွေးရပ်ကို နေရာအသစ်နှစ်ခုမှာ ရှာကြည့်ပါ။ XML tag တွေ ပြောင်းသွားပေမဲ့ အဲဒီနှစ်ခုက ဘယ် vertex ဆီ သွားတာလဲ၊ စာသားမှာတင် ရပ်သလားဆိုတာ ပြန်ဆွဲကြည့်ရင် အရင် graph အတိုင်းပဲ ထွက်ပါတယ်။
+    narration: နောက်ဥပမာမှာ အဲဒီဆက်စပ်မှုတွေကို RDF/XML နဲ့ ပြန်ရေးပြထားတယ်။ Lucy ရဲ့ နာမည်နဲ့ မွေးရပ်ကို နေရာအသစ်နှစ်ခုမှာ ရှာကြည့်ပါ။ XML tag တွေ ပြောင်းသွားပေမဲ့ အဲဒီနှစ်ခုက ဘယ် vertex ဆီ သွားတာလဲ၊ စာသားမှာတင် ရပ်သလားဆိုတာ ပြန်ဆွဲကြည့်ရင် အရင် graph အတိုင်းပဲ ထွက်ပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 58 · Example 2-8
         url: https://dataintensive.net/
@@ -383,8 +207,7 @@ scenes:
         y: 0
   - id: read-5
     chapter: p. 59 · Example 2-9
-    narration: |-
-      SPARQL ကို ပြောင်းတဲ့အခါ မေးခွန်းအမှတ်နဲ့ စတဲ့ နာမည်တွေက ဖြည့်ရှာပေးမယ့် variable တွေ ဖြစ်လာပါတယ်။ လူတစ်ယောက်ကို မွေးတဲ့ဘက်နဲ့ နေတဲ့ဘက်မှာ တူတူသုံးထားတယ်။ တစ်ဖက်မှာလည်း WITHIN ကို လိုသလောက် ဆက်လိုက်လို့ရတဲ့ ပုံစံ ရှိလို့ အရင် Cypher မေးခွန်းနဲ့ အဖြေတူ ရပါတယ်။
+    narration: SPARQL ကို ပြောင်းတဲ့အခါ မေးခွန်းအမှတ်နဲ့ စတဲ့ နာမည်တွေက ဖြည့်ရှာပေးမယ့် variable တွေ ဖြစ်လာပါတယ်။ လူတစ်ယောက်ကို မွေးတဲ့ဘက်နဲ့ နေတဲ့ဘက်မှာ တူတူသုံးထားတယ်။ တစ်ဖက်မှာလည်း WITHIN ကို လိုသလောက် ဆက်လိုက်လို့ရတဲ့ ပုံစံ ရှိလို့ အရင် Cypher မေးခွန်းနဲ့ အဖြေတူ ရပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 59 · Example 2-9
         url: https://dataintensive.net/
@@ -398,8 +221,7 @@ scenes:
         y: 0.396
   - id: read-6
     chapter: p. 60 · Graph Databases Compared to the Network Model
-    narration: |-
-      Graph ဖြစ်လာရင် အရင်ခေတ်က လမ်းကြောင်း ကိုယ်တိုင်ရေးရတဲ့ network model နဲ့ တူပြီလား။ ဒီမှာ query က ကိုက်ညီရမယ့် ဆက်စပ်မှုကို ပေးထားပြီး ဘယ်လမ်းကနေ စရှာမလဲ အတွင်းမှာ ရွေးလို့ ရပါတယ်။ အခု နာမည်တူ စာအုပ်နဲ့ လူကို predicate နဲ့ ခွဲတဲ့ နမူနာနဲ့ အဲဒီ မေးခွန်းပုံစံကို စမ်းမယ်။
+    narration: Network model နဲ့ graph မှာ ဆက်နွှယ်မှုတွေ ရှိပါတယ်။ ဒီ graph query က ကိုက်ညီရမယ့် pattern ပေးထားတဲ့အတွက် ဘယ် vertex ကနေ စပြီး ဘယ်မြားကို အရင်လိုက်မလဲဆိုတာ database ဘက်က ရွေးနိုင်သေးပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 60 · Graph Databases Compared to the Network Model
         url: https://dataintensive.net/
@@ -411,196 +233,75 @@ scenes:
         page: 6
         zoom: 1.68
         y: 0
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
     narration: |-
-      အခု ဥပမာကို အပိုင်းလိုက် ခွဲပြီး ကြည့်ပါ။ အကြောင်းပြောမယ့်အရာ၊ ဆက်နွှယ်မှု၊ တစ်ဖက်ကတန်ဖိုး ဆိုပြီး သုံးပိုင်းခွဲတယ်။ အမှတ်ရှစ်ရဲ့ ခေါင်းစဉ်က မိုးဆိုရင် နောက်ဆုံးက စာသားပါ။
-      [[mark:next]] လူခုနစ်က ရှစ်ကို ရေးတယ်ဆိုရင် နောက်ဆုံးက တခြားဆုံမှတ်ရဲ့ အမှတ်ဖြစ်တယ်။ ရှစ်ကနေတစ်ဆင့် ခေါင်းစဉ်ကို ဆက်ရှာနိုင်ပြီ။
-      [[mark:last]] SPARQL မှာ ခေါင်းစဉ်ကိုက်တဲ့ စာအုပ်နဲ့ ရေးခံရတဲ့စာအုပ်ကို ကိန်းရှင်တစ်ခုတည်း သုံးပြီး ဆက်မယ်။ ပြန်တောင်းတာက စာရေးသူပါ။
+      Triple တစ်ကြောင်းမှာ Lucy က subject၊ name ဒါမှမဟုတ် bornIn က predicate၊ ညာဘက်က object ပါ။
+      [[mark:board-1]] Name က စာသားတန်ဖိုးနဲ့ အဆုံးသတ်တယ်။ BornIn က Idaho vertex ကို ညွှန်းလို့ နောက်ထပ် WITHIN ကို ဆက်လိုက်နိုင်ပါတယ်။
+      [[mark:board-2]] SPARQL ဥပမာက တူညီတဲ့လူကို မွေးရပ်နဲ့ နေထိုင်ရာ pattern နှစ်ခုလုံးမှာ ချိတ်ရှာပါတယ်။ Turtle နဲ့ RDF/XML က တူညီတဲ့ triples ကို ပုံစံကွဲ ရေးနိုင်တာပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 55-60
+      - title: Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 55–60
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
     narration: |-
-      ခုနက မေးခွန်းကို ပြန်ဖြေကြည့်ရင် အဖြေ က ပါ။ စာအုပ်အမှတ်နဲ့ လူအမှတ် ခွဲထားရမယ်။ အမည်အဖြစ် သုံးတဲ့ စာသားက တူနိုင်တယ်။ အရာတစ်ခုကို ညွှန်းတဲ့ အမှတ်နဲ့ စာသားတန်ဖိုးဟာ အလုပ်မတူဘူး။
-      [[mark:notes]] ဒီပုံစံကို RDF လို့ ခေါ်တယ်။ ဆိုင်နှစ်ခုက စကားလုံးတူပေမဲ့ အဓိပ္ပာယ်မတူတဲ့ ဆက်နွှယ်မှုတွေကို ကိုယ်ပိုင် နာမည်နယ်ပယ်နဲ့ ခွဲနိုင်တယ်။ Turtle နဲ့ XML က ဒီအချက်တွေကို ရေးပြတဲ့ ပုံစံတွေပါ။ ဝဘ်ဆိုက်တွေကြား စက်ဖတ်နိုင်တဲ့ အချက်တွေ မျှဝေဖို့ semantic web မှာ သုံးသလို အတွင်းသုံး စာရင်းမှာလည်း သုံးနိုင်တယ်။
+      Lucy ရဲ့ bornIn ကို Idaho vertex အစား Idaho ဆိုတဲ့ literal string ထားရင် အမေရိကန်ဆီ WITHIN ဆက်လိုက်လို့ရသေးလား။
+      [[mark:answer]] အဲဒီ string က Idaho vertex ကို ညွှန်းတာ မဟုတ်တော့လို့ အတူဆက်ဖို့ link မရှိတော့ပါဘူး။
+
+      Triple ရဲ့ object က နောက်တစ်ဆင့် ဆက်လိုက်လို့ရတဲ့ vertex လား၊ စာသားနဲ့ အဆုံးသတ်တာလား စစ်ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 55-60
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: |-
-      ဒီမှာ တကယ့် system ကို ချုံ့ပြီး code ထဲမှာ အပိုင်းနည်းနည်းပဲ ထည့်ထားတယ်။ ပထမမေးခွန်းရဲ့ အဖြေတွေကို အစုတစ်ခုထဲ အရင်ထည့်တယ်။ ဒုတိယမေးခွန်းက အဲဒီအစုထဲ ပါတဲ့အမှတ်နဲ့ပဲ တွဲပြတယ်။ SPARQL အင်ဂျင် မသုံးဘဲ တွဲပုံကို စမ်းတာပါ။
-      [[mark:select]] ဒီ triples တွေထဲက တန်ဖိုးတူရုံနဲ့ ယူလို့မရဘူး။ Predicate ကို title လို့ သတ်မှတ်ထားတော့ ဘယ် record ကိုက်လဲ။
-      [[mark:run]] ဒီတန်ဖိုးတွေနဲ့ Run လိုက်ရအောင်။
-      [[mark:baseline]] နံပါတ် ခုနစ်ထွက်တယ်။ ကိုက်ညီတဲ့ triple တစ်ခုကို ရှာပြီးမှ subject ကို ပြန်ပေးထားတာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 55-60
+      - title: Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 55–60
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: predicate = "title"
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: "[7]"
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: "[7]"
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: |-
-      အခု title ကနေ name ကို ပြောင်းကြည့်ပါ။ တခြားအချက်တွေ အတူတူ ထားရင် ကိုက်တဲ့ triple ရှိသေးလား။
-      [[mark:change]] ကိုယ်တိုင် စမ်းကြည့်မယ်ဆို အခု ရွေးပြထားတဲ့ စာကြောင်းကို ပြောင်းပါ။
-      [[mark:insert]] ကျန်တဲ့ code ကို အရင်အတိုင်း ထားလိုက်မယ်။
-      [[mark:rerun]] ဒါနဲ့ပဲ နောက်တစ်ခါ Run ကြည့်ရအောင်။
-      [[mark:compare]] အလွတ်ပဲ ရပါတယ်။ String တန်ဖိုးတူနေတာနဲ့ တူတဲ့ဆက်နွှယ်မှု ဖြစ်သွားတာ မဟုတ်တဲ့အတွက် predicate ပါ ကိုက်ဖို့လိုပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 55-60
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: predicate = "title"
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "facts = [(8,\"title\",\"Rain\"), (7,\"name\",\"Rain\"), (7,\"wrote\",8)]\n"
-        text: 'predicate = "name"  # '
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: "[]"
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: "[]"
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: |-
-      ဆိုင်နှစ်ဆိုင်က အမှာနံပါတ် တစ်ကို ကိုယ်စီသုံးရင် ဘယ်လိုခွဲမလဲ။
-      [[mark:pause]] ကိုယ့်အဖြေကို အရင် ချထားပြီးမှ ဆက်ကြည့်ရအောင်။
-      [[mark:solution]] ဆိုင်ရဲ့ ကိုယ်ပိုင်အမှတ်နဲ့ အမှာနံပါတ်ကို တွဲသုံးပါ။ မူရင်းအမှတ်ကို မပျောက်စေဘဲ နှစ်ခုစလုံး ခွဲသိနိုင်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 55-60
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: |-
-      မိုးဆိုတဲ့ စာသား နှစ်ခု ရှိတာနဲ့ vertex တစ်ခုတည်းလို့ ပြောလို့ မရတာကို တွေ့ခဲ့တယ်။ RDF နဲ့ မေးတဲ့အခါ ဘယ် subject က ဘယ် predicate နဲ့ ဘာကို ညွှန်းသလဲ အတိအကျ ရွေးထားတာက အရေးကြီးပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 55-60
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

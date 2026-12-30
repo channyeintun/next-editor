@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-018-datalog
-  title: DDIA 018 · စည်းကမ်းတစ်ခုကနေ အသစ် ဘယ်နှခု သိနိုင်မလဲ
+  title: DDIA 018 · မပေးထားတဲ့ နေရာဆက်စပ်မှုကို Datalog ဘယ်လို သိလဲ
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,247 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        need = {("A","B"), ("B","C")}
-        while True:
-            extra = {(a,c) for a,b in need for k,c in need if k == b}
-            if extra <= need:
-                break
-            need.update(extra)
-        print(sorted(v for u,v in need if u == "A"))
+        # Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 60–64
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: စည်းကမ်းတစ်ခုကနေ အသစ် ဘယ်နှခု သိနိုင်မလဲ
+    - id: focus
+      name: မပေးထားတဲ့ နေရာဆက်စပ်မှုကို Datalog ဘယ်လို သိလဲ
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 02　·　018</span><b>Datalog</b></header><article data-fit>စည်းကမ်းတစ်ခုကနေ အသစ် ဘယ်နှခု သိနိုင်မလဲ</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle class="node" style="--at:0.00s" cx="76" cy="193" r="35" stroke="#ffbb6c" fill="#14384a" stroke-width="4"/><text class="label" style="--at:1.60s" text-anchor="middle" x="76" y="202" font-family="Arial" font-size="28" font-weight="700" fill="#ffbb6c">A</text><circle class="node" style="--at:0.10s" cx="193" cy="81" r="35" stroke="#a3c8ee" fill="#14384a" stroke-width="4"/><text class="label" style="--at:1.70s" text-anchor="middle" x="193" y="90" font-family="Arial" font-size="28" font-weight="700" fill="#a3c8ee">B</text><circle class="node" style="--at:0.20s" cx="355" cy="68" r="35" stroke="#a3c8ee" fill="#14384a" stroke-width="4"/><text class="label" style="--at:1.80s" text-anchor="middle" x="355" y="77" font-family="Arial" font-size="28" font-weight="700" fill="#a3c8ee">C</text><circle class="node" style="--at:0.30s" cx="273" cy="205" r="35" stroke="#ffbb6c" fill="#14384a" stroke-width="4"/><text class="label" style="--at:1.90s" text-anchor="middle" x="273" y="214" font-family="Arial" font-size="28" font-weight="700" fill="#ffbb6c">D</text><circle class="node" style="--at:0.40s" cx="438" cy="242" r="35" stroke="#ffbb6c" fill="#14384a" stroke-width="4"/><text class="label" style="--at:2.00s" text-anchor="middle" x="438" y="251" font-family="Arial" font-size="28" font-weight="700" fill="#ffbb6c">E</text><circle class="node" style="--at:0.50s" cx="144" cy="306" r="35" stroke="#a3c8ee" fill="#14384a" stroke-width="4"/><text class="label" style="--at:2.10s" text-anchor="middle" x="144" y="315" font-family="Arial" font-size="28" font-weight="700" fill="#a3c8ee">F</text><path class="wire" style="--at:0.70s" d="M102 168L167 106" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><path class="wire" style="--at:0.81s" d="M231 79L317 70" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><path class="wire" style="--at:0.92s" d="M370 102L423 206" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><path class="wire" style="--at:1.03s" d="M336 101L294 173" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><path class="wire" style="--at:1.14s" d="M91 226L127 274" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><path class="wire" style="--at:1.25s" d="M173 283L244 229" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><path class="wire" style="--at:1.36s" d="M114 196L235 203" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><path class="wire" style="--at:1.47s" d="M311 211L401 233" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 60-64</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>2  /  018</strong></header>
+         <section><h1>မပေးထားတဲ့ နေရာဆက်စပ်မှုကို Datalog ဘယ်လို သိလဲ</h1><div class="topics"><article style="--delay:0s"><b>Base facts</b></article><article style="--delay:0.21s"><b>Recursive rule</b></article><article style="--delay:0.42s"><b>Fixed point</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 60–64</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 02　·　018</span><b>Datalog</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">စာအုပ် အေကို ဖတ်ဖို့ ဘီကို အရင်ဖတ်ရမယ်။ ဘီမတိုင်ခင် စီဖတ်ရမယ်။ အေနဲ့ စီ တိုက်ရိုက်ချိတ်မထားရင်တောင် စီလိုတယ်လို့ ဆုံးဖြတ်နိုင်မလား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">တိုက်ရိုက် မပါလို့ မရဘူး</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">ဆင့်ပွားစည်းကမ်းနဲ့ ရတယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 60-64</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 02　·　018</span><b>Datalog</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">သူငယ်ချင်းရဲ့ သူငယ်ချင်းဟာ ကိုယ့်သူငယ်ချင်းလို့ ဒီစည်းကမ်းနဲ့ ဆုံးဖြတ်လို့ရသလား။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 60-64</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 02　·　018</span><b>Datalog</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">အတွဲတွေ ဆက်လို့ရတာနဲ့ အဓိပ္ပာယ် ဆက်လို့ရတာ ခွဲစစ်ပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Facts</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">A-B, B-C</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Rule</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">A-C</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Repeat</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">No change</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 60-64</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Datalog</strong></header>
+         <section><h1>Lucy မွေးရာ Idaho က မြောက်အမေရိကထဲမှာ ရှိတယ်ဆိုတာကို fact ထဲ တိုက်ရိုက် ထပ်ရေးဖို့ လိုမလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 60–64</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Facts
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Base facts
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: A-B, B-C
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Recursive rule
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Rule
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Fixed point
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: A-C
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Repeat
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: No change
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -266,69 +123,36 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          ['B', 'C']
-      rerun:
-        status: success
-        output: |
-          ['B', 'C', 'D']
+    results: {}
 scenes:
-  - id: predict
-    chapter: စည်းကမ်းတစ်ခုကနေ အသစ် ဘယ်နှခု သိနိုင်မလဲ
-    narration: |-
-      စာအုပ် သုံးအုပ် ဖတ်ရမယ့် အစဉ်ကို မှတ်ထားတယ်။ စာအုပ် A မဖတ်ခင် B ကို ဖတ်ထားရပါတယ်။
-      [[mark:choice]] ဘီမတိုင်ခင် စီဖတ်ရမယ်။ အေနဲ့ စီ တိုက်ရိုက်ချိတ်မထားရင်တောင် စီလိုတယ်လို့ ဆုံးဖြတ်နိုင်မလား။
-      [[mark:think]] အဖြေ မကြည့်ခင် အခုအခြေအနေကို ကိုယ်တိုင် ကြုံရတယ်လို့ တွေးကြည့်ပါ။
-      [[mark:clue]] ဘီရဲ့ မဖြစ်မနေလိုအပ်ချက်က အေဖတ်မယ့်သူအတွက်ပါ လိုသလား။
+  - id: focus
+    chapter: မပေးထားတဲ့ နေရာဆက်စပ်မှုကို Datalog ဘယ်လို သိလဲ
+    narration: Idaho ဟာ အမေရိကန်ထဲမှာ ရှိတယ်၊ အမေရိကန်ဟာ မြောက်အမေရိကထဲမှာ ရှိတယ်လို့ fact တွေ ပေးထားပါတယ်။ Idaho က ဘယ်တိုက်ထဲမှာလဲဆိုတာ သီးခြား မရေးထားရင်ရော။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 60-64
+      - title: Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 60–64
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 60 · Datalog
-    narration: |-
-      အခုထိ မေးခွန်းတစ်ခုချင်း ရေးပြီး အဖြေ ရှာခဲ့တယ်။ Datalog မှာတော့ သိပြီးသား အချက်တွေကနေ ဘာထပ်သိလို့ရမလဲဆိုတာ rule တစ်ခါ ရေးထားလို့ ရပါတယ်။ အဲဒီ rule ကို သုံးဖို့ အရင်ဆုံး Lucy နဲ့ မွေးရပ်အကြောင်း ဘာတွေ ပေးထားပြီးသားလဲ ကြည့်ကြမယ်။
+    narration: အခုထိ မေးခွန်းတစ်ခုချင်း ရေးပြီး အဖြေ ရှာခဲ့တယ်။ Datalog မှာတော့ သိပြီးသား အချက်တွေကနေ ဘာထပ်သိလို့ရမလဲဆိုတာ rule တစ်ခါ ရေးထားလို့ ရပါတယ်။ အဲဒီ rule ကို သုံးဖို့ အရင်ဆုံး Lucy နဲ့ မွေးရပ်အကြောင်း ဘာတွေ ပေးထားပြီးသားလဲ ကြည့်ကြမယ်။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 60 · Datalog
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -341,8 +165,7 @@ scenes:
         y: 1
   - id: read-2
     chapter: p. 61 · Example 2-10
-    narration: |-
-      Idaho က အမေရိကန်ထဲမှာ ရှိတယ်ဆိုတဲ့ အချက်ကို within ဆိုတဲ့ predicate အောက်မှာ တွေ့မယ်။ Lucy က Idaho မှာ မွေးတယ်ဆိုတာလည်း တစ်ကြောင်း ပါသေးတယ်။ Lucy ဘယ်တိုက်မှာ မွေးသလဲဆိုတဲ့အချက် သီးသန့် မပေးထားပေမဲ့ ရှိပြီးသား နှစ်ခုကို ဆက်သုံးလို့ ရနိုင်တယ်နော်။
+    narration: Idaho က အမေရိကန်ထဲမှာ ရှိတယ်ဆိုတဲ့ အချက်ကို within ဆိုတဲ့ predicate အောက်မှာ တွေ့မယ်။ Lucy က Idaho မှာ မွေးတယ်ဆိုတာလည်း တစ်ကြောင်း ပါသေးတယ်။ Lucy ဘယ်တိုက်မှာ မွေးသလဲဆိုတဲ့အချက် သီးသန့် မပေးထားပေမဲ့ ရှိပြီးသား နှစ်ခုကို ဆက်သုံးလို့ ရနိုင်တယ်နော်။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 61 · Example 2-10
         url: https://dataintensive.net/
@@ -356,8 +179,7 @@ scenes:
         y: 0.072
   - id: read-3
     chapter: p. 61 · Example 2-11
-    narration: |-
-      ဒီဥပမာမှာ ပထမ rule က ရှာမယ့် နေရာအမည်ကနေ အစပေးပြီး ဒုတိယ rule က သူ့မှာပဲ ပါတဲ့ within_recursive ကို ပြန်သုံးထားတာကို တွေ့ရပါတယ်။ ပထမအဆင့်က ထုတ်ပေးသမျှကို နောက်တစ်ပတ်မှာ ထပ်ယူလို့ရတဲ့အတွက် နေရာခွဲတွေကို တစ်ဆင့်ပြီးတစ်ဆင့် ရလာမှာပါ။
+    narration: ဒီဥပမာမှာ ပထမ rule က ရှာမယ့် နေရာအမည်ကနေ အစပေးပြီး ဒုတိယ rule က သူ့မှာပဲ ပါတဲ့ within_recursive ကို ပြန်သုံးထားတာကို တွေ့ရပါတယ်။ ပထမအဆင့်က ထုတ်ပေးသမျှကို နောက်တစ်ပတ်မှာ ထပ်ယူလို့ရတဲ့အတွက် နေရာခွဲတွေကို တစ်ဆင့်ပြီးတစ်ဆင့် ရလာမှာပါ။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 61 · Example 2-11
         url: https://dataintensive.net/
@@ -371,8 +193,7 @@ scenes:
         y: 0.851
   - id: read-4
     chapter: p. 62 · Figure 2-6
-    narration: |-
-      အောက်က ဇယား သုံးခုကို အစဉ်လိုက် ကြည့်ရင် အရင်ဆုံး မြောက်အမေရိက ရောက်တယ်။ အဲဒီကနေ အမေရိကန်ပြည်ထောင်စု၊ နောက်တစ်ဆင့်မှ Idaho။ အသစ် ထပ်မတိုးတော့တဲ့အချိန်မှာ ဒီအဖြေရဖို့ သုံးရမယ့် အချက်တွေ အကုန်ရောက်ပြီဆိုတာ သိနိုင်ပါတယ်။
+    narration: အောက်က ဇယား သုံးခုကို အစဉ်လိုက် ကြည့်ရင် အရင်ဆုံး မြောက်အမေရိက ရောက်တယ်။ အဲဒီကနေ အမေရိကန်ပြည်ထောင်စု၊ နောက်တစ်ဆင့်မှ Idaho။ အသစ် ထပ်မတိုးတော့တဲ့အချိန်မှာ ဒီအဖြေရဖို့ သုံးရမယ့် အချက်တွေ အကုန်ရောက်ပြီဆိုတာ သိနိုင်ပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 62 · Figure 2-6
         url: https://dataintensive.net/
@@ -386,8 +207,7 @@ scenes:
         y: 0.73
   - id: read-5
     chapter: p. 63 · Summary
-    narration: |-
-      ဒီအခန်းမှာ လူတစ်ယောက်ရဲ့ data အတူတူကို ပြပုံတွေ ပြောင်းပြီး ကြည့်ခဲ့တာပါ။ ကိုယ်ရေးအကျဉ်းတစ်ခုလုံး ပြချင်တာဆို document သင့်တော်နိုင်ပြီး၊ သူ့အလုပ်နဲ့ အဖွဲ့အစည်းကို သီးသန့် ရှာမယ်ဆို join လိုလာမယ်။ နေရာအဆင့်တွေ ကြိုမသိဘဲ ဆက်လိုက်ရမယ်ဆို graph pattern ဒါမှမဟုတ် recursive rule နဲ့ ပိုသဘာဝကျသွားပါတယ်။
+    narration: ဒီအခန်းမှာ လူတစ်ယောက်ရဲ့ data အတူတူကို ပြပုံတွေ ပြောင်းပြီး ကြည့်ခဲ့တာပါ။ ကိုယ်ရေးအကျဉ်းတစ်ခုလုံး ပြချင်တာဆို document သင့်တော်နိုင်ပြီး၊ သူ့အလုပ်နဲ့ အဖွဲ့အစည်းကို သီးသန့် ရှာမယ်ဆို join လိုလာမယ်။ နေရာအဆင့်တွေ ကြိုမသိဘဲ ဆက်လိုက်ရမယ်ဆို graph pattern ဒါမှမဟုတ် recursive rule နဲ့ ပိုသဘာဝကျသွားပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 63 · Summary
         url: https://dataintensive.net/
@@ -401,8 +221,7 @@ scenes:
         y: 0
   - id: read-6
     chapter: p. 64 · Full-text search
-    narration: |-
-      အခန်းအဆုံးမှာ full-text search ကို သီးခြား ထောက်ပြထားတာလည်း ဒီသဘောပါပဲ။ နာမည် တိတိကျကျ တူတာ ရှာတာနဲ့ အသုံးလွဲရိုက်မိရင်တောင် သက်ဆိုင်တာ ရှာပေးရတဲ့ အလုပ်ကို သိမ်းပုံတစ်မျိုးတည်းနဲ့ အဆင်ပြေချင်မှ ပြေမယ်။ နောက်အခန်းမှာ အပြင်က မေးခွန်းပုံစံတွေကို အတွင်းက ဘယ်လိုသိမ်းပြီး စွမ်းနိုင်မလဲဆိုတာ ဆက်ကြည့်ပါမယ်။
+    narration: အခန်းအဆုံးမှာ full-text search ကို သီးခြား ထောက်ပြထားတာလည်း ဒီသဘောပါပဲ။ နာမည် တိတိကျကျ တူတာ ရှာတာနဲ့ အသုံးလွဲရိုက်မိရင်တောင် သက်ဆိုင်တာ ရှာပေးရတဲ့ အလုပ်ကို သိမ်းပုံတစ်မျိုးတည်းနဲ့ အဆင်ပြေချင်မှ ပြေမယ်။ နောက်အခန်းမှာ အပြင်က မေးခွန်းပုံစံတွေကို အတွင်းက ဘယ်လိုသိမ်းပြီး စွမ်းနိုင်မလဲဆိုတာ ဆက်ကြည့်ပါမယ်။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 64 · Full-text search
         url: https://dataintensive.net/
@@ -414,196 +233,75 @@ scenes:
         page: 5
         zoom: 1.68
         y: 0.169
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
     narration: |-
-      စာအုပ်ထဲက ပုံစံကို အစက ဥပမာဆီ ပြန်ယူလာကြမယ်။ တိုက်ရိုက်လိုအပ်ချက် နှစ်ခုက သိထားပြီးသား အချက်တွေပါ။ ပထမစည်းကမ်းက တိုက်ရိုက်လိုတိုင်း ကြိုဖတ်စာရင်းထဲ ထည့်ခိုင်းမယ်။
-      [[mark:next]] ပထမနဲ့ ဒုတိယအတွဲရဲ့ အလယ်မှာ ဘီတူတယ်။ တူတဲ့တန်ဖိုးကို တွဲဖက်ပြီး အေနဲ့ စီဆိုတဲ့ အဖြေအသစ်ကို ထုတ်မယ်။
-      [[mark:last]] ဒီအဖြေသစ်ပါ ထည့်ပြီး စည်းကမ်းကို ပြန်သုံးမယ်။ ထပ်မတိုးတော့တဲ့အခါ အဖြေအစု တည်ငြိမ်ပြီ။ အေအတွက် ဘီနဲ့ စီ ရမယ်။
+      Example ၂-၁၀ က name နဲ့ within facts တွေကို ပေးထားပါတယ်။ နေရာ တစ်ဆင့်ချင်းရဲ့ ဆက်နွှယ်မှုကနေ စပါတယ်။
+      [[mark:board-1]] Example ၂-၁၁ က within_recursive ကို သုံးလို့ ရှိပြီးသား ဆက်နွှယ်မှုကနေ ပိုနက်တဲ့ နေရာတွေ ဆက်ရပါတယ်။
+      [[mark:board-2]] ပုံ ၂-၆ မှာ မြောက်အမေရိက၊ အမေရိကန်၊ Idaho ဆိုပြီး အဖြေတွေ တစ်ဆင့်စီ တိုးလာပါတယ်။ အသစ်ထပ်မရတော့တဲ့အခါ ရပ်လို့ရပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 60-64
+      - title: Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 60–64
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
     narration: |-
-      အခု ပုံကို ပြန်ကြည့်ရင် ရွေးစရာ ခ က ဘာကြောင့် ကိုက်လဲ မြင်ရပြီ။ ကြိုဖတ်ဖို့ လိုတယ်ဆိုတဲ့ ဆက်နွှယ်မှုကို အဆင့်ဆင့် လက်ဆင့်ကမ်းလို့ ရတယ်လို့ သတ်မှတ်ထားတယ်။ ဒါကြောင့် အေဖတ်ဖို့ စီပါ လိုတယ်ဆိုတာ ထပ်ထုတ်ယူနိုင်မယ်။
-      [[mark:notes]] Datalog မှာ သိပြီးသား အချက်၊ အချက်တွေကို တွဲပေးတဲ့ စည်းကမ်းနဲ့ သိချင်တဲ့ မေးခွန်းကို ခွဲရေးတယ်။ စည်းကမ်းတစ်ခုရဲ့ လိုအပ်ချက်အားလုံး ကိုက်မှ ကိန်းရှင်တွေနေရာ တန်ဖိုးအစားသွင်းပြီး အဖြေအသစ်ထုတ်တယ်။ ဒီနည်းကို မေးခွန်းအမျိုးမျိုးအတွက် ပြန်သုံးနိုင်တယ်။ အစုလိုက်တွဲဖို့ ဇယား၊ အတူဖတ်ဖို့ စာတမ်း၊ လမ်းအမျိုးမျိုး လိုက်ဖို့ ဂရပ်ဆိုပြီး ကိုယ့်မေးခွန်းနဲ့ ချိန်ရွေးပါ။
+      Lucy မွေးရာ Idaho က မြောက်အမေရိကထဲမှာ ရှိတယ်ဆိုတာကို fact ထဲ တိုက်ရိုက် ထပ်ရေးဖို့ လိုမလား။
+      [[mark:answer]] မလိုပါဘူး။ ပေးထားတဲ့ within facts နှစ်ဆင့်ကို recursive rule နဲ့ ဆက်ပြီး အဲဒီအချက်ကို ထုတ်နိုင်ပါတယ်။
+
+      Datalog rule က ပေးထားတဲ့ facts တွေကနေ ထပ်သိလို့ရမယ့် ဆက်နွှယ်မှုကို ဖော်ပြပေးပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 60-64
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: |-
-      ခုနက ပုံနဲ့ ဒီ code ကို ဆက်ကြည့်ပါ။ အတွဲနှစ်ခုကို အလယ်မှတ်တူမတူ စစ်ပြီး အတွဲသစ်တွေ ထုတ်တယ်။ အသစ်အားလုံးက အရင်အစုထဲမှာ ရှိပြီးသား ဖြစ်သွားရင် ရပ်တဲ့အဆင့်ကို သတိထားပါ။
-      [[mark:select]] A ကနေ အရင် သိထားတဲ့ အဆက်တွေကို စပြီး ထပ်လိုက်ပါတယ်။ A ဆီကနေ B ကိုရပြီဆိုရင် B ကနေ ဘယ်နေရာ ထပ်ရနိုင်မလဲ။
-      [[mark:run]] တစ်ခါ Run ပြီး ထွက်လာတဲ့အဖြေနဲ့ တိုက်ကြည့်မယ်။
-      [[mark:baseline]] B နဲ့ C ပါလာပါတယ်။ A ကနေ C ဆီကို တန်းရေးမထားဘဲ B နဲ့ ဆက်ထားတဲ့အချက်ကို သုံးပြီး ထပ်ရလိုက်တာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 60-64
+      - title: Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 60–64
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: ("B","C")
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: "['B', 'C']"
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: "['B', 'C']"
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: |-
-      အခု C ကနေ D ဆီ ဆက်ထားတဲ့ fact တစ်ခု ထည့်လိုက်မယ်။ A နဲ့ D ကို တိုက်ရိုက် ထပ်ရေးဖို့ လိုပါ့မလား။
-      [[mark:change]] အဖြေကို မကြည့်သေးဘဲ ဒီတစ်ချက် ပြောင်းပြီး စမ်းကြည့်ပါ။
-      [[mark:insert]] အရင်စာကြောင်းကိုပါ ထားခဲ့တော့ နှစ်ခုကို ယှဉ်လို့ရပါတယ်။
-      [[mark:rerun]] ကဲ၊ ရလဒ်ကို ပြန်ကြည့်ပါမယ်။
-      [[mark:compare]] D ပါ ထပ်ရလာပြီ။ ရှိပြီးသား rule က fact အသစ်ကိုပါ ယူပြီး ဆင့်ပွားတွက်ပေးတာ မြင်ရတယ်နော်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 60-64
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: ("B","C")
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "need = "
-        text: '{("A","B"), ("B","C"), ("C","D")}  # '
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: "['B', 'C', 'D']"
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: "['B', 'C', 'D']"
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: |-
-      သူငယ်ချင်းရဲ့ သူငယ်ချင်းဟာ ကိုယ့်သူငယ်ချင်းလို့ ဒီစည်းကမ်းနဲ့ ဆုံးဖြတ်လို့ရသလား။
-      [[mark:pause]] ခုနက ဆွဲခဲ့တဲ့ပုံကို သုံးပြီး ကိုယ့်ဘာသာ တစ်ခါ ဖြေကြည့်ပါ။
-      [[mark:solution]] မရပါဘူး။ ဆင့်ပွားလို့ရတယ်ဆိုတဲ့ စည်းကမ်းကို သူငယ်ချင်း ဆက်ဆံရေးက မပေးထားဘူး။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 60-64
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: |-
-      A ကနေ D ဆီ တိုက်ရိုက် မရေးထားပေမဲ့ ရှိတဲ့ facts ကို rule နဲ့ ပေါင်းပြီး လမ်းကြောင်းအသစ် ထုတ်လို့ရခဲ့ပါတယ်။ Data model အမျိုးမျိုးကို ဒီအထိ ကြည့်ပြီးပြီဆိုတော့ နောက်မှာ အဲဒီ data ကို database အတွင်းမှာ ဘယ်လို ရှာဖွေသိမ်းဆည်းလဲ ဆင်းကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 60-64
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

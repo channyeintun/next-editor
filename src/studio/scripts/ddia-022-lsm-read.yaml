@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-022-lsm-read
-  title: DDIA 022 · ဖိုင်ဆယ်ခုလုံး ဖတ်ရမှာလား
+  title: DDIA 022 · မရှိတဲ့ key ကို ဖိုင်တိုင်းထိ သွားရှာရမလား
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,248 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        layers = [{"A":9}, {"B":4}, {"A":5}]
-        key = "A"
-        for i, layer in enumerate(layers):
-            if key in layer:
-                print(i + 1, layer[key])
-                break
-        else:
-            print(len(layers), "absent")
+        # Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 78–79
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: ဖိုင်ဆယ်ခုလုံး ဖတ်ရမှာလား
+    - id: focus
+      name: မရှိတဲ့ key ကို ဖိုင်တိုင်းထိ သွားရှာရမလား
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 03　·　022</span><b>LSM trees and Bloom filters</b></header><article data-fit>ဖိုင်ဆယ်ခုလုံး ဖတ်ရမှာလား</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="24" y="138" width="164" height="76" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:0.45s" text-anchor="middle" x="106" y="184" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">READ A</text><rect class="node" x="315" y="34" width="174" height="71" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.66s" d="M192 174H248V69H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.46s" text-anchor="middle" x="402" y="78" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">MEM</text><rect class="node" x="315" y="139" width="174" height="71" rx="12" style="--at:0.36s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.02s" d="M192 174H248V174H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.82s" text-anchor="middle" x="402" y="183" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">FILE 2</text><rect class="node" x="315" y="244" width="174" height="71" rx="12" style="--at:0.54s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.38s" d="M192 174H248V279H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.18s" text-anchor="middle" x="402" y="288" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">FILE 1</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 78-79</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>3  /  022</strong></header>
+         <section><h1>မရှိတဲ့ key ကို ဖိုင်တိုင်းထိ သွားရှာရမလား</h1><div class="topics"><article style="--delay:0s"><b>Check the memtable</b></article><article style="--delay:0.21s"><b>Newest SSTable first</b></article><article style="--delay:0.42s"><b>Skip impossible runs</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 78–79</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 03　·　022</span><b>LSM trees and Bloom filters</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">နောက်ဆုံးရေးထားတာ မှတ်ဉာဏ်ထဲ ရှိသေးတယ်။ ဖိုင်ဟောင်းထဲမှာလည်း သော့အတူတူ ရှိတယ်။ လက်ရှိတန်ဖိုးကို ဘယ်မှာ အရင်ရှာမလဲ။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">မှတ်ဉာဏ်ထဲ အရင်ရှာမယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">အကြီးဆုံးဖိုင် အရင်ရှာမယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 78-79</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 03　·　022</span><b>LSM trees and Bloom filters</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">စစ်ထုတ်ကိရိယာက ပါနိုင်တယ်လို့ ပြပြီး ဖိုင်ထဲမှာ မရှိရင် ပျက်နေတာလား။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 78-79</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 03　·　022</span><b>LSM trees and Bloom filters</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">အလွှာသစ်က စဖတ်ပြီး မပါကြောင်း သေချာတဲ့အလွှာကို ကျော်ပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Memtable</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">A = 9</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Flush</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Sorted file</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Merge</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Fewer files</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 78-79</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>LSM trees and Bloom filters</strong></header>
+         <section><h1>Bloom filter က key ပါနိုင်တယ်လို့ ဖြေရင် database က အဖြေတွေ့ပြီလို့ ပြောလို့ရမလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 78–79</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Memtable
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Check the memtable
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: A = 9
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Newest SSTable first
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Flush
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Skip impossible runs
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Sorted file
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Merge
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Fewer files
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -267,69 +123,36 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          1 9
-      rerun:
-        status: success
-        output: |
-          3 absent
+    results: {}
 scenes:
-  - id: predict
-    chapter: ဖိုင်ဆယ်ခုလုံး ဖတ်ရမှာလား
-    narration: |-
-      အသစ်ဆုံး တန်ဖိုးက memory ထဲမှာ ရှိနေသေးတယ်။ စက်ဖိုင်တွေထဲက တန်ဖိုးတွေကတော့ အရင်ကရေးခဲ့ပြီး သိမ်းထားတဲ့ အဟောင်းတွေပါ။ တူတဲ့ key နှစ်နေရာမှာ တွေ့လာရင် ဘယ်ဘက်ကို အတည်ယူမလဲ။
-      [[mark:choice]] ဖိုင်ဟောင်းထဲမှာလည်း သော့အတူတူ ရှိတယ်။ လက်ရှိတန်ဖိုးကို ဘယ်မှာ အရင်ရှာမလဲ။
-      [[mark:think]] အဖြေ မကြည့်ခင် အခုအခြေအနေကို ကိုယ်တိုင် ကြုံရတယ်လို့ တွေးကြည့်ပါ။
-      [[mark:clue]] ဖိုင်အရွယ်နဲ့ ဒေတာသစ်ဟောင်း ဘယ်ဟာက အဆုံးအဖြတ်ပေးသလဲ။
+  - id: focus
+    chapter: မရှိတဲ့ key ကို ဖိုင်တိုင်းထိ သွားရှာရမလား
+    narration: LSM မှာ key ဘယ်ဖိုင်ထဲ ရှိသလဲ ချက်ချင်း မသိဘူး။ အဖြေ မရှိတဲ့ lookup တစ်ခုက စရိတ် ဘာကြောင့် ပိုများနိုင်လဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 78-79
+      - title: Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 78–79
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 78 · memtable
-    narration: |-
-      ဒါဆို key တစ်ခု ရှာတဲ့အချိန် နောက်ဆုံးရေးထားတာ ဘယ်မှာရှိနိုင်မလဲ။ အရင်ဆုံး memory ထဲက memtable ကို ကြည့်ပြီး မတွေ့မှ အသစ်ဆုံးဖိုင်ဆီ ဆင်းပါတယ်။ Memtable ကို ဖိုင်ထဲ မချရသေးခင် စက်ပျက်သွားရင်တော့ သီးသန့် append လုပ်ထားတဲ့ log ကို ပြန်မောင်းပြီး memory ထဲ ပြန်ဆောက်လို့ရပါတယ်။
+    narration: ဒါဆို key တစ်ခု ရှာတဲ့အချိန် နောက်ဆုံးရေးထားတာ ဘယ်မှာရှိနိုင်မလဲ။ အရင်ဆုံး memory ထဲက memtable ကို ကြည့်ပြီး မတွေ့မှ အသစ်ဆုံးဖိုင်ဆီ ဆင်းပါတယ်။ Memtable ကို ဖိုင်ထဲ မချရသေးခင် စက်ပျက်သွားရင်တော့ သီးသန့် append လုပ်ထားတဲ့ log ကို ပြန်မောင်းပြီး memory ထဲ ပြန်ဆောက်လို့ရပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 3 · p. 78 · memtable
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -342,8 +165,7 @@ scenes:
         y: 0.125
   - id: read-2
     chapter: p. 79 · Bloom filters
-    narration: |-
-      အစက key မရှိရင် ဖိုင်တိုင်း လိုက်စစ်ရနိုင်တယ်ဆိုတာကို ဒီမှာ Bloom filter နဲ့ သက်သာစေပါတယ်။ Filter က ဒီဖိုင်ထဲမှာ မပါဘူးလို့ ဖြေလိုက်ရင် အဲဒီဖိုင်ကို မဖတ်တော့ဘူး။ ပါနိုင်တယ်လို့ ဖြေတာကတော့ အတည်ပြုချက် မဟုတ်သေးလို့ file ထဲမှာ ကိုယ်တိုင် ထပ်စစ်ရမှာပါ။
+    narration: အစက key မရှိရင် ဖိုင်တိုင်း လိုက်စစ်ရနိုင်တယ်ဆိုတာကို ဒီမှာ Bloom filter နဲ့ သက်သာစေပါတယ်။ Filter က ဒီဖိုင်ထဲမှာ မပါဘူးလို့ ဖြေလိုက်ရင် အဲဒီဖိုင်ကို မဖတ်တော့ဘူး။ ပါနိုင်တယ်လို့ ဖြေတာကတော့ အတည်ပြုချက် မဟုတ်သေးလို့ file ထဲမှာ ကိုယ်တိုင် ထပ်စစ်ရမှာပါ။
     sources:
       - title: DDIA · 2017 · Ch. 3 · p. 79 · Bloom filters
         url: https://dataintensive.net/
@@ -357,8 +179,7 @@ scenes:
         y: 0.602
   - id: read-3
     chapter: p. 79 · leveled compaction
-    narration: |-
-      ဒီစာပိုဒ်က ဖိုင်ပြန်ပေါင်းတဲ့အခါ ဖိုင်အရွယ်တူတာတွေ အရင်စုတဲ့နည်းနဲ့ key range အလိုက် level ခွဲတဲ့နည်းကို နှိုင်းထားပါတယ်။ ဖိုင်လျော့သွားရင် ဖတ်ဖို့ ပိုလွယ်ပေမဲ့ အဲဒီရလဒ်ရဖို့ background မှာ ဘယ်လောက် ပြန်ရေးထားရလဲဆိုတာပါ စရိတ်ထဲ ထည့်တွက်မှ ကိုယ့်အလုပ်အတွက် နည်းမှန် ရွေးနိုင်မယ်။
+    narration: ဒီစာပိုဒ်က ဖိုင်ပြန်ပေါင်းတဲ့အခါ ဖိုင်အရွယ်တူတာတွေ အရင်စုတဲ့နည်းနဲ့ key range အလိုက် level ခွဲတဲ့နည်းကို နှိုင်းထားပါတယ်။ ဖိုင်လျော့သွားရင် ဖတ်ဖို့ ပိုလွယ်ပေမဲ့ အဲဒီရလဒ်ရဖို့ background မှာ ဘယ်လောက် ပြန်ရေးထားရလဲဆိုတာပါ စရိတ်ထဲ ထည့်တွက်မှ ကိုယ့်အလုပ်အတွက် နည်းမှန် ရွေးနိုင်မယ်။
     sources:
       - title: DDIA · 2017 · Ch. 3 · p. 79 · leveled compaction
         url: https://dataintensive.net/
@@ -370,196 +191,75 @@ scenes:
         page: 2
         zoom: 1.72
         y: 0.625
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
     narration: |-
-      စာအုပ်ထဲက ပုံစံကို အစက ဥပမာဆီ ပြန်ယူလာကြမယ်။ ရေးတာကို ပြန်ဆယ်ဖို့ မှတ်တမ်းနဲ့ ကာပြီး memoryထဲက စီထားတဲ့ သစ်ပင်မှာ ထည့်မယ်။ ဒီအစုက memtable ပါ။ အေကို ကိုးလို့ တွေ့ရင် ရပ်မယ်။
-      [[mark:next]] အရွယ်ပြည့်ရင် စီပြီးသားဖိုင်အဖြစ် ချရေးမယ်။ ဒီအချိန် အရေးသစ်ကို နောက်အစုမှာ လက်ခံမယ်။ ဖိုင်အသစ် ခိုင်မာမှ သက်ဆိုင်တဲ့ ပြန်ဆယ်မှတ်တမ်းကို ရှင်းနိုင်မယ်။
-      [[mark:last]] နောက်ကွယ်မှာ စီထားတဲ့အပိုင်းတွေ ပေါင်းပြီး ဖိုင်အရေအတွက် လျှော့ထားတယ်။ ဒီယူဆချက်တွေ ပေါင်းထားတာ LSM tree ပါ။
+      အသစ်ဝင်တဲ့ write တွေက memory ထဲက memtable မှာ ရှိနိုင်လို့ အဲဒီက စရှာပါတယ်။ ပြန်ဖွင့်တဲ့အခါ log နဲ့ ပြန်တည်ဆောက်နိုင်တယ်။
+      [[mark:board-1]] Memory ထဲ မတွေ့ရင် SSTable တွေကို အသစ်ဆုံးကနေ စရှာပါတယ်။ အဟောင်းထက် လက်ရှိတန်ဖိုးကို အရင်တွေ့ဖို့ပါ။
+      [[mark:board-2]] Bloom filter က ဖိုင်တစ်ခုမှာ လုံးဝ မပါနိုင်ဘူးလို့ ပြောနိုင်ရင် အဲဒီဖိုင်ကို မဖတ်ဘဲ ကျော်ပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 78-79
+      - title: Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 78–79
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
     narration: |-
-      ဒီအဆင့်တွေကို ပြန်ဆက်ကြည့်လိုက်တော့ က ကို ရွေးရတဲ့ အကြောင်း ပေါ်လာတယ်။ ရေးတာ အသစ်ဆုံးကို အရင်ကြည့်ရမယ်။ အဟောင်းမှာလည်း အဖြေရှိနိုင်တာကြောင့် အရင်တွေ့တာ ယူမယ်ဆိုရင် အစဉ်က အရေးကြီးတယ်။
-      [[mark:notes]] မရှိတဲ့ သော့ကို ရှာရင် ဖိုင်အားလုံး ဖတ်ရနိုင်တယ်။ Bloom filter က မပါဘူးဆိုရင် အဲဒီဖိုင်ကို ကျော်နိုင်တယ်။ ပါနိုင်တယ်ဆိုရင်တော့ ပြန်စစ်ရမယ်။ နေရာချွေတာဖို့ သော့တွေ အမှတ်နေရာ မျှသုံးလို့ မှားပြီး ရှိနိုင်တယ်လို့ ပြတတ်တယ်။ အရွယ်တူဖိုင်တွေကို အဆင့်ဆင့်ပေါင်းတဲ့နည်းနဲ့ သော့အပိုင်းခွဲပြီး အလွှာအလိုက် ရွှေ့တဲ့နည်းမှာ ယာယီနေရာနဲ့ ပြန်ရေးရတဲ့ပမာဏ ကွာတယ်။
+      Bloom filter က key ပါနိုင်တယ်လို့ ဖြေရင် database က အဖြေတွေ့ပြီလို့ ပြောလို့ရမလား။
+      [[mark:answer]] မရသေးပါဘူး။ မပါနိုင်ဘူးဆိုတဲ့အဖြေနဲ့ skip လုပ်လို့ရပေမဲ့ ပါနိုင်တယ်ဆိုရင် SSTable ထဲမှာ ဆက်ရှာရပါမယ်။
+
+      အသစ်ဆုံးကို အရင်ရှာပြီး အဖြေမရှိကြောင်း သေချာတဲ့ဖိုင်တွေကို ကျော်ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 78-79
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: |-
-      ခုနက ပုံနဲ့ ဒီ code ကို ဆက်ကြည့်ပါ။ စာရင်းကို အသစ်ဆုံးက အရင်စထားတယ်။ ပထမဆုံးတွေ့ချိန်မှာ ရပ်ပြီး လုံးဝမတွေ့ဘဲ ကုန်သွားမှသာ အောက်ဆုံးက အဖြေထုတ်မယ်။
-      [[mark:select]] A ကို ရှာမယ်ဆိုရင် segment အသစ်ဆုံးကနေ စစစ်ပါတယ်။ A ကို အစမှာတင်တွေ့ရင် အဟောင်းတွေကို ဆက်ဖတ်ဖို့ လိုမလား။
-      [[mark:run]] တစ်ခါ Run ပြီး ထွက်လာတဲ့အဖြေနဲ့ တိုက်ကြည့်မယ်။
-      [[mark:baseline]] ပထမ တစ်နေရာမှာပဲ ကိုးကို တွေ့တာနဲ့ ရပ်လိုက်ပါတယ်။ အဟောင်းထဲက A တန်ဖိုးကြောင့် အဖြေ ပြန်မပြောင်းသွားဘူး။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 78-79
+      - title: Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 78–79
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: key = "A"
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: 1 9
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: 1 9
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: |-
-      Z ကို ရှာကြည့်ရင် အဲဒီလို စောစော ရပ်လို့ရသေးလား။
-      [[mark:change]] အဖြေကို မကြည့်သေးဘဲ ဒီတစ်ချက် ပြောင်းပြီး စမ်းကြည့်ပါ။
-      [[mark:insert]] အရင်စာကြောင်းကိုပါ ထားခဲ့တော့ နှစ်ခုကို ယှဉ်လို့ရပါတယ်။
-      [[mark:rerun]] ကဲ၊ ရလဒ်ကို ပြန်ကြည့်ပါမယ်။
-      [[mark:compare]] ဒီ toy model မှာ အပိုင်းသုံးခု စစ်ပြီးမှ absent ရတယ်။ တကယ့် LSM မှာ ကျော်လို့ရတဲ့ ဖိုင်တွေကို ကြိုဖယ်ပေးတဲ့ filter ရှိရင် ဒီအပိုင်းမှာ အကျိုးရှိတာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 78-79
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: key = "A"
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "layers = [{\"A\":9}, {\"B\":4}, {\"A\":5}]\n"
-        text: 'key = "Z"  # '
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: 3 absent
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: 3 absent
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: |-
-      စစ်ထုတ်ကိရိယာက ပါနိုင်တယ်လို့ ပြပြီး ဖိုင်ထဲမှာ မရှိရင် ပျက်နေတာလား။
-      [[mark:pause]] ခုနက ဆွဲခဲ့တဲ့ပုံကို သုံးပြီး ကိုယ့်ဘာသာ တစ်ခါ ဖြေကြည့်ပါ။
-      [[mark:solution]] ပုံမှန်ဖြစ်နိုင်တယ်။ မှားပြီး ပါနိုင်တယ်လို့ ပြတာက အဖတ်ပိုကုန်မယ်။ တကယ်ပါလျက်နဲ့ မပါဘူးလို့ ပြမှ အဖြေမှားမယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 78-79
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: |-
-      အသစ်ဆုံးတန်ဖိုး ရဖို့ အသစ်ဆုံးအလွှာကနေ စရှာတာပါ။ Key မရှိတဲ့အခါ ဖတ်ရမယ့်ဖိုင်တွေကို ကြိုသိပြီး ကျော်နိုင်ရင် ဖတ်စရိတ် သက်သာပါတယ်။ နောက်တစ်နည်းဖြစ်တဲ့ B-tree မှာတော့ ဘယ်လမ်းက ဆင်းမလဲဆိုတာ parent page တွေက ပြောပေးပါလိမ့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 78-79
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

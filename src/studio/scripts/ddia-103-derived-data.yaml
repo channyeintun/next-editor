@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-103-derived-data
-  title: DDIA 103 · အရောင်းစာရင်း ပျောက်သွားရင်
+  title: DDIA 103 · Cache ထဲက အချက်တွေ ပျောက်သွားရင် ဘယ်က ပြန်ယူမလဲ။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,244 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        receipts = [800, 900]
-        today = 1000
-        print("rebuild", sum(receipts))
-        print("reprice", len(receipts) * today)
+        # Martin Kleppmann · First edition (2017) · Chapter 10 · pp. 385–390
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: အရောင်းစာရင်း ပျောက်သွားရင်
+    - id: focus
+      name: Cache ထဲက အချက်တွေ ပျောက်သွားရင် ဘယ်က ပြန်ယူမလဲ။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 10　·　103</span><b>Derived data</b></header><article data-fit>အရောင်းစာရင်း ပျောက်သွားရင်</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="24" y="138" width="164" height="76" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:0.45s" text-anchor="middle" x="106" y="184" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">SALES</text><rect class="node" x="315" y="84" width="174" height="71" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.66s" d="M192 174H248V119H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.46s" text-anchor="middle" x="402" y="128" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">RECEIPT</text><rect class="node" x="315" y="189" width="174" height="71" rx="12" style="--at:0.36s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.02s" d="M192 174H248V224H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.82s" text-anchor="middle" x="402" y="233" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">REPORT</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 385-390</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>10  /  103</strong></header>
+         <section><h1>Cache ထဲက အချက်တွေ ပျောက်သွားရင် ဘယ်က ပြန်ယူမလဲ။</h1><div class="topics"><article style="--delay:0s"><b>System of record</b></article><article style="--delay:0.21s"><b>Cache</b></article><article style="--delay:0.42s"><b>Derived data</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 10 · pp. 385–390</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 10　·　103</span><b>Derived data</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">လက်ဖက်ရည်ဆိုင်ရဲ့ မနေ့က ဘောင်ချာတွေ အကုန်ရှိတယ်။ တစ်နေ့လုံး ရောင်းရငွေ စုစုပေါင်းကို သိမ်းထားတဲ့ဖိုင် ပျက်သွားပြီ။ မနေ့က ဈေးနှုန်းကို ဒီနေ့ ပြောင်းထားရင် ဘာကို သုံးပြီး ပြန်တွက်မလဲ။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">ဘောင်ချာပေါ်က တန်ဖိုး</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">ဒီနေ့ ပေါက်ဈေး</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 385-390</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 10　·　103</span><b>Derived data</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">ဆိုင်က ဘောင်ချာတွေ ဖျက်ပြီး နေ့စဉ်စုစုပေါင်းပဲ ချန်ထားရင် ဘယ်အချိန်မှာ အရောင်းသွက်သလဲ ပြန်ရှာနိုင်လား။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 385-390</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 10　·　103</span><b>Derived data</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">အနှစ်ချုပ်ကို ပြန်တွက်ဖို့ မူရင်းမှာ လိုတဲ့အချက် စုံရပါမယ်။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Sale 1</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">800</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Sale 2</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">900</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Day closed</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">1700</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 385-390</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Derived data</strong></header>
+         <section><h1>Database တစ်မျိုးရဲ့ နာမည်ကို သိရုံနဲ့ မူရင်းလား၊ ဆင့်ပွားထားတာလား ခွဲပြောလို့ရမလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 10 · pp. 385–390</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Sale 1
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: System of record
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: "800"
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Cache
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Sale 2
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Derived data
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: "900"
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Day closed
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: "1700"
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -263,66 +123,36 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          rebuild 1700
-          reprice 2000
-      rerun:
-        status: success
-        output: |
-          rebuild 1700
-          reprice 2400
+    results: {}
 scenes:
-  - id: predict
-    chapter: အရောင်းစာရင်း ပျောက်သွားရင်
-    narration: မနေ့က ကိုယ့်လက်ဖက်ရည်ဆိုင်မှာ ဘယ်လောက်ရောင်းရလဲလို့ ပြန်ကြည့်လိုက်တော့၊ တစ်နေ့တာ အရောင်းစာရင်းဖိုင်က ပျက်နေပါပြီ။ ကံကောင်းတာက ဘောင်ချာတွေတော့ အစုံရှိသေးတယ်။ [[mark:choice]] ဒီမနက်မှ လက်ဖက်ရည်ဈေး တက်ထားတယ်ဆိုရင် မနေ့က ဝင်ငွေကို ဘယ်ဈေးနဲ့ ပြန်တွက်ကြမလဲ။ [[mark:think]] ဆိုင်ရှင်ကို ပြရမယ့် ငွေပမာဏလေးကို အရင် စဉ်းစားကြည့်ပါဦး။ [[mark:clue]] ဈေးနှုန်းအသစ် ဘယ်လောက်ပဲဖြစ်ဖြစ်၊ မနေ့က ဝယ်သွားတဲ့သူ တကယ်ပေးခဲ့တဲ့ငွေက ဘယ်မှာ ပေါ်နေသလဲဆိုတာပါ။
+  - id: focus
+    chapter: Cache ထဲက အချက်တွေ ပျောက်သွားရင် ဘယ်က ပြန်ယူမလဲ။
+    narration: စာအုပ်ရဲ့ တတိယပိုင်းမှာ database တစ်ခုတည်းနဲ့ မလုံလောက်တော့တဲ့ အခြေအနေကနေ စထားပါတယ်။ အချက်တစ်ခုတည်းကို နေရာအမျိုးမျိုးမှာ တွေ့နေရင် ဘယ်ဟာကို အတည်ယူကြမလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 385-390
+      - title: Martin Kleppmann · First edition (2017) · Chapter 10 · pp. 385–390
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 385 · Derived Data
-    narration: စာအုပ်ရဲ့ တတိယပိုင်း အဖွင့်မှာလည်း အခုလို ပြန်တွက်ထားတဲ့ စာရင်းမျိုးကိုပဲ ပြောထားပါတယ်။ ရှာလို့လွယ်အောင် လုပ်ထားတဲ့ index ရယ်၊ အမြန်ပြန်ဖတ်ဖို့ သိမ်းထားတဲ့ cache ရယ်၊ အရောင်းအဝယ်ကို လေ့လာဖို့ ထုတ်ထားတဲ့ စာရင်းရယ်၊ မူရင်းကို တစ်ချက် ပြင်လိုက်ရင် အဲဒီနေရာတွေအထိ ဘယ်လို လိုက်ပြင်ပေးကြမလဲပေါ့။
+    narration: တတိယပိုင်း အဖွင့်မှာ index၊ cache နဲ့ analytics စနစ်တွေကို အတူပြထားပါတယ်။ အချက်တစ်ခုတည်းကို သုံးပုံအမျိုးမျိုးအတွက် ပြင်ဆင်ထားတဲ့အခါ အားလုံးကို ဘယ်လို ချိတ်ဆက်မလဲဆိုတာ ဆက်ကြည့်ကြမှာပါ။
     sources:
       - title: DDIA · 2017 · Ch. 10 · p. 385 · Derived Data
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -335,7 +165,7 @@ scenes:
         y: 0
   - id: read-2
     chapter: p. 386 · Systems of record
-    narration: ဒီမှာ အပေါ်က system of record နဲ့ အောက်က derived data ကို ဘောင်ချာနဲ့ အရောင်းစာရင်းလို တွဲမြင်ကြည့်ပါ။ နှစ်ခု မကိုက်ရင် ဘောင်ချာကို အတည်ယူပြီး စာရင်းပြန်ချုပ်လို့ ရတယ်။ အနှစ်ချုပ်ထဲက ငွေပမာဏလေး တစ်ခုတည်းနဲ့တော့ ဘောင်ချာ တစ်စောင်ချင်းစီကို ပြန်ထုတ်လို့ မရတော့ဘူးလေ။
+    narration: အပေါ်က system of record နဲ့ အောက်က derived data ကို cache ဥပမာနဲ့ ယှဉ်ကြည့်ရအောင်။ Cache ထဲမှာ မတွေ့ရင် မူရင်း database ကနေ ပြန်ယူလို့ရတယ်။ ပြောင်းပြန်အနေနဲ့ cache တစ်ခုတည်းကနေ မူရင်းကို အကုန်ပြန်ရမယ်လို့တော့ မပြောနိုင်ဘူးလေ။
     sources:
       - title: DDIA · 2017 · Ch. 10 · p. 386 · Systems of record
         url: https://dataintensive.net/
@@ -349,7 +179,7 @@ scenes:
         y: 0
   - id: read-3
     chapter: p. 387 · Overview of Chapters
-    narration: အဲဒီစာရင်းကို ဘယ်အချိန်မှာ ချုပ်မလဲဆိုတာကနေ ဒီမှာပြထားတဲ့ အခန်းသုံးခန်းကို ဆက်သွားကြမှာပါ။ ပထမ ဆိုင်ပိတ်မှ တစ်ခါတည်း တွက်မယ်၊ ပြီးရင် ရောင်းလိုက်တိုင်း လိုက်ပေါင်းကြည့်မယ်၊ နောက်ဆုံးမှာတော့ အဲဒီ နှစ်နည်းလုံး သုံးထားတဲ့ စနစ်တွေကို ဘယ်လို ချိတ်ဆက်မလဲ လေ့လာကြပါမယ်။
+    narration: ဒီနေရာမှာ အခန်းသုံးခန်း ဘယ်လို ဆက်ထားသလဲ မြင်ရပါတယ်။ အခန်းဆယ်မှာ MapReduce နဲ့ အစုလိုက် တွက်ကြည့်မယ်၊ ဆယ့်တစ်မှာ အလားတူအလုပ်တွေကို အချိန်တိုအတွင်း ပြီးအောင် stream နဲ့ လုပ်ကြည့်ပြီး ဆယ့်နှစ်မှာတော့ အဲဒီနည်းတွေကို စနစ်တစ်ခုထဲ ဘယ်လိုပေါင်းမလဲ လေ့လာကြပါမယ်။
     sources:
       - title: DDIA · 2017 · Ch. 10 · p. 387 · Overview of Chapters
         url: https://dataintensive.net/
@@ -377,7 +207,7 @@ scenes:
         y: 0.5
   - id: read-5
     chapter: p. 389 · Services
-    narration: အရင်ဆုံး စာမျက်နှာအောက်ခြေက Services ဆိုတဲ့အပိုဒ်ကို ကြည့်ရအောင်။ ကိုယ်က ဖုန်းမှာ စာမျက်နှာတစ်ခု ဖွင့်ပြီး စောင့်နေတယ်ဆိုပါစို့။ ဒီဝန်ဆောင်မှုက တစ်နေ့လုံး ဘယ်လောက် အလုပ်ပြီးသလဲဆိုတာထက် ကိုယ်နှိပ်လိုက်တဲ့အချိန်ကနေ စာပေါ်လာတဲ့အထိ ဘယ်လောက်ကြာသလဲဆိုတာ ပိုအရေးကြီးတယ်လေ။
+    narration: အောက်ခြေက Services မှာ browser က စာမျက်နှာတစ်ခု တောင်းလိုက်တဲ့အခါ အဖြေကို စောင့်နေရတယ်နော်။ ဒါကြောင့် တုံ့ပြန်ဖို့ ဘယ်လောက်ကြာသလဲ၊ လိုတဲ့အချိန်တိုင်း သုံးလို့ရသလားဆိုတာ အရေးကြီးပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 10 · p. 389 · Services
         url: https://dataintensive.net/
@@ -391,7 +221,7 @@ scenes:
         y: 1
   - id: read-6
     chapter: p. 390 · Batch processing systems
-    narration: အပေါ်က ညတိုင်း လုပ်ပေးရတဲ့ batch အလုပ်မှာကျတော့ ဖတ်စရာစာရင်းက သတ်မှတ်ပြီးသားမို့ တစ်နာရီမှာ ဘယ်လောက်ပြီးသလဲ တိုင်းလို့ရပါတယ်။ အောက်က stream ကတော့ ညအထိ မစောင့်ချင်တဲ့အခါ အရောင်းတစ်ခု ဝင်လာတာနဲ့ လိုက်တွက်ပေးတာပါ။ ကဲ၊ ဆိုင်က ဥပမာနဲ့ သုံးမျိုးလုံး ယှဉ်ကြည့်ရအောင်။
+    narration: အပေါ်က batch အလုပ်မှာ အဝင်အစုကို သတ်မှတ်ထားတော့ တစ်ချိန်အတွင်း ဘယ်လောက်ပြီးသလဲ တိုင်းကြပါတယ်။ အောက်က stream မှာတော့ အဝင်က ဆက်လာနေပြီး အသစ်ရောက်တိုင်း သိပ်မကြာခင် တွက်ပေးတာပါ။
     sources:
       - title: DDIA · 2017 · Ch. 10 · p. 390 · Batch processing systems
         url: https://dataintensive.net/
@@ -403,188 +233,75 @@ scenes:
         page: 6
         zoom: 1.68
         y: 0
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: ပထမဧည့်သည်က ရှစ်ရာ ပေးလိုက်တော့ ဘောင်ချာပေါ်မှာ ရှစ်ရာလို့ မှတ်လိုက်တယ်။ ငွေချေနေတဲ့သူက အဖြေစောင့်နေတာမို့ အခုလို service မျိုးဆိုရင် လိုတဲ့အချိန်တိုင်း သုံးလို့ရဖို့နဲ့ ချက်ချင်း တုံ့ပြန်ပေးဖို့ လိုပါတယ်။ [[mark:next]] နောက်တစ်ယောက်က ကိုးရာ ပေးတယ်။ ဆိုင်ရှင်က သူ့ဖုန်းပေါ်မှာ ရောင်းရသမျှ တစ်ခါတည်း ပေါင်းပြီးသား မြင်ချင်ရင်တော့ ဒီကိုးရာ ဝင်လာတာနဲ့ လိုက်ပေါင်းပေးမယ့် stream ကို သုံးလို့ရတယ်။ [[mark:last]] ဆိုင်ပိတ်သွားမှ အဲဒီနေ့က ဘောင်ချာတွေ အားလုံးစုပြီး တစ်ထောင့်ခုနစ်ရာလို့ စာရင်းချုပ်တာကတော့ batch ပါ။ အဲဒီမှာမှ တစ်နာရီကို ဘောင်ချာ ဘယ်နှစောင် တွက်ပြီးသလဲဆိုတာ တိုင်းကြည့်မှာပေါ့။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      စာရင်းနှစ်ခု ကွဲနေပြီဆိုရင် အမှန်လို့ အတည်ယူမယ့်ဘက်ကို အရင် ရွေးထားရပါတယ်။
+      [[mark:board-1]] မေးလိုက်တဲ့အချက်က cache ထဲမှာ မရှိရင် အောက်က database ဆီ ပြန်သွားဖတ်လို့ ရတယ်နော်။
+      [[mark:board-2]] အဲဒီလို မူရင်းကနေ ပြန်ထုတ်လို့ရတဲ့အထဲမှာ index နဲ့ ကြိုတွက်ထားတဲ့ အဖြေတွေလည်း ပါပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 385-390
+      - title: Martin Kleppmann · First edition (2017) · Chapter 10 · pp. 385–390
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: ဒါကြောင့် အစက ရွေးစရာနှစ်ခုမှာ ဘောင်ချာပေါ်က တန်ဖိုးဆိုတဲ့ ပထမအဖြေကို ယူရပါမယ်။ ငွေချေတုန်းက ဈေးကို အဲဒီမှာပဲ မှတ်ထားတာမို့ ဒီအရောင်းအတွက် ဘောင်ချာက system of record ဖြစ်သွားတာပါ။ [[mark:notes]] အဲဒီကနေ ပြန်ထုတ်လို့ရတဲ့ အရောင်းအနှစ်ချုပ်၊ index နဲ့ cache တို့ကိုတော့ derived data လို့ ခေါ်ပါတယ်။ တစ်ခါတွက်ပြီး သိမ်းထားတဲ့အတွက် နေရာတော့ ပိုကုန်မယ်၊ ဆိုင်ရှင် မေးလိုက်တိုင်း ဘောင်ချာအကုန် ပြန်မဖတ်ရတော့ဘူးပေါ့။ ဒီတော့ ကိုယ်သုံးတဲ့ database နာမည်ထက် ဘယ်အချက်ကနေ ဘာကို ပြန်တွက်နိုင်သလဲဆိုတာက အဓိကပါ။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      Database တစ်မျိုးရဲ့ နာမည်ကို သိရုံနဲ့ မူရင်းလား၊ ဆင့်ပွားထားတာလား ခွဲပြောလို့ရမလား။
+      [[mark:answer]] မရပါဘူး။ အဲဒီ application မှာ ဘယ်အချက်ကို အတည်ယူပြီး ဘာကို ပြန်တွက်ထားသလဲ သိဖို့ လိုပါတယ်။
+
+      Cache ကို ပြန်ဖြည့်နိုင်တာဟာ အောက်မှာ အတည်ယူရမယ့် မူရင်း ရှိနေလို့ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 385-390
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ကဲ၊ Python ထဲမှာ ဘောင်ချာတစ်စောင်ကို လက်ဖက်ရည်တစ်ခွက်စီလို့ ယူထားပါတယ်။ အပေါ်တစ်ကြောင်းက ဘောင်ချာပေါ်မှာပါတဲ့ ငွေကို ပေါင်းမယ်၊ အောက်တစ်ကြောင်းကတော့ ခွက်ရေနဲ့ ဒီနေ့ဈေးကို မြှောက်မယ်။ [[mark:select]] ဒီနေ့ဈေးက တစ်ထောင်ဆိုတော့ အောက်တစ်ကြောင်းမှာ ဘယ်လောက် ရမလဲ။ [[mark:run]] Run နှိပ်ပြီး နှစ်ကြောင်းလုံးကို ကြည့်ရအောင်။ [[mark:baseline]] တွေ့လား၊ ဒီနေ့ဈေးနဲ့ ပြန်တွက်ရင် နှစ်ထောင် ရပေမဲ့ ဘောင်ချာနှစ်စောင်မှာတော့ တစ်ထောင့်ခုနစ်ရာပဲ ရှိပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 385-390
+      - title: Martin Kleppmann · First edition (2017) · Chapter 10 · pp. 385–390
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: "1000"
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: rebuild 1700
-      - id: check-run-1
-        type: expect.output
-        at:
-          afterAction: run
-        contains: reprice 2000
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: reprice 2000
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: ဒီတစ်ခါ ဒီနေ့ဈေးကို တစ်ထောင့်နှစ်ရာလို့ ပြောင်းလိုက်မယ်ဆိုရင် ဘယ်စာကြောင်းက အရင်အတိုင်း ကျန်နေမလဲ။ [[mark:change]] ခဏရပ်ပြီး ဒီတန်ဖိုးတစ်ခုတည်းကို ကိုယ်တိုင် ပြင်ကြည့်ပါဦး။ [[mark:insert]] ဒီမှာလည်း အသစ်ကို ရှေ့မှာ ထည့်လိုက်ပြီး အရင်တစ်ထောင်ကိုတော့ comment အဖြစ် ချန်ခဲ့ပါမယ်။ [[mark:rerun]] နောက်တစ်ကြိမ် Run နှိပ်လိုက်တော့၊ [[mark:compare]] ဒီနေ့ဈေးနဲ့ မြှောက်ထားတဲ့ အောက်တစ်ကြောင်းက နှစ်ထောင်ကနေ နှစ်ထောင့်လေးရာ ဖြစ်သွားပါတယ်။ မနေ့က တကယ်ရခဲ့တဲ့ တစ်ထောင့်ခုနစ်ရာကတော့ ဒီနေ့ ဈေးဘယ်လောက် တက်တက် ပြောင်းသွားစရာ မရှိပါဘူး။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 385-390
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: "1000"
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "receipts = [800, 900]\ntoday = "
-        text: "1200  # "
-        cadence: fast-explainer
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: rebuild 1700
-      - id: check-rerun-1
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: reprice 2400
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: reprice 2400
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: ဒါဆို ဆိုင်ရှင်က နောက်တစ်လကျရင် ဘယ်အချိန်မှာ အရောင်းသွက်ဆုံးလဲ သိချင်လာတယ်ဆိုပါစို့။ ဘောင်ချာတွေ ဖျက်ပြီး တစ်နေ့တာ စုစုပေါင်းပဲ သိမ်းထားရင် ဖြေလို့ရဦးမလား။ [[mark:pause]] မနက်နဲ့ ညနေ ခွဲကြည့်ဖို့ ဘယ်အချက် လိုသေးလဲ စဉ်းစားကြည့်ပါ။ [[mark:solution]] မနက်တည်းက အကုန်ရောင်းရတာနဲ့ ညနေမှ အကုန်ရောင်းရတာ နှစ်ခုလုံး တစ်ထောင့်ခုနစ်ရာ ဖြစ်နိုင်တယ်လေ။ ဒါကြောင့် ရောင်းချိန်ပါ မှတ်ထားတဲ့ မူရင်းဘောင်ချာတွေ လိုလာတာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 385-390
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: အရောင်းစာရင်းကို ပြန်ချုပ်နိုင်တာဟာ ဘောင်ချာထဲမှာ တကယ်ရခဲ့တဲ့ငွေ ပါနေသေးလို့ပါ။ နောက်တစ်ခါ ဘာကို ပြန်တွက်ချင်သလဲဆိုတာနဲ့ တွဲပြီး မူရင်းမှာ ဘာတွေ ချန်ထားဖို့ လိုသလဲ ဆုံးဖြတ်ရပါမယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 385-390
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

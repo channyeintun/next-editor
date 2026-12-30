@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-013-declarative-query
-  title: DDIA 013 · အခြေအနေ ပျက်သွားရင် အရောင်ကျန်မလား
+  title: DDIA 013 · Query က အဖြေပဲ သတ်မှတ်ရင် ဘာကွာလဲ
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,246 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        red = False
-        history = [0, 3]
-        for qty in history:
-            if qty == 0:
-                red = True
-        print(red, history[-1] == 0)
+        # Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 42–46
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: အခြေအနေ ပျက်သွားရင် အရောင်ကျန်မလား
+    - id: focus
+      name: Query က အဖြေပဲ သတ်မှတ်ရင် ဘာကွာလဲ
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 02　·　013</span><b>Declarative queries</b></header><article data-fit>အခြေအနေ ပျက်သွားရင် အရောင်ကျန်မလား</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="24" y="138" width="164" height="76" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:0.45s" text-anchor="middle" x="106" y="184" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">QTY</text><rect class="node" x="315" y="84" width="174" height="71" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.66s" d="M192 174H248V119H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.46s" text-anchor="middle" x="402" y="128" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">0</text><rect class="node" x="315" y="189" width="174" height="71" rx="12" style="--at:0.36s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.02s" d="M192 174H248V224H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.82s" text-anchor="middle" x="402" y="233" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">3</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 42-46</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>2  /  013</strong></header>
+         <section><h1>Query က အဖြေပဲ သတ်မှတ်ရင် ဘာကွာလဲ</h1><div class="topics"><article style="--delay:0s"><b>Imperative loop</b></article><article style="--delay:0.21s"><b>SQL condition</b></article><article style="--delay:0.42s"><b>CSS selected class</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 42–46</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 02　·　013</span><b>Declarative queries</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">လက်ကျန် သုညဆို စာအုပ်နာမည် အနီရောင်ပြမယ်။ လက်ကျန် ပြန်ဖြည့်တဲ့အခါ အရောင်ပျောက်ချင်တယ်။ သုညတွေ့တိုင်း အနီဆိုးတဲ့ ကုဒ်တစ်ကြောင်းနဲ့ လုံလောက်လား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">အခြေအနေ ပျက်ရင် ပြန်ဖယ်ရဦးမယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">အရင်အရောင် အလိုလိုပျောက်မယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 42-46</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 02　·　013</span><b>Declarative queries</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">အစဉ်နှစ်မျိုးလုံး မှန်အောင် ကုဒ်ထဲက စစ်ချက်ကို ဘယ်လိုပြင်မလဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 42-46</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 02　·　013</span><b>Declarative queries</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">စည်းကမ်းတစ်ခုကို အမှန်ကနေ အမှားပြောင်းတဲ့အချိန်မှာပါ စစ်ပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Stock 0</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Paint red</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Stock 3</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Still red</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="21" font-weight="700" fill="#a3c8ee">WHERE qty = 0</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Empty</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 42-46</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Declarative queries</strong></header>
+         <section><h1>ရွေးထားတဲ့ item က ငါးမန်းကနေ ဝေလငါး ဖြစ်သွားတဲ့အခါ ဘယ်နည်းမှာ အရောင်ဟောင်း ပြန်ဖြုတ်တဲ့ အဆင့် ရေးရမလဲ။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 42–46</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Stock 0
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Imperative loop
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Paint red
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: SQL condition
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Stock 3
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: CSS selected class
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Still red
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 528.75
-      width: 320
-      height: 42.5
-      strokeColor: "#1e1e1e"
-      text: WHERE qty = 0
-      fontSize: 34
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Empty
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -265,69 +123,36 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          True False
-      rerun:
-        status: success
-        output: |
-          True True
+    results: {}
 scenes:
-  - id: predict
-    chapter: အခြေအနေ ပျက်သွားရင် အရောင်ကျန်မလား
-    narration: |-
-      ဆိုင်ရဲ့ အရောင်းစာမျက်နှာမှာ လက်ကျန် မရှိတော့ရင် စာအုပ်နာမည်ကို အနီရောင် ပြထားမယ်။ ရှိမရှိ တစ်ချက် စစ်ပြီး အရောင်ပြောင်းဖို့ဆို သိပ်မခက်သလိုပဲနော်။
-      [[mark:choice]] လက်ကျန် ပြန်ဖြည့်တဲ့အခါ အရောင်ပျောက်ချင်တယ်။ သုညတွေ့တိုင်း အနီဆိုးတဲ့ ကုဒ်တစ်ကြောင်းနဲ့ လုံလောက်လား။
-      [[mark:think]] အခု options နှစ်ခုကို ကြည့်ရင်း တစ်ခုကို စမ်းရွေးလိုက်ပါ။ ခဏနေ အကြောင်းရင်းကို စစ်ကြမယ်။
-      [[mark:clue]] အနီကို တစ်ခါဆိုးပြီးသား စာအုပ်ကို နောက်တစ်ခါ ကျော်သွားရင် ဘာအရောင် ကျန်မလဲ။
+  - id: focus
+    chapter: Query က အဖြေပဲ သတ်မှတ်ရင် ဘာကွာလဲ
+    narration: ငါးမန်းကို ရွေးတဲ့ JavaScript loop နဲ့ SQL ကို စာရေးသူ ယှဉ်ထားပါတယ်။ အဖြေတူပေမဲ့ အဲဒီအဖြေထွက်ဖို့ ဘယ်လိုလုပ်မလဲဆိုတာ တစ်ဖက်က ကိုယ်တိုင် ရေးထားတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 42-46
+      - title: Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 42–46
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 42 · Query Languages for Data
-    narration: |-
-      ငါးမန်းတွေကို ရွေးပေးတဲ့ ဒီ code အစမှာ စာရင်းအလွတ်တစ်ခု လုပ်ထားတယ်။ ပြီးတော့ အကောင်တိုင်းကို စစ်ပြီး ကိုက်တဲ့အကောင်ကို အသစ်လုပ်ထားတဲ့ စာရင်းထဲ ထည့်တယ်။ လိုချင်တဲ့အဖြေ ဘာလဲဆိုတာနဲ့ အဲဒီအဖြေထွက်ဖို့ လုပ်ရမယ့် အစဉ်ကိုပါ ရေးပေးထားတာ တွေ့ရပါတယ်။
+    narration: ငါးမန်းတွေကို ရွေးပေးတဲ့ ဒီ code အစမှာ စာရင်းအလွတ်တစ်ခု လုပ်ထားတယ်။ ပြီးတော့ အကောင်တိုင်းကို စစ်ပြီး ကိုက်တဲ့အကောင်ကို အသစ်လုပ်ထားတဲ့ စာရင်းထဲ ထည့်တယ်။ လိုချင်တဲ့အဖြေ ဘာလဲဆိုတာနဲ့ အဲဒီအဖြေထွက်ဖို့ လုပ်ရမယ့် အစဉ်ကိုပါ ရေးပေးထားတာ တွေ့ရပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 42 · Query Languages for Data
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -340,8 +165,7 @@ scenes:
         y: 0.579
   - id: read-2
     chapter: p. 43 · SELECT
-    narration: |-
-      နောက်စာမျက်နှာက SQL မှာတော့ family က Sharks ဖြစ်ရမယ်ဆိုပြီး အဖြေရဲ့ အခြေအနေကို သတ်မှတ်ထားပါတယ်။ Table အစကနေ အကုန်ကြည့်မလား၊ index ကနေ ကိုက်တာကိုပဲ ရွေးမလားဆိုတာ database မှာ ဆုံးဖြတ်ခွင့် ကျန်သွားတယ်။ ဒါက အောက်မှာ အလုပ်ကို အပိုင်းလိုက် ခွဲပြီး လုပ်ချင်ရင်လည်း အဆင်ပြေပါတယ်။
+    narration: နောက်စာမျက်နှာက SQL မှာတော့ family က Sharks ဖြစ်ရမယ်ဆိုပြီး အဖြေရဲ့ အခြေအနေကို သတ်မှတ်ထားပါတယ်။ Table အစကနေ အကုန်ကြည့်မလား၊ index ကနေ ကိုက်တာကိုပဲ ရွေးမလားဆိုတာ database မှာ ဆုံးဖြတ်ခွင့် ကျန်သွားတယ်။ ဒါက အောက်မှာ အလုပ်ကို အပိုင်းလိုက် ခွဲပြီး လုပ်ချင်ရင်လည်း အဆင်ပြေပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 43 · SELECT
         url: https://dataintensive.net/
@@ -355,8 +179,7 @@ scenes:
         y: 0
   - id: read-3
     chapter: p. 44 · Declarative Queries on the Web
-    narration: |-
-      အဲဒီသဘောက web UI မှာလည်း တွေ့ရတယ်။ HTML ထဲမှာ Sharks ကို selected လို့ မှတ်ထားတော့ CSS က ကိုက်တဲ့ စာပိုဒ်ကို အရောင်ထည့်ပေးတယ်။ Selected အမှတ်ကို ဝေလငါးဆီ ရွှေ့လိုက်ရင် ငါးမန်းဆီက အရောင် ပျောက်သွားပြီး ဝေလငါးမှာ ပေါ်လာမယ်။ ကိုယ်က အရောင်ဟောင်း ပြန်ဖြုတ်ဖို့ function သီးခြား မခေါ်ရဘူးလေ။
+    narration: အဲဒီသဘောက web UI မှာလည်း တွေ့ရတယ်။ HTML ထဲမှာ Sharks ကို selected လို့ မှတ်ထားတော့ CSS က ကိုက်တဲ့ စာပိုဒ်ကို အရောင်ထည့်ပေးတယ်။ Selected အမှတ်ကို ဝေလငါးဆီ ရွှေ့လိုက်ရင် ငါးမန်းဆီက အရောင် ပျောက်သွားပြီး ဝေလငါးမှာ ပေါ်လာမယ်။ ကိုယ်က အရောင်ဟောင်း ပြန်ဖြုတ်ဖို့ function သီးခြား မခေါ်ရဘူးလေ။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 44 · Declarative Queries on the Web
         url: https://dataintensive.net/
@@ -370,8 +193,7 @@ scenes:
         y: 0
   - id: read-4
     chapter: p. 45 · liElements
-    narration: |-
-      JavaScript နဲ့ ရေးထားတဲ့ နောက်ဥပမာက အရောင်ထည့်ဖို့ element တွေကို လှည့်ရှာပေးပါတယ်။ ငါးမန်းကို ရွေးထားတုန်း တစ်ခါ ရေးခဲ့တဲ့ အရောင်ကို မရွေးတော့တဲ့အခါ ပြန်ဖြုတ်ဖို့ပါ ထည့်မထားရင် နှစ်နေရာလုံးမှာ အရောင်ကျန်နိုင်တယ်။ ဒီဖြစ်ရပ်ကို stock သုညဖြစ်ခဲ့တဲ့ UI လေးနဲ့ ဆက်စမ်းကြည့်မယ်။
+    narration: JavaScript နဲ့တော့ liElements ကို လှည့်ရှာပြီး အရောင်ကို ပြောင်းတယ်။ အရင်က selected ဖြစ်ခဲ့တဲ့ element က အခု မရွေးတော့ရင် အရောင်ဟောင်း ပြန်ဖြုတ်ဖို့ပါ ထည့်ရေးရမယ်။ CSS နဲ့ဆို လက်ရှိ selected class နဲ့ ကိုက်ရမယ်လို့ပဲ ပြောထားတာ တွေ့ရပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 45 · liElements
         url: https://dataintensive.net/
@@ -383,196 +205,75 @@ scenes:
         page: 4
         zoom: 1.72
         y: 0.161
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
     narration: |-
-      အခု ဥပမာကို အပိုင်းလိုက် ခွဲပြီး ကြည့်ပါ။ လက်ကျန်သုညကို လိုက်ရှာပြီး အမှတ်တပ်ထားတယ်။ ပထမအကြိမ် မှန်နေတော့ အမှားကို မမြင်ရသေးဘူး။
-      [[mark:next]] သုံးအုပ်ရောက်လာတော့ သုညနဲ့ မကိုက်တော့လို့ ဘာမှ ထပ်မလုပ်ဘူး။ အရင်က တပ်ခဲ့တဲ့ အမှတ် ကျန်နေတယ်။
-      [[mark:last]] လက်ရှိ အရေအတွက် သုညနဲ့ကိုက်သူတွေပဲ ရွေးပေးပါလို့ မေးရင် ဒီအုပ် မပါတော့ဘူး။ လိုတဲ့အဖြေပုံစံကိုပဲ ဖော်ပြတာ declarative နည်းပါ။
+      JavaScript က array ထဲက အကောင်တိုင်းကို အစဉ်လိုက် စစ်ပြီး family ကိုက်မှ အဖြေစာရင်းထဲ ထည့်တယ်။
+      [[mark:board-1]] SQL မှာ family က Sharks ဖြစ်ရမယ် ဆိုတဲ့ condition ကိုပဲ ပေးထားပါတယ်။ စကတည်းက အကုန်ဖတ်မလား၊ index သုံးမလား ရွေးလို့ရပါတယ်။
+      [[mark:board-2]] ဝက်ဘ်နမူနာမှာ class ပြောင်းလိုက်တာနဲ့ CSS က အရောင်ကို လက်ရှိရွေးထားတဲ့ item ဆီ ရွှေ့ပေးတယ်။ JavaScript နဲ့ တိုက်ရိုက် ဆိုးရင် အရောင်ဟောင်းကို ပြန်ဖြုတ်ပေးရမယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 42-46
+      - title: Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 42–46
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
     narration: |-
-      ဒီအဆင့်တွေကို ပြန်ဆက်ကြည့်လိုက်တော့ က ကို ရွေးရတဲ့ အကြောင်း ပေါ်လာတယ်။ အဟောင်းကို ပြန်မဖျက်ရင် အနီပဲကျန်မယ်။ ဘယ်အဆင့်မှာ ဘာပြင်မလဲ ရေးတဲ့ imperative နည်းမှာ အပြန်လမ်းကိုပါ ထည့်စဉ်းစားရတယ်။
-      [[mark:notes]] Relational algebra မှာ သတ်မှတ်ချက်နဲ့ ကိုက်တဲ့ row တွေကို ရွေးတာက selection ပါ။ အဲဒီထဲက ကိုယ်လိုတဲ့ column တွေကိုပဲ ဆွဲထုတ်တာကိုတော့ projection လို့ ခေါ်ပါတယ်။ SQL မှာ ဒီနှစ်ခု တွဲသုံးနိုင်တယ်။ ဝဘ်စာမျက်နှာမှာလည်း CSS က ကိုက်တဲ့အရာကို ရွေးတယ်။ XPath နဲ့ ရွေးပြီး XSL နဲ့ ပုံဖော်နိုင်တယ်။ အဆင့်အစဉ် မသတ်မှတ်ထားရင် စနစ်က အချို့အလုပ်ကို ခွဲပြီး ပြိုင်တူလုပ်နိုင်တယ်။
+      ရွေးထားတဲ့ item က ငါးမန်းကနေ ဝေလငါး ဖြစ်သွားတဲ့အခါ ဘယ်နည်းမှာ အရောင်ဟောင်း ပြန်ဖြုတ်တဲ့ အဆင့် ရေးရမလဲ။
+      [[mark:answer]] JavaScript က style ကို တိုက်ရိုက် ပြောင်းထားတဲ့နည်းမှာ ပြန်ဖြုတ်ဖို့ လိုပါတယ်။ CSS ဘက်မှာ ကိုက်ရမယ့် condition ပဲ ပေးထားလို့ browser က လက်ရှိ class နဲ့ ပြန်တွက်ပေးတယ်။
+
+      ရလဒ်အတွက် လိုအပ်တဲ့ စည်းကမ်းနဲ့ အဲဒီရလဒ်ရဖို့ လုပ်ရမယ့်အဆင့်တွေ ခွဲနိုင်ပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 42-46
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: |-
-      ဒီမှာ တကယ့် system ကို ချုံ့ပြီး code ထဲမှာ အပိုင်းနည်းနည်းပဲ ထည့်ထားတယ်။ လက်ကျန်ပြောင်းလဲမှုကို တစ်ကြိမ်စီ လိုက်ပြီး အနီဖြစ်မဖြစ် မှတ်တယ်။ နောက်ဆုံးလိုင်းက အဲဒီမှတ်ထားတာနဲ့ လက်ရှိအချက်ပေါ် မူတည်ပြီး အသစ်စစ်တာကို ယှဉ်ပြမယ်။
-      [[mark:select]] Stock က သုညဖြစ်ခဲ့ပြီး အခု သုံးခု ပြန်ရှိနေတယ်။ ရှေ့က loop က အနီရောင် ဖွင့်ပြီး ပြန်ပိတ်သလား၊ ဒုတိယ expression က ဘယ်တန်ဖိုးကိုပဲ ကြည့်သလဲ။
-      [[mark:run]] ဒီတန်ဖိုးတွေနဲ့ Run လိုက်ရအောင်။
-      [[mark:baseline]] True နဲ့ False ထွက်လာတယ်။ လက်ကျန် ရှိလာပြီဆိုပေမဲ့ loop က အနီရောင် အမှတ်ဟောင်းကို မဖြုတ်ခဲ့ဘူးလေ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 42-46
+      - title: Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 42–46
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: "[0, 3]"
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: True False
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: True False
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: |-
-      အခု အစဉ်ပြောင်းပြီး သုံးခုကနေ သုညဖြစ်သွားတဲ့ ပုံစံကို စမ်းမယ်။ အနီရောင် အခုတော့ ပြသင့်ပြီနော်။
-      [[mark:change]] ကိုယ်တိုင် စမ်းကြည့်မယ်ဆို အခု ရွေးပြထားတဲ့ စာကြောင်းကို ပြောင်းပါ။
-      [[mark:insert]] Loop ဘက်မှာ တစ်ကြိမ် သုညတွေ့တာနဲ့ အရောင် ပြောင်းပေးတာ အရင်အတိုင်းပါ။ နောက် expression ကတော့ စာရင်းရဲ့ နောက်ဆုံးတန်ဖိုးကိုပဲ ဖြတ်ကြည့်တာ။ အခု အစဉ်နောက်ဆုံးမှာ သုညရောက်သွားတော့ ဒီတစ်ခေါက် နှစ်ဖက်ကိုက်နိုင်မလား စဉ်းစားကြည့်ပါ။
-      [[mark:rerun]] ဒါနဲ့ပဲ နောက်တစ်ခါ Run ကြည့်ရအောင်။
-      [[mark:compare]] နှစ်ခုစလုံးက True ဖြစ်လာပါတယ်။ Current value နဲ့ ကိုက်ရမယ်ဆိုတဲ့ စည်းကမ်းက အခုလည်း မှန်သလို ခုနက stock ပြန်ဝင်တဲ့အခါပါ အရောင်မကျန်စေဘူး။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 42-46
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: "[0, 3]"
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "red = False\nhistory = "
-        text: "[3, 0]  # "
-        cadence: fast-explainer
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: True True
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: True True
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: |-
-      အစဉ်နှစ်မျိုးလုံး မှန်အောင် ကုဒ်ထဲက စစ်ချက်ကို ဘယ်လိုပြင်မလဲ။
-      [[mark:pause]] ကိုယ့်အဖြေကို အရင် ချထားပြီးမှ ဆက်ကြည့်ရအောင်။
-      [[mark:solution]] တစ်ကြိမ်စီမှာ သုညနဲ့ ညီမညီ ရလဒ်ကို အနီပြမယ့် တန်ဖိုးအဖြစ် တိုက်ရိုက်ထားပါ။ မညီတဲ့အခါလည်း အဟောင်းကို ပြန်ရှင်းပေးမယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 42-46
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: |-
-      လက်ကျန် သုညကနေ သုံး ဖြစ်သွားတာကိုလည်း test လုပ်ခဲ့လို့ အရောင်ဟောင်း ကပ်ကျန်နေတာ မြင်လိုက်ရတယ်။ မေးထားတဲ့အခြေအနေ မှန်သွားတဲ့အခါ ဘာလုပ်မလဲအပြင် မမှန်တော့တဲ့အခါ ဘာဖြစ်ရမလဲဆိုတာပါ ပြောနိုင်မှ ရလဒ်က လက်ရှိအခြေအနေနဲ့ ကိုက်နေမှာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 42-46
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

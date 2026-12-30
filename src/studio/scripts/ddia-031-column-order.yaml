@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-031-column-order
-  title: DDIA 031 · တိုင်တစ်တိုင်တည်း စီလို့ရလား
+  title: DDIA 031 · Column store မှာ ဘာအလိုက် စီထားမလဲ
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,245 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        shops = ["A","B","A"]
-        amount = [300,100,200]
-        order = [0,2,1]
-        money = amount[:]
-        print(sum(money[:2]))
+        # Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 99–101
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: တိုင်တစ်တိုင်တည်း စီလို့ရလား
+    - id: focus
+      name: Column store မှာ ဘာအလိုက် စီထားမလဲ
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 03　·　031</span><b>Column ordering and writes</b></header><article data-fit>တိုင်တစ်တိုင်တည်း စီလို့ရလား</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="24" y="138" width="164" height="76" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:0.45s" text-anchor="middle" x="106" y="184" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">ROW</text><rect class="node" x="315" y="84" width="174" height="71" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.66s" d="M192 174H248V119H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.46s" text-anchor="middle" x="402" y="128" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">SHOP</text><rect class="node" x="315" y="189" width="174" height="71" rx="12" style="--at:0.36s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.02s" d="M192 174H248V224H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.82s" text-anchor="middle" x="402" y="233" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">AMOUNT</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 99-101</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>3  /  031</strong></header>
+         <section><h1>Column store မှာ ဘာအလိုက် စီထားမလဲ</h1><div class="topics"><article style="--delay:0s"><b>Date sort order</b></article><article style="--delay:0.21s"><b>More than one sort order</b></article><article style="--delay:0.42s"><b>Buffer new writes</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 99–101</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 03　·　031</span><b>Column ordering and writes</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">အေက သုံးရာ၊ ဘီက တစ်ရာ၊ အေက နှစ်ရာ ရောင်းတယ်။ ဆိုင်အမည်တိုင်ကိုပဲ စီပြီး ငွေတိုင်ကို မရွှေ့ရင် ဘာမှားမလဲ။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">စုစုပေါင်း တူလို့ အမှားမရှိဘူး</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">ဆိုင်တစ်ဆိုင်ချင်း ငွေမှားမယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 99-101</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 03　·　031</span><b>Column ordering and writes</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">စီပြီးမှ အတန်းမကွဲကြောင်း အားလုံးပေါင်းပြီး စစ်ရုံနဲ့ ရမလား။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 99-101</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 03　·　031</span><b>Column ordering and writes</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">တိုင်လိုက်သိမ်းပေမဲ့ အတန်းလိုက် ရွှေ့ပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Rows</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">A B A</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Amounts</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">300 200 100</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Runs</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">A x 2, B x 1</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 99-101</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Column ordering and writes</strong></header>
+         <section><h1>Column အများကြီးထဲက date column တစ်ခုတည်းကို sort လုပ်လိုက်ရင် row တစ်ခုလုံး ပြန်ဖတ်လို့ရမလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 99–101</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Rows
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Date sort order
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: A B A
-      fontSize: 36
+      x: 515
+      y: 340
+      width: 410
+      height: 35
+      text: More than one sort order
+      fontSize: 28
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Amounts
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Buffer new writes
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 300 200 100
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Runs
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: A x 2, B x 1
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -264,69 +123,36 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          400
-      rerun:
-        status: success
-        output: |
-          500
+    results: {}
 scenes:
-  - id: predict
-    chapter: တိုင်တစ်တိုင်တည်း စီလို့ရလား
-    narration: |-
-      အရောင်းစာရင်းမှာ A က သုံးရာ၊ B က တစ်ရာ၊ နောက်တစ်ကြောင်း A က နှစ်ရာ ရောင်းပါတယ်။ A ဆိုင်ရဲ့ စုစုပေါင်းကို တွက်ရ လွယ်အောင် ဆိုင်အမည်နဲ့ အရင်စီပေးမယ်။
-      [[mark:choice]] ဆိုင်အမည်တိုင်ကိုပဲ စီပြီး ငွေတိုင်ကို မရွှေ့ရင် ဘာမှားမလဲ။
-      [[mark:think]] မြင်တဲ့အတိုင်း တစ်ဖက်ကို ရွေးထားကြည့်ပါ။ စာအုပ်ထဲက ဥပမာနဲ့ နောက်တစ်ချက် တိုက်ကြည့်မယ်။
-      [[mark:clue]] ဒုတိယနေရာမှာ စီမတိုင်မီ ဘယ်သူရှိပြီး စီပြီးတော့ ဘယ်သူရှိသလဲ။
+  - id: focus
+    chapter: Column store မှာ ဘာအလိုက် စီထားမလဲ
+    narration: အရောင်းတွေကို date အရ စီလိုက်ရင် ကိုယ်လိုတဲ့ ရက်အပိုင်းအခြားကို မြန်မြန် ရွေးလို့ရတယ်။ Product အလိုက် ရှာတဲ့သူအတွက်ရော။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 99-101
+      - title: Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 99–101
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 99 · Sort Order in Column Storage
-    narration: |-
-      ခုနက column တွေမှာ row စဉ်တူရမယ်ဆိုတာ တွေ့ခဲ့တယ်။ နေ့ရက်အလိုက် row တစ်ကြောင်းလုံး အရင်စီပြီးမှ column တွေ ခွဲလိုက်ရင် တစ်လစာပဲ ဖတ်လိုတဲ့အခါ တခြားလတွေ အစုလိုက် ကျော်နိုင်ပါတယ်။ ရက်တူတဲ့တန်ဖိုးတွေ ဆက်တိုက် ရောက်လာတဲ့အတွက် ဖိသိပ်သိမ်းတဲ့နေရာမှာလည်း အကျိုးရှိတတ်တယ်။
+    narration: ခုနက column တွေမှာ row စဉ်တူရမယ်ဆိုတာ တွေ့ခဲ့တယ်။ နေ့ရက်အလိုက် row တစ်ကြောင်းလုံး အရင်စီပြီးမှ column တွေ ခွဲလိုက်ရင် တစ်လစာပဲ ဖတ်လိုတဲ့အခါ တခြားလတွေ အစုလိုက် ကျော်နိုင်ပါတယ်။ ရက်တူတဲ့တန်ဖိုးတွေ ဆက်တိုက် ရောက်လာတဲ့အတွက် ဖိသိပ်သိမ်းတဲ့နေရာမှာလည်း အကျိုးရှိတတ်တယ်။
     sources:
       - title: DDIA · 2017 · Ch. 3 · p. 99 · Sort Order in Column Storage
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -339,8 +165,7 @@ scenes:
         y: 1
   - id: read-2
     chapter: p. 100 · Several different sort orders
-    narration: |-
-      ရက်အလိုက် စီထားတာက ရက်နဲ့ ရှာတဲ့ query အတွက် ကောင်းပါတယ်။ ပစ္စည်းနံပါတ်အလိုက် ခဏခဏ မေးတာလည်း ရှိနိုင်တာကြောင့် မိတ္တူတွေ သိမ်းရမယ့်အတူတူ တစ်စုံကို ရက်အလိုက်၊ နောက်တစ်စုံကို ပစ္စည်းအလိုက် စီထားလို့ ရပါတယ်။ Query က ဘယ်မိတ္တူနဲ့ ပိုကိုက်လဲဆိုတာ ရွေးသုံးလိုက်တာပါ။
+    narration: ရက်အလိုက် စီထားတာက ရက်နဲ့ ရှာတဲ့ query အတွက် ကောင်းပါတယ်။ ပစ္စည်းနံပါတ်အလိုက် ခဏခဏ မေးတာလည်း ရှိနိုင်တာကြောင့် မိတ္တူတွေ သိမ်းရမယ့်အတူတူ တစ်စုံကို ရက်အလိုက်၊ နောက်တစ်စုံကို ပစ္စည်းအလိုက် စီထားလို့ ရပါတယ်။ Query က ဘယ်မိတ္တူနဲ့ ပိုကိုက်လဲဆိုတာ ရွေးသုံးလိုက်တာပါ။
     sources:
       - title: DDIA · 2017 · Ch. 3 · p. 100 · Several different sort orders
         url: https://dataintensive.net/
@@ -354,8 +179,7 @@ scenes:
         y: 1
   - id: read-3
     chapter: p. 101 · Writing to Column-Oriented Storage
-    narration: |-
-      အခု အဲဒီလို စီပြီးသား data အလယ်ကို row အသစ် ထည့်ချင်ရင် column တိုင်း လိုက်ရွှေ့ရတတ်ပါတယ်။ LSM မှာတုန်းကလို အသစ်တွေကို သီးခြားစုထားပြီး နောက်မှ ပေါင်းလိုက်မယ်ဆိုရင် ရေးတာကို ချက်ချင်း လက်ခံလို့ရတယ်။ အဲဒီအတောအတွင်း ဖတ်တဲ့ query ကျတော့ အသစ်နဲ့ အဟောင်း နှစ်ဖက်လုံးကို ပြန်ပေါင်းပြီးမှ ဖြေရမှာပါ။
+    narration: အခု အဲဒီလို စီပြီးသား data အလယ်ကို row အသစ် ထည့်ချင်ရင် column တိုင်း လိုက်ရွှေ့ရတတ်ပါတယ်။ LSM မှာတုန်းကလို အသစ်တွေကို သီးခြားစုထားပြီး နောက်မှ ပေါင်းလိုက်မယ်ဆိုရင် ရေးတာကို ချက်ချင်း လက်ခံလို့ရတယ်။ အဲဒီအတောအတွင်း ဖတ်တဲ့ query ကျတော့ အသစ်နဲ့ အဟောင်း နှစ်ဖက်လုံးကို ပြန်ပေါင်းပြီးမှ ဖြေရမှာပါ။
     sources:
       - title: DDIA · 2017 · Ch. 3 · p. 101 · Writing to Column-Oriented Storage
         url: https://dataintensive.net/
@@ -367,202 +191,75 @@ scenes:
         page: 3
         zoom: 1.68
         y: 0
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
     narration: |-
-      ရှေ့က အချက်ကို ဒီပေါ်မှာ လက်တွေ့ ဆွဲကြည့်မယ်။ အရင်ဆုံး ဘယ်တန်းကို ဘယ်နေရာပို့မလဲ မှတ်မယ်။ ပထမနဲ့ တတိယကို ရှေ့ပို့ပြီး ဒုတိယကို အဆုံးမှာ ထားမယ်။
-      [[mark:next]] ငွေတိုင်အပါအဝင် တိုင်တိုင်းကို အဲဒီအစဉ်နဲ့ ရွှေ့ရမယ်။ အခု အေထဲက သုံးရာနဲ့ နှစ်ရာပေါင်းတော့ ငါးရာပြန်ရတယ်။
-      [[mark:last]] စီထားလို့ အေ နှစ်ခုဆက်နေပြီ။ ရှေ့ဆုံးစီတဲ့တိုင်မှာ တူတာဆက်တိုက်ဖြစ်လို့ အရှည်နဲ့ မှတ်တဲ့နည်းက အထူးအသုံးဝင်တယ်။
+      Date နဲ့ အရင်စီရင် ရက်တူတဲ့ data တွေ စုသွားလို့ အပိုင်းလိုက် ကျော်လိုက်တာနဲ့ compress လုပ်တာ လွယ်နိုင်ပါတယ်။
+      [[mark:board-1]] စာရေးသူက သိမ်းထားတဲ့ မိတ္တူတွေကို ရက်အလိုက် တစ်စုံ၊ ပစ္စည်းအလိုက် တစ်စုံ စီပြီး query နဲ့ ကိုက်တာကို ရွေးသုံးလို့ရကြောင်း ပြထားပါတယ်။
+      [[mark:board-2]] အလယ်ကို row အသစ်လေး ထည့်ရင် column အားလုံး လိုက်ရွှေ့ရတတ်တယ်။ အသစ်ကို သီးသန့် စုထားပြီး နောက်မှ sorted storage နဲ့ ပေါင်းတာက ဒီ write စရိတ်ကို ခွဲလို့ရပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 99-101
+      - title: Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 99–101
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
     narration: |-
-      ဒီအဆင့်တွေကို ပြန်ဆက်ကြည့်လိုက်တော့ ခ ကို ရွေးရတဲ့ အကြောင်း ပေါ်လာတယ်။ တိုင်တစ်ခုတည်း စီရင် ဆိုင်အေက ပထမနဲ့ ဒုတိယနေရာကို ယူသွားမယ်။ ဒုတိယက တစ်ရာဟာ ဘီရဲ့ ရောင်းငွေဖြစ်နေတုန်းပဲ။
-      [[mark:notes]] ရက်အပိုင်းအခြား မေးတာများရင် ရက်ကို အရင်စီပြီး တစ်ရက်တည်းမှာ ကုန်ပစ္စည်းနဲ့ ထပ်စီနိုင်တယ်။ မိတ္တူတွေကို အစဉ်မတူ သိမ်းထားပြီး မေးခွန်းနဲ့ ကိုက်တာ ရွေးနိုင်တယ်။ အလယ်က အသစ်ထိုးထည့်တိုင်း တိုင်အားလုံး ပြန်ရေးရတာ သက်သာအောင် memoryမှာ အရင်စု၊ တစ်ခါတည်း ပေါင်းရေးမယ်။ မပေါင်းရသေးခင် မေးရင် ဖိုင်ဟောင်းနဲ့ အရေးသစ် နှစ်ဘက်လုံးကို ကြည့်ရမယ်။
+      Column အများကြီးထဲက date column တစ်ခုတည်းကို sort လုပ်လိုက်ရင် row တစ်ခုလုံး ပြန်ဖတ်လို့ရမလား။
+      [[mark:answer]] Date နဲ့ အဲဒီရက်က တန်ဖိုးတွေ နေရာလွဲသွားနိုင်ပါတယ်။ တူညီတဲ့ sort order ကို row တစ်ကြောင်းလုံးမှာ လိုက်သုံးပြီးမှ column ခွဲရပါတယ်။
+
+      Sort order ကို လက်တွေ့ခေါ်တဲ့ query နဲ့ ရွေးပြီး column တိုင်းမှာ အစဉ်တူ ထားရပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 99-101
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: |-
-      ဒီအတိုင်း ဖြစ်မဖြစ် output နဲ့ စစ်လို့ရပါတယ်။ အစဉ်သစ်ကို အရင်က နေရာနံပါတ်တွေနဲ့ ပြထားတယ်။ အေရောင်းအားဆိုပြီး ရှေ့ဆုံးနှစ်ခုကို ပေါင်းတော့ ငွေတိုင်ပါ လိုက်ရွှေ့ထားသလားဆိုတာ အရေးကြီးတယ်။
-      [[mark:select]] မှာထားတဲ့ နေ့ရက်စဉ်ကို တစ်ဖက်မှာ ပြောင်းလိုက်ပြီး ရငွေကို အရင်အစဉ်အတိုင်း ထားနေပါတယ်။ အခု နေ့ရက်နဲ့ ရငွေ ဆက်တွဲကြည့်ရင် တကယ့် row ဟုတ်သေးလား။
-      [[mark:run]] Output ကို ကြည့်ကြရအောင်။
-      [[mark:baseline]] လေးရာ ထွက်ပေမဲ့ ကိုက်တယ်လို့ အတည်မယူနိုင်ပါဘူး။ နေ့ရက်နဲ့ တစ်တန်းတည်းမှာ ရှိတဲ့ ရငွေက တခြားအရောင်းက တန်ဖိုး ဖြစ်နေလို့ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 99-101
+      - title: Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 99–101
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: amount[:]
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: "400"
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: "400"
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: |-
-      ရငွေ column ကိုလည်း နေ့ရက် စီခဲ့တဲ့ permutation အတိုင်း လိုက်စီကြည့်ပါ။
-      [[mark:change]] ကျွန်တော်တို့ ပြောင်းမယ့်နေရာ ဒီမှာပါ။ ကိုယ်တိုင် အရင်လုပ်ကြည့်လို့ရတယ်။
-      [[mark:insert]] ပြောင်းသွားတဲ့ ဒီတန်ဖိုးကို အရင်က ရခဲ့တဲ့ output နဲ့ ဆက်ကြည့်မယ်။
-      [[mark:rerun]] ဒီတိုင်း Run လိုက်ပါမယ်။
-      [[mark:compare]] အခု ငါးရာ ဖြစ်သွားတယ်။ Column နှစ်ခု ပြန်ကိုက်လာတာပါ။ ဘယ်ကော်လံနဲ့ စီစီ row တစ်ကြောင်းလုံး အတူရွှေ့ပေးရပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 99-101
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: amount[:]
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: 'shops = ["A","B","A"]
-
-            amount = [300,100,200]
-
-            order = [0,2,1]
-
-            money = '
-        text: "[amount[i] for i in order]  # "
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: "500"
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: "500"
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: |-
-      စီပြီးမှ အတန်းမကွဲကြောင်း အားလုံးပေါင်းပြီး စစ်ရုံနဲ့ ရမလား။
-      [[mark:pause]] ခုနက အဖြေနဲ့ တူမလား၊ ဘာအသစ် ပါလာသလဲဆိုတာ ကြည့်ပါ။
-      [[mark:solution]] မရပါဘူး။ တန်ဖိုးပိုင်ရှင် လွဲနိုင်တယ်။ အတန်းအမှတ်နဲ့ မူလတန်ဖိုး အတွဲတွေ မပြောင်းတာပါ စစ်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 99-101
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: |-
-      ဆိုင် A ရဲ့ စုစုပေါင်း မှန်လာတာက ဆိုင်နာမည်တွေနဲ့ ငွေပမာဏတွေကို အစဉ်တူတူ ရွှေ့ပေးလိုက်လို့ပါပဲ။ Column စီကို သီးခြား သိမ်းလို့ရပေမဲ့ အစဉ်ပြောင်းတဲ့အခါမှာတော့ row တစ်ခုလုံး အတူရွှေ့ရပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 99-101
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-004-fan-out
-  title: DDIA 004 · စာတစ်စောင် ရေးတာ ဘယ်နှခါ သိမ်းရသလဲ
+  title: DDIA 004 · Tweet တစ်စောင်အတွက် ဘယ်နှခါ ရေးရသလဲ
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,244 +10,107 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        followers = [20, 200000]
-        cutoff = 300000
-        copies = sum(n for n in followers if n <= cutoff)
-        print("precomputed", copies)
+        posts_per_second = 4600
+        avg_followers = 75
+        timeline_reads_per_second = 300_000
+        print(posts_per_second * avg_followers)
+        print(timeline_reads_per_second)
   slides:
-    - id: opening
-      name: စာတစ်စောင် ရေးတာ ဘယ်နှခါ သိမ်းရသလဲ
+    - id: focus
+      name: Tweet တစ်စောင်အတွက် ဘယ်နှခါ ရေးရသလဲ
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 01　·　004</span><b>Fan-out</b></header><article data-fit>စာတစ်စောင် ရေးတာ ဘယ်နှခါ သိမ်းရသလဲ</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="24" y="138" width="164" height="76" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:0.45s" text-anchor="middle" x="106" y="184" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">POST</text><rect class="node" x="315" y="84" width="174" height="71" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.66s" d="M192 174H248V119H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.46s" text-anchor="middle" x="402" y="128" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">20</text><rect class="node" x="315" y="189" width="174" height="71" rx="12" style="--at:0.36s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.02s" d="M192 174H248V224H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.82s" text-anchor="middle" x="402" y="233" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">200 000</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 10-13</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>1  /  004</strong></header>
+         <section><h1>Tweet တစ်စောင်အတွက် ဘယ်နှခါ ရေးရသလဲ</h1><div class="topics"><article style="--delay:0s"><b>Join on read</b></article><article style="--delay:0.21s"><b>Fan out on write</b></article><article style="--delay:0.42s"><b>Hybrid timelines</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 1 · pp. 10–13</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 01　·　004</span><b>Fan-out</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ဆိုင်နှစ်ဆိုင်က ကြော်ငြာတစ်စောင်စီ တင်တယ်။ တစ်ဆိုင်မှာ ပရိသတ် နှစ်ဆယ်၊ တစ်ဆိုင်မှာ နှစ်သိန်းရှိတယ်။ လူတိုင်းရဲ့ စာပုံးထဲ ကူးပေးရင် အလုပ်တူမလား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">စာနှစ်စောင်ဆိုတော့ တူတယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">ပရိသတ်များတဲ့ဘက် ပိုလေးမယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 10-13</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 01　·　004</span><b>Fan-out</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">ပရိသတ် အယောက်တစ်ရာစီရှိတဲ့ ဆိုင်ဆယ်ဆိုင်က တစ်နေ့ငါးစောင်စီ တင်ရင် စာပုံးကို ဘယ်နှခါ ရေးမလဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 10-13</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 01　·　004</span><b>Fan-out</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">ဝန်ကို ဖော်ပြတဲ့ ကိန်းဟာ တကယ်ထပ်လုပ်ရတဲ့ အလုပ်ကို ဖော်ပြနိုင်ရမယ်။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Read time</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Merge feeds</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Write time</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="21" font-weight="700" fill="#73e3c6">200020 copies</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Hybrid</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">20 copies</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 10-13</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Fan-out</strong></header>
+         <section><h1>Home timeline ကို ဖတ်တာ များလာတဲ့အခါ write အလုပ် ပိုကုန်တဲ့နည်းကို Twitter က ဘာကြောင့် ရွေးခဲ့တာလဲ။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 1 · pp. 10–13</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Read time
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Join on read
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Merge feeds
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Fan out on write
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Write time
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Hybrid timelines
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 370.75
-      width: 320
-      height: 42.5
-      strokeColor: "#1e1e1e"
-      text: 200020 copies
-      fontSize: 34
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Hybrid
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 20 copies
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -264,68 +127,40 @@ runtime:
   fixture:
     latencyMs: 350
     results:
-      run:
+      run-book:
         status: success
         output: |
-          precomputed 200020
-      rerun:
-        status: success
-        output: |
-          precomputed 20
+          345000
+          300000
 scenes:
-  - id: predict
-    chapter: စာတစ်စောင် ရေးတာ ဘယ်နှခါ သိမ်းရသလဲ
-    narration: |-
-      စာအုပ်ဆိုင်က promotion တစ်စောင် တင်လိုက်လို့ ကိုယ် follow ထားတဲ့ သူတိုင်းရဲ့ feed ထဲ ကြိုထည့်ပေးတယ် ဆိုပါစို့။
-      [[mark:choice]] ဆိုင်တစ်ဆိုင်ကို လူနှစ်ဆယ် follow ထားပြီး နောက်တစ်ဆိုင်ကို လူနှစ်သိန်း follow ထားတယ်။ နှစ်ဆိုင်လုံးက post တစ်စောင်စီပဲ တင်ရင် နောက်က လုပ်ရတဲ့အလုပ်လည်း တူမလား။
-      [[mark:think]] ကိုယ်ရွေးမယ့်အဖြေကို post အရေအတွက်နဲ့ follower အရေအတွက် နှစ်မျိုးလုံးနဲ့ စဉ်းစားကြည့်ပါ။
-      [[mark:clue]] စာအုပ်မှာ Twitter နဲ့ ဒီအချက်ကို တိုင်းထားတဲ့အတွက် ဒီပုံစံက ဘာလို့ ကွာသွားလဲ တစ်ဆင့်ချင်း လိုက်ကြည့်လို့ရပါတယ်။
+  - id: focus
+    chapter: Tweet တစ်စောင်အတွက် ဘယ်နှခါ ရေးရသလဲ
+    narration: စာအုပ်ထဲက ၂၀၁၂ Twitter မှာ တစ်စက္ကန့်ကို ပျမ်းမျှ tweet ၄၆၀၀ တင်ပေမဲ့ home timeline ဖတ်တာ သုံးသိန်း ရှိပါတယ်။ ဖတ်မြန်အောင် ပြင်လိုက်တဲ့အခါ ရေးတဲ့ဘက်မှာ ဘာအလုပ် တိုးလာမလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 10-13
+      - title: Martin Kleppmann · First edition (2017) · Chapter 1 · pp. 10–13
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 10 · Scalability
-    narration: |-
-      Scalability ကို စပြောတဲ့အခါ ဒီနေရာမှာ system မြန်တယ်၊ နှေးတယ်လို့ တန်းမသတ်မှတ်သေးပါဘူး။ ဘယ်အလုပ် နှစ်ဆတိုးတဲ့အခါ ဘာဖြစ်မလဲလို့ မေးတာပါ။ Post တင်တာ နှစ်ဆတိုးတာနဲ့ timeline ဖတ်တာ နှစ်ဆတိုးတာက system တစ်ခုတည်းအတွက်တောင် သက်ရောက်ပုံ မတူနိုင်ဘူးလေ။
+    narration: Scalability ကို စပြောတဲ့အခါ ဒီနေရာမှာ system မြန်တယ်၊ နှေးတယ်လို့ တန်းမသတ်မှတ်သေးပါဘူး။ ဘယ်အလုပ် နှစ်ဆတိုးတဲ့အခါ ဘာဖြစ်မလဲလို့ မေးတာပါ။ Post တင်တာ နှစ်ဆတိုးတာနဲ့ timeline ဖတ်တာ နှစ်ဆတိုးတာက system တစ်ခုတည်းအတွက်တောင် သက်ရောက်ပုံ မတူနိုင်ဘူးလေ။
     sources:
       - title: DDIA · 2017 · Ch. 1 · p. 10 · Scalability
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -338,8 +173,7 @@ scenes:
         y: 1
   - id: read-2
     chapter: p. 11 · Describing Load
-    narration: |-
-      ဒီကိန်းတွေကို ၂၀၁၂ ခုနှစ်က Twitter ဥပမာအနေနဲ့ ဖတ်ကြမယ်။ တစ်စက္ကန့်မှာ tweet လေးထောင်ခြောက်ရာလောက် ဝင်ပြီး timeline ကို ဖတ်တာ သုံးသိန်းလောက် ရှိပါတယ်။ အခုလို ဖတ်သူက ပိုများတဲ့အခါ ဖတ်တိုင်း timeline ပြန်စုမလား၊ post တင်တဲ့အချိန်ကတည်းက ကြိုစုထားမလားဆိုတဲ့ နည်းနှစ်နည်းကို ကြည့်လို့ရပြီ။
+    narration: ဒီကိန်းတွေကို ၂၀၁၂ ခုနှစ်က Twitter ဥပမာအနေနဲ့ ဖတ်ကြမယ်။ တစ်စက္ကန့်မှာ tweet လေးထောင်ခြောက်ရာလောက် ဝင်ပြီး timeline ကို ဖတ်တာ သုံးသိန်းလောက် ရှိပါတယ်။ အခုလို ဖတ်သူက ပိုများတဲ့အခါ ဖတ်တိုင်း timeline ပြန်စုမလား၊ post တင်တဲ့အချိန်ကတည်းက ကြိုစုထားမလားဆိုတဲ့ နည်းနှစ်နည်းကို ကြည့်လို့ရပြီ။
     sources:
       - title: DDIA · 2017 · Ch. 1 · p. 11 · Describing Load
         url: https://dataintensive.net/
@@ -353,8 +187,7 @@ scenes:
         y: 0
   - id: read-3
     chapter: p. 12 · Figure 1-2
-    narration: |-
-      ပထမနည်းအတွက် ဒီပုံထဲက follows table မှာ followee ID ဆယ့်နှစ်ကို အရင်တွေ့မယ်။ အဲဒီနံပါတ်နဲ့ tweets table ကို ဆက်ပြီး သူတင်ထားတဲ့ tweet တွေကို ယူပါတယ်။ လူတစ်ယောက်က account အများကြီး follow လုပ်ထားရင် timeline ဖွင့်တဲ့အချိန်တိုင်း ဒီလို ရှာပြီး စုပေးရတဲ့အလုပ် ပိုလာမှာပါ။
+    narration: ပထမနည်းအတွက် ဒီပုံထဲက follows table မှာ followee ID ဆယ့်နှစ်ကို အရင်တွေ့မယ်။ အဲဒီနံပါတ်နဲ့ tweets table ကို ဆက်ပြီး သူတင်ထားတဲ့ tweet တွေကို ယူပါတယ်။ လူတစ်ယောက်က account အများကြီး follow လုပ်ထားရင် timeline ဖွင့်တဲ့အချိန်တိုင်း ဒီလို ရှာပြီး စုပေးရတဲ့အလုပ် ပိုလာမှာပါ။
     sources:
       - title: DDIA · 2017 · Ch. 1 · p. 12 · Figure 1-2
         url: https://dataintensive.net/
@@ -368,8 +201,7 @@ scenes:
         y: 0.169
   - id: read-4
     chapter: p. 12 · Figure 1-3
-    narration: |-
-      အောက်ကပုံမှာတော့ ဖတ်သူကို အဲဒီအလုပ် စောင့်မနေစေဘဲ tweet ဝင်တာနဲ့ follower တွေရဲ့ timeline ဆီ တစ်ခါတည်း ဖြန့်လိုက်ပါတယ်။ Tweet တစ်စောင်မှာ ပျမ်းမျှ follower ခုနစ်ဆယ့်ငါးယောက်ဆိုတော့ လေးထောင်ခြောက်ရာကို ခုနစ်ဆယ့်ငါးနဲ့ မြှောက်ကြည့်ပါ။ အလယ်က တစ်စက္ကန့် သုံးသိန်းလေးသောင်းငါးထောင်ဆိုတာ အခုရွှေ့လိုက်တဲ့ write ဝန်ပါ။
+    narration: အောက်ကပုံမှာတော့ ဖတ်သူကို အဲဒီအလုပ် စောင့်မနေစေဘဲ tweet ဝင်တာနဲ့ follower တွေရဲ့ timeline ဆီ တစ်ခါတည်း ဖြန့်လိုက်ပါတယ်။ Tweet တစ်စောင်မှာ ပျမ်းမျှ follower ခုနစ်ဆယ့်ငါးယောက်ဆိုတော့ လေးထောင်ခြောက်ရာကို ခုနစ်ဆယ့်ငါးနဲ့ မြှောက်ကြည့်ပါ။ အလယ်က တစ်စက္ကန့် သုံးသိန်းလေးသောင်းငါးထောင်ဆိုတာ အခုရွှေ့လိုက်တဲ့ write ဝန်ပါ။
     sources:
       - title: DDIA · 2017 · Ch. 1 · p. 12 · Figure 1-3
         url: https://dataintensive.net/
@@ -383,8 +215,7 @@ scenes:
         y: 0.6
   - id: read-5
     chapter: p. 13 · hybrid
-    narration: |-
-      ဒါပေမဲ့ ခုနက ခုနစ်ဆယ့်ငါးဆိုတာ ပျမ်းမျှနော်။ Follower သန်းသုံးဆယ်ရှိတဲ့ account က tweet တစ်စောင်တင်လိုက်တာနဲ့ မိတ္တူ သန်းသုံးဆယ် ထပ်ပို့ရနိုင်တယ်။ အဲဒီလို account တွေရဲ့ tweet ကို ဖတ်ချိန်မှ ဆွဲယူပေါင်းပြီး၊ ကျန်တဲ့ account တွေကိုတော့ ကြိုဖြန့်ထားတဲ့ hybrid နည်းကို ဒီမှာ ပြထားပါတယ်။ ဆိုင်နှစ်ဆိုင်ကို အဲဒီအတိုင်း ခွဲကြည့်မယ်။
+    narration: ခုနက ၇၅ ဆိုတာ ပျမ်းမျှပါ။ Follower သန်းသုံးဆယ်ရှိတဲ့ account က tweet တစ်စောင်တင်ရင် cache သန်းသုံးဆယ်ကို ပြင်ရနိုင်ပါတယ်။ အဲဒီ account တွေကို ဖတ်ချိန်မှာမှ ပေါင်းပြီး ကျန်တာကို ကြိုဖြန့်ထားတဲ့ hybrid နည်းကို စာအုပ်က ဖော်ပြထားပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 1 · p. 13 · hybrid
         url: https://dataintensive.net/
@@ -396,196 +227,112 @@ scenes:
         page: 4
         zoom: 1.72
         y: 0
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
     narration: |-
-      Whiteboard ပေါ်မှာ အစက မေးခွန်းကို ပြန်ဆွဲကြည့်ကြမယ်။ ဆိုင်ရဲ့စာကို တစ်ခါပဲ သိမ်းထားပြီး ဝယ်သူဖွင့်မှ သူလိုက်ကြည့်တဲ့ ဆိုင်အားလုံးရဲ့ စာတွေကို ရက်စွဲနဲ့ ရောစီလို့ရတယ်။ မကြည့်တဲ့လူအတွက် အလကား ကူးစရာမလိုဘူး။
-      [[mark:next]] ဖတ်တဲ့အကြိမ် အလွန်များရင် ကြိုစုထားတဲ့ စာပုံးက မြန်တယ်။ အခုကျတော့ စာနှစ်စောင်အတွက် စာပုံးထဲ ထပ်ရေးရတာ နှစ်သိန်းနဲ့နှစ်ဆယ် ဖြစ်သွားတယ်။
-      [[mark:last]] ဆိုင်ငယ်က စာကိုသာ ကြိုပို့မယ်။ ပရိသတ်များတဲ့ ဆိုင်ရဲ့စာကို ဖတ်ချိန်မှ ပေါင်းမယ်။ အဖတ်နဲ့ အရေးကြား ကုန်ကျစရိတ် ခွဲခံလိုက်တာပါ။
+      ပုံ ၁-၂ မှာ follows table နဲ့ tweets table ကို ချိတ်ပြီး timeline ဖွင့်တဲ့အခါမှ သက်ဆိုင်တဲ့ tweet တွေ စုလိုက်ပါတယ်။ Post တင်သူဘက်မှာ ရေးတဲ့အလုပ် နည်းပါတယ်။
+      [[mark:board-1]] ပုံ ၁-၃ မှာ tweet အသစ်ကို follower တစ်ယောက်စီရဲ့ timeline cache ထဲ ကြိုထည့်ထားပါတယ်။ တစ်စောင် ပျမ်းမျှ ၇၅ ယောက်စီကို ခွဲလိုက်တော့ တစ်စက္ကန့်မှာ write သုံးသိန်း လေးသောင်းငါးထောင် ဖြစ်လာတာပါ။
+      [[mark:board-2]] Follower သန်းနဲ့ချီ ရှိသူရဲ့ post ကိုတော့ cache အားလုံးဆီ မပို့ဘဲ timeline ဖတ်မှ ဆွဲယူပြီး ပေါင်းပါတယ်။ ပျမ်းမျှ follower အရေအတွက် တူနေပါစေ ဝန်ဖြန့်နေပုံ မတူနိုင်လို့ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 10-13
+      - title: Martin Kleppmann · First edition (2017) · Chapter 1 · pp. 10–13
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: code
+    chapter: စာအုပ်ထဲက နမူနာကို Python နဲ့ စစ်မယ်
     narration: |-
-      ဒီအဆင့်တွေကို ပြန်ဆက်ကြည့်လိုက်တော့ ခ ကို ရွေးရတဲ့ အကြောင်း ပေါ်လာတယ်။ တင်တာ တစ်ကြိမ်စီပေမဲ့ ပထမတစ်စောင်ကို အခါနှစ်ဆယ်၊ နောက်တစ်စောင်ကို အခါနှစ်သိန်း ကူးပေးရတယ်။ တစ်ခုကနေ ဘယ်နှနေရာ ဆက်ပြန့်မလဲ ဆိုတာ fan out ပါ။
-      [[mark:notes]] စာအုပ်ထဲက တွစ်တာဥပမာမှာလည်း ပျမ်းမျှအစား ပရိသတ် အနည်းအများ ဘယ်လိုဖြန့်နေသလဲ၊ ဘယ်သူတွေ ပိုရေးသလဲဆိုတာ အရေးကြီးတယ်။ ဝန်တိုးလာရင် စက်အင်အားကို ထိန်းထားပြီး တုံ့ပြန်ချိန် ဘယ်လောက်ကျသွားလဲ တိုင်းနိုင်တယ်။ ဒါမှမဟုတ် သတ်မှတ်ချိန်မကျော်စေဖို့ အင်အားဘယ်လောက် တိုးရမလဲ ပြန်မေးလို့ရတယ်။
+      ပုံ ၁-၃ ရဲ့ ၂၀၁၂ ကိန်းတွေကို Python ထဲမှာ တိုက်ရိုက်သုံးထားပါတယ်။ Tweet တစ်စောင်ချင်းကို follower ဆီ ကြိုဖြန့်ရင် တစ်စက္ကန့်ကို cache ဘယ်နှခါ ပြင်ရမလဲ တွက်ကြည့်မယ်။
+      [[mark:select-book]] ဒီမြှောက်ခြင်းမှာ tweet ဝင်နှုန်းကို tweet တစ်စောင် ပျမ်းမျှ ရောက်တဲ့သူအရေအတွက်နဲ့ မြှောက်တာပါ။
+      [[mark:run-book]] အခု Run ပြီး အဖြေကို တိုက်ကြည့်ရအောင်။
+      [[mark:read-output]] တစ်စက္ကန့်ကို cache write သုံးသိန်း လေးသောင်းငါးထောင် ရပါတယ်။ အောက်က သုံးသိန်းက timeline read အကြိမ်ရေပါ။ Tweet တင်ရတဲ့အလုပ်နဲ့ timeline ဖတ်တဲ့အလုပ်ကို ခွဲတွက်ထားတာ မြင်ရပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 10-13
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: |-
-      ဒီအချက်ကို Python နဲ့ တစ်ခါ စမ်းကြည့်ရအောင်။ စာရင်းထဲက ကိန်းတစ်ခုစီဟာ ဆိုင်တစ်ဆိုင်ရဲ့ ပရိသတ်ဦးရေပါ။ စည်းအောက်မှာ ရှိသူနဲ့ စည်းပေါ်တည့်တည့် ကျသူကိုသာ ပေါင်းတယ်။ လူတစ်ယောက် တစ်ကြိမ်စီ ကူးရတယ်လို့ ယူထားပါတယ်။
-      [[mark:select]] ဒီ limit အောက်က ဆိုင်တွေကိုပဲ ကြိုဖြန့်မယ်။ သုံးသိန်း သတ်မှတ်ထားရင် နှစ်ဆယ်နဲ့ နှစ်သိန်းထဲက ဘယ်ဆိုင် ပါမလဲ။
-      [[mark:run]] ကဲ၊ အခု Run ကြည့်မယ်။
-      [[mark:baseline]] နှစ်ဆိုင်လုံး ပါတော့ နှစ်သိန်းနဲ့နှစ်ဆယ်လို့ ထွက်လာပြီ။ အဲဒါက post နှစ်ခုအတွက် ထပ်လုပ်ထားတဲ့ write အရေအတွက်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 10-13
+      - title: DDIA (2017) · Chapter 1 · Figure 1-3 · p. 12
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
+      - id: open-book-code
         type: workspace.openFile
         at:
           scene: start
         path: main.py
-      - id: value
+      - id: select-book-code
         type: editor.select
         at:
-          mark: select
+          mark: select-book
         target:
           file: main.py
-          text: "300000"
-      - id: run
+          text: posts_per_second * avg_followers
+      - id: run-book
         type: runtime.run
         at:
-          mark: run
-      - id: check-run-0
+          mark: run-book
+      - id: expect-book-output-0
         type: expect.output
         at:
-          afterAction: run
-        contains: precomputed 200020
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: precomputed 200020
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: |-
-      Limit ကို တစ်ထောင်ထိ ချကြည့်မယ်။ ဘယ်ဆိုင်ရဲ့ post ကို ဖတ်ချိန်မှ ထည့်ရတော့မလဲ။
-      [[mark:change]] ဒီမှာ ခဏရပ်ပြီး ကိုယ်တိုင် ပြင်လို့ရပါတယ်။
-      [[mark:insert]] ဒီအပြောင်းအလဲ တစ်ခုတည်းနဲ့ အဖြေ ဘယ်လိုရွှေ့မလဲ။
-      [[mark:rerun]] အခု ပြန် Run ကြည့်မယ်။
-      [[mark:compare]] နှစ်ဆယ်ပဲ ကျန်တော့တယ်။ သတိထားရမှာက နှစ်သိန်းဘက်ရဲ့ အလုပ်တစ်ခုလုံး သက်သာသွားတယ်လို့ မတွက်ရသေးဘူး။ သူတို့ ဖွင့်ကြည့်တဲ့အခါ ဆက်လုပ်ရဦးမယ်လေ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 10-13
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: "300000"
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "followers = [20, 200000]\ncutoff = "
-        text: "1000  # "
-        cadence: fast-explainer
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
+          afterAction: run-book
+        contains: "345000"
+      - id: expect-book-output-1
         type: expect.output
         at:
-          afterAction: rerun
-        contains: precomputed 20
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: precomputed 20
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
+          afterAction: run-book
+        contains: "300000"
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
     narration: |-
-      ပရိသတ် အယောက်တစ်ရာစီရှိတဲ့ ဆိုင်ဆယ်ဆိုင်က တစ်နေ့ငါးစောင်စီ တင်ရင် စာပုံးကို ဘယ်နှခါ ရေးမလဲ။
-      [[mark:pause]] ဒီတစ်ခါ ဘယ်နေရာကို အရင်စစ်မလဲဆိုတာ တွေးကြည့်ပါ။
-      [[mark:solution]] တစ်ဆိုင်ကို ငါးရာ၊ ဆယ်ဆိုင်ဆိုတော့ ငါးထောင်ပါ။ လူတစ်ယောက်က ဆိုင်နှစ်ဆိုင်ကို ကြည့်ရင် စာနှစ်စောင်လုံး ရမယ်။
+      Home timeline ကို ဖတ်တာ များလာတဲ့အခါ write အလုပ် ပိုကုန်တဲ့နည်းကို Twitter က ဘာကြောင့် ရွေးခဲ့တာလဲ။
+      [[mark:answer]] Read နဲ့ write အကြိမ်ရေ အများကြီး ကွာလို့ read တိုင်း အရင်က တွက်ရတဲ့ အလုပ်ကို write ဘက် တစ်ခါ ပြောင်းလုပ်ပြီး ပြန်သုံးနိုင်တာပါ။ Follower အရေအတွက် အရမ်းများတဲ့ account မှာတော့ စရိတ် သီးခြားတွက်ရပါတယ်။
+
+      Scalability ကို တိုင်းဖို့ feature တစ်ခုက ကိုယ်တိုင် ဘယ်နှခါ ခေါ်ခံရလဲအပြင် တစ်ခါခေါ်တိုင်း အောက်မှာ ဘယ်နှခါ လုပ်ရသလဲ ထည့်တွက်ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 10-13
+      - title: Martin Kleppmann · First edition (2017) · Chapter 1 · pp. 10–13
         url: https://dataintensive.net/
     actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: |-
-      အခု Twitter ကိန်းတွေကို ပြန်သတိရကြည့်ပါ။ Post ဝင်နှုန်းတင် မဟုတ်ဘဲ post တစ်ခုကို ဘယ်နှနေရာ ရေးနေရလဲက အလုပ်ပမာဏကို ဆုံးဖြတ်ပါတယ်။ ဒါပေမဲ့ အဲဒီဝန်များလာရင် သုံးသူဘက်က ကောင်းမကောင်း ဘယ်လိုတိုင်းမလဲဆိုတာ ကျန်နေသေးတယ်နော်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 10-13
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

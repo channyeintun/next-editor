@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-076-timeout-budget
-  title: DDIA 076 · စောင့်ချိန် ဘယ်လောက် ပေးမလဲ
+  title: DDIA 076 · Timeout ကို တိုတိုထားလေ ပိုကောင်းလေလား။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,243 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        times = [30, 55, 31, 98, 30]
-        limit = 30
-        print("late", sum(t > limit for t in times))
+        # Martin Kleppmann · First edition (2017) · Chapter 8 · pp. 281–284
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: စောင့်ချိန် ဘယ်လောက် ပေးမလဲ
+    - id: focus
+      name: Timeout ကို တိုတိုထားလေ ပိုကောင်းလေလား။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 08　·　076</span><b>Timeout and queueing</b></header><article data-fit>စောင့်ချိန် ဘယ်လောက် ပေးမလဲ</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="wire" style="--at:0.00s" d="M70 44V305M440 44V305" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:0.30s" text-anchor="middle" x="70" y="30" font-family="Arial" font-size="22" font-weight="700" fill="#73e3c6">A</text><text class="label" style="--at:0.30s" text-anchor="middle" x="440" y="30" font-family="Arial" font-size="22" font-weight="700" fill="#73e3c6">B</text><circle class="node" style="--at:0.40s" cx="70" cy="62" r="9" stroke="#73e3c6" fill="#14384a" stroke-width="4"/><path class="wire" style="--at:0.55s" d="M70 62L440 127" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><circle class="node" style="--at:1.22s" cx="440" cy="127" r="8" stroke="#73e3c6" fill="#14384a" stroke-width="4"/><circle class="node" style="--at:1.00s" cx="440" cy="156" r="9" stroke="#73e3c6" fill="#14384a" stroke-width="4"/><path class="wire" style="--at:1.20s" d="M440 156L264 200" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><circle class="node" style="--at:1.87s" cx="264" cy="200" r="8" stroke="#ffbb6c" fill="#14384a" stroke-width="4"/><circle class="node" style="--at:1.60s" cx="70" cy="237" r="9" stroke="#73e3c6" fill="#14384a" stroke-width="4"/><path class="wire" style="--at:1.85s" d="M70 237L440 296" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><circle class="node" style="--at:2.52s" cx="440" cy="296" r="8" stroke="#73e3c6" fill="#14384a" stroke-width="4"/><text class="label" style="--at:1.95s" text-anchor="middle" x="220" y="213" font-family="Arial" font-size="43" font-weight="700" fill="#ffbb6c">×</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 281-284</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>8  /  076</strong></header>
+         <section><h1>Timeout ကို တိုတိုထားလေ ပိုကောင်းလေလား။</h1><div class="topics"><article style="--delay:0s"><b>2d + r</b></article><article style="--delay:0.21s"><b>Output port 3</b></article><article style="--delay:0.42s"><b>Premature timeout</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 8 · pp. 281–284</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 08　·　076</span><b>Timeout and queueing</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">စက်က တွက်ဖို့ ဆယ်မီလီစက္ကန့်ပဲ လိုတယ်။ အသွားအပြန် ပုံမှန် စုစုပေါင်း နှစ်ဆယ် ကြာတယ်။ သုံးဆယ်ကျော်ရင် စက်သေလို့ သတ်မှတ်လိုက်ရင်ရော။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">အသက်ရှိတဲ့စက်ကို မှားဖယ်နိုင်တယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">အမြဲ မှန်မယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 281-284</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 08　·　076</span><b>Timeout and queueing</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">အသွားရော အပြန်ပါ တစ်ဖက် အများဆုံး ဆယ့်ငါး၊ စက်ထဲမှာ စောင့်ချိန်အပါ အများဆုံး နှစ်ဆယ်ဆိုရင်ရော။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 281-284</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 08　·　076</span><b>Timeout and queueing</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">သတ်မှတ်ချိန်ကို အမြန်သိချင်တဲ့စရိတ်နဲ့ မှားဖယ်မိတဲ့စရိတ် ချိန်ပြီးရွေးပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="23" font-weight="700" fill="#a3c8ee">10 + 10 + 10</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">30 ms</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">queue + 25</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">55 ms</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">move work</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">more queues</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 281-284</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Timeout and queueing</strong></header>
+         <section><h1>အများဆုံး ကြာချိန်ကို မသိရင် စောင့်ချိန် ဘယ်လို ရွေးမလဲ။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 8 · pp. 281–284</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 10 + 10 + 10
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: 2d + r
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 30 ms
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Output port 3
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: queue + 25
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Premature timeout
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 55 ms
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: move work
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: more queues
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -262,56 +123,28 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          late 3
-      rerun:
-        status: success
-        output: |
-          late 1
+    results: {}
 scenes:
-  - id: predict
-    chapter: စောင့်ချိန် ဘယ်လောက် ပေးမလဲ
-    narration: ကိုယ့်စက်က အဖြေတွက်ဖို့ ဆယ်မီလီစက္ကန့်ပဲ ကြာတယ်။ ကွန်ရက်ပေါ်မှာ အသွားအပြန် ပုံမှန် နှစ်ဆယ်လောက် ယူတယ်။ [[mark:choice]] ပေါင်းလိုက်ရင် သုံးဆယ်ပေါ့နော်။ သုံးဆယ်ကျော်တဲ့အထိ မဖြေရင် ဒီစက် ပျက်သွားပြီလို့ သတ်မှတ်လိုက်ရင်ရော။ [[mark:think]] အမြဲမှန်ပါ့မလား၊ အလုပ်လုပ်နေသေးတဲ့ စက်ကို မှားဖယ်မိနိုင်မလား။ [[mark:clue]] တွက်တာ ဆယ်ပဲကြာတယ်ဆိုတဲ့ အထဲမှာ တွက်ဖို့ အလှည့်စောင့်ရတာ ပါပြီးပြီလား။
+  - id: focus
+    chapter: Timeout ကို တိုတိုထားလေ ပိုကောင်းလေလား။
+    narration: Switch ဆီကို လမ်းသုံးလမ်းက တစ်ပြိုင်တည်း စာပို့လိုက်ကြတယ်။ စက်တွေအကုန် ကောင်းနေတာတောင် Figure 8-2 ထဲမှာ ဘာလို့ တန်းစီစောင့်နေရတာလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 281-284
+      - title: Martin Kleppmann · First edition (2017) · Chapter 8 · pp. 281–284
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 281 · Timeouts and Unbounded Delays
     narration: အောက်ဆုံးစာပိုဒ်မှာ ဒီလို မှားဖယ်လိုက်မိရင် ဘာဆက်ဖြစ်သလဲ ရေးထားပါတယ်။ သူ့အလုပ်တွေကို ကျန်တဲ့စက်တွေက လိုက်ယူရတော့ အဲဒီစက်တွေပါ နှေးလာမယ်။ ဒီစည်းကမ်းအတိုင်း ဆက်ဖယ်သွားရင် ကောင်းနေတဲ့ စက်တွေ တစ်လုံးပြီးတစ်လုံး ပြုတ်သွားနိုင်တာပေါ့။
@@ -319,7 +152,7 @@ scenes:
       - title: DDIA · 2017 · Ch. 8 · p. 281 · Timeouts and Unbounded Delays
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -372,178 +205,75 @@ scenes:
         page: 4
         zoom: 1.72
         y: 0.406
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: ကဲ၊ သုံးဆယ်ကို ခွဲရေးကြည့်ရအောင်။ အသွား ဆယ်၊ တွက်တာ ဆယ်၊ အပြန် ဆယ်ပါ။ ဒါတွေက ပုံမှန်ကြာချိန်တွေပဲ ရှိသေးတယ်နော်။ [[mark:next]] ခုနက switch မှာ နှစ်ဆယ့်ငါး ထပ်စောင့်လိုက်ရင်တောင် ငါးဆယ့်ငါး ဖြစ်သွားပြီ။ လက်ခံစက်ထဲ အလှည့်စောင့်ရတာ မပါသေးဘူး။ [[mark:last]] ဒီစက်ကို ဖယ်ပြီး ကျန်စက်တွေဆီ အလုပ်ရွှေ့ရင် ဟိုဘက်မှာပါ တန်းစီရင်း သုံးဆယ်ကျော်သွားနိုင်တာ မြင်ပြီနော်။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      တစ်ဖက်သွားဖို့ အကြာဆုံးကြာချိန်ကို အသွားအပြန် နှစ်ခါယူပြီး စက်က လုပ်ပေးရမယ့် အကြာဆုံးအချိန် ပေါင်းလိုက်ရင် စောင့်ရမယ့် အချိန်ရမယ်။ ဒီကိန်းတွေကို သိမှ ဖြစ်မယ်နော်။
+      [[mark:board-1]] အဝင်ပေါက် တစ်၊ နှစ်နဲ့ လေးက စာတွေ အထွက်သုံးကိုပဲ သွားချင်တော့ တစ်ခုပြီးမှ တစ်ခု ထွက်ရတယ်။ တန်းစီဖို့ နေရာမဆံ့ရင် ပြန်တောင် ပို့ရဦးမယ်။
+      [[mark:board-2]] နှေးနေတဲ့စက်ကို ပျက်ပြီထင်ပြီး သူ့အလုပ်တွေ လွှဲပေးရင် ကျန်တဲ့စက်တွေပါ နှေးလာနိုင်တယ်။ အဲဒီအခါ timeout ထပ်ဖြစ်တာပေါ့။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 281-284
+      - title: Martin Kleppmann · First edition (2017) · Chapter 8 · pp. 281–284
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: အဖြေ က ပါ။ ကိုယ်သတ်မှတ်ထားတဲ့ အချိန်ကျော်လို့ ဆက်မစောင့်တော့တာကို timeout လို့ ခေါ်ပါတယ်။ တန်းစီချိန် မပါသေးတဲ့ သုံးဆယ်ကို သုံးရင် အလုပ်လုပ်နေတဲ့စက်ကိုပါ မှားဖယ်မိနိုင်ပါတယ်။ [[mark:notes]] စက်မျှသုံးရင် တွက်ဖို့ စောင့်ရမယ်။ Packet ပျောက်ရင် TCP က ပြန်ပို့သလို လမ်းကျပ်ရင် ပို့နှုန်းပါ လျှော့ပါတယ်။ ကြာကြာစောင့်ပြန်ရင် တကယ်ပျက်တာ သိဖို့ ကြာမယ်လေ။ ဒါကြောင့် စက်အများကြီးမှာ ကြာကြာတိုင်းပြီး အနှေးဆုံးအပိုင်းပါ ကြည့်ရတယ်။ Phi accrual ကတော့ မကြာခင်က အချက်ပြချိန်တွေနဲ့ ယှဉ်ပြီး ဒီတစ်ခါ နောက်ကျတာ ဘယ်လောက် ထူးခြားလဲ တွက်ပေးပါတယ်။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      အများဆုံး ကြာချိန်ကို မသိရင် စောင့်ချိန် ဘယ်လို ရွေးမလဲ။
+      [[mark:answer]] စက်အများကြီးမှာ အသွားအပြန် ဘယ်လောက် ကြာတတ်သလဲ အချိန်ယူတိုင်းကြည့်ပါ။ ပျက်တာကို မြန်မြန်သိချင်သလောက် စောလွန်းလို့ မှားဆုံးဖြတ်နိုင်တာပါ ထည့်တွက်ရပါတယ်။
+
+      Timeout သတ်မှတ်ရင် စာသွားချိန်တင်မက တန်းစီစောင့်ချိန်ပါ ထည့်တွက်ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 281-284
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: Python ထဲမှာ တိုင်းထားတဲ့ အချိန်ငါးခုကို စာရင်းလေး တစ်ခုထဲ ထည့်ထားပါတယ်။ [[mark:select]] သုံးဆယ်ထက် ကျော်မှ ရေမှာနော်။ သုံးဆယ်တိတိတွေ မပါဘူး။ [[mark:run]] ဘယ်နှခါ နောက်ကျသလဲ တွက်ကြည့်လိုက်မယ်။ [[mark:baseline]] ငါးဆယ့်ငါး၊ သုံးဆယ့်တစ်နဲ့ ကိုးဆယ့်ရှစ်ဆိုတော့ သုံးခါတောင် နောက်ကျပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 281-284
+      - title: Martin Kleppmann · First edition (2017) · Chapter 8 · pp. 281–284
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: limit = 30
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: late 3
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: late 3
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: တူတဲ့ အချိန်ငါးခုကိုပဲ နည်းနည်း ပိုစောင့်ပေးလိုက်ရင်ရော။ [[mark:change]] အောက်က ကန့်သတ်ချိန်ကို နှစ်ဆတိုးမယ်။ [[mark:insert]] ခြောက်ဆယ်လို့ ပြင်လိုက်တော့ ဒီထက် ကြာတာ ဘယ်နှခု ကျန်မလဲ။ [[mark:rerun]] နောက်တစ်ခေါက် Run ကြည့်ကြမယ်။ [[mark:compare]] ကိုးဆယ့်ရှစ် တစ်ခုပဲ ကျန်ပါတယ်။ အစက သုံးခု၊ အခု တစ်ခုပဲ။ တကယ် ပျက်နေတဲ့စက်အတွက်လည်း ပိုစောင့်ပေးရတော့မယ်နော်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 281-284
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: limit = 30
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "times = [30, 55, 31, 98, 30]\n"
-        text: "limit = 60  # "
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: late 1
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: late 1
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: ဒီတစ်ခါ အသွားရော အပြန်ပါ တစ်ဖက်ကို အများဆုံး ဆယ့်ငါး၊ စက်ထဲမှာ စောင့်ချိန်အပါ နှစ်ဆယ်ထက် မကျော်ဘူးဆိုရင်ရော။ [[mark:pause]] အစက ဥပမာနဲ့ ဘယ်စကားလုံး ကွာသွားသလဲ ကြည့်ပါဦး။ [[mark:solution]] နှစ်ဖက် သုံးဆယ်နဲ့ နှစ်ဆယ်ပေါင်းတော့ အများဆုံး ငါးဆယ်ပါ။ Packet မပျောက်ဘဲ အဲဒီကန့်သတ်ချက်တွေ အမြဲမှန်မှ ဒီတွက်နည်းကို သုံးလို့ရပါမယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 281-284
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: စောင့်ချိန်တိုလေ ပျက်တာ မြန်မြန်သိလေဆိုပေမဲ့ ကောင်းနေတဲ့စက်ကို မှားဖယ်မိနိုင်တာလည်း ရှိပါတယ်။ ဘယ်အမှားက ကိုယ့်အတွက် ပိုစရိတ်ကြီးမလဲ ချိန်ပြီးမှ timeout ကို ရွေးကြရတာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 281-284
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

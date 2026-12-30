@@ -7,7 +7,7 @@ interface LessonReading {
   n: number;
   slug: string;
   pin: { local: string; sha256: string; pages: [number, number] };
-  reading: { p: number; anchor: string; text: string; zoom: number; y: number }[];
+  reading: { p: number; folio?: string; anchor: string; text: string; zoom: number; y: number }[];
 }
 
 // The original is selected at runtime and intentionally absent from CI.
@@ -18,6 +18,17 @@ it("teaches the same original DDIA passages in Studio and offline", () => {
   if (!data) throw new Error("Missing offline DDIA readings");
   const lessons: LessonReading[] = JSON.parse(data[1]);
   expect(lessons).toHaveLength(140);
+  const opening = parseLessonScriptYaml(
+    readFileSync(resolve(__dirname, "scripts/ddia-001-system-boundary.yaml"), "utf8"),
+  );
+  expect(opening.scenes[0].id).toBe("why-learn");
+  expect(lessons[0].pin.pages).toEqual([15, 27]);
+  expect(lessons[0].reading.slice(0, 4).map(({ folio }) => folio)).toEqual([
+    "xiii",
+    "xiv",
+    "xv",
+    "xvi",
+  ]);
   const pages = new Set<number>();
   const anchors = new Set<string>();
   for (const [i, part] of lessons.entries()) {
@@ -39,10 +50,21 @@ it("teaches the same original DDIA passages in Studio and offline", () => {
         expect(page).toBeLessThanOrEqual(last);
         const p = page - 22;
         pages.add(p);
-        expect(scene.chapter).toMatch(new RegExp(`^p\\. ${p} · `));
-        const anchor = scene.chapter!.slice(`p. ${p} · `.length);
+        const folio = ["xiii", "xiv", "xv", "xvi"][page - 15];
+        const chapterPrefix = `p. ${folio ?? p} · `;
+        expect(scene.chapter?.startsWith(chapterPrefix)).toBe(true);
+        const anchor = scene.chapter!.slice(chapterPrefix.length);
         anchors.add(anchor);
-        return [{ p, anchor, text: scene.narration, zoom: action.zoom, y: action.y }];
+        return [
+          {
+            p,
+            ...(folio ? { folio } : {}),
+            anchor,
+            text: scene.narration,
+            zoom: action.zoom,
+            y: action.y,
+          },
+        ];
       }),
     );
     expect(stops.length).toBeGreaterThanOrEqual(2);

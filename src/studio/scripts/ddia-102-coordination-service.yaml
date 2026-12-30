@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-102-coordination-service
-  title: DDIA 102 · ကားဂိတ်စာရင်းကို ဘယ်စက် တာဝန်ယူမလဲ
+  title: DDIA 102 · စက်ထောင်ချီ သုံးရင် အားလုံး မဲပေးရမလား။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,248 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        silent_for = 3
-        expiry = 10
-        owner = "A"
-        if silent_for >= expiry:
-            owner = None
-        if owner is None:
-            owner = "B"
-        print("owner", owner)
+        # Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 370–375
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: ကားဂိတ်စာရင်းကို ဘယ်စက် တာဝန်ယူမလဲ
+    - id: focus
+      name: စက်ထောင်ချီ သုံးရင် အားလုံး မဲပေးရမလား။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　102</span><b>Membership and coordination</b></header><article data-fit>ကားဂိတ်စာရင်းကို ဘယ်စက် တာဝန်ယူမလဲ</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="25" y="138" width="156" height="74" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.20s" text-anchor="middle" x="103" y="184" font-family="Arial" font-size="24" font-weight="700" fill="#ffbb6c">PROPOSE</text><rect class="node" x="317" y="35" width="155" height="71" rx="12" style="--at:0.10s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.56s" d="M185 174H248V70H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.42s" text-anchor="middle" x="395" y="79" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">YES</text><rect class="node" x="317" y="140" width="155" height="71" rx="12" style="--at:0.24s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.91s" d="M185 174H248V175H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.77s" text-anchor="middle" x="395" y="184" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">YES</text><rect class="node" x="317" y="245" width="155" height="71" rx="12" style="--at:0.38s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.26s" d="M185 174H248V280H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.12s" text-anchor="middle" x="395" y="289" font-family="Arial" font-size="26" font-weight="700" fill="#a3c8ee">WAIT</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 370-375</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>9  /  102</strong></header>
+         <section><h1>စက်ထောင်ချီ သုံးရင် အားလုံး မဲပေးရမလား။</h1><div class="topics"><article style="--delay:0s"><b>ZooKeeper ensemble</b></article><article style="--delay:0.21s"><b>Leader for partition 7</b></article><article style="--delay:0.42s"><b>Session and watch</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 370–375</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　102</span><b>Membership and coordination</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ခရီးစဉ် တစ်ထောင်ကို စက်အများကြီးနဲ့ ခွဲကြည့်မယ်။ တာဝန်ခံ ပြောင်းတိုင်း သဘောတူညီမှုယူဖို့ ခရီးသည်အမည်၊ လက်မှတ်ပုံ အကုန်ပါ ညှိနှိုင်းစက်ပေါ် တင်သင့်လား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">တာဝန်ခွဲထားပုံပဲ တင်မယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">ပုံအားလုံးပါ တင်မယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 370-375</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　102</span><b>Membership and coordination</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">ဘီနဲ့ စီ နှစ်ယောက်စလုံး အပြောင်းအလဲ အသိပေးစာ ရရင် ဘယ်သူပိုင်မလဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 370-375</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　102</span><b>Membership and coordination</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">အလုပ်ခွဲတာကို ညှိပါ။ အသိပေးစာ ရရုံနဲ့ ပိုင်ရှင်ဖြစ်ပြီလို့ မယူပါနဲ့။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">session A</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">owns trip 21</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">expiry</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">notify B</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">B claims</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">new token</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 370-375</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Membership and coordination</strong></header>
+         <section><h1>အဖွဲ့ထဲမှာ အမှတ်အငယ်ဆုံးစက်ကိုပဲ ခေါင်းဆောင် ရွေးမယ်ဆိုရင် ဘာကို အရင် သဘောတူထားရမလဲ။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 370–375</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: session A
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: ZooKeeper ensemble
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: owns trip 21
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Leader for partition 7
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: expiry
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Session and watch
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: notify B
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: B claims
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: new token
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -267,56 +123,28 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          owner A
-      rerun:
-        status: success
-        output: |
-          owner B
+    results: {}
 scenes:
-  - id: predict
-    chapter: ကားဂိတ်စာရင်းကို ဘယ်စက် တာဝန်ယူမလဲ
-    narration: အခု ကိုယ့်ကားလက်မှတ်စနစ်မှာ ခရီးစဉ် တစ်ထောင်လောက်ကို စက်တွေ ခွဲပြီး တာဝန်ယူထားကြတယ် ဆိုပါစို့။ [[mark:choice]] စက်တစ်လုံး နားသွားလို့ သူကြည့်ပေးနေတဲ့ ခရီးစဉ်တွေကို တခြားစက်ဆီ လွှဲပေးရတော့မယ်။ ဘယ်သူက ဘာလုပ်မလဲဆိုတာ အားလုံး သဘောတူဖို့ လိုပြီပေါ့။ [[mark:think]] အဲဒီလို ညှိပေးတဲ့ နေရာမှာ တာဝန်ခွဲထားပုံလေးပဲ သိမ်းမလား၊ ခရီးသည်နာမည်တွေနဲ့ လက်မှတ်ပုံတွေပါ အကုန် တင်ထားရမလား။ [[mark:clue]] တာဝန်ခံ ပြောင်းတိုင်း ဘယ်အချက်လေးကိုပဲ အားလုံး သဘောတူဖို့ လိုတာလဲ ပြန်စဉ်းစားကြည့်ပါ။
+  - id: focus
+    chapter: စက်ထောင်ချီ သုံးရင် အားလုံး မဲပေးရမလား။
+    narration: Partition နံပါတ် ခုနစ်ကို ဘယ်စက်က ဦးဆောင်မလဲဆိုတာ အားလုံး သဘောတူဖို့ လိုတယ်။ ဒါဆို application မှာ စက်ထောင်ချီ ရှိလာရင် တစ်လုံးချင်းစီ လိုက်မေးရတော့မလား။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 370-375
+      - title: Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 370–375
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 370 · Membership and Coordination Services
     narration: ဒီစာမျက်နှာမှာ ZooKeeper က သိမ်းပေးတဲ့ အချက်အလက်ပမာဏကို အရင်ကြည့်ပါ။ Memory ထဲမှာ ဆံ့လောက်အောင် နည်းနည်းပဲ သိမ်းပြီး အဲဒါကိုမှ hard drive ပေါ်လည်း ရေး၊ တခြားစက်တွေမှာလည်း ကူးထားပါတယ်။ ပြောင်းလိုက်တိုင်း တိုးသွားတဲ့ zxid ကို တွေ့တယ်နော်။ ဒါမျိုးကိုပဲ ရေးခွင့်ဟောင်းနဲ့ အသစ် ခွဲတဲ့အခါ သုံးလို့ရတာပါ။
@@ -324,7 +152,7 @@ scenes:
       - title: DDIA · 2017 · Ch. 9 · p. 370 · Membership and Coordination Services
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -365,7 +193,7 @@ scenes:
         y: 0.44
   - id: read-4
     chapter: p. 373 · membership service
-    narration: အဖွဲ့ထဲမှာ အမှတ်အငယ်ဆုံးစက်ကို ခေါင်းဆောင်တင်မယ်ဆိုတဲ့ ဥပမာလေး ကြည့်ရအောင်။ ကိုယ့်စာရင်းထဲမှာ နံပါတ်တစ်ပါပြီး သူ့စာရင်းမှာ မပါရင် ရွေးနည်းတူလည်း အဖြေကွဲပြီလေ။ စက်တစ်လုံး တကယ်ရပ်သွားသလား မသိနိုင်ပေမဲ့ ဘယ်စက်တွေကို အဖွဲ့ဝင်အဖြစ် ဆက်ယူမလဲဆိုတာတော့ သဘောတူထားလို့ ရပါတယ်။
+    narration: အဖွဲ့ထဲမှာ အမှတ်အငယ်ဆုံးစက်ကို ခေါင်းဆောင်တင်မယ်ဆိုတဲ့ ဥပမာလေး ကြည့်ရအောင်။ စက်တစ်လုံးကို တစ်ဖက်က ထည့်တွက်ပြီး ကျန်တစ်ဖက်က မထည့်တွက်ရင် ရွေးနည်းတူလည်း အဖြေကွဲနိုင်ပါတယ်။ စက်တကယ် ရပ်သွားသလား မသိနိုင်ပေမဲ့ ဘယ်စက်တွေကို အဖွဲ့ဝင်အဖြစ် ဆက်ယူမလဲဆိုတာတော့ သဘောတူထားလို့ ရပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 9 · p. 373 · membership service
         url: https://dataintensive.net/
@@ -405,178 +233,75 @@ scenes:
         page: 6
         zoom: 1.72
         y: 0.033
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: ကဲ၊ သင်ပုန်းပေါ်က ခရီးစဉ် နှစ်ဆယ့်တစ်ကို စက် A က တာဝန်ယူမယ်။ တခြားသူ မယူရသေးလို့ သူ့ session နဲ့ တွဲထားတဲ့ ယာယီမှတ်တမ်းလေး တင်ထားလိုက်တယ်။ အဆက်အသွယ် ခဏပြတ်တာနဲ့တော့ ဒါလေးက ပျောက်မသွားသေးပါဘူး။ [[mark:next]] သတ်မှတ်ချိန်အထိ ဘာအချက်မှ ပြန်မရတော့မှ session သက်တမ်းကုန်ပြီး မှတ်တမ်းလည်း ပျောက်မယ်။ အဲဒီအခါ စောင့်ကြည့်ထားတဲ့ B ဆီ အပြောင်းအလဲရှိတယ်လို့ အကြောင်းကြားပေးပါတယ်။ [[mark:last]] B က လက်ရှိအခြေအနေကို ပြန်ဖတ်ပြီး လွတ်နေသေးရင် ဝင်ယူမယ်။ အောင်မြင်သွားရင် token အသစ်နဲ့ ဆက်ရေးလို့ရပြီ။ A တကယ်ပျက်သွားသလားဆိုတာ အရင်သွားစစ်စရာ မလိုဘူးနော်။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      ZooKeeper ကို ပုံမှန်အားဖြင့် သုံးလုံး ဒါမှမဟုတ် ငါးလုံးနဲ့ လည်ပတ်ပြီး အဲဒီအထဲမှာပဲ မဲပေးကြပါတယ်။ လာသုံးတဲ့ client တွေကတော့ ထောင်ချီ ရှိနိုင်တယ်။
+      [[mark:board-1]] စာအုပ်ထဲက ဥပမာလို အပိုင်းခုနစ်ရဲ့ ခေါင်းဆောင်က ဘယ်လိပ်စာမှာ ရှိတယ်ဆိုတာ သိမ်းထားမယ်။ တစ်စက္ကန့်ကို အကြိမ်ထောင်ချီ ပြောင်းနေတဲ့ application ဒေတာအကုန် ဒီထဲ ထည့်ဖို့ မလိုဘူးနော်။
+      [[mark:board-2]] အဆက်အသွယ် ပြတ်ပြီး session သက်တမ်းကုန်ရင် သူနဲ့ တွဲထားတဲ့ ယာယီမှတ်တမ်း ပျောက်သွားမယ်။ စောင့်ကြည့်ထားသူတွေ အပြောင်းအလဲ သိရတော့ တာဝန်ပြန်ခွဲလို့ ရပြီပေါ့။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 370-375
+      - title: Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 370–375
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: ဒါဆို အဖြေ က ပါ။ ခရီးစဉ် နှစ်ဆယ့်တစ်ကို အခု B တာဝန်ယူထားတယ်ဆိုတဲ့ မှတ်တမ်းလေး ညှိပေးရင် ရပါပြီ။ ခရီးသည်နာမည်နဲ့ လက်မှတ်ပုံတွေက သူတို့ရဲ့ မူလသိမ်းတဲ့ နေရာမှာပဲ နေလို့ရတယ်လေ။ [[mark:notes]] ZooKeeper မှာ မဲပေးတဲ့ စက်သုံးလုံး၊ ငါးလုံးနဲ့ စက်တွေ အများကြီးကို အလုပ်ခွဲပေးနိုင်ပါတယ်။ အဖွဲ့ဝင်စာရင်းက ဘယ်သူတွေကို ထည့်တွက်မလဲလို့ သဘောတူထားတာပါ။ စက်တိုင်း ကောင်းနေမှန်း သိလို့တော့ မဟုတ်ပါဘူး။ ခေါင်းဆောင်ပျက်ရင် သူပြန်လာတာ စောင့်နိုင်တယ်၊ လူက လဲပေးလို့လည်းရတယ်။ အလိုအလျောက် ပြောင်းချင်မှ စမ်းသပ်ပြီးသား consensus နည်းကို ယူသုံးမယ်။ လိပ်စာဟောင်း ခဏသုံးလို့ ရတာမျိုး၊ နောက်မှ ပြန်ပေါင်းလို့ ရတာမျိုးဆို ဒီကုန်ကျစရိတ် သက်သာသွားတာပေါ့။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      အဖွဲ့ထဲမှာ အမှတ်အငယ်ဆုံးစက်ကိုပဲ ခေါင်းဆောင် ရွေးမယ်ဆိုရင် ဘာကို အရင် သဘောတူထားရမလဲ။
+      [[mark:answer]] အခု အဖွဲ့ဝင် ဘယ်သူတွေ ပါသလဲဆိုတဲ့ စာရင်းကိုပါ။ စာရင်းကွဲနေရင် အငယ်ဆုံးကို ရွေးတာချင်းတူလည်း အဖြေတူချင်မှ တူမယ်လေ။
+
+      စက်တစ်လုံး တကယ်ပျက်မပျက် မသေချာလည်း ဘယ်သူတွေကို လက်ရှိအဖွဲ့ဝင်အဖြစ် ထည့်တွက်မလဲ သဘောတူထားလို့ ရပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 370-375
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: Python ထဲမှာတော့ A ဆီက ဘာသံမှ မကြားရတာ ဘယ်လောက်ကြာပြီလဲဆိုတာနဲ့ သက်တမ်းကုန်မယ့် အချိန်ကို ယှဉ်ထားပါတယ်။ သက်တမ်းကုန်မှပဲ တာဝန်ခံနေရာ လွတ်ပြီး B က ဝင်ယူလို့ ရမယ်။ [[mark:select]] အခု ဆယ်အထိ စောင့်ပေးမယ့် နေရာမှာ သုံးပဲ ကြာသေးတယ်နော်။ [[mark:run]] ဘယ်သူ တာဝန်ယူထားသေးလဲ ထုတ်ကြည့်ရအောင်။ [[mark:baseline]] A ပဲ ရှိနေပါတယ်။ B က အဆင်သင့် ဖြစ်နေရင်တောင် အရင်လူရဲ့ သက်တမ်းက မကုန်သေးဘူးလေ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 370-375
+      - title: Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 370–375
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: silent_for = 3
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: owner A
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: owner A
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: အဲဒီလိုနဲ့ A ဆီက ဘာသံမှ မကြားရဘဲ နည်းနည်း ထပ်ကြာသွားတယ် ဆိုပါစို့။ [[mark:change]] သတ်မှတ်ထားတဲ့ ဆယ်ကို ဒီအတိုင်းပဲ ထားပါမယ်။ [[mark:insert]] ဒီဘက်က သုံးနေရာမှာ ဆယ့်နှစ်လို့ ထည့်ကြည့်မယ်နော်။ [[mark:rerun]] ပြန် Run လိုက်ရင် ဘယ်သူ့နာမည် ပေါ်လာမလဲ။ [[mark:compare]] သုံးတုန်းက A၊ ဆယ့်နှစ်ကျတော့ B ဖြစ်သွားပြီ။ သက်တမ်းကုန်တော့ အရင်နေရာ လွတ်သွားတယ်၊ ပြီးမှ B က ဝင်ယူတာပါ။ ဒီမှာ တာဝန်လာယူမယ့်သူ တစ်ယောက်တည်းပဲ ထည့်ထားသေးတယ်နော်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 370-375
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: silent_for = 3
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: ""
-        text: "silent_for = 12  # "
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: owner B
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: owner B
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: လက်တွေ့မှာတော့ B ရော C ပါ စောင့်ကြည့်နေတာ ဖြစ်နိုင်တယ်။ အပြောင်းအလဲ ရှိတယ်ဆိုတဲ့ စာက နှစ်ယောက်လုံးဆီ ရောက်သွားရင် ဘယ်သူရမလဲ။ [[mark:pause]] သတင်းရတဲ့ အချိန်နဲ့ တာဝန်ယူခွင့်ရတဲ့ အချိန် ခွဲကြည့်ပါဦး။ [[mark:solution]] သတင်းရတဲ့ နှစ်ယောက်လုံး စမ်းယူလို့ရပေမဲ့ လွတ်နေသလား စစ်တာနဲ့ ယူတာကို တစ်ဆက်တည်း လုပ်တဲ့အခါ တစ်ယောက်ပဲ အောင်မြင်ပါမယ်။ တစ်ဖက်က သိမ်းပေးတဲ့ စက်မှာလည်း token အသစ်ကို တွေ့ပြီးရင် အဟောင်းနဲ့ လာရေးတာကို ပယ်ပေးရဦးမယ်နော်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 370-375
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: ဒီအခန်းကို ပိတ်ရင်း ကိုယ့်အလုပ်မှာ အားလုံး တစ်သဘောတည်း ဖြစ်မှရမယ့် အချက်လေးက ဘာလဲ အရင်ရှာကြည့်ပါ။ ကျန်တာတွေထဲကမှ ရှိပြီးသား အချက်အလက်တွေကို သုံးပြီး အသစ်တွေ ဘယ်လို တွက်ထုတ်ကြမလဲဆိုတာ စာအုပ်ရဲ့ တတိယပိုင်းမှာ ဆက်ကြည့်ကြမယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 370-375
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-133-read-events
-  title: DDIA 133 · ခရီးစဉ်နှစ်ခုကို စောင့်ကြည့်သူ ဘယ်နှယောက်လဲ
+  title: DDIA 133 · ဖတ်သွားတဲ့ အဖြေကို ဘာကြောင့် မှတ်ထားချင်တာလဲ။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,245 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        morning = {"A", "B"}
-        night = {"B", "C"}
-        people = morning | night
-        print(sorted(people))
-        print("unique", len(people), "sum", len(morning) + len(night))
+        # Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 513–515
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: ခရီးစဉ်နှစ်ခုကို စောင့်ကြည့်သူ ဘယ်နှယောက်လဲ
+    - id: focus
+      name: ဖတ်သွားတဲ့ အဖြေကို ဘာကြောင့် မှတ်ထားချင်တာလဲ။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 12　·　133</span><b>Reads as events</b></header><article data-fit>ခရီးစဉ်နှစ်ခုကို စောင့်ကြည့်သူ ဘယ်နှယောက်လဲ</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="57" y="243" width="396" height="60" rx="8" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.65s" text-anchor="middle" x="255" y="281" font-family="Arial" font-size="23" font-weight="700" fill="#a3c8ee">LOG</text><rect class="node" x="57" y="148" width="396" height="60" rx="8" style="--at:0.28s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.95s" text-anchor="middle" x="255" y="186" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">VIEWS</text><path class="wire" style="--at:1.04s" d="M150 240v-29m-7 8l7 -8 7 8 M360 240v-29m-7 8l7 -8 7 8" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><rect class="node" x="57" y="53" width="396" height="60" rx="8" style="--at:0.56s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:2.25s" text-anchor="middle" x="255" y="91" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">APPS</text><path class="wire" style="--at:1.33s" d="M150 145v-29m-7 8l7 -8 7 8 M360 145v-29m-7 8l7 -8 7 8" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 513-515</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>12  /  133</strong></header>
+         <section><h1>ဖတ်သွားတဲ့ အဖြေကို ဘာကြောင့် မှတ်ထားချင်တာလဲ။</h1><div class="topics"><article style="--delay:0s"><b>Read event</b></article><article style="--delay:0.21s"><b>Stream-table join</b></article><article style="--delay:0.42s"><b>Query result</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 513–515</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 12　·　133</span><b>Reads as events</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">မနက်ကားကို အေ၊ ဘီ စောင့်ကြည့်တယ်။ ညကားကို ဘီ၊ စီ စောင့်ကြည့်တယ်။ ကားနှစ်စီးစလုံး အချိန်ပြောင်းရင် လူတစ်ယောက်ကို စာတစ်စောင်ပဲ ပို့ဖို့ စာဘယ်နှစောင် လိုလဲ။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">သုံးစောင်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">လေးစောင်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 513-515</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 12　·　133</span><b>Reads as events</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">ညကားဘက်က စက် အဖြေမပို့သေးဘူး။ နှစ်ယောက်ပဲ စောင့်ကြည့်တယ်လို့ ပြောလို့ရမလား။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 513-515</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 12　·　133</span><b>Reads as events</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">အပိုင်းလိုက် အဖြေတွေ ပေါင်းချိန်မှာ ဘာထပ်သလဲ၊ ဘာမရသေးသလဲ စစ်ပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Read trip 1</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">A B</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Read trip 2</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">B C</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Union</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">A B C</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 513-515</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Reads as events</strong></header>
+         <section><h1>အခုရှိနေတဲ့ ပစ္စည်းစာရင်းကို ပြန်ဖတ်လိုက်ရင် အဲဒီလူ ဘာမြင်ခဲ့သလဲ အတိအကျ သိနိုင်မလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 513–515</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Read trip 1
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Read event
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: A B
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Stream-table join
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Read trip 2
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Query result
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: B C
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Union
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: A B C
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -264,66 +123,36 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          ['A', 'B', 'C']
-          unique 3 sum 4
-      rerun:
-        status: success
-        output: |
-          ['A', 'B', 'C', 'D']
-          unique 4 sum 4
+    results: {}
 scenes:
-  - id: predict
-    chapter: ခရီးစဉ်နှစ်ခုကို စောင့်ကြည့်သူ ဘယ်နှယောက်လဲ
-    narration: မနက်ကားကို A နဲ့ B၊ ညကားကို B နဲ့ C က စောင့်ကြည့်နေကြတယ်ဆိုပါစို့။ [[mark:choice]] ကားနှစ်စီးစလုံး အချိန်ပြောင်းရင် လူတစ်ယောက်ကို စာတစ်စောင်ပဲ ပို့ဖို့ စာဘယ်နှစောင် လိုလဲ။ [[mark:think]] မနက်ကားအတွက် နှစ်စောင်၊ ညကားအတွက် နှစ်စောင်လို့ ပို့လိုက်ရင်၊ [[mark:clue]] မနက်ကားဘက်က B နဲ့ ညကားဘက်က B ဟာ လူတစ်ယောက်တည်းဆိုတော့ ဘယ်သူက စာနှစ်စောင် ရသွားမလဲ။
+  - id: focus
+    chapter: ဖတ်သွားတဲ့ အဖြေကို ဘာကြောင့် မှတ်ထားချင်တာလဲ။
+    narration: အွန်လိုင်းကနေ ပစ္စည်းဝယ်ဖို့ ဆုံးဖြတ်တဲ့အခါ ဘယ်နေ့လောက် ပို့ပေးနိုင်မလဲ၊ ပစ္စည်းရှိသေးလားဆိုတဲ့ အချက်တွေ ကြည့်တတ်ကြပါတယ်။ နောက်မှ အဲဒီလူ ဘာမြင်ခဲ့သလဲ ပြန်သိချင်ရင်ရော။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 513-515
+      - title: Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 513–515
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 513 · Reads are events too
-    narration: အောက်ဆုံးခေါင်းစဉ်မှာ ဖတ်ဖို့မေးတဲ့ စာကိုယ်တိုင်ကို ဖြစ်ရပ်တစ်ခုအဖြစ် စဉ်းစားခိုင်းပါတယ်။ ဘာကြောင့်လဲဆိုတော့ ဘာပြောင်းသွားသလဲဆိုတာသာ မှတ်ထားရင် မဝယ်ခင် သုံးသူ မြင်လိုက်တဲ့ ဈေးနဲ့ ပစ္စည်းလက်ကျန်ကို သေချာ ပြန်ပြောနိုင်မလားဆိုတာ စဉ်းစားစရာ ရှိလို့ပါ။
+    narration: အောက်ဆုံးခေါင်းစဉ်မှာ အခုထိ မှတ်တမ်းတင်လာတဲ့ ရေးတဲ့ဘက်ကနေ ဖတ်တဲ့ဘက်ကို လှည့်ကြည့်ခိုင်းပါတယ်။ အစုလိုက်တွက်ဖို့၊ တွဲရှာဖို့ stream processor ထဲမှာ သိမ်းထားရတဲ့ အချက်တွေရှိတယ်နော်။ အဲဒါတွေကို အပြင်ကနေ တိုက်ရိုက် မေးခွင့်ပေးလိုက်ရင် သူကိုယ်တိုင် database လေးတစ်ခုလို ဖြစ်လာပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 12 · p. 513 · Reads are events too
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -362,188 +191,75 @@ scenes:
         page: 3
         zoom: 1.72
         y: 0
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: ကားဂိတ်ဘက် ပြန်လှည့်ကြည့်ရင် မနက်ကားကို မေးတဲ့စာကို မနက်ကားစာရင်းရှိရာ အပိုင်းဆီ ပို့မယ်။ လက်ရှိဇယားနဲ့ တွဲကြည့်တော့ A နဲ့ B ကို ရပါတယ်။ [[mark:next]] ညကားဘက်မှာလည်း အလားတူပါပဲ၊ B နဲ့ C ကို ရပါမယ်။ အခုလက်ရှိသာ သိချင်ရင် တစ်ကြိမ်ဖြေလို့ ရပေမဲ့ နောက်ထပ် ပြောင်းတိုင်း သိချင်ရင် စာရင်းသွင်းပြီး နောင်ဖြစ်ရပ်တွေနဲ့ပါ ဆက်တွဲရပါမယ်။ [[mark:last]] နှစ်ဖက်ကရတာကို လူအမှတ်နဲ့ ပြန်စုပြီး ထပ်သူကို ဖယ်မယ်။ ဒီမှာ တစ်ချက် သတိထားဖို့က အပိုင်းတစ်ခုက အဖြေမပို့သေးရင် အဖြေပြည့်သလို မသုံးပါနဲ့နော်။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      လာမေးတဲ့ မေးခွန်းကိုယ်တိုင်ကို ဖြစ်ရပ်တစ်ခုအဖြစ် မှတ်လို့ရပါတယ်။ အဲဒီမေးခွန်းကို အချက်တွေ သိမ်းထားတဲ့ အပိုင်းဆီ ပို့လိုက်ပါမယ်။
+      [[mark:board-1]] မေးလာတာကို အဲဒီအချိန်က ဇယားထဲက တန်ဖိုးနဲ့ တွဲပေးလိုက်ရင် သူ့ဆီ ပြန်ပေးမယ့် အဖြေ ထွက်လာတာပေါ့။
+      [[mark:board-2]] ပို့ပေးနိုင်မယ့်ရက်နဲ့ ပစ္စည်းရှိမရှိ သူ့ကို ဘယ်လို ပြခဲ့လဲပါ မှတ်ထားမှ နောက်က ဝယ်တဲ့ ဆုံးဖြတ်ချက်နဲ့ ဆက်စပ်ကြည့်လို့ ရပါမယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 513-515
+      - title: Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 513–515
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: B ကို တစ်ခါပဲ ထည့်တော့ ပထမအဖြေထဲကအတိုင်း သုံးစောင်ပါ။ ခရီးစဉ်အလိုက် ခွဲသိမ်းထားရင် စက်တစ်ခုစီက လူရေကို ပေါင်းရုံနဲ့ ထပ်နေသူ မသိနိုင်ပါဘူး။ [[mark:notes]] ဖတ်ဖို့မေးတဲ့စာကို ဖြစ်ရပ်အဖြစ် သတ်မှတ်ရင် အပိုင်းခွဲပို့တာ၊ တွဲတာ၊ ပြန်စုတာတွေကို ရှိပြီးသားစနစ်နဲ့ သုံးနိုင်ပေမဲ့ ပုံမှန် မေးခွန်းအတွက် database မှာ ရှိပြီးသားနည်းက ပိုလွယ်နိုင်ပါတယ်။ ဥပမာ ခရီးသည်ဆုံးဖြတ်တုန်းက ဘယ်ထွက်ချိန်မြင်ခဲ့လဲ သိချင်ရင် ပြန်ဖြေခဲ့တဲ့မူကို လိုသလောက် မှတ်ထားနိုင်ပါတယ်။ ဒါပေမဲ့ ဖတ်သမျှ ထပ်သိမ်းရင် စရိတ်တက်ပြီး လူတစ်ဦးရဲ့ လှုပ်ရှားမှုကို နောက်ကြောင်းလိုက်နိုင်တဲ့ အန္တရာယ် ရှိပါတယ်။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      အခုရှိနေတဲ့ ပစ္စည်းစာရင်းကို ပြန်ဖတ်လိုက်ရင် အဲဒီလူ ဘာမြင်ခဲ့သလဲ အတိအကျ သိနိုင်မလား။
+      [[mark:answer]] မသိနိုင်ပါဘူး။ သူဖတ်ပြီးမှ ပြောင်းသွားနိုင်လို့ပါ။ သူရခဲ့တဲ့ အဖြေကို မှတ်ထားရင်တော့ နေရာနဲ့ ရေးဖတ်ရတဲ့ စရိတ် ထပ်ကုန်မှာပါ။
+
+      လူတစ်ယောက် ဘာကို ကြည့်ပြီး ဆုံးဖြတ်ခဲ့သလဲ သိဖို့ သူရခဲ့တဲ့ အဖြေက အရေးပါပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 513-515
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ကဲ၊ Python မှာ မနက်ကားနဲ့ ညကားဆီက အဖြေကို လူအမှတ်အစု နှစ်ခုနဲ့ ပြထားပြီး တူတာကို တစ်ခါပဲ ထည့်ပြီး ပေါင်းစည်းတဲ့နည်းနဲ့ တစ်ဖက်စီက အရေအတွက်ချင်း ပေါင်းတဲ့နည်းကို ယှဉ်မယ်။ နှစ်ဖက်လုံးက အဖြေ ရပြီးပြီလို့ ယူထားပါတယ်။ [[mark:select]] ညကားစာရင်းမှာ B ရှိနေတာ သတိထားမိတယ်နော်။ [[mark:run]] ဒါဆို Run နှိပ်ကြည့်ပါမယ်။ [[mark:baseline]] နာမည်စာရင်းမှာ A၊ B၊ C သုံးယောက်၊ တစ်ဖက်စီ ပေါင်းလိုက်ရင်တော့ လေးယောက်လို့ ထွက်ပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 513-515
+      - title: Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 513–515
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: '{"B", "C"}'
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: "['A', 'B', 'C']"
-      - id: check-run-1
-        type: expect.output
-        at:
-          afterAction: run
-        contains: unique 3 sum 4
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: unique 3 sum 4
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: ဒီတစ်ခါ ညကားရဲ့ B ကို D နဲ့ အစားထိုးရအောင်။ ဒီတစ်ခါ စုစုပေါင်းနဲ့ လူဦးရေ တူမလား။ [[mark:change]] ခဏရပ်ပြီး ကိုယ်တိုင်လည်း ပြင်ကြည့်ပါနော်။ [[mark:insert]] C က ညကားမှာပဲ ရှိနေပါသေးတယ်။ B ကတော့ မနက်ကားဘက်မှာပဲ ကျန်တော့မယ်။ [[mark:rerun]] Run နှိပ်လိုက်တဲ့အခါမှာတော့၊ [[mark:compare]] B ထပ်တုန်းက သုံးနဲ့လေး ထွက်ပေမဲ့ အခု D ဖြစ်သွားတော့ မထပ်တော့လို့ နှစ်ခုလုံး လေး ဖြစ်သွားပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 513-515
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: '{"B", "C"}'
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "morning = {\"A\", \"B\"}\nnight = "
-        text: '{"D", "C"}  # '
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: "['A', 'B', 'C', 'D']"
-      - id: check-rerun-1
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: unique 4 sum 4
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: unique 4 sum 4
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: တကယ်လို့ ညကားဘက်က စက် အဖြေမပို့သေးဘူးဆိုရင် နှစ်ယောက်ပဲ စောင့်ကြည့်တယ်လို့ ပြောလို့ရမလား။ [[mark:pause]] တစ်ဖက်က သိရသလောက်နဲ့ ဘာကိုတော့ အတည်ပြုလို့ ရမလဲပေါ့။ [[mark:solution]] အနည်းဆုံး နှစ်ယောက်ရှိတယ်လို့ပဲ ပြောနိုင်ပါမယ်။ အတိအကျလိုရင် နှစ်ဖက်စလုံးရတဲ့အထိ စောင့်ပြီး မတူသူတွေကို ရေတွက်ရတာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 513-515
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: စာပို့ဖို့ လူစာရင်း ပေါင်းခဲ့သလို အပိုင်းလိုက် ရလာတဲ့ အဖြေတွေကို ပေါင်းတဲ့အခါ ဘယ်သူ ထပ်နေသလဲ၊ ဘယ်သူ့ဆီက အဖြေ မရသေးသလဲ နှစ်ခုလုံး စစ်ရပါမယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 513-515
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

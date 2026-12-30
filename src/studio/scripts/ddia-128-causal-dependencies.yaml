@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-128-causal-dependencies
-  title: DDIA 128 · ဖယ်ပြီးသားလူဆီ စာ မပို့မိစေဖို့
+  title: DDIA 128 · မိတ်ဆွေစာရင်းက ဖယ်ပြီးမှ ဘာလို့ စာရောက်သွားလဲ။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,244 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        lists = {4: "ABC", 5: "AC"}
-        local = 4
-        required = 5
-        print(lists[local] if local >= required else "wait")
+        # Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 493–494
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: ဖယ်ပြီးသားလူဆီ စာ မပို့မိစေဖို့
+    - id: focus
+      name: မိတ်ဆွေစာရင်းက ဖယ်ပြီးမှ ဘာလို့ စာရောက်သွားလဲ။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 12　·　128</span><b>Causal dependencies</b></header><article data-fit>ဖယ်ပြီးသားလူဆီ စာ မပို့မိစေဖို့</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="57" y="243" width="396" height="60" rx="8" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.65s" text-anchor="middle" x="255" y="281" font-family="Arial" font-size="23" font-weight="700" fill="#a3c8ee">LOG</text><rect class="node" x="57" y="148" width="396" height="60" rx="8" style="--at:0.28s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.95s" text-anchor="middle" x="255" y="186" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">VIEWS</text><path class="wire" style="--at:1.04s" d="M150 240v-29m-7 8l7 -8 7 8 M360 240v-29m-7 8l7 -8 7 8" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><rect class="node" x="57" y="53" width="396" height="60" rx="8" style="--at:0.56s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:2.25s" text-anchor="middle" x="255" y="91" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">APPS</text><path class="wire" style="--at:1.33s" d="M150 145v-29m-7 8l7 -8 7 8 M360 145v-29m-7 8l7 -8 7 8" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 493-494</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>12  /  128</strong></header>
+         <section><h1>မိတ်ဆွေစာရင်းက ဖယ်ပြီးမှ ဘာလို့ စာရောက်သွားလဲ။</h1><div class="topics"><article style="--delay:0s"><b>Unfriend</b></article><article style="--delay:0.21s"><b>Send message</b></article><article style="--delay:0.42s"><b>Notification</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 493–494</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 12　·　128</span><b>Causal dependencies</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ခရီးစဉ်အဖွဲ့ကနေ လူတစ်ယောက် ဖယ်ပြီးမှ ကျန်သူတွေဆီ ခရီးအချက်အလက်ပို့တယ်။ အဖွဲ့စာရင်းနဲ့ ပို့မယ့်စာက သီးခြားလမ်းက လာရင် စာအရင်ရောက်တဲ့အခါ တန်းပို့သင့်လား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">ဖယ်ပြီးကြောင်း လိုက်မီမှ ပို့မယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">တန်းပို့မယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 493-494</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 12　·　128</span><b>Causal dependencies</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">သတင်းထုတ်ချိန် အဖွဲ့ဝင်တွေကိုပဲ ပို့ရမယ်။ နောက်မူ ခြောက်မှာ လူသစ် ဒီ ဝင်လာရင် လက်ရှိစာရင်းကို သုံးလို့ရလား။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 493-494</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 12　·　128</span><b>Causal dependencies</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">အပြင်ကို တစ်ခါပို့ပြီး ပြန်ယူမရတဲ့အခါ ရှေ့က ဘာပြီးထားရမလဲ အရင်စစ်ပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">List v4</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">A B C</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Needs v5</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Wait</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">List v5</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">A C</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 493-494</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Causal dependencies</strong></header>
+         <section><h1>ခဏနေရင် မိတ်ဆွေစာရင်းက ပြန်မှန်တော့မှာပဲဆိုပြီး ဒီပြဿနာကို ထားလိုက်လို့ရမလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 493–494</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: List v4
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Unfriend
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: A B C
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Send message
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Needs v5
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Notification
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Wait
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: List v5
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: A C
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -263,56 +123,28 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          wait
-      rerun:
-        status: success
-        output: |
-          AC
+    results: {}
 scenes:
-  - id: predict
-    chapter: ဖယ်ပြီးသားလူဆီ စာ မပို့မိစေဖို့
-    narration: ခရီးစဉ်အဖွဲ့ကနေ လူတစ်ယောက် ဖယ်ပြီးမှ ကျန်သူတွေဆီ ခရီးအချက်အလက်ပို့တယ်ဆိုပါစို့။ [[mark:choice]] အဖွဲ့စာရင်းနဲ့ ပို့မယ့်စာက သီးခြားလမ်းက လာရင် စာအရင်ရောက်တဲ့အခါ တန်းပို့သင့်လား။ [[mark:think]] ပို့မယ့် စက်က ဘယ်သူတွေကို အဖွဲ့ဝင်လို့ မြင်နေသေးလဲ စဉ်းစားကြည့်ပါနော်။ [[mark:clue]] စာပြီးမှ အဖွဲ့ဝင်စာရင်း ပြင်လိုက်ရင် ပို့ပြီးသား စာကို ပြန်ယူနိုင်လား။
+  - id: focus
+    chapter: မိတ်ဆွေစာရင်းက ဖယ်ပြီးမှ ဘာလို့ စာရောက်သွားလဲ။
+    narration: လမ်းခွဲလိုက်တဲ့ ချစ်သူကို မိတ်ဆွေစာရင်းက အရင်ဖယ်တယ်။ ပြီးမှ ကျန်မိတ်ဆွေတွေဆီ သူ့အကြောင်း ရေးပို့လိုက်တာ ဖယ်ထားတဲ့လူဆီပါ အကြောင်းကြားစာ ရောက်သွားတယ်။ ဘယ်နေရာမှာ လွဲသွားတာလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 493-494
+      - title: Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 493–494
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 493 · The limits of total ordering
     narration: စာအုပ်ထဲက အပေါ်ဆုံး သုံးချက်မှာ စက်တစ်လုံး မနိုင်လို့ အပိုင်းခွဲတာ၊ ဒေသမတူလို့ ခေါင်းဆောင် သီးခြားထားတာ၊ ဝန်ဆောင်မှုတစ်ခုစီ သီးခြားသိမ်းတာ တွေ့မယ်။ အကြောင်းရင်းမတူပေမဲ့ အားလုံးအတွက် အစဉ်တစ်ခုတည်း ဘယ်က ရမလဲဆိုတဲ့ ပြဿနာ တူတယ်ဆိုတာကို ဒီနေရာမှာ သတိထားပါ။
@@ -320,7 +152,7 @@ scenes:
       - title: DDIA · 2017 · Ch. 12 · p. 493 · The limits of total ordering
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -345,178 +177,75 @@ scenes:
         page: 2
         zoom: 1.72
         y: 0
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: whiteboard မှာ A၊ B၊ C ဆိုပြီး သုံးယောက် ရှိတယ်လို့ ယူကြမယ်။ ပို့ပေးမယ့်စက်မှာ မူလေးပဲ ရှိတယ်ဆိုတော့ သုံးယောက်စလုံး အဖွဲ့ဝင်အဖြစ် မြင်နေတုန်းပါ။ [[mark:next]] ဒါပေမဲ့ စာမှာ ပို့သူ မြင်ပြီးသား အဖွဲ့စာရင်းမူ ငါးကို ညွှန်းထားတဲ့အတွက် စက်က မူလေးမှာပဲ ရှိလို့ ခဏထိန်းထားတာပါ။ [[mark:last]] မူငါး ရောက်လာတော့ B မပါတော့ဘူးလေ။ ဒီတော့ အခုမှ A နဲ့ C ကိုပဲ ပို့ကြမယ်။ ဒီနမူနာမှာ အဖွဲ့တစ်ခုအတွက် မူတစ်ခုချင်း အစဉ်ရှိတယ်လို့ ယူထားပါတယ်။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      စာပို့သူဘက်က ကြည့်ရင် မိတ်ဆွေစာရင်း ပြောင်းပြီးသွားမှ အဲဒီစာကို ရေးတာပါ။
+      [[mark:board-1]] ဒါပေမဲ့ မိတ်ဆွေစာရင်းနဲ့ စာတွေကို သီးခြားစီ သိမ်းထားတဲ့အခါ အကြောင်းကြားပေးမယ့်စနစ်ဆီ စာပို့တဲ့ ဖြစ်ရပ်က အရင်ရောက်လာနိုင်ပါတယ်။
+      [[mark:board-2]] မိတ်ဆွေစာရင်း အဟောင်းနဲ့ တွဲကြည့်မိတော့ ဖယ်ထားတဲ့လူကလည်း စာပို့ရမယ့်အထဲ ပါသွားတာပေါ့။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 493-494
+      - title: Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 493–494
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: ဒါကြောင့် ပထမအဖြေအတိုင်း ဖယ်ပြီးတာကို လိုက်မီမှ ပို့ရပါမယ်။ အကြောင်းအကျိုး ဆက်နွှယ်တဲ့ အစဉ်ကို လမ်းကြောင်းနှစ်ခုကြားပါ သယ်သွားဖို့ လိုတာပေါ့။ [[mark:notes]] ဖြစ်ရပ်အားလုံးကို ခေါင်းဆောင်တစ်ခုဆီ ပို့ပြီး အစဉ်ပေးနိုင်ပေမဲ့ စက်တစ်လုံး မနိုင်တာ၊ ဒေသဝေးတာ၊ စနစ်သီးခြားဖြစ်တာ ရှိပါတယ်။ အဲဒီမှာ တစ်ပိုင်းစီရဲ့ နံပါတ်ကို ယှဉ်ရုံ မလုံလောက်ဘူး။ ယုတ္တိနာရီနဲ့ အစဉ်စီလို့ရတာတောင် မရောက်သေးတဲ့ အရင်စာ ရှိမရှိ သိဖို့ အချက်ထပ်လိုပါသေးတယ်။ ဘာလို့လဲဆိုတော့ စာရင်းချင်း နောက်မှ ပြန်ညှိလို့ရပေမဲ့ ပို့ပြီးသား အကြောင်းကြားစာကို လက်ခံသူ မမြင်ခဲ့အောင် ပြန်လုပ်လို့မရလို့ပါ။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      ခဏနေရင် မိတ်ဆွေစာရင်းက ပြန်မှန်တော့မှာပဲဆိုပြီး ဒီပြဿနာကို ထားလိုက်လို့ရမလား။
+      [[mark:answer]] မရပါဘူး။ စာရင်းကို ပြန်ပြင်ပေးနိုင်ပေမယ့် ပို့ပြီးသား အကြောင်းကြားစာကို တစ်ဖက်လူက မြင်သွားနိုင်ပြီလေ။
+
+      ဒီမှာ စာမပို့ခင် သိရမှာက ဘယ်မိတ်ဆွေစာရင်းကို မြင်ပြီး ဒီစာကို ရေးခဲ့သလဲဆိုတာပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 493-494
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ဒီ Python နမူနာမှာ အဖွဲ့ဝင်စာရင်းကို မူအလိုက် သိမ်းထားပြီး ကိုယ့်စက်မှာ ဘယ်မူအထိ ရှိသလဲဆိုတာ စာပို့ဖို့ အနည်းဆုံးလိုတဲ့ မူနဲ့ ယှဉ်မယ်။ အဖွဲ့တစ်ခုရဲ့ မူတွေ အစဉ်မပြတ် ရလာတယ်လို့ ယူထားပါတယ်။ [[mark:select]] လက်ရှိက လေး၊ အနည်းဆုံး လိုတာက ငါးဆိုတော့၊ [[mark:run]] Run နှိပ်ပြီး အဖြေကို ကြည့်ရအောင်။ [[mark:baseline]] wait လို့ပဲ ပြန်လာပါတယ်။ တစ်ယောက်ဆီကိုမှ မပို့သေးဘူးနော်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 493-494
+      - title: Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 493–494
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: local = 4
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: wait
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: wait
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: ဒါဆို လက်ရှိစက်မှာ မူငါး ရလာပြီဆိုရင် ဘယ်သူတွေဆီ စာပို့မလဲ။ [[mark:change]] ခဏရပ်ပြီး စမ်းကြည့်လို့ ရပါတယ်။ [[mark:insert]] လေးနေရာမှာ ငါး ထည့်လိုက်တာက အဖွဲ့ဝင်စာရင်း အသစ် ရောက်လာပြီလို့ ဆိုလိုတာပါ။ [[mark:rerun]] ပြန်ပြီး Run ကြည့်မယ်။ [[mark:compare]] အခု A နဲ့ C ကိုပဲ ရွေးပါတယ်။ မူလေးနဲ့ တန်းပို့ခဲ့ရင် B ဆီပါ ရောက်သွားမှာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 493-494
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: local = 4
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "lists = {4: \"ABC\", 5: \"AC\"}\n"
-        text: "local = 5  # "
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: AC
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: AC
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: တကယ်လို့ သတင်းထုတ်ချိန် အဖွဲ့ဝင်တွေကိုပဲ ပို့ရမယ်ဆိုပါစို့။ နောက်မူ ခြောက်မှာ D ထပ်ဝင်လာရင် လက်ရှိစာရင်းကို သုံးလို့ရလား။ [[mark:pause]] ဒီစာကို ထုတ်တုန်းက D က အဖွဲ့ထဲ ရှိမရှိ စဉ်းစားကြည့်ပါ။ [[mark:solution]] မရပါဘူး၊ ထုတ်ချိန်က မူငါးကို ပြန်ဖတ်ရပါမယ်။ လက်ရှိမှာလည်း ခွင့်ရှိမှ ပို့ရမယ်ဆိုရင် အဲဒီနှစ်မူလုံးမှာ ပါသူကိုပဲ ရွေးရမှာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 493-494
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: စာတစ်စောင် ပို့လိုက်ပြီးရင် ဖတ်တဲ့သူ မမြင်ခဲ့သလို ပြန်လုပ်လို့ မရပါဘူး။ ဒါကြောင့် မပို့ခင် ဘယ်အပြောင်းအလဲအထိ ကိုယ်က သိထားရမလဲ စစ်ဖို့ လိုပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 493-494
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

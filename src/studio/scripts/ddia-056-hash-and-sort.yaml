@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-056-hash-and-sort
-  title: DDIA 056 · ခရီးသည်တစ်ယောက်ရဲ့ မှတ်တမ်းတွေ စုချင်တယ်
+  title: DDIA 056 · လူတစ်ယောက်ရဲ့ စာတွေကို တစ်ပိုင်းတည်းမှာ ဘယ်လို စုမလဲ။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,245 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        days = [3, 5, 8]
-        mix_day = False
-        slots = [(9 + d if mix_day else 9) % 16 for d in days]
-        print("slots", slots)
-        print("partitions", sorted({v // 8 for v in slots}))
+        # Martin Kleppmann · First edition (2017) · Chapter 6 · pp. 203–205
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: ခရီးသည်တစ်ယောက်ရဲ့ မှတ်တမ်းတွေ စုချင်တယ်
+    - id: focus
+      name: လူတစ်ယောက်ရဲ့ စာတွေကို တစ်ပိုင်းတည်းမှာ ဘယ်လို စုမလဲ။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 06　·　056</span><b>Hash &amp; sort keys</b></header><article data-fit>ခရီးသည်တစ်ယောက်ရဲ့ မှတ်တမ်းတွေ စုချင်တယ်</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="25" y="138" width="156" height="74" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.20s" text-anchor="middle" x="103" y="184" font-family="Arial" font-size="24" font-weight="700" fill="#ffbb6c">ROUTER</text><rect class="node" x="317" y="35" width="155" height="71" rx="12" style="--at:0.10s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.56s" d="M185 174H248V70H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.42s" text-anchor="middle" x="395" y="79" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">A – G</text><rect class="node" x="317" y="140" width="155" height="71" rx="12" style="--at:0.24s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.91s" d="M185 174H248V175H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.77s" text-anchor="middle" x="395" y="184" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">H – P</text><rect class="node" x="317" y="245" width="155" height="71" rx="12" style="--at:0.38s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.26s" d="M185 174H248V280H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.12s" text-anchor="middle" x="395" y="289" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">Q – Z</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 203-205</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>6  /  056</strong></header>
+         <section><h1>လူတစ်ယောက်ရဲ့ စာတွေကို တစ်ပိုင်းတည်းမှာ ဘယ်လို စုမလဲ။</h1><div class="topics"><article style="--delay:0s"><b>Hash the key</b></article><article style="--delay:0.21s"><b>Scattered timestamps</b></article><article style="--delay:0.42s"><b>User ID and timestamp</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 6 · pp. 203–205</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 06　·　056</span><b>Hash &amp; sort keys</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ခရီးသည်တစ်ယောက်ရဲ့ တစ်လစာ လက်မှတ်ကို တစ်ပိုင်းထဲက ရှာချင်တယ်။ လူတွေလည်း စက်အမျိုးမျိုးဆီ ပြန့်စေချင်တယ်။ ဘာကို ဟက်ရှ် လုပ်မလဲ။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">ခရီးသည်အမှတ်ပဲ</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">ခရီးသည်နဲ့ ရက် တွဲလျက်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 203-205</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 06　·　056</span><b>Hash &amp; sort keys</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">တစ်ရက်တည်းမှာ တစ်ယောက်တည်း နှစ်စောင်ဝယ်ရင် အစဉ်ထဲ ဘာထပ်ထည့်မလဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 203-205</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 06　·　056</span><b>Hash &amp; sort keys</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">စုချင်တဲ့အမှတ်နဲ့ ခွဲ၊ အတွင်းမှာ ရှာချင်တဲ့အတိုင်း စီပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">user A</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">hash 9</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">range 8..15</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">part B</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="23" font-weight="700" fill="#a3c8ee">days 3, 5, 8</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">scan 3 to 5</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 203-205</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Hash &amp; sort keys</strong></header>
+         <section><h1>အချိန်အပိုင်းအခြားတစ်ခုအတွင်း လူတစ်ယောက် တင်ခဲ့တာတွေ ရှာဖို့ အပိုင်းတိုင်းကို မေးဖို့ လိုသေးလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 6 · pp. 203–205</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: user A
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Hash the key
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: hash 9
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Scattered timestamps
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: range 8..15
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: User ID and timestamp
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: part B
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: days 3, 5, 8
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: scan 3 to 5
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -264,58 +123,28 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          slots [9, 9, 9]
-          partitions [1]
-      rerun:
-        status: success
-        output: |
-          slots [12, 14, 1]
-          partitions [0, 1]
+    results: {}
 scenes:
-  - id: predict
-    chapter: ခရီးသည်တစ်ယောက်ရဲ့ မှတ်တမ်းတွေ စုချင်တယ်
-    narration: ခရီးသည်တစ်ယောက်က ဒီလအတွင်း သူ ဝယ်ထားတဲ့ လက်မှတ်အားလုံးကို ပြန်ကြည့်ချင်ပါတယ်။ [[mark:choice]] သူ့လက်မှတ်တွေ တစ်ပိုင်းတည်းမှာ စုနေရင် ရှာရတာ လွယ်ပါမယ်။ တစ်ဖက်မှာလည်း ခရီးသည်အမျိုးမျိုးကို စက်အမျိုးမျိုးပေါ် ဖြန့်ထားချင်တယ်။ [[mark:think]] ဒါဆို အပိုင်းရွေးပေးမယ့် hash ကို တွက်တဲ့အခါ ဘယ်အချက်ကို သုံးရင် ကောင်းမလဲ။ [[mark:clue]] ဒီနေ့ဝယ်တဲ့သူကပဲ မနက်ဖြန် နောက်တစ်စောင် ထပ်ဝယ်တဲ့အခါ အဲဒီအပိုင်းထဲပဲ ပြန်ရောက်စေချင်တယ်နော်။
+  - id: focus
+    chapter: လူတစ်ယောက်ရဲ့ စာတွေကို တစ်ပိုင်းတည်းမှာ ဘယ်လို စုမလဲ။
+    narration: ပုံထဲက အချိန်တွေ တစ်စက္ကန့်စီပဲ ကွာပေမဲ့ hash လုပ်လိုက်တာနဲ့ အပိုင်းအမျိုးမျိုးဆီ ကွဲထွက်သွားပါတယ်။ ဒါဆို လူတစ်ယောက် တင်ခဲ့တဲ့စာတွေကို အချိန်လိုက် ဖတ်ချင်ရင် ဘယ်လို ခွဲသိမ်းမလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 203-205
+      - title: Martin Kleppmann · First edition (2017) · Chapter 6 · pp. 203–205
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 203 · Partitioning by Hash of Key
     narration: စာမျက်နှာ အောက်ပိုင်းမှာ သုံးဆယ့်နှစ် bit ရှိတဲ့ hash တန်ဖိုး ထုတ်တဲ့ ဥပမာကို ကြည့်ရအောင်။ ဆင်တူတဲ့ အဝင်တွေကို ပြန့်သွားအောင် လုပ်ပေးနိုင်ပေမဲ့ အတိအကျ တူတဲ့ အဝင်ဆိုရင်တော့ ဘယ်စက်မှာ တွက်တွက် အဖြေတူရပါမယ်။ ဒါကြောင့် ဘာသာစကားထဲ အသင့်ပါလာတဲ့ hash function တိုင်းကို တန်းယူသုံးလို့ မရတာပါ။
@@ -323,7 +152,7 @@ scenes:
       - title: DDIA · 2017 · Ch. 6 · p. 203 · Partitioning by Hash of Key
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -362,188 +191,75 @@ scenes:
         page: 3
         zoom: 1.72
         y: 0
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: ကဲ၊ ခရီးသည် အေ ရဲ့ အမှတ်ကို hash လုပ်လိုက်တာ ကိုး ရတယ်ဆိုပါစို့။ hash လုပ်တယ်ဆိုတာ ဒီနေရာမှာ မူလအမှတ်တွေကို နေရာအနှံ့ ပြန့်သွားစေမယ့် ကိန်းတွေအဖြစ် ပြောင်းပေးတာပါ။ အေ ရဲ့ အမှတ်ကိုပဲ ထပ်ထည့်ရင်တော့ ဘယ်စက်မှာဖြစ်ဖြစ် ကိုးပဲ ပြန်ရမယ်နော်။ [[mark:next]] ရှစ်ကနေ ဆယ့်ငါးအထိကို အပိုင်း ဘီက တာဝန်ယူထားတော့ ကိုးဟာ အဲဒီထဲမှာ ကျပါတယ်။ ဒီတော့ အေ ဝယ်တဲ့ လက်မှတ်တိုင်း ဘီပေါ် ရောက်လာပါမယ်။ [[mark:last]] အခု သူက သုံးရက်၊ ငါးရက်နဲ့ ရှစ်ရက်နေ့တွေမှာ ဝယ်ထားတယ်။ သုံးရက်ကနေ ငါးရက်နေ့အထိ ရှာချင်ရင် ရက်အလိုက် စီထားတဲ့ထဲက ရှေ့နှစ်စောင်ကို ဆက်တိုက် ယူလိုက်ရုံပေါ့။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      ဆင်တူတဲ့ key တွေကို hash က နေရာအနှံ့ ဖြန့်ပေးနိုင်ပါတယ်။ ဒါပေမဲ့ key တူရင် ဘယ်စက်မှာ တွက်တွက် အဖြေတူအောင် တွက်နည်း သတ်မှတ်ထားရပါမယ်။
+      [[mark:board-1]] ပုံထဲက ပထမသုံးစက္ကန့်ကိုပဲ လိုက်ကြည့်ရင် အပိုင်း သုည၊ နှစ်၊ ခြောက်ဆီ ရောက်သွားတယ်။ အချိန်တစ်ပိုင်းစာကို တစ်နေရာတည်းမှာ ဆက်ဖတ်လို့ မရတော့ဘူးနော်။
+      [[mark:board-2]] စာတင်တဲ့ ဥပမာမှာတော့ user ID နဲ့ အပိုင်းရွေးပြီး အထဲမှာ တင်တဲ့အချိန်နဲ့ စီထားပါတယ်။ လူတစ်ယောက်ရဲ့ စာတွေ တစ်နေရာတည်းမှာ စုသွားတာပေါ့။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 203-205
+      - title: Martin Kleppmann · First edition (2017) · Chapter 6 · pp. 203–205
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: အဖြေက က ပါ။ ခရီးသည်အမှတ်ကိုပဲ hash လုပ်ပြီး အပိုင်းရွေးမယ်၊ ရက်စွဲကိုတော့ အထဲမှာ စီဖို့ သုံးပါမယ်။ ရက်စွဲပါ တွဲပြီး hash လုပ်လိုက်ရင် တစ်ယောက်တည်းရဲ့ လက်မှတ်တွေ အပိုင်းကွဲသွားနိုင်ပါတယ်။ [[mark:notes]] စက်တစ်လုံးနဲ့ တစ်လုံး အဖြေကွဲနိုင်တဲ့ hash ကို ရှောင်ပြီး တွက်နည်းရော၊ အဝင်စာသားကို byte ပြောင်းတဲ့နည်းပါ တူအောင် သတ်မှတ်ရပါတယ်။ အနီးကပ် နံပါတ်တွေက နေရာကွဲသွားလို့ ခရီးသည်အမှတ် တစ်ရာကနေ နှစ်ရာအထိကို ရှာမယ်ဆိုရင် အပိုင်းစုံ မေးရနိုင်တယ်နော်။ နောက်တစ်ခုက consistent hashing ဆိုတာ စက်အဝင်အထွက် ရှိတဲ့အခါ နယ်နိမိတ်နဲ့ တာဝန် ခွဲပေးတဲ့နည်းကို ပြောတာပါ။ မိတ္တူတွေထဲက data တူနေမယ်လို့ အာမခံတာနဲ့ သဘောချင်း မတူပါဘူး။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      အချိန်အပိုင်းအခြားတစ်ခုအတွင်း လူတစ်ယောက် တင်ခဲ့တာတွေ ရှာဖို့ အပိုင်းတိုင်းကို မေးဖို့ လိုသေးလား။
+      [[mark:answer]] User ID အတိအကျ သိထားရင် သူ့အပိုင်းကိုပဲ သွားပြီး လိုတဲ့အချိန်အတွင်းက စာတွေကို ဆက်တိုက် ဖတ်လို့ရပါတယ်။
+
+      အပိုင်းရွေးဖို့ user ID ကို သုံးပြီး အထဲမှာ အချိန်နဲ့ စီပေးထားတာပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 203-205
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: Python မှာ လွယ်လွယ် တွက်ကြည့်လို့ ရအောင် hash တန်ဖိုးကို ကိုးလို့ ကြိုပေးထားမယ်။ ဆယ့်ခြောက်နဲ့ စားပြီး အကြွင်းယူတာက သုညကနေ ဆယ့်ငါးအတွင်းပဲ ကျစေချင်လို့ပါ။ ပြီးရင် ရှစ်နေရာစီ အုပ်စုခွဲပြီး အပိုင်းအမှတ် ထုတ်ပါမယ်။ [[mark:select]] ဒီမှာ ရက် မထည့်သေးဘူးဆိုတော့ သုံးရက်လုံး ဘယ်နေရာ ရောက်မလဲ။ [[mark:run]] ကဲ၊ Run ကြည့်မယ်။ [[mark:baseline]] ကိုးချည်းပဲ သုံးခါ ရတဲ့အတွက် လက်မှတ်သုံးစောင်လုံး တစ်ပိုင်းတည်းမှာ ရှိပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 203-205
+      - title: Martin Kleppmann · First edition (2017) · Chapter 6 · pp. 203–205
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: mix_day = False
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: slots [9, 9, 9]
-      - id: check-run-1
-        type: expect.output
-        at:
-          afterAction: run
-        contains: partitions [1]
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: partitions [1]
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: ဒီတစ်ခါ ရက်စွဲပါ တွဲလိုက်တဲ့အခါ ဖြစ်နိုင်တာကို ကြည့်ကြရအောင်။ [[mark:change]] ဒီနေရာမှာ ရက်ကိုပါ သုံးဖို့ True လို့ ပြောင်းပေးလိုက်ပါ။ [[mark:insert]] ဥပမာတွက်ဖို့ ကိုးထဲကို ရက်အလိုက် ပေါင်းပေးထားပါတယ်။ ရှစ်ရက်နေ့ဆို ဆယ့်ခြောက် ကျော်သွားပြီနော်။ [[mark:rerun]] ပြန်ပြီး Run ကြည့်ပါမယ်။ [[mark:compare]] စောစောက ကိုးချည်း ရနေရာက ဆယ့်နှစ်၊ ဆယ့်လေး၊ တစ် ဖြစ်လာတော့ နှစ်ပိုင်း ကွဲသွားပါတယ်။ ဒီကိန်းတွေက သဘောတရား မြင်ရအောင် ရွေးထားတဲ့ ဥပမာလေးပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 203-205
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: mix_day = False
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "days = [3, 5, 8]\n"
-        text: "mix_day = True  # "
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: slots [12, 14, 1]
-      - id: check-rerun-1
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: partitions [0, 1]
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: partitions [0, 1]
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: ဒါဆို ခရီးသည်တစ်ယောက်တည်းက တစ်ရက်တည်းမှာ လက်မှတ်နှစ်စောင် ဝယ်လိုက်ရင်ရော။ [[mark:pause]] အပိုင်းလည်း မကွဲဘဲ လက်မှတ်နှစ်စောင်ကိုလည်း ခွဲလို့ရအောင် ဘာထပ်ထည့်မလဲ။ [[mark:solution]] အပိုင်းကို ခရီးသည်အမှတ်နဲ့ပဲ ရွေးပြီး အတွင်းမှာ စီတဲ့ ရက်စွဲရဲ့ နောက်က လက်မှတ်အမှတ် ထည့်ပေးလိုက်ပါ။ ရက်အစဉ်လည်း မပျက်ဘဲ နှစ်စောင် ခွဲနိုင်သွားပါမယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 203-205
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: အဓိကက ဘယ်အချက် တူတဲ့သူတွေကို တစ်နေရာတည်းမှာ စုချင်လဲ၊ အဲဒါနဲ့ အပိုင်းကို ရွေးပါ။ အထဲရောက်မှ ကိုယ်ဆက်တိုက် ဖတ်ချင်တဲ့ အစဉ်နဲ့ စီပေးရတာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 203-205
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

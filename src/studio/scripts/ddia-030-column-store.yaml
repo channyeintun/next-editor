@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-030-column-store
-  title: DDIA 030 · တိုင်သုံးတိုင်ပဲ ဖတ်မယ်
+  title: DDIA 030 · Column အနည်းငယ်ဖတ်ပြီး အရောင်းကို တွက်လို့ရမလား
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,244 +10,106 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        a = [1,1,0,1]
-        b = [1,0,1,1]
-        money = [100,200,300,400]
-        print(sum(v for x,y,v in zip(a,b,money) if x and y))
+        product_sk = [69, 69, 69, 69, 74, 31, 31, 31, 31, 29, 30, 30, 31, 31, 31, 68, 69, 69]
+        bitmaps = {p: [int(value == p) for value in product_sk] for p in (30, 68, 69)}
+        selected = [any(bits) for bits in zip(*bitmaps.values())]
+        print([value for value, keep in zip(product_sk, selected) if keep])
   slides:
-    - id: opening
-      name: တိုင်သုံးတိုင်ပဲ ဖတ်မယ်
+    - id: focus
+      name: Column အနည်းငယ်ဖတ်ပြီး အရောင်းကို တွက်လို့ရမလား
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 03　·　030</span><b>Column stores and bitmaps</b></header><article data-fit>တိုင်သုံးတိုင်ပဲ ဖတ်မယ်</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="24" y="138" width="164" height="76" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:0.45s" text-anchor="middle" x="106" y="184" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">SCAN</text><rect class="node" x="315" y="34" width="174" height="71" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.66s" d="M192 174H248V69H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.46s" text-anchor="middle" x="402" y="78" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">SHOP</text><rect class="node" x="315" y="139" width="174" height="71" rx="12" style="--at:0.36s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.02s" d="M192 174H248V174H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.82s" text-anchor="middle" x="402" y="183" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">BOOK</text><rect class="node" x="315" y="244" width="174" height="71" rx="12" style="--at:0.54s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.38s" d="M192 174H248V279H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.18s" text-anchor="middle" x="402" y="288" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">AMOUNT</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 95-99</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>3  /  030</strong></header>
+         <section><h1>Column အနည်းငယ်ဖတ်ပြီး အရောင်းကို တွက်လို့ရမလား</h1><div class="topics"><article style="--delay:0s"><b>Project three columns</b></article><article style="--delay:0.21s"><b>Align row positions</b></article><article style="--delay:0.42s"><b>Combine bitmaps</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 95–99</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 03　·　030</span><b>Column stores and bitmaps</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ဆိုင်အေမှာ စာအုပ်ခုနစ် ရောင်းရငွေကိုပဲ သိချင်တယ်။ ရောင်းစာရင်းမှာ တိုင်ငါးဆယ်ရှိရင် အကုန်ဖတ်ဖို့ လိုမလား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">ဆိုင်၊ စာအုပ်၊ ငွေ သုံးတိုင်ပဲ လိုတယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">ငါးဆယ်လုံး လိုမယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 95-99</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 03　·　030</span><b>Column stores and bitmaps</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">ဆိုင်အေမှာ စာအုပ်ခုနစ် မဟုတ်တာကိုပဲ ပေါင်းရင်ရော။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 95-99</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 03　·　030</span><b>Column stores and bitmaps</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">တစ်နေရာတည်းက ဘစ်တွေဟာ တစ်တန်းတည်းကို ညွှန်းရမယ်။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Shop A</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">1 1 0 1</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Book 7</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">1 0 1 1</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">AND</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">1 0 0 1</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 95-99</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Column stores and bitmaps</strong></header>
+         <section><h1>Column တစ်ခုကိုပဲ သီးခြားစီလိုက်လို့ bitmap နေရာတွေ ပြောင်းသွားရင် အရင်အတိုင်း AND လုပ်လို့ရမလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 95–99</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Shop A
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Project three columns
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 1 1 0 1
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Align row positions
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Book 7
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Combine bitmaps
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 1 0 1 1
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: AND
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 1 0 0 1
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -264,68 +126,39 @@ runtime:
   fixture:
     latencyMs: 350
     results:
-      run:
+      run-book:
         status: success
         output: |
-          500
-      rerun:
-        status: success
-        output: |
-          1000
+          [69, 69, 69, 69, 30, 30, 68, 69, 69]
 scenes:
-  - id: predict
-    chapter: တိုင်သုံးတိုင်ပဲ ဖတ်မယ်
-    narration: |-
-      အခု ဆိုင် A ရဲ့ စာအုပ် နံပါတ်ခုနစ်အတွက် ရောင်းရငွေကို မေးမယ်။ တခြားစာအုပ်တွေ၊ တခြားဆိုင်တွေ ရောနေတဲ့ အရောင်းဇယားကြီးထဲက ကျွန်တော်တို့ လိုတာ အဲဒီနှစ်ချက် ကိုက်တဲ့ row တွေပါ။
-      [[mark:choice]] ရောင်းစာရင်းမှာ တိုင်ငါးဆယ်ရှိရင် အကုန်ဖတ်ဖို့ လိုမလား။
-      [[mark:think]] အဖြေ မကြည့်ခင် အခုအခြေအနေကို ကိုယ်တိုင် ကြုံရတယ်လို့ တွေးကြည့်ပါ။
-      [[mark:clue]] စစ်ထုတ်မယ့် တိုင်နဲ့ ပေါင်းမယ့်တိုင်ကို ခွဲပါ။
+  - id: focus
+    chapter: Column အနည်းငယ်ဖတ်ပြီး အရောင်းကို တွက်လို့ရမလား
+    narration: Example ၃-၁ က တနင်္လာနေ့လို အပတ်ရက်အလိုက် သစ်သီးနဲ့ သကြားလုံး အရောင်းကို တွက်တယ်။ Fact table ရဲ့ columns အားလုံး လိုမလား။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 95-99
+      - title: Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 95–99
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 95 · Column-Oriented Storage
-    narration: |-
-      အရောင်း row တစ်ခုမှာ ဖောက်သည်၊ ဆိုင်၊ ဈေးနှုန်း၊ နေ့ရက် စတာတွေ အများကြီး ပါတယ်။ အရင်မေးခဲ့တဲ့ သစ်သီးနဲ့ သကြားလုံးအရေအတွက် တွက်ဖို့ဆို အဲဒီအကုန် ဖတ်ရပါ့မလား။ လိုတဲ့ column ကိုပဲ သီးသန့် ဖတ်လို့ရမယ့် ပုံစံကို ဒီတစ်ပိုင်းမှာ စကြည့်မယ်။
+    narration: အရောင်း row တစ်ခုမှာ ဖောက်သည်၊ ဆိုင်၊ ဈေးနှုန်း၊ နေ့ရက် စတာတွေ အများကြီး ပါတယ်။ အရင်မေးခဲ့တဲ့ သစ်သီးနဲ့ သကြားလုံးအရေအတွက် တွက်ဖို့ဆို အဲဒီအကုန် ဖတ်ရပါ့မလား။ လိုတဲ့ column ကိုပဲ သီးသန့် ဖတ်လို့ရမယ့် ပုံစံကို ဒီတစ်ပိုင်းမှာ စကြည့်မယ်။
     sources:
       - title: DDIA · 2017 · Ch. 3 · p. 95 · Column-Oriented Storage
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -338,8 +171,7 @@ scenes:
         y: 1
   - id: read-2
     chapter: p. 96 · fact_sales.quantity
-    narration: |-
-      SQL ထဲ ပြန်ကြည့်ရင် fact_sales ကနေ လိုတာ နေ့ရက် ID၊ ပစ္စည်း ID နဲ့ ရောင်းတဲ့အရေအတွက်ပါ။ ဖောက်သည်နံပါတ်နဲ့ ဈေးနှုန်းကို မဖတ်လည်း အဖြေ အရင်အတိုင်း ထွက်မှာလေ။ Query တစ်ခါအတွက် လိုတဲ့ column တွေကိုပဲ ဖတ်မယ်ဆို ဒီနေရာမှာ သက်သာနိုင်တာ ဖြစ်ပါတယ်။
+    narration: SQL ထဲ ပြန်ကြည့်ရင် fact_sales ကနေ လိုတာ နေ့ရက် ID၊ ပစ္စည်း ID နဲ့ ရောင်းတဲ့အရေအတွက်ပါ။ ဖောက်သည်နံပါတ်နဲ့ ဈေးနှုန်းကို မဖတ်လည်း အဖြေ အရင်အတိုင်း ထွက်မှာလေ။ Query တစ်ခါအတွက် လိုတဲ့ column တွေကိုပဲ ဖတ်မယ်ဆို ဒီနေရာမှာ သက်သာနိုင်တာ ဖြစ်ပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 3 · p. 96 · fact_sales.quantity
         url: https://dataintensive.net/
@@ -353,8 +185,7 @@ scenes:
         y: 0
   - id: read-3
     chapter: p. 97 · Figure 3-10
-    narration: |-
-      ပုံမှာ အရောင်းအချက်တွေကို column သီးသန့်စီ ခွဲထားပါတယ်။ တတိယ record တစ်ခုလုံး ပြန်ဆောက်ချင်ရင် column သုံးခု၊ လေးခုထဲက တတိယနေရာစီကို ကောက်ယူလို့ရတယ်။ အဲဒီနည်း အလုပ်လုပ်တာက အကုန်လုံး row စဉ်တူလို့ပါ။ Column တစ်ခုတည်းကို စီလိုက်ရင် အရင်ဆက်စပ်နေတဲ့ တန်ဖိုးတွေ ကွဲသွားမယ်။
+    narration: ပုံမှာ အရောင်းအချက်တွေကို column သီးသန့်စီ ခွဲထားပါတယ်။ တတိယ record တစ်ခုလုံး ပြန်ဆောက်ချင်ရင် column သုံးခု၊ လေးခုထဲက တတိယနေရာစီကို ကောက်ယူလို့ရတယ်။ အဲဒီနည်း အလုပ်လုပ်တာက အကုန်လုံး row စဉ်တူလို့ပါ။ Column တစ်ခုတည်းကို စီလိုက်ရင် အရင်ဆက်စပ်နေတဲ့ တန်ဖိုးတွေ ကွဲသွားမယ်။
     sources:
       - title: DDIA · 2017 · Ch. 3 · p. 97 · Figure 3-10
         url: https://dataintensive.net/
@@ -368,8 +199,7 @@ scenes:
         y: 0.097
   - id: read-4
     chapter: p. 98 · Figure 3-11
-    narration: |-
-      အခု product ID သုံးဆယ့်တစ် ရှိတဲ့နေရာတိုင်းကို သက်ဆိုင်တဲ့ bitmap row မှာ တစ်လို့ မှတ်ထားတာ ကြည့်ပါ။ ပုံအတိုင်း ရှေ့မှာ သုညငါးခု ပြီးရင် တစ်လေးခု ဆက်လာတယ်။ အဲဒီလို တူတဲ့ကိန်း ဆက်နေတဲ့အခါ တစ်လုံးချင်းစီ သိမ်းမယ့်အစား ဘယ်နှလုံး ဆက်နေတယ်ဆိုတာ မှတ်ထားလို့ ရပါတယ်။
+    narration: အခု product ID သုံးဆယ့်တစ် ရှိတဲ့နေရာတိုင်းကို သက်ဆိုင်တဲ့ bitmap row မှာ တစ်လို့ မှတ်ထားတာ ကြည့်ပါ။ ပုံအတိုင်း ရှေ့မှာ သုညငါးခု ပြီးရင် တစ်လေးခု ဆက်လာတယ်။ အဲဒီလို တူတဲ့ကိန်း ဆက်နေတဲ့အခါ တစ်လုံးချင်းစီ သိမ်းမယ့်အစား ဘယ်နှလုံး ဆက်နေတယ်ဆိုတာ မှတ်ထားလို့ ရပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 3 · p. 98 · Figure 3-11
         url: https://dataintensive.net/
@@ -383,8 +213,7 @@ scenes:
         y: 0.096
   - id: read-5
     chapter: p. 99 · store_sk
-    narration: |-
-      ပစ္စည်း သုံးဆယ့်တစ်အပြင် ဆိုင် သုံးပါ ကိုက်ရမယ်ဆိုတော့ bitmap နှစ်ခုကို တစ်နေရာချင်း AND လုပ်ပါတယ်။ နှစ်ဘက်လုံး တစ်ဖြစ်တဲ့ row ကိုပဲ ပြန်ယူမယ်။ ဥပမာ ပစ္စည်း သုံးဆယ့်တစ် ဒါမှမဟုတ် ခြောက်ဆယ့်ရှစ်ဆိုရင်တော့ OR နဲ့ ရွေးရမှာပေါ့။ အခု အဲဒီအော်ပရေတာ ပြောင်းလိုက်ရင် ရငွေ ဘယ်လောက်ကွာမလဲ စမ်းကြည့်ချင်စရာ ရှိပြီ။
+    narration: ပစ္စည်း သုံးဆယ့်တစ်အပြင် ဆိုင် သုံးပါ ကိုက်ရမယ်ဆိုတော့ bitmap နှစ်ခုကို တစ်နေရာချင်း AND လုပ်ပါတယ်။ နှစ်ဘက်လုံး တစ်ဖြစ်တဲ့ row ကိုပဲ ပြန်ယူမယ်။ ဥပမာ ပစ္စည်း သုံးဆယ့်တစ် ဒါမှမဟုတ် ခြောက်ဆယ့်ရှစ်ဆိုရင်တော့ OR နဲ့ ရွေးရမှာပေါ့။ အခု အဲဒီအော်ပရေတာ ပြောင်းလိုက်ရင် ရငွေ ဘယ်လောက်ကွာမလဲ စမ်းကြည့်ချင်စရာ ရှိပြီ။
     sources:
       - title: DDIA · 2017 · Ch. 3 · p. 99 · store_sk
         url: https://dataintensive.net/
@@ -396,202 +225,107 @@ scenes:
         page: 5
         zoom: 1.72
         y: 0
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
     narration: |-
-      စာအုပ်ထဲက ပုံစံကို အစက ဥပမာဆီ ပြန်ယူလာကြမယ်။ အတန်းလေးတန်းမှာ ဆိုင်အေဖြစ်တဲ့ နေရာကို တစ်၊ မဟုတ်တာကို သုညနဲ့ ခြစ်မယ်။ ဒါက ဆိုင်အေအတွက် bitmap ပါ။
-      [[mark:next]] စာအုပ်ခုနစ် ဖြစ်တဲ့ အတန်းတွေကိုလည်း သီးခြားခြစ်တယ်။ ပထမ၊ တတိယနဲ့ စတုတ္ထ နေရာမှာ တစ်ရမယ်။
-      [[mark:last]] နှစ်ခုလုံး တစ်ဖြစ်တဲ့ နေရာပဲယူတော့ ပထမနဲ့ နောက်ဆုံးပဲ ကျန်တယ်။ ငွေတစ်ရာနဲ့ လေးရာကို ပေါင်းရင် ငါးရာရပြီ။
+      Date key၊ product key နဲ့ quantity ပါရင် fact ဘက်က လိုတာ ရပါပြီ။ သိမ်းပုံမှန်ရင် မလိုတဲ့ column တွေကို မဖတ်လို့ရပါတယ်။
+      [[mark:board-1]] ပုံ ၃-၁၀ မှာ ကော်လံခွဲထားပေမဲ့ အစဉ်တူပါတယ်။ ဖိုင်တိုင်းရဲ့ တတိယနေရာက တူညီတဲ့ အရောင်းမှတ်တမ်းကို ညွှန်းတယ်။
+      [[mark:board-2]] ပစ္စည်း ၃၁ ရယ်၊ ဆိုင် ၃ ရယ် နှစ်ခုလုံး ကိုက်ရင် bitmap နှစ်ခုကို AND လုပ်နိုင်ပါတယ်။ ပစ္စည်းတန်ဖိုး အများကြီးထဲက တစ်ခုခုဆို OR လုပ်ပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 95-99
+      - title: Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 95–99
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: code
+    chapter: စာအုပ်ထဲက နမူနာကို Python နဲ့ စစ်မယ်
     narration: |-
-      အခု ပုံကို ပြန်ကြည့်ရင် ရွေးစရာ က က ဘာကြောင့် ကိုက်လဲ မြင်ရပြီ။ ဆိုင်နဲ့ စာအုပ်က အတန်းရွေးပေးပြီး ရောင်းငွေကို ပေါင်းပေးမယ်။ တိုင်လိုက် သီးခြားသိမ်းထားရင် ကျန်တိုင်တွေ မသယ်ရလို့ အများကြီး ဖတ်တဲ့အခါ သက်သာတယ်။
-      [[mark:notes]] အနည်းဆုံး တစ်ခုကိုက်ရင် ရတဲ့အခါ အော်နဲ့ ပေါင်းတယ်။ သုညရှည်ရှည် ဆက်နေရင် ဘယ်နှလုံးဆက်နေလဲပဲ မှတ်ပြီး ချုံ့နိုင်တယ်။ တန်ဖိုးအမျိုးအစားနဲ့ ထပ်နှုန်းကြည့်ပြီး ချုံ့နည်းရွေးပါ။ ကပ်နေတဲ့ တန်ဖိုးတွေပေါ် တစ်ကြိမ်မှာ အစုလိုက် တွက်တာကို vectorized processing လို့ခေါ်တယ်။ တိုင်မိသားစုအလိုက် စုထားပေမဲ့ အတွင်းမှာ အတန်းလိုက်သိမ်းတဲ့စနစ်နဲ့ ဒီတိုင်လိုက်ဖတ်နည်း မရောပါနဲ့။
+      Figure ၃-၁၁ ထဲက product တန်ဖိုးတွေကို ယူပြီး သုံးဆယ်၊ ခြောက်ဆယ့်ရှစ်၊ ခြောက်ဆယ့်ကိုးအတွက် bitmap သီးခြားစီ လုပ်ပါတယ်။
+      [[mark:select-book]] တစ်နေရာချင်း bitmap သုံးခုထဲက တစ်ခုပဲ မှန်လည်း လက်ခံတယ်။ ဒါက SQL ထဲက IN စစ်ချက်ကို OR နဲ့ လုပ်နေတာပါ။
+      [[mark:run-book]] အခု Run ပြီး အဖြေကို တိုက်ကြည့်ရအောင်။
+      [[mark:read-output]] ထွက်တဲ့စာရင်းမှာ ကိုက်တဲ့ product တန်ဖိုးတွေပဲ ကျန်တယ်။ အကုန်လုံး တူညီတဲ့ row အစဉ်သုံးလို့ bit တွေကို တစ်နေရာချင်း တိုက်လို့ရပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 95-99
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: |-
-      ခုနက ပုံနဲ့ ဒီ code ကို ဆက်ကြည့်ပါ။ နေရာတူတာတွေကို သုံးတိုင်လုံးက တစ်ခါတည်း တွဲယူတယ်။ ပထမနှစ်တိုင်က စစ်ပေးပြီး သုံးတိုင်မြောက်က တန်ဖိုးကို ပေါင်းပေးမှာပါ။
-      [[mark:select]] ပစ္စည်းနဲ့ ဆိုင် နှစ်ခုလုံးကိုက်တဲ့ အရောင်းတွေ ရွေးဖို့ bitmap နှစ်ခုကို အတန်းစဉ်အတိုင်း ယှဉ်ထားပါတယ်။ နှစ်ဖက်လုံး True ဖြစ်တဲ့ နေရာတစ်ခုပဲ ယူရင် ဘယ်လောက် ရမလဲ။
-      [[mark:run]] တစ်ခါ Run ပြီး ထွက်လာတဲ့အဖြေနဲ့ တိုက်ကြည့်မယ်။
-      [[mark:baseline]] ငါးရာ ရပါတယ်။ အဲဒါက ကန့်သတ်ချက် နှစ်ခုလုံးနဲ့ တစ်ပြိုင်နက် ကိုက်တဲ့ အရောင်းတွေရဲ့ ရငွေပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 95-99
+      - title: DDIA (2017) · Chapter 3 · Figure 3-11 · p. 98
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
+      - id: open-book-code
         type: workspace.openFile
         at:
           scene: start
         path: main.py
-      - id: value
+      - id: select-book-code
         type: editor.select
         at:
-          mark: select
+          mark: select-book
         target:
           file: main.py
-          text: x and y
-      - id: run
+          text: any(bits)
+      - id: run-book
         type: runtime.run
         at:
-          mark: run
-      - id: check-run-0
+          mark: run-book
+      - id: expect-book-output-0
         type: expect.output
         at:
-          afterAction: run
-        contains: "500"
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: "500"
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
+          afterAction: run-book
+        contains: "[69, 69, 69, 69, 30, 30, 68, 69, 69]"
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
     narration: |-
-      နှစ်ခုလုံး ဆိုတဲ့ and ကို တစ်ခုခု ဆိုတဲ့ or နဲ့ ပြောင်းကြည့်ပါ။ ဘယ်အရောင်းတွေ ထပ်ပါလာမလဲ။
-      [[mark:change]] အဖြေကို မကြည့်သေးဘဲ ဒီတစ်ချက် ပြောင်းပြီး စမ်းကြည့်ပါ။
-      [[mark:insert]] အရင်စာကြောင်းကိုပါ ထားခဲ့တော့ နှစ်ခုကို ယှဉ်လို့ရပါတယ်။
-      [[mark:rerun]] ကဲ၊ ရလဒ်ကို ပြန်ကြည့်ပါမယ်။
-      [[mark:compare]] တစ်ထောင်ဖြစ်သွားပြီ။ Bitmap တစ်ဖက်တည်း ကိုက်တဲ့ row တွေပါ အခု ထည့်လိုက်လို့ပါ။ Column တွေ တူညီတဲ့ row စဉ် ထားတဲ့အတွက် mask နှစ်ခုကို ဒီလို တည့်တည့် တွဲနိုင်တာပါ။
+      Column တစ်ခုကိုပဲ သီးခြားစီလိုက်လို့ bitmap နေရာတွေ ပြောင်းသွားရင် အရင်အတိုင်း AND လုပ်လို့ရမလား။
+      [[mark:answer]] တူညီတဲ့ နေရာမှာ တူညီတဲ့ row မရှိတော့လို့ မှားသွားနိုင်ပါတယ်။ Row အစဉ်ကို အတူတူ ထိန်းထားမှ တစ်နေရာချင်း ယှဉ်လို့ရတယ်။
+
+      Column store မှာ မလိုတဲ့ column ကို ကျော်နိုင်ပြီး ဖတ်တဲ့ columns တွေရဲ့ row အစဉ် တူရပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 95-99
+      - title: Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 95–99
         url: https://dataintensive.net/
     actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: x and y
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "a = [1,1,0,1]
-
-            b = [1,0,1,1]
-
-            money = [100,200,300,400]\n"
-        text: "print(sum(v for x,y,v in zip(a,b,money) if x or y))
-
-          # "
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: "1000"
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: "1000"
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: |-
-      ဆိုင်အေမှာ စာအုပ်ခုနစ် မဟုတ်တာကိုပဲ ပေါင်းရင်ရော။
-      [[mark:pause]] ခုနက ဆွဲခဲ့တဲ့ပုံကို သုံးပြီး ကိုယ့်ဘာသာ တစ်ခါ ဖြေကြည့်ပါ။
-      [[mark:solution]] ပထမအတန်းနဲ့ နောက်ဆုံးက ခုနစ်ဖြစ်လို့ ဖယ်ရမယ်။ ဒုတိယတန်းက နှစ်ရာပဲ ကျန်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 95-99
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: |-
-      Bitmap Mask နှစ်ခုကို နေရာချင်း ယှဉ်နိုင်တာက နေရာတစ်ခုစီဟာ အရောင်း အတူတူကို ညွှန်းနေသေးလို့ပါ။ နောက်မှာ row order ပြောင်းပြီးမှ column တွေ ခွဲသိမ်းရတဲ့အခါ အဲဒီစည်းကမ်း ဘာလို့ အရေးကြီးလဲ ဆက်စမ်းမယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 95-99
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-127-integration
-  title: DDIA 127 · ရှာဖွေရေးစက် ပိတ်ရင် အရောင်းပါ ရပ်ရမလား
+  title: DDIA 127 · ရှာဖွေရေးအညွှန်းကို ဘယ်သူ ပြင်ခွင့်ရှိမလဲ။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,246 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        sales = ["R1"]
-        index = set()
-        online = False
-        if online:
-            index.update(sales)
-        print("sold", len(sales), "pending", len(set(sales) - index))
+        # Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 488–492
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: ရှာဖွေရေးစက် ပိတ်ရင် အရောင်းပါ ရပ်ရမလား
+    - id: focus
+      name: ရှာဖွေရေးအညွှန်းကို ဘယ်သူ ပြင်ခွင့်ရှိမလဲ။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 12　·　127</span><b>Data integration</b></header><article data-fit>ရှာဖွေရေးစက် ပိတ်ရင် အရောင်းပါ ရပ်ရမလား</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="57" y="243" width="396" height="60" rx="8" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.65s" text-anchor="middle" x="255" y="281" font-family="Arial" font-size="23" font-weight="700" fill="#a3c8ee">LOG</text><rect class="node" x="57" y="148" width="396" height="60" rx="8" style="--at:0.28s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.95s" text-anchor="middle" x="255" y="186" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">VIEWS</text><path class="wire" style="--at:1.04s" d="M150 240v-29m-7 8l7 -8 7 8 M360 240v-29m-7 8l7 -8 7 8" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><rect class="node" x="57" y="53" width="396" height="60" rx="8" style="--at:0.56s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:2.25s" text-anchor="middle" x="255" y="91" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">APPS</text><path class="wire" style="--at:1.33s" d="M150 145v-29m-7 8l7 -8 7 8 M360 145v-29m-7 8l7 -8 7 8" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 489-492</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>12  /  127</strong></header>
+         <section><h1>ရှာဖွေရေးအညွှန်းကို ဘယ်သူ ပြင်ခွင့်ရှိမလဲ။</h1><div class="topics"><article style="--delay:0s"><b>System of record</b></article><article style="--delay:0.21s"><b>Change data capture</b></article><article style="--delay:0.42s"><b>Search index</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 488–492</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 12　·　127</span><b>Data integration</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ရန်ကုန်ကနေ မန္တလေးသွားမယ့် ကားပေါ်မှာ ခုံရှိတယ်။ ခုံအတည်ပြုစနစ် အလုပ်လုပ်ပေမယ့် ခရီးစဉ်ရှာတဲ့စက် ရပ်နေတယ်။ ခရီးစဉ်သိပြီးသား ဂိတ်ဝန်ထမ်းက လက်မှတ် ဆက်ရောင်းနိုင်အောင် ဘာလုပ်မလဲ။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">စက်နှစ်ခုလုံးကို စောင့်မယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">ခုံကို အရင်အတည်ပြုမယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 489-492</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 12　·　127</span><b>Data integration</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">စာရင်းချုပ်က ငါးမိနစ် နောက်ကျလို့ရတယ်။ ထိုင်ခုံရပြီလို့ ခရီးသည်ကို ပြောဖို့ရော ဒီစာရင်းကို သုံးမလား။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 489-492</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 12　·　127</span><b>Data integration</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">ဘယ်အချက်ကို ဘယ်မှာ အတည်ယူမလဲ၊ ဘယ်နေရာက နောက်ကျခံမလဲ ရွေးပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Seat ledger</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">1 sold</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Search down</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">1 pending</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Replay</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">0 pending</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 489-492</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Data integration</strong></header>
+         <section><h1>Application က အညွှန်းထဲကိုလည်း တိုက်ရိုက် ဝင်ရေးခွင့်ရရင် ဘာပြဿနာ ပြန်ပေါ်လာနိုင်မလဲ။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 488–492</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Seat ledger
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: System of record
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 1 sold
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Change data capture
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Search down
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Search index
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 1 pending
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Replay
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 0 pending
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -265,56 +123,28 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          sold 1 pending 1
-      rerun:
-        status: success
-        output: |
-          sold 1 pending 0
+    results: {}
 scenes:
-  - id: predict
-    chapter: ရှာဖွေရေးစက် ပိတ်ရင် အရောင်းပါ ရပ်ရမလား
-    narration: အခု နောက်ဆုံးအခန်းကို ရောက်လာပြီဆိုတော့ ဂိတ်မှာ လက်မှတ်တစ်စောင် ရောင်းတဲ့အခါ စနစ်တွေ ဘယ်လို တွဲအလုပ်လုပ်ကြသလဲ ကြည့်ကြမယ်။ ရန်ကုန် မန္တလေးကားမှာ ခုံလွတ် ရှိတယ်နော်။ [[mark:choice]] ခုံအတည်ပြုစနစ် အလုပ်လုပ်ပေမဲ့ ခရီးစဉ်ရှာတဲ့စက် ရပ်နေတယ်ဆိုပါစို့။ ခရီးစဉ်သိပြီးသား ဂိတ်ဝန်ထမ်းက လက်မှတ် ဆက်ရောင်းနိုင်အောင် ဘာလုပ်မလဲ။ [[mark:think]] စက်နှစ်ခုလုံးကို စောင့်ဖို့ တကယ် လိုမလို စဉ်းစားကြည့်ပါဦး။ [[mark:clue]] ခုံတစ်ခုံကို လူနှစ်ယောက်မရဖို့ ဘယ်စနစ်က နောက်ဆုံး ဆုံးဖြတ်ပေးသလဲဆိုတာ အဓိကပါ။
+  - id: focus
+    chapter: ရှာဖွေရေးအညွှန်းကို ဘယ်သူ ပြင်ခွင့်ရှိမလဲ။
+    narration: Database တစ်ခုနဲ့ ရှာလို့မရတဲ့ စကားလုံးတွေကို အပြင်က search engine နဲ့ ရှာပေးချင်ပါတယ်။ အဲဒီအခါ စာရင်းနှစ်ခု အမြဲ ကိုက်နေဖို့ ဘယ်နေရာကနေ စရေးသလဲဆိုတာ အရေးကြီးလာပါပြီ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 488-492
+      - title: Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 488–492
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 488 · Chapter 12 map
     narration: မြေပုံမှာ သင်္ဘောနှစ်စင်းဆီ သွားတဲ့ မျဉ်းပြတ်တွေကို နောက်ပြန်လိုက်ရင် Data Harbor မှာ ဆုံတာ တွေ့ရပါမယ်။ အဲဒီမှာ တစ်ခါတည်း အစုလိုက်တွက်တာနဲ့ အသစ်ဝင်တိုင်း လိုက်တွက်တာကို ဒီနေရာမှာ ပြန်ပေါင်းမယ်။ နောက်ပြီး ကုန်းပေါ်က လမ်းဘေးမှာ Privacy နဲ့ Security နဂါးနှစ်ကောင် ရှိတယ်နော်။ မူရင်းက အချက်တစ်ခု ဖျက်ပေးလိုက်ရင် ဆင့်ပွားမိတ္တူတွေမှာရော ကျန်နေဦးမလားဆိုတာလည်း ဆက်ကြည့်ကြပါမယ်။
@@ -322,7 +152,7 @@ scenes:
       - title: DDIA · 2017 · Ch. 12 · p. 488 · Chapter 12 map
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -389,178 +219,75 @@ scenes:
         page: 5
         zoom: 1.68
         y: 0
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: ဂိတ်ဝန်ထမ်းက ခရီးစဉ်နဲ့ ခုံအမှတ်ကို စစ်ပြီး မူရင်းစာရင်းထဲ ရောင်းပြီးလို့ မှတ်လိုက်ပါတယ်။ ဖြစ်ရပ်မှတ်တမ်းပါ တစ်ခါတည်း အတည်ဖြစ်ရပါမယ်။ [[mark:next]] ဒီအချိန်မှာ ရှာဖွေရေးစက် ရပ်နေတော့ စာတစ်စောင် ကျန်တယ်ဆိုတော့ အဟောင်းကို မြင်ပြီး လာမေးရင် မူရင်းမှာ ပြန်စစ်ပြီးမှ ရောင်းရပါမယ်။ [[mark:last]] စက်ပြန်တက်ရင် မူရင်းက အစဉ်အတိုင်း လိုက်ဖတ်မယ်၊ အဲဒီအခါ တစ်စောင်ကို ပြန်ဖတ်မိလည်း တစ်ခါပဲ သက်ရောက်အောင် အရောင်းနံပါတ် သုံးနိုင်ပါတယ်။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      အသစ်ဝင်သမျှကို မူရင်း database မှာပဲ အရင်ရေးပြီး ဘယ်ဟာအရင် ဘယ်ဟာနောက်ဆိုတာ အဲဒီမှာ ဆုံးဖြတ်လိုက်ပါတယ်။
+      [[mark:board-1]] အတည်ဖြစ်သွားတဲ့ အပြောင်းအလဲတွေကို အဲဒီအစဉ်အတိုင်း ယူပြီး အညွှန်းထဲမှာ လိုက်ပြင်ပါတယ်။
+      [[mark:board-2]] ပြောင်းလဲမှုတွေ အကုန်လိုက်မီပြီဆိုရင် အညွှန်းထဲမှာ ဘာတွေ ပါသင့်သလဲ မူရင်းကိုကြည့်ပြီး ပြန်ပြောနိုင်တာပေါ့။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 488-492
+      - title: Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 488–492
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: ဒုတိယအဖြေကို ယူရတာက ခုံမထပ်ဖို့ မူရင်းက အတည်ပြုပေးမယ်ဆိုရင် ရှာဖွေရေးစက် ပြန်တက်မှ အပြောင်းအလဲတွေ လိုက်ထည့်နိုင်လို့ပါ။ ဒီအခန်းက အကြံပြုဒီဇိုင်းတွေကို ကိုယ့်လုပ်ငန်းရဲ့ စည်းကမ်းတွေနဲ့ တိုက်ကြည့်ရပါမယ်။ [[mark:notes]] စနစ်နှစ်ခုလုံး တစ်ပြိုင်တည်း အတည်ဖြစ်ရမယ်ဆိုရင် ဖြန့်ထားတဲ့ transaction နဲ့ သင့်တော်တဲ့ ခွဲခြားမှုအဆင့် သုံးနိုင်ပေမဲ့ တစ်ဖက်ပျက်တဲ့အခါ အခြားဖက်ပါ စောင့်ရနိုင်ပါတယ်။ တစ်ဖက်မှာတော့ မှတ်တမ်းကနေ ဆင့်ပွားရင် ရှာဖွေမှု၊ စာရင်းချုပ်၊ အကြံပြုစနစ်တို့ ကိုယ့်နှုန်းနဲ့ကိုယ် ဖတ်နိုင်ပေမဲ့ အခုပဲ ဝယ်တာ ချက်ချင်း ပေါ်ချင်ရင် အဲဒီအရောင်းအထိ လိုက်မီကြောင်း စစ်ဖို့လိုပါတယ်။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      Application က အညွှန်းထဲကိုလည်း တိုက်ရိုက် ဝင်ရေးခွင့်ရရင် ဘာပြဿနာ ပြန်ပေါ်လာနိုင်မလဲ။
+      [[mark:answer]] အခန်းဆယ့်တစ်က ပုံလိုပါပဲ။ နှစ်ဖက်မှာ ရေးတဲ့အစဉ် ကွဲသွားရင် စောင့်နေရုံနဲ့ အဖြေပြန်တူလာမှာ မဟုတ်တော့ပါဘူး။
+
+      အညွှန်းကို မူရင်းကနေ ပြန်ထုတ်နိုင်ဖို့ အဲဒီထဲကို ဘယ်လမ်းတွေက ဝင်ရေးသလဲ အရင်စစ်ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 488-492
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ကဲ၊ အခု Python ထဲမှာ အရောင်းအမှတ်စာရင်းနဲ့ ရှာဖွေစက် ရထားပြီးသားအမှတ်တွေကို သပ်သပ်ထားပါတယ်။ အရောင်းအစုထဲက ရှာဖွေစက်ရပြီးတာတွေ နုတ်လိုက်ရင် ထပ်ပို့ဖို့ လိုတာ သိနိုင်မယ်။ အရောင်းအသစ်ပဲ ဝင်ပြီး ပြန်ပယ်တာ မရှိသေးတဲ့ အခြေအနေပါ။ [[mark:select]] ရှာတဲ့စက် ပိတ်ထားတယ်ဆိုတော့ ဘယ်နှခု ပို့ဖို့ ကျန်နေမလဲ။ [[mark:run]] ဒီအတိုင်း Run နှိပ်ကြည့်လိုက်ပါမယ်။ [[mark:baseline]] တစ်စောင် ရောင်းထားတယ်၊ အဲဒီတစ်စောင်ပဲ အညွှန်းကို ပို့ဖို့ ကျန်နေပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 488-492
+      - title: Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 488–492
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: online = False
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: sold 1 pending 1
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: sold 1 pending 1
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: ဒါဆို အညွှန်းစက် ပြန်ဖွင့်ပြီး ထပ်တွက်ကြည့်ရင် အရောင်းအရေအတွက်ပါ ပြောင်းသွားမလား။ [[mark:change]] ဒီတစ်ကြောင်းကို ကိုယ်တိုင် ပြင်ကြည့်ပါဦး။ [[mark:insert]] ရှာတဲ့စက် ပြန်တက်လာတာကို True လို့ ပြောင်းပြထားပါတယ်။ [[mark:rerun]] ပြင်ပြီးပြီဆိုတော့ Run နှိပ်ကြည့်မယ်။ [[mark:compare]] အခုလည်း အရောင်းတစ်ခုပဲ ရှိတယ်နော်။ ပြောင်းသွားတာက လိုက်ထည့်ဖို့ ကျန်တဲ့ ပမာဏပါ၊ တစ်ကနေ သုည ဖြစ်သွားတာ တွေ့ရမယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 488-492
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: online = False
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "sales = [\"R1\"]\nindex = set()\n"
-        text: "online = True  # "
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: sold 1 pending 0
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: sold 1 pending 0
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: စာရင်းချုပ်က ငါးမိနစ် နောက်ကျလို့ရတယ်ဆိုပါစို့။ ထိုင်ခုံရပြီလို့ ခရီးသည်ကို ပြောဖို့ရော ဒီစာရင်းကို သုံးမလား။ [[mark:pause]] ငါးမိနစ်အတွင်း နောက်လူတစ်ယောက်လည်း လာဝယ်နိုင်တယ်လေ။ [[mark:solution]] ဒါကြောင့် မသုံးပါဘူး။ လက်ရှိခုံလွတ်မလွတ်ကို မူရင်းမှာ စစ်ပြီး ကိုယ့်အရောင်း အတည်ဖြစ်မှ ပြောရပြီး ချုပ်စာရင်းကို ငါးမိနစ်အတွင်း လိုက်မီသလား သီးခြားတိုင်းရပါမယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 488-492
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: ဂိတ်မှာ ခုံရောင်းတဲ့အခါ အရင်ဆုံး ဘယ်စာရင်းကို အတည်ယူရမလဲ ရွေးထားရင် ဘာကို စောင့်ရမလဲ၊ ဘယ်စနစ်က နောက်မှ လိုက်ဖြည့်လို့ ရမလဲဆိုတာ ရှင်းလာပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 488-492
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

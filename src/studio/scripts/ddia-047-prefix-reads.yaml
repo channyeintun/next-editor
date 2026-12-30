@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-047-prefix-reads
-  title: DDIA 047 · မေးခွန်း မရောက်ခင် အဖြေရောက်လာတယ်
+  title: DDIA 047 · မေးခွန်း မကြားရသေးဘဲ အဖြေ အရင်ကြားရတာ ဘာကြောင့်လဲ။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,244 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        seen = [12, 12, 13]
-        question, reply = False, True
-        print("monotonic", seen == sorted(seen))
-        print("prefix", not reply or question)
+        # Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 164–167
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: မေးခွန်း မရောက်ခင် အဖြေရောက်လာတယ်
+    - id: focus
+      name: မေးခွန်း မကြားရသေးဘဲ အဖြေ အရင်ကြားရတာ ဘာကြောင့်လဲ။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 05　·　047</span><b>Monotonic &amp; prefix reads</b></header><article data-fit>မေးခွန်း မရောက်ခင် အဖြေရောက်လာတယ်</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="25" y="138" width="156" height="74" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.20s" text-anchor="middle" x="103" y="184" font-family="Arial" font-size="24" font-weight="700" fill="#ffbb6c">LEADER</text><rect class="node" x="317" y="35" width="155" height="71" rx="12" style="--at:0.10s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.56s" d="M185 174H248V70H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.42s" text-anchor="middle" x="395" y="79" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">COPY</text><rect class="node" x="317" y="140" width="155" height="71" rx="12" style="--at:0.24s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.91s" d="M185 174H248V175H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.77s" text-anchor="middle" x="395" y="184" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">COPY</text><rect class="node" x="317" y="245" width="155" height="71" rx="12" style="--at:0.38s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.26s" d="M185 174H248V280H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.12s" text-anchor="middle" x="395" y="289" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">COPY</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 164-167</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>5  /  047</strong></header>
+         <section><h1>မေးခွန်း မကြားရသေးဘဲ အဖြေ အရင်ကြားရတာ ဘာကြောင့်လဲ။</h1><div class="topics"><article style="--delay:0s"><b>Monotonic reads</b></article><article style="--delay:0.21s"><b>A causal dependency</b></article><article style="--delay:0.42s"><b>Consistent prefix reads</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 164–167</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 05　·　047</span><b>Monotonic &amp; prefix reads</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ကားဘယ်ချိန်ထွက်မလဲ မေးထားတာ မပေါ်သေးဘဲ ရှစ်နာရီဆိုတဲ့ အဖြေပဲ ပေါ်လာတယ်။ ဘယ်အာမခံချက် လိုနေလဲ။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">အကြောင်းကို အရင်မြင်ရဖို့</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">မြင်ပြီးတာ နောက်မဆုတ်ဖို့</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 164-167</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 05　·　047</span><b>Monotonic &amp; prefix reads</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">ဖတ်တိုင်း အမှတ်ကိုးပဲ မြင်ရတယ်။ တကယ်က တစ်ဆယ့်နှစ်ရောက်ပြီ။ နောက်မဆုတ်တဲ့ကတိ ပျက်လား။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 164-167</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 05　·　047</span><b>Monotonic &amp; prefix reads</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">ဖတ်ချက်အချင်းချင်းနဲ့ အကြောင်းအကျိုး အစဉ်ကို သီးခြားစစ်ပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">read 12</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">read 9</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">question</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">partition A</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">reply</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">partition B</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 164-167</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Monotonic &amp; prefix reads</strong></header>
+         <section><h1>တစ်ယောက်တည်း နှစ်ခါဖတ်တဲ့အခါ နောက်မဆုတ်အောင် လုပ်ထားရုံနဲ့ အဖြေ အရင်ပေါ်တဲ့ ပြဿနာပါ ပြေလည်မလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 164–167</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: read 12
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Monotonic reads
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: read 9
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: A causal dependency
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: question
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Consistent prefix reads
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: partition A
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: reply
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: partition B
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -263,58 +123,28 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          monotonic True
-          prefix False
-      rerun:
-        status: success
-        output: |
-          monotonic True
-          prefix True
+    results: {}
 scenes:
-  - id: predict
-    chapter: မေးခွန်း မရောက်ခင် အဖြေရောက်လာတယ်
-    narration: ကားဂိတ်ရဲ့ စကားဝိုင်းကို ဖွင့်ကြည့်လိုက်တော့ ရှစ်နာရီပါလို့ ဖြေထားတဲ့စာလေးပဲ ပေါ်နေပါတယ်။ [[mark:choice]] ဘယ်သူက ဘာမေးထားလဲ မသိဘူး၊ ခဏကြာမှ ကားဘယ်အချိန် ထွက်မလဲဆိုတဲ့ မေးခွန်း ပေါ်လာတယ်နော်။ [[mark:think]] ဒီလို အဖြေ အရင်ပေါ်လာတာကို တားဖို့ ဖတ်တဲ့အခါ ဘယ်လို အာမခံချက် လိုမလဲ။ [[mark:clue]] ဒီလူက စကားဝိုင်းကို ပထမဆုံး ဖွင့်ကြည့်တာလည်း ဖြစ်နိုင်ပါတယ်။ အရင် မြင်ဖူးတဲ့စာ ပျောက်သွားတဲ့ ကိစ္စနဲ့ ဘယ်လိုကွာလဲ စဉ်းစားကြည့်ပါဦး။
+  - id: focus
+    chapter: မေးခွန်း မကြားရသေးဘဲ အဖြေ အရင်ကြားရတာ ဘာကြောင့်လဲ။
+    narration: စာအုပ်ထဲမှာ Poons က Cake ကို အနာဂတ် ဘယ်လောက်အထိ ကြိုမြင်နိုင်လဲ မေးပါတယ်။ ဘေးက နားထောင်တဲ့သူကတော့ ဆယ်စက္ကန့်လောက်ဆိုတဲ့ အဖြေကို အရင်ကြားရတယ်နော်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 164-167
+      - title: Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 164–167
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 164 · Monotonic Reads
     narration: စာအုပ်ထဲမှာ အောက်ဆုံးက Monotonic Reads ဆိုတဲ့ နေရာမှာ အရင်ဆုံး တခြားသူရဲ့ မှတ်ချက်တစ်ခုကို နှစ်ခါ ပြန်ဖတ်တဲ့သူအကြောင်း ပြောထားပါတယ်။ ဖတ်မယ့်စက်ကို တစ်ခါစီ ကျပန်းရွေးပေးလိုက်ရင် ပထမအခေါက်မှာ အဆင်ပြေပြီး ဒုတိယအခေါက်ကျမှ နောက်ကျတဲ့စက်ဆီ ရောက်သွားနိုင်တာပေါ့။
@@ -322,7 +152,7 @@ scenes:
       - title: DDIA · 2017 · Ch. 5 · p. 164 · Monotonic Reads
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -375,190 +205,75 @@ scenes:
         page: 4
         zoom: 1.68
         y: 0.201
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: ကဲ၊ ဒီပြဿနာ နှစ်ခုကို whiteboard မှာ ယှဉ်ကြည့်မယ်။ ပထမတစ်ခေါက် ဖတ်တုန်းက ဆယ့်နှစ်အထိ မြင်ရပြီး နောက်တစ်ခေါက်မှာ ကိုးအထိပဲ မြင်ရရင် နောက်ပြန် ဆုတ်သွားသလို ဖြစ်တယ်နော်။ အဲဒီလို မဖြစ်အောင် အာမခံပေးတာကို monotonic reads လို့ ခေါ်ပါတယ်။ [[mark:next]] စကားဝိုင်းထဲက မေးခွန်းကျတော့ ပထမအပိုင်းမှာ သိမ်းထားပြီး ကိုယ်ဖတ်နေတဲ့ မိတ္တူဆီ မရောက်သေးပါဘူး။ [[mark:last]] အဖြေက ဒုတိယအပိုင်းမှာ ရှိတော့ အရင် ရောက်လာနိုင်ပါတယ်။ ဒီမှာတော့ အဖြေကို မပြခင် သူနဲ့ဆိုင်တဲ့ မေးခွန်း ရောက်ပြီးပြီလား စစ်ပေးမှ အစဉ်လိုက် မြင်ရမှာပါ။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      ရှေ့ပုံထဲက မှတ်ချက်ကို ပထမတစ်ခေါက် မြင်ရပြီး နောက်တစ်ခေါက် မမြင်ရတော့တာက နောက်ကျနေတဲ့ မိတ္တူဆီ ပြောင်းဖတ်မိလို့ပါ။ ဒါမျိုးကို monotonic reads နဲ့ တားနိုင်ပါတယ်။
+      [[mark:board-1]] အခု စကားဝိုင်းမှာတော့ Cake က Poons ရဲ့ မေးခွန်းကို ကြားပြီးမှ ဖြေထားပါတယ်။ အဖြေကို နားလည်ဖို့ အရင်မေးခဲ့တာ ဘာလဲ သိရမယ်လေ။
+      [[mark:board-2]] မေးခွန်းနဲ့ အဖြေက အပိုင်းကွဲပြီး မေးခွန်းဘက်မှာ ပိုနောက်ကျနေလို့ အစဉ် ပြောင်းပြန် ဖြစ်တာပါ။ ဆက်စပ်တဲ့စာတွေ တစ်ပိုင်းတည်းမှာ အစဉ်လိုက် သိမ်းထားနိုင်ပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 164-167
+      - title: Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 164–167
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: အစက မေးခွန်းအတွက် အဖြေ က ပါ။ မေးခွန်းကို ဖတ်ပြီးမှ ဖြေခဲ့တာဆိုတော့ အဖြေကို မြင်ရသူက မေးခွန်းကိုလည်း မြင်ရမှ ဖြစ်မယ်လေ။ ဒီလို အကြောင်းအကျိုး အစဉ်မပျက် ဖတ်ရတာကို consistent prefix reads လို့ ခေါ်ပါတယ်။ [[mark:notes]] ပထမပြဿနာအတွက်ဆို လူတစ်ယောက် ဖတ်တိုင်း ရှေ့ပဲ တိုးနေတဲ့ မိတ္တူတစ်ခုတည်းဆီ ပို့ပေးလို့ ရပါတယ်။ စက်ပျက်လို့ ပြောင်းပေးရင်လည်း သူနောက်ဆုံး မြင်ထားတဲ့ နေရာနဲ့ တိုက်စစ်ပေးမယ်။ ဒါပေမဲ့ ဒီနည်းက အပိုင်းနှစ်ခုကြားက မေးခွန်းနဲ့ အဖြေကို အလိုလို စီမပေးနိုင်ဘူးနော်။ စကားဝိုင်းတစ်ခုလုံး တစ်ပိုင်းထဲ ထားပြီး အစဉ်လိုက် ကူးပေးမယ်၊ ခွဲရမယ်ဆိုရင် ဘာကို ဖတ်ပြီးမှ ရေးခဲ့လဲ မှတ်ထားရပါမယ်။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      တစ်ယောက်တည်း နှစ်ခါဖတ်တဲ့အခါ နောက်မဆုတ်အောင် လုပ်ထားရုံနဲ့ အဖြေ အရင်ပေါ်တဲ့ ပြဿနာပါ ပြေလည်မလား။
+      [[mark:answer]] မပြေလည်သေးပါဘူး။ မေးခွန်းနဲ့ အဖြေက အပိုင်းကွဲရင် ဘယ်စာကို မြင်ပြီးမှ ရေးခဲ့လဲဆိုတာပါ ထိန်းပေးရပါတယ်။
+
+      ဖတ်တိုင်း နောက်မဆုတ်ဖို့နဲ့ အကြောင်းအကျိုး အစဉ်မလွဲဖို့ သီးခြား စစ်ရပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 164-167
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: Python ထဲမှာ ဒီနှစ်မျိုးကို သီးခြား စစ်ကြည့်မယ်။ မြင်ခဲ့တဲ့ အမှတ်တွေကို ငယ်စဉ်ကြီးလိုက် ပြန်စီကြည့်လို့ မူလအစဉ် မပြောင်းဘူးဆိုရင် နောက်ပြန် မဆုတ်ဘူးပေါ့။ [[mark:select]] ဒီအောက်မှာတော့ မေးခွန်း မရောက်သေးဘဲ အဖြေ ရောက်နေပြီလို့ ထည့်ထားပါတယ်။ အဖြေရောက်ရင် မေးခွန်းပါ ရှိရမယ်ဆိုတဲ့ စစ်ချက်ကို ကြည့်ပါဦး။ [[mark:run]] နှစ်ခုလုံး Run ကြည့်ရအောင်။ [[mark:baseline]] ပထမစစ်ချက် အောင်ပေမဲ့ ဒုတိယမှာ မအောင်ဘူးနော်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 164-167
+      - title: Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 164–167
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: False, True
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: monotonic True
-      - id: check-run-1
-        type: expect.output
-        at:
-          afterAction: run
-        contains: prefix False
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: prefix False
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: အခု မေးခွန်းပါ ရောက်လာပြီဆိုရင် ဘယ်အဖြေ ပြောင်းသွားမလဲ။ [[mark:change]] မေးခွန်းနေရာကို True လို့ ပြင်ကြည့်ပါ။ [[mark:insert]] အပေါ်က ဖတ်ခဲ့တဲ့ အမှတ်စာရင်းကိုတော့ ဘာမှ မပြင်ထားဘူးနော်။ [[mark:rerun]] ကဲ၊ တစ်ခေါက် ပြန်စမ်းမယ်။ [[mark:compare]] အမှတ်တွေက ဆယ့်နှစ်၊ ဆယ့်နှစ်၊ ဆယ့်သုံးဆိုတော့ နောက်ပြန် မဆုတ်လို့ နှစ်ခါစလုံး ပထမစစ်ချက် အောင်ပါတယ်။ ဒုတိယတစ်ခုကတော့ မေးခွန်းပါ ရောက်လာတဲ့ အခုမှပဲ အောင်သွားတာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 164-167
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: False, True
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "seen = [12, 12, 13]
-
-            question, reply = "
-        text: "True, True  # "
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: monotonic True
-      - id: check-rerun-1
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: prefix True
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: prefix True
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: နောက်ဆုံးအနေနဲ့ ဖတ်တဲ့အခါတိုင်း အမှတ်ကိုးပဲ မြင်နေရင်ရော။ [[mark:pause]] တကယ်က ဆယ့်နှစ်အထိ ရောက်နေပြီဆိုတော့ monotonic reads ဆိုတဲ့ ကတိ ပျက်သွားပြီလား။ [[mark:solution]] မပျက်သေးပါဘူး။ ကိုးကနေ ကိုးပဲ ပြန်မြင်ရတာက နောက်ဆုတ်သွားတာ မဟုတ်ဘူးလေ။ အမြဲတမ်း နောက်ဆုံးအထိ မြင်ရမယ်လို့ အာမခံထားတာ မရှိသေးပါဘူး။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 164-167
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: ဒါကြောင့် ဖတ်တဲ့အခါ အရင် မြင်ဖူးတာထက် နောက်ပြန် ဆုတ်သွားသလားဆိုတာနဲ့ အကြောင်းထက် အကျိုးက အရင် ပေါ်လာသလားဆိုတာ သီးခြားစီ စစ်ပေးရပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 164-167
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

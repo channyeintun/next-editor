@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-091-partition-choice
-  title: DDIA 091 · နှစ်မြို့ကြား လမ်းပြတ်ရင်
+  title: DDIA 091 · Data center နှစ်ခုကြား လမ်းပြတ်ရင် ဘယ်လိုဖြေမလဲ။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,245 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        connected = False
-        leader = "sold"
-        local = "free"
-        answers = [leader] if connected else [local, "wait"]
-        print("options", *answers)
+        # Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 335–338
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: နှစ်မြို့ကြား လမ်းပြတ်ရင်
+    - id: focus
+      name: Data center နှစ်ခုကြား လမ်းပြတ်ရင် ဘယ်လိုဖြေမလဲ။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　091</span><b>CAP and latency</b></header><article data-fit>နှစ်မြို့ကြား လမ်းပြတ်ရင်</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="24" y="138" width="164" height="76" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:0.45s" text-anchor="middle" x="106" y="184" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">LINK</text><rect class="node" x="315" y="84" width="174" height="71" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.66s" d="M192 174H248V119H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.46s" text-anchor="middle" x="402" y="128" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">SIDE A</text><rect class="node" x="315" y="189" width="174" height="71" rx="12" style="--at:0.36s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.02s" d="M192 174H248V224H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.82s" text-anchor="middle" x="402" y="233" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">SIDE B</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 335-338</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>9  /  091</strong></header>
+         <section><h1>Data center နှစ်ခုကြား လမ်းပြတ်ရင် ဘယ်လိုဖြေမလဲ။</h1><div class="topics"><article style="--delay:0s"><b>Network partition</b></article><article style="--delay:0.21s"><b>Keep answering</b></article><article style="--delay:0.42s"><b>Wait for the leader</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 335–338</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　091</span><b>CAP and latency</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ရန်ကုန်မှာ နောက်ဆုံးခုံ ရောင်းပြီးပြီ။ မြို့ချင်းလိုင်း ပြတ်နေလို့ ပြင်ဦးလွင်က ဘာမှ မသိသေးဘူး။ လိုင်း ဘယ်တော့မှ ပြန်မလာလည်း ခုံလွတ်မလွတ် အဖြေမှန် အမြဲပေးနိုင်မလား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">ခဏစောင့်ပြီးမှ အမြဲဖြေလို့ရတယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">အမြဲမှန်ဖို့နဲ့ အမြဲဖြေဖို့ တွဲမရဘူး</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 335-338</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　091</span><b>CAP and latency</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">ကားမှတ်တိုင်ပုံ ပြတာနဲ့ နောက်ဆုံးခုံ အတည်ပြုတာကို လမ်းပြတ်ချိန် တစ်ပုံတည်း ကိုင်တွယ်မလား။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 335-338</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　091</span><b>CAP and latency</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">ကွန်ရက်ကွဲချိန် ဘယ်အလုပ်က စောင့်ရမလဲ၊ ဘယ်အလုပ်က မူဟောင်းနဲ့ ရမလဲ ရွေးပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">link cut</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">two views</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">wait</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">keep recency</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="23" font-weight="700" fill="#a3c8ee">local answer</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">may be stale</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 335-338</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>CAP and latency</strong></header>
+         <section><h1>CAP ကို သုံးခုထဲက ကြိုက်ရာနှစ်ခု ရွေးလိုက်လို့ ဘာလို့ မှတ်မထားသင့်တာလဲ။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 335–338</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: link cut
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Network partition
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: two views
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Keep answering
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: wait
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Wait for the leader
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: keep recency
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: local answer
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: may be stale
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -264,64 +123,36 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          options free wait
-      rerun:
-        status: success
-        output: |
-          options sold
+    results: {}
 scenes:
-  - id: predict
-    chapter: နှစ်မြို့ကြား လမ်းပြတ်ရင်
-    narration: ရန်ကုန်က ဂိတ်မှာ နောက်ဆုံးလက်ကျန် ခုံလေး ရောင်းပြီးသွားပြီ။ အဲဒီတုန်း ပြင်ဦးလွင်က ဂိတ်မှာ လူတစ်ယောက် လာမေးတယ်။ [[mark:choice]] မြို့ချင်း လိုင်းပြတ်နေလို့ ဒီခုံ ရောင်းပြီးတာကို ပြင်ဦးလွင်ဘက်က မသိသေးဘူးနော်။ လိုင်း ဘယ်တော့မှ ပြန်မလာရင်တောင် အဖြေမှန် အမြဲပေးနိုင်မလား။ [[mark:think]] ခဏစောင့်လိုက်ရင် ရမလား၊ အမြဲမှန်ဖို့နဲ့ အမြဲဖြေပေးဖို့ နှစ်ခုထဲက တစ်ခုကို ရွေးရမလား။ [[mark:clue]] ရန်ကုန်မှာ မရောင်းရသေးဘူးဆိုရင်ရော ပြင်ဦးလွင်ဘက်မှာ မြင်ရတာ ဘာကွာသွားမလဲ။
+  - id: focus
+    chapter: Data center နှစ်ခုကြား လမ်းပြတ်ရင် ဘယ်လိုဖြေမလဲ။
+    narration: Figure 9-7 မှာ သုံးသူတွေက ကိုယ့်ဘက်က စက်တွေဆီ ဆက်သွယ်လို့ ရနေသေးတယ်။ ပြတ်သွားတာ data center နှစ်ခုကြားက လမ်းပါ။ ဒီအခါ ဟိုဘက်မှာ ရေးလိုက်တာကို ဒီဘက်က ဘယ်လို သိနိုင်မလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 335-338
+      - title: Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 335–338
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 335 · Figure 9-7
-    narration: ဒီပုံမှာ ပြတ်နေတာက data center နှစ်ခုကြားက မိတ္တူကူးတဲ့ လမ်းလေးပဲနော်။ ကိုယ့်ဘက်က သုံးသူနဲ့ ကိုယ့်မြို့က ဝန်ဆောင်မှုကြားမှာ အဆင်ပြေပြေ ဆက်သွယ်လို့ ရနေသေးတယ်။ ဒီတော့ ဟိုဘက်မှာ ဘာရေးလိုက်မှန်း မသိဘဲ ဒီဘက်က မေးခွန်းကို ဖြေရတော့မယ်။
+    narration: ဒီပုံမှာ ပြတ်နေတာက data center နှစ်ခုကြားက မိတ္တူကူးတဲ့ လမ်းလေးပဲနော်။ သုံးသူက သူ့ဘက်က data center ဆီ အဆင်ပြေပြေ ဆက်သွယ်လို့ ရနေသေးတယ်။ ဒီတော့ ဟိုဘက်မှာ ဘာရေးလိုက်မှန်း မသိဘဲ ဒီဘက်က မေးခွန်းကို ဖြေရတော့မယ်။
     sources:
       - title: DDIA · 2017 · Ch. 9 · p. 335 · Figure 9-7
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -374,178 +205,75 @@ scenes:
         page: 4
         zoom: 1.68
         y: 0.064
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: မြို့ချင်းလမ်း ပြတ်သွားတာကို partition လို့ ခေါ်ပါတယ်။ ပုံမှာလို အမြင်နှစ်မျိုး ကွဲသွားနိုင်တယ်။ လိုင်းဘယ်တော့မှ မပြတ်ရဘူးလို့ ကိုယ်က ရွေးချယ်လို့ မရဘူးနော်။ [[mark:next]] အဖြေက နောက်ဆုံးအမှန် ဖြစ်မှ ရမယ်ဆိုရင် ရောင်းပိုင်ခွင့်ရှိတဲ့ဘက်နဲ့ ဆက်သွယ်လို့ရတဲ့အထိ စောင့်ရမယ်။ မဖြေနိုင်သေးဘူးလို့ ပြောလိုက်တာက ခုံလွတ်မလွတ် အဖြေပေးလိုက်တာ မဟုတ်သေးဘူးလေ။ [[mark:last]] ကောင်းနေတဲ့စက်တိုင်းကို မေးတိုင်း အဖြေတစ်ခု ရကိုရရမယ်ဆိုရင်တော့ ကိုယ့်ဆီရှိတာနဲ့ ဖြေရမှာမို့ ဟောင်းနေနိုင်ပါတယ်။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      ခေါင်းဆောင်ဆီ သွားနိုင်တဲ့ လမ်းလည်း မရှိ၊ မိတ္တူဆီ အပြောင်းအလဲလည်း မရောက်နိုင်တော့ နောက်ဆုံး ဘာရေးထားသလဲ မသိရဘူးနော်။
+      [[mark:board-1]] ဒီဘက်မှာ ရှိတဲ့အတိုင်း ဆက်ဖြေပေးရင် သုံးသူက အဖြေရပါတယ်။ ဒါပေမဲ့ ဟိုဘက်မှာ ပြင်ပြီးသားကို အဟောင်းအတိုင်း ဖြေမိနိုင်တယ်။
+      [[mark:board-2]] နောက်ဆုံး ရေးထားတာနဲ့ ကိုက်မှ ဖြေမယ်ဆိုရင်တော့ ပြန်ချိတ်လို့ရတဲ့အထိ စောင့်ရနိုင်တယ်။ အဲဒီအချိန် ဒီဘက်က သုံးသူကို အဖြေမပေးနိုင်တော့ဘူးပေါ့။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 335-338
+      - title: Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 335–338
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: အဖြေ ခ ပါ။ ရန်ကုန်မှာ ရောင်းလိုက်တာနဲ့ မရောင်းရသေးတာ ပြင်ဦးလွင်က မြင်ရပုံ တူတူပဲ။ အဖြေတစ်ခုခု မဖြစ်မနေ ပေးရင် အခြေအနေတစ်မျိုးမှာ မှားမယ်။ သေချာမှ ဖြေမယ်ဆိုရင် လမ်းမပွင့်မချင်း စောင့်ရပါမယ်။ [[mark:notes]] CAP theorem က ဒီလို ကွန်ရက်ကွဲချိန်မှာ ကတိနှစ်ခုလုံး မပေးနိုင်တာကို ပြောတာပါ။ ပုံမှန်အချိန်မှာ နှစ်ခုလုံး ဖြစ်နိုင်ပါတယ်။ လစဉ် အချိန်ဘယ်လောက်ကြာကြာ သုံးလို့ရလဲဆိုတာက သီးခြားတိုင်းရမယ်နော်။ ကွန်ရက်မပြတ်လည်း စက်တစ်လုံးထဲက cache တွေ ပြန်ညှိရသလိုပဲ နောက်ဆုံးအဖြေရဖို့ စောင့်ချိန်တော့ ကုန်ပါမယ်။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      CAP ကို သုံးခုထဲက ကြိုက်ရာနှစ်ခု ရွေးလိုက်လို့ ဘာလို့ မှတ်မထားသင့်တာလဲ။
+      [[mark:answer]] ကွန်ရက်ပြတ်မပြတ်ကို ကိုယ်ရွေးလို့မှ မရတာ။ ပြတ်နေချိန်မှာ linearizability နဲ့ availability နှစ်ခုလုံး အာမခံလို့ မရဘူးလို့ ဆိုလိုတာပါ။
+
+      လမ်းပြတ်ရင် ဘယ်ဘက်က ဘယ်သူ့ကို ဆက်ဖြေမလဲဆိုတာ ပုံထဲမှာ လိုက်ကြည့်ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 335-338
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: Python ထဲမှာ ခေါင်းဆောင်ဆီမှာ ရောင်းပြီးပြီ၊ ကိုယ့်မြို့က စာရင်းမှာတော့ လွတ်နေတယ်လို့ ပေးထားပါတယ်။ [[mark:select]] အခု connected က False ဖြစ်တော့ ခေါင်းဆောင်ကို သွားမေးလို့ မရပါဘူး။ [[mark:run]] ဘယ်ရွေးချယ်စရာတွေ ကျန်မလဲ ထုတ်ကြည့်မယ်။ [[mark:baseline]] Free နဲ့ wait တဲ့။ လွတ်တယ်လို့ အဟောင်းအတိုင်း ဖြေမလား၊ စောင့်မလားပေါ့။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 335-338
+      - title: Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 335–338
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: "False"
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: options free wait
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: options free wait
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: ဒီတစ်ခါ မြို့ချင်းလိုင်း ပြန်ကောင်းလာပြီ ဆိုပါစို့။ [[mark:change]] ဆက်သွယ်လို့ ရမရဆိုတဲ့ တစ်ကြောင်းပဲ ပြင်မယ်။ [[mark:insert]] True ဆိုရင် ကိုယ့်ဆီက စာရင်းဟောင်းကိုပဲ အားကိုးနေရတာ မဟုတ်တော့ဘူးနော်။ [[mark:rerun]] အခု အဖြေပြန်ထုတ်ကြည့်ရအောင်။ [[mark:compare]] ရောင်းပြီးပြီလို့ သိလိုက်ရပါပြီ။ လိုင်းပြတ်တုန်းက မသိနိုင်ခဲ့တာကို ခေါင်းဆောင်ဆီက တိုက်ရိုက် ရလိုက်တာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 335-338
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: "False"
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "connected = "
-        text: "True  # "
-        cadence: fast-explainer
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: options sold
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: options sold
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: ဒါဆို ကိုယ့် app မှာ ကားမှတ်တိုင်ပုံ ပြတာနဲ့ နောက်ဆုံးခုံ အတည်ပြုတာကို လမ်းပြတ်ချိန် တစ်ပုံစံတည်း လုပ်မလား။ [[mark:pause]] အဟောင်းပြမိရင် ဘယ်တစ်ခုမှာ ဘာထိခိုက်မလဲ ယှဉ်ကြည့်ပါဦး။ [[mark:solution]] မှတ်တိုင်ပုံဟောင်းကို ရက်စွဲတပ်ပြီး ပြထားလို့ ဖြစ်နိုင်ပါတယ်။ ခုံကိုတော့ နှစ်ယောက်ဆီ မရောင်းမိဖို့ အတည်ပြုခွင့်ရှိတဲ့ဘက်နဲ့ ပြန်ချိတ်နိုင်မှ အပြီးသတ် ရောင်းရမှာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 335-338
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: တစ်စနစ်တည်းမှာတောင် မှတ်တိုင်ပုံနဲ့ လက်မှတ်အရောင်းက ကတိမတူကြဘူးနော်။ လိုင်းပြတ်ရင် ဘာကို စောင့်မလဲ၊ ဘာကို မူဟောင်းနဲ့ ပြလို့ရမလဲ အလုပ်တစ်ခုချင်း ခွဲဆုံးဖြတ်ကြရပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 335-338
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

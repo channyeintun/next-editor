@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-002-fault-or-failure
-  title: DDIA 002 · Hard drive တစ်လုံး ပျက်ရင် အမှာတွေ ဆက်လက်ခံနိုင်မလား
+  title: DDIA 002 · စက်တစ်လုံးပျက်တိုင်း service ပါ ရပ်မလား
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,243 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        power = True
-        disks = [False, True]
-        print(any(power and ok for ok in disks))
+        # Martin Kleppmann · First edition (2017) · Chapter 1 · pp. 6–8
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: Hard drive တစ်လုံး ပျက်ရင် အမှာတွေ ဆက်လက်ခံနိုင်မလား
+    - id: focus
+      name: စက်တစ်လုံးပျက်တိုင်း service ပါ ရပ်မလား
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 01　·　002</span><b>Fault tolerance</b></header><article data-fit>Hard drive တစ်လုံး ပျက်ရင် အမှာတွေ ဆက်လက်ခံနိုင်မလား</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="24" y="138" width="164" height="76" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:0.45s" text-anchor="middle" x="106" y="184" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">READ</text><rect class="node" x="315" y="84" width="174" height="71" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.66s" d="M192 174H248V119H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.46s" text-anchor="middle" x="402" y="128" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">DISK A</text><rect class="node" x="315" y="189" width="174" height="71" rx="12" style="--at:0.36s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.02s" d="M192 174H248V224H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.82s" text-anchor="middle" x="402" y="233" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">DISK B</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 6-8</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>1  /  002</strong></header>
+         <section><h1>စက်တစ်လုံးပျက်တိုင်း service ပါ ရပ်မလား</h1><div class="topics"><article style="--delay:0s"><b>Component fault</b></article><article style="--delay:0.21s"><b>Redundant component</b></article><article style="--delay:0.42s"><b>Service guarantee</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 1 · pp. 6–8</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 01　·　002</span><b>Fault tolerance</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">စာအုပ်ဆိုင်က အမှာတွေကို hard drive နှစ်လုံးမှာ မိတ္တူတစ်စုံစီ သိမ်းထားတယ်။ တစ်လုံးပျက်သွားရင် အမှာလက်ခံတဲ့ စနစ်ပါ ရပ်သွားမှာလား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">ဝန်ဆောင်မှု ဆက်ကောင်းနိုင်တယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">တစ်လုံးပျက်ရင် ရပ်ရမယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 6-8</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 01　·　002</span><b>Fault tolerance</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">ဆိုင်နှစ်ဆိုင်မှာ မိတ္တူသိမ်းရင် မှားဖျက်မိတဲ့အမှာကို ပြန်ရမလား။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 6-8</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 01　·　002</span><b>Fault tolerance</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">ပျက်မှာကို ရေတွက်ရုံနဲ့ မပြီးဘူး။ အတူပျက်မယ့် နယ်နိမိတ်ကို ရှာပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Drive A</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Offline</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Drive B</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">Read + write</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Same power</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Both down</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 6-8</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Fault tolerance</strong></header>
+         <section><h1>စက်တစ်လုံး မရှိရင် ဆက်အလုပ်လုပ်နိုင်ဖို့ ပြင်ထားတာက software အသစ် တင်တဲ့အချိန် ဘယ်လို အကျိုးရှိမလဲ။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 1 · pp. 6–8</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Drive A
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Component fault
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Offline
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Redundant component
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Drive B
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Service guarantee
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Read + write
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Same power
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Both down
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -262,69 +123,36 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          True
-      rerun:
-        status: success
-        output: |
-          False
+    results: {}
 scenes:
-  - id: predict
-    chapter: Hard drive တစ်လုံး ပျက်ရင် အမှာတွေ ဆက်လက်ခံနိုင်မလား
-    narration: |-
-      အရင်သင်ခန်းစာက စာအုပ်ဆိုင်ကိုပဲ ပြန်ယူမယ်။ ဒီတစ်ခါ အမှာစာတွေကို hard drive နှစ်လုံးမှာ မိတ္တူတစ်စုံစီ သိမ်းထားပါတယ်။
-      [[mark:choice]] တစ်လုံး ပျက်သွားတာနဲ့ ဝယ်သူက အမှာ တင်လို့မရတော့ဘူးလား၊ ကျန်တဲ့တစ်လုံးနဲ့ ဆက်လက်ခံလို့ရဦးမလား။
-      [[mark:think]] မရွေးခင် အမှာတစ်ခုကို လက်ခံပြီးပြီလို့ ပြောနိုင်ဖို့ ဘာလိုမလဲဆိုတာ တွေးကြည့်ပါ။
-      [[mark:clue]] စက်ဘက်မှာ ဘာဖြစ်တာလဲ၊ ဝယ်သူဘက်မှာ ဘာမြင်ရလဲဆိုတဲ့ နှစ်ဖက်ကို စာအုပ်ကလည်း ခွဲပြီး ဆွေးနွေးထားပါတယ်။
+  - id: focus
+    chapter: စက်တစ်လုံးပျက်တိုင်း service ပါ ရပ်မလား
+    narration: သိုလှောင်စက်တစ်လုံး ပျက်တယ်ဆိုတာ သိလိုက်ရင် သုံးသူ ဘာမြင်နေလဲ တန်းမသိရသေးဘူး။ စာအုပ်ရဲ့ hardware fault ဆွေးနွေးချက်နဲ့ အဲဒီနှစ်ဖက် ဘယ်လိုဆက်နေလဲ ကြည့်မယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 6-8
+      - title: Martin Kleppmann · First edition (2017) · Chapter 1 · pp. 6–8
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 6 · Reliability
-    narration: |-
-      Reliability ကို အမှာလက်ခံတဲ့ API တစ်ခုနဲ့ စဉ်းစားကြည့်ပါ။ မှန်တဲ့အရေအတွက်ကို သိမ်းရတယ်၊ မှားပြီး အနုတ်ကိန်း ရိုက်မိရင်လည်း ကိုင်တွယ်ပေးရတယ်။ အမှာစာကို ခွင့်ရှိတဲ့သူပဲ ကြည့်လို့ရပြီး လိုတဲ့အချိန်အတွင်း အဖြေပြန်လာရမယ်။ အဲဒီလို မျှော်လင့်ထားတဲ့ အလုပ်ကို အခက်အခဲကြားထဲမှာပါ ဆက်လုပ်နိုင်မှ reliable လို့ ပြောလို့ရတာပါ။
+    narration: Reliability ကို ဖတ်တဲ့အခါ စနစ်က မှန်တဲ့အလုပ်ကို လုပ်ပေးတာအပြင် တုံ့ပြန်ချိန်၊ မှားတဲ့ input ကို လက်ခံကိုင်တွယ်ပုံနဲ့ ခွင့်မရှိသူကို ဝင်မကြည့်စေဖို့ပါ စာရေးသူ ထည့်စဉ်းစားထားတယ်။ အဲဒီလို မျှော်လင့်ထားတာတွေကို ချို့ယွင်းချက်တချို့ ရှိနေတဲ့အချိန်မှာပါ ဆက်ထိန်းထားဖို့ပါ။
     sources:
       - title: DDIA · 2017 · Ch. 1 · p. 6 · Reliability
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -337,8 +165,7 @@ scenes:
         y: 0
   - id: read-2
     chapter: p. 7 · a fault is not the same as a failure
-    narration: |-
-      ဒီစာပိုဒ်က စက်တစ်လုံးပျက်တိုင်း service တစ်ခုလုံး ကျသွားပြီလို့ ကောက်ချက်ချမိတာကို ပြင်ပေးပါတယ်။ စက်တစ်လုံး သတ်မှတ်ထားသလို မလုပ်တော့တာကို fault လို့ ခေါ်ပါတယ်။ အမှာကို ဆက်လက်ခံနိုင်သေးရင် အဲဒီ fault ရှိနေပေမဲ့ ဝယ်သူ မရသင့်တဲ့အဖြေ ရသွားတာမျိုး မဖြစ်သေးဘူးလေ။ ကတိပေးထားတဲ့ အလုပ်ကို service က မလုပ်ပေးနိုင်တဲ့အခါမှ failure ဖြစ်တာပါ။
+    narration: ဒီစာပိုဒ်မှာ fault ကို component တစ်ခု သတ်မှတ်ထားသလို မလုပ်တော့တာလို့ ခွဲထားပါတယ်။ Failure ဖြစ်မဖြစ်ကတော့ သုံးသူအတွက် ကတိပေးထားတဲ့ အလုပ်ကို system တစ်ခုလုံးက ပေးနိုင်သေးသလားဆိုတာနဲ့ ဆိုင်ပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 1 · p. 7 · a fault is not the same as a failure
         url: https://dataintensive.net/
@@ -352,8 +179,7 @@ scenes:
         y: 0
   - id: read-3
     chapter: p. 7 · Netflix
-    narration: |-
-      အဲဒီနှစ်ခုကို ခွဲထားရင် Netflix က process တစ်ခုကို တမင်ရပ်ကြည့်တယ်ဆိုတာလည်း ပိုနားလည်လာမယ်။ ပင်မ process ကောင်းနေတုန်း အစားထိုးတဲ့လမ်းကို ပုံမှန် မသုံးဖြစ်ဘူးလေ။ ကြိုပြီး စမ်းကြည့်ထားမှ တကယ်ပျက်တဲ့နေ့မှာ အဲဒီလမ်းက အလုပ်လုပ်မလုပ် သိရတာပါ။ ဒေတာ တစ်ခါ ပေါက်ကြားသွားရင်တော့ process အသစ် တင်တာနဲ့ ပြန်မရတော့တဲ့အတွက် ကြိုတားရမယ့် fault မျိုးလည်း ရှိပါတယ်။
+    narration: အဲဒီနှစ်ခုကို ခွဲထားရင် Netflix က process တစ်ခုကို တမင်ရပ်ကြည့်တယ်ဆိုတာလည်း ပိုနားလည်လာမယ်။ ပင်မ process ကောင်းနေတုန်း အစားထိုးတဲ့လမ်းကို ပုံမှန် မသုံးဖြစ်ဘူးလေ။ ကြိုပြီး စမ်းကြည့်ထားမှ တကယ်ပျက်တဲ့နေ့မှာ အဲဒီလမ်းက အလုပ်လုပ်မလုပ် သိရတာပါ။ ဒေတာ တစ်ခါ ပေါက်ကြားသွားရင်တော့ process အသစ် တင်တာနဲ့ ပြန်မရတော့တဲ့အတွက် ကြိုတားရမယ့် fault မျိုးလည်း ရှိပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 1 · p. 7 · Netflix
         url: https://dataintensive.net/
@@ -367,8 +193,7 @@ scenes:
         y: 0.202
   - id: read-4
     chapter: p. 7 · Hardware Faults
-    narration: |-
-      စာအုပ်မှာ hard drive တွေရဲ့ MTTF ကို ဆယ်နှစ်ကနေ နှစ်ငါးဆယ်အထိလို့ ဖော်ပြထားပါတယ်။ Drive တစ်လုံးချင်း အဲဒီလောက်ခံမယ်လို့ အာမခံတာတော့ မဟုတ်ဘူးနော်။ တွက်ကြည့်ဖို့ ပျမ်းမျှ နှစ်သုံးဆယ် ယူလိုက်ရင် drive တစ်သောင်းအတွက် တစ်နှစ်ကို သုံးရာကျော်၊ တစ်နေ့ကို တစ်လုံးနီးပါး ပျက်နိုင်ပါတယ်။
+    narration: စာအုပ်မှာ hard drive တွေရဲ့ MTTF ကို ဆယ်နှစ်ကနေ နှစ်ငါးဆယ်အထိလို့ ဖော်ပြထားပါတယ်။ Drive တစ်လုံးချင်း အဲဒီလောက်ခံမယ်လို့ အာမခံတာတော့ မဟုတ်ဘူးနော်။ တွက်ကြည့်ဖို့ ပျမ်းမျှ နှစ်သုံးဆယ် ယူလိုက်ရင် drive တစ်သောင်းအတွက် တစ်နှစ်ကို သုံးရာကျော်၊ တစ်နေ့ကို တစ်လုံးနီးပါး ပျက်နိုင်ပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 1 · p. 7 · Hardware Faults
         url: https://dataintensive.net/
@@ -382,8 +207,7 @@ scenes:
         y: 0.858
   - id: read-5
     chapter: p. 8 · rolling upgrade
-    narration: |-
-      စက်တစ်လုံး မရှိဘဲ ဆက်အလုပ်လုပ်တတ်လာရင် ပျက်တဲ့အချိန်တင် အသုံးဝင်တာ မဟုတ်ပါဘူး။ Version အသစ် တင်တဲ့အခါလည်း တချို့စက်ကို ခဏဖယ်၊ ကျန်တဲ့စက်တွေက request တွေ လက်ခံထား၊ ပြီးမှ နောက်တစ်စု ဆက်တင်လို့ရပါတယ်။ အခု rolling upgrade မှာ သုံးလိုက်တဲ့ သဘောတရားကို ဆိုင်ရဲ့ drive နှစ်လုံးဆီ ပြန်ချိတ်ကြည့်မယ်။
+    narration: စက်တစ်လုံး မရှိဘဲ အလုပ်ဆက်နိုင်တာက ပျက်တဲ့အချိန်တင် အသုံးဝင်တာ မဟုတ်ပါဘူး။ Software version အသစ် တင်တဲ့အခါ စက်တချို့ကို ခဏဖယ်ပြီး ကျန်တာက ဝန်ဆက်ထမ်းနိုင်ရင် တစ်စုစီ ဆက်တင်လို့ရပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 1 · p. 8 · rolling upgrade
         url: https://dataintensive.net/
@@ -395,196 +219,75 @@ scenes:
         page: 3
         zoom: 1.72
         y: 0.437
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
     narration: |-
-      Whiteboard ပေါ်မှာ အမှာတစ်ခုက drive A နဲ့ drive B ဆီ သွားနေတာ မြင်ရမယ်။ သာမန်အချိန်မှာ အသစ်ဝင်သမျှကို နှစ်ဖက်လုံးက ရေးထားပါတယ်။
-      [[mark:next]] Drive A ရပ်သွားပြီဆိုရင် B မှာ လက်ခံပြီးသား အမှာတွေ အကုန်ရှိလား၊ အခုဝင်လာမယ့် အမှာကိုလည်း ထပ်ရေးလို့ရလားဆိုတာ အရေးကြီးလာတယ်။ အဲဒီအချိန်ထဲမှာ အစားထိုးမိတ္တူကိုပါ ပြန်ဖြည့်ရဦးမှာပါ။
-      [[mark:last]] ဒါပေမဲ့ drive နှစ်လုံးကို မီးအားတစ်ခုတည်းပေါ် တင်ထားရင် အဲဒီမီးအား ပျက်တာနဲ့ နှစ်လုံးလုံး တစ်ပြိုင်နက် သုံးလို့မရတော့ဘူး။ မိတ္တူရေ များသွားတာက အတူတူပျက်မယ့် အကြောင်းရင်းကို မဖယ်ပေးပါဘူး။
+      Drive တစ်လုံး အလုပ်မလုပ်တော့တာက component fault ဖြစ်ပါတယ်။ Drive တစ်သောင်း ရှိတဲ့နေရာမှာ အဲဒီလို သီးခြား ချို့ယွင်းတာကို နေ့တိုင်းနီးပါး မျှော်လင့်ရတယ်။
+      [[mark:board-1]] RAID မှာ အခြား drive တွေက အလုပ် ဆက်ယူနိုင်သလို power supply မှာလည်း အပို တပ်နိုင်တယ်။ အစားထိုးတဲ့အတောအတွင်း service လုပ်သင့်တာ ဆက်လုပ်နိုင်ဖို့ပါ။
+      [[mark:board-2]] စက်တစ်လုံး ပျက်တာက fault ပါ။ သုံးသူအတွက် ပေးထားတဲ့ အာမခံချက် ပျက်တဲ့အခါမှ service failure ဖြစ်ပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 6-8
+      - title: Martin Kleppmann · First edition (2017) · Chapter 1 · pp. 6–8
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
     narration: |-
-      အဖြေ က မှာ အရေးပါတဲ့စကားက ဆက်လက်ခံလို့ ရနိုင်တယ် ဆိုတာပါ။ နှစ်နေရာလုံး ရေးပြီးမှ ဝယ်သူကို OK ပြန်ပေးမယ်လို့ သတ်မှတ်ထားရင် B တစ်လုံးတည်းနဲ့ ဆက်မရပါဘူး။ B က လိုသလောက် ပြည့်နေပြီး တစ်နေရာနဲ့ ဆက်ရေးခွင့်ရှိရင်တော့ A ပျက်နေတာကို ဝယ်သူ သတိမထားမိဘဲ အမှာတင်နိုင်ပါတယ်။
-      [[mark:notes]] ဒါကြောင့် စမ်းသပ်တဲ့အခါ drive တစ်လုံးကို ပိတ်လိုက်တာနဲ့ အဆုံးမသတ်ဘဲ အမှာ လက်ခံနိုင်သေးလား၊ သိမ်းပြီးသား အမှာတွေ အကုန်ရှိသေးလား၊ မိတ္တူအသစ် ဘယ်လောက်ကြာမှ ပြန်ပြည့်လဲဆိုတာပါ ကြည့်ရမှာပါ။
+      စက်တစ်လုံး မရှိရင် ဆက်အလုပ်လုပ်နိုင်ဖို့ ပြင်ထားတာက software အသစ် တင်တဲ့အချိန် ဘယ်လို အကျိုးရှိမလဲ။
+      [[mark:answer]] တချို့စက်ကို ခဏဖယ်ပြီး update လုပ်နေတုန်း ကျန်တဲ့စက်တွေက အလုပ် ဆက်ယူနိုင်တယ်။ Rolling upgrade ရဲ့ အကျိုးက အဲဒီလို တစ်စုစီ ပြောင်းလို့ရတာပါ။
+
+      Reliability ကို စစ်တဲ့အခါ ပျက်နိုင်တဲ့အစိတ်အပိုင်းနဲ့ သုံးသူကို ပေးထားတဲ့ အာမခံချက်ကို ခွဲကြည့်ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 6-8
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: |-
-      ဒီ code က ရှေ့က ပြဿနာထဲက အပိုင်းတစ်ခုကိုပဲ ထုတ်ပြထားပါတယ်။ Drive တစ်လုံးစီမှာ မီးရှိရမယ်၊ drive ကိုယ်တိုင်လည်း ကောင်းရမယ်၊ ပြီးတော့ တစ်လုံးပဲ အသုံးပြုလို့ရရင် ဆက်လုပ်မယ်လို့ ယူထားပါတယ်။
-      [[mark:select]] အခု ပထမ drive ပျက်၊ ဒုတိယ drive ကောင်း၊ မီးလည်း ရနေတယ်ဆိုတော့ any က ဘာပြန်ပေးမလဲ။
-      [[mark:run]] Run နှိပ်ပြီး တိုက်ကြည့်မယ်။
-      [[mark:baseline]] True ရတယ်နော်။ ဒီ model မှာ ပျက်နေတဲ့အစိတ်အပိုင်း ရှိနေသေးပေမဲ့ လိုတဲ့အလုပ်ကို ကျန်တာနဲ့ ဆက်ပေးနိုင်ပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 6-8
+      - title: Martin Kleppmann · First edition (2017) · Chapter 1 · pp. 6–8
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: power = True
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: "True"
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: "True"
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: |-
-      ကဲ၊ ဒုတိယ drive ကို လုံးဝမထိဘဲ မီးပဲ ဖြတ်ကြည့်ရအောင်။
-      [[mark:change]] ကိုယ်တိုင်စမ်းမယ်ဆို ရွေးထားတဲ့ power ကို False ပြောင်းပါ။
-      [[mark:insert]] Drive နှစ်လုံးရဲ့ တန်ဖိုးတွေကို ဘာမှ မပြောင်းထားဘူးနော်။ ဒီတစ်ကြောင်းကြောင့်ပဲ any ရဲ့ အဖြေ ပြောင်းပါ့မလား။
-      [[mark:rerun]] အခု ပြန် Run ကြည့်မယ်။
-      [[mark:compare]] False ဖြစ်သွားတာက B ပျက်သွားလို့ မဟုတ်ပါဘူး။ B အလုပ်လုပ်ဖို့ လိုတဲ့ မီးကို A နဲ့ အတူ ဆုံးရှုံးလိုက်ရလို့ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 6-8
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: power = True
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: ""
-        text: "power = False  # "
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: "False"
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: "False"
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: |-
-      ဒါဆို မိတ္တူကို ဆိုင်နှစ်ဆိုင်မှာ ခွဲထားပြီးပြီ ဆိုပါစို့။ တစ်ယောက်ယောက်က မှားပြီး အမှာတစ်ခု ဖျက်လိုက်ရင် ဟိုဘက်ဆိုင်ကနေ ပြန်ယူလို့ရမလား။
-      [[mark:pause]] မိတ္တူဆီကို ဘာတွေ ကူးသွားလဲဆိုတာ စဉ်းစားကြည့်ပါ။
-      [[mark:solution]] ပုံမှန်အပြောင်းအလဲတွေ ကူးသလို ဖျက်လိုက်တဲ့ အပြောင်းအလဲပါ ကူးသွားနိုင်တယ်လေ။ အဲဒီကိစ္စအတွက် မဖျက်ခင်က သီးခြား backup ရှိဖို့နဲ့ ပြန်ယူလို့ရကြောင်း စမ်းထားဖို့ လိုပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 6-8
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: |-
-      ဒါဆို မိတ္တူနှစ်စုံ ရှိတယ်ဆိုတဲ့ စကားနောက်မှာ တစ်ချက် ထပ်မေးလို့ရပြီ။ နှစ်စုံလုံးကို တစ်ပြိုင်နက် ထိနိုင်တဲ့ အကြောင်းရင်း ဘာရှိလဲ။ အခုက မီးအားဖြစ်ပြီး နောက်သင်ခန်းစာမှာ စက်တိုင်း ထည့်ထားတဲ့ software တစ်မျိုးတည်းက အဲဒီလို ဖြစ်နိုင်ပုံကို ဆက်ကြည့်ပါမယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 6-8
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

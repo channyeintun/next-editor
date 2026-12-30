@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-114-backpressure
-  title: DDIA 114 · စက္ကန့်တိုင်း တန်းစီသူ တိုးနေတယ်
+  title: DDIA 114 · စာတစ်စောင် လွတ်သွားတာ ဘယ်လောက် အရေးကြီးလဲ။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,246 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        arrivals = 10
-        service = 6
-        waiting = 0
-        for second in range(1, 4):
-            waiting = max(0, waiting + arrivals - service)
-            print(second, waiting, waiting > 8)
+        # Martin Kleppmann · First edition (2017) · Chapter 11 · pp. 438–443
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: စက္ကန့်တိုင်း တန်းစီသူ တိုးနေတယ်
+    - id: focus
+      name: စာတစ်စောင် လွတ်သွားတာ ဘယ်လောက် အရေးကြီးလဲ။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 11　·　114</span><b>Backpressure</b></header><article data-fit>စက္ကန့်တိုင်း တန်းစီသူ တိုးနေတယ်</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="24" y="138" width="164" height="76" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:0.45s" text-anchor="middle" x="106" y="184" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">QUEUE</text><rect class="node" x="315" y="84" width="174" height="71" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.66s" d="M192 174H248V119H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.46s" text-anchor="middle" x="402" y="128" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">IN</text><rect class="node" x="315" y="189" width="174" height="71" rx="12" style="--at:0.36s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.02s" d="M192 174H248V224H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.82s" text-anchor="middle" x="402" y="233" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">OUT</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 439-443</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>11  /  114</strong></header>
+         <section><h1>စာတစ်စောင် လွတ်သွားတာ ဘယ်လောက် အရေးကြီးလဲ။</h1><div class="topics"><article style="--delay:0s"><b>Temperature sensor</b></article><article style="--delay:0.21s"><b>Counter</b></article><article style="--delay:0.42s"><b>StatsD over UDP</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 11 · pp. 438–443</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 11　·　114</span><b>Backpressure</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">လက်မှတ်ဝယ်ပြီးကြောင်း တစ်စက္ကန့်မှာ စာဆယ်စောင် ဝင်တယ်။ ပုံနှိပ်စက်က ခြောက်စောင်ပဲ ထုတ်နိုင်တယ်။ အပိုစာ ရှစ်စောင်ဆံ့တဲ့ အကန့် ထားလိုက်ရင် တစ်နေ့လုံး အဆင်ပြေမလား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">နေရာပြည့်သွားမယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">ရှစ်စောင်ဆံ့ရင် လုံလောက်တယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 439-443</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 11　·　114</span><b>Backpressure</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">အဝင်နှုန်း ဆယ်အတိုင်းပဲ။ စောင့်နေတဲ့ ရှစ်စောင်ကို နောက်လေးစက္ကန့်မှာ ရှင်းဖို့ တစ်စက္ကန့် ဘယ်နှစောင် ထုတ်ရမလဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 439-443</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 11　·　114</span><b>Backpressure</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">ကြားမှာ ထားစရာနေရာနဲ့ ရေရှည် လုပ်နိုင်တဲ့နှုန်းကို ခွဲတွက်ပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Producer</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">10 per sec</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Consumer</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">6 per sec</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Queue</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">4 then 8</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 439-443</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Backpressure</strong></header>
+         <section><h1>အပူချိန်တိုင်းတဲ့စက်က ပို့တာဆိုရင် ဘယ်နှချက် လွတ်လွတ် ကိစ္စမရှိတော့ဘူးလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 11 · pp. 438–443</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Producer
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Temperature sensor
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 10 per sec
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Counter
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Consumer
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: StatsD over UDP
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 6 per sec
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Queue
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 4 then 8
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -265,68 +123,36 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          1 4 False
-          2 8 False
-          3 12 True
-      rerun:
-        status: success
-        output: |
-          1 2 False
-          2 4 False
-          3 6 False
+    results: {}
 scenes:
-  - id: predict
-    chapter: စက္ကန့်တိုင်း တန်းစီသူ တိုးနေတယ်
-    narration: ပြီးခဲ့တဲ့ အခန်းမှာ တစ်နေ့စာကို စုပြီး တွက်ခဲ့ကြတယ်နော်။ ဒီတစ်ခါ လက်မှတ်ဝယ်လိုက်တာနဲ့ တစ်စောင်ချင်း ထုတ်ပေးကြမယ်။ [[mark:choice]] လက်မှတ်ဝယ်ပြီးကြောင်း တစ်စက္ကန့်မှာ စာဆယ်စောင် ဝင်တယ်၊ ပုံနှိပ်စက်က ခြောက်စောင်ပဲ ထုတ်နိုင်တယ်။ အပိုစာ ရှစ်စောင်ဆံ့တဲ့ အကန့် ထားလိုက်ရင် တစ်နေ့လုံး အဆင်ပြေမလား။ [[mark:think]] တစ်စက္ကန့်ကြာရင် အကန့်ထဲမှာ စာဘယ်နှစောင် ရှိမလဲပေါ့။ [[mark:clue]] စက္ကန့်တိုင်း ဝင်တာထဲက ထွက်တာနုတ်ပြီး ဘယ်လောက် ကျန်လဲ တွက်ကြည့်ရင် နှစ်စက္ကန့်မြောက်မှာ ဘာဖြစ်မလဲ သိလာပါမယ်။
+  - id: focus
+    chapter: စာတစ်စောင် လွတ်သွားတာ ဘယ်လောက် အရေးကြီးလဲ။
+    narration: ခဏခဏ တိုင်းပေးနေတဲ့ အပူချိန်ထဲက တစ်ချက် ပျောက်သွားတာနဲ့ ဖြစ်ရပ်တွေကို ရေတွက်ရင်း တစ်ချက် ကျန်ခဲ့တာ အတူတူပဲလား။ ဒီဥပမာနှစ်ခုနဲ့ စာပို့တဲ့စနစ် ဘယ်လို ရွေးကြမလဲ ကြည့်ရအောင်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 438-443
+      - title: Martin Kleppmann · First edition (2017) · Chapter 11 · pp. 438–443
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 438 · Chapter 11 map
-    narration: မြေပုံထဲက Kafka နဲ့ Kinesis ရှိတဲ့ Forest of Logs ကနေ Flink ဆီ တက်လာရင် နာရီစင်ဘေးမှာ ပြတင်းပေါက်လေး ရှိတယ်နော်။ အဖြစ်အပျက်တွေ ဆက်ဝင်နေတဲ့အတွက် ငါးမိနစ်စာစီ အပိုင်းဖြတ်ပြီး ရေတွက်ကြမယ်ဆိုတဲ့ window ပါ။ ဒါဆို အရင်ငါးမိနစ်ထဲက အဖြစ်အပျက်တစ်ခု အခုမှ ရောက်လာရင် ဘယ်အပိုင်းထဲ ထည့်မလဲဆိုတာကိုပါ ဒီအခန်းမှာ တွေ့ရပါမယ်။
+    narration: မြေပုံထဲက Forest of Logs မှာ Kafka နဲ့ Kinesis ကို တွေ့ရပါမယ်။ အဲဒီကနေ Flink ဘက် တက်လာရင် နာရီစင်နဲ့ ပြတင်းပေါက်လေး ရှိတယ်နော်။ အဝင်တွေ ဆက်တိုက် ရောက်နေတဲ့အခါ ဘယ်အချိန်ကနေ ဘယ်အချိန်အထိကို တစ်စုယူပြီး တွက်မလဲဆိုတာ ဒီအခန်းမှာ တွေ့ရပါမယ်။
     sources:
       - title: DDIA · 2017 · Ch. 11 · p. 438 · Chapter 11 map
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -339,7 +165,7 @@ scenes:
         y: 0.5
   - id: read-2
     chapter: p. 439 · bounded
-    narration: အခန်းအဖွင့်မှာ ပြီးခဲ့တဲ့ သင်ခန်းစာက ဥပမာကို ပြန်စဉ်းစားကြည့်ပါ။ ဖိုင်စီတဲ့အခါ နောက်ဆုံးစာက အငယ်ဆုံး ဖြစ်နေနိုင်လို့ အဆုံးထိ စောင့်ရပေမဲ့ နေ့တိုင်း အသစ်ဝင်နေတဲ့ website မှာတော့ ဒီလိုစောင့်ရင် ဘယ်တော့မှ အဖြေမထွက်ဘူးလေ။
+    narration: အဖွင့်မှာ MapReduce နဲ့ စာရင်းစီတဲ့ ဥပမာကို ပြန်ခေါ်ထားပါတယ်။ နောက်ဆုံးမှ ရောက်လာတဲ့ အချက်က အငယ်ဆုံး ဖြစ်နိုင်တာမို့ အဆုံးထိ စောင့်ရတာပါ။ ဒါပေမဲ့ ဒီနေ့လည်း အချက်အသစ်တွေ ဝင်မယ်၊ မနက်ဖြန်လည်း ဝင်ဦးမယ်ဆိုရင် အဆုံးထိ စောင့်လို့ ဘယ်ဖြစ်မလဲ။
     sources:
       - title: DDIA · 2017 · Ch. 11 · p. 439 · bounded
         url: https://dataintensive.net/
@@ -407,198 +233,75 @@ scenes:
         page: 6
         zoom: 1.72
         y: 0
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: ကဲ၊ လက်မှတ်ဆယ်စောင်ကို ပြန်ကြည့်ရအောင်။ ဝယ်ယူပြီးတဲ့ အချက်ကို အချိန်၊ လက်မှတ်နံပါတ်နဲ့အတူ ဖြစ်ရပ်တစ်ခုအဖြစ် ပို့မယ်။ ပို့သူကို producer၊ အမျိုးအစားတူ ဖြစ်ရပ်တွေ စုတဲ့နေရာကို topic လို့ ခေါ်ပါတယ်။ [[mark:next]] စာယူပြီး အလုပ်လုပ်တဲ့ consumer က ခြောက်စောင်ပဲ ထုတ်နိုင်ပါတယ်။ အသစ်ရောက်မရောက် ခဏခဏ လှမ်းမေးရင် စာမရှိချိန်မှာပါ အလုပ်ပိုလို့ အသစ်ရောက်မှ အကြောင်းကြားပေးနိုင်တဲ့ နည်းလည်း ရှိပါတယ်။ [[mark:last]] စောင့်စာရင်းမှာ လေးစောင်ကနေ ရှစ်စောင် ဖြစ်လာပြီနော်။ ပြည့်လာသလို ပို့သူဘက်ကို နှေးခိုင်းတာ backpressure ပါ၊ ဒါပေမဲ့ မပို့ရသေးတာကို ပို့သူဘက်မှာ ဘယ်လိုကိုင်မလဲပါ စီစဉ်ရပါသေးတယ်။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      အပူချိန် ဘယ်လောက်ရှိနေလဲ သိချင်တဲ့အခါ တစ်ကြိမ် လွတ်သွားရင်လည်း နောက်တစ်ကြိမ် တိုင်းတာတဲ့ တန်ဖိုးကို မကြာခင် သိရမှာပါ။
+      [[mark:board-1]] ရေတွက်တဲ့ဘက်မှာတော့ တစ်စောင်ရတိုင်း တစ်ခုတိုးတာဆိုတော့ နောက်တစ်စောင် ရောက်လာလည်း အရင်က လွတ်ခဲ့တဲ့ တစ်ခုက လိုနေတုန်းပဲလေ။
+      [[mark:board-2]] စာအုပ်ထဲက StatsD မှာ UDP နဲ့ ပို့လိုက်တာတွေ အကုန်ရောက်မယ်လို့ အာမမခံနိုင်တာကြောင့် ရလာတဲ့ အရေအတွက်ကို အနီးစပ်ဆုံးလို့ပဲ ယူရပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 438-443
+      - title: Martin Kleppmann · First edition (2017) · Chapter 11 · pp. 438–443
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: ပထမအဖြေထဲကအတိုင်း တစ်စက္ကန့်မှာ လေးစောင်စီ ပိုလို့ နှစ်စက္ကန့်နဲ့ ပြည့်မှာပါ။ တစ်နေ့စာ ဖိုင်ပိတ်ချိန်ကို မစောင့်ဘဲ ဝယ်သလို ပုံနှိပ်တဲ့အခါ အဝင်က အဆုံးမရှိ ဆက်လာနိုင်တာ ထည့်တွက်ရပါတယ်။ [[mark:notes]] နေရာတိုးတာက ခဏတာ အဝင်များချိန်ကိုပဲ ခံနိုင်တာမို့ ရေရှည်မှာ ထုတ်နိုင်စွမ်း တိုးမလား၊ ဝယ်ယူခွင့် ကန့်သတ်မလား ရွေးရပါမယ်။ တိုင်းတာချက်တချို့ ချန်လို့ရပေမဲ့ ငွေချေပြီးတဲ့ လက်မှတ်ကို ပစ်လို့မရပါဘူး။ တိုက်ရိုက် webhook ပို့တာ မြန်နိုင်ပေမဲ့ လက်ခံသူ မရှိချိန်နဲ့ ပို့သူစက်ပါ ပိတ်သွားချိန်အတွက် မပျောက်တဲ့ စောင့်စာရင်း လိုပါတယ်။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      အပူချိန်တိုင်းတဲ့စက်က ပို့တာဆိုရင် ဘယ်နှချက် လွတ်လွတ် ကိစ္စမရှိတော့ဘူးလား။
+      [[mark:answer]] မဟုတ်ပါဘူး။ အများကြီး လွတ်နေရင် အခြေအနေမှန်ကို မမြင်တော့တဲ့အပြင် လွဲနေမှန်းကိုပါ သတိမထားမိဘဲ ဖြစ်နိုင်ပါတယ်။
+
+      စာတစ်စောင် လွတ်ရင် ကိုယ်တွက်နေတဲ့ အဖြေ ဘယ်လိုပြောင်းမလဲ အရင်ကြည့်ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 438-443
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: Python ထဲမှာ တစ်စက္ကန့်စီမှာ စောင့်နေတဲ့အရေအတွက်ထဲ အဝင်ပေါင်းပြီး ထုတ်နိုင်သလောက် နုတ်ပါတယ်။ စောင့်သူက သုညအောက် မကျနိုင်လို့ အနည်းဆုံး သုည ယူထားပြီး နေရာကျော်လည်း စာမပစ်ဘဲ လိုအပ်မယ့် နေရာအမှန်ကို ရေကြည့်မယ်။ [[mark:select]] လက်ရှိ ခြောက်စောင်နှုန်းနဲ့ဆို ဘယ်အချိန်မှာ ရှစ်စောင်ထက် ကျော်သွားမလဲ။ [[mark:run]] အရင်ဆုံး ဒီအတိုင်း Run ကြည့်ရအောင်။ [[mark:baseline]] တတိယစက္ကန့်မှာ ဆယ့်နှစ်စောင် ရှိလာလို့ True လို့ ပြနေပါပြီ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 438-443
+      - title: Martin Kleppmann · First edition (2017) · Chapter 11 · pp. 438–443
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: service = 6
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: 1 4 False
-      - id: check-run-1
-        type: expect.output
-        at:
-          afterAction: run
-        contains: 2 8 False
-      - id: check-run-2
-        type: expect.output
-        at:
-          afterAction: run
-        contains: 3 12 True
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: 3 12 True
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: တစ်စက္ကန့် ခြောက်စောင်ကနေ ရှစ်စောင် ထုတ်နိုင်အောင် ပြင်ကြည့်ရင် သုံးစက္ကန့်အပြီး နေရာကျော်ဦးမလား။ [[mark:change]] ခဏရပ်ပြီး စမ်းကြည့်လို့ ရပါတယ်။ [[mark:insert]] ဒီမှာ ခြောက်အစား ရှစ်လို့ ထည့်ကြည့်မယ်။ အဝင်ကတော့ ဆယ်ပဲနော်။ [[mark:rerun]] Run နှိပ်ပြီး နှစ်ခုကို ယှဉ်ကြည့်ရအောင်။ [[mark:compare]] အရင်က သုံးစက္ကန့်မှာ ဆယ့်နှစ်စောင် နေရာလိုပေမဲ့ ပြင်ပြီးရင် ခြောက်စောင်ပဲ စောင့်ရသေးပါတယ်။ သုံးစက္ကန့်မှာ မကျော်သေးပေမဲ့ စောင့်နေတဲ့စာက တိုးနေတုန်းပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 438-443
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: service = 6
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "arrivals = 10\n"
-        text: "service = 8  # "
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: 1 2 False
-      - id: check-rerun-1
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: 2 4 False
-      - id: check-rerun-2
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: 3 6 False
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: 3 6 False
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: အခု အဝင်ကတော့ ဆယ်စောင်ပဲလို့ ယူထားမယ်။ စောင့်နေတဲ့ ရှစ်စောင်ကို နောက်လေးစက္ကန့်မှာ ရှင်းဖို့ တစ်စက္ကန့် ဘယ်နှစောင် ထုတ်ရမလဲ။ [[mark:pause]] ရှိပြီးသား ရှစ်စောင်ကို လေးစက္ကန့်နဲ့ ခွဲကြည့်ပါဦး။ [[mark:solution]] အဝင်ဆယ်စောင်အပြင် အဟောင်းနှစ်စောင်စီ ထပ်ရှင်းရပါမယ်။ ဆိုလိုတာက တစ်စက္ကန့် ဆယ့်နှစ်စောင် ထုတ်နိုင်ရင် လေးစက္ကန့်မှာ ပြောင်မှာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 438-443
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: လက်မှတ်ဝယ်သူတွေ ခဏလောက် များလာရင် ကြားမှာ နေရာပိုပေးလို့ ရပါတယ်။ ရေရှည် အဝင်နှုန်းကို မီဖို့ဆိုရင်တော့ တစ်စက္ကန့်မှာ ဘယ်နှစောင် တကယ် ထုတ်ပေးနိုင်သလဲ တွက်ရမှာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 11 · pp. 438-443
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

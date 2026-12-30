@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-088-linearization-point
-  title: DDIA 088 · အသစ်မြင်ပြီးမှ အဟောင်း ပြန်မြင်တယ်
+  title: DDIA 088 · A က တစ်ကို မြင်ပြီးမှ B က သုည ပြန်မြင်လို့ရလား။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,245 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        a_end = 4
-        b_start = 5
-        a, b = "sold", "free"
-        reversal = a_end < b_start and a == "sold" and b == "free"
-        print("forbidden reversal", reversal)
+        # Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 324–329
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: အသစ်မြင်ပြီးမှ အဟောင်း ပြန်မြင်တယ်
+    - id: focus
+      name: A က တစ်ကို မြင်ပြီးမှ B က သုည ပြန်မြင်လို့ရလား။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　088</span><b>Linearizability</b></header><article data-fit>အသစ်မြင်ပြီးမှ အဟောင်း ပြန်မြင်တယ်</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="24" y="138" width="164" height="76" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:0.45s" text-anchor="middle" x="106" y="184" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">READ</text><rect class="node" x="315" y="84" width="174" height="71" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.66s" d="M192 174H248V119H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.46s" text-anchor="middle" x="402" y="128" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">BEFORE</text><rect class="node" x="315" y="189" width="174" height="71" rx="12" style="--at:0.36s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.02s" d="M192 174H248V224H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.82s" text-anchor="middle" x="402" y="233" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">AFTER</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 324-329</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>9  /  088</strong></header>
+         <section><h1>A က တစ်ကို မြင်ပြီးမှ B က သုည ပြန်မြင်လို့ရလား။</h1><div class="topics"><article style="--delay:0s"><b>Before and after</b></article><article style="--delay:0.21s"><b>Overlapping read</b></article><article style="--delay:0.42s"><b>A finishes before B</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 324–329</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　088</span><b>Linearizability</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ခုံတစ်ခုပဲ ရောင်းနေတယ်။ ရေးတာ မပြီးခင် အေက ရောင်းပြီးပြီလို့ ဖတ်ရတယ်။ အေဖတ်ပြီးမှ ဘီ စဖတ်တော့ လွတ်နေသေးတယ်တဲ့။ တခြားရေးချက် မရှိရင် မူတစ်ခုတည်းလို ယူလို့ရမလား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">ယူလို့မရဘူး</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">ရေးတာ မပြီးသေးလို့ ရတယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 324-329</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　088</span><b>Linearizability</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">အေဖတ်ပြီးမှ ခုံပြန်ဖျက်တဲ့ အလုပ်တစ်ခု ထပ်ရှိရင် ဘီက အဟောင်းမြင်တာ အမြဲမှားသလား။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 324-329</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　088</span><b>Linearizability</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">အလုပ်တစ်ခုကို တစ်မှတ်ချ၊ မထပ်တဲ့ အစဉ်ကို မပြောင်းပါနဲ့။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="23" font-weight="700" fill="#a3c8ee">write 1 to 9</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">free to sold</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">A 2 to 4</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">sold</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">B 5 to 7</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">free?</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 324-329</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Linearizability</strong></header>
+         <section><h1>Figure 9-4 ရဲ့ နောက်ဆုံး အရိပ်ခြယ်ထားတဲ့ အဖတ်မှာ B ကို နှစ်လို့ ဖြေလို့ ဘာကြောင့် မရသလဲ။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 324–329</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: write 1 to 9
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Before and after
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: free to sold
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Overlapping read
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: A 2 to 4
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: A finishes before B
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: sold
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: B 5 to 7
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: free?
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -264,56 +123,28 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          forbidden reversal True
-      rerun:
-        status: success
-        output: |
-          forbidden reversal False
+    results: {}
 scenes:
-  - id: predict
-    chapter: အသစ်မြင်ပြီးမှ အဟောင်း ပြန်မြင်တယ်
-    narration: ခုံတစ်ခုံကို ရောင်းလိုက်လို့ စာရင်းသွင်းနေတုန်းမှာပဲ A က ဝင်ကြည့်တော့ ရောင်းပြီးပြီလို့ မြင်လိုက်ရတယ်။ [[mark:choice]] A အဖြေရပြီးမှ B က စမေးတာနော်။ သူ့အလှည့်ကျ ခုံလွတ်နေသေးတယ်တဲ့။ ကြားမှာ ပြန်ဖျက်တာလည်း မရှိပါဘူး။ [[mark:think]] ရောင်းတဲ့အလုပ် မပြီးသေးလို့ ဒီလိုဖြေလည်း မူတစ်ခုတည်းလို ဖြစ်နိုင်မလား။ [[mark:clue]] လွတ်နေတဲ့ ခုံက ရောင်းပြီးသား ဖြစ်သွားတဲ့ အချိန်တစ်ချက်ကို လိုင်းပေါ်မှာ ချကြည့်ပါဦး။
+  - id: focus
+    chapter: A က တစ်ကို မြင်ပြီးမှ B က သုည ပြန်မြင်လို့ရလား။
+    narration: C က သုညကို တစ်လို့ ပြောင်းရေးနေတုန်း A နဲ့ B က ရှေ့ဆင့်နောက်ဆင့် ဖတ်ကြတယ်။ C ဆီကို ရေးပြီးကြောင်း အဖြေမပြန်ရသေးရင် ဘယ်အဖြေတွေ ပေးလို့ရသလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 324-329
+      - title: Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 324–329
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 324 · Linearizability
     narration: စောစောက ဘောလုံးပွဲပုံကို ပြန်ကြည့်ရင် Alice က ပွဲပြီးတာ မြင်ပြီးမှ Bob က စစ်တာပါ။ အားလုံးကို မိတ္တူတစ်ခုတည်း ရှိသလို မြင်စေချင်ရင် ဒီနေရာမှာ Bob အတွက် ပွဲက နောက်ပြန်သွားလို့ မရတော့ဘူးနော်။ ဒါက linearizability ရဲ့ အဓိက စိတ်ကူးပါ။
@@ -321,7 +152,7 @@ scenes:
       - title: DDIA · 2017 · Ch. 9 · p. 324 · Linearizability
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -402,178 +233,75 @@ scenes:
         page: 6
         zoom: 1.68
         y: 0.248
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: ကိုယ့်ခုံကို ရောင်းတာက အချိန်တစ်မှာ စပြီး ကိုးမှာ ပြီးပါတယ်။ အဲဒီကြား တစ်နေရာမှာ ခုံရောင်းပြီးသား ဖြစ်သွားတယ်လို့ မြင်ကြည့်ပါ။ ဖတ်တာတစ်ခုပဲ ထပ်နေတယ်ဆိုရင် အဲဒီအမှတ်ရဲ့ ရှေ့လည်း ဖြစ်နိုင်၊ နောက်လည်း ဖြစ်နိုင်ပါတယ်။ [[mark:next]] A က နှစ်မှာ မေးပြီး လေးမှာ ရောင်းပြီးလို့ အဖြေရတယ်။ ဒါဆို အပြောင်းအလဲက နောက်အကျဆုံး လေးမှာ ဖြစ်ရမယ်။ [[mark:last]] B က ငါးမှာ စမေးပြီး ခုနစ်မှာ အဖြေရတယ်။ ရေးတဲ့လူက ကိုးအထိ စောင့်နေရတုန်းဆိုပေမဲ့ B အတွက် ခုံပြန်လွတ်စရာ မရှိတော့ဘူးလေ။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      Figure 9-2 မှာ C မရေးခင် ဖတ်ရင် သုညပဲ ရမယ်။ ရေးပြီးမှ ဖတ်ရင် တစ်ပဲ ရပါမယ်။
+      [[mark:board-1]] C ရေးနေတုန်း ဖတ်တာတစ်ခုပဲ ကွက်ကြည့်ရင်တော့ အဟောင်းဖြစ်ဖြစ် အသစ်ဖြစ်ဖြစ် ရနိုင်တယ်။ နောက်တစ်ယောက်ပါ ဖတ်လိုက်တော့ ဒီထက် စစ်စရာ ပိုလာပြီ။
+      [[mark:board-2]] Figure 9-3 က မြားအတိုင်း A က တစ်ကို ဖတ်ပြီးသွားမှ B စဖတ်တယ်။ တစ်မူတည်း ရှိသလို ဖြစ်ဖို့ဆိုရင် အဲဒီအချိန်မှာ သုညကို ပြန်သွားလို့ မရတော့ဘူးလေ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 324-329
+      - title: Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 324–329
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: ဒီနှစ်ယောက်ရဲ့ အဖြေကို ကိုက်ညီအောင် အမှတ်တစ်ချက်တည်း ချမရလို့ အဖြေ က ပါ။ Linearizability မှာ အလုပ်တိုင်းက စခေါ်ချိန်နဲ့ အဖြေရချိန်ကြား တစ်ချက်တည်းမှာ ဖြစ်သွားသလို စီလို့ရရမယ်။ မထပ်တဲ့အလုပ်တွေရဲ့ ရှေ့နောက်ကိုလည်း မလဲရပါဘူး။ [[mark:notes]] ဒါကို စစ်ချင်ရင် ဖတ်တာ၊ ရေးတာ၊ တန်ဖိုးတူမှ ပြင်တာတွေရဲ့ စချိန်နဲ့ အဖြေရချိန်ကို မှတ်ပြီး ကိုက်တဲ့အစဉ် ရှာနိုင်ပါတယ်။ တစ်အတန်းစီ မှန်နေရင်တောင် ညစောင့်နှစ်ယောက် အတူနားတာမျိုး ဖြစ်နိုင်သေးတယ်နော်။ အလုပ်အစုလိုက်ပါ တကယ့် ရှေ့နောက်နဲ့ ကိုက်ဖို့လိုရင် strict serializability ကို ကြည့်ရမှာပါ။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      Figure 9-4 ရဲ့ နောက်ဆုံး အရိပ်ခြယ်ထားတဲ့ အဖတ်မှာ B ကို နှစ်လို့ ဖြေလို့ ဘာကြောင့် မရသလဲ။
+      [[mark:answer]] အဲဒီအဖတ် မစခင် A က လေးကို မြင်ပြီးပြီ။ B ကို နှစ်လို့ ဖြေလိုက်ရင် အချိန်အစဉ် နောက်ပြန်ဆုတ်သွားမယ်လေ။
+
+      Linearizability ကို စစ်ရင် ဘယ်အလုပ် ပြီးမှ နောက်တစ်ခု စသလဲ အရင်ကြည့်ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 324-329
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: Python ထဲမှာ A က ရောင်းပြီးလို့ မြင်ပြီးမှ B က အလွတ် ပြန်မြင်တဲ့ ပုံစံတစ်မျိုးတည်းကို စစ်ထားပါတယ်။ [[mark:select]] A က လေးမှာ ပြီးပြီး B က ငါးမှာ စတယ်။ အဖတ်နှစ်ခု ထပ်နေလား ကြည့်ပါဦး။ [[mark:run]] Run နှိပ်ပြီး အမှားဖမ်းမိမမိ စစ်ကြမယ်။ [[mark:baseline]] True တဲ့။ ဒီအဖြေနှစ်ခုကို ခွင့်မပြုနိုင်ဘူးလို့ ပြောတာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 324-329
+      - title: Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 324–329
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: b_start = 5
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: forbidden reversal True
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: forbidden reversal True
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: အခု B က နည်းနည်းစောပြီး မေးလိုက်တယ် ဆိုပါစို့။ [[mark:change]] B စမေးတဲ့ အချိန်ကိုပဲ ရွှေ့ပါမယ်။ [[mark:insert]] ငါးကနေ သုံးဆိုတော့ A အဖြေမရသေးခင် B က စမေးနေပြီနော်။ [[mark:rerun]] အရင်လို ဖမ်းမိဦးမလား ကြည့်ရအောင်။ [[mark:compare]] False ဖြစ်လာတယ်။ ငါးတုန်းက မရပေမဲ့ သုံးမှာ စရင် အချိန်ထပ်နေတော့ B အရင်ဖတ်၊ ခုံရောင်း၊ နောက်မှ A ဖတ်တယ်လို့ စီလို့ရပြီ။ ဒီအမှားတစ်မျိုးကိုပဲ စစ်ထားတာ သတိထားပါနော်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 324-329
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: b_start = 5
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "a_end = 4\n"
-        text: "b_start = 3  # "
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: forbidden reversal False
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: forbidden reversal False
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: အခု A က ရောင်းပြီးလို့ ဖတ်ပြီးမှ လက်မှတ်ကို တစ်ယောက်က ပြန်ဖျက်လိုက်တယ် ဆိုပါစို့။ [[mark:pause]] အဲဒီလိုဆို B အလွတ်မြင်တာ အမြဲမှားတော့မလား။ [[mark:solution]] မမှားနိုင်တော့ဘူးလို့လည်း တန်းမပြောရသေးဘူးနော်။ ဖျက်တဲ့အလုပ်ကို A ဖတ်ပြီး B မဖတ်ခင်ကြားမှာ ထည့်လို့ရရင်တော့ အလွတ်ဆိုတာ နောက်ဆုံးတန်ဖိုး အမှန် ဖြစ်နိုင်ပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 324-329
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: ဒီလိုပုံတွေ တွေ့ရင် အလုပ်တစ်ခုစီမှာ အမှတ်လေး တစ်ချက်စီ ချကြည့်ပါ။ အချိန်တန်းတွေ ထပ်နေရင် အစဉ်ရွေးလို့ ရနိုင်ပေမဲ့ တစ်ခု ပြီးမှ စတဲ့ နောက်တစ်ခုကို ရှေ့ရွှေ့လို့တော့ မရပါဘူး။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 324-329
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

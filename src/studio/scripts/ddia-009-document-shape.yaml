@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-009-document-shape
-  title: DDIA 009 · စာအုပ်နဲ့ မာတိကာကို အတူထားမလား
+  title: DDIA 009 · Profile တစ်ခုကို ဇယားနဲ့ document ဘယ်လို သိမ်းလဲ
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,244 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        book = {"id": 8, "chapters": ["A", "B"]}
-        rows = [(8, "A"), (8, "B"), (9, "C")]
-        key = 8
-        print(book["chapters"], [c for k, c in rows if k == key])
+        # Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 26–33
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: စာအုပ်နဲ့ မာတိကာကို အတူထားမလား
+    - id: focus
+      name: Profile တစ်ခုကို ဇယားနဲ့ document ဘယ်လို သိမ်းလဲ
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 02　·　009</span><b>Rows and documents</b></header><article data-fit>စာအုပ်နဲ့ မာတိကာကို အတူထားမလား</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="24" y="138" width="164" height="76" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:0.45s" text-anchor="middle" x="106" y="184" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">BOOK 8</text><rect class="node" x="315" y="84" width="174" height="71" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.66s" d="M192 174H248V119H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.46s" text-anchor="middle" x="402" y="128" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">A</text><rect class="node" x="315" y="189" width="174" height="71" rx="12" style="--at:0.36s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.02s" d="M192 174H248V224H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.82s" text-anchor="middle" x="402" y="233" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">B</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 27-33</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>2  /  009</strong></header>
+         <section><h1>Profile တစ်ခုကို ဇယားနဲ့ document ဘယ်လို သိမ်းလဲ</h1><div class="topics"><article style="--delay:0s"><b>Users table</b></article><article style="--delay:0.21s"><b>Separate rows</b></article><article style="--delay:0.42s"><b>JSON document</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 26–33</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 02　·　009</span><b>Rows and documents</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">စာအုပ်တစ်အုပ်ရဲ့ မာတိကာကို စာအုပ်နဲ့အတူ အမြဲဖတ်တယ်။ အခန်းတစ်ခုက အခြားစာအုပ်နဲ့ မဆိုင်ဘူး။ တစ်ခါဖတ်ရုံနဲ့ ပြည့်စုံချင်ရင် ဘယ်လိုသိမ်းမလဲ။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">မာတိကာကို စာအုပ်ထဲ ထည့်မယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">အခန်းတိုင်းကို သီးခြားခေါ်မယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 27-33</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 02　·　009</span><b>Rows and documents</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">စာအုပ်မှာ မှတ်ချက် သိန်းချီလာပြီး နောက်ဆုံး ဆယ်ခုသာ လိုရင် အတူသိမ်းမလား။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 27-33</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 02　·　009</span><b>Rows and documents</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">အတူပိုင်၊ အတူဖတ်ပြီး အရွယ်ကန့်သတ်နိုင်မှ တစ်ထုပ်တည်း ထည့်ပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Book 8</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">River</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Chapters</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">8: A, B</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Document</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">[A, B]</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 27-33</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Rows and documents</strong></header>
+         <section><h1>Profile တစ်ခုမှာ အလုပ်အသစ်တစ်ခု ထပ်ဝင်လာရင် relational နည်းနဲ့ JSON နည်းမှာ ဘာပြောင်းမလဲ။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 26–33</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Book 8
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Users table
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: River
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Separate rows
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Chapters
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: JSON document
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: "8: A, B"
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Document
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: "[A, B]"
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -263,69 +123,36 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          ['A', 'B'] ['A', 'B']
-      rerun:
-        status: success
-        output: |
-          ['A', 'B'] ['C']
+    results: {}
 scenes:
-  - id: predict
-    chapter: စာအုပ်နဲ့ မာတိကာကို အတူထားမလား
-    narration: |-
-      စာအုပ်တစ်အုပ်ကို online ဆိုင်မှာ ဖွင့်တဲ့အခါ စာအုပ်အကြောင်း ဖတ်တယ်၊ သူ့မာတိကာကိုပါ တစ်ဆက်တည်း ဖတ်တယ်နော်။ ဒီလို အမြဲအတူတူ သုံးတဲ့ အချက်တွေကို database ထဲ ဘယ်လို ထည့်ထားမလဲ ကြည့်ကြမယ်။
-      [[mark:choice]] အခန်းတစ်ခုက အခြားစာအုပ်နဲ့ မဆိုင်ဘူး။ တစ်ခါဖတ်ရုံနဲ့ ပြည့်စုံချင်ရင် ဘယ်လိုသိမ်းမလဲ။
-      [[mark:think]] အခု options နှစ်ခုကို ကြည့်ရင်း တစ်ခုကို စမ်းရွေးလိုက်ပါ။ ခဏနေ အကြောင်းရင်းကို စစ်ကြမယ်။
-      [[mark:clue]] အခန်းတစ်ခုကို ပိုင်ဆိုင်တဲ့ စာအုပ် ဘယ်နှအုပ်ရှိသလဲ။
+  - id: focus
+    chapter: Profile တစ်ခုကို ဇယားနဲ့ document ဘယ်လို သိမ်းလဲ
+    narration: Bill Gates ရဲ့ LinkedIn profile နမူနာမှာ အလုပ်မှတ်တမ်းနဲ့ ပညာရေးမှတ်တမ်း အများကြီး ရှိပါတယ်။ ပုံ ၂-၁ နဲ့ ၂-၂ က တူညီတဲ့ data ကို ဘယ်လို ဖွဲ့ထားသလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 26-33
+      - title: Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 26–33
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 26 · Chapter 2 map
-    narration: |-
-      မြေပုံကို ဖွင့်လိုက်ရင် MongoDB နဲ့ CouchDB က document နယ်ဘက်မှာ ရှိပြီး Cypher က graph နယ်ဘက်မှာ ရှိပါတယ်။ ဒီနှစ်ခုက database အမည်တွေ စုပြထားတာထက် ပြဿနာ မေးပုံချင်း မတူတာကို ပိုမြင်စေတယ်။ လူတစ်ယောက်ရဲ့ profile တစ်ခုလုံး ဖတ်ဖို့ တစ်ပုံစံ၊ သူ့မိတ်ဆွေတွေဆီကနေ တခြားဘယ်သူနဲ့ ဆက်နေသေးလဲ မေးဖို့ တစ်ပုံစံ လိုလာနိုင်ပါတယ်။
+    narration: မြေပုံကို ဖွင့်လိုက်ရင် MongoDB နဲ့ CouchDB က document နယ်ဘက်မှာ ရှိပြီး Cypher က graph နယ်ဘက်မှာ ရှိပါတယ်။ ဒီနှစ်ခုက database အမည်တွေ စုပြထားတာထက် ပြဿနာ မေးပုံချင်း မတူတာကို ပိုမြင်စေတယ်။ လူတစ်ယောက်ရဲ့ profile တစ်ခုလုံး ဖတ်ဖို့ တစ်ပုံစံ၊ သူ့မိတ်ဆွေတွေဆီကနေ တခြားဘယ်သူနဲ့ ဆက်နေသေးလဲ မေးဖို့ တစ်ပုံစံ လိုလာနိုင်ပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 26 · Chapter 2 map
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -338,8 +165,7 @@ scenes:
         y: 0.5
   - id: read-2
     chapter: p. 27 · Data Models and Query Languages
-    narration: |-
-      အောက်ဘက်က အဆင့်တွေကို လူတစ်ယောက်နဲ့ စဉ်းစားကြည့်ရင် လက်တွေ့မှာ လူတစ်ယောက်တည်း၊ application ထဲမှာ object တစ်ခု၊ database ထဲရောက်တော့ table အများကြီးနဲ့ ကိုယ်စားပြုထားနိုင်ပါတယ်။ အဲဒီအောက် ထပ်ဆင်းရင် byte တွေ စီထားပုံပဲ ကျန်တော့တယ်။ ဒီအခန်းမှာ အဓိက ကြည့်မှာက application ကနေ database ဆီ သွားတဲ့အဆင့်ပါ။
+    narration: အောက်ဘက်က အဆင့်တွေကို လူတစ်ယောက်နဲ့ စဉ်းစားကြည့်ရင် လက်တွေ့မှာ လူတစ်ယောက်တည်း၊ application ထဲမှာ object တစ်ခု၊ database ထဲရောက်တော့ table အများကြီးနဲ့ ကိုယ်စားပြုထားနိုင်ပါတယ်။ အဲဒီအောက် ထပ်ဆင်းရင် byte တွေ စီထားပုံပဲ ကျန်တော့တယ်။ ဒီအခန်းမှာ အဓိက ကြည့်မှာက application ကနေ database ဆီ သွားတဲ့အဆင့်ပါ။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 27 · Data Models and Query Languages
         url: https://dataintensive.net/
@@ -353,8 +179,7 @@ scenes:
         y: 0
   - id: read-3
     chapter: p. 28 · Relational Model Versus Document Model
-    narration: |-
-      Relational model ဘက်မှာ relation ကို table လို့၊ tuple ကို row လို့ အရင်တွဲမှတ်ထားလို့ရပါတယ်။ ကိုယ်က ဘယ် row လိုချင်လဲ ပြောလိုက်တဲ့အခါ စက်ထဲမှာ အဲဒီ row ဘယ်နေရာမှာ သိမ်းထားလဲဆိုတာ သိဖို့ မလိုပါဘူး။ အဲဒီအချက်ကြောင့် အတွင်းပိုင်း သိမ်းတဲ့ပုံ ပြောင်းသွားရင်တောင် မေးတဲ့ code ကို လိုက်ပြင်စရာ မလိုနိုင်တာပါ။
+    narration: Relational model ဘက်မှာ relation ကို table လို့၊ tuple ကို row လို့ အရင်တွဲမှတ်ထားလို့ရပါတယ်။ ကိုယ်က ဘယ် row လိုချင်လဲ ပြောလိုက်တဲ့အခါ စက်ထဲမှာ အဲဒီ row ဘယ်နေရာမှာ သိမ်းထားလဲဆိုတာ သိဖို့ မလိုပါဘူး။ အဲဒီအချက်ကြောင့် အတွင်းပိုင်း သိမ်းတဲ့ပုံ ပြောင်းသွားရင်တောင် မေးတဲ့ code ကို လိုက်ပြင်စရာ မလိုနိုင်တာပါ။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 28 · Relational Model Versus Document Model
         url: https://dataintensive.net/
@@ -368,8 +193,7 @@ scenes:
         y: 0.673
   - id: read-4
     chapter: p. 29 · The Birth of NoSQL
-    narration: |-
-      ဒါဆို NoSQL ထွက်လာတဲ့ အကြောင်းရင်းတွေကရော။ ဒီစာရင်းထဲမှာ စက်များများပေါ် ခွဲသိမ်းချင်တာနဲ့ သုံးသူတစ်ယောက်ချင်း ပုံစံမတူတဲ့ data သိမ်းချင်တာ နှစ်ခုလုံး တွေ့ရမယ်။ လိုအပ်ချက် မတူတဲ့အတွက် NoSQL ဆိုတဲ့ နာမည်တူရုံနဲ့ ဘယ်ပြဿနာကို ဖြေပေးနိုင်မလဲ မဆုံးဖြတ်ရသေးဘူးနော်။
+    narration: ဒါဆို NoSQL ထွက်လာတဲ့ အကြောင်းရင်းတွေကရော။ ဒီစာရင်းထဲမှာ စက်များများပေါ် ခွဲသိမ်းချင်တာနဲ့ သုံးသူတစ်ယောက်ချင်း ပုံစံမတူတဲ့ data သိမ်းချင်တာ နှစ်ခုလုံး တွေ့ရမယ်။ လိုအပ်ချက် မတူတဲ့အတွက် NoSQL ဆိုတဲ့ နာမည်တူရုံနဲ့ ဘယ်ပြဿနာကို ဖြေပေးနိုင်မလဲ မဆုံးဖြတ်ရသေးဘူးနော်။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 29 · The Birth of NoSQL
         url: https://dataintensive.net/
@@ -383,8 +207,7 @@ scenes:
         y: 0.296
   - id: read-5
     chapter: p. 30 · user_id
-    narration: |-
-      User ID ရဲ့ အလုပ်ကို profile နဲ့ တွဲကြည့်ကြမယ်။ လူတစ်ယောက်မှာ နာမည်တစ်စုံ ရှိပေမဲ့ လုပ်ဖူးတဲ့အလုပ် ဘယ်နှခုရှိမလဲ ကြိုမသိနိုင်ဘူးလေ။ အလုပ်တစ်ခုစီကို row ခွဲလိုက်ရင် ဘယ်သူ့ profile အောက်မှာ ပြန်စုရမလဲဆိုတာ အလုပ်တိုင်းမှာ ပါတဲ့ user ID က ပြောပေးမှာပါ။
+    narration: User ID ရဲ့ အလုပ်ကို profile နဲ့ တွဲကြည့်ကြမယ်။ လူတစ်ယောက်မှာ နာမည်တစ်စုံ ရှိပေမဲ့ လုပ်ဖူးတဲ့အလုပ် ဘယ်နှခုရှိမလဲ ကြိုမသိနိုင်ဘူးလေ။ အလုပ်တစ်ခုစီကို row ခွဲလိုက်ရင် ဘယ်သူ့ profile အောက်မှာ ပြန်စုရမလဲဆိုတာ အလုပ်တိုင်းမှာ ပါတဲ့ user ID က ပြောပေးမှာပါ။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 30 · user_id
         url: https://dataintensive.net/
@@ -398,8 +221,7 @@ scenes:
         y: 0
   - id: read-6
     chapter: p. 31 · Figure 2-1
-    narration: |-
-      ပုံထဲက Bill Gates ရဲ့ profile မှာ အလုပ်မှတ်တမ်း နှစ်ကြောင်းနဲ့ ကျောင်းမှတ်တမ်း နှစ်ကြောင်းကို တွေ့ရမယ်။ အလုပ်ဇယားနဲ့ ကျောင်းဇယားမှာ နာမည်ကို ထပ်ကူးမရေးဘဲ user ID နှစ်ရာ့ငါးဆယ့်တစ်ကိုပဲ ပြန်ညွှန်းထားပါတယ်။ ဒါကြောင့် profile ဖွင့်တဲ့အခါ အဲဒီ ID နဲ့ သက်ဆိုင်ရာ row တွေကို ပြန်စုပေးရတာပါ။
+    narration: ပုံထဲက Bill Gates ရဲ့ profile မှာ အလုပ်မှတ်တမ်း နှစ်ကြောင်းနဲ့ ကျောင်းမှတ်တမ်း နှစ်ကြောင်းကို တွေ့ရမယ်။ အလုပ်ဇယားနဲ့ ကျောင်းဇယားမှာ နာမည်ကို ထပ်ကူးမရေးဘဲ user ID နှစ်ရာ့ငါးဆယ့်တစ်ကိုပဲ ပြန်ညွှန်းထားပါတယ်။ ဒါကြောင့် profile ဖွင့်တဲ့အခါ အဲဒီ ID နဲ့ သက်ဆိုင်ရာ row တွေကို ပြန်စုပေးရတာပါ။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 31 · Figure 2-1
         url: https://dataintensive.net/
@@ -413,8 +235,7 @@ scenes:
         y: 0.117
   - id: read-7
     chapter: p. 31 · Example 2-1
-    narration: |-
-      အောက်မှာ အဲဒီ profile ကို JSON နဲ့ ရေးကြည့်ထားတယ်။ User ID က အပေါ်ကအတိုင်း နှစ်ရာ့ငါးဆယ့်တစ်ပါပဲ။ နာမည်နဲ့ ဒေသအမှတ်ကို document ရဲ့ ထိပ်မှာ တွေ့ပြီး အလုပ်မှတ်တမ်းတွေကျတော့ အောက်က positions အောက်မှာ ဆက်စုထားတာကို နောက်စာမျက်နှာမှာ တွေ့ပါလိမ့်မယ်။
+    narration: အောက်မှာ အဲဒီ profile ကို JSON နဲ့ ရေးကြည့်ထားတယ်။ User ID က အပေါ်ကအတိုင်း နှစ်ရာ့ငါးဆယ့်တစ်ပါပဲ။ နာမည်နဲ့ ဒေသအမှတ်ကို document ရဲ့ ထိပ်မှာ တွေ့ပြီး အလုပ်မှတ်တမ်းတွေကျတော့ အောက်က positions အောက်မှာ ဆက်စုထားတာကို နောက်စာမျက်နှာမှာ တွေ့ပါလိမ့်မယ်။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 31 · Example 2-1
         url: https://dataintensive.net/
@@ -428,8 +249,7 @@ scenes:
         y: 1
   - id: read-8
     chapter: p. 32 · Figure 2-2
-    narration: |-
-      ကဲ၊ positions အောက်က အလုပ်နှစ်ခုကို ဒီပုံရဲ့ ကိုင်းတွေနဲ့ တွဲကြည့်ပါ။ လူတစ်ယောက်စာ အားလုံး ဖွင့်ပြရင် ဒီဖွဲ့စည်းပုံနဲ့ တော်တော်ကိုက်တယ်။ Microsoft မှာ အလုပ်လုပ်ဖူးသူ အားလုံးကို ရှာတော့မယ်ဆိုရင်တော့ ဒီ profile တစ်ခုကို ယူရုံနဲ့ မပြီးတော့ဘူး။ အစက မာတိကာ ဥပမာကို အခု အလုပ်နှစ်မျိုးနဲ့ ယှဉ်ကြည့်ရအောင်။
+    narration: Positions အောက်က အလုပ်နှစ်ခုကို ပုံရဲ့ သစ်ကိုင်းတွေနဲ့ တွဲကြည့်ပါ။ Profile တစ်ခုလုံး ဖွင့်ချင်တဲ့အခါ အဲဒီ document တစ်ခုထဲမှာ ပြည့်နေပါတယ်။ လူအများကြား တူညီတဲ့ ကုမ္ပဏီကို ဆက်ရှာချင်ရင်တော့ နောက်အပိုင်းက reference ကို စဉ်းစားရပါမယ်။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 32 · Figure 2-2
         url: https://dataintensive.net/
@@ -441,198 +261,75 @@ scenes:
         page: 7
         zoom: 2.35
         y: 0.87
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
     narration: |-
-      အခု ဥပမာကို အပိုင်းလိုက် ခွဲပြီး ကြည့်ပါ။ အပြင်လောကက စာအုပ်ကို အမှတ်နဲ့ ခေါင်းစဉ်အဖြစ် ကိုယ်စားပြုတယ်။ အပလီကေးရှင်းမှာ အခန်းစာရင်းပါတဲ့ အရာတစ်ခုလို မြင်ရမယ်။
-      [[mark:next]] ဆက်စပ်ဇယားမှာ စာအုပ်တစ်တန်း၊ အခန်းနှစ်တန်း ခွဲသိမ်းလို့ရတယ်။ အခန်းတိုင်းမှာ စာအုပ်အမှတ် ရှစ်ကို ထည့်ပြီး ပြန်တွဲဖတ်မယ်။
-      [[mark:last]] JSON ပုံစံမှာတော့ အခန်းနှစ်ခုလုံးကို စာအုပ်ရဲ့ အကွက်တစ်ခုထဲ ထည့်နိုင်တယ်။ ပရိုဂရမ်ထဲက ပုံစံအတိုင်းဖြစ်လို့ ပြန်တည်ဆောက်ရတာ သက်သာတယ်။
+      နာမည်လို တစ်ယောက်ကို တစ်ကြိမ်ပဲ ရှိတဲ့အချက်ကို users table မှာ ထားပါတယ်။ ဒီဥပမာမှာ user ID က ၂၅၁ ပါ။
+      [[mark:board-1]] Positions နဲ့ education ကို table ခွဲလိုက်ရင် အလုပ် ဘယ်နှခုရှိရှိ row ထပ်ထည့်လို့ရပါတယ်။ Profile ပြမယ့်အခါ user ID နဲ့ ပြန်ချိတ်ပါတယ်။
+      [[mark:board-2]] JSON မှာ positions နဲ့ education ကို user တစ်ယောက်ရဲ့ document ထဲမှာ array သီးခြားစီနဲ့ ထားပါတယ်။ ပုံ ၂-၂ မှာ ဒီဆက်နွှယ်မှုကို tree ဖြစ်နေတာ မြင်ရပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 26-33
+      - title: Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 26–33
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
     narration: |-
-      အခု ပုံကို ပြန်ကြည့်ရင် ရွေးစရာ က က ဘာကြောင့် ကိုက်လဲ မြင်ရပြီ။ စာအုပ်တစ်အုပ်မှာ အခန်းအများကြီးရှိတဲ့ တစ်ခုနဲ့အများ ဆက်နွှယ်မှုပါ။ အရွယ်ကန့်သတ်ထားပြီး အတူဖတ်ရတဲ့အခါ document တစ်ခုထဲ စာရင်းအဖြစ် ထည့်ရင် တစ်ခါတည်း ပြန်ရတယ်။
-      [[mark:notes]] အရာဝတ္ထုပုံစံနဲ့ ဇယားပုံစံကြား ကူးပြောင်းရတဲ့ အကွာဟကို object relational mismatch လို့ ခေါ်တယ်။ ကြားခံစာကြည့်တိုက်က ကုဒ်လျှော့ပေးပေမဲ့ ဘာကို အတူဖတ်မလဲ ကိုယ်တိုင်ရွေးရတယ်။ အရွယ်ချဲ့ချင်တာ၊ ပုံစံပြောင်းလွယ်ချင်တာနဲ့ အခမဲ့ရနိုင်တဲ့ ကိရိယာတွေက NoSQL ပေါ်ပေါက်လာရတဲ့ အကြောင်းတွေပါ။ နာမည်တူတိုင်း အတွင်းက ပုံစံတော့ မတူဘူး။
+      Profile တစ်ခုမှာ အလုပ်အသစ်တစ်ခု ထပ်ဝင်လာရင် relational နည်းနဲ့ JSON နည်းမှာ ဘာပြောင်းမလဲ။
+      [[mark:answer]] ဇယားနည်းမှာ positions table ကို row တစ်ကြောင်း ထပ်ထည့်မယ်။ JSON မှာ အဲဒီ user ရဲ့ positions array ကို object တစ်ခု ထပ်ထည့်မယ်။
+
+      One-to-many ကို ရေးလို့ရပုံချင်း ကွာပါတယ်။ ပုံစံရွေးတဲ့အခါ ဘယ်ဘက်က ဘာတွေ အတူတူဖတ်မလဲပါ စဉ်းစားပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 26-33
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: |-
-      ဒီမှာ တကယ့် system ကို ချုံ့ပြီး code ထဲမှာ အပိုင်းနည်းနည်းပဲ ထည့်ထားတယ်။ အတူသိမ်းထားတဲ့ အခန်းစာရင်းကို အရင်ထုတ်တယ်။ ပြီးမှ အတွဲတွေထဲမှာ စာအုပ်နံပါတ်နဲ့ ကိုက်တဲ့ အခန်းတွေကို ကောက်ယူတယ်။ ဒီမှာ ဖတ်ချိန်ကို တိုင်းတာမထားဘူး။
-      [[mark:select]] အခု key ရှစ်ကို ကြည့်မယ်။ Table ဘက်ကရော document ဘက်ကပါ စာအုပ်တစ်အုပ်ရဲ့ အခန်းစာရင်းကို ဘယ်လို ထုတ်ပြမလဲ။
-      [[mark:run]] ဒီတန်ဖိုးတွေနဲ့ Run လိုက်ရအောင်။
-      [[mark:baseline]] ဒီတန်ဖိုးတွေနဲ့ဆို နှစ်နည်းလုံးက A နဲ့ B ကို ပြန်ပေးတယ်။ အဖတ်မှာ မတူတာက document ဘက်က တစ်စုတည်းကို ယူလာတာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 26-33
+      - title: Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 26–33
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: key = 8
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: "['A', 'B'] ['A', 'B']"
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: "['A', 'B'] ['A', 'B']"
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: |-
-      Key ကို ကိုး ပြောင်းမယ်။ Table ဘက်က ရှစ်အတွက် ရှာတဲ့အပိုင်းကို မပြောင်းရသေးလို့ အဖြေနှစ်ခု ဘယ်လိုကွာမလဲ။
-      [[mark:change]] ကိုယ်တိုင် စမ်းကြည့်မယ်ဆို အခု ရွေးပြထားတဲ့ စာကြောင်းကို ပြောင်းပါ။
-      [[mark:insert]] Document ကို ဖတ်တဲ့ဘက်က book ရဲ့ chapters ကို ဒီအတိုင်း ဆက်ဖတ်နေတယ်။ Table ဘက်က list ကတော့ key ကိုးနဲ့ ကိုက်တဲ့ row တွေကိုပဲ ရွေးတော့မယ်။ ဒါကြောင့် ရလဒ် နှစ်ခုလုံး အလိုလို ပြောင်းသွားမယ်လို့ မယူဆခင် ဘယ်ဘက်က ဘာကို ဖတ်နေလဲ ပြန်ကြည့်ပါ။
-      [[mark:rerun]] ဒါနဲ့ပဲ နောက်တစ်ခါ Run ကြည့်ရအောင်။
-      [[mark:compare]] ဘယ်ဘက်က A နဲ့ B ဖြစ်တုန်းပဲ၊ document ဘက်က C ဖြစ်သွားပါတယ်။ ဘယ်စာအုပ်ကို ဖတ်ချင်လဲဆိုတဲ့ ID က ဒီနှစ်နည်းလုံးမှာ လိုပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 26-33
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: key = 8
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "book = {\"id\": 8, \"chapters\": [\"A\", \"B\"]}
-
-            rows = [(8, \"A\"), (8, \"B\"), (9, \"C\")]\n"
-        text: "key = 9  # "
-        cadence: fast-explainer
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: "['A', 'B'] ['C']"
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: "['A', 'B'] ['C']"
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: |-
-      စာအုပ်မှာ မှတ်ချက် သိန်းချီလာပြီး နောက်ဆုံး ဆယ်ခုသာ လိုရင် အတူသိမ်းမလား။
-      [[mark:pause]] ကိုယ့်အဖြေကို အရင် ချထားပြီးမှ ဆက်ကြည့်ရအောင်။
-      [[mark:solution]] မှတ်ချက်ကို သီးခြားခွဲပြီး စာအုပ်နံပါတ်နဲ့ အချိန်အလိုက် ရှာနိုင်အောင် လုပ်ပါ။ စာအုပ်ဖွင့်တိုင်း မှတ်ချက်အားလုံး သယ်စရာမလိုတော့ဘူး။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 26-33
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: |-
-      အခန်းတွေက စာအုပ်တစ်အုပ်တည်းနဲ့ ဆိုင်ပြီး မာတိကာကို အတူတူ ဖတ်လေ့ရှိရင် စာအုပ်နဲ့ အတူ သိမ်းတာ အကျိုးရှိတယ်။ အဲဒီမှတ်တမ်းကို စာအုပ် အများကြီး ချိတ်သုံးလာရင်ရော။ အခု embed လုပ်ထားရာကနေ ID နဲ့ ပြန်ညွှန်းသင့်တဲ့ အခြေအနေကို နောက် lesson မှာ ကြည့်မယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 26-33
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

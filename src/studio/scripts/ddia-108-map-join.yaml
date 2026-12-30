@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-108-map-join
-  title: DDIA 108 · ဖိုင်တွေ ပြန်မရွှေ့ဘဲ တွဲလို့ရလား
+  title: DDIA 108 · Mapper သုံးက ဘာလို့ အပိုင်းသုံးပဲ ဖတ်ရတာလဲ။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,244 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        towns = [{1: "Y", 3: "M"}, {2: "P", 4: "B"}]
-        orders = [[1, 2], [3, 4]]
-        for table, ids in zip(towns, orders):
-            print([table.get(i, "?") for i in ids])
+        # Martin Kleppmann · First edition (2017) · Chapter 10 · pp. 408–410
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: ဖိုင်တွေ ပြန်မရွှေ့ဘဲ တွဲလို့ရလား
+    - id: focus
+      name: Mapper သုံးက ဘာလို့ အပိုင်းသုံးပဲ ဖတ်ရတာလဲ။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 10　·　108</span><b>Map-side joins</b></header><article data-fit>ဖိုင်တွေ ပြန်မရွှေ့ဘဲ တွဲလို့ရလား</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="32" y="28" width="73" height="45" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.50s" d="M109 50C205 50 198 97 297 97" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/><path class="wire" style="--at:0.50s" d="M109 50C205 50 198 257 297 257" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/><rect class="node" x="32" y="112" width="73" height="45" rx="12" style="--at:0.11s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.71s" d="M109 134C205 134 198 97 297 97" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/><path class="wire" style="--at:0.71s" d="M109 134C205 134 198 257 297 257" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/><rect class="node" x="32" y="196" width="73" height="45" rx="12" style="--at:0.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.92s" d="M109 218C205 218 198 97 297 97" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/><path class="wire" style="--at:0.92s" d="M109 218C205 218 198 257 297 257" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/><rect class="node" x="32" y="280" width="73" height="45" rx="12" style="--at:0.33s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.13s" d="M109 302C205 302 198 97 297 97" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/><path class="wire" style="--at:1.13s" d="M109 302C205 302 198 257 297 257" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/><rect class="node" x="300" y="60" width="140" height="77" rx="12" style="--at:0.50s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.80s" text-anchor="middle" x="370" y="108" font-family="Arial" font-size="30" font-weight="700" fill="#73e3c6">A</text><rect class="node" x="300" y="220" width="140" height="77" rx="12" style="--at:0.50s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:2.00s" text-anchor="middle" x="370" y="268" font-family="Arial" font-size="30" font-weight="700" fill="#ffbb6c">B</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 408-410</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>10  /  108</strong></header>
+         <section><h1>Mapper သုံးက ဘာလို့ အပိုင်းသုံးပဲ ဖတ်ရတာလဲ။</h1><div class="topics"><article style="--delay:0s"><b>User ID</b></article><article style="--delay:0.21s"><b>Partition 3</b></article><article style="--delay:0.42s"><b>Local lookup</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 10 · pp. 408–410</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 10　·　108</span><b>Map-side joins</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">မြို့စာရင်းနဲ့ အော်ဒါစာရင်းကို နှစ်ဖိုင်စီ ခွဲထားတယ်။ ဖောက်သည် တစ်၊ သုံးက ပထမစာရင်းမှာ မကိန်းအုပ်စု၊ ဒုတိယစာရင်းမှာ အစဉ်လိုက် နေရာချထားတယ်။ ဖိုင်နံပါတ်တူရာ တွဲလို့ရမလား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">ခွဲတဲ့နည်း တူမှရမယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">ဖိုင်ရေ တူရင်ရတယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 408-410</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 10　·　108</span><b>Map-side joins</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">မြို့စာရင်း တစ်ပိုင်းတောင် မှတ်ဉာဏ်ထဲ မဆံ့ဘူး။ အစဉ်လိုက် နှစ်ဖက်စလုံး ဖတ်ပေါင်းဖို့ ဘာစစ်မလဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 408-410</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 10　·　108</span><b>Map-side joins</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">မရွှေ့ဘဲ တွဲဖို့ အရွယ်၊ ခွဲနည်း၊ စီနည်းကို စစ်ပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Small table</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Broadcast</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Same split</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Local hash</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Also sorted</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Merge</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 408-410</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Map-side joins</strong></header>
+         <section><h1>နှစ်ဖက်စလုံး အပိုင်းဆယ်ပိုင်းစီ ရှိရုံနဲ့ ဒီလို တွဲလို့ရပြီလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 10 · pp. 408–410</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Small table
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: User ID
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Broadcast
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Partition 3
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Same split
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Local lookup
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Local hash
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Also sorted
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Merge
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -263,58 +123,28 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          ['Y', '?']
-          ['?', 'B']
-      rerun:
-        status: success
-        output: |
-          ['Y', 'M']
-          ['P', 'B']
+    results: {}
 scenes:
-  - id: predict
-    chapter: ဖိုင်တွေ ပြန်မရွှေ့ဘဲ တွဲလို့ရလား
-    narration: အခု ကိုယ့်လက်ထဲမှာ မြို့စာရင်းနဲ့ အော်ဒါစာရင်းကို နှစ်ဖိုင်စီ ခွဲထားပါတယ်။ [[mark:choice]] မြို့စာရင်းက ဖောက်သည်နံပါတ် စုံမ ခွဲထားပြီး အော်ဒါတွေကတော့ နံပါတ်စဉ်အတိုင်း ခွဲထားတာပါ။ ဒါဆို ဖိုင်နံပါတ်တူရာ တွဲလို့ရမလား။ [[mark:think]] အရေအတွက်ချင်း တူရုံနဲ့ လုံလောက်မလား စဉ်းစားကြည့်ပါဦး။ [[mark:clue]] ဖောက်သည်နံပါတ် သုံးကိုပဲ စာရင်းနှစ်ဖက်စလုံးမှာ လိုက်ရှာကြည့်ရအောင်။
+  - id: focus
+    chapter: Mapper သုံးက ဘာလို့ အပိုင်းသုံးပဲ ဖတ်ရတာလဲ။
+    narration: User profile နဲ့ activity log ကို အပိုင်းဆယ်ပိုင်းစီ ခွဲထားတယ်။ စာအုပ်ထဲက mapper သုံးဟာ ဘာကြောင့် ကျန်ကိုးပိုင်းကို မကြည့်ဘဲ တွဲနိုင်တာလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 408-410
+      - title: Martin Kleppmann · First edition (2017) · Chapter 10 · pp. 408–410
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 408 · Map-Side Joins
     narration: စာမျက်နှာအောက်ဆုံးမှာ စက်တစ်လုံးက အဝင်အတုံးတစ်ခု ဖတ်ပြီး အထွက်ဖိုင်တစ်ခု ရေးပုံကို ကြည့်လိုက်ရင် ကြားမှာ ပြန်စီတာ၊ တခြားစက်ဆီ ပြန်ခွဲပို့တာ မရှိတော့တာ တွေ့ရပါတယ်။ ဒါဆို တွဲဖက်အချက်ကို ကိုယ့်စက်မှာ ရနိုင်ကြောင်း ဘယ်လိုသေချာမလဲဆိုတာ အရေးကြီးလာပြီပေါ့။
@@ -322,7 +152,7 @@ scenes:
       - title: DDIA · 2017 · Ch. 10 · p. 408 · Map-Side Joins
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -361,190 +191,75 @@ scenes:
         page: 3
         zoom: 1.68
         y: 0.064
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: ကဲ၊ whiteboard ပေါ်မှာ သုံးနည်းလုံး ယှဉ်ကြည့်ရအောင်။ မြို့စာရင်းက စက်တိုင်းရဲ့ memory ထဲ ဆံ့ရင် အားလုံးဆီ ပို့ပြီး hash ဇယားတစ်ခုစီ ဆောက်မယ်။ ဒါဆို အော်ဒါတစ်ကြောင်းချင်းကို ကိုယ့်စက်မှာပဲ တွဲနိုင်ပြီပေါ့။ [[mark:next]] ဒါပေမဲ့ စာရင်းကြီးရင် key ရယ်၊ အပိုင်းအရေအတွက်ရယ်၊ key ကနေ အပိုင်းရွေးတဲ့ လုပ်ဆောင်ချက်ရယ် တူရပါမယ်။ အဲဒီလို ခွဲထားတော့ ကိုယ့်အပိုင်းရဲ့ မြို့စာရင်းပဲ ဆံ့ရင် ရပါပြီ။ [[mark:last]] နောက်ဆုံးအနေနဲ့ ခွဲနည်းလည်းတူ၊ key အစဉ်အတိုင်းလည်း စီထားရင် နှစ်ဖက်လုံး တစ်ပြိုင်တည်း ရှေ့တိုးဖတ်ပြီး တူရာတွဲနိုင်တဲ့အတွက် အပိုင်းတစ်ခုလုံး memory ထဲ တင်ဖို့ မလိုတော့ပါဘူး။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      နှစ်ဖက်စလုံးမှာ user ID ရဲ့ နောက်ဆုံးဂဏန်းကို ကြည့်ပြီး ဘယ်အပိုင်းမှာ ထည့်မလဲ ဆုံးဖြတ်ပါတယ်။
+      [[mark:board-1]] သုံးနဲ့ဆုံးတဲ့ လူတွေရဲ့ profile တွေကိုပဲ mapper သုံးက hash table ထဲ အရင်ထည့်ထားတယ်။
+      [[mark:board-2]] ပြီးရင် သုံးနဲ့ဆုံးတဲ့ လူတွေရဲ့ activity မှတ်တမ်းကို ဖတ်ပြီး ကိုယ့်ဆီမှာပဲ profile ကို ပြန်ရှာနိုင်ပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 408-410
+      - title: Martin Kleppmann · First edition (2017) · Chapter 10 · pp. 408–410
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: ပထမအဖြေအတိုင်း ခွဲထားတဲ့နည်း တူမှ ရပါမယ်။ မကိန်းအုပ်စုမှာ သုံး ပါပေမဲ့ အစဉ်အတိုင်း တစ်နဲ့နှစ်၊ သုံးနဲ့လေး ခွဲထားရင် သုံးက တခြားဖိုင်မှာ ရှိနေမှာလေ။ [[mark:notes]] ဒီနည်းတွေကို ရွေးဖို့ ဖိုင်အမည် သိရုံနဲ့ မလုံလောက်ပါဘူးနော်။ ဘယ် key နဲ့ ခွဲထားလဲ၊ ဘာနဲ့ စီထားလဲ၊ အရွယ်ဘယ်လောက်လဲဆိုတာ စာရင်းသွင်းထားရပါမယ်။ ဘာလို့လဲဆိုတော့ map ဘက်မှာ တန်းတွဲရင် ဖိုင်ကြီးရဲ့ ဖွဲ့စည်းပုံအတိုင်း အထွက်ရနိုင်ပေမဲ့ reduce ဘက်မှာ တွဲရင် တွဲတဲ့ key အရ ပြန်ခွဲစီထားပြီး ဖြစ်လို့ နောက်တစ်ဆင့်အတွက် သက်သာနိုင်လို့ပါ။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      နှစ်ဖက်စလုံး အပိုင်းဆယ်ပိုင်းစီ ရှိရုံနဲ့ ဒီလို တွဲလို့ရပြီလား။
+      [[mark:answer]] မရသေးပါဘူး။ Key တူတာတွေ အပိုင်းနံပါတ် တူတူမှာ ရောက်ဖို့ ခွဲတဲ့နည်းပါ တူရပါမယ်။
+
+      Map ဘက်မှာ တိုက်ရိုက် တွဲချင်ရင် နှစ်ဖက်က ဘယ်လို ခွဲထားသလဲ အရင်သိဖို့ လိုပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 408-410
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အခု Python ထဲမှာ နံပါတ်တူ ဖိုင်နှစ်ခုကို တစ်တွဲစီ ယူပြီး အော်ဒါထဲက ဖောက်သည်တွေကို တွဲဖက်မြို့ဖိုင်မှာပဲ ရှာပါမယ်။ တခြားစက်ကို လှမ်းမမေးဘဲ မတွေ့ရင် မေးခွန်းအမှတ် ထုတ်ခိုင်းထားတာပါ။ [[mark:select]] အော်ဒါစာရင်းမှာ တစ်နဲ့ နှစ်ကို အတူထည့်ထားပေမဲ့ မြို့စာရင်းမှာ တစ်နဲ့ သုံးပဲ ရှိပါတယ်။ [[mark:run]] Run နှိပ်ပြီး စစ်ကြည့်မယ်။ [[mark:baseline]] နှစ်နဲ့ သုံး ရှိရမယ့်နေရာတွေမှာ မေးခွန်းအမှတ်တွေ ပေါ်လာပြီနော်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 408-410
+      - title: Martin Kleppmann · First edition (2017) · Chapter 10 · pp. 408–410
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: "[[1, 2], [3, 4]]"
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: "['Y', '?']"
-      - id: check-run-1
-        type: expect.output
-        at:
-          afterAction: run
-        contains: "['?', 'B']"
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: "['?', 'B']"
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: ဒီတစ်ကြိမ်တော့ ပထမဖိုင်မှာ တစ်နဲ့ သုံး၊ နောက်ဖိုင်မှာ နှစ်နဲ့ လေး ရှိအောင် အော်ဒါတွေ ပြင်ကြည့်ရအောင်။ မေးခွန်းအမှတ် ဘယ်နှခု ပျောက်မလဲ။ [[mark:change]] ဒီမှာ ခဏရပ်ပြီး ကိုယ်တိုင် အရင် စမ်းကြည့်ပါဦး။ [[mark:insert]] မြို့စာရင်းအတိုင်း မကိန်းတွေ တစ်ဖိုင်၊ စုံကိန်းတွေ တစ်ဖိုင် ပြန်ထည့်လိုက်မယ်။ [[mark:rerun]] ကဲ၊ ပြန်တွက်ကြည့်မယ်။ [[mark:compare]] အစက နံပါတ်နှစ်နဲ့ သုံးကို ဖိုင်မှားပြီး ရှာခဲ့တာမို့ မကိန်းနဲ့ စုံကိန်း တူအောင် ခွဲလိုက်တော့ မေးခွန်းအမှတ် နှစ်ခုလုံး ပျောက်ပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 408-410
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: "[[1, 2], [3, 4]]"
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: 'towns = [{1: "Y", 3: "M"}, {2: "P", 4: "B"}]
-
-            orders = '
-        text: "[[1, 3], [2, 4]]  # "
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: "['Y', 'M']"
-      - id: check-rerun-1
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: "['P', 'B']"
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: "['P', 'B']"
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: တကယ်လို့ မြို့စာရင်း တစ်ပိုင်းတောင် memory ထဲ မဆံ့တော့ဘူးဆိုပါစို့။ အစဉ်လိုက် နှစ်ဖက်စလုံး ဖတ်ပေါင်းဖို့ ဘာစစ်မလဲ။ [[mark:pause]] ဖိုင်တွေ ခွဲထားတဲ့အပြင် ဖိုင်ထဲက အစဉ်ကိုပါ ကြည့်ပေးပါဦး။ [[mark:solution]] တူတဲ့ key ကို တူတဲ့အပိုင်းမှာ ထည့်ထားပြီး အပိုင်းအတွင်းမှာလည်း တွဲမယ့် key အတိုင်း နှစ်ဖက်လုံး စီထားကြောင်း စစ်ရတာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 408-410
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: အခုလို အော်ဒါနဲ့ မြို့ကို ကိုယ့်စက်မှာပဲ တန်းတွဲချင်တယ်ဆိုရင်၊ စာရင်း ဘယ်လောက်ကြီးလဲ၊ ဘယ်လိုခွဲပြီး ဘယ်လိုစီထားသလဲဆိုတာ အရင် စစ်ရပါမယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 408-410
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

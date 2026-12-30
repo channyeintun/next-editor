@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-054-shard-owners
-  title: DDIA 054 · မှတ်တမ်းတစ်ခုက ဘယ်အပိုင်းပိုင်လဲ
+  title: DDIA 054 · စက်တစ်လုံးတည်းက leader ရော follower ပါ ဖြစ်နိုင်လား။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,245 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        trip = 7
-        part = "A" if trip <= 50 else "B"
-        owners = {"A": ("X", "Y"), "B": ("Y", "X")}
-        lead, copy = owners[part]
-        print(part, "lead", lead, "copy", copy)
+        # Martin Kleppmann · First edition (2017) · Chapter 6 · pp. 198–201
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: မှတ်တမ်းတစ်ခုက ဘယ်အပိုင်းပိုင်လဲ
+    - id: focus
+      name: စက်တစ်လုံးတည်းက leader ရော follower ပါ ဖြစ်နိုင်လား။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 06　·　054</span><b>Partitions &amp; replicas</b></header><article data-fit>မှတ်တမ်းတစ်ခုက ဘယ်အပိုင်းပိုင်လဲ</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="25" y="138" width="156" height="74" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.20s" text-anchor="middle" x="103" y="184" font-family="Arial" font-size="24" font-weight="700" fill="#ffbb6c">ROUTER</text><rect class="node" x="317" y="35" width="155" height="71" rx="12" style="--at:0.10s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.56s" d="M185 174H248V70H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.42s" text-anchor="middle" x="395" y="79" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">A – G</text><rect class="node" x="317" y="140" width="155" height="71" rx="12" style="--at:0.24s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.91s" d="M185 174H248V175H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.77s" text-anchor="middle" x="395" y="184" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">H – P</text><rect class="node" x="317" y="245" width="155" height="71" rx="12" style="--at:0.38s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.26s" d="M185 174H248V280H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.12s" text-anchor="middle" x="395" y="289" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">Q – Z</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 199-201</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>6  /  054</strong></header>
+         <section><h1>စက်တစ်လုံးတည်းက leader ရော follower ပါ ဖြစ်နိုင်လား။</h1><div class="topics"><article style="--delay:0s"><b>One partition per record</b></article><article style="--delay:0.21s"><b>Leader for partition 4</b></article><article style="--delay:0.42s"><b>Follower for 1 and 3</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 6 · pp. 198–201</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 06　·　054</span><b>Partitions &amp; replicas</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ခရီးစဉ် တစ်ရာကို နှစ်ပိုင်းခွဲပြီး တစ်ပိုင်းစီအတွက် နောက်လိုက်တစ်လုံးစီ ထားတယ်။ ခရီးစဉ် ခုနစ်ဟာ ဘယ်နှပိုင်းရဲ့ အဓိကစာရင်းထဲမှာ ပါမလဲ။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">တစ်ပိုင်း</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">နှစ်ပိုင်း</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 199-201</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 06　·　054</span><b>Partitions &amp; replicas</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">အိတ်စ် ပျက်သွားရင် ဝိုင်မှာ ဘာကျန်ပြီး ဘာလုပ်ဖို့လိုသေးလဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 199-201</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 06　·　054</span><b>Partitions &amp; replicas</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">အရင် အပိုင်းရှာ၊ ပြီးမှ အဲဒီအပိုင်းရဲ့ စက်ကို ရှာပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">trip 7</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">part A</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">part A</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="20" font-weight="700" fill="#73e3c6">lead X, copy Y</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">part B</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="20" font-weight="700" fill="#73e3c6">lead Y, copy X</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 199-201</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Partitions &amp; replicas</strong></header>
+         <section><h1>အပိုင်းလေးက record ကို စက်သုံးလုံးမှာ တွေ့ရရင် အပိုင်းသုံးခုက ပိုင်တယ်လို့ ပြောလို့ရမလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 6 · pp. 198–201</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: trip 7
-      fontSize: 36
+      x: 515
+      y: 195
+      width: 410
+      height: 35
+      text: One partition per record
+      fontSize: 28
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: part A
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Leader for partition 4
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: part A
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Follower for 1 and 3
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 372.625
-      width: 320
-      height: 38.75
-      strokeColor: "#1e1e1e"
-      text: lead X, copy Y
-      fontSize: 31
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: part B
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 530.625
-      width: 320
-      height: 38.75
-      strokeColor: "#1e1e1e"
-      text: lead Y, copy X
-      fontSize: 31
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -264,64 +123,36 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          A lead X copy Y
-      rerun:
-        status: success
-        output: |
-          B lead Y copy X
+    results: {}
 scenes:
-  - id: predict
-    chapter: မှတ်တမ်းတစ်ခုက ဘယ်အပိုင်းပိုင်လဲ
-    narration: အရင်အခန်းမှာ လက်မှတ်စာရင်းအားလုံးကို တစ်စက်တည်းမှာ သိမ်းလို့ရတယ်လို့ ယူခဲ့ကြတယ်နော်။ အခုတော့ စာရင်းကို ခွဲသိမ်းကြည့်မယ်။ [[mark:choice]] ခရီးစဉ် တစ်ရာကို နှစ်ပိုင်းခွဲပြီး တစ်ပိုင်းစီအတွက်လည်း follower တစ်လုံးစီ ထားပေးလိုက်ပါတယ်။ [[mark:think]] ဒါဆို ခရီးစဉ် ခုနစ်ဟာ အပိုင်း ဘယ်နှခုရဲ့ အဓိကစာရင်းထဲမှာ ပါနေမလဲ။ [[mark:clue]] ဒီခရီးစဉ်ကို ဘယ်အပိုင်းက ပိုင်လဲဆိုတာနဲ့ အဲဒီအပိုင်းရဲ့ မိတ္တူကို ဘယ်နှနေရာမှာ ထားလဲဆိုတာ ခွဲကြည့်ပါဦး။
+  - id: focus
+    chapter: စက်တစ်လုံးတည်းက leader ရော follower ပါ ဖြစ်နိုင်လား။
+    narration: အခန်း ခြောက်ရဲ့ ပထမပုံမှာ စက်လေးပေါ်က အကွက်တွေကို ကြည့်လိုက်ရင် တစ်လုံးတည်းမှာ တာဝန်နှစ်မျိုး တွေ့ရပါတယ်။ ဘယ်အပိုင်းအတွက် ဘာတာဝန် ယူထားလဲ လိုက်ကြည့်ရအောင်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 198-201
+      - title: Martin Kleppmann · First edition (2017) · Chapter 6 · pp. 198–201
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 198 · Chapter 6 map
-    narration: အခန်း ခြောက်ရဲ့ မြေပုံထဲက ကျွန်းဝိုင်းပေါ်မှာ Hash Partitioning နဲ့ Key Range Partitioning ရှိပြီး ဟိုဘက်မှာ Request Routing မီးပြတိုက်ကို တွေ့ရပါတယ်။ ပစ္စည်းနံပါတ် အစဉ်လိုက် ခွဲထားရင် နံပါတ် ဘယ်လောက်ကနေ ဘယ်လောက်အထိကို ဘယ်စက်မှာ ရှာရမလဲ ခန့်မှန်းလို့ ရတယ်နော်။ နံပါတ်တွေကို အရင် hash လုပ်လိုက်ရင်ရော။
+    narration: အခန်း ခြောက်ရဲ့ မြေပုံထဲက ကျွန်းဝိုင်းပေါ်မှာ Hash Partitioning နဲ့ Key Range Partitioning ရှိပြီး ဟိုဘက်မှာ Request Routing မီးပြတိုက်ကို တွေ့ရပါတယ်။ ပထမနှစ်ခုက data ကို ဘယ်လို ခွဲသိမ်းမလဲဆိုတဲ့ မေးခွန်းပါ။ ခွဲထားလိုက်ပြီးမှ လိုချင်တဲ့ data အတွက် ဘယ်စက်ကို လှမ်းမေးရမလဲဆိုတာကို မီးပြတိုက်ဆီ ရောက်တဲ့အခါ ဆက်လေ့လာကြမယ်။
     sources:
       - title: DDIA · 2017 · Ch. 6 · p. 198 · Chapter 6 map
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -374,178 +205,75 @@ scenes:
         page: 4
         zoom: 2.35
         y: 0.05
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: အခု ခရီးစဉ် တစ်ကနေ ငါးဆယ်အထိကို အပိုင်း အေ၊ ကျန်တာ အပိုင်း ဘီဆိုပြီး whiteboard မှာ ခွဲကြည့်မယ်။ ဒါဆို ခရီးစဉ်နံပါတ် ပြောလိုက်တာနဲ့ ဘယ်အပိုင်းဆီ သွားရမလဲ သိနိုင်ပြီပေါ့။ [[mark:next]] အပိုင်း အေအတွက် စက် X က leader၊ Y က follower ပါ။ ခရီးစဉ် ခုနစ်ရဲ့ ခုံစာရင်းကို ပြင်ချင်တာမို့ X ဆီ ပို့ရပါမယ်။ [[mark:last]] အပိုင်း ဘီကို ကြည့်လိုက်တော့ ခုနက follower ဖြစ်နေတဲ့ Y က leader ဖြစ်သွားပြန်တယ်။ စက်တစ်လုံးတည်းမှာပဲ အပိုင်းပေါ် မူတည်ပြီး တာဝန်တွေ မတူနိုင်တာပါ။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      Record တစ်ခုကို အပိုင်းတစ်ခုတည်းက ပိုင်ပါတယ်။ စနစ်အလိုက် shard၊ region၊ tablet လို့ နာမည်ကွဲပေမဲ့ ဒီနေရာမှာ data ခွဲထားတဲ့ အပိုင်းတွေကို ပြောတာပါ။
+      [[mark:board-1]] ပုံထဲက ညာဘက်အောက်မှာ အပိုင်းလေးကို ပြင်ဖို့ စက်လေးဆီ ပို့ပါတယ်။ စက်လေးက leader အနေနဲ့ စက်နှစ်နဲ့ စက်သုံးကို ထပ်ကူးပေးပါတယ်။
+      [[mark:board-2]] အဲဒီစက်လေးပေါ်က ဘယ်ဘက် အကွက်နှစ်ခုမှာတော့ အပိုင်းတစ်နဲ့ သုံးရဲ့ မိတ္တူတွေပါ။ ဒီအပိုင်းတွေအတွက် စက်လေးက follower ဖြစ်သွားပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 198-201
+      - title: Martin Kleppmann · First edition (2017) · Chapter 6 · pp. 198–201
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: ဒီတော့ အဖြေ က၊ ခရီးစဉ် ခုနစ်ဟာ အပိုင်း အေ တစ်ခုတည်းရဲ့ record ပါ။ အဲဒီအပိုင်းကို နှစ်စက်မှာ သိမ်းထားလို့ နှစ်နေရာမှာ တွေ့ရတာပါ၊ ပိုင်တဲ့အပိုင်းက နှစ်ခု ဖြစ်သွားတာ မဟုတ်ဘူးနော်။ [[mark:notes]] ဒီလို ပိုင်းသိမ်းတာကို sharding လို့လည်း ခေါ်ပါတယ်။ လိုင်းပြတ်လို့ ကွဲသွားတာနဲ့ ခွဲမှတ်ပါ။ အပိုင်းတစ်ခုစီဟာ database အသေးစား တစ်ခုလို အလုပ်လုပ်နိုင်ပါတယ်။ ဒါပေမဲ့ ဒီဥပမာမှာ မိတ္တူပါ ထားလို့ တစ်စက်စီမှာ ခရီးစဉ် တစ်ရာလုံး ဆံ့ရတုန်းပါ။ နေရာပိုလိုရင် စက်ထပ်တိုးပြီး အပိုင်းတွေကို ဖြန့်ပေးရပါမယ်။ record အရေအတွက် ညီရင်တောင် လာမေးတဲ့ အကြိမ်ရေ မညီရင် တစ်စက်ပေါ်မှာပဲ အလုပ်ပိနိုင်သေးတယ်နော်။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      အပိုင်းလေးက record ကို စက်သုံးလုံးမှာ တွေ့ရရင် အပိုင်းသုံးခုက ပိုင်တယ်လို့ ပြောလို့ရမလား။
+      [[mark:answer]] တစ်ပိုင်းတည်းကပဲ ပိုင်ပါတယ်။ သုံးနေရာမှာ မြင်ရတာက အဲဒီအပိုင်းကို မိတ္တူပွားထားလို့ပါ။
+
+      Leader က ဘယ်သူလဲ သိချင်ရင် ဘယ်အပိုင်းအတွက်လဲ အရင်ကြည့်ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 198-201
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ကဲ၊ Python ထဲမှာ ခရီးစဉ်နံပါတ်နဲ့ အပိုင်းကို အရင်ရှာမယ်၊ ပြီးမှ ဒီအပိုင်းနာမည်နဲ့ သူ့ကို တာဝန်ယူထားတဲ့ စက်နှစ်လုံးကို ရှာပါမယ်။ ရှာနေတုန်းတော့ တာဝန် အပြောင်းအလဲ မရှိဘူးလို့ ယူထားမယ်။ [[mark:select]] ပထမနေရာက leader၊ ဒုတိယက မိတ္တူစက်ဆိုတော့ ဒီခုနစ်အတွက် ဘယ်သူက ဘာတာဝန်ယူမလဲ။ [[mark:run]] တစ်ခေါက် Run ကြည့်ရအောင်။ [[mark:baseline]] အပိုင်း အေ၊ leader က X၊ မိတ္တူက Y လို့ သင်ပုန်းပေါ်ကအတိုင်း ရပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 198-201
+      - title: Martin Kleppmann · First edition (2017) · Chapter 6 · pp. 198–201
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: trip = 7
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: A lead X copy Y
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: A lead X copy Y
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: အခု ငါးဆယ်ရဲ့ ဟိုဘက်ကို ကျော်ကြည့်ချင်ပါတယ်။ [[mark:change]] ခရီးစဉ် ခုနစ်နေရာမှာ ငါးဆယ့်တစ်လို့ ကိုယ်တိုင် ပြင်ကြည့်ပါဦး။ [[mark:insert]] ဒီအခါ ပြင်ဖို့ ပို့ရမယ့် စက်တစ်လုံးတည်း ပြောင်းတာလား၊ မိတ္တူစက်ပါ ပြောင်းမလားနော်။ [[mark:rerun]] Run ပြန်နှိပ်ကြည့်မယ်။ [[mark:compare]] ခုနစ်က အပိုင်း အေမို့ X က တာဝန်ယူခဲ့ပေမဲ့ ငါးဆယ့်တစ်က အပိုင်း ဘီထဲ ရောက်တော့ Y က တာဝန်ယူပါတယ်။ မိတ္တူစက်ကလည်း X ပြန်ဖြစ်သွားတာပေါ့။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 198-201
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: trip = 7
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: ""
-        text: "trip = 51  # "
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: B lead Y copy X
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: B lead Y copy X
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: ကဲ၊ စက် X ပျက်သွားတဲ့ အခြေအနေကို စဉ်းစားကြည့်ပါ။ [[mark:pause]] စက် Y ပေါ်မှာ ဘယ်အပိုင်းတွေ ကျန်သေးလဲ၊ ခရီးစဉ် ခုနစ်အတွက် လက်မှတ် ချက်ချင်း ရောင်းပေးလို့ ရပြီလား။ [[mark:solution]] နှစ်ပိုင်းလုံး ရှိနိုင်ပေမဲ့ Y က အေအတွက် follower ပဲ ရှိသေးတယ်နော်။ အေရဲ့ နောက်ဆုံး ပြင်ချက်တွေအထိ ရထားလား စစ်ပြီး leader အဖြစ် ပြောင်းပေးမှ ဆက်ရေးနိုင်ပါမယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 198-201
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: ခရီးစဉ်နံပါတ် ရပြီဆိုရင် အရင်ဆုံး ဘယ်အပိုင်းက ပိုင်လဲ ရှာပါ။ ပြီးမှ အဲဒီအပိုင်းအတွက် ဘယ်စက်ဆီ သွားရမလဲဆိုတာ ဆုံးဖြတ်ရမှာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 198-201
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

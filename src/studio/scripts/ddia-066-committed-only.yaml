@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-066-committed-only
-  title: DDIA 066 · မသေချာသေးတဲ့ ဈေးကို မြင်မလား
+  title: DDIA 066 · ကားက Bob ရပြီး ငွေတောင်းလွှာက Alice ဆီလား။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,246 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        price, draft = 500, 800
-        first = price
-        commit = False
-        if commit:
-            price = draft
-        print("two reads", first, price)
+        # Martin Kleppmann · First edition (2017) · Chapter 7 · pp. 233–237
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: မသေချာသေးတဲ့ ဈေးကို မြင်မလား
+    - id: focus
+      name: ကားက Bob ရပြီး ငွေတောင်းလွှာက Alice ဆီလား။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 07　·　066</span><b>Read committed</b></header><article data-fit>မသေချာသေးတဲ့ ဈေးကို မြင်မလား</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text class="label" style="--at:0.30s" text-anchor="middle" x="39" y="111" font-family="Arial" font-size="24" font-weight="700" fill="#a3c8ee">T1</text><path class="wire" style="--at:0.20s" d="M77 103H475" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/><rect class="node" x="81" y="71" width="68" height="64" rx="12" style="--at:0.74s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.00s" text-anchor="middle" x="115" y="111" font-family="Arial" font-size="24" font-weight="700" fill="#73e3c6">R</text><rect class="node" x="286" y="71" width="68" height="64" rx="12" style="--at:1.46s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.72s" text-anchor="middle" x="320" y="111" font-family="Arial" font-size="24" font-weight="700" fill="#73e3c6">W</text><text class="label" style="--at:0.30s" text-anchor="middle" x="39" y="250" font-family="Arial" font-size="24" font-weight="700" fill="#a3c8ee">T2</text><path class="wire" style="--at:0.20s" d="M77 242H475" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/><rect class="node" x="171" y="210" width="68" height="64" rx="12" style="--at:1.10s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.36s" text-anchor="middle" x="205" y="250" font-family="Arial" font-size="24" font-weight="700" fill="#ffbb6c">R</text><rect class="node" x="376" y="210" width="68" height="64" rx="12" style="--at:1.82s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:2.08s" text-anchor="middle" x="410" y="250" font-family="Arial" font-size="24" font-weight="700" fill="#ffbb6c">W</text><path class="wire" style="--at:2.30s" d="M114 144L383 204" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 233-237</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>7  /  066</strong></header>
+         <section><h1>ကားက Bob ရပြီး ငွေတောင်းလွှာက Alice ဆီလား။</h1><div class="topics"><article style="--delay:0s"><b>Listings</b></article><article style="--delay:0.21s"><b>Invoices</b></article><article style="--delay:0.42s"><b>No dirty writes</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 7 · pp. 233–237</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 07　·　066</span><b>Read committed</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">မုန့်တစ်ခု ငါးရာကနေ ရှစ်ရာ ပြောင်းရေးနေတုန်း ဝယ်သူက ဈေးကြည့်တယ်။ ရေးသူက အတည်မပြုသေးရင် read committed မှာ ရှစ်ရာ မြင်လို့ရမလား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">မမြင်ရသေးဘူး</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">ရေးပြီးလို့ မြင်ရမယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 233-237</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 07　·　066</span><b>Read committed</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">ဈေးသစ်ကို ပြန်ဖျက်လိုက်ပေမဲ့ ဝယ်သူက ရှစ်ရာနဲ့ အော်ဒါတင်ခဲ့တယ်။ ဘယ်ပြဿနာဖြစ်နိုင်လဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 233-237</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 07　·　066</span><b>Read committed</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">ဖတ်တိုင်း အတည်ပြုပြီးသား ဖြစ်ပေမဲ့ ဖတ်တိုင်း တန်ဖိုးတူမယ်လို့ ယူဆလို့မရဘူး။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">price 500</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">draft 800</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">reader</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">500</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">writer B</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">wait</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 233-237</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Read committed</strong></header>
+         <section><h1>Figure 7-4 မှာ ပထမလူက သုံးလို့ ရေးပြီးပြီပဲ။ နောက်လူ ဒုတိယအကြိမ် ဖတ်တော့ ဘာလို့ နှစ်ပဲ ရသေးတာလဲ။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 7 · pp. 233–237</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: price 500
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Listings
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: draft 800
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Invoices
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: reader
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: No dirty writes
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: "500"
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: writer B
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: wait
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -265,64 +123,36 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          two reads 500 500
-      rerun:
-        status: success
-        output: |
-          two reads 500 800
+    results: {}
 scenes:
-  - id: predict
-    chapter: မသေချာသေးတဲ့ ဈေးကို မြင်မလား
-    narration: ဆိုင်ရှင်က ငါးရာတန် မုန့်လေးကို ရှစ်ရာလို့ ဈေးပြင်နေတုန်း ကိုယ်က ဖုန်းနဲ့ ဝင်ကြည့်မိတယ် ဆိုပါစို့။ [[mark:choice]] ရှစ်ရာလို့ ရေးတော့ ရေးပြီးပြီ၊ ဒါပေမဲ့ အတည်ပြုဖို့ ကျန်သေးတယ်နော်။ Read committed အဆင့်မှာဆို ကိုယ်က ဈေးသစ်ကို မြင်ရပြီလား။ [[mark:think]] ရေးပြီးတာနဲ့ မြင်မလား၊ စောင့်ရဦးမလား ရွေးကြည့်ပါဦး။ [[mark:clue]] ဆိုင်ရှင်က စိတ်ပြောင်းပြီး ပြန်ဖျက်လိုက်ရင် ကိုယ်မြင်ခဲ့တဲ့ ရှစ်ရာက ဘယ်ကရတဲ့ ဈေးဖြစ်သွားမလဲ။
+  - id: focus
+    chapter: ကားက Bob ရပြီး ငွေတောင်းလွှာက Alice ဆီလား။
+    narration: Alice နဲ့ Bob က ရောင်းထားတဲ့ ကားတစ်စီးတည်းကို တစ်ပြိုင်တည်း ဝယ်ကြတယ်။ Figure 7-5 ရဲ့ ညာဘက်ကို ကြည့်ရင် ကားပိုင်ရှင်နဲ့ ငွေရှင်းရမယ့်သူ မတူတော့ဘူးနော်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 233-237
+      - title: Martin Kleppmann · First edition (2017) · Chapter 7 · pp. 233–237
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 233 · Weak Isolation Levels
-    narration: စာအုပ်မှာ weak isolation အကြောင်း စပြောပြီနော်။ လူနှစ်ယောက် တစ်ချိန်တည်း ဆိုင်ထဲဝင်လာပေမဲ့ မုန့်တစ်မျိုးစီ ကြည့်ကြရင် ကိစ္စမရှိပါဘူး။ တစ်ယောက်က ပြင်တုန်း နောက်တစ်ယောက်က အဲဒီမုန့်ကိုပဲ လာကြည့်မိမှ ပေါ်တဲ့အမှားဆိုရင်တော့ အခါတစ်ရာ စမ်းတာတောင် မတွေ့ဘဲ နေနိုင်တယ်လေ။
+    narration: ဒီစာမျက်နှာမှာ transaction နှစ်ခုက ဒေတာ မတူတာတွေကို ကိုင်နေသရွေ့ အတူလုပ်လို့ ပြဿနာမရှိတာကို အရင်ပြထားပါတယ်။ တူတဲ့နေရာမှာ တစ်ခုက ရေးနေတုန်း တစ်ခုက ဝင်ဖတ်မိမှ ပေါ်တဲ့ အမှားမျိုးကျတော့ အချိန်ကိုက်မှ တွေ့ရတာမို့ စမ်းဖို့ ခက်တယ်နော်။
     sources:
       - title: DDIA · 2017 · Ch. 7 · p. 233 · Weak Isolation Levels
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -377,7 +207,7 @@ scenes:
         y: 0.019
   - id: read-5
     chapter: p. 237 · prevent dirty reads
-    narration: ဒါဆို ကိုယ်ဈေးကြည့်တိုင်း ဆိုင်ရှင် ရေးပြီးတဲ့အထိ အကြာကြီး စောင့်ရတော့မှာလား။ ဒီအပေါ်ဆုံး စာပိုဒ်မှာ အတည်ပြုပြီးသား ဈေးဟောင်းနဲ့ ပြင်လက်စ ဈေးသစ် နှစ်ခုလုံး ခဏသိမ်းထားရင် ဖတ်တဲ့လူက အဟောင်းကို ချက်ချင်း ဖတ်လို့ရတယ်လို့ ရှင်းထားပါတယ်။
+    narration: ဒါဆို ဖတ်တဲ့လူက ရေးပြီးတဲ့အထိ အမြဲစောင့်ရတော့မလား။ အပေါ်ဆုံးစာပိုဒ်မှာ ပြင်လက်စ တန်ဖိုးအသစ်နဲ့ အတည်ပြုပြီးသား အဟောင်းကို ခဏ တွဲသိမ်းထားပါတယ်။ ဒီလိုဆိုရင် commit မလုပ်ရသေးခင် အဟောင်းကို ချက်ချင်း ထုတ်ပေးလို့ ရတယ်လေ။
     sources:
       - title: DDIA · 2017 · Ch. 7 · p. 237 · prevent dirty reads
         url: https://dataintensive.net/
@@ -389,182 +219,75 @@ scenes:
         page: 5
         zoom: 1.72
         y: 0
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: မုန့်ဈေး ငါးရာကနေ ရှစ်ရာ ပြောင်းတဲ့အဆင့်ကို ဆွဲကြည့်ရအောင်။ ဆိုင်ရှင်က ဒီအတန်းကို ရေးဖို့ lock ယူထားပြီး ဈေးဟောင်းကလည်း ရှိနေသေးတယ်နော်။ [[mark:next]] ကိုယ်က ဖတ်ရုံပဲဆိုတော့ အတည်ဖြစ်ပြီးသား ငါးရာကို ချက်ချင်း မြင်ရပါတယ်။ [[mark:last]] နောက်ထပ် ဝန်ထမ်းတစ်ယောက်က ခြောက်ရာလို့ ပြင်မယ်ဆိုရင်တော့ ဆိုင်ရှင်က အတည်ပြုမလား၊ ပြန်ဖျက်မလား စောင့်ပြီး lock လွှတ်ပေးမှ ဆက်ရေးလို့ ရပါမယ်။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      ကားကို ဘယ်သူဝယ်သလဲဆိုတဲ့ စာရင်းမှာ Alice လို့ အရင်ရေးတယ်။ သူ့အလုပ် မပြီးသေးခင်မှာပဲ Bob ဆိုပြီး ထပ်ရေးလိုက်တယ်။
+      [[mark:board-1]] ငွေတောင်းခံလွှာဘက်ကျ အစဉ်ပြောင်းပြန် ဖြစ်သွားတယ်။ Bob ရေးပြီးမှ Alice ရေးတော့ နောက်ဆုံးကျန်တဲ့ နာမည်က Alice ဖြစ်နေတာပါ။
+      [[mark:board-2]] Read committed မှာ ပထမလူ ရေးထားတဲ့နေရာမှာ နောက်လူက ထပ်ရေးချင်ရင် အရင်အလုပ် commit ဒါမှမဟုတ် abort ဖြစ်တဲ့အထိ စောင့်ရပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 233-237
+      - title: Martin Kleppmann · First edition (2017) · Chapter 7 · pp. 233–237
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: ဒါကြောင့် ရှစ်ရာ မမြင်ရသေးဘူးဆိုတဲ့ အဖြေ က ပါ။ အတည်မပြုရသေးတာကို ဖတ်မိရင် dirty read၊ အဲဒီပေါ်မှာ ထပ်ရေးမိရင် dirty write လို့ခေါ်ပြီး read committed က နှစ်ခုလုံးကို တားပေးပါတယ်။ [[mark:notes]] ခုနက ကားရောင်းတဲ့ ဥပမာမှာဆိုရင် စာရင်းနှစ်ခုလုံး ပြင်ပြီးတဲ့အထိ lock ကို ကိုင်ထားရတာပေါ့။ ဒါပေမဲ့ ကိုယ်ဒုတိယအခေါက် ပြန်ဖတ်ချိန်မှာ တစ်ဖက်က commit လုပ်ပြီးသားဆို ဈေးသစ်ကို မြင်ရပြီနော်။ အဟောင်းပေါ်မှာ တွက်ထားတာကို ပြန်ရေးမိရင်လည်း သူ့ပြင်ချက် ပျောက်နိုင်သေးတယ်။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      Figure 7-4 မှာ ပထမလူက သုံးလို့ ရေးပြီးပြီပဲ။ နောက်လူ ဒုတိယအကြိမ် ဖတ်တော့ ဘာလို့ နှစ်ပဲ ရသေးတာလဲ။
+      [[mark:answer]] သုံးလို့ ရေးထားတာကို commit မလုပ်ရသေးလို့ပါ။ အတည်ပြုပြီးသား နှစ်ကိုပဲ ပြပေးတော့ dirty read လည်း မဖြစ်တော့ဘူး။
+
+      Read committed မှာ အတည်မပြုရသေးတာကို ကြားက ဝင်ဖတ်လို့လည်း မရဘူး၊ ထပ်ရေးလို့လည်း မရပါဘူး။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 233-237
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: Python မှာ ဈေးဟောင်းကို price၊ ပြင်ထားတဲ့ ဈေးကို draft လို့ ပေးထားပါတယ်။ ပထမအကြိမ် ဖတ်ရတဲ့ ဈေးကို အရင်မှတ်ထားမယ်။ [[mark:select]] ဒီအကြောင်းမှာ commit က False ဆိုတော့ ဒုတိယအကြိမ် ဖတ်မယ့် price ဆီကို ဘယ်တန်ဖိုး ရောက်လာမလဲ။ [[mark:run]] နှစ်ကြိမ်လုံးအတွက် တစ်ခါတည်း Run ကြည့်ရအောင်။ [[mark:baseline]] ငါးရာနဲ့ ငါးရာပဲ ရတယ်နော်။ ဈေးသစ်က မူကြမ်းထဲမှာ ရှိနေတုန်းပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 233-237
+      - title: Martin Kleppmann · First edition (2017) · Chapter 7 · pp. 233–237
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: "False"
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: two reads 500 500
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: two reads 500 500
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: အခု ပထမအကြိမ် ဖတ်ပြီးတာနဲ့ ဆိုင်ရှင်က ဈေးကို အတည်ပြုလိုက်ပြီလို့ ယူကြည့်မယ်။ [[mark:change]] အလယ်က commit ကိုပဲ ပြင်မှာပါ။ [[mark:insert]] True ဖြစ်သွားတော့ မူကြမ်းထဲက ဈေးကို အတည်ယူတဲ့အကြောင်း အလုပ်လုပ်တော့မယ်နော်။ [[mark:rerun]] ပြန်ဖတ်ရင် ဘာထွက်လာမလဲ စမ်းကြည့်ပါမယ်။ [[mark:compare]] ပထမက ငါးရာ၊ ဒုတိယက ရှစ်ရာ ဖြစ်သွားပြီ။ နှစ်ခါလုံး အတည်ပြုပြီးသား ဈေးတွေချည်းပဲ၊ ဖတ်တဲ့အချိန်သာ ကွာသွားတာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 233-237
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: "False"
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "price, draft = 500, 800
-
-            first = price
-
-            commit = "
-        text: "True  # "
-        cadence: fast-explainer
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: two reads 500 800
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: two reads 500 800
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: တကယ်လို့ ဆိုင်ရှင်က ဈေးသစ်ကို အတည်မပြုဘဲ ပြန်ဖျက်ခဲ့ပေမဲ့ ဝယ်သူက ရှစ်ရာနဲ့ အမှာတင်သွားတယ်ဆိုရင်ရော။ [[mark:pause]] ဒီဈေးကို တခြားတစ်ယောက်ကလည်း အတည်ပြုမထားဘူးလို့ ယူကြည့်ပါ။ [[mark:solution]] ဒါဆို မူကြမ်းထဲက ဈေးကို ဝယ်သူက မြင်သွားလို့ပါ။ အဲဒါပဲ dirty read လို့ ခုနက ပြောခဲ့တာပါနော်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 233-237
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: Read committed ဆိုတာ ဖတ်လိုက်တဲ့အခါတိုင်း အတည်ပြုပြီးသားကို တွေ့ရမယ်လို့ ကတိပေးတာပါ။ တစ်ခေါက်နဲ့ တစ်ခေါက် မတူနိုင်သေးတော့ စာရင်းနှစ်ခုကို ပေါင်းတဲ့အခါ ဘာဖြစ်လာမလဲ ဆက်ကြည့်ရအောင်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 233-237
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

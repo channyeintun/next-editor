@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-100-agreement-properties
-  title: DDIA 100 · အားလုံးမှားတူရင် သဘောတူပြီလား
+  title: DDIA 100 · အားလုံး အဖြေတူရင် consensus ရပြီလား။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,246 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        proposed = {"May", "Zaw"}
-        choice = "Hla"
-        decisions = [choice] * 3
-        agreed = len(set(decisions)) == 1
-        valid = set(decisions) <= proposed
-        print("agree", agreed, "valid", valid)
+        # Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 364–367
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: အားလုံးမှားတူရင် သဘောတူပြီလား
+    - id: focus
+      name: အားလုံး အဖြေတူရင် consensus ရပြီလား။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　100</span><b>Uniform consensus</b></header><article data-fit>အားလုံးမှားတူရင် သဘောတူပြီလား</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="25" y="138" width="156" height="74" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.20s" text-anchor="middle" x="103" y="184" font-family="Arial" font-size="24" font-weight="700" fill="#ffbb6c">PROPOSE</text><rect class="node" x="317" y="35" width="155" height="71" rx="12" style="--at:0.10s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.56s" d="M185 174H248V70H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.42s" text-anchor="middle" x="395" y="79" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">YES</text><rect class="node" x="317" y="140" width="155" height="71" rx="12" style="--at:0.24s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.91s" d="M185 174H248V175H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.77s" text-anchor="middle" x="395" y="184" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">YES</text><rect class="node" x="317" y="245" width="155" height="71" rx="12" style="--at:0.38s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.26s" d="M185 174H248V280H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.12s" text-anchor="middle" x="395" y="289" font-family="Arial" font-size="26" font-weight="700" fill="#a3c8ee">WAIT</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 364-367</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>9  /  100</strong></header>
+         <section><h1>အားလုံး အဖြေတူရင် consensus ရပြီလား။</h1><div class="topics"><article style="--delay:0s"><b>Validity</b></article><article style="--delay:0.21s"><b>Agreement and integrity</b></article><article style="--delay:0.42s"><b>Termination</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 364–367</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　100</span><b>Uniform consensus</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">နောက်ဆုံးခုံကို မေနဲ့ ဇော်ပဲ တောင်းထားတယ်။ စက်အားလုံး တညီတညွတ်တည်း လှကို ပေးလိုက်ရင် သဘောတူညီမှု စည်းကမ်းတွေ ပြည့်စုံပြီလား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">မပြည့်စုံသေးဘူး</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">အားလုံးတူလို့ ပြည့်စုံပြီ</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 364-367</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　100</span><b>Uniform consensus</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">စက်နှစ်လုံးက မေ၊ တတိယက ဇော်လို့ အပြီးသတ် ဆုံးဖြတ်ပြီးရင် ဘာပျက်သလဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 364-367</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　100</span><b>Uniform consensus</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">အဆိုထဲက ရွေး၊ အဖြေတူ၊ ထပ်မဆုံးဖြတ်၊ ပြီးအောင်လုပ်ပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">May or Zaw</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">valid choice</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">A B C</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">all May</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">live nodes</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">finish</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 364-367</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Uniform consensus</strong></header>
+         <section><h1>လူတိုင်းက ဝယ်သူအမှတ် တင်ထားပေမဲ့ စက်တိုင်းက null လို့ပဲ တစ်ကြိမ်စီ ဆုံးဖြတ်ရင် ဘယ်အချက် ပျက်သလဲ။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 364–367</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: May or Zaw
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Validity
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: valid choice
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Agreement and integrity
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: A B C
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Termination
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: all May
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: live nodes
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: finish
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -265,64 +123,36 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          agree True valid False
-      rerun:
-        status: success
-        output: |
-          agree True valid True
+    results: {}
 scenes:
-  - id: predict
-    chapter: အားလုံးမှားတူရင် သဘောတူပြီလား
-    narration: ကားပေါ်မှာ ကျန်တဲ့ နောက်ဆုံးတစ်ခုံကို မေနဲ့ ဇော် နှစ်ယောက်ပဲ လာဝယ်ကြပါတယ်။ [[mark:choice]] ဘယ်သူ့ကို ပေးမလဲဆိုပြီး စက်တွေ ညှိလိုက်ကြတာ အားလုံး တညီတညွတ်တည်း လှကို ပေးလိုက်ကြတယ်တဲ့။ [[mark:think]] အဖြေကတော့ တူပါရဲ့။ ဒါနဲ့ပဲ consensus ရဲ့ စည်းကမ်းတွေ ပြည့်ပြီလား။ [[mark:clue]] ခုံလာတောင်းထားတဲ့ နာမည်တွေထဲမှာ လှ ပါခဲ့ရဲ့လား ပြန်ကြည့်ပါဦး။
+  - id: focus
+    chapter: အားလုံး အဖြေတူရင် consensus ရပြီလား။
+    narration: လေယာဉ်ပေါ်က နောက်ဆုံးခုံကို လူအများ တစ်ပြိုင်တည်း ဝယ်ချင်နေကြတယ်။ ဘယ်သူတွေ လာဝယ်ဝယ် စက်တိုင်းက ဘယ်သူမှ မရဘူးလို့ပဲ အမြဲဖြေလိုက်ရင်ရော သဘောတူတယ်လို့ ပြောလို့ရမလား။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 364-367
+      - title: Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 364–367
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 364 · Fault-Tolerant Consensus
-    narration: ဒီခေါင်းစဉ်အောက်မှာလည်း နောက်ဆုံး တစ်နေရာအတွက် ပြိုင်နေတဲ့ ခရီးသည်တွေကို ဥပမာပေးထားပါတယ်။ စက်တစ်လုံးစီက သူ့ဆီလာတဲ့ ဝယ်သူအမှတ်ကို တင်ပြလို့ရပေမဲ့ နောက်ဆုံး အားလုံးရွေးလိုက်တာက တကယ် အဆိုတင်ထားတဲ့ အမှတ်တွေထဲက တစ်ခု ဖြစ်ရပါမယ်။
+    narration: ဒီခေါင်းစဉ်အောက်မှာ လေယာဉ်ပေါ်က နောက်ဆုံးခုံကို အပြိုင်ဝယ်ကြတဲ့ ဥပမာ ပါပါတယ်။ စက်တစ်လုံးစီက သူ့ဆီလာတဲ့ ဝယ်သူအမှတ်ကို တင်ပြလို့ရပေမဲ့ နောက်ဆုံး အားလုံးရွေးလိုက်တာက တကယ် အဆိုတင်ထားတဲ့ အမှတ်တွေထဲက တစ်ခု ဖြစ်ရပါမယ်။
     sources:
       - title: DDIA · 2017 · Ch. 9 · p. 364 · Fault-Tolerant Consensus
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -375,180 +205,75 @@ scenes:
         page: 4
         zoom: 1.72
         y: 0.025
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: ကဲ၊ သင်ပုန်းပေါ်မှာ ပထမဆုံး မေနဲ့ ဇော် နှစ်ယောက်ထဲက ရွေးရမယ်ဆိုတာက validity ပါ။ ဘယ်သူမှ မရဘူးလို့ အမြဲဖြေလိုက်လို့လည်း မရဘူးနော်။ [[mark:next]] A က မေလို့ ဆုံးဖြတ်ပြီးမှ ပျက်သွားရင်တောင် ကျန်တဲ့ B နဲ့ C က ဇော်လို့ မဆုံးဖြတ်ရဘူး။ အဲဒါ agreement ပါ။ တစ်စက်က တစ်ကြိမ်ထက် ပိုမဆုံးဖြတ်ရတာက integrity ပါ။ [[mark:last]] သတ်မှတ်ထားတဲ့ စက်ပျက်အရေအတွက်နဲ့ ကွန်ရက်အခြေအနေအတွင်းမှာ အလုပ်လုပ်နေတဲ့ စက်တွေ နောက်ဆုံး ဆုံးဖြတ်ပြီးရမယ်။ ဒါက termination ပါ။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      စက်တစ်လုံးစီက သူ့ဆီ လာဝယ်တဲ့သူရဲ့ အမှတ်ကို အဆိုပြုတယ်။ နောက်ဆုံး ရွေးလိုက်တာက အဲဒီအမှတ်တွေထဲက တစ်ခု ဖြစ်ရပါမယ်။
+      [[mark:board-1]] ဆုံးဖြတ်တဲ့ စက်တိုင်းက လူတစ်ယောက်တည်းကို ရွေးရမယ်။ တစ်စက်တည်းကလည်း ဆုံးဖြတ်ပြီးမှ နောက်တစ်ခါ ထပ်ဆုံးဖြတ်လို့ မရဘူးနော်။
+      [[mark:board-2]] သတ်မှတ်ထားတဲ့ အခြေအနေမှာ မပျက်ဘဲ အလုပ်လုပ်နေတဲ့ စက်တွေက နောက်ဆုံး အဖြေရရမယ်။ တစ်လုံးတည်းကို အားကိုးပြီး သူပျက်ရင် အမြဲစောင့်နေလို့လည်း မဖြစ်ဘူးပေါ့။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 364-367
+      - title: Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 364–367
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: အဖွင့်မှာတော့ လှက အဆိုထဲမှာ မပါခဲ့လို့ validity ပျက်ပါတယ်။ အဖြေ က ပါနော်။ အဖြေတူနေရုံနဲ့ မပြည့်စုံသေးဘူး။ အဆိုထဲက ရွေးဖို့၊ တစ်ခါပဲ ဆုံးဖြတ်ဖို့နဲ့ နောက်ဆုံးမှာ အဖြေရဖို့လည်း လိုပါတယ်။ [[mark:notes]] ပထမသုံးချက်က မမှားဖို့၊ နောက်ဆုံးတစ်ချက်က အလုပ်ပြီးဖို့ပါ။ တစ်လုံးတည်းက ဆုံးဖြတ်ပြီး သူပျက်ရင် အမြဲစောင့်ရမယ်ဆို နောက်ဆုံးအချက် မပြည့်တော့ဘူး။ Raft၊ Zab၊ Viewstamped Replication နဲ့ Multi-Paxos တို့မှာ လုပ်ပုံချင်း ကွာပေမဲ့ မှတ်တမ်းနေရာတွေမှာ ဘာထည့်မလဲ အစဉ်လိုက် ညှိကြတဲ့ သဘောတူပါတယ်။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      လူတိုင်းက ဝယ်သူအမှတ် တင်ထားပေမဲ့ စက်တိုင်းက null လို့ပဲ တစ်ကြိမ်စီ ဆုံးဖြတ်ရင် ဘယ်အချက် ပျက်သလဲ။
+      [[mark:answer]] Validity ပျက်ပါတယ်။ အဖြေတူပေမဲ့ ဘယ်စက်ကမှ null ကို အဆိုမပြုခဲ့ဘူးလေ။
+
+      အဆိုထဲက ရွေးမယ်၊ အဖြေတူမယ်၊ တစ်ခါပဲ ဆုံးဖြတ်မယ်၊ နောက်ဆုံး အဖြေရမယ်။ ဒီလေးချက်ကို တွဲစစ်ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 364-367
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: Python မှာ အဆိုတင်ထားတဲ့ နာမည်တွေကို အစုတစ်ခု၊ စက်သုံးလုံးရဲ့ အဖြေတွေကို စာရင်းတစ်ခု သီးခြား ထည့်ထားပါတယ်။ [[mark:select]] သုံးလုံးလုံး လှလို့ ဖြေလိုက်ရင် အဖြေတူသလားနဲ့ အဆိုထဲ ပါသလားကို ခွဲစစ်မယ်နော်။ [[mark:run]] နှစ်ခုလုံးကို တစ်ခါတည်း ထုတ်ကြည့်ရအောင်။ [[mark:baseline]] အဖြေတူတာ True၊ အဆိုထဲပါတာ False ပါ။ စက်တိုင်း သဘောတူပြီး တစ်ပြိုင်တည်း မှားသွားတာပေါ့။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 364-367
+      - title: Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 364–367
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: '"Hla"'
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: agree True valid False
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: agree True valid False
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: ဒီတစ်ခါ လာတောင်းတဲ့သူထဲက တစ်ယောက်ကို ရွေးပေးကြည့်မယ်။ [[mark:change]] လှရဲ့ နေရာမှာ နာမည်ပြောင်းမယ်နော်။ [[mark:insert]] မေလို့ ထည့်ပေးလိုက်တော့ စက်သုံးလုံးရဲ့ အဖြေမှာလည်း မေ ဖြစ်လာမယ်။ [[mark:rerun]] Run နှိပ်ပြီး ထပ်ယှဉ်ကြည့်ပါမယ်။ [[mark:compare]] အခု နှစ်ခုလုံး True ထွက်ပါတယ်။ ဒါပေမဲ့ တစ်ကြိမ်ပဲ ဆုံးဖြတ်ခဲ့သလား၊ အမြဲတမ်း အလုပ်ပြီးနိုင်မလားဆိုတာတော့ ဒီစာရင်းတစ်ခုနဲ့ မစစ်ရသေးပါဘူး။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 364-367
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: '"Hla"'
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: 'proposed = {"May", "Zaw"}
-
-            choice = '
-        text: '"May"  # '
-        cadence: fast-explainer
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: agree True valid True
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: agree True valid True
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: အခု စက်နှစ်လုံးက မေ၊ တတိယတစ်လုံးက ဇော်လို့ အပြီးသတ် ဆုံးဖြတ်လိုက်ပြီ ဆိုပါစို့။ [[mark:pause]] Validity နဲ့ agreement မှာ ဘယ်အချက် ပျက်မလဲ။ [[mark:solution]] နာမည်နှစ်ခုလုံး အဆိုထဲမှာ ပါတယ်။ ပျက်တာက အပြီးသတ်အဖြေတွေ မတူလို့ agreement ပါ။ အစမှာ အဆိုတင်ရင်း အမြင်ကွဲတာနဲ့တော့ မတူဘူးနော်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 364-367
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: နောက်ဆုံးခုံကို ဘယ်သူရသလဲ ကြည့်ရင်း လေးချက် ပြန်မှတ်ကြမယ်။ တကယ်လာတောင်းသူထဲက ရွေးမယ်၊ ဆုံးဖြတ်သူတိုင်း အဖြေတူမယ်၊ တစ်စက်က တစ်ခါပဲ ဆုံးဖြတ်မယ်၊ အလုပ်လုပ်နေတဲ့ စက်တွေလည်း နောက်ဆုံး အဖြေရမယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 364-367
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

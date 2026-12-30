@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-096-consensus-limits
-  title: DDIA 096 · တိတ်နေသူကို ဘယ်လောက်စောင့်မလဲ
+  title: DDIA 096 · FLP ရှိလျက်နဲ့ consensus ဘယ်လို ရနိုင်သလဲ။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,247 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        delay = 12
-        observed_until = 10
-        crashed = ["A", "B"]
-        slow = ["A", "B"]
-        if delay <= observed_until:
-            slow.append("C")
-        print("same observation", slow == crashed)
+        # Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 352–354
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: တိတ်နေသူကို ဘယ်လောက်စောင့်မလဲ
+    - id: focus
+      name: FLP ရှိလျက်နဲ့ consensus ဘယ်လို ရနိုင်သလဲ။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　096</span><b>Consensus and FLP</b></header><article data-fit>တိတ်နေသူကို ဘယ်လောက်စောင့်မလဲ</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="25" y="138" width="156" height="74" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.20s" text-anchor="middle" x="103" y="184" font-family="Arial" font-size="24" font-weight="700" fill="#ffbb6c">PROPOSE</text><rect class="node" x="317" y="35" width="155" height="71" rx="12" style="--at:0.10s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.56s" d="M185 174H248V70H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.42s" text-anchor="middle" x="395" y="79" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">YES</text><rect class="node" x="317" y="140" width="155" height="71" rx="12" style="--at:0.24s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.91s" d="M185 174H248V175H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.77s" text-anchor="middle" x="395" y="184" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">YES</text><rect class="node" x="317" y="245" width="155" height="71" rx="12" style="--at:0.38s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.26s" d="M185 174H248V280H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.12s" text-anchor="middle" x="395" y="289" font-family="Arial" font-size="26" font-weight="700" fill="#a3c8ee">WAIT</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 352-354</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>9  /  096</strong></header>
+         <section><h1>FLP ရှိလျက်နဲ့ consensus ဘယ်လို ရနိုင်သလဲ။</h1><div class="topics"><article style="--delay:0s"><b>Leader election</b></article><article style="--delay:0.21s"><b>FLP assumptions</b></article><article style="--delay:0.42s"><b>No guaranteed finish</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 352–354</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　096</span><b>Consensus and FLP</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ခေါင်းဆောင်ရွေးမယ့် စက်သုံးလုံးမှာ တစ်လုံးက အသံမကြားဘူး။ အချိန်ဆိုင်ရာ ဘာကတိမှ မရှိဘဲ စက်တစ်လုံး ရပ်သွားနိုင်ရင် မှန်ကန်တဲ့ ဆုံးဖြတ်ချက်ကို အမြဲရမယ်လို့ ကတိပေးနိုင်လား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">အမြဲရမယ်လို့ မပြောနိုင်ဘူး</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">ပိုကြာကြာ စောင့်ရင် ရမယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 352-354</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　096</span><b>Consensus and FLP</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">ဆယ့်ငါးအထိ ကြည့်လည်း မကွာတဲ့ ဥပမာတစ်ခု ဖန်တီးကြည့်ပါ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 352-354</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　096</span><b>Consensus and FLP</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">ဆုံးဖြတ်ချက် မှန်ရမယ့်အချက်နဲ့ ပြီးဖို့လိုတဲ့ ယူဆချက် နှစ်ခုလုံး ပြောပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">A hears B</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">C silent</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">late C</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">same view</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="21" font-weight="700" fill="#a3c8ee">stable period</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">try again</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 352-354</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Consensus and FLP</strong></header>
+         <section><h1>ဒါဆို လက်တွေ့သုံးတဲ့ consensus နည်းတစ်ခုက အဖြေရလိုက်ရင် FLP မှားပြီလို့ ပြောနိုင်သလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 352–354</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: A hears B
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Leader election
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: C silent
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: FLP assumptions
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: late C
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: No guaranteed finish
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: same view
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 528.75
-      width: 320
-      height: 42.5
-      strokeColor: "#1e1e1e"
-      text: stable period
-      fontSize: 34
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: try again
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -266,56 +123,28 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          same observation True
-      rerun:
-        status: success
-        output: |
-          same observation False
+    results: {}
 scenes:
-  - id: predict
-    chapter: တိတ်နေသူကို ဘယ်လောက်စောင့်မလဲ
-    narration: ခေါင်းဆောင်တစ်ယောက် ရွေးမယ်ဆိုပြီး စက်သုံးလုံး ဆွေးနွေးနေကြတာ တစ်လုံးဆီကတော့ ဘာသံမှ ထွက်မလာဘူး။ [[mark:choice]] စာဘယ်လောက် ကြာမယ်မှန်းလည်း မသိဘူး၊ တစ်လုံးလောက်ကလည်း အပြီးရပ်သွားနိုင်တယ်လို့ ယူထားပါတယ်။ [[mark:think]] ဒီအခြေအနေမှာ မှန်ကန်တဲ့ ဆုံးဖြတ်ချက်ကို အကြိမ်တိုင်း ရအောင် ချနိုင်မလား၊ ပိုကြာကြာ စောင့်ပေးရင်ရော။ [[mark:clue]] အခု မြင်ရသလောက်နဲ့ စက်ရပ်သွားတာနဲ့ စာလမ်းမှာ ကြာနေတာကို ခွဲလို့ရသလား ကြည့်ရအောင်။
+  - id: focus
+    chapter: FLP ရှိလျက်နဲ့ consensus ဘယ်လို ရနိုင်သလဲ။
+    narration: ခေါင်းဆောင်တစ်လုံးတည်း ရွေးဖို့ စက်တွေ သဘောတူရမယ်။ ဒါပေမဲ့ စက်တစ်လုံး ပျက်နိုင်ရင်တောင် အမြဲတမ်း သဘောတူညီချက် ရအောင် မလုပ်နိုင်ဘူးလို့ FLP ရလဒ်က ပြောထားတယ်။ ဒီနှစ်ခု ဘယ်လို ဆက်စပ်သလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 352-354
+      - title: Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 352–354
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 352 · Leader election
     narration: ဒီမှာ leader election ကို သဘောတူညီမှု လိုတဲ့ အလုပ်အဖြစ် ထည့်ထားပါတယ်။ တစ်ဖက်စီက ကိုယ်ပဲ ခေါင်းဆောင် ဖြစ်သွားပြီလို့ ယူဆမိရင် နှစ်ဖက်လုံးက ရေးခွင့်ပေးကြတော့မှာလေ။ အဲဒီအခါ မှတ်တမ်းက နှစ်မျိုး ကွဲသွားနိုင်ပါတယ်။
@@ -323,7 +152,7 @@ scenes:
       - title: DDIA · 2017 · Ch. 9 · p. 352 · Leader election
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -362,178 +191,75 @@ scenes:
         page: 3
         zoom: 1.72
         y: 0.036
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: သင်ပုန်းပေါ်မှာ A နဲ့ B က ပြောလို့ရတယ်။ C ဆီက ဘာမှ မလာသေးဘူး။ တကယ်လို့ C က ပြန်မလာတော့ရင် အားလုံးစုံမှ ဆုံးဖြတ်မယ်ဆိုတဲ့နည်းက ဒီမှာတင် ရပ်နေမှာပါ။ [[mark:next]] နောက်တစ်မျိုးက C ကောင်းနေပြီး စာပဲ နောက်ကျနေတာ။ လောလောဆယ် မြင်ရတာချင်း တူတယ်နော်။ ကိုယ်က နောက်ထပ် အချိန်တစ်ခု ပေးလည်း အဲဒါထက် ပိုကြာနိုင်သေးတယ်။ [[mark:last]] လက်တွေ့မှာတော့ အများစု ဆက်သွယ်လို့ရပြီး နောက်ဆုံး တည်ငြိမ်တဲ့ အချိန်တစ်ခု ရှိလာမယ်လို့ ယူကြပါတယ်။ အဖြေကြာရင် သံသယထားပြီး ရွေးကောက်မှုကို ပြန်စနိုင်တာပေါ့။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      စက်နှစ်လုံးက ကိုယ်ပဲ ခေါင်းဆောင်လို့ ယူဆပြီး ရေးခွင့်ပေးလိုက်ကြရင် split brain ဖြစ်နိုင်တယ်။ ဒါကြောင့် ဘယ်သူ့ကို ရွေးမလဲ သဘောတူဖို့ လိုပါတယ်။
+      [[mark:board-1]] FLP မှာ နာရီနဲ့ timeout ကို အားကိုးလို့မရတဲ့ asynchronous model ကို ယူထားတယ်။ နည်းလမ်းကလည်း အခြေအနေနဲ့ အဝင် တူရင် အမြဲ အဖြေတူတဲ့ deterministic နည်းပါ။
+      [[mark:board-2]] အဲဒီအခြေအနေမှာ စက်တစ်လုံးပဲ ရပ်သွားနိုင်တယ်ဆိုရင်တောင် အကြိမ်တိုင်း မဖြစ်မနေ ဆုံးဖြတ်ပြီးမယ်လို့ အာမမခံနိုင်ပါဘူး။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 352-354
+      - title: Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 352–354
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: အဖြေ က ပါ။ ဘယ်လောက် ပိုစောင့်ပေးရင် သေချာမလဲဆိုတဲ့ ကိန်းတစ်ခု မရှိပါဘူး။ FLP အရ အချိန်အကန့်အသတ်မရှိ၊ တစ်လုံးလည်း ရပ်နိုင်တဲ့ စနစ်မှာ ကျပန်းရွေးတာ မသုံးဘဲ အခြေအနေတိုင်း အမြဲဆုံးဖြတ်ပြီးမယ်လို့ မပြောနိုင်တာပါ။ [[mark:notes]] ဆုံးဖြတ်ချက် လုံးဝမရဘူးလို့ မဆိုလိုဘူးနော်။ စာတွေ ဘယ်လို အစဉ်နဲ့ ရောက်ရောက် အမြဲပြီးမယ်ဆိုတဲ့ ကတိကို ပြောတာပါ။ ကျပန်းသုံးရင်လည်း ပြီးနိုင်ခြေကို သီးခြား ကြည့်ရပါတယ်။ ခေါင်းဆောင်နှစ်လုံး မဖြစ်ဖို့ အဖြေတူရသလို စက်စုံ အတည်ပြုတဲ့နေရာမှာလည်း တူရတယ်။ နောက်တစ်မျိုးမှာ တစ်ဖက်က မရဘူးဆိုရင် အားလုံးပယ်ရမယ့် စည်းကမ်းပါ ထပ်ပါတယ်။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      ဒါဆို လက်တွေ့သုံးတဲ့ consensus နည်းတစ်ခုက အဖြေရလိုက်ရင် FLP မှားပြီလို့ ပြောနိုင်သလား။
+      [[mark:answer]] မပြောနိုင်ပါဘူး။ အကြိမ်တိုင်း အာမမခံနိုင်တာပါ။ Timeout နဲ့ စက်ပျက်နိုင်ကြောင်း ခန့်မှန်းတာ၊ ကျပန်းကိန်း သုံးတာမျိုးဆိုရင် ယူဆချက်တွေပါ ပြောင်းသွားပြီလေ။
+
+      မဖြစ်နိုင်ဘူးဆိုတဲ့ ရလဒ်ကို ဖတ်ရင် ဘယ်အခြေအနေမှာ ဘာကို အာမမခံနိုင်တာလဲ တွဲဖတ်ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 352-354
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: Python မှာ C တကယ်ပျက်တဲ့အခါ ရတဲ့စာနဲ့ နောက်ကျမှ ရောက်တဲ့အခါ ရတဲ့စာကို နှစ်စု ခွဲထားပါတယ်။ [[mark:select]] C ရဲ့စာက ဆယ့်နှစ်မှာမှ ရောက်မှာ၊ ကိုယ်က ဆယ်အထိပဲ ကြည့်မယ်နော်။ [[mark:run]] စာရင်းနှစ်ခု တူမတူ Run ကြည့်ရအောင်။ [[mark:baseline]] True ပါ။ နှစ်ခုလုံးမှာ A နဲ့ B ပဲ တွေ့ရလို့ ခွဲမရသေးဘူး။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 352-354
+      - title: Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 352–354
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: observed_until = 10
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: same observation True
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: same observation True
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: ဒါဆို အခုထက် နည်းနည်း ပိုစောင့်ကြည့်ပါမယ်။ [[mark:change]] ကြည့်မယ့် အချိန်ကို ရွှေ့လိုက်မယ်နော်။ [[mark:insert]] ဆယ့်ငါးအထိ ကြည့်မယ်ဆိုတော့ ဆယ့်နှစ်မှာ လာတဲ့စာကို မြင်ရတော့မယ်။ [[mark:rerun]] အခု နှစ်မျိုး ခွဲလို့ရမရ ပြန်စစ်ကြမယ်။ [[mark:compare]] False ထွက်လာပြီ။ ဆယ်တုန်းက မမြင်ရတဲ့ C ရဲ့စာကို အခုမြင်ရလို့ ကွာသွားတာပါ။ ဒီနမူနာက တိတ်နေတုန်း ခွဲမရပုံကိုပဲ ပြတာနော်။ FLP တစ်ခုလုံးရဲ့ သက်သေ မဟုတ်ပါဘူး။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 352-354
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: observed_until = 10
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "delay = 12\n"
-        text: "observed_until = 15  # "
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: same observation False
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: same observation False
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: ဆယ့်ငါးအထိ စောင့်လည်း အဖြေတူနေဦးမယ့် ဥပမာလေး ကိုယ်တိုင် စမ်းကြည့်ပါဦး။ [[mark:pause]] အောက်က စစ်တဲ့နည်းကို မထိဘဲ ဘယ်ကိန်းကို ရွှေ့လိုက်ရင် ရမလဲ။ [[mark:solution]] C ရဲ့စာကို ဆယ့်ခြောက်ရောက်မှ ဝင်ခိုင်းလိုက်ရုံပါပဲ။ ဆယ့်ငါးမှာကြည့်ရင် နှစ်ဖက်စလုံး A နဲ့ B ပဲ မြင်ဦးမှာပေါ့။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 352-354
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: သဘောတူညီချက် ရနိုင်တယ်လို့ ပြောတဲ့အခါ ဆုံးဖြတ်ရင် ဘာတွေ မှန်ရမလဲဆိုတာနဲ့ ဘယ်လို အခြေအနေတွေ ရှိလာရင် ဆုံးဖြတ်လို့ ပြီးမလဲဆိုတာပါ တွဲပြောပေးရပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 352-354
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

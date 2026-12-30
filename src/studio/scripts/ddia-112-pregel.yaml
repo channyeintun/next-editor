@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-112-pregel
-  title: DDIA 112 · တစ်လှည့်မှာ ဘယ်နှရွာ ရောက်မလဲ
+  title: DDIA 112 · Pregel မှာ ဘေးက vertex ဆီ သတင်း ဘယ်တော့ရောက်လဲ။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,247 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        roads = {"A": "B", "B": "C", "C": "D"}
-        rounds = 2
-        seen = front = {"A"}
-        for _ in range(rounds):
-            front = {roads[v] for v in front if v in roads} - seen
-            seen = seen | front
-        print(sorted(seen))
+        # Martin Kleppmann · First edition (2017) · Chapter 10 · pp. 424–426
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: တစ်လှည့်မှာ ဘယ်နှရွာ ရောက်မလဲ
+    - id: focus
+      name: Pregel မှာ ဘေးက vertex ဆီ သတင်း ဘယ်တော့ရောက်လဲ။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 10　·　112</span><b>Pregel and BSP</b></header><article data-fit>တစ်လှည့်မှာ ဘယ်နှရွာ ရောက်မလဲ</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="24" y="138" width="164" height="76" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:0.45s" text-anchor="middle" x="106" y="184" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">VERTEX</text><rect class="node" x="315" y="84" width="174" height="71" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.66s" d="M192 174H248V119H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.46s" text-anchor="middle" x="402" y="128" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">EDGE A</text><rect class="node" x="315" y="189" width="174" height="71" rx="12" style="--at:0.36s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.02s" d="M192 174H248V224H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.82s" text-anchor="middle" x="402" y="233" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">EDGE B</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 424-426</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>10  /  112</strong></header>
+         <section><h1>Pregel မှာ ဘေးက vertex ဆီ သတင်း ဘယ်တော့ရောက်လဲ။</h1><div class="topics"><article style="--delay:0s"><b>Vertex</b></article><article style="--delay:0.21s"><b>Superstep</b></article><article style="--delay:0.42s"><b>Barrier</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 10 · pp. 424–426</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 10　·　112</span><b>Pregel and BSP</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">အေရွာကနေ ဘီ၊ ဘီကနေ စီ၊ စီကနေ ဒီကို တစ်ဆင့်စီ သတင်းပို့လို့ရတယ်။ ဒီအလှည့် ပို့တာကို နောက်အလှည့်မှ သုံးခွင့်ရှိရင် နှစ်ဆင့်အပြီး ဒီရွာက သတင်းရပြီလား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">ရောက်ပြီ</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">စီအထိပဲ ရောက်တယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 424-426</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 10　·　112</span><b>Pregel and BSP</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">ဒီကနေ ဘီကို ပြန်ပို့လို့ရရင် ရောက်ဖူးတာတွေ နုတ်ထားတဲ့ ဒီကုဒ်မှာ လေးဆင့်မြောက် ဘာထူးမလဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 424-426</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 10　·　112</span><b>Pregel and BSP</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">အလှည့်တစ်ခုအတွက် ရလာတဲ့စာကို နောက်အလှည့် စာနဲ့ မရောပါနဲ့။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Round 1</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">A to B</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Round 2</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">B to C</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Round 3</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">C to D</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 424-426</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Pregel and BSP</strong></header>
+         <section><h1>စက်တစ်လုံးတည်းမှာရှိတဲ့ vertex နှစ်ခုဆိုရင် ပို့လိုက်တဲ့သတင်းကို ဒီအလှည့်မှာပဲ သုံးလို့ ရမလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 10 · pp. 424–426</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Round 1
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Vertex
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: A to B
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Superstep
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Round 2
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Barrier
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: B to C
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Round 3
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: C to D
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -266,56 +123,28 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          ['A', 'B', 'C']
-      rerun:
-        status: success
-        output: |
-          ['A', 'B', 'C', 'D']
+    results: {}
 scenes:
-  - id: predict
-    chapter: တစ်လှည့်မှာ ဘယ်နှရွာ ရောက်မလဲ
-    narration: ရွာလေးရွာကို A၊ B၊ C၊ D လို့ နာမည်ပေးထားပြီး အစဉ်လိုက် တစ်ရွာကနေ နောက်တစ်ရွာဆီ သတင်းပို့ကြမယ်။ [[mark:choice]] ဒီအလှည့်မှာ ရတဲ့စာကို နောက်တစ်လှည့်မှ သုံးခွင့်ရှိတယ်ဆိုရင်၊ နှစ်လှည့်ပြီးတဲ့အခါ D ဆီ ရောက်ပြီလား။ [[mark:think]] စာကို A က စပို့တာနော်။ [[mark:clue]] B ရတဲ့ အလှည့်မှာပဲ C ကပါ တစ်ခါတည်း ရနိုင်သလားလို့ အရင် စဉ်းစားကြည့်ပါ။
+  - id: focus
+    chapter: Pregel မှာ ဘေးက vertex ဆီ သတင်း ဘယ်တော့ရောက်လဲ။
+    narration: Web စာမျက်နှာတွေကို အမှတ်ပေးတဲ့ PageRank မှာ ကိုယ့်ဆီ ညွှန်းထားတဲ့ စာမျက်နှာတွေရဲ့ အမှတ်က ကိုယ့်အမှတ်ကိုပါ သက်ရောက်ပါတယ်။ ဒါဆို စာမျက်နှာတွေ အပြန်အလှန် ညွှန်းထားရင် ဘယ်က စတွက်မလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 424-426
+      - title: Martin Kleppmann · First edition (2017) · Chapter 10 · pp. 424–426
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 424 · Graphs and Iterative Processing
     narration: စာအုပ်ရဲ့ PageRank ဥပမာမှာ စာမျက်နှာအချင်းချင်း ဘယ်လို link ချိတ်ထားသလဲ ကြည့်ကြပါတယ်။ အလယ်က မှတ်ချက်မှာ ပြောသလို ဒီမှာ ချိတ်ဆက်နေတဲ့အရာက ဒေတာကိုယ်တိုင်ပါ၊ တွက်တဲ့အဆင့်တွေကို မြားနဲ့ဆက်ထားတဲ့ ပုံနဲ့ ခွဲမှတ်ရပါမယ်။
@@ -323,7 +152,7 @@ scenes:
       - title: DDIA · 2017 · Ch. 10 · p. 424 · Graphs and Iterative Processing
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -362,178 +191,75 @@ scenes:
         page: 3
         zoom: 1.68
         y: 0.135
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: ကဲ၊ ပထမအလှည့်မှာ A ကနေ B ဆီ သတင်းပို့ပါပြီ။ B က ချက်ချင်း ထပ်မပို့သေးဘဲ စက်အားလုံး အလုပ်ပြီးတဲ့အထိ စောင့်ရပါတယ်။ [[mark:next]] ဒုတိယအလှည့် ရောက်တော့မှ B က စာကိုဖတ်ပြီး C ဆီ ဆက်ပို့ပါတယ်။ သတင်းရဖူးတဲ့ ရွာကို မှတ်ထားမယ်၊ ဒါမှ သတင်းအသစ် မရှိတဲ့ရွာမှာ အလုပ်ထပ်မလုပ်ရမှာပါ။ [[mark:last]] ဒါကြောင့် C ကနေ D ဆီကို တတိယအလှည့် ရောက်မှ ပို့နိုင်ပါတယ်။ ဒီမှာ ပို့စရာစာလည်း မကျန်၊ ရွာတွေ အားလုံးလည်း နားပြီဆိုရင် တွက်လို့ပြီးပါပြီ။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      စာမျက်နှာတစ်ခုစီကို vertex တစ်ခုစီအဖြစ် ကြည့်ပါ။ ကိုယ့်မှာ လက်ရှိ အမှတ်တစ်ခု ရှိနေပါတယ်။
+      [[mark:board-1]] အခုအလှည့်မှာ ရလာတဲ့ သတင်းတွေနဲ့ ကိုယ့်အမှတ်ကို ပြန်တွက်ပြီး ကိုယ်ညွှန်းထားတဲ့ စာမျက်နှာတွေဆီ သတင်းပို့ပါတယ်။
+      [[mark:board-2]] ဒီအလှည့်အတွက် အားလုံး တွက်ပြီး သတင်းတွေ ရောက်စုံပြီဆိုမှ နောက်တစ်လှည့် စပါတယ်။ ခုနက ပို့တာတွေကို အဲဒီအလှည့်မှာမှ ယူသုံးတာပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 424-426
+      - title: Martin Kleppmann · First edition (2017) · Chapter 10 · pp. 424–426
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: နှစ်လှည့်နဲ့ဆိုရင် ဒုတိယအဖြေထဲက C အထိပဲ ရောက်ပါမယ်။ အလှည့်တစ်ခါမှာ လမ်းတစ်ခုသာ ကူးနိုင်လို့ပါ။ အမှတ်တစ်ခုချင်း ကိုယ့်အခြေအနေကိုယ် မှတ်ပြီး အရင်အလှည့်က စာတွေကို ဖတ်ကာ နောက်အလှည့်အတွက် စာထုတ်ပေးတာက Pregel ပုံစံပါ။ [[mark:notes]] အဆင့်တိုင်းမှာ အမှတ်အားလုံးရဲ့ အခြေအနေကို ဖိုင်ပြန်ဖတ်၊ ပြန်ရေးရင် စရိတ်ကြီးလို့ အလှည့်အချို့ပြီးမှ အတူတူ သိမ်းပြီး ပျက်ရင် အဲဒီနေရာ ပြန်ဆုတ်နိုင်ပါတယ်။ ဒီ graph ထဲက ရွာနဲ့လမ်းတွေကို တွက်တဲ့အဆင့်တွေ ဆက်ပြတဲ့ပုံနဲ့ ခွဲမှတ်ရပါမယ်။ အချင်းချင်း ဆက်သွယ်ရများရင် ကွန်ရက်စရိတ်ကြောင့် စက်တစ်လုံးမှာ ဆံ့သမျှ အရင် စမ်းသင့်တာလည်း ဒီအတွက်ပါပဲ။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      စက်တစ်လုံးတည်းမှာရှိတဲ့ vertex နှစ်ခုဆိုရင် ပို့လိုက်တဲ့သတင်းကို ဒီအလှည့်မှာပဲ သုံးလို့ ရမလား။
+      [[mark:answer]] Pregel ရဲ့ အလှည့်အလိုက် တွက်တဲ့နည်းမှာ မရပါဘူး။ ဘယ်စက်မှာ ရှိရှိ နောက်တစ်လှည့်ကျမှ သုံးတာပါ။
+
+      Pregel မှာ ချိတ်ထားတဲ့ လမ်းကြောင်းအတိုင်း သတင်းပို့ပြီး တစ်လှည့်ချင်း တွက်သွားပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 424-426
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: Python ထဲမှာ တစ်ရွာက တစ်နေရာပဲ ဆက်သွားနိုင်တဲ့ လမ်းပုံစံနဲ့ စထားပါတယ်။ အခုမှ သတင်းရတဲ့ရွာတွေဆီကနေ တစ်ဆင့်ဆက်သွားပြီး ရောက်ဖူးတာတွေ နုတ်မယ်။ လှည့်ပြီးမှ ရောက်ဖူးစာရင်းထဲ ထည့်လို့ တစ်လှည့်တည်းနဲ့ နှစ်ဆင့် မကူးနိုင်တာပါ။ [[mark:select]] အခု နှစ်လှည့်ပဲ ပေးထားတော့ ဘယ်ရွာအထိ ရောက်မယ်ထင်လဲ။ [[mark:run]] Run နှိပ်ပြီး အဖြေကို ကြည့်ရအောင်။ [[mark:baseline]] A၊ B နဲ့ C သုံးရွာပဲ တွေ့ရပါတယ်။ D မပါသေးဘူးနော်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 424-426
+      - title: Martin Kleppmann · First edition (2017) · Chapter 10 · pp. 424–426
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: rounds = 2
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: "['A', 'B', 'C']"
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: "['A', 'B', 'C']"
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: ဒီတစ်ခါ ရောက်ဖူးတဲ့ ရွာစာရင်းမှာ ဘယ်ရွာ တိုးမလဲ ကြည့်ဖို့ အလှည့်နှစ်ခုကို သုံးခု ပြောင်းကြမယ်။ [[mark:change]] ခဏရပ်ပြီး ကိုယ်တိုင်လည်း ပြင်ကြည့်ပါနော်။ [[mark:insert]] ဒီမှာ သုံးလို့ ထည့်လိုက်တော့ C ရပြီးသား သတင်းကို ဆက်ပို့ခွင့် ရသွားပြီပေါ့။ [[mark:rerun]] ပြန်ပြီး Run ကြည့်မယ်။ [[mark:compare]] နှစ်ဆင့်မှာ A၊ B၊ C ရှိခဲ့ရာကနေ အခုမှ D တစ်ရွာ တိုးလာတာ တွေ့ရပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 424-426
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: rounds = 2
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "roads = {\"A\": \"B\", \"B\": \"C\", \"C\": \"D\"}\n"
-        text: "rounds = 3  # "
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: "['A', 'B', 'C', 'D']"
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: "['A', 'B', 'C', 'D']"
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: D ကနေ B ဆီကို ပြန်ပို့လို့ ရအောင် လမ်းတစ်လမ်း ထပ်ထည့်မယ်ဆိုရင် လေးဆင့်မြောက်မှာ ဘာဖြစ်မလဲ။ [[mark:pause]] ရောက်ဖူးတဲ့စာရင်းကို နုတ်ထားတာ သတိရပါနော်။ [[mark:solution]] B က သတင်းရပြီးသားပါ။ လမ်းက ပတ်နေပေမဲ့ ရောက်ဖူးတာ ဖယ်လိုက်လို့ နောက်ထပ်ပို့မယ့် အစု အလွတ်ဖြစ်တဲ့အတွက် ရွာအသစ် ထပ်မတိုးတော့ပါဘူး။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 424-426
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: ဒီရွာလေးရွာလိုပဲ Pregel မှာလည်း အခုအလှည့်အတွက် ရောက်ထားတဲ့စာတွေကို ဖတ်ပြီး နောက်တစ်လှည့်အတွက် စာပြန်ပို့တာပါ။ နှစ်လှည့်ကို ရောလို့မရဘူးနော်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 424-426
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-095-read-barrier
-  title: DDIA 095 · မှတ်တမ်း မီအောင်စောင့်ဖတ်မယ်
+  title: DDIA 095 · ကိုယ့်စာက log ထဲ ဝင်ရင် နာမည်ရပြီလား။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,245 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        applied = 4
-        arrived = {6}
-        while applied + 1 in arrived:
-            applied += 1
-        print("through", applied, "ready", applied >= 6)
+        # Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 350–352
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: မှတ်တမ်း မီအောင်စောင့်ဖတ်မယ်
+    - id: focus
+      name: ကိုယ့်စာက log ထဲ ဝင်ရင် နာမည်ရပြီလား။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　095</span><b>Log position and reads</b></header><article data-fit>မှတ်တမ်း မီအောင်စောင့်ဖတ်မယ်</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="25" y="138" width="156" height="74" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.20s" text-anchor="middle" x="103" y="184" font-family="Arial" font-size="24" font-weight="700" fill="#ffbb6c">PROPOSE</text><rect class="node" x="317" y="35" width="155" height="71" rx="12" style="--at:0.10s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.56s" d="M185 174H248V70H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.42s" text-anchor="middle" x="395" y="79" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">YES</text><rect class="node" x="317" y="140" width="155" height="71" rx="12" style="--at:0.24s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.91s" d="M185 174H248V175H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.77s" text-anchor="middle" x="395" y="184" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">YES</text><rect class="node" x="317" y="245" width="155" height="71" rx="12" style="--at:0.38s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.26s" d="M185 174H248V280H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.12s" text-anchor="middle" x="395" y="289" font-family="Arial" font-size="26" font-weight="700" fill="#a3c8ee">WAIT</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 350-352</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>9  /  095</strong></header>
+         <section><h1>ကိုယ့်စာက log ထဲ ဝင်ရင် နာမည်ရပြီလား။</h1><div class="topics"><article style="--delay:0s"><b>Append a claim</b></article><article style="--delay:0.21s"><b>Read back the log</b></article><article style="--delay:0.42s"><b>First claim wins</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 350–352</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　095</span><b>Log position and reads</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ဆိုင်နာမည် အတည်ပြုပြီးတာ မှတ်တမ်း အမှတ်ခြောက်မှာ ပါတယ်။ ကိုယ်ဖတ်မယ့်စက်က လေးအထိပဲ လုပ်ပြီးသေးတယ်။ မှတ်တမ်း အစဉ်တူတာနဲ့ပဲ နောက်ဆုံးနာမည် မြင်ရမလား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">မြင်ရမယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">လိုတဲ့နေရာထိ စောင့်ရမယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 350-352</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　095</span><b>Log position and reads</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">Lamport နာရီနဲ့ အမှတ်တပ်ထားတာဆိုရင် လေးပြီးမှ ခြောက်လာတာကြောင့် ငါးကို အမြဲ စောင့်ရမလား။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 350-352</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　095</span><b>Log position and reads</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">အစဉ်မှန်ဖို့ ကွက်လပ်စစ်၊ လတ်ဆတ်ဖို့ မီအောင်စောင့်ပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="23" font-weight="700" fill="#a3c8ee">append claim</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">slot 6</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">local at 4</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">wait for 5</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">apply 5 6</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">now read</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 350-352</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Log position and reads</strong></header>
+         <section><h1>ဒီလိုရေးထားရင် နောက်က လာဖတ်တဲ့ မိတ္တူတိုင်းမှာ နာမည်ပိုင်ရှင်ကို ချက်ချင်း တွေ့ရပြီလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 350–352</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: append claim
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Append a claim
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: slot 6
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Read back the log
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: local at 4
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: First claim wins
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: wait for 5
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: apply 5 6
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: now read
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -264,56 +123,28 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          through 4 ready False
-      rerun:
-        status: success
-        output: |
-          through 6 ready True
+    results: {}
 scenes:
-  - id: predict
-    chapter: မှတ်တမ်း မီအောင်စောင့်ဖတ်မယ်
-    narration: ပန်းဆိုတဲ့ ဆိုင်နာမည်ကို အတည်ပြုလိုက်တာ စာရင်းရဲ့ နေရာအမှတ် ခြောက်မှာ ပါတယ်နော်။ [[mark:choice]] ကိုယ် သွားဖတ်တဲ့စက်က လေးအထိပဲ လုပ်ပြီးသေးတယ်။ သူ့ဆီမှာ အစဉ်ကတော့ တစ်ခုမှ မမှားပါဘူး။ [[mark:think]] ဒါဆို ချက်ချင်းဖတ်ရင် နာမည်သစ်ကို မြင်ရမလား၊ နည်းနည်း ထပ်စောင့်ဖို့ လိုမလား။ [[mark:clue]] အတည်ဖြစ်ပြီးသား နေရာနဲ့ ကိုယ့်စက် လုပ်ပြီးသားနေရာကြား ဘယ်နှဆင့် ကျန်သေးလဲ ရေကြည့်ပါဦး။
+  - id: focus
+    chapter: ကိုယ့်စာက log ထဲ ဝင်ရင် နာမည်ရပြီလား။
+    narration: နာမည်တူ လာတောင်းတဲ့သူတွေကို log ထဲမှာ အစဉ်လိုက် တွေ့ရတော့မယ်။ ကိုယ်တောင်းတဲ့စာ ထည့်လိုက်တာနဲ့ username ရပြီလို့ တန်းဖြေလို့ ရမလား။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 350-352
+      - title: Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 350–352
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 350 · compare-and-set
     narration: ဒီစာမျက်နှာက အဆင့်သုံးဆင့်နဲ့ နာမည်တောင်းကြည့်မယ်။ ကိုယ့်စာကို တင်ပြီး အစဉ်လိုက် ပြန်ရောက်လာတဲ့အထိ စောင့်မယ်။ ရောက်တာနဲ့ နာမည်ရပြီလို့ မယူသေးဘူးနော်။ ကိုယ့်ရှေ့မှာ ဒီနာမည်တူကို တခြားဘယ်သူမှ မတောင်းထားသေးမှ ကိုယ်ရမှာပါ။
@@ -321,7 +152,7 @@ scenes:
       - title: DDIA · 2017 · Ch. 9 · p. 350 · compare-and-set
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -360,178 +191,75 @@ scenes:
         page: 3
         zoom: 1.68
         y: 0
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: အပေါ်က ခြောက်ဆိုတာ ပန်းဆိုတဲ့ နာမည် လာတောင်းတဲ့စာ ရောက်တဲ့နေရာပါ။ ဒီအထိ အစဉ်တကျ သိမှ ရှေ့မှာ တခြားသူ ဦးထားသေးလား ပြန်စစ်နိုင်မယ်။ [[mark:next]] ကိုယ့်စက်က လေးအထိပဲ ပြီးသေးတယ်။ ခြောက်ကို အရင်ရောက်လာလို့ ကျော်လုပ်လို့ မရဘူးလေ။ ငါးမှာ နာမည်တူ တောင်းထားတာ ပါနေရင် ဘယ်လိုလုပ်မလဲ။ [[mark:last]] အခု ငါးကို လုပ်ပြီးမှ ခြောက်ကို ဆက်လုပ်ပါတယ်။ ဒီတော့ နာမည်ကို ဘယ်သူ အရင်ရခဲ့လဲ ပြန်တွက်ပြီး အဖြေပေးလို့ရပြီပေါ့။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      ကိုယ်ယူချင်တဲ့ username ကို log ထဲ အရင်ထည့်ပါမယ်။ ဒီအဆင့်က တောင်းထားတာပဲ ရှိသေးတယ်နော်။
+      [[mark:board-1]] အစဉ်လိုက် ပြန်ဖတ်ရင်း ကိုယ်တင်လိုက်တဲ့စာ ရောက်လာတဲ့အထိ စောင့်မယ်။ အခုမှ ကိုယ့်ရှေ့မှာ ဘယ်သူတွေ ရှိခဲ့လဲ သိပြီပေါ့။
+      [[mark:board-2]] အဲဒီနာမည်ကို အရင်ဆုံး တောင်းထားတာ ကိုယ်ဆိုရင် ရပြီ။ ကိုယ့်ရှေ့မှာ တခြားသူ ရှိနေပြီဆိုရင်တော့ ကိုယ့်တောင်းဆိုချက်ကို ပယ်ရပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 350-352
+      - title: Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 350–352
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: လိုက်မီဖို့ နှစ်နေရာ ကျန်နေသေးတာမို့ စောင့်ရမယ်ဆိုတဲ့ အဖြေ ခ ပါ။ နောက်ဆုံးနေရာကို စိတ်ချရတဲ့ဆီက အရင်ယူပြီး ကိုယ့်စက်က အဲဒီအထိ လုပ်ပြီးမှ ဖတ်ရတာပါ။ [[mark:notes]] ဖတ်ချင်တဲ့ တောင်းဆိုချက်ကိုပါ log ထဲထည့်ပြီး ကိုယ့်အလှည့်မှာ ဖတ်နိုင်သလို အတည်ပြုတိုင်း မီအောင် လုပ်ပေးထားတဲ့ မိတ္တူကနေလည်း ဖတ်နိုင်ပါတယ်။ ပြောင်းပြန်ကြည့်ရင် ကိန်းတိုးတာနဲ့ အဖြေပေးတာ တစ်ဆက်တည်း လုပ်နိုင်တဲ့ counter ကနေ ကွက်လပ်မရှိ အစဉ်ထုတ်နိုင်တယ်။ ပျောက်တဲ့စာကို ပြန်ဖြည့်ပေးရမယ်နော်။ စက်ပျက်လည်း ဒီလို ကိန်းတိုးပေးနိုင်တာ၊ compare and set လုပ်နိုင်တာနဲ့ အစဉ်ကို သဘောတူနိုင်တာတွေ ဆက်စပ်နေပါတယ်။ သာမန် ဖတ်ရေးလို့ရရုံနဲ့ မလုံလောက်သေးပါဘူး။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      ဒီလိုရေးထားရင် နောက်က လာဖတ်တဲ့ မိတ္တူတိုင်းမှာ နာမည်ပိုင်ရှင်ကို ချက်ချင်း တွေ့ရပြီလား။
+      [[mark:answer]] Log အစဉ်မှန်ပေမဲ့ မိတ္တူက နောက်ကျနေနိုင်တယ်။ ZooKeeper ရဲ့ sync လို နောက်ဆုံးနေရာကို အရင်သိအောင်လုပ်ပြီး အဲဒီအထိ လိုက်မီမှ ဖတ်နိုင်ပါတယ်။
+
+      ဘယ်သူ အရင်ရသလဲ ဆုံးဖြတ်တာနဲ့ ဖတ်တဲ့စက် အဲဒီအထိ ရောက်ပြီလား စစ်တာ နှစ်ခု ခွဲမှတ်ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 350-352
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ကုဒ်ထဲမှာ applied က ကိုယ်လုပ်ပြီးတဲ့နေရာ၊ arrived က ရောက်နေတဲ့စာတွေပါ။ လက်ရှိအမှတ်ထက် တစ်ကြီးတဲ့စာ ရှိမှ ရှေ့ဆက်တိုးပါမယ်။ [[mark:select]] ဒီမှာ ခြောက်တော့ ရောက်နေပြီ၊ ငါးက မပါဘူးနော်။ [[mark:run]] Run နှိပ်ပြီး ဘယ်အထိ သွားလို့ရလဲ ကြည့်ကြမယ်။ [[mark:baseline]] လေးမှာပဲ ရပ်နေတယ်။ ခြောက်ရှိပေမဲ့ ဖတ်ဖို့ အသင့်မဖြစ်သေးပါဘူးတဲ့။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 350-352
+      - title: Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 350–352
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: "{6}"
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: through 4 ready False
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: through 4 ready False
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: အခု ပျောက်နေတဲ့ ငါး ရောက်လာပြီဆိုရင်ရော။ [[mark:change]] ရောက်ပြီးစာရင်းကို ပြင်လိုက်မယ်နော်။ [[mark:insert]] ငါးနဲ့ ခြောက် နှစ်ခုလုံး ပါလာပြီ။ လေးကနေ ဆက်သွားဖို့ ဘာမှ မလိုတော့ဘူးပေါ့။ [[mark:rerun]] ပြန်ပြီး Run ကြည့်ပါမယ်။ [[mark:compare]] ခြောက်အထိ ပြီးပြီး ဖတ်လို့ရသွားပါပြီ။ ခြောက်တစ်ခုတည်း ရောက်တုန်းကနဲ့ ကွာတာက ကြားထဲကျန်တဲ့ ငါးကိုပါ လုပ်ပြီးသွားလို့ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 350-352
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: "{6}"
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "applied = 4\narrived = "
-        text: "{5, 6}  # "
-        cadence: fast-explainer
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: through 6 ready True
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: through 6 ready True
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: ဒီနံပါတ်တွေက log ထဲက နေရာတွေ မဟုတ်ဘဲ Lamport နာရီနဲ့ တပ်ထားတာဆိုရင်ရော။ [[mark:pause]] လေးပြီးမှ ခြောက်ရောက်တာနဲ့ ငါးကို အမြဲစောင့်သင့်လား။ [[mark:solution]] မစောင့်သင့်ဘူးနော်။ ပိုကြီးတဲ့ ကိန်းတစ်ခုကို မြင်လိုက်ရလို့ ခုန်တက်သွားရင် ငါးဆိုတဲ့စာ လုံးဝမရှိဘဲ ဖြစ်နေနိုင်ပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 350-352
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: စာရင်းက အစဉ်မှန်ပါတယ်ဆိုရင်တောင် ဘယ်နေရာအထိ ပြီးသွားပြီလဲ ဆက်မေးဖို့ လိုသေးတယ်နော်။ အဲဒါမှ ကိုယ်ဖတ်ချင်တဲ့ အချိန်အထိ မီပြီလား သိရမှာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 350-352
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

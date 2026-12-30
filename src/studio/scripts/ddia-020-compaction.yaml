@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-020-compaction
-  title: DDIA 020 · ဖျက်ပြီးသား ပစ္စည်း ပြန်ပေါ်လာတယ်
+  title: DDIA 020 · Log ကို ရှင်းတဲ့အခါ ဘာကို ချန်ထားမလဲ
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,243 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        old = {"A": 4, "B": 3}
-        new = {"A": None}
-        print(new["A"] if "A" in new else old.get("A"))
+        # Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 73–76
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: ဖျက်ပြီးသား ပစ္စည်း ပြန်ပေါ်လာတယ်
+    - id: focus
+      name: Log ကို ရှင်းတဲ့အခါ ဘာကို ချန်ထားမလဲ
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 03　·　020</span><b>Compaction and tombstones</b></header><article data-fit>ဖျက်ပြီးသား ပစ္စည်း ပြန်ပေါ်လာတယ်</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="24" y="138" width="164" height="76" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:0.45s" text-anchor="middle" x="106" y="184" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">A</text><rect class="node" x="315" y="84" width="174" height="71" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.66s" d="M192 174H248V119H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.46s" text-anchor="middle" x="402" y="128" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">OLD</text><rect class="node" x="315" y="189" width="174" height="71" rx="12" style="--at:0.36s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.02s" d="M192 174H248V224H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.82s" text-anchor="middle" x="402" y="233" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">DELETE</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 73-76</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>3  /  020</strong></header>
+         <section><h1>Log ကို ရှင်းတဲ့အခါ ဘာကို ချန်ထားမလဲ</h1><div class="topics"><article style="--delay:0s"><b>Compact duplicate keys</b></article><article style="--delay:0.21s"><b>Merge adjacent segments</b></article><article style="--delay:0.42s"><b>Keep the tombstone</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 73–76</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 03　·　020</span><b>Compaction and tombstones</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ဖိုင်ဟောင်းထဲမှာ အေရှိတယ်။ ဖိုင်သစ်မှာ ဖျက်ကြောင်းမှတ်ထားတယ်။ ဖိုင်သစ်ထဲက ဖျက်မှတ်ကို အရင်ပစ်လိုက်ရင် ဘာဖြစ်နိုင်လဲ။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">အေဟောင်း ပြန်ပေါ်နိုင်တယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">အေ ထာဝရပျောက်သွားမယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 73-76</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 03　·　020</span><b>Compaction and tombstones</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">ဖိုင်သုံးဖိုင်မှာ ပထမက အေ၊ တတိယက ဖျက်မှတ်ပါ။ နောက်ဆုံးနှစ်ဖိုင်ပဲ ပေါင်းရင် ဖျက်မှတ် ပစ်မလား။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 73-76</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 03　·　020</span><b>Compaction and tombstones</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">ဖျက်မှတ် မဖယ်ခင် သူဖုံးထားတဲ့ တန်ဖိုးဟောင်း အကုန်ရှင်းပြီးပြီလား စစ်ပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Segment 1</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">A, B</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Segment 2</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Delete A</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Merge</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Only B</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 73-76</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Compaction and tombstones</strong></header>
+         <section><h1>အဟောင်း segment ကို မရှင်းရသေးခင် tombstone ကို ဖယ်လိုက်ရင် ဖတ်တဲ့အခါ ဘာဖြစ်နိုင်လဲ။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 73–76</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Segment 1
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Compact duplicate keys
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: A, B
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Merge adjacent segments
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Segment 2
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Keep the tombstone
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Delete A
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Merge
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Only B
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -262,69 +123,36 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          None
-      rerun:
-        status: success
-        output: |
-          4
+    results: {}
 scenes:
-  - id: predict
-    chapter: ဖျက်ပြီးသား ပစ္စည်း ပြန်ပေါ်လာတယ်
-    narration: |-
-      အရောင်းစာရင်းကို ဖိုင်ပိုင်းတွေ ခွဲသိမ်းထားတယ်။ စာအုပ် A ရဲ့ တန်ဖိုးကို အဟောင်းဖိုင်ထဲမှာ တွေ့ရသေးပေမဲ့ ဆိုင်က အခု A ကို ဖျက်လိုက်ပြီ။
-      [[mark:choice]] ဖိုင်သစ်မှာ ဖျက်ကြောင်းမှတ်ထားတယ်။ ဖိုင်သစ်ထဲက ဖျက်မှတ်ကို အရင်ပစ်လိုက်ရင် ဘာဖြစ်နိုင်လဲ။
-      [[mark:think]] ဘယ်တစ်ခု ဖြစ်နိုင်မလဲဆိုတာ အရင်ဆုံး ကိုယ့်ဘာသာ တွေးထားကြည့်ပါ။
-      [[mark:clue]] မတွေ့တဲ့အခါ နောက်ထပ်အဟောင်းဆီ ဆက်ရှာသလား။
+  - id: focus
+    chapter: Log ကို ရှင်းတဲ့အခါ ဘာကို ချန်ထားမလဲ
+    narration: ပုံ ၃-၂ မှာ mew ရဲ့ ကြည့်ခဲ့တဲ့အကြိမ်တွေကို log အကြောင်းစီ ထပ်ရေးထားပါတယ်။ အဖြေထုတ်ဖို့ အဟောင်းတွေ အကုန်လိုသေးလား။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 73-76
+      - title: Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 73–76
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 73 · Figure 3-2
-    narration: |-
-      ခုနကလို ထပ်ရေးသွားရင် file ဘယ်လောက်မြန်မြန် ကြီးလာမလဲ ဒီ ဗီဒီယိုစာရင်းနဲ့ ကြည့်ပါ။ Mew ရဲ့ ကိန်းက တစ်ထောင်ခုနစ်ဆယ့်ရှစ်ကနေ တစ်ထောင်ရှစ်ဆယ့်နှစ် ဖြစ်သွားတဲ့အထိ အဆင့်တွေ ရှိတယ်။ အောက်က compact လုပ်ပြီးသား အပိုင်းမှာ လက်ရှိအဖြေအတွက် လိုတဲ့ နောက်ဆုံးတန်ဖိုးပဲ ချန်ထားပါတယ်။
+    narration: ခုနကလို ထပ်ရေးသွားရင် file ဘယ်လောက်မြန်မြန် ကြီးလာမလဲ ဒီ ဗီဒီယိုစာရင်းနဲ့ ကြည့်ပါ။ Mew ရဲ့ ကိန်းက တစ်ထောင်ခုနစ်ဆယ့်ရှစ်ကနေ တစ်ထောင်ရှစ်ဆယ့်နှစ် ဖြစ်သွားတဲ့အထိ အဆင့်တွေ ရှိတယ်။ အောက်က compact လုပ်ပြီးသား အပိုင်းမှာ လက်ရှိအဖြေအတွက် လိုတဲ့ နောက်ဆုံးတန်ဖိုးပဲ ချန်ထားပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 3 · p. 73 · Figure 3-2
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -337,8 +165,7 @@ scenes:
         y: 0.49
   - id: read-2
     chapter: p. 74 · Figure 3-3
-    narration: |-
-      အခုပုံမှာတော့ တစ်ဖိုင်စီထဲက ထပ်နေတာတွေ ရှင်းတာနဲ့ ဖိုင်အပိုင်းတွေကို ပေါင်းတာ တစ်ခါတည်း လုပ်ထားတယ်။ တူတဲ့ key နှစ်ဖိုင်မှာ တွေ့ရင် ပိုသစ်တဲ့အပိုင်းက တန်ဖိုးကို ယူပါတယ်။ ဖိုင်အသစ်ကို အပြင်မှာ ပြီးအောင် ဆောက်ပြီးမှ လဲလိုက်လို့ ဖတ်နေတဲ့သူက အဲဒီအတောအတွင်း အဟောင်းကို ဆက်ဖတ်လို့ရတာပါ။
+    narration: အခုပုံမှာတော့ တစ်ဖိုင်စီထဲက ထပ်နေတာတွေ ရှင်းတာနဲ့ ဖိုင်အပိုင်းတွေကို ပေါင်းတာ တစ်ခါတည်း လုပ်ထားတယ်။ တူတဲ့ key နှစ်ဖိုင်မှာ တွေ့ရင် ပိုသစ်တဲ့အပိုင်းက တန်ဖိုးကို ယူပါတယ်။ ဖိုင်အသစ်ကို အပြင်မှာ ပြီးအောင် ဆောက်ပြီးမှ လဲလိုက်လို့ ဖတ်နေတဲ့သူက အဲဒီအတောအတွင်း အဟောင်းကို ဆက်ဖတ်လို့ရတာပါ။
     sources:
       - title: DDIA · 2017 · Ch. 3 · p. 74 · Figure 3-3
         url: https://dataintensive.net/
@@ -352,8 +179,7 @@ scenes:
         y: 0.047
   - id: read-3
     chapter: p. 74 · Deleting records
-    narration: |-
-      ဖျက်တဲ့အခါ ထူးသွားတာကို ဒီလိုကြည့်ပါ။ အသစ်ဆုံးအပိုင်းထဲက A ကို ဖယ်လိုက်ရုံဆို ဖတ်တဲ့သူက နောက်ဆုံးဖိုင်မှာ မတွေ့တော့ဘဲ ဖိုင်ဟောင်းထဲက A ကို ပြန်ယူလိုက်နိုင်တယ်။ ဒါကြောင့် မရှိသလို မထားဘဲ ဖျက်ပြီးကြောင်း tombstone ရေးထားမှ အဟောင်းကို ဆက်မရှာတော့တာပါ။
+    narration: ဖျက်တဲ့အခါ ထူးသွားတာကို ဒီလိုကြည့်ပါ။ အသစ်ဆုံးအပိုင်းထဲက A ကို ဖယ်လိုက်ရုံဆို ဖတ်တဲ့သူက နောက်ဆုံးဖိုင်မှာ မတွေ့တော့ဘဲ ဖိုင်ဟောင်းထဲက A ကို ပြန်ယူလိုက်နိုင်တယ်။ ဒါကြောင့် မရှိသလို မထားဘဲ ဖျက်ပြီးကြောင်း tombstone ရေးထားမှ အဟောင်းကို ဆက်မရှာတော့တာပါ။
     sources:
       - title: DDIA · 2017 · Ch. 3 · p. 74 · Deleting records
         url: https://dataintensive.net/
@@ -367,8 +193,7 @@ scenes:
         y: 1
   - id: read-4
     chapter: p. 75 · Partially written records
-    narration: |-
-      ဖိုင်အဆုံးကို တစ်ကြောင်းရေးနေတုန်း စက်ရပ်ခဲ့ရင် ဘာဖြစ်မလဲ။ Record ရှိနေပြီလို့ ထင်ရပေမဲ့ တစ်ဝက်ပဲ ရေးပြီးသား ဖြစ်နိုင်ပါတယ်။ အခု checksum နဲ့ စစ်ကြည့်ရင် ပြည့်စုံတဲ့ record နဲ့ ရေးလက်စ record ကို ခွဲနိုင်သလို၊ တစ်ချိန်တည်းမှာ စာရေးသူ ဘယ်နှယောက် ခွင့်ပြုမလဲဆိုတာကိုလည်း သီးခြား ထိန်းရပါတယ်။
+    narration: ဖိုင်အဆုံးကို တစ်ကြောင်းရေးနေတုန်း စက်ရပ်ခဲ့ရင် ဘာဖြစ်မလဲ။ Record ရှိနေပြီလို့ ထင်ရပေမဲ့ တစ်ဝက်ပဲ ရေးပြီးသား ဖြစ်နိုင်ပါတယ်။ အခု checksum နဲ့ စစ်ကြည့်ရင် ပြည့်စုံတဲ့ record နဲ့ ရေးလက်စ record ကို ခွဲနိုင်သလို၊ တစ်ချိန်တည်းမှာ စာရေးသူ ဘယ်နှယောက် ခွင့်ပြုမလဲဆိုတာကိုလည်း သီးခြား ထိန်းရပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 3 · p. 75 · Partially written records
         url: https://dataintensive.net/
@@ -382,8 +207,7 @@ scenes:
         y: 0
   - id: read-5
     chapter: p. 75 · kitty00000
-    narration: |-
-      Hash index ကို စမ်းကြည့်ခဲ့တာမှာ နံပါတ်တစ်ခုကို တန်းညွှန်းလို့ရတာ ကောင်းပါတယ်။ ဒါပေမဲ့ ဒီအောက်က kitty နံပါတ်အစနဲ့ အဆုံးကြားက key တွေ အကုန်လိုချင်ပြီဆိုရင် တစ်ခုချင်း သီးသန့် ရှာရတတ်တယ်။ နာမည်အစဉ်လိုက် စီထားခဲ့ရင် အဲဒီကြားက အကွာအဝေးကို တစ်ကြိမ်တည်း ဆက်ဖတ်လို့ရနိုင်မယ်နော်။
+    narration: Hash index ကို စမ်းကြည့်ခဲ့တာမှာ နံပါတ်တစ်ခုကို တန်းညွှန်းလို့ရတာ ကောင်းပါတယ်။ ဒါပေမဲ့ ဒီအောက်က kitty နံပါတ်အစနဲ့ အဆုံးကြားက key တွေ အကုန်လိုချင်ပြီဆိုရင် တစ်ခုချင်း သီးသန့် ရှာရတတ်တယ်။ နာမည်အစဉ်လိုက် စီထားခဲ့ရင် အဲဒီကြားက အကွာအဝေးကို တစ်ကြိမ်တည်း ဆက်ဖတ်လို့ရနိုင်မယ်နော်။
     sources:
       - title: DDIA · 2017 · Ch. 3 · p. 75 · kitty00000
         url: https://dataintensive.net/
@@ -395,196 +219,75 @@ scenes:
         page: 3
         zoom: 1.72
         y: 1
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
     narration: |-
-      Whiteboard ပေါ်မှာ အစက မေးခွန်းကို ပြန်ဆွဲကြည့်ကြမယ်။ ဖိုင်တစ်ခု ပြည့်ရင် ပိတ်ပြီး နောက်ဖိုင်မှာပဲ ထပ်ရေးမယ်။ ပိတ်ထားတဲ့အပိုင်းကို ဖတ်သူရှိနေတုန်း နောက်ကနေ သီးခြားပြန်စုနိုင်တယ်။
-      [[mark:next]] နောက်ဆုံးဖိုင်က စဖတ်မယ်။ ဖျက်မှတ်ကို တွေ့တဲ့နေရာမှာပဲ ရပ်ပါ။ ဒီနည်းက တန်ဖိုးဟောင်းဆီ ဆက်မသွားအောင် တားပေးတယ်။
-      [[mark:last]] သက်ဆိုင်ရာ အဟောင်းအားလုံးကို ထည့်ပေါင်းပြီးမှ အေဟောင်းနဲ့ ဖျက်မှတ်ကို တွဲဖယ်မယ်။ မလိုတာချုံ့ပြီး ဖိုင်အသစ်လုပ်တာ compaction ပါ။
+      Key တူနေသမျှထဲက နောက်ဆုံးတန်ဖိုးကိုပဲ ချန်ထားပါတယ်။ ပုံမှာ mew အတွက် ၁၀၈၂ ကျန်ပါတယ်။
+      [[mark:board-1]] ပုံ ၃-၃ မှာ ပိတ်ပြီးသား segments တွေကို ပေါင်းပြီး အသစ် တည်ဆောက်ပါတယ်။ ဖတ်နေသူတွေ အဟောင်းကို ဆက်ဖတ်နိုင်တယ်။
+      [[mark:board-2]] ဖျက်လိုက်တဲ့ key အတွက် tombstone ကို ချန်ထားလို့ အပိုင်းဟောင်းထဲမှာ ရှိသေးတဲ့တန်ဖိုးကို မပြန်ယူမိတော့ပါဘူး။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 73-76
+      - title: Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 73–76
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
     narration: |-
-      ခုနက မေးခွန်းကို ပြန်ဖြေကြည့်ရင် အဖြေ က ပါ။ ဖိုင်သစ်ထဲမှာ မရှိတော့လို့ အဟောင်းဆီ ဆက်ရှာရင် အေကို ပြန်တွေ့မယ်။ မတွေ့တာနဲ့ ဖျက်ထားတာ ခွဲပြတဲ့ သင်္ကေတကို tombstone လို့ခေါ်တယ်။
-      [[mark:notes]] ပြန်စုထားတဲ့ဖိုင် ပြည့်စုံမှ ဖတ်သူကို အသစ်ဆီ လွှဲပြီး အဟောင်းသုံးနေသူ ကုန်မှ ဖျက်ရမယ်။ တစ်ချိန်တည်း အဆုံးမှာ ရေးသူတစ်ယောက်ပဲ ထားရင် ညှိရလွယ်တယ်။ မှတ်တမ်းအရှည်နဲ့ စစ်ဆေးတန်ဖိုး ထည့်ထားရင် မီးပျက်ချိန် တစ်ပိုင်းတစ်စကျန်တာ ဖော်ထုတ်နိုင်တယ်။ ပြန်တက်ချိန်မှာ ဖိုင်တစ်ခုလုံး စကန်ဖတ်ပြီး အညွှန်းဆောက်နိုင်သလို သော့နဲ့နေရာသာပါတဲ့ ဖိုင်ငယ်ကိုလည်း သုံးနိုင်တယ်။
+      အဟောင်း segment ကို မရှင်းရသေးခင် tombstone ကို ဖယ်လိုက်ရင် ဖတ်တဲ့အခါ ဘာဖြစ်နိုင်လဲ။
+      [[mark:answer]] အသစ်ဆုံး segment မှာ key မတွေ့တော့ အောက်က segment တွေဆီ ဆက်ရှာမယ်။ ဖျက်ပြီးသားတန်ဖိုးဟောင်း ပြန်ပေါ်လာနိုင်ပါတယ်။
+
+      Compaction က ဖိုင်လျော့စေရုံနဲ့ မပြီးဘူး။ ဖတ်တဲ့သူ အမြဲ တွေ့ရမယ့် လက်ရှိအဖြေကို ထိန်းထားရပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 73-76
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: |-
-      ဒီအချက်ကို Python နဲ့ တစ်ခါ စမ်းကြည့်ရအောင်။ တန်ဖိုးမရှိကြောင်း အထူးအမှတ်တစ်ခု ထည့်ထားပါတယ်။ အဘိဓာန်ထဲမှာ သော့မရှိမှသာ အဟောင်းက တန်ဖိုးကို ပြန်ပေးမယ်။ ဒီမှာ disk ဖတ်ရတဲ့ အကြိမ်ကို မတိုင်းပါဘူး။
-      [[mark:select]] ဖိုင်ဟောင်းထဲမှာ A ရှိနေသေးတယ်။ အသစ်ဆုံးအပိုင်းထဲမှာ A အတွက် None လို့ မှတ်ထားရင် ဘယ်နေရာမှာ ဖတ်တာ ရပ်မလဲ။
-      [[mark:run]] ကဲ၊ အခု Run ကြည့်မယ်။
-      [[mark:baseline]] None ထွက်တာက ဖိုင်ဟောင်းမှာ A မရှိခဲ့ဖူးလို့ မဟုတ်ပါဘူး။ အသစ်ဆုံးအပိုင်းမှာ ဖျက်ထားကြောင်း အမှတ်အသားတွေ့လို့ အဲဒီမှာ ရပ်လိုက်တာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 73-76
+      - title: Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 73–76
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: '{"A": None}'
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: None
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: None
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: |-
-      အခု ဖျက်ထားကြောင်း အမှတ်အသားကို စောစော ဖယ်ကြည့်ပါ။ အဟောင်းကို မရှင်းရသေးတာကြောင့် ဘာပြန်ပေါ်မလဲ။
-      [[mark:change]] ဒီမှာ ခဏရပ်ပြီး ကိုယ်တိုင် ပြင်လို့ရပါတယ်။
-      [[mark:insert]] ဒီအပြောင်းအလဲ တစ်ခုတည်းနဲ့ အဖြေ ဘယ်လိုရွှေ့မလဲ။
-      [[mark:rerun]] အခု ပြန် Run ကြည့်မယ်။
-      [[mark:compare]] လေး ပြန်ထွက်လာပြီ။ Compaction က အဟောင်းတွေအားလုံး သက်ဆိုင်သလောက် ရှင်းပြီးမှ အဲဒီ tombstone ကို ဖယ်ရတဲ့အကြောင်း အဖြေနှစ်ခုက ပြပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 73-76
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: '{"A": None}'
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "old = {\"A\": 4, \"B\": 3}\nnew = "
-        text: "{}  # "
-        cadence: fast-explainer
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: "4"
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: "4"
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: |-
-      ဖိုင်သုံးဖိုင်မှာ ပထမက အေ၊ တတိယက ဖျက်မှတ်ပါ။ နောက်ဆုံးနှစ်ဖိုင်ပဲ ပေါင်းရင် ဖျက်မှတ် ပစ်မလား။
-      [[mark:pause]] ဒီတစ်ခါ ဘယ်နေရာကို အရင်စစ်မလဲဆိုတာ တွေးကြည့်ပါ။
-      [[mark:solution]] မပစ်ရသေးဘူး။ ပထမဖိုင်ထဲ အဟောင်းကျန်နေသေးလို့ ပေါင်းထားတဲ့ဖိုင်မှာ ဖျက်မှတ် ဆက်ထားရမယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 73-76
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: |-
-      A ကို ဖျက်ထားတဲ့အမှတ် စောစောဖယ်လိုက်တော့ အဟောင်းကနေ လေး ပြန်ပေါ်လာတယ်။ အဲဒီတန်ဖိုးဟောင်းကို ဖတ်လို့ရနေသရွေ့ tombstone က အလုပ်ရှိနေသေးတယ်လို့ မှတ်ထားပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 73-76
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

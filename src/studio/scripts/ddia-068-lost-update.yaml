@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-068-lost-update
-  title: DDIA 068 · နှစ်ယောက် ပေါင်းပေမဲ့ တစ်ခုပဲတိုး
+  title: DDIA 068 · Wiki စာမျက်နှာမှာ ဘယ်သူ့ပြင်ချက် ပျောက်သွားမလဲ။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,248 +10,109 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        count = 8
-        a = b = count
-        count = a + 1
-        refresh = False
-        if refresh and count != b:
-            b = count
-        count = b + 1
-        print("members", count)
+        counter = 42
+        read_a = counter
+        read_b = counter
+        counter = read_a + 1
+        counter = read_b + 1
+        print(counter)
+        print(42 + 2)
   slides:
-    - id: opening
-      name: နှစ်ယောက် ပေါင်းပေမဲ့ တစ်ခုပဲတိုး
+    - id: focus
+      name: Wiki စာမျက်နှာမှာ ဘယ်သူ့ပြင်ချက် ပျောက်သွားမလဲ။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 07　·　068</span><b>Lost update</b></header><article data-fit>နှစ်ယောက် ပေါင်းပေမဲ့ တစ်ခုပဲတိုး</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text class="label" style="--at:0.30s" text-anchor="middle" x="39" y="111" font-family="Arial" font-size="24" font-weight="700" fill="#a3c8ee">T1</text><path class="wire" style="--at:0.20s" d="M77 103H475" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/><rect class="node" x="81" y="71" width="68" height="64" rx="12" style="--at:0.74s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.00s" text-anchor="middle" x="115" y="111" font-family="Arial" font-size="24" font-weight="700" fill="#73e3c6">R</text><rect class="node" x="286" y="71" width="68" height="64" rx="12" style="--at:1.46s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.72s" text-anchor="middle" x="320" y="111" font-family="Arial" font-size="24" font-weight="700" fill="#73e3c6">W</text><text class="label" style="--at:0.30s" text-anchor="middle" x="39" y="250" font-family="Arial" font-size="24" font-weight="700" fill="#a3c8ee">T2</text><path class="wire" style="--at:0.20s" d="M77 242H475" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/><rect class="node" x="171" y="210" width="68" height="64" rx="12" style="--at:1.10s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.36s" text-anchor="middle" x="205" y="250" font-family="Arial" font-size="24" font-weight="700" fill="#ffbb6c">R</text><rect class="node" x="376" y="210" width="68" height="64" rx="12" style="--at:1.82s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:2.08s" text-anchor="middle" x="410" y="250" font-family="Arial" font-size="24" font-weight="700" fill="#ffbb6c">W</text><path class="wire" style="--at:2.30s" d="M114 144L383 204" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 242-246</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>7  /  068</strong></header>
+         <section><h1>Wiki စာမျက်နှာမှာ ဘယ်သူ့ပြင်ချက် ပျောက်သွားမလဲ။</h1><div class="topics"><article style="--delay:0s"><b>Read original</b></article><article style="--delay:0.21s"><b>Overwrite</b></article><article style="--delay:0.42s"><b>Compare and set</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 7 · pp. 242–246</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 07　·　068</span><b>Lost update</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">အဖွဲ့ဝင် ရှစ်ယောက်လို့ ဖတ်မိသူနှစ်ဦးက အသစ်တစ်ယောက်စီ လက်ခံပြီး ကိုယ်တွက်ထားတဲ့ စုစုပေါင်း ပြန်ရေးကြတယ်။ ရေးချိန်မှာ တစ်ယောက်ပြီးမှ တစ်ယောက်ရေးရင် ဆယ်ယောက် ဖြစ်မှာလား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">ကိုးယောက်ပဲ ဖြစ်နိုင်တယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">ဆယ်ယောက် သေချာတယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 242-246</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 07　·　068</span><b>Lost update</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">စာမျက်နှာကို နှစ်ယောက်ပြင်တယ်။ ပြန်ဖတ်ပြီး ကိုယ်ရေးထားတဲ့ စာတစ်ခုလုံးနဲ့ အစားထိုးလို့ ရမလား။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 242-246</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 07　·　068</span><b>Lost update</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">ရေးချိန်ပဲ တန်းစီလို့ မလုံလောက်ဘူး။ တွက်ရာမှာ သုံးတဲ့မူကိုပါ စစ်ပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">A reads 8</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">version 3</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">A writes 9</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">version 4</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">B expects 3</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">retry on 4</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 242-246</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Lost update</strong></header>
+         <section><h1>Wiki စာမျက်နှာကို အဲဒီလို ပြင်ခိုင်းလိုက်တာ တစ်ကြောင်းမှ မပြင်ဖြစ်ဘူးဆိုရင် ဘာလုပ်သင့်လဲ။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 7 · pp. 242–246</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: A reads 8
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Read original
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: version 3
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Overwrite
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: A writes 9
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Compare and set
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: version 4
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: B expects 3
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: retry on 4
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -268,55 +129,32 @@ runtime:
   fixture:
     latencyMs: 350
     results:
-      run:
+      run-book:
         status: success
         output: |
-          members 9
-      rerun:
-        status: success
-        output: |
-          members 10
+          43
+          44
 scenes:
-  - id: predict
-    chapter: နှစ်ယောက် ပေါင်းပေမဲ့ တစ်ခုပဲတိုး
-    narration: အဖွဲ့ဝင် ရှစ်ယောက်ရှိတဲ့ အသင်းမှာ စာရင်းကိုင်နှစ်ယောက်က တစ်ယောက်စီ ထပ်လက်ခံလိုက်တယ်။ နှစ်ယောက်လုံးက အစမှာ ရှစ်ယောက်လို့ပဲ ဖတ်ထားတယ်နော်။ [[mark:choice]] ကိုယ်တွက်ထားတဲ့ စုစုပေါင်းကို တစ်ယောက်ရေးပြီးမှ နောက်တစ်ယောက်က ပြန်ရေးရင် ဆယ်ယောက် ဖြစ်သွားမလား။ [[mark:think]] ကိုးယောက်ပဲ ကျန်နိုင်သေးသလား စဉ်းစားကြည့်ပါဦး။ [[mark:clue]] ရေးတဲ့အလှည့် ရောက်မှသာ တန်းစီကြတာ၊ ပထမလူ မရေးခင်ကတည်းက နောက်လူက တွက်ပြီးနေပြီလေ။
+  - id: focus
+    chapter: Wiki စာမျက်နှာမှာ ဘယ်သူ့ပြင်ချက် ပျောက်သွားမလဲ။
+    narration: လူနှစ်ယောက်က wiki စာမျက်နှာတစ်ခုတည်းကို ဖွင့်ပြီး ကိုယ့်ဘာသာကိုယ် ပြင်ကြတယ်။ သိမ်းတဲ့အခါ စာမျက်နှာတစ်ခုလုံး ပြန်ပို့ရတာဆိုတော့ အရင်သိမ်းတဲ့လူရဲ့ ပြင်ချက် ဘယ်လိုဖြစ်သွားမလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 242-246
+      - title: Martin Kleppmann · First edition (2017) · Chapter 7 · pp. 242–246
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 242 · Preventing Lost Updates
     narration: ဒီအောက်ဆုံးက Preventing Lost Updates မရောက်ခင် repeatable read ဆိုတဲ့ အမည်ကို စနစ်အမျိုးမျိုးမှာ ဘယ်လို သုံးကြလဲ ရေးထားပါတယ်။ ကိုယ်ဖတ်တာ တစ်မူတည်း ရနေပြီဆိုရင်တောင် နှစ်ယောက်ပြိုင်ရေးရင် ပထမလူရဲ့ ပြင်ချက် ကျန်မကျန်က ထပ်စစ်ရမယ့် အချက်ပါ။
@@ -324,7 +162,7 @@ scenes:
       - title: DDIA · 2017 · Ch. 7 · p. 242 · Preventing Lost Updates
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -337,7 +175,7 @@ scenes:
         y: 1
   - id: read-2
     chapter: p. 243 · Atomic write operations
-    narration: အောက်နားက UPDATE မှာ တစ်ပေါင်းတဲ့အလုပ်ကို database ကိုယ်တိုင် လုပ်ပေးပါတယ်။ ဒီလိုဆိုရင် app က ရှစ်ကို ယူသွားပြီး ကိုးလို့ တွက်ပို့နေစရာ မလိုတော့ဘူးလေ။ အပေါ်က wiki စာမျက်နှာ တစ်ခုလုံး ပြန်တင်တဲ့ ကိစ္စမျိုးကျတော့ တစ်ပေါင်းပေးဆိုပြီး တစ်ခွန်းတည်း ပြောလို့မရတော့ဘူးပေါ့။
+    narration: အောက်နားက UPDATE မှာ counter ကို တစ်ပေါင်းတဲ့အလုပ်ကို database ကိုယ်တိုင် လုပ်ပေးပါတယ်။ ဒီလိုဆို app က မူလတန်ဖိုးကို ယူသွားပြီး ကိုယ်တိုင်တွက်ပို့နေစရာ မလိုတော့ဘူးလေ။ အပေါ်က wiki စာမျက်နှာ တစ်ခုလုံး ပြန်တင်တဲ့ ကိစ္စကျတော့ ဒီလောက် ရိုးရိုးလေး ပြောလို့ မရတော့ဘူးပေါ့။
     sources:
       - title: DDIA · 2017 · Ch. 7 · p. 243 · Atomic write operations
         url: https://dataintensive.net/
@@ -379,7 +217,7 @@ scenes:
         y: 0.619
   - id: read-5
     chapter: p. 246 · Conflict resolution and replication
-    narration: သီးခြားစက်တွေမှာ ကိုယ့်ဘာသာကိုယ် ပြင်ကြရင်တော့ ဒီအလယ်နားက siblings လို့ ခေါ်တဲ့ မူကွဲတွေ ထွက်လာနိုင်တယ်နော်။ အဖွဲ့ဝင် တစ်ယောက်စီ ထပ်တိုးတာက ဘယ်သူအရင် တိုးတိုး ပေါင်းလို့ရပါတယ်။ နောက်ဆုံးမူပဲ ယူလိုက်ရင်တော့ တစ်ယောက်စာ ပျောက်သွားမှာပေါ့။
+    narration: သီးခြားစက်တွေမှာ ကိုယ့်ဘာသာကိုယ် ပြင်ကြရင် ဒီအလယ်နားက siblings လို့ ခေါ်တဲ့ မူကွဲတွေ ထွက်လာနိုင်ပါတယ်။ Riak ဥပမာမှာ counter တိုးတာ၊ set ထဲကို တန်ဖိုးထည့်တာတွေက ဘယ်ဟာ အရင်လုပ်လုပ် အဖြေတူလို့ ပေါင်းပေးလို့ ရပါတယ်။ နောက်ဆုံးရေးတာပဲ ယူလိုက်ရင်တော့ ပြင်ချက် ပျောက်နိုင်တယ်နော်။
     sources:
       - title: DDIA · 2017 · Ch. 7 · p. 246 · Conflict resolution and replication
         url: https://dataintensive.net/
@@ -391,184 +229,112 @@ scenes:
         page: 5
         zoom: 1.68
         y: 0
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: အခု မူနံပါတ်လေးနဲ့ သင်ပုန်းပေါ်မှာ စမ်းကြည့်ရအောင်။ A ရော B ပါ အဖွဲ့ဝင် ရှစ်ယောက်ရှိတဲ့ မူသုံးကို ဖတ်ထားတယ်။ [[mark:next]] A က မူသုံး ဟုတ်နေသေးတာကို စစ်ပြီး ကိုးယောက်လို့ ရေးတယ်။ စစ်တာနဲ့ ပြင်တာ တစ်ဆက်တည်း လုပ်ပြီးတဲ့အခါ မူလေး ဖြစ်သွားပြီ။ [[mark:last]] B ရေးတဲ့အလှည့်ကျ သူမျှော်လင့်ထားတဲ့ မူသုံး မဟုတ်တော့လို့ မရေးပေးပါဘူး။ ပြန်ဖတ်လိုက်မှ ကိုးယောက်လို့ တွေ့ပြီး အဲဒီပေါ် တစ်တိုးတော့ ဆယ်ယောက် ပြည့်သွားတာပေါ့။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      နှစ်ယောက်လုံး စဖတ်တုန်းက မူတူတယ်။ တစ်ယောက်ပြင်နေတာကို နောက်တစ်ယောက် မမြင်ရသေးဘူးနော်။
+      [[mark:board-1]] ဒုတိယလူက သူ့မူကို အကုန်ပြန်တင်လိုက်ရင် ပထမလူ ရေးထားတာ ပါမလာတော့ဘူး။ ဒါကို lost update လို့ ခေါ်ပါတယ်။
+      [[mark:board-2]] အခု သိမ်းထားတဲ့စာနဲ့ ကိုယ်စဖတ်ခဲ့တဲ့စာ တူနေသေးမှ ပြင်ပေးပါလို့ ခိုင်းကြည့်မယ်။ အဲဒီလို စစ်တာနဲ့ ရေးတာကို တွဲလုပ်ပေးဖို့ လိုပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 242-246
+      - title: Martin Kleppmann · First edition (2017) · Chapter 7 · pp. 242–246
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: အဖွင့်မှာ မူနံပါတ်ကို မစစ်ခဲ့တော့ နှစ်ယောက်လုံး ကိုးလို့ပဲ ရေးမိမယ်။ အဖြေ က ပါနော်။ ပထမလူ တစ်တိုးထားတာ အခုလို ပျောက်သွားတာကို lost update လို့ ခေါ်ပါတယ်။ [[mark:notes]] Compare and set သုံးရင် နောက်ဆုံးမူနဲ့ စစ်ဖို့ လိုပါတယ်။ ရိုးရိုးအတိုးဆို database ထဲမှာပဲ ပေါင်းခိုင်းလို့ရတယ်။ ပိုရှုပ်ရင် စဖတ်ကတည်းက ရေးဖို့ lock ယူနိုင်သလို တချို့စနစ်တွေက ပြိုင်ရေးတာတွေ့ရင် အလိုအလျောက် ပယ်ပေးပါတယ်။ စက်အများမှာ သီးခြားတိုးတာဆိုရင်တော့ နာရီကြည့်ပြီး တစ်ခုရွေးမယ့်အစား တစ်ခုစီကို တစ်ကြိမ်စီ ပေါင်းပေးနိုင်ဖို့ လိုပါတယ်။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: code
+    chapter: စာအုပ်ထဲက နမူနာကို Python နဲ့ စစ်မယ်
+    narration: |-
+      စာအုပ်မှာ client နှစ်ယောက် တူညီတဲ့ counter ကို read၊ increment၊ write လုပ်တဲ့ race ကို ဆွဲပြထားတယ်။ ဒီ code က စက်နှစ်လုံး ခေါ်တာမဟုတ်ဘဲ ဖတ်ရေးတဲ့အစဉ်ကို တန်းစီပြတာပါ။
+      [[mark:select-book]] ဒုတိယ client က ရှေ့မှာ ဖတ်ခဲ့တဲ့ အဟောင်းကို သုံးပြီး ရေးတာကြောင့် ပထမ client ရဲ့ အပြောင်းအလဲကို အပေါ်ကနေ ဖုံးသွားနိုင်ပါတယ်။
+      [[mark:run-book]] အခု Run ပြီး အဖြေကို တိုက်ကြည့်ရအောင်။
+      [[mark:read-output]] နှစ်ခါ တိုးပေမဲ့ အဖြေမှာ တစ်ခါပဲ တိုးသွားတာ မြင်ရပါတယ်။ တိုးတဲ့အလုပ်ကို တစ်ခုတည်းအဖြစ် database ထဲမှာ လုပ်စေတာနဲ့ ဒီလို လွတ်သွားတဲ့ update ကို ရှောင်လို့ရပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 242-246
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: Python မှာ နှစ်ယောက်စလုံး ရှစ်လို့ မှတ်ထားပြီး A က ကိုးလို့ အရင်ရေးသွားပါပြီ။ [[mark:select]] ဒီ refresh က False ဖြစ်နေရင် B က အရင် မှတ်ထားတာကိုပဲ သုံးမယ်နော်။ [[mark:run]] အခု အဖွဲ့ဝင်စာရင်း ဘယ်လောက်ပြမလဲ Run ကြည့်ကြမယ်။ [[mark:baseline]] ကိုးယောက်ပဲ ရှိပါတယ်။ နောက်လူက ရှစ်ပေါ်မှာပဲ တစ်ပေါင်းလိုက်တာကိုး။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 242-246
+      - title: DDIA (2017) · Chapter 7 · Lost updates · p. 242
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
+      - id: open-book-code
         type: workspace.openFile
         at:
           scene: start
         path: main.py
-      - id: value
+      - id: select-book-code
         type: editor.select
         at:
-          mark: select
+          mark: select-book
         target:
           file: main.py
-          text: "False"
-      - id: run
+          text: counter = read_b + 1
+      - id: run-book
         type: runtime.run
         at:
-          mark: run
-      - id: check-run-0
+          mark: run-book
+      - id: expect-book-output-0
         type: expect.output
         at:
-          afterAction: run
-        contains: members 9
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: members 9
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: ဒါဆို B ရေးမယ့် အလှည့်ရောက်ရင် တစ်ခါလောက် ပြန်ဖတ်ခိုင်းကြည့်မယ်။ [[mark:change]] refresh ဆိုတဲ့ နေရာကိုပဲ ကိုင်ပါမယ်။ [[mark:insert]] True လို့ ထည့်ပေးလိုက်တော့ လက်ရှိကိန်းနဲ့ မတူရင် B က အသစ်ကို ပြန်ယူတော့မယ်နော်။ [[mark:rerun]] အခု ပြန်တွက်ရင် ဘယ်နှယောက် ထွက်မလဲ။ [[mark:compare]] ကိုးကနေ ဆယ် ဖြစ်လာပြီ။ ဒီနမူနာမှာ ပြန်ဖတ်ပြီး ရေးတဲ့ကြား ဘယ်သူမှ ထပ်မဝင်လို့ပါ။ လက်တွေ့မှာ ရေးချိန်ကျမှ မူတူမတူ တစ်ခါတည်း စစ်ပေးရပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 242-246
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: "False"
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "count = 8
-
-            a = b = count
-
-            count = a + 1
-
-            refresh = "
-        text: "True  # "
-        cadence: fast-explainer
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
+          afterAction: run-book
+        contains: "43"
+      - id: expect-book-output-1
         type: expect.output
         at:
-          afterAction: rerun
-        contains: members 10
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: members 10
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: လူနှစ်ယောက် wiki စာမျက်နှာကို ပြင်နေတယ်လို့ ပြန်စဉ်းစားကြည့်ရအောင်။ [[mark:pause]] ကိုယ်က နောက်ဆုံးမူကို ပြန်ဖတ်ပြီး ကိုယ်ရေးထားတဲ့စာ တစ်ခုလုံးနဲ့ အစားထိုးလို့ ရပြီလား။ [[mark:solution]] ပြန်ဖတ်ရုံနဲ့တော့ မရသေးဘူးနော်။ တစ်ဖက်က ပြင်ထားတာ ပျောက်မသွားအောင် မူလစာနဲ့ နှစ်ယောက်ရဲ့ ပြင်ချက်တွေကို ယှဉ်ပြီး ပေါင်းပေးရမှာပါ။
+          afterAction: run-book
+        contains: "44"
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      Wiki စာမျက်နှာကို အဲဒီလို ပြင်ခိုင်းလိုက်တာ တစ်ကြောင်းမှ မပြင်ဖြစ်ဘူးဆိုရင် ဘာလုပ်သင့်လဲ။
+      [[mark:answer]] တခြားသူ ပြင်ထားတာ ရှိနိုင်လို့ လက်ရှိမူကို ပြန်ဖတ်ပြီး ကိုယ့်ပြင်ချက်နဲ့ ညှိရပါမယ်။ မူဟောင်းကိုပဲ ထပ်တင်ရင် အရင်ပြဿနာ ပြန်ဖြစ်မှာပေါ့။
+
+      တန်ဖိုးတစ်ခု ဖတ်ပြီးမှ ပြန်ရေးရင် ကြားထဲက ပြင်ချက် မပျောက်ဖို့ စစ်ပေးပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 242-246
+      - title: Martin Kleppmann · First edition (2017) · Chapter 7 · pp. 242–246
         url: https://dataintensive.net/
     actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: ရေးတဲ့အလှည့်ကို တန်းစီပေးရုံနဲ့ ခုနက အဖွဲ့ဝင် တစ်ယောက်စာ ပြန်မရပါဘူး။ ကိုယ်တွက်ခဲ့တဲ့ မူဟာ အခုထိ မှန်နေသေးရဲ့လားဆိုတာပါ ရေးခါနီးမှာ စစ်ပေးရတာပါနော်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 242-246
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

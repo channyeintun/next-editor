@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-028-warehouse
-  title: DDIA 028 · နှစ်ချုပ်လုပ်ရင်း ငွေရှင်းကောင်တာ နှေးသွားတယ်
+  title: DDIA 028 · အရောင်းသွင်းတာနဲ့ နှစ်ချုပ်တွက်တာ အတူလုပ်သင့်လား
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,243 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        orders = [200, 300, 100]
-        copied = 2
-        print("report", sum(orders[:copied]), "live", sum(orders))
+        # Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 90–93
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: နှစ်ချုပ်လုပ်ရင်း ငွေရှင်းကောင်တာ နှေးသွားတယ်
+    - id: focus
+      name: အရောင်းသွင်းတာနဲ့ နှစ်ချုပ်တွက်တာ အတူလုပ်သင့်လား
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 03　·　028</span><b>OLTP, OLAP and ETL</b></header><article data-fit>နှစ်ချုပ်လုပ်ရင်း ငွေရှင်းကောင်တာ နှေးသွားတယ်</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="24" y="138" width="164" height="76" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:0.45s" text-anchor="middle" x="106" y="184" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">SALES</text><rect class="node" x="315" y="84" width="174" height="71" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.66s" d="M192 174H248V119H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.46s" text-anchor="middle" x="402" y="128" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">OLTP</text><rect class="node" x="315" y="189" width="174" height="71" rx="12" style="--at:0.36s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.02s" d="M192 174H248V224H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.82s" text-anchor="middle" x="402" y="233" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">OLAP</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 90-93</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>3  /  028</strong></header>
+         <section><h1>အရောင်းသွင်းတာနဲ့ နှစ်ချုပ်တွက်တာ အတူလုပ်သင့်လား</h1><div class="topics"><article style="--delay:0s"><b>OLTP requests</b></article><article style="--delay:0.21s"><b>OLAP scans</b></article><article style="--delay:0.42s"><b>ETL and warehouse</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 90–93</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 03　·　028</span><b>OLTP, OLAP and ETL</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">တစ်နှစ်စာ အရောင်းအားလုံး ပေါင်းချိန်မှာ အမှာတစ်ခုချင်း နှေးသွားတယ်။ မနေ့ညအထိ စာရင်းနဲ့ အစီရင်ခံလို့ရရင် ဘယ်မှာတွက်မလဲ။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">သီးခြားခွဲယူထားတဲ့ စာရင်းမှာ</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">ငွေရှင်းစက်ပေါ်မှာပဲ</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 90-93</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 03　·　028</span><b>OLTP, OLAP and ETL</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">လက်ရှိ ပစ္စည်းတစ်ခုကို ရောင်းလို့ရမရ ညစဉ်စာရင်းမှာ စစ်မလား။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 90-93</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 03　·　028</span><b>OLTP, OLAP and ETL</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">အစီရင်ခံစာကို ဘယ်အချိန်ထိ ယုံရမလဲ ရေးထားပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">OLTP</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">One order</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">ETL</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">Nightly copy</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">OLAP</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Yearly sum</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 90-93</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>OLTP, OLAP and ETL</strong></header>
+         <section><h1>Query နှစ်ခုစလုံး SQL ဆိုတာနဲ့ data access ပုံစံလည်း တူမယ်လို့ ယူဆလို့ရသလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 90–93</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: OLTP
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: OLTP requests
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: One order
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: OLAP scans
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: ETL
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: ETL and warehouse
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Nightly copy
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: OLAP
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Yearly sum
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -262,69 +123,36 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          report 500 live 600
-      rerun:
-        status: success
-        output: |
-          report 600 live 600
+    results: {}
 scenes:
-  - id: predict
-    chapter: နှစ်ချုပ်လုပ်ရင်း ငွေရှင်းကောင်တာ နှေးသွားတယ်
-    narration: |-
-      စာရင်းကိုင်က တစ်နှစ်စာ အရောင်းတွေ စုပေါင်းနေချိန်မှာ ဆိုင်ရှေ့က အမှာ တစ်ခုတင်ဖို့တောင် အကြာကြီး စောင့်ရတော့တယ်။ ဘယ်သူ့အလုပ်ကို အရင်ရပ်ခိုင်းမလဲဆိုတာထက် ဒီအလုပ်နှစ်ခု ဘာကြောင့် တစ်ယောက်ကိုတစ်ယောက် စောင့်နေရလဲ အရင်ကြည့်ကြမယ်။
-      [[mark:choice]] မနေ့ညအထိ စာရင်းနဲ့ အစီရင်ခံလို့ရရင် ဘယ်မှာတွက်မလဲ။
-      [[mark:think]] ဘယ်တစ်ခု ဖြစ်နိုင်မလဲဆိုတာ အရင်ဆုံး ကိုယ့်ဘာသာ တွေးထားကြည့်ပါ။
-      [[mark:clue]] အမြန်ဆုံးတစ်တန်း ရှာတာနဲ့ အတန်းအားလုံး ဖတ်တာ ဘာတွေ လုသုံးနေလဲ။
+  - id: focus
+    chapter: အရောင်းသွင်းတာနဲ့ နှစ်ချုပ်တွက်တာ အတူလုပ်သင့်လား
+    narration: Table ၃-၁ မှာ record နည်းနည်း ဖတ်ရေးတဲ့ OLTP နဲ့ history အများကြီးကို စုတွက်တဲ့ OLAP ကို ယှဉ်ထားတယ်။ အလုပ်နှစ်မျိုးက ဘယ်လို ကွာလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 90-93
+      - title: Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 90–93
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 90 · Transaction Processing or Analytics?
-    narration: |-
-      ဆိုင်မှာ အခု အရောင်းတစ်ခုကို သိမ်းပေးဖို့ တောင်းတာနဲ့ မနှစ်က ရောင်းရငွေ အားလုံးကို စုတွက်ဖို့ တောင်းတာ၊ နှစ်ခုလုံးက အရောင်းဇယားကို သုံးပါတယ်။ ပထမအလုပ်မှာ မှတ်တမ်းနည်းနည်း ရေးရတယ်၊ ဒုတိယအလုပ်မှာ အဟောင်းတွေအများကြီး ပြန်ဖတ်ရတယ်။ ဇယားတူပေမဲ့ ဝန်ပုံစံချင်း ဘယ်လောက် ကွာသွားလဲ တွေ့ပြီ။
+    narration: ဒီစာမျက်နှာက transaction ဆိုတာ စီးပွားရေးမှာ အရောင်းလုပ်တာ၊ supplier ဆီ အမှာစာပို့တာ၊ လစာပေးတာလို အလုပ်တွေအတွက် မူလသုံးခဲ့ကြောင်း ရှင်းပြပါတယ်။ Analytics ဘက်မှာတော့ မှတ်တမ်းအများကြီးကို ပြန်ဖတ်ပြီး စုစုပေါင်း၊ ပျမ်းမျှလို တန်ဖိုးတွေ ထုတ်ယူရတာပါ။
     sources:
       - title: DDIA · 2017 · Ch. 3 · p. 90 · Transaction Processing or Analytics?
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -337,8 +165,7 @@ scenes:
         y: 0.064
   - id: read-2
     chapter: p. 91 · Table 3-1
-    narration: |-
-      အခု Table ၃-၁ မှာ OLTP နဲ့ OLAP ကို ဘေးချင်း တိုက်ထားပါတယ်။ ဘယ်ဘက်လို live အရောင်းစာရင်းမှာ request တစ်ခုကို မှတ်တမ်း နည်းနည်းစီ ထိတယ်။ Analytics အလုပ်ကတော့ history ကို အရေးပြုပြီး ဖတ်ရတာ များပါတယ်။ Report ကြီးတစ်ခု စတွက်နေတဲ့အချိန် အမှာအသစ်တွေ ကျန်တဲ့နေရာ မရဘဲ စောင့်နေရင် နှစ်ခု သီးခြားလုပ်ဖို့ စဉ်းစားနိုင်ပါပြီ။
+    narration: အခု Table ၃-၁ မှာ OLTP နဲ့ OLAP ကို ဘေးချင်း တိုက်ထားပါတယ်။ ဘယ်ဘက်လို live အရောင်းစာရင်းမှာ request တစ်ခုကို မှတ်တမ်း နည်းနည်းစီ ထိတယ်။ Analytics အလုပ်ကတော့ history ကို အရေးပြုပြီး ဖတ်ရတာ များပါတယ်။ Report ကြီးတစ်ခု စတွက်နေတဲ့အချိန် အမှာအသစ်တွေ ကျန်တဲ့နေရာ မရဘဲ စောင့်နေရင် နှစ်ခု သီးခြားလုပ်ဖို့ စဉ်းစားနိုင်ပါပြီ။
     sources:
       - title: DDIA · 2017 · Ch. 3 · p. 91 · Table 3-1
         url: https://dataintensive.net/
@@ -352,8 +179,7 @@ scenes:
         y: 0.037
   - id: read-3
     chapter: p. 92 · Figure 3-8
-    narration: |-
-      ဒီပုံရဲ့ ဘယ်ဘက်မှာ အရောင်းစနစ် တစ်ခုထက်မက ရှိနေပါတယ်။ Extract လုပ်တဲ့အဆင့်က သူတို့ဆီက data ယူပြီး transform အဆင့်မှာ ငွေကြေးယူနစ်လို မကိုက်တာတွေ အရင်ညှိမယ်။ ပြီးမှ warehouse တစ်ခုတည်းထဲ load လုပ်လို့ သီးခြားစနစ်တွေရဲ့ အရောင်းတွေကို တစ်ခါတည်း စုမေးလို့ရသွားပါတယ်။
+    narration: ဒီပုံရဲ့ ဘယ်ဘက်မှာ အရောင်းစနစ် တစ်ခုထက်မက ရှိနေပါတယ်။ Extract လုပ်တဲ့အဆင့်က သူတို့ဆီက data ယူပြီး transform အဆင့်မှာ ငွေကြေးယူနစ်လို မကိုက်တာတွေ အရင်ညှိမယ်။ ပြီးမှ warehouse တစ်ခုတည်းထဲ load လုပ်လို့ သီးခြားစနစ်တွေရဲ့ အရောင်းတွေကို တစ်ခါတည်း စုမေးလို့ရသွားပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 3 · p. 92 · Figure 3-8
         url: https://dataintensive.net/
@@ -367,8 +193,7 @@ scenes:
         y: 0.408
   - id: read-4
     chapter: p. 93 · SQL
-    narration: |-
-      နှစ်ဖက်လုံးမှာ SQL သုံးထားတာက အပြင်ဘက် interface တူတာပါ။ အတွင်းမှာတော့ တစ်ကြောင်းချင်း ရေးဖို့ ပြင်ထားတဲ့နည်းနဲ့ အတန်းသန်းချီထဲက column နည်းနည်းကို စုပေါင်းဖတ်ဖို့ ပြင်ထားတဲ့နည်း ကွဲနိုင်ပါတယ်။ အခု ဆိုင်ဖွင့်ထားတုန်းက live ရောင်းရငွေနဲ့ warehouse က ဖြေတဲ့ကိန်းကို တိုက်ကြည့်မယ်။
+    narration: နှစ်ဖက်လုံးမှာ SQL သုံးထားတာက အပြင်ဘက် interface တူတာပါ။ အတွင်းမှာတော့ တစ်ကြောင်းချင်း ရေးဖို့ ပြင်ထားတဲ့နည်းနဲ့ အတန်းသန်းချီထဲက column နည်းနည်းကို စုပေါင်းဖတ်ဖို့ ပြင်ထားတဲ့နည်း ကွဲနိုင်ပါတယ်။ အခု ဆိုင်ဖွင့်ထားတုန်းက live ရောင်းရငွေနဲ့ warehouse က ဖြေတဲ့ကိန်းကို တိုက်ကြည့်မယ်။
     sources:
       - title: DDIA · 2017 · Ch. 3 · p. 93 · SQL
         url: https://dataintensive.net/
@@ -380,196 +205,75 @@ scenes:
         page: 4
         zoom: 1.72
         y: 0
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
     narration: |-
-      Whiteboard ပေါ်မှာ အစက မေးခွန်းကို ပြန်ဆွဲကြည့်ကြမယ်။ ကောင်တာက အမှာတစ်ခုချင်း နံပါတ်နဲ့ရှာပြီး အနည်းငယ် ပြင်တယ်။ အလုပ်သေးသေး အကြိမ်များများကို အချိန်တိုအတွင်း ဖြေရမယ်။
-      [[mark:next]] ဆိုင်တိုင်းက အချက် ထုတ်ယူ၊ ငွေကြေးယူနစ်နဲ့ ရက်ပုံစံ ညှိ၊ ခွဲခြမ်းလေ့လာမယ့် သိုလှောင်ရုံထဲ တင်မယ်။ အဲဒီလို လုပ်တာကို ဒီသုံးဆင့်ကို ETL လို့ ခေါ်ပါတယ်။
-      [[mark:last]] သိုလှောင်ရုံမှာ မေးခွန်းနည်းပေမဲ့ တစ်ခုကို အတန်းအများကြီး ဖတ်ပေါင်းရတယ်။ တစ်ချိန်တည်းမှာ ဘယ်လောက် ဖတ်နိုင်သလဲ အရေးကြီးလာတယ်။
+      ငွေပေးချေမှုနဲ့ အမှာတင်တာလို transaction တစ်ခုက သက်ဆိုင်တဲ့ record အနည်းငယ်ကို ဖတ်ပြီး ပြင်ပါတယ်။
+      [[mark:board-1]] Analytics က အတန်း အများကြီးဖတ်ပြီး စုပေါင်းတန်ဖိုး ထုတ်ပါတယ်။ Query ကြီးတွေက live transaction နဲ့ စက်အင်အား အတူသုံးရင် ရေးတဲ့ဘက်ကို နှောင့်နှေးစေနိုင်ပါတယ်။
+      [[mark:board-2]] ပုံ ၃-၈ မှာ သီးခြား OLTP စနစ်တွေက data ကို ထုတ်၊ ပုံစံညှိပြီး စုစည်းထားတဲ့ warehouse ထဲ ထည့်ပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 90-93
+      - title: Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 90–93
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
     narration: |-
-      ဒီအဆင့်တွေကို ပြန်ဆက်ကြည့်လိုက်တော့ က ကို ရွေးရတဲ့ အကြောင်း ပေါ်လာတယ်။ နှစ်ဖက်လုံး disk နဲ့ memoryကို လုသုံးနေလို့ ငွေရှင်းတာ နှေးနိုင်တယ်။ နေ့စဉ်အရောင်း မထိခိုက်အောင် ခွဲယူထားတဲ့ စာရင်းပေါ်မှာ တွက်မယ်။
-      [[mark:notes]] နှစ်ဘက်လုံး ဇယားနဲ့ SQL သုံးနေရင်တောင် နောက်ကသိမ်းပုံ အတူတူဖြစ်ဖို့ မလိုဘူး။ သိုလှောင်ရုံထဲ ပေါင်းထည့်တဲ့အခါ ဘယ်အချိန်ထိ ပြည့်စုံပြီလဲ ဖော်ပြရမယ်။ ဆိုင်တစ်ဆိုင်က ဖိုင်နောက်ကျရင် စုစုပေါင်းနည်းသွားမယ်။ သီးခြားထားရတဲ့ စရိတ်နဲ့ အချက်ဟောင်းနေတဲ့ ကြာချိန်ကို အရောင်းစက် သက်သာတာနဲ့ ချိန်ပါ။
+      Query နှစ်ခုစလုံး SQL ဆိုတာနဲ့ data access ပုံစံလည်း တူမယ်လို့ ယူဆလို့ရသလား။
+      [[mark:answer]] SQL interface တူပေမဲ့ transaction က record အနည်းငယ်ကို ထိပြီး analytics က ဖိုင်အများကြီး ဖတ်တတ်ပါတယ်။ အတွင်းက storage design ကွာနိုင်တယ်။
+
+      OLTP နဲ့ OLAP ကို query တစ်ခါမှာ data ဘယ်လောက်နဲ့ ဘာလုပ်သလဲဆိုတာနဲ့ ခွဲပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 90-93
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: |-
-      ဒီအချက်ကို Python နဲ့ တစ်ခါ စမ်းကြည့်ရအောင်။ ကူးပြီးတဲ့နေရာအထိပဲ ဖတ်ပြီး အစီရင်ခံစာထုတ်တယ်။ နှိုင်းယှဉ်ဖို့ မူလစာရင်းကလည်း အားလုံးပေါင်းပြမယ်။ ကူးနေစဉ် အဟောင်းတွေ မပြင်ဘူးလို့ ယူထားပါတယ်။
-      [[mark:select]] ဒီ report က live sales အားလုံးကို တိုက်ရိုက်မဖတ်ဘူး။ ကူးပြီးသား ပထမနှစ်ကြောင်းနဲ့ live သုံးကြောင်းကို သီးခြား စုပြရင် ဘယ်မှာ နောက်ကျနေမလဲ။
-      [[mark:run]] ကဲ၊ အခု Run ကြည့်မယ်။
-      [[mark:baseline]] Report က ငါးရာ၊ live စာရင်းက ခြောက်ရာပါ။ မူရင်းမှာ ရေးပြီးသား တစ်ကြောင်း warehouse ဘက်ထိ မရောက်သေးတာကို ကိန်းနှစ်ခုကြားမှာ မြင်ရတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 90-93
+      - title: Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 90–93
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: copied = 2
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: report 500 live 600
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: report 500 live 600
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: |-
-      အခု ကူးထားတဲ့ row အရေအတွက်ကို သုံး ပြောင်းကြည့်မယ်။
-      [[mark:change]] ဒီမှာ ခဏရပ်ပြီး ကိုယ်တိုင် ပြင်လို့ရပါတယ်။
-      [[mark:insert]] ဒီအပြောင်းအလဲ တစ်ခုတည်းနဲ့ အဖြေ ဘယ်လိုရွှေ့မလဲ။
-      [[mark:rerun]] အခု ပြန် Run ကြည့်မယ်။
-      [[mark:compare]] ခုနက ရောက်မလာသေးတဲ့ အရောင်း ပါလာတော့ report က ခြောက်ရာထိ လိုက်မီသွားပြီ။ ETL လည်ပြီးတဲ့ နောက်ဆုံးအချိန်ကို report နဲ့အတူ သိနိုင်ရင် ဒီကွာဟချက်ကို နားလည်လွယ်ပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 90-93
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: copied = 2
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "orders = [200, 300, 100]\n"
-        text: "copied = 3  # "
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: report 600 live 600
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: report 600 live 600
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: |-
-      လက်ရှိ ပစ္စည်းတစ်ခုကို ရောင်းလို့ရမရ ညစဉ်စာရင်းမှာ စစ်မလား။
-      [[mark:pause]] ဒီတစ်ခါ ဘယ်နေရာကို အရင်စစ်မလဲဆိုတာ တွေးကြည့်ပါ။
-      [[mark:solution]] အခုဝယ်သွားတဲ့ အမှာ မပါနိုင်လို့ မစစ်သင့်ဘူး။ လက်ရှိလက်ကျန်ကို အတည်ပြုပေးတဲ့ စနစ်မှာ စစ်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 90-93
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: |-
-      Report နဲ့ live စာရင်း မတူရင် အရင်ဆုံး ETL က ဘယ်အချိန်ထိ ကူးပြီးသားလဲ ကြည့်ရပါတယ်။ Warehouse ကို သီးသန့် ထားလို့ query ကြီးတွေ လုပ်လို့ရလာသလို အဲဒီ query တွေက ဘယ်အချိန်ထိ မှန်မယ်လို့ သုံးသူကို ပြောထားမလဲဆိုတဲ့ အလုပ်ပါ လိုက်လာပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 90-93
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-139-consent
-  title: DDIA 139 · ခရီးသတိပေးဖို့ ပေးထားတဲ့ ဖုန်းနံပါတ်
+  title: DDIA 139 · ကိုယ်တိုင် တင်ထားရင် privacy မလိုတော့ဘူးလား။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,244 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        preferences = {"trip": True, "ads": False}
-        jobs = ["trip", "ads", "survey"]
-        for purpose in jobs:
-            print(purpose, preferences.get(purpose, False))
+        # Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 536–540
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: ခရီးသတိပေးဖို့ ပေးထားတဲ့ ဖုန်းနံပါတ်
+    - id: focus
+      name: ကိုယ်တိုင် တင်ထားရင် privacy မလိုတော့ဘူးလား။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 12　·　139</span><b>Privacy and consent</b></header><article data-fit>ခရီးသတိပေးဖို့ ပေးထားတဲ့ ဖုန်းနံပါတ်</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="24" y="138" width="164" height="76" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:0.45s" text-anchor="middle" x="106" y="184" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">CONSENT</text><rect class="node" x="315" y="34" width="174" height="71" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.66s" d="M192 174H248V69H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.46s" text-anchor="middle" x="402" y="78" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">TRIP</text><rect class="node" x="315" y="139" width="174" height="71" rx="12" style="--at:0.36s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.02s" d="M192 174H248V174H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.82s" text-anchor="middle" x="402" y="183" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">ADS</text><rect class="node" x="315" y="244" width="174" height="71" rx="12" style="--at:0.54s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.38s" d="M192 174H248V279H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.18s" text-anchor="middle" x="402" y="288" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">SURVEY</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 536-540</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>12  /  139</strong></header>
+         <section><h1>ကိုယ်တိုင် တင်ထားရင် privacy မလိုတော့ဘူးလား။</h1><div class="topics"><article style="--delay:0s"><b>Choice</b></article><article style="--delay:0.21s"><b>Tracking</b></article><article style="--delay:0.42s"><b>Targeted ads</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 536–540</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 12　·　139</span><b>Privacy and consent</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ထွက်ချိန်ပြောင်းရင် အကြောင်းကြားဖို့ ခရီးသည်က ဖုန်းနံပါတ်ပေးတယ်။ အဲဒီနံပါတ်ကို ကြော်ငြာပို့စာရင်းထဲ အလိုလို ထည့်သင့်သလား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">ကြော်ငြာအတွက် သီးခြားရွေးခွင့်ပေးမယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">နံပါတ်ပေးပြီးသားမို့ ထည့်မယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 536-540</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 12　·　139</span><b>Privacy and consent</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">ကြော်ငြာခွင့် ပြန်ပိတ်ပြီးသားပေမယ့် မနေ့က ထုတ်ထားတဲ့ ပို့မယ့်စာရင်းမှာ ပါနေတယ်။ ဘယ်မှာ ထပ်စစ်မလဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 536-540</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 12　·　139</span><b>Privacy and consent</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">အချက်တစ်ခုပေးထားတာနဲ့ ရည်ရွယ်ချက်တိုင်းအတွက် အသုံးပြုခွင့် ရမသွားပါဘူး။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Trip notice</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Allowed</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Ads</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Ask first</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="23" font-weight="700" fill="#a3c8ee">Travel trail</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Limit use</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 536-540</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Privacy and consent</strong></header>
+         <section><h1>ကြော်ငြာရှင်က ကိုယ့်နာမည် မသိဘူးဆိုတာနဲ့ ကိုယ့်အချက်ကို ဘယ်လိုသုံးမလဲ ကိုယ်ဆုံးဖြတ်နိုင်ပြီလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 536–540</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Trip notice
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Choice
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Allowed
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Tracking
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Ads
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Targeted ads
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Ask first
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Travel trail
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Limit use
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -263,60 +123,28 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          trip True
-          ads False
-          survey False
-      rerun:
-        status: success
-        output: |
-          trip True
-          ads True
-          survey False
+    results: {}
 scenes:
-  - id: predict
-    chapter: ခရီးသတိပေးဖို့ ပေးထားတဲ့ ဖုန်းနံပါတ်
-    narration: ကားထွက်ချိန် ပြောင်းရင် အကြောင်းကြားပေးပါဆိုပြီး ခရီးသည်က သူ့ဖုန်းနံပါတ် ပေးလိုက်ပါတယ်။ [[mark:choice]] ဒါဆို အဲဒီနံပါတ်ကို ကြော်ငြာပို့စာရင်းထဲ အလိုလို ထည့်သင့်သလား။ [[mark:think]] ဖုန်းနံပါတ်ကတော့ တစ်ခုတည်းပါပဲ။ [[mark:clue]] ကားနောက်ကျကြောင်း သိချင်တာနဲ့ ဆိုင်ကြော်ငြာ လိုချင်တာ တူတဲ့ ရည်ရွယ်ချက်လားဆိုတာ စဉ်းစားကြည့်စေချင်ပါတယ်။
+  - id: focus
+    chapter: ကိုယ်တိုင် တင်ထားရင် privacy မလိုတော့ဘူးလား။
+    narration: လူမှုကွန်ရက်ပေါ်မှာ တချို့လူတွေ ကိုယ်ရေးကိုယ်တာ ကိစ္စတွေပါ တင်ကြပါတယ်။ ဒါကိုကြည့်ပြီး သူတို့အတွက် privacy က အရေးမကြီးတော့ဘူးလို့ ကောက်ချက်ချလို့ ရပါ့မလား။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 536-540
+      - title: Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 536–540
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 536 · Privacy and Tracking
     narration: အောက်ဆုံးခေါင်းစဉ်မှာ ဒေတာကောက်သူနဲ့ ဒေတာပေးသူတို့ရဲ့ ဆက်ဆံရေးကို မေးထားပါတယ်။ ကိုယ်သိမ်းခိုင်းထားတဲ့ ဖိုင်ကို သိမ်းပေးတာနဲ့ ကိုယ်ဘယ်အချိန် ဖွင့်ကြည့်သလဲဆိုတာကို သူတို့ဘက်က အသုံးချဖို့ မှတ်ထားတာ၊ ရည်ရွယ်ချက်ချင်း မတူဘူးလေ။
@@ -324,7 +152,7 @@ scenes:
       - title: DDIA · 2017 · Ch. 12 · p. 536 · Privacy and Tracking
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -391,198 +219,75 @@ scenes:
         page: 5
         zoom: 1.72
         y: 0
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: ကဲ၊ အခု ခရီးသည်ဘက်ကို ပြန်သွားရအောင်။ သတ်မှတ်ထားတဲ့ ခရီးစဉ် နောက်ကျတာကို အသိပေးဖို့ လိုအပ်တဲ့အချက်ပဲ သုံးပြီး နံပါတ်ကို မလိုအပ်တဲ့ အဖွဲ့တွေဆီ မဖြန့်ဘဲ ထားပါမယ်။ [[mark:next]] ကြော်ငြာကိုတော့ သီးသန့်ရွေးယူမှ ပို့ပါမယ်။ မယူလည်း မူလခရီးစဉ် ဝန်ဆောင်မှု ရနေဖို့နဲ့ နောက်မှ ပြန်ပိတ်နိုင်ဖို့ လိုပါတယ်။ [[mark:last]] နောက်ပြီး သွားတဲ့နေရာနဲ့ အကြိမ်ရေ ပေါင်းလိုက်ရင် ခရီးသည် မပြောခဲ့တဲ့ ကိုယ်ရေးအချက်တောင် ခန့်မှန်းမိနိုင်လို့ မူရင်းရည်ရွယ်ချက်နဲ့ မဆိုင်ရင် မဆက်သုံးပါနဲ့နော်။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      ဘယ်အချက်ကို ဘယ်သူ့ကို ပြမလဲဆိုတာ ကိုယ်တိုင် ရွေးခွင့်ရှိတာကို စာရေးသူက အဓိကထားပါတယ်။ တချို့အချက်တွေကို လူသိရှင်ကြား ပြောဖို့လည်း ရွေးနိုင်တာပေါ့။
+      [[mark:board-1]] ဝန်ဆောင်မှု သုံးရင်း ဘာတွေ လုပ်သွားသလဲ လိုက်မှတ်တဲ့အခါ အဲဒီမှတ်တမ်းကို ဘယ်လို သုံးမလဲ ဆုံးဖြတ်တဲ့သူက ကုမ္ပဏီ ဖြစ်လာပါတယ်။
+      [[mark:board-2]] စာအုပ်ထဲက ဥပမာမှာ ရောဂါတစ်မျိုး ရှိတဲ့သူတွေဆီပဲ ကြော်ငြာပို့ချင်တယ်ဆိုရင် နာမည်တွေ ထုတ်မပြဘဲနဲ့လည်း ပို့ပေးနိုင်ပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 536-540
+      - title: Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 536–540
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: ပထမအဖြေအတိုင်း ကြော်ငြာအတွက် သီးခြား ရွေးချယ်ခွင့် ပေးရတာက ခရီးသည်က ကားနောက်ကျရင် သိချင်လို့သာ နံပါတ်ပေးခဲ့တာမို့ပါ။ ကိုယ်ရေးအချက်အလက်ကို ဘယ်သူက ဘာအတွက် ဘယ်လိုသုံးမလဲဆိုတဲ့ ဆုံးဖြတ်ခွင့်နဲ့ privacy ကို တွဲစဉ်းစားကြည့်စေချင်ပါတယ်။ [[mark:notes]] စနစ်ကောင်းအောင် တိုင်းတာတာနဲ့ လူတစ်ယောက်ရဲ့ လှုပ်ရှားမှုတိုင်းကို စောင့်ကြည့်တာ ခွဲကြည့်ရအောင်။ အသုံးမပြုချင်ရင် အစားထိုးလမ်းမရှိတဲ့ ဝန်ဆောင်မှုမှာ စည်းကမ်းရှည်ကြီးတစ်ခု သဘောတူခိုင်းရုံနဲ့ လွတ်လပ်စွာ ရွေးချယ်ခွင့် မရနိုင်ဘူးလေ။ အခြားသူက သူ့အစား လက်မှတ်ဝယ်ပေးထားရင် နံပါတ်ပိုင်ရှင်က စည်းကမ်းတောင် မမြင်ရသေးနိုင်သလို အပြင်လူ မမြင်အောင် ပိတ်ထားပေမဲ့ ကုမ္ပဏီအတွင်း အသုံးပြုပုံပါ ဆန်းစစ်ရပါမယ်။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      ကြော်ငြာရှင်က ကိုယ့်နာမည် မသိဘူးဆိုတာနဲ့ ကိုယ့်အချက်ကို ဘယ်လိုသုံးမလဲ ကိုယ်ဆုံးဖြတ်နိုင်ပြီလား။
+      [[mark:answer]] မဆုံးဖြတ်နိုင်သေးပါဘူး။ ကိုယ့်ကို ဘယ်အုပ်စုထဲ ထည့်မလဲ၊ ဘာအတွက် အဲဒီအုပ်စုကို သုံးမလဲဆိုတာ ကုမ္ပဏီကပဲ ရွေးပေးနေတုန်းပါ။
+
+      ကိုယ့်အကြောင်းကို ဘယ်သူသိသလဲဆိုတာအပြင် ဘယ်သူက ဆုံးဖြတ်ခွင့်ရနေသလဲပါ ကြည့်ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 536-540
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အခု Python နမူနာမှာ သုံးချင်တဲ့ ရည်ရွယ်ချက်တစ်ခုစီအတွက် ခရီးသည် ဘာရွေးထားသလဲ ပြန်ရှာမယ်။ မရွေးဖူးတဲ့ ကိစ္စဆိုရင် ခွင့်မရှိသေးဘူးလို့ ယူပါမယ်။ ဒီဇယားက ခရီးသည်တစ်ယောက်ရဲ့ လက်ရှိ ရွေးချယ်မှုကိုပဲ ပြထားပါတယ်။ [[mark:select]] ကြော်ငြာကို False လို့ ရွေးထားပေမဲ့ စစ်တမ်းအတွက်တော့ ဘာမှ ရေးမထားပါဘူး။ [[mark:run]] ကဲ၊ Run နှိပ်လိုက်တော့၊ [[mark:baseline]] ခရီးကိစ္စပဲ True ဖြစ်ပါတယ်။ ကြော်ငြာနဲ့ စစ်တမ်းက အကြောင်းရင်း ကွာပေမဲ့ နှစ်ခုလုံး False နော်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 536-540
+      - title: Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 536–540
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: '"ads": False'
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: trip True
-      - id: check-run-1
-        type: expect.output
-        at:
-          afterAction: run
-        contains: ads False
-      - id: check-run-2
-        type: expect.output
-        at:
-          afterAction: run
-        contains: survey False
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: ads False
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: ဒီတစ်ခါ ခရီးသည်ကိုယ်တိုင် ကြော်ငြာပါ လိုချင်ကြောင်း ရွေးလိုက်ရင် စစ်တမ်းအတွက်ပါ ခွင့်ရသွားမလား။ [[mark:change]] အဖြေမကြည့်ခင် ကိုယ်တိုင်လည်း စမ်းကြည့်ပါဦး။ [[mark:insert]] ကြော်ငြာပို့ဖို့ တစ်ခုတည်းကိုပဲ True လို့ ပြင်လိုက်ပါမယ်။ [[mark:rerun]] ဒီတစ်ခါ Run နှိပ်ကြည့်ပါမယ်။ [[mark:compare]] အရင်က ခရီးကိစ္စတစ်ခုပဲ ဖွင့်ထားပေမဲ့ အခု ကြော်ငြာအတွက်ပါ ခွင့်ရပါပြီ။ စစ်တမ်းအတွက်တော့ ရွေးမထားလို့ False ဖြစ်နေတုန်းပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 536-540
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: '"ads": False'
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "preferences = "
-        text: '{"trip": True, "ads": True}  # '
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: trip True
-      - id: check-rerun-1
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: ads True
-      - id: check-rerun-2
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: survey False
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: ads True
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: ကြော်ငြာခွင့် ပြန်ပိတ်ပြီးသားပေမဲ့ မနေ့က ထုတ်ထားတဲ့ ပို့မယ့်စာရင်းမှာ ပါနေတယ်ဆိုပါစို့။ ဒါဆို ဘယ်မှာ ထပ်စစ်မလဲ။ [[mark:pause]] မနေ့က စာရင်းထုတ်တဲ့အချိန်နဲ့ ဒီနေ့ ပို့မယ့်အချိန် နှစ်ခုကို ယှဉ်ကြည့်ပါ။ [[mark:solution]] ပို့ခါနီး လက်ရှိရွေးချယ်မှုကို ပြန်စစ်ပြီး စာရင်းမိတ္တူတွေပါ ပြင်ပေးရပါမယ်။ ဒါမှ မသိသေးတဲ့ စနစ်ကနေ ထပ်မပို့မိမှာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 536-540
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: ကားနောက်ကျရင် သိချင်လို့ ပေးထားတဲ့ ဖုန်းနံပါတ်ကို တခြားကိစ္စအတွက် သုံးမယ်ဆိုရင်၊ နံပါတ်ပိုင်ရှင်က အဲဒီကိစ္စအတွက်ပါ ခွင့်ပြုထားသလား ကြည့်ရပါမယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 536-540
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-055-key-ranges
-  title: DDIA 055 · ဒီနေ့စာရင်းက တစ်စက်တည်းမှာ စုပြီ
+  title: DDIA 055 · အချိန်နဲ့ ခွဲသိမ်းရင် ဒီနေ့ တိုင်းတာချက်တွေ ဘယ်မှာ စုမလဲ။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,247 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        sales = [(7, "A"), (7, "B"), (7, "C"), (7, "A")]
-        first = 0
-        groups = {}
-        for sale in sales:
-            key = sale[first]
-            groups[key] = groups.get(key, 0) + 1
-        print("writes", sorted(groups.values()))
+        # Martin Kleppmann · First edition (2017) · Chapter 6 · pp. 202–203
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: ဒီနေ့စာရင်းက တစ်စက်တည်းမှာ စုပြီ
+    - id: focus
+      name: အချိန်နဲ့ ခွဲသိမ်းရင် ဒီနေ့ တိုင်းတာချက်တွေ ဘယ်မှာ စုမလဲ။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 06　·　055</span><b>Key ranges</b></header><article data-fit>ဒီနေ့စာရင်းက တစ်စက်တည်းမှာ စုပြီ</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="25" y="138" width="156" height="74" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.20s" text-anchor="middle" x="103" y="184" font-family="Arial" font-size="24" font-weight="700" fill="#ffbb6c">ROUTER</text><rect class="node" x="317" y="35" width="155" height="71" rx="12" style="--at:0.10s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.56s" d="M185 174H248V70H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.42s" text-anchor="middle" x="395" y="79" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">A – G</text><rect class="node" x="317" y="140" width="155" height="71" rx="12" style="--at:0.24s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.91s" d="M185 174H248V175H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.77s" text-anchor="middle" x="395" y="184" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">H – P</text><rect class="node" x="317" y="245" width="155" height="71" rx="12" style="--at:0.38s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.26s" d="M185 174H248V280H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.12s" text-anchor="middle" x="395" y="289" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">Q – Z</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 202-203</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>6  /  055</strong></header>
+         <section><h1>အချိန်နဲ့ ခွဲသိမ်းရင် ဒီနေ့ တိုင်းတာချက်တွေ ဘယ်မှာ စုမလဲ။</h1><div class="topics"><article style="--delay:0s"><b>Encyclopedia volumes</b></article><article style="--delay:0.21s"><b>Timestamp first</b></article><article style="--delay:0.42s"><b>Sensor name first</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 6 · pp. 202–203</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 06　·　055</span><b>Key ranges</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">သုံးဂိတ်လုံးက လက်မှတ်အသစ်တွေကို ရက်အလိုက် တစ်ပိုင်းစီ ခွဲထားတယ်။ ဒီနေ့ ရေးသမျှ တစ်ပိုင်းတည်း စုပြီ။ ဘာကို ရှေ့က ထားရမလဲ။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">ရက်ကိုပဲ အရင်ထား</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">ဂိတ်ကို အရင်ထား</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 202-203</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 06　·　055</span><b>Key ranges</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">ကိုးကနေ ဆယ်၊ ဆယ်ကနေ ဆယ့်တစ်ဆိုတဲ့ အပိုင်းတွေမှာ ဆယ်နာရီတိတိ ဘယ်မှာ ပါမလဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 202-203</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 06　·　055</span><b>Key ranges</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">ဆက်ဖတ်ချင်တာကို စီပါ။ တစ်ပြိုင်တည်းရေးတာ ဘယ်မှာစုမလဲ ပြန်စစ်ပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">day, gate</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">one range</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">gate, time</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">3 ranges</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">all at 9</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">3 scans</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 202-203</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Key ranges</strong></header>
+         <section><h1>ဒီလို ပြောင်းပြီးတဲ့နောက် တစ်လစာကို sensor အများကြီးဆီက ယူချင်ရင်ရော။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 6 · pp. 202–203</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: day, gate
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Encyclopedia volumes
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: one range
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Timestamp first
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: gate, time
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Sensor name first
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 3 ranges
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: all at 9
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 3 scans
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -266,56 +123,28 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          writes [4]
-      rerun:
-        status: success
-        output: |
-          writes [1, 1, 2]
+    results: {}
 scenes:
-  - id: predict
-    chapter: ဒီနေ့စာရင်းက တစ်စက်တည်းမှာ စုပြီ
-    narration: ကားဂိတ် သုံးခုက ရောင်းသမျှ လက်မှတ်တွေကို တစ်ရက် တစ်ပိုင်းစီ ခွဲသိမ်းထားပါတယ်။ [[mark:choice]] ဒီနေ့ လက်မှတ်အသစ်တွေ အများကြီး ရောင်းရတော့ ဂိတ်သုံးခုလုံး ရေးသမျှက တစ်ပိုင်းတည်းမှာ သွားစုနေတယ်နော်။ [[mark:think]] ဒီအလုပ်တွေ ပြန့်သွားအောင် key ရဲ့ ရှေ့ဆုံးမှာ ရက်စွဲအစား ဘာကို ထားကြည့်ရင် ကောင်းမလဲ။ [[mark:clue]] လက်မှတ်တွေက တစ်နေ့တည်းမှာ ရောင်းတာချင်း တူပေမဲ့ ဘယ်က ရောင်းတာလဲဆိုတာတော့ ကွဲတယ်လေ။
+  - id: focus
+    chapter: အချိန်နဲ့ ခွဲသိမ်းရင် ဒီနေ့ တိုင်းတာချက်တွေ ဘယ်မှာ စုမလဲ။
+    narration: စာအုပ်ထဲက sensor တွေရဲ့ တိုင်းတာချက်ကို အချိန်အစဉ်လိုက် သိမ်းရင် တစ်လစာ ဆက်တိုက် ပြန်ဖတ်ရတာ လွယ်ပါတယ်။ ဒါပေမဲ့ တိုင်းတာချက်အသစ်တွေ အဆက်မပြတ် ဝင်လာတဲ့အခါ ပြဿနာ ရှိလာတယ်နော်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 202-203
+      - title: Martin Kleppmann · First edition (2017) · Chapter 6 · pp. 202–203
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 202 · Figure 6-2
     narration: စာအုပ်ထဲမှာ စွယ်စုံကျမ်း ဆယ့်နှစ်တွဲနဲ့ ဥပမာပေးထားပါတယ်။ စာအုပ်ကျောတွေကို ကြည့်လိုက်ရင် ပထမတွဲက အေနဲ့ ဘီ နှစ်လုံးတည်း၊ နောက်ဆုံးတွဲက တီကနေ ဇက်အထိ အများကြီး ယူထားတယ်နော်။ အက္ခရာတစ်လုံးစီအောက်မှာ ရှိတဲ့ ဆောင်းပါးအရေအတွက် မတူတော့ စာအုပ်အထူ ညီဖို့ အက္ခရာအရေအတွက်ကို အညီအမျှ ခွဲလို့ မရတာပါ။
@@ -323,7 +152,7 @@ scenes:
       - title: DDIA · 2017 · Ch. 6 · p. 202 · Figure 6-2
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -348,178 +177,75 @@ scenes:
         page: 2
         zoom: 1.72
         y: 0
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: ကဲ၊ ကျွန်တော်တို့ ကားဂိတ်တွေဘက် ပြန်လှည့်ကြည့်ရအောင်။ ရက်စွဲကို ရှေ့ထားရင် ဒီနေ့ ရေးသမျှ key တွေက နယ်နိမိတ် တစ်စုံတည်းကြား ကျပါမယ်။ အဟောင်းတွေ သိမ်းတဲ့စက်တွေ အားနေပေမဲ့ အသစ်တွေက တစ်နေရာတည်းမှာ စုပြုံနေတယ်လေ။ [[mark:next]] ဂိတ်နာမည်ကို ရှေ့တင်ပြီး ဂိတ်သုံးခုနဲ့ ကိုက်အောင် အပိုင်းတွေ ခွဲပေးထားရင်တော့ တစ်ချိန်တည်းမှာ ရောင်းတာချင်း တူပေမဲ့ သုံးနေရာကို ပြန့်သွားပါတယ်။ [[mark:last]] အဲဒီအစား မနက်ကိုးနာရီကနေ ဆယ်နာရီ မတိုင်ခင်အထိ ဂိတ်အားလုံးရဲ့ အရောင်းစာရင်း လိုချင်ရင် တစ်ဂိတ် တစ်ခါစီ၊ သုံးခါ ပြန်ဖတ်ရမှာပါ။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      စွယ်စုံကျမ်း ဆယ့်နှစ်တွဲမှာ ဘယ်စာလုံးကနေ ဘယ်စာလုံးအထိ ပါလဲဆိုတာနဲ့ လိုတဲ့အတွဲကို ရွေးလို့ရပါတယ်။ အထူညီဖို့ အက္ခရာအရေအတွက် တူစရာ မလိုပါဘူး။
+      [[mark:board-1]] အချိန်ကိုလည်း အဲဒီလို အပိုင်းလိုက် ခွဲနိုင်ပါတယ်။ တစ်ရက်ကို တစ်ပိုင်းထားရင် ဒီနေ့ ဝင်သမျှ တိုင်းတာချက်တွေကို အပိုင်းတစ်ခုတည်းက လက်ခံရတော့မယ်။
+      [[mark:board-2]] Sensor နာမည်ကို ရှေ့တင်ပြီးမှ အချိန်နဲ့ စီလိုက်ရင် တစ်ချိန်တည်း အလုပ်လုပ်နေတဲ့ sensor တွေကြား ရေးဝန် ပြန့်သွားနိုင်ပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 202-203
+      - title: Martin Kleppmann · First edition (2017) · Chapter 6 · pp. 202–203
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: ဒါကြောင့် ခ ကို ရွေးပြီး ဂိတ်အလိုက် အပိုင်းခွဲမယ်၊ အထဲမှာ အချိန်နဲ့ စီထားမယ်။ ဒီလိုဆို သုံးဂိတ်လုံး ရောင်းနေရင် သုံးနေရာ ခွဲရေးနိုင်ပြီး ဂိတ်တစ်ခုတည်းရဲ့ တစ်နာရီစာ အရောင်းကိုလည်း ဆက်တိုက် ဖတ်လို့ ရပါတယ်။ [[mark:notes]] key တွေကို ငယ်စဉ်ကြီးလိုက် စီပြီး အစဉ်အတိုင်း အပိုင်းတွေ ဖြတ်ယူတာကို range partitioning လို့ ခေါ်ပါတယ်။ ဖြတ်တဲ့နေရာတွေက ညီစရာ မလိုဘူးနော်။ ဂိတ်ကြီးတစ်ခုရဲ့ အရောင်းက ဂိတ်ငယ် ဆယ်ခုစာ ရှိနိုင်တာပေါ့။ အစပ်မှာ နှစ်ခါ မပါအောင် တစ်ပိုင်းရဲ့ အဆုံးကို မယူဘဲ နောက်တစ်ပိုင်းရဲ့ အစအဖြစ် ယူဖို့ ကြိုညှိထားရပါတယ်။ key ရွေးတဲ့အခါ ဘယ်အပိုင်းကို ဆက်တိုက် ဖတ်လေ့ရှိလဲ၊ အသစ်တွေ ဘယ်မှာ စုပြုံမလဲ နှစ်ခုလုံး ကြည့်ရပါမယ်။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      ဒီလို ပြောင်းပြီးတဲ့နောက် တစ်လစာကို sensor အများကြီးဆီက ယူချင်ရင်ရော။
+      [[mark:answer]] တစ်လုံးချင်းစီရဲ့ နာမည်အောက်မှာ အဲဒီလအတွက် သီးခြားစီ ရှာဖတ်ရပါမယ်။
+
+      အချိန်လိုက် ဖတ်ရတာ လွယ်သလို အသစ်တွေ ဘယ်မှာ စုနေမလဲပါ ကြည့်ရပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 202-203
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အခု Python ထဲက အရောင်းတစ်ကြောင်းစီမှာ ရက်နဲ့ ဂိတ်ကို တွဲထားပါတယ်။ ရှေ့ဆုံးသုံးဖို့ ရွေးလိုက်တဲ့ တန်ဖိုး တူတိုင်း အဲဒီအုပ်စုမှာ တစ်တိုးပေးမယ်။ တန်ဖိုးတစ်မျိုးကို အပိုင်းတစ်ခုစီလို့ပဲ ယူကြည့်မယ်နော်။ [[mark:select]] ဒီသုညက ပထမနေရာမှာ ရှိတဲ့ ရက်ကို ယူခိုင်းတာပါ။ ဒီတော့ လေးကြောင်းစလုံး ဘယ်ထဲ ရောက်မလဲ။ [[mark:run]] Run ကြည့်ပါဦး။ [[mark:baseline]] ခုနစ်ရက်နေ့ချည်းပဲ ဖြစ်လို့ အပိုင်းတစ်ခုတည်း လေးခါ ရေးနေရပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 202-203
+      - title: Martin Kleppmann · First edition (2017) · Chapter 6 · pp. 202–203
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: first = 0
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: writes [4]
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: writes [4]
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: အခု ရက်စွဲအစား ဂိတ်ကို ရှေ့ထားပြီး ခွဲကြည့်မယ်။ [[mark:change]] ဒီသုညကို တစ်လို့ ပြောင်းပေးလိုက်ပါ။ [[mark:insert]] ဒုတိယနေရာက ဂိတ်နာမည်တွေနဲ့ စုလိုက်ရင် အလုပ်အများဆုံး အပိုင်းမှာတောင် ဘယ်နှခါပဲ ရေးရမလဲ။ [[mark:rerun]] နောက်တစ်ခါ Run ကြည့်ရအောင်။ [[mark:compare]] ရက်နဲ့တုန်းက လေးခုလုံး စုနေခဲ့ပြီး အခု တစ်ခု၊ တစ်ခု၊ နှစ်ခုဆိုပြီး ပြန့်သွားပါတယ်။ ဂိတ် အေက အများဆုံးဖြစ်ပေမဲ့ နှစ်ခါပဲ ရေးရတော့တယ်နော်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 202-203
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: first = 0
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "sales = [(7, \"A\"), (7, \"B\"), (7, \"C\"), (7, \"A\")]\n"
-        text: "first = 1  # "
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: writes [1, 1, 2]
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: writes [1, 1, 2]
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: နောက်ဆုံး အပိုင်းနှစ်ခု ဆုံတဲ့နေရာကို တစ်ချက် စစ်ကြည့်ပါမယ်။ ကိုးနာရီကနေ ဆယ်နာရီ၊ ဆယ်နာရီကနေ ဆယ့်တစ်နာရီဆိုပြီး ခွဲထားတယ်။ [[mark:pause]] ဆယ်နာရီတိတိမှာ ရောင်းလိုက်တဲ့ လက်မှတ်ကို ဘယ်အပိုင်းထဲ ထည့်ကြမလဲ။ [[mark:solution]] အစကို ယူပြီး အဆုံးကို မယူဘူးဆိုတဲ့ စည်းမျဉ်းနဲ့ဆို ဒုတိယအပိုင်းမှာပဲ ပါပါမယ်။ ဒါမှ နှစ်ပိုင်း ပြန်ပေါင်းတဲ့အခါ တစ်စောင်တည်းကို နှစ်ခါ မရေမိမှာပေါ့။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 202-203
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: ဒီတော့ ဆက်တိုက် ဖတ်ချင်တဲ့အတိုင်း key ကို စီထားပြီးရင် တစ်ချိန်တည်း ဝင်လာတဲ့ အသစ်တွေ ဘယ်မှာ သွားစုနေမလဲဆိုတာပါ ပြန်စစ်ကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 6 · pp. 202-203
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

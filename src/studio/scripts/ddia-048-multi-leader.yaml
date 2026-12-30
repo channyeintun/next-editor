@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-048-multi-leader
-  title: DDIA 048 · လိုင်းပြတ်ချိန် နှစ်ဂိတ်လုံး ရောင်းမလား
+  title: DDIA 048 · ခေါင်းစဉ်တစ်ခုတည်းကို နှစ်ယောက်လုံး ပြင်နိုင်သွားတာ ဘာကြောင့်လဲ။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,244 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        yangon = {7, 9, 11}
-        mandalay = {8, 10, 12}
-        print("overlap", sorted(yangon & mandalay))
-        print("unique seats", len(yangon | mandalay))
+        # Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 168–172
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: လိုင်းပြတ်ချိန် နှစ်ဂိတ်လုံး ရောင်းမလား
+    - id: focus
+      name: ခေါင်းစဉ်တစ်ခုတည်းကို နှစ်ယောက်လုံး ပြင်နိုင်သွားတာ ဘာကြောင့်လဲ။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 05　·　048</span><b>Multi-leader replication</b></header><article data-fit>လိုင်းပြတ်ချိန် နှစ်ဂိတ်လုံး ရောင်းမလား</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="24" y="138" width="164" height="76" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:0.45s" text-anchor="middle" x="106" y="184" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">WRITE</text><rect class="node" x="315" y="84" width="174" height="71" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.66s" d="M192 174H248V119H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.46s" text-anchor="middle" x="402" y="128" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">LEADER A</text><rect class="node" x="315" y="189" width="174" height="71" rx="12" style="--at:0.36s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.02s" d="M192 174H248V224H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.82s" text-anchor="middle" x="402" y="233" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">LEADER B</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 168-172</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>5  /  048</strong></header>
+         <section><h1>ခေါင်းစဉ်တစ်ခုတည်းကို နှစ်ယောက်လုံး ပြင်နိုင်သွားတာ ဘာကြောင့်လဲ။</h1><div class="topics"><article style="--delay:0s"><b>A leader per datacenter</b></article><article style="--delay:0.21s"><b>Two successful edits</b></article><article style="--delay:0.42s"><b>Conflict avoidance</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 168–172</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 05　·　048</span><b>Multi-leader replication</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ရန်ကုန်နဲ့ မန္တလေး လိုင်းပြတ်နေတယ်။ နှစ်ဂိတ်လုံး လက်မှတ်ထုတ်ချင်ပြီး ခုံလည်း မထပ်ချင်ဘူး။ ဘယ်အစီအစဉ် သုံးမလဲ။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">လွတ်တာ ရောင်းပြီးမှ ညှိ</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">ခုံအလိုက် ရောင်းခွင့် ကြိုခွဲ</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 168-172</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 05　·　048</span><b>Multi-leader replication</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">လိုင်းပြတ်ချိန် ရန်ကုန်ခွဲတမ်း ကုန်သွားပြီး မန္တလေးမှာ နှစ်ခုံ ကျန်ရင်ရော။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 168-172</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 05　·　048</span><b>Multi-leader replication</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">စက်အများက လက်ခံမယ်ဆို တူတဲ့အရာကို ဘယ်သူပြင်ခွင့်ရှိလဲ အရင်ခွဲပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Yangon</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">accept 7</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Mandalay</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">accept 8</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">reconnect</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">copy both</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 168-172</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Multi-leader replication</strong></header>
+         <section><h1>ဖုန်းက ပြက္ခဒိန်ကို လိုင်းမရှိတုန်း ပြင်လို့ရတာနဲ့ ဒီပုံစံ ဘယ်လို တူသလဲ။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 168–172</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Yangon
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: A leader per datacenter
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: accept 7
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Two successful edits
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Mandalay
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Conflict avoidance
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: accept 8
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: reconnect
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: copy both
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -263,58 +123,28 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          overlap []
-          unique seats 6
-      rerun:
-        status: success
-        output: |
-          overlap [7]
-          unique seats 5
+    results: {}
 scenes:
-  - id: predict
-    chapter: လိုင်းပြတ်ချိန် နှစ်ဂိတ်လုံး ရောင်းမလား
-    narration: ရန်ကုန်နဲ့ မန္တလေးကြား လိုင်းပြတ်သွားတဲ့ အချိန်မှာ ဂိတ်နှစ်ခုစလုံးကို ခရီးသည်တွေ လက်မှတ်လာဝယ်နေကြပါတယ်။ [[mark:choice]] တစ်ဂိတ်ကို တစ်ဂိတ် လှမ်းမေးလို့ မရပေမဲ့ နှစ်ဖက်လုံး ဆက်ရောင်းချင်တယ်၊ ခုံလည်း မထပ်ချင်ဘူး။ [[mark:think]] ဒါဆို လိုင်းမပြတ်ခင်ကတည်းက ဘယ်လို စီစဉ်ထားဖို့ လိုမလဲ။ [[mark:clue]] နှစ်ဂိတ်လုံးရဲ့ စာရင်းမှာ ခုံခုနစ် လွတ်နေတယ်လို့ ပေါ်နေတုန်း ဘယ်ဂိတ်က ရောင်းခွင့်ရှိရမလဲ စဉ်းစားကြည့်ပါ။
+  - id: focus
+    chapter: ခေါင်းစဉ်တစ်ခုတည်းကို နှစ်ယောက်လုံး ပြင်နိုင်သွားတာ ဘာကြောင့်လဲ။
+    narration: စာမျက်နှာတစ်ခုရဲ့ ခေါင်းစဉ် အေကို တစ်ယောက်က ဘီ၊ နောက်တစ်ယောက်က စီလို့ ပြင်လိုက်ကြပါတယ်။ နှစ်ယောက်လုံးကို ပြင်ပြီးပါပြီလို့ အဖြေပြန်ပေးနိုင်တာကနေ ပြဿနာ စတာပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 168-172
+      - title: Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 168–172
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 168 · Multi-datacenter operation
     narration: အောက်နားက ဒေသနှစ်ခုရဲ့ ဥပမာမှာ leader တစ်လုံးပဲ ရှိမယ်ဆိုရင် အဝေးကလူက တစ်ခါပြင်ချင်တိုင်း အဲဒီစက်ဆီအထိ လှမ်းပို့ရပါတယ်။ ဒေသတစ်ခုစီမှာ leader တစ်လုံးစီ ထားလိုက်ရင်တော့ နီးရာမှာ လက်ခံပြီးမှ တခြားဒေသတွေဆီ အပြောင်းအလဲတွေ ပြန်ပို့ပေးလို့ ရတာပေါ့။
@@ -322,7 +152,7 @@ scenes:
       - title: DDIA · 2017 · Ch. 5 · p. 168 · Multi-datacenter operation
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -389,188 +219,75 @@ scenes:
         page: 5
         zoom: 1.68
         y: 0.361
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: ကဲ၊ ဒီသဘောနဲ့ ကားဂိတ်နှစ်ခုကို ဆွဲကြည့်မယ်။ ရန်ကုန်မှာ ကိုယ်ပိုင် leader ရှိတော့ မန္တလေးက အဖြေကို မစောင့်ဘဲ ခုံခုနစ်ကို ရောင်းပေးနိုင်ပါတယ်။ ရန်ကုန်ထဲမှာတင် follower တွေလည်း ထားလို့ရတယ်နော်။ [[mark:next]] မန္တလေးမှာလည်း သူ့ leader နဲ့သူ ရှိပြီး ခုံရှစ်ကို သူပဲ ရောင်းခွင့်ရထားမယ်။ ဒါဆို နှစ်ဂိတ်ကြား လိုင်းပြတ်နေလည်း ကိုယ့်ခုံကိုယ် ဆက်ရောင်းလို့ ရပါတယ်။ [[mark:last]] လိုင်းပြန်ရလာတဲ့အခါ ဂိတ်တစ်ခုစီက ကိုယ်ရောင်းထားတာကို တစ်ဖက် leader ဆီ ပို့မယ်၊ သူရောင်းထားတာကိုကျတော့ ကိုယ်က follower လို ပြန်လက်ခံရမှာပါ။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      ဒေသတစ်ခုစီမှာ သူ့ leader နဲ့သူ ရှိတော့ ကိုယ့်ဆီက ပြင်ချက်ကို ကိုယ်လက်ခံပြီးမှ တခြားဒေသဆီ ပို့ပေးလို့ ရပါတယ်။
+      [[mark:board-1]] ပထမ leader က ဘီကို သိမ်းတုန်း ဒုတိယ leader က စီကို သိမ်းပြီးသား ဖြစ်နိုင်ပါတယ်။ အချင်းချင်း ပြန်ကူးတော့မှ နှစ်ခုလုံး အေကို ပြင်ထားမှန်း သိရတာပါ။
+      [[mark:board-2]] စာအုပ်ထဲမှာ လူတစ်ယောက်ရဲ့ ပြင်ချက်အားလုံးကို သတ်မှတ်ထားတဲ့ ဒေသတစ်ခုတည်းဆီ ပို့ကြည့်ပါတယ်။ အဲဒီလူအတွက် ရေးခွင့်ရှိတဲ့ leader တစ်လုံးပဲ ကျန်တော့တာပေါ့။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 168-172
+      - title: Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 168–172
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: ဒါကြောင့် အဖြေ ခ အတိုင်း ခုံခုနစ်ကို ဘယ်ဂိတ်ကပဲ အတည်ပြုလို့ ရမလဲ ကြိုခွဲပေးထားရပါတယ်။ နှစ်ဂိတ်လုံးက ရောင်းပြီးမှ ပြန်ညှိမယ်ဆိုရင် လက်မှတ်ရပြီးသား ခရီးသည်တစ်ယောက်ကို ခုံမပေးနိုင်တော့ဘူးလေ။ [[mark:notes]] ဒီ multi leader နည်းက အဝေးကစက်ကို မစောင့်ရလို့ မြန်ပါတယ်။ လိုင်းမမိချိန်မှာ ပြင်ထားတဲ့ ဖုန်းပြက္ခဒိန်ဖြစ်ဖြစ်၊ လူအများ အတူတူ ဝိုင်းရေးနေတဲ့ စာတစ်ပုဒ်ဖြစ်ဖြစ် သဘောတရားက ဒီလိုပါပဲ။ တစ်စက်စီက သူ့ဘာသာ အမှတ်စဉ် ထုတ်ပေးနေရင် နံပါတ်တွေ ထပ်နိုင်တယ်နော်။ ရောင်းခွင့် ခွဲထားရင်တောင် တစ်ဖက်ဆီ ပြန်လွှဲတဲ့အခါ အရင်ဂိတ်က ဆက်မရောင်းနိုင်တော့မှ အသစ်ကို ရောင်းခွင့်ပေးရပါမယ်။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      ဖုန်းက ပြက္ခဒိန်ကို လိုင်းမရှိတုန်း ပြင်လို့ရတာနဲ့ ဒီပုံစံ ဘယ်လို တူသလဲ။
+      [[mark:answer]] ဖုန်းနဲ့ ကွန်ပျူတာက သီးခြားစီ ပြင်ထားနိုင်ပြီး ချိတ်ဆက်မှု ပြန်ရမှ အပြောင်းအလဲတွေ ညှိကြရလို့ပါ။
+
+      နေရာစုံမှာ သီးခြား ရေးခွင့်ပေးလိုက်ရင် တစ်ခုတည်းကို အပြိုင်ပြင်တာ ကိုင်တွယ်ရပါမယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 168-172
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: Python ထဲမှာ ဂိတ်တစ်ခုစီ ရောင်းခွင့်ရတဲ့ ခုံတွေကို set တစ်ခုစီနဲ့ ပြထားပါတယ်။ နှစ်ဖက်လုံးမှာ ပါတဲ့ ခုံတွေကို အရင်ရှာပြီး အောက်မှာတော့ တစ်ဖက်ဖက်မှာ ပါသမျှကို ထပ်မရေအောင် ပေါင်းကြည့်မယ်။ [[mark:select]] ဒီမှာ ရောင်းခွင့် ခွဲပြီးသား အခြေအနေလေးကိုပဲ စစ်မှာနော်။ [[mark:run]] Run နှိပ်ကြည့်လိုက်ရင်၊ [[mark:baseline]] နှစ်ဖက်လုံးမှာ ပါတဲ့ခုံ မရှိဘူး၊ ခုံခြောက်ခုံစလုံး သီးခြားစီ ရောင်းလို့ ရပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 168-172
+      - title: Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 168–172
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: "{8, 10, 12}"
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: overlap []
-      - id: check-run-1
-        type: expect.output
-        at:
-          afterAction: run
-        contains: unique seats 6
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: unique seats 6
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: အခု မန္တလေးဘက်ကို ရှစ်အစား ခုနစ် မှားပေးလိုက်တယ်ဆိုပါစို့။ [[mark:change]] ဒီတစ်နေရာလေးကို ကိုယ်တိုင် ပြင်ကြည့်ပါဦး။ [[mark:insert]] စာရင်းမှာ တစ်ဂိတ် သုံးခုစီ ရှိနေသေးတယ်ဆိုတော့ တကယ် ရောင်းလို့ရတဲ့ ခုံလည်း ခြောက်ခုံ ရှိဦးမလား။ [[mark:rerun]] ကဲ၊ ပြန်ပြီး Run ကြည့်မယ်။ [[mark:compare]] စောစောက ခြောက်ခုံပေမဲ့ အခု ခုနစ်က နှစ်ဖက် ထပ်နေတော့ မတူတဲ့ခုံ ငါးခုံပဲ ကျန်ပါတော့တယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 168-172
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: "{8, 10, 12}"
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "yangon = {7, 9, 11}\nmandalay = "
-        text: "{7, 10, 12}  # "
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: overlap [7]
-      - id: check-rerun-1
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: unique seats 5
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: unique seats 5
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: ခုံမထပ်အောင် ခွဲထားနိုင်ပြီဆိုရင်တောင် အခက်အခဲတစ်ခု ကျန်ပါသေးတယ်။ [[mark:pause]] လိုင်းပြတ်နေတုန်း ရန်ကုန်က အကုန်ရောင်းပြီး မန္တလေးဘက်မှာ နှစ်ခုံ ကျန်နေရင် ရန်ကုန်က ဆက်ရောင်းလို့ ရပါ့မလား။ [[mark:solution]] မရသေးပါဘူး။ ဟိုဘက်မှာ နှစ်ခုံ ကျန်နေလည်း နှစ်ဂိတ် ပြန်ညှိနိုင်တဲ့အထိ ရန်ကုန်က ဆက်ပြီး အတည်မပြုနိုင်တာဟာ ခွဲတမ်းပေးထားတဲ့ နည်းရဲ့ ကန့်သတ်ချက်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 168-172
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: ဂိတ်နှစ်ခုစလုံး လက်မှတ်ထုတ်လို့ ရတယ်ဆိုပေမဲ့ ခုံတစ်ခုံချင်းစီကို ဘယ်သူက အတည်ပြုခွင့် ရှိသလဲဆိုတာ ကြိုခွဲပေးထားမှ ခုံမထပ်အောင် ကာကွယ်နိုင်တာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 168-172
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

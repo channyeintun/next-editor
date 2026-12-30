@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-016-recursive-query
-  title: DDIA 016 · အဆင့်ဘယ်နှဆင့်ရှိမှန်း မသိရင်
+  title: DDIA 016 · WITHIN ကို အဆင့်ဘယ်နှဆင့် လိုက်ရမလဲ
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,246 +10,114 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        parent = {"city":"R", "ward":"city", "B":"city", "A":"ward"}
-        seen = {"R"}
-        rounds = 2
-        for _ in range(rounds):
-            seen.update({k for k, p in parent.items() if p in seen})
-        print(sorted(seen.intersection({"A","B"})))
+        within = [('Idaho', 'United States'), ('London', 'England'), ('England', 'United Kingdom'), ('United Kingdom', 'Europe')]
+
+        def contained(root):
+            seen = {root}
+            while True:
+                more = {place for place, region in within if region in seen}
+                if more <= seen:
+                    return seen
+                seen |= more
+
+        print('Idaho' in contained('United States'))
+        print('London' in contained('Europe'))
   slides:
-    - id: opening
-      name: အဆင့်ဘယ်နှဆင့်ရှိမှန်း မသိရင်
+    - id: focus
+      name: WITHIN ကို အဆင့်ဘယ်နှဆင့် လိုက်ရမလဲ
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 02　·　016</span><b>Recursive SQL</b></header><article data-fit>အဆင့်ဘယ်နှဆင့်ရှိမှန်း မသိရင်</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle class="node" style="--at:0.00s" cx="76" cy="193" r="35" stroke="#ffbb6c" fill="#14384a" stroke-width="4"/><text class="label" style="--at:1.60s" text-anchor="middle" x="76" y="202" font-family="Arial" font-size="28" font-weight="700" fill="#ffbb6c">A</text><circle class="node" style="--at:0.10s" cx="193" cy="81" r="35" stroke="#a3c8ee" fill="#14384a" stroke-width="4"/><text class="label" style="--at:1.70s" text-anchor="middle" x="193" y="90" font-family="Arial" font-size="28" font-weight="700" fill="#a3c8ee">B</text><circle class="node" style="--at:0.20s" cx="355" cy="68" r="35" stroke="#a3c8ee" fill="#14384a" stroke-width="4"/><text class="label" style="--at:1.80s" text-anchor="middle" x="355" y="77" font-family="Arial" font-size="28" font-weight="700" fill="#a3c8ee">C</text><circle class="node" style="--at:0.30s" cx="273" cy="205" r="35" stroke="#ffbb6c" fill="#14384a" stroke-width="4"/><text class="label" style="--at:1.90s" text-anchor="middle" x="273" y="214" font-family="Arial" font-size="28" font-weight="700" fill="#ffbb6c">D</text><circle class="node" style="--at:0.40s" cx="438" cy="242" r="35" stroke="#ffbb6c" fill="#14384a" stroke-width="4"/><text class="label" style="--at:2.00s" text-anchor="middle" x="438" y="251" font-family="Arial" font-size="28" font-weight="700" fill="#ffbb6c">E</text><circle class="node" style="--at:0.50s" cx="144" cy="306" r="35" stroke="#a3c8ee" fill="#14384a" stroke-width="4"/><text class="label" style="--at:2.10s" text-anchor="middle" x="144" y="315" font-family="Arial" font-size="28" font-weight="700" fill="#a3c8ee">F</text><path class="wire" style="--at:0.70s" d="M102 168L167 106" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><path class="wire" style="--at:0.81s" d="M231 79L317 70" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><path class="wire" style="--at:0.92s" d="M370 102L423 206" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><path class="wire" style="--at:1.03s" d="M336 101L294 173" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><path class="wire" style="--at:1.14s" d="M91 226L127 274" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><path class="wire" style="--at:1.25s" d="M173 283L244 229" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><path class="wire" style="--at:1.36s" d="M114 196L235 203" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><path class="wire" style="--at:1.47s" d="M311 211L401 233" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 53-55</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>2  /  016</strong></header>
+         <section><h1>WITHIN ကို အဆင့်ဘယ်နှဆင့် လိုက်ရမလဲ</h1><div class="topics"><article style="--delay:0s"><b>Seed the recursion</b></article><article style="--delay:0.21s"><b>Add contained places</b></article><article style="--delay:0.42s"><b>Intersect people</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 53–55</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 02　·　016</span><b>Recursive SQL</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ဆိုင်ခွဲက ရပ်ကွက်ထဲ၊ ရပ်ကွက်က မြို့ထဲ၊ မြို့က တိုင်းထဲ ရှိတယ်။ ဆိုင်တချို့ကတော့ မြို့ကို တိုက်ရိုက် ညွှန်းတယ်။ တိုင်းထဲက ဆိုင်အားလုံးကို မြားနှစ်ဆင့်တိတိနဲ့ ရှာလို့စုံမလား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">စုံမယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">အနက်မတူလို့ ကျန်မယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 53-55</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 02　·　016</span><b>Recursive SQL</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">ဆိုင်အေအထက်မှာ နောက်ထပ်ရွာတစ်ရွာ ထပ်ညှပ်ရင် ဘယ်နှဆင့် လိုမလဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 53-55</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 02　·　016</span><b>Recursive SQL</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">အနက်မသိတဲ့အခါ အစနဲ့ ထပ်သုံးမယ့်စည်းကမ်း၊ ရပ်ရမယ့်အချိန် သုံးခုရေးပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Region</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">City</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">City</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">Ward, shop B</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Ward</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Shop A</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 53-55</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Recursive SQL</strong></header>
+         <section><h1>WITHIN ကို စာကြောင်းနှစ်ကြောင်း join လုပ်ရုံနဲ့ နိုင်ငံအောက်က နေရာအားလုံး ပါမယ်လို့ ယူလို့ရသလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 53–55</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Region
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Seed the recursion
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: City
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Add contained places
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: City
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Intersect people
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Ward, shop B
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Ward
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Shop A
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -266,68 +134,40 @@ runtime:
   fixture:
     latencyMs: 350
     results:
-      run:
+      run-book:
         status: success
         output: |
-          ['B']
-      rerun:
-        status: success
-        output: |
-          ['A', 'B']
+          True
+          True
 scenes:
-  - id: predict
-    chapter: အဆင့်ဘယ်နှဆင့်ရှိမှန်း မသိရင်
-    narration: |-
-      ဆိုင်ခွဲတစ်ခုက ရပ်ကွက်ထဲမှာ ရှိတယ်။ ရပ်ကွက်က မြို့ထဲမှာ ရှိတယ်။ ဒါကြောင့် မြို့ထဲက ဆိုင်ခွဲအားလုံး ရှာတဲ့အခါ မြို့စာရင်းမှာ တိုက်ရိုက်ရေးမထားတဲ့ ဆိုင်တွေကိုပါ ဆက်လိုက်ဖို့ လိုပါတယ်။
-      [[mark:choice]] ဆိုင်တချို့ကတော့ မြို့ကို တိုက်ရိုက် ညွှန်းတယ်။ တိုင်းထဲက ဆိုင်အားလုံးကို မြားနှစ်ဆင့်တိတိနဲ့ ရှာလို့စုံမလား။
-      [[mark:think]] ဘယ်တစ်ခု ဖြစ်နိုင်မလဲဆိုတာ အရင်ဆုံး ကိုယ့်ဘာသာ တွေးထားကြည့်ပါ။
-      [[mark:clue]] မြို့ကို တိုက်ရိုက်ညွှန်းတဲ့ ဆိုင်နဲ့ ရပ်ကွက်ကတစ်ဆင့် ဝင်ရတဲ့ဆိုင် လမ်းအရှည်ချင်း ယှဉ်ကြည့်ပါ။
+  - id: focus
+    chapter: WITHIN ကို အဆင့်ဘယ်နှဆင့် လိုက်ရမလဲ
+    narration: Graph ထဲမှာ မြို့က နိုင်ငံကို တိုက်ရိုက်ညွှန်းနိုင်သလို ကြားမှာ ဒေသ၊ ပြည်နယ်လည်း ပါနိုင်ပါတယ်။ အဆင့် ဘယ်နှဆင့်လဲ ကြိုမသိဘဲ SQL နဲ့ ဘယ်လိုရှာမလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 53-55
+      - title: Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 53–55
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 53 · Graph Queries in SQL
-    narration: |-
-      ခုနက WHERE နဲ့ လမ်းကြောင်းတစ်ခုလောက် ရေးရုံဆို လွယ်ပါတယ်။ ခက်တာက မြို့ကနေ နိုင်ငံဆီ တန်းသွားတဲ့သူ ရှိသလို ဒေသ၊ ပြည်နယ်၊ နိုင်ငံဆိုပြီး အဆင့် အများကြီး လိုက်ရတဲ့သူလည်း ရှိနေတာပါ။ SQL ထဲမှာ join ကို သုံးကြိမ်လို့ ကြိုချထားရင် အဆင့် လေးဆင့်ရှိတဲ့ နေရာ ကျန်ခဲ့မယ်လေ။
+    narration: ခုနက WHERE နဲ့ လမ်းကြောင်းတစ်ခုလောက် ရေးရုံဆို လွယ်ပါတယ်။ ခက်တာက မြို့ကနေ နိုင်ငံဆီ တန်းသွားတဲ့သူ ရှိသလို ဒေသ၊ ပြည်နယ်၊ နိုင်ငံဆိုပြီး အဆင့် အများကြီး လိုက်ရတဲ့သူလည်း ရှိနေတာပါ။ SQL ထဲမှာ join ကို သုံးကြိမ်လို့ ကြိုချထားရင် အဆင့် လေးဆင့်ရှိတဲ့ နေရာ ကျန်ခဲ့မယ်လေ။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 53 · Graph Queries in SQL
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -340,8 +180,7 @@ scenes:
         y: 1
   - id: read-2
     chapter: p. 54 · Example 2-5
-    narration: |-
-      ဒီတော့ WITH RECURSIVE ထဲမှာ United States ကို အရင်ထည့်ပြီး သူ့ဆီ တိုက်ရိုက်ရောက်တဲ့ WITHIN မြားတွေကို ပြန်လိုက်ပါတယ်။ ပြည်နယ်တွေ ရလာတော့ အဲဒီအသစ်တွေကနေ နောက်တစ်ဆင့် မြို့နဲ့ ဒေသတွေ ဆက်ထုတ်တယ်။ အဲဒီလို အသစ်ထပ်မရှိတော့တဲ့အထိ အဆင့်ရေ ကြိုမသတ်မှတ်ဘဲ ရှာနိုင်တာပါ။
+    narration: ဒီတော့ WITH RECURSIVE ထဲမှာ United States ကို အရင်ထည့်ပြီး သူ့ဆီ တိုက်ရိုက်ရောက်တဲ့ WITHIN မြားတွေကို ပြန်လိုက်ပါတယ်။ ပြည်နယ်တွေ ရလာတော့ အဲဒီအသစ်တွေကနေ နောက်တစ်ဆင့် မြို့နဲ့ ဒေသတွေ ဆက်ထုတ်တယ်။ အဲဒီလို အသစ်ထပ်မရှိတော့တဲ့အထိ အဆင့်ရေ ကြိုမသတ်မှတ်ဘဲ ရှာနိုင်တာပါ။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 54 · Example 2-5
         url: https://dataintensive.net/
@@ -355,8 +194,7 @@ scenes:
         y: 0.84
   - id: read-3
     chapter: p. 55 · lives_in_europe
-    narration: |-
-      နောက်ဆုံး SELECT မှာ မွေးရပ်နဲ့ လက်ရှိနေရာကို အစောပိုင်းက သီးခြား တွက်ထားတဲ့ set နှစ်ခုအဖြစ် ယူထားပြီး လူနံပါတ် တူမှ နှစ်ဖက်လုံး ကိုက်တယ်လို့ ဖြေပါတယ်။ နာမည်နဲ့ပဲ တိုက်လိုက်ရင် နာမည်တူတဲ့ လူနှစ်ယောက်ရဲ့ အချက်တွေကို မှားပေါင်းမိနိုင်တယ်။ အခု အဆင့်အရေအတွက် ပြောင်းလိုက်ရင် ဘယ်သူ ပါလာမလဲ Python နဲ့ စမ်းကြည့်မယ်။
+    narration: နောက်ဆုံး SELECT ကို ကြည့်ပါ။ မွေးရပ်အတွက် တွက်ထားတဲ့ set နဲ့ လက်ရှိနေရာအတွက် တွက်ထားတဲ့ set ကို သီးခြားယူပြီး vertex ID နဲ့ ချိတ်ပါတယ်။ နှစ်ဖက်လုံး ကိုက်တဲ့ လူတွေရဲ့ နာမည်ကို အဲဒီအချိန်မှ ထုတ်ပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 2 · p. 55 · lives_in_europe
         url: https://dataintensive.net/
@@ -368,198 +206,107 @@ scenes:
         page: 3
         zoom: 1.72
         y: 0
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
     narration: |-
-      Whiteboard ပေါ်မှာ အစက မေးခွန်းကို ပြန်ဆွဲကြည့်ကြမယ်။ တိုင်းကို အစထားမယ်။ သူ့ထဲမှာ တိုက်ရိုက်ပါသမျှ ကလေးတွေ ယူတော့ မြို့ရတယ်။ ဇယားမှာ အစနဲ့ အဆုံးကို တိုင်နှစ်တိုင်နဲ့ ကိုယ်စားပြုနိုင်တယ်။
-      [[mark:next]] ခုနက ရတဲ့မြို့ကို မိဘအနေနဲ့ ပြန်သုံးပြီး သားသမီး ရှာမယ်။ ရပ်ကွက်နဲ့ ဆိုင်ဘီကို တွေ့တယ်။ ဒီမှာရပ်ရင် ဆိုင်အေ ကျန်မယ်။
-      [[mark:last]] ရပ်ကွက်အောက် ဆက်ရှာမှ အေရမယ်။ ထပ်မတွေ့တော့တဲ့အခါ ရပ်ပြီး ရထားသမျှထဲက ဆိုင်တွေကိုပဲ ရွေးမယ်။
+      WITH RECURSIVE မှာ United States လို ရှာချင်တဲ့ အကြီးဆုံးနေရာကို အစတန်ဖိုးအဖြစ် ထည့်ထားပါတယ်။
+      [[mark:board-1]] WITHIN ကို ပြောင်းပြန် လိုက်ပြီး ကြားထဲက ပြည်နယ်နဲ့ မြို့တွေကို တစ်ဆင့်ချင်း ထပ်စုပါတယ်။ အသစ်ထပ်မတွေ့တော့တဲ့အထိ လိုက်ပါတယ်။
+      [[mark:board-2]] အမေရိကန်မှာ မွေးတဲ့ လူ ID နဲ့ ဥရောပမှာ နေတဲ့ လူ ID ကို သီးခြား ရှာပြီး နောက်ဆုံးမှာ နှစ်ဖက် ကိုက်တာပဲ ယူပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 53-55
+      - title: Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 53–55
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: code
+    chapter: စာအုပ်ထဲက နမူနာကို Python နဲ့ စစ်မယ်
     narration: |-
-      ဒီအဆင့်တွေကို ပြန်ဆက်ကြည့်လိုက်တော့ ခ ကို ရွေးရတဲ့ အကြောင်း ပေါ်လာတယ်။ နှစ်ဆင့်တိတိ လိုက်ရင် ဆိုင်တစ်ဆိုင်ပဲ တွေ့မယ်။ ဆက်နွှယ်မှု အရေအတွက် မသတ်မှတ်ထားတဲ့ ရှာဖွေမှု လိုလာတယ်။
-      [[mark:notes]] SQL မှာ ဒါကို with recursive နဲ့ ရေးနိုင်တယ်။ ပထမအဖြေကို အစထား၊ အဖြေသစ်ကို အရင်အဖြေနဲ့ တွဲရှာ၊ ထပ်မတိုးတော့မှ ရပ်မယ်။ အမှတ်တစ်ခုတည်းနဲ့ စုပြီး ထပ်တာဖယ်ရင် စက်ဝိုင်း ပါလာလည်း ကုန်ဆုံးနိုင်တယ်။ အဆင့်နံပါတ်ပါ တွဲထားရင် အမှတ်တူလည်း အတန်းအသစ်ဖြစ်နေဦးမယ်။ ဂရပ်ဘာသာစကားမှာ လမ်းအရှည်ကို အပြောင်းအလဲနဲ့ တောင်းတာ ပိုတိုနိုင်တယ်။
+      SQL ဥပမာထဲက WITHIN လမ်းကြောင်းကို ပုံ ၂-၅ ရဲ့ ဆိုင်တဲ့ နေရာတွေနဲ့ Python ထဲမှာ သေးသေး ပြန်လုပ်ကြည့်မယ်။ London က Europe ဆီ ရောက်ဖို့ အဆင့်ဆင့် လိုက်ရတယ်။
+      [[mark:select-book]] အသစ်ရတဲ့ နေရာတွေကို အရင်ရှိတဲ့ set ထဲ ပေါင်းပြီး တစ်ခါ ပြန်ရှာပါတယ်။ Set မတိုးတော့ရင် ရပ်နိုင်တယ်။
+      [[mark:run-book]] အခု Run ပြီး အဖြေကို တိုက်ကြည့်ရအောင်။
+      [[mark:read-output]] Idaho က United States ထဲပါသလို London က Europe ထဲမှာလည်း ပါပါတယ်။ SQL ဘက်မှာ ဒီလို ထပ်ရှာပြီးရတဲ့ နေရာတွေကို နောက်ဆုံး လူ ID နဲ့ ပြန်ချိတ်တာပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 53-55
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: |-
-      ဒီအချက်ကို Python နဲ့ တစ်ခါ စမ်းကြည့်ရအောင်။ မိဘရဲ့အမှတ်ကို တစ်ခုစီ ညွှန်းထားတယ်။ ရှာတွေ့ပြီးသား အစုကနေ အဆင့်တိုင်းမှာ တိုက်ရိုက်ဆက်နေသူတွေကို ထပ်ဖြည့်တယ်။ ဒီမှာ အကြိမ်ရေကို ကိုယ်တိုင် ကန့်သတ်ထားတယ်။
-      [[mark:select]] ဒီမှာ နှစ်ဆင့်အထိပဲ လိုက်ဖို့ သတ်မှတ်ထားတယ်။ A နဲ့ B နှစ်ခုထဲက ဘယ်သူ့လမ်းကြောင်းက အဲဒီကန့်သတ်ချက်အတွင်း ရောက်မလဲ။
-      [[mark:run]] ကဲ၊ အခု Run ကြည့်မယ်။
-      [[mark:baseline]] B ပဲ ထွက်တာက A မှာ လမ်းမရှိလို့ မဟုတ်ပါဘူး။ ကျွန်တော်တို့ သတ်မှတ်ထားတဲ့ အဆင့်ထက် တစ်ဆင့် ပိုလိုလို့ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 53-55
+      - title: DDIA (2017) · Chapter 2 · Example 2-5 · pp. 54–55
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
+      - id: open-book-code
         type: workspace.openFile
         at:
           scene: start
         path: main.py
-      - id: value
+      - id: select-book-code
         type: editor.select
         at:
-          mark: select
+          mark: select-book
         target:
           file: main.py
-          text: rounds = 2
-      - id: run
+          text: seen |= more
+      - id: run-book
         type: runtime.run
         at:
-          mark: run
-      - id: check-run-0
+          mark: run-book
+      - id: expect-book-output-0
         type: expect.output
         at:
-          afterAction: run
-        contains: "['B']"
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: "['B']"
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
+          afterAction: run-book
+        contains: "True"
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
     narration: |-
-      လိုက်လို့ရတဲ့ အဆင့်ကို သုံးဆင့် ပြောင်းကြည့်ပါ။ ခုနက ကျန်ခဲ့တဲ့ A ပါလာမလား။
-      [[mark:change]] ဒီမှာ ခဏရပ်ပြီး ကိုယ်တိုင် ပြင်လို့ရပါတယ်။
-      [[mark:insert]] ဒီအပြောင်းအလဲ တစ်ခုတည်းနဲ့ အဖြေ ဘယ်လိုရွှေ့မလဲ။
-      [[mark:rerun]] အခု ပြန် Run ကြည့်မယ်။
-      [[mark:compare]] A ပါလာပြီ။ ဒီအတောအတွင်း B လည်း အရင်အတိုင်း ရှိနေပါတယ်။ လက်တွေ့ recursive query မှာ အဆင့်ကြိုမသိရင် အသစ်ထပ်မတွေ့တဲ့အထိ လိုက်ပြီး လည်ပတ်မနေအောင်လည်း စောင့်ကြည့်ပေးရမှာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 53-55
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: rounds = 2
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "parent = {\"city\":\"R\", \"ward\":\"city\", \"B\":\"city\", \"A\":\"ward\"}
+      WITHIN ကို စာကြောင်းနှစ်ကြောင်း join လုပ်ရုံနဲ့ နိုင်ငံအောက်က နေရာအားလုံး ပါမယ်လို့ ယူလို့ရသလား။
+      [[mark:answer]] တချို့နေရာတွေက နှစ်ဆင့်ထက် ပိုနက်ပါတယ်။ Recursive CTE က ချိတ်ဆက်မှု ရှိသလောက် အဆင့်ထပ်တိုးပေးတာပါ။
 
-            seen = {\"R\"}\n"
-        text: "rounds = 3  # "
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: "['A', 'B']"
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: "['A', 'B']"
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: |-
-      ဆိုင်အေအထက်မှာ နောက်ထပ်ရွာတစ်ရွာ ထပ်ညှပ်ရင် ဘယ်နှဆင့် လိုမလဲ။
-      [[mark:pause]] ဒီတစ်ခါ ဘယ်နေရာကို အရင်စစ်မလဲဆိုတာ တွေးကြည့်ပါ။
-      [[mark:solution]] အေကို ရဖို့ လေးဆင့် လိုမယ်။ နောက်ထပ်အဆင့်တိုးနိုင်ရင် အသစ်မရှိမှ ရပ်တဲ့နည်း ပိုသင့်တယ်။
+      အနက် မသိသေးတဲ့ ဆက်နွှယ်မှုမှာ join အကြိမ်ရေကို ကြိုပိတ်မထားပါနဲ့။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 53-55
+      - title: Martin Kleppmann · First edition (2017) · Chapter 2 · pp. 53–55
         url: https://dataintensive.net/
     actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: |-
-      ရှာရမယ့် အဆင့်ကို နှစ်ဆင့်လို့ ကြိုဆုံးဖြတ်မိတော့ လမ်းရှိနေတဲ့ A ကိုတောင် မတွေ့ခဲ့ရဘူး။ အကွာအဝေး ကြိုမသိတဲ့အခါ ထပ်ရှာရမယ့် အချက် မတိုးတော့တဲ့အထိ လိုက်တဲ့ recursive query ကို သုံးလို့ရပြီ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 2 · pp. 53-55
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

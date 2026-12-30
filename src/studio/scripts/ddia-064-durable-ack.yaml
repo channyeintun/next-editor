@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-064-durable-ack
-  title: DDIA 064 · သိမ်းပြီးပြီဆိုတဲ့ စကား
+  title: DDIA 064 · မိတ္တူတွေ ရှိရင် ဒေတာ မပျောက်တော့ဘူးလား။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,245 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        copies = ["RAM", "RAM"]
-        power_off = True
-        surviving = [c for c in copies
-                     if c == "disk" or not power_off]
-        print("copies left", len(surviving))
+        # Martin Kleppmann · First edition (2017) · Chapter 7 · pp. 226–227
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: သိမ်းပြီးပြီဆိုတဲ့ စကား
+    - id: focus
+      name: မိတ္တူတွေ ရှိရင် ဒေတာ မပျောက်တော့ဘူးလား။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 07　·　064</span><b>Durability</b></header><article data-fit>သိမ်းပြီးပြီဆိုတဲ့ စကား</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="24" y="138" width="164" height="76" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:0.45s" text-anchor="middle" x="106" y="184" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">ACK</text><rect class="node" x="315" y="84" width="174" height="71" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.66s" d="M192 174H248V119H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.46s" text-anchor="middle" x="402" y="128" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">RAM</text><rect class="node" x="315" y="189" width="174" height="71" rx="12" style="--at:0.36s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.02s" d="M192 174H248V224H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.82s" text-anchor="middle" x="402" y="233" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">DISK</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 226-227</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>7  /  064</strong></header>
+         <section><h1>မိတ္တူတွေ ရှိရင် ဒေတာ မပျောက်တော့ဘူးလား။</h1><div class="topics"><article style="--delay:0s"><b>Disk survives</b></article><article style="--delay:0.21s"><b>Replicas in memory</b></article><article style="--delay:0.42s"><b>Historical backup</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 7 · pp. 226–227</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 07　·　064</span><b>Durability</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ဆိုင်ခွဲနှစ်ခုမှာ ဒီနေ့လက်ခံထားတဲ့ အမှာစာ မိတ္တူတစ်စောင်စီ ရှိတယ်။ နှစ်ခုစလုံး မှတ်ဉာဏ်ထဲပဲ ရှိတုန်း နှစ်ဆိုင်လုံး မီးပြတ်ရင် မိတ္တူနှစ်စောင်က ကယ်နိုင်မလား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">တစ်စောင်တော့ ကျန်မယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">နှစ်စောင်လုံး ပျောက်နိုင်တယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 226-227</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 07　·　064</span><b>Durability</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">အသစ်ဆုံးမှတ်တမ်းကို မရောက်သေးတဲ့ အဝေးစက်ပဲ ကျန်ရင် ဘယ်အချိန်ကတည်းက ကာကွယ်သင့်လဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 226-227</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 07　·　064</span><b>Durability</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">သိမ်းပြီးပြီဆိုတိုင်း ဘာပျက်ရင်တောင် ကျန်မလဲလို့ မေးပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">accept</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">RAM x 2</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">flush log</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">disk</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">bad delete</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">old backup</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 226-227</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Durability</strong></header>
+         <section><h1>Leader က မိတ္တူကူးလို့ မပြီးခင် အောင်မြင်ကြောင်း ပြန်ဖြေပြီး ပျက်သွားရင် အသစ်ရေးလိုက်တာကို မိတ္တူမှာ သေချာပေါက် တွေ့မလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 7 · pp. 226–227</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: accept
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Disk survives
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: RAM x 2
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Replicas in memory
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: flush log
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Historical backup
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: disk
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: bad delete
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: old backup
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -264,64 +123,36 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          copies left 0
-      rerun:
-        status: success
-        output: |
-          copies left 1
+    results: {}
 scenes:
-  - id: predict
-    chapter: သိမ်းပြီးပြီဆိုတဲ့ စကား
-    narration: စောစောက အရောင်းစာရင်းကို အတည်ပြုပြီးပြီနော်။ စိတ်ချရအောင် ဆိုင်ခွဲနှစ်ဆိုင်မှာ ဒီနေ့ရထားတဲ့ အမှာစာကို တစ်စောင်စီ ကူးထားလိုက်ပါပြီ။ [[mark:choice]] ဒါပေမဲ့ နှစ်စောင်လုံးက စက်ရဲ့ RAM ထဲမှာပဲ ရှိသေးတုန်း နှစ်ဆိုင်လုံး မီးပြတ်သွားရင်ရော ဘယ်လို ဖြစ်မလဲ။ [[mark:think]] အနည်းဆုံး တစ်စောင်တော့ ကျန်မယ်လို့ ထင်သလား၊ နှစ်စောင်လုံး ပျောက်နိုင်မလား။ [[mark:clue]] မိတ္တူဘယ်နှစောင် ရှိလဲဆိုတာနဲ့အတူ နှစ်စောင်လုံးက ဘာကို အားကိုးပြီး နေနေရသလဲ တွဲစဉ်းစားကြည့်ပါနော်။
+  - id: focus
+    chapter: မိတ္တူတွေ ရှိရင် ဒေတာ မပျောက်တော့ဘူးလား။
+    narration: စက်တစ်လုံး ပျက်သွားလည်း တခြားစက်မှာ မိတ္တူရှိတယ်လေ။ ဒါဆို မိတ္တူအားလုံးကို memory ထဲမှာပဲ သိမ်းထားရင်ရော စိတ်ချရမလား။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 226-227
+      - title: Martin Kleppmann · First edition (2017) · Chapter 7 · pp. 226–227
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 226 · Durability
-    narration: စာအုပ်ထဲက ပုံအောက်နားမှာ Durability ဆိုတာ တွေ့ရပါမယ်။ စက်တစ်လုံးတည်းဆိုရင် hard drive ပေါ်အထိ မှတ်တမ်းရောက်ပြီလား စစ်ရတယ်။ အခုလို စက်တွေ အများကြီးဆိုရင်တော့ ဘယ်နှလုံးဆီ ရောက်မှ အမှာလက်ခံပြီးပြီလို့ ဝယ်သူကို ပြောမလဲဆိုတာပါ ထည့်စဉ်းစားရတာပေါ့။
+    narration: ပုံအောက်က Durability ကို ဖတ်ကြည့်ပါ။ စက်တစ်လုံးတည်းမှာဆို hard drive ပေါ် ရောက်ပြီလား၊ မိတ္တူတွေ ထားတဲ့စနစ်မှာဆို ဘယ်နှလုံးဆီ ရောက်ပြီလဲဆိုတာ စစ်ရပါတယ်။ အဲဒီအခြေအနေ ပြည့်မှ commit အောင်မြင်တယ်လို့ ပြန်ဖြေရမှာပါ။
     sources:
       - title: DDIA · 2017 · Ch. 7 · p. 226 · Durability
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -334,7 +165,7 @@ scenes:
         y: 0.385
   - id: read-2
     chapter: p. 227 · Replication and Durability
-    narration: ဒီဘောင်ထဲက အဖြစ်နှစ်ခုကို ယှဉ်ကြည့်ပါဦး။ စက်က ဖွင့်မရတော့ပေမဲ့ hard drive ကောင်းနေသေးရင် စာရင်းရှိရက်နဲ့ ချက်ချင်း ထုတ်မပေးနိုင်တဲ့သဘောပါ။ ကိုယ့်ဆိုင်လို RAM ထဲမှာပဲ ထားပြီး အားလုံး မီးပြတ်သွားရင်တော့ ပြန်ဖွင့်လို့ရလည်း ထုတ်ပေးစရာ စာရင်းက မရှိတော့ဘူးလေ။
+    narration: ဒီဘောင်ထဲက ပထမနှစ်ချက်ကို ယှဉ်ကြည့်ရအောင်။ စက်ပျက်ပေမဲ့ hard drive ကောင်းနေရင် ဒေတာရှိရက်နဲ့ ချက်ချင်း သုံးမရတာပါ။ မိတ္တူတိုင်း memory ထဲမှာပဲ ရှိပြီး အားလုံး မီးပြတ်သွားရင်တော့ ပြန်ဖွင့်လို့ရလည်း ဒေတာ မကျန်တော့ဘူးလေ။
     sources:
       - title: DDIA · 2017 · Ch. 7 · p. 227 · Replication and Durability
         url: https://dataintensive.net/
@@ -346,178 +177,75 @@ scenes:
         page: 2
         zoom: 1.68
         y: 0
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: သင်ပုန်းပေါ်မှာ ပထမတစ်ကြောင်းက ခုနက မိတ္တူနှစ်စောင်ပါ။ တစ်ဆိုင်ပဲ မီးပျက်တာဆိုရင် ကျန်တစ်ဆိုင်က အမှာစာကို ဖတ်ပြနိုင်သေးတယ်။ [[mark:next]] နှစ်ဆိုင်လုံး မီးပြတ်မှာကိုပါ တွေးထားရင်တော့ ပြင်မယ့်အချက်တွေ ကြိုရေးတဲ့ log နဲ့ အတည်ပြုချက်ကို disk ပေါ် ရောက်တဲ့အထိ စောင့်ရပါမယ်။ ဒါမှ စက်ပြန်တက်ရင် စာရင်း ပြန်ဆောက်လို့ ရမှာပါ။ [[mark:last]] ဒါတောင် လူက မှားဖျက်မိပြီး ဖျက်လိုက်တာကိုပါ ဟိုဘက်ဆီ ကူးပေးလိုက်ရင် နှစ်ဖက်လုံးမှာ မရှိတော့ဘူးနော်။ အဲဒီအခါကျတော့ မဖျက်ခင်က backup ကို ပြန်ယူရတာပေါ့။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      စက်က ပြန်ဖွင့်လို့ မရတော့ပေမဲ့ hard drive ကောင်းနေသေးရင် ဒေတာက ရှိနေသေးတယ်။ ချက်ချင်း သုံးလို့တော့ မရသေးဘူးပေါ့။
+      [[mark:board-1]] မိတ္တူရှိတော့ တခြားစက်ကနေ ဆက်ဖတ်လို့ရတယ်။ ဒါပေမဲ့ မီးတစ်ပြိုင်တည်း ပျက်သွားရင် memory ထဲမှာပဲ ရှိတာတွေ အကုန်ပျောက်နိုင်ပါတယ်။
+      [[mark:board-2]] ဒေတာပျက်နေတာကို မသိလိုက်လို့ ပျက်ပြီးသားမူကိုပဲ မိတ္တူတွေ ဆက်ကူးမိရင်တော့ အရင်က သိမ်းထားတဲ့ backup အဟောင်းထိ ပြန်ရှာရမယ်နော်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 226-227
+      - title: Martin Kleppmann · First edition (2017) · Chapter 7 · pp. 226–227
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: ပထမမေးခွန်းမှာတော့ မီးရှိမှ အချက်အလက်ကို ထိန်းထားနိုင်တဲ့ RAM ထဲမှာပဲ ရှိသေးလို့ နှစ်စောင်လုံး ပျောက်နိုင်တယ်ဆိုတဲ့ အဖြေ ခ ပါ။ [[mark:notes]] ဒီတော့ သိမ်းပြီးပြီဆိုတဲ့ ကတိနောက်မှာ ဘယ်အထိ ပျက်လို့ရတယ်ဆိုတဲ့ အခြေအနေ အမြဲပါပါတယ်။ အဝေးစက်က အဖြေကို မစောင့်ရင် နောက်ဆုံးအမှာက အဲဒီဆီ မရောက်သေးတာ ဖြစ်နိုင်သလို၊ disk ကို ထိန်းတဲ့ software က မှားလို့ ပျက်နေတဲ့ စာရင်းကိုပဲ backup ယူထားမိတာလည်း ဖြစ်နိုင်ပါတယ်။ ဒါကြောင့် မူဟောင်းတွေ ထားပြီး တကယ် ပြန်တင်ကြည့်ဖို့ လိုတာပါ။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      Leader က မိတ္တူကူးလို့ မပြီးခင် အောင်မြင်ကြောင်း ပြန်ဖြေပြီး ပျက်သွားရင် အသစ်ရေးလိုက်တာကို မိတ္တူမှာ သေချာပေါက် တွေ့မလား။
+      [[mark:answer]] တွေ့ချင်မှ တွေ့မယ်။ Asynchronous replication မှာ အဖြေပြန်ချိန်နဲ့ မိတ္တူဆီ ရောက်ချိန်ကြား ကွာနိုင်လို့ပါ။
+
+      Durability ကို စစ်ရင် ဘာပျက်သွားရင် ဘယ်မိတ္တူကနေ ပြန်ရမလဲလို့ မေးကြည့်ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 226-227
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: Python မှာတော့ မိတ္တူတစ်စောင်စီကို ဘယ်မှာ ထားသလဲဆိုတဲ့ နာမည်နဲ့ပဲ မှတ်ထားပါတယ်။ [[mark:select]] အပေါ်က နှစ်ခုလုံး RAM ပါ။ အောက်မှာ မီးပျက်ရင် ဘယ်တစ်စောင်ကို ဆက်သိမ်းထားမယ်လို့ ရေးထားလဲ သတိထားမိလား။ [[mark:run]] Run နှိပ်ပြီး ကျန်တဲ့ အရေအတွက် ကြည့်ကြမယ်။ [[mark:baseline]] သုညလို့ ထွက်ပါတယ်။ နှစ်စောင်စလုံး မီးတစ်ခါပြတ်တာနဲ့ အတူပျောက်သွားတာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 226-227
+      - title: Martin Kleppmann · First edition (2017) · Chapter 7 · pp. 226–227
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: '["RAM", "RAM"]'
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: copies left 0
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: copies left 0
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: မိတ္တူအရေအတွက် မတိုးဘဲ တစ်စောင်ကို နေရာပြောင်းထားရင်ရော။ [[mark:change]] ဒုတိယတစ်စောင်ကို ရွှေ့ကြည့်ရအောင်။ [[mark:insert]] အခု ပထမတစ်စောင်က RAM၊ ဒုတိယတစ်စောင်က disk ပေါ်မှာ ရှိနေပါပြီ။ မီးပျက်တာကတော့ အရင်အတိုင်းပါပဲ။ [[mark:rerun]] ပြန်ပြီး Run ကြည့်မယ်နော်။ [[mark:compare]] သုညကနေ တစ်စောင် ကျန်လာပြီ။ disk ပေါ် တကယ် ရေးပြီးသွားပြီ၊ အဲဒီ disk ကိုယ်တိုင်လည်း ကောင်းနေသေးတယ်လို့ ဒီဥပမာမှာ ယူထားလို့ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 226-227
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: '["RAM", "RAM"]'
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "copies = "
-        text: '["RAM", "disk"]  # '
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: copies left 1
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: copies left 1
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: ဒါဆို ဆိုင်တစ်ဆိုင်လုံး ပျက်သွားပြီး အဝေးက ဆိုင်ခွဲပဲ ကျန်တဲ့အခါ အခုလေးတင် လက်ခံလိုက်တဲ့ အမှာလေးပါ ရှိနေစေချင်တယ် ဆိုပါစို့။ [[mark:pause]] ဝယ်သူကို ဘယ်အချိန်ကျမှ အတည်ပြုကြောင်း ပြန်ပြောရင် ကောင်းမလဲ။ [[mark:solution]] အဝေးစက်မှာပါ သိမ်းပြီးကြောင်း ပြန်ကြားရတဲ့အထိ စောင့်ပေးရမှာပါ။ အဲဒီအတွက် ခရီးဝေးလေ ဝယ်သူက နည်းနည်းပိုစောင့်ရလေ ဖြစ်သွားတာပေါ့။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 226-227
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: နောက်တစ်ခါ သိမ်းပြီးပြီလို့ ကြားရင် တစ်ချက် ဆက်မေးကြည့်ပါနော်။ စက်တစ်လုံး ပျက်ရင်လား၊ တစ်ဆိုင်လုံး မီးပျက်ရင်လား။ ဘာဖြစ်ရင်တောင် ပြန်ရမယ်ဆိုတာ သိမှ အဲဒီကတိကို ကိုယ့်လုပ်ငန်းမှာ သုံးလို့ရမှာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 7 · pp. 226-227
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

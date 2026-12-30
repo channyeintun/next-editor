@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-042-scale-out
-  title: DDIA 042 · နှစ်ဂိတ်ခွဲရင် ကားစာရင်း နှစ်ဆရမလား
+  title: DDIA 042 · စာရွက် ဆယ့်နှစ်ရွက်မှာ record ဘယ်နှခု ပါသလဲ။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,245 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        trips = {"A", "B", "C", "D"}
-        sites = [trips.copy(), trips.copy()]
-        remaining = sites[1]
-        print("found", sorted(remaining))
-        print("missing", sorted(trips - remaining))
+        # Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 145–151
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: နှစ်ဂိတ်ခွဲရင် ကားစာရင်း နှစ်ဆရမလား
+    - id: focus
+      name: စာရွက် ဆယ့်နှစ်ရွက်မှာ record ဘယ်နှခု ပါသလဲ။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 05　·　042</span><b>Shared-nothing systems</b></header><article data-fit>နှစ်ဂိတ်ခွဲရင် ကားစာရင်း နှစ်ဆရမလား</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="24" y="138" width="164" height="76" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:0.45s" text-anchor="middle" x="106" y="184" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">DATA</text><rect class="node" x="315" y="84" width="174" height="71" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.66s" d="M192 174H248V119H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.46s" text-anchor="middle" x="402" y="128" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">PART 1</text><rect class="node" x="315" y="189" width="174" height="71" rx="12" style="--at:0.36s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.02s" d="M192 174H248V224H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.82s" text-anchor="middle" x="402" y="233" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">PART 2</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 145-151</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>5  /  042</strong></header>
+         <section><h1>စာရွက် ဆယ့်နှစ်ရွက်မှာ record ဘယ်နှခု ပါသလဲ။</h1><div class="topics"><article style="--delay:0s"><b>Shared nothing</b></article><article style="--delay:0.21s"><b>Two partitions</b></article><article style="--delay:0.42s"><b>Two replicas each</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 145–151</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 05　·　042</span><b>Shared-nothing systems</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ရန်ကုန်ဂိတ် ပိတ်သွားလည်း မန္တလေးမှာ ခရီးစဉ်အားလုံး ဆက်ရှာချင်တယ်။ ဂိတ်နှစ်ခုကြား စာရင်းကို ဘယ်လို ခွဲမလဲ။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">တစ်ဂိတ် တစ်ဝက်စီ</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">တစ်ဂိတ် တစ်စုံစီ</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 145-151</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 05　·　042</span><b>Shared-nothing systems</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">အပိုင်းသုံးခုကို တစ်ခုနှစ်စုံစီ သိမ်းရင် စုစုပေါင်း မိတ္တူ ဘယ်နှခုလဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 145-151</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 05　·　042</span><b>Shared-nothing systems</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">ဆံ့ဖို့ ခွဲပါ။ ပျက်လည်း ရဖို့ ပွားပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">1 big node</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">shared RAM</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">2 nodes</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">shared disk</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">2 sites</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">own disks</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 145-151</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Shared-nothing systems</strong></header>
+         <section><h1>စာရွက် ဆယ့်နှစ်ရွက်စလုံးထဲမှာ မထပ်တဲ့ record ဘယ်နှခု ရှိသလဲ။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 145–151</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 1 big node
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Shared nothing
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: shared RAM
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Two partitions
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 2 nodes
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Two replicas each
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: shared disk
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 2 sites
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: own disks
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -264,58 +123,28 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          found ['A', 'B', 'C', 'D']
-          missing []
-      rerun:
-        status: success
-        output: |
-          found ['C', 'D']
-          missing ['A', 'B']
+    results: {}
 scenes:
-  - id: predict
-    chapter: နှစ်ဂိတ်ခွဲရင် ကားစာရင်း နှစ်ဆရမလား
-    narration: ဒီအပိုင်းမှာတော့ ရန်ကုန်နဲ့ မန္တလေး၊ ကားဂိတ် နှစ်ခုကနေ လက်မှတ်ရောင်းကြည့်ကြမယ်။ [[mark:choice]] ရန်ကုန်ဂိတ်က စက်တွေအကုန် ပိတ်သွားတဲ့ အချိန်မှာတောင် မန္တလေးဘက်က ခရီးစဉ်အားလုံး ဆက်ရှာလို့ ရချင်တယ်။ [[mark:think]] ဒါဆို စာရင်းတွေကို တစ်ဂိတ် တစ်ဝက်စီ ခွဲထားရမလား၊ တစ်ဂိတ် တစ်စုံစီ ထားရမလား။ [[mark:clue]] ပုံထဲက ဂိတ်တစ်ခုကို လက်နဲ့ ကွယ်ကြည့်လိုက်ရင် ကျန်တဲ့ဘက်မှာ ဘယ်ခရီးစဉ်တွေ မြင်ရသေးလဲနော်။
+  - id: focus
+    chapter: စာရွက် ဆယ့်နှစ်ရွက်မှာ record ဘယ်နှခု ပါသလဲ။
+    narration: ဒုတိယပိုင်း အစက ပုံထဲမှာ စာရွက် ဆယ့်နှစ်ရွက် မြင်ရပါတယ်။ ဒါပေမဲ့ တစ်ရွက်ချင်းစီရဲ့ နံပါတ်ကို လိုက်ကြည့်ရင် တူတာတွေ ရှိတယ်နော်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 145-151
+      - title: Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 145–151
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 145 · Distributed Data
     narration: စာအုပ်ရဲ့ ဒုတိယပိုင်း အစမှာ data ကို ဘာလို့ စက်အများကြီးပေါ် ဖြန့်ထားချင်တာလဲဆိုတဲ့ အကြောင်း သုံးခု ပြထားပါတယ်။ တစ်လုံးတည်းနဲ့ မနိုင်တော့တာ၊ တစ်လုံးပျက်လည်း ဆက်သုံးချင်တာ၊ အဝေးကလူကို အကြာကြီး မစောင့်စေချင်တာမျိုးပေါ့။ ဘယ်အကြောင်းကြောင့် ခွဲတာလဲပေါ် မူတည်ပြီး ခွဲပုံကလည်း ကွာသွားပါမယ်။
@@ -323,7 +152,7 @@ scenes:
       - title: DDIA · 2017 · Ch. 5 · p. 145 · Distributed Data
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -404,190 +233,75 @@ scenes:
         page: 7
         zoom: 1.72
         y: 0
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: ကဲ၊ whiteboard မှာ စက်တိုးလို့ရတဲ့ နည်းလမ်းတွေကို အရင်ယှဉ်ကြည့်မယ်။ စက်ကြီးတစ်လုံးထဲမှာ CPU အများကြီးက memory ကို မျှသုံးနိုင်အောင် လုပ်တာက scale up လုပ်တဲ့နည်း တစ်မျိုးပါ။ စက်အရွယ်အစား နှစ်ဆကြီးတိုင်း အလုပ်လည်း နှစ်ဆ ပြီးမယ်လို့တော့ ပြောလို့ မရပါဘူး။ [[mark:next]] နောက်တစ်နည်းက စက်နှစ်လုံးမှာ memory သီးခြားစီ ရှိပြီး disk ကို အတူသုံးတာပါ။ ဒါလည်း disk ပေါ်က တစ်နေရာတည်းကို ပြင်ဖို့ အလှည့်စောင့်ရရင် နှေးနိုင်သေးတယ်နော်။ [[mark:last]] ကျွန်တော်တို့ ကားဂိတ်တွေလို တစ်ဂိတ်စီမှာ ကိုယ်ပိုင် disk၊ ကိုယ်ပိုင် memory နဲ့ သုံးပြီး network ကနေ ညှိကြမယ်ဆိုရင်တော့၊ နောက်ထပ် စက်တွေ တိုးပြီး scale out လုပ်လို့ ရပါပြီ။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      စက်တစ်လုံးစီမှာ ကိုယ်ပိုင် memory နဲ့ disk ရှိပြီး network ကနေ ဆက်သွယ်ကြပါတယ်။ အခု ဘယ် data ကို ဘယ်စက်မှာ ထားမလဲ ဆုံးဖြတ်ရတော့မယ်။
+      [[mark:board-1]] ပုံကို ဘယ်ကနေ ညာဘက် ကြည့်လိုက်ရင် အမှတ် တစ်ရာ့သုံးဆယ့်ခြောက်ဟာ ပထမအပိုင်းမှာပဲ ပါပါတယ်။ မတူတဲ့ record တွေ ခွဲသိမ်းတာကို partitioning လို့ ခေါ်ပါတယ်။
+      [[mark:board-2]] အပေါ်အောက် လိုက်ကြည့်ရင်တော့ အဲဒီအမှတ်ပဲ နှစ်နေရာမှာ တွေ့ရမယ်။ အပိုင်းတစ်ခုစီကို နှစ်စုံထားတာက replication ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 145-151
+      - title: Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 145–151
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: အစက လိုချင်တာ ရန်ကုန်ဂိတ် ပိတ်လည်း ခရီးစဉ်အားလုံး ရှာနိုင်ဖို့ဆိုတော့ အဖြေ ခ၊ တစ်ဂိတ် တစ်စုံစီ ထားရပါမယ်။ တစ်ဝက်စီ ခွဲထားတဲ့ နည်းကတော့ တစ်စက်တည်း မဆံ့တော့တဲ့အခါ အသုံးဝင်တာပေါ့။ [[mark:notes]] အနီးဆုံးဂိတ်က ဖတ်ရင် စောင့်ရချိန် သက်သာတယ်၊ ဖတ်ချင်သူတွေကို မိတ္တူတွေကြား ခွဲပေးလိုက်ရင်လည်း ပိုပြီး လက်ခံနိုင်ပါတယ်။ ဒါပေမဲ့ ခုံတစ်ခုံ ပြောင်းတိုင်း နှစ်ဂိတ်လုံးကို ပြောပေးရတော့မယ်နော်။ အလုပ်များလာရင် စာရင်းကို အပိုင်းတွေ ခွဲပြီး တစ်ပိုင်းစီကို မိတ္တူ ထပ်ပွားနိုင်ပါတယ်။ ရေးခွင့်ကို တစ်စက်တည်း ပေးမလား၊ အများကြီး ပေးမလား၊ leader မထားဘဲ အဖွဲ့လိုက် လက်ခံမလားဆိုတာတော့ လိုင်းပြတ်ရင် ကိုယ် ဘာတွေ ဆက်လုပ်ပေးချင်လဲပေါ် မူတည်ပါတယ်။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      စာရွက် ဆယ့်နှစ်ရွက်စလုံးထဲမှာ မထပ်တဲ့ record ဘယ်နှခု ရှိသလဲ။
+      [[mark:answer]] တစ်ခုစီ နှစ်စုံရှိလို့ ခြောက်ခုပါ။ နှစ်ပိုင်း ခွဲထားတာနဲ့ တစ်ပိုင်းစီကို မိတ္တူပွားတာ တွဲသုံးထားပါတယ်။
+
+      ပုံထဲမှာ အလျားလိုက်ကြည့်ရင် အပိုင်းကွဲပြီး အပေါ်အောက်မှာ မိတ္တူချင်း တူပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 145-151
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အခု Python မှာ ဂိတ်တစ်ခုစီရဲ့ ခရီးစဉ်တွေကို set တစ်ခုစီနဲ့ ပြထားပါတယ်။ ရန်ကုန်ဂိတ် ပိတ်သွားတဲ့သဘောနဲ့ ဒုတိယဂိတ်က စာရင်းကိုပဲ ဖတ်ကြည့်မယ်။ [[mark:select]] ဒီမှာ ဂိတ်နှစ်ခုစလုံးကို ခရီးစဉ် အပြည့်အစုံ ကူးပေးထားတာဆိုတော့ မူလစာရင်းထဲက ဖတ်ရတာတွေ နုတ်လိုက်ရင် ဘာကျန်မလဲ။ [[mark:run]] ကဲ၊ Run ကြည့်ကြမယ်။ [[mark:baseline]] လေးခုစလုံး ရနေတဲ့အတွက် missing ဘက်မှာ ဘာမှ မကျန်ပါဘူး။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 145-151
+      - title: Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 145–151
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: "[trips.copy(), trips.copy()]"
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: found ['A', 'B', 'C', 'D']
-      - id: check-run-1
-        type: expect.output
-        at:
-          afterAction: run
-        contains: missing []
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: missing []
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: ဒါဆို ပထမဂိတ်မှာ အေနဲ့ ဘီ၊ ဒုတိယဂိတ်မှာ စီနဲ့ ဒီဆိုပြီး ခွဲထားကြည့်ရင်ရော။ [[mark:change]] ဒီတစ်ကြောင်းကို နှစ်ပိုင်း ခွဲပြီး ကိုယ်တိုင် ထည့်ကြည့်ပါ။ [[mark:insert]] အခုလည်း ဒုတိယဂိတ်ပဲ ဖွင့်ထားတယ်နော်။ ပျောက်သွားမယ့် ခရီးစဉ်တွေကို ကြိုတွက်ကြည့်ပါဦး။ [[mark:rerun]] တစ်ခေါက် ထပ်စမ်းမယ်။ [[mark:compare]] မိတ္တူ နှစ်စုံတုန်းက လေးခုလုံး ရခဲ့ပြီး အခု အေနဲ့ ဘီကို မတွေ့တော့ပါဘူး။ တစ်ဖက်မှာလည်း ဂိတ်တစ်ခုစီက သိမ်းရတဲ့ ပမာဏက ထက်ဝက် လျော့သွားပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 145-151
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: "[trips.copy(), trips.copy()]"
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: 'trips = {"A", "B", "C", "D"}
-
-            sites = '
-        text: '[{"A", "B"}, {"C", "D"}]  # '
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: found ['C', 'D']
-      - id: check-rerun-1
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: missing ['A', 'B']
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: missing ['A', 'B']
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: ဒီနည်းနှစ်ခုကို တွဲသုံးပြီး ခရီးစဉ်စာရင်း သုံးပိုင်းခွဲ၊ တစ်ပိုင်းကို နှစ်စုံစီ ထားမယ်ဆိုရင်ရော။ [[mark:pause]] အားလုံးပေါင်း အပိုင်းဘယ်နှခု သိမ်းရမလဲ၊ ဘယ်နေရာတွေမှာ ထားကြမလဲ စဉ်းစားကြည့်ပါ။ [[mark:solution]] သုံးကို နှစ်နဲ့ မြှောက်တော့ ခြောက်ခုပါ။ အပိုင်းတူတဲ့ နှစ်ခုစလုံး တစ်ခါတည်း ပျက်မသွားအောင် အတူတူ ပျက်နိုင်တဲ့ စက်တွေပေါ်မှာ ခွဲမထားမိဖို့ အရေးကြီးပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 145-151
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: ဒီတော့ တစ်စက်တည်း မဆံ့တော့ရင် အပိုင်းခွဲမယ်၊ တစ်စက်ပျက်လည်း ပြန်ရချင်ရင် မိတ္တူပွားမယ်။ အခု အရင်ဆုံး လေ့လာရမှာက မိတ္တူတွေကို ဘယ်လို တူအောင် ထိန်းပေးမလဲဆိုတာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 145-151
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

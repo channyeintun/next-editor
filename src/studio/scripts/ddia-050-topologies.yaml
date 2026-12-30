@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-050-topologies
-  title: DDIA 050 · မဖွင့်ရသေးတဲ့ ခရီးကို ပြင်ခိုင်းတယ်
+  title: DDIA 050 · အတန်း မထည့်ရသေးခင် ပြင်ခိုင်းတဲ့စာ ဘယ်လို ရောက်လာသလဲ။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,245 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        direct = 9
-        via_c = 2 + 3
-        arrivals = [(direct, "create"), (via_c, "edit")]
-        for second, event in sorted(arrivals):
-            print(second, event)
+        # Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 175–177
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: မဖွင့်ရသေးတဲ့ ခရီးကို ပြင်ခိုင်းတယ်
+    - id: focus
+      name: အတန်း မထည့်ရသေးခင် ပြင်ခိုင်းတဲ့စာ ဘယ်လို ရောက်လာသလဲ။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 05　·　050</span><b>Replication topology</b></header><article data-fit>မဖွင့်ရသေးတဲ့ ခရီးကို ပြင်ခိုင်းတယ်</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="24" y="138" width="164" height="76" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:0.45s" text-anchor="middle" x="106" y="184" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">UPDATE</text><rect class="node" x="315" y="34" width="174" height="71" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.66s" d="M192 174H248V69H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.46s" text-anchor="middle" x="402" y="78" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">A</text><rect class="node" x="315" y="139" width="174" height="71" rx="12" style="--at:0.36s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.02s" d="M192 174H248V174H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.82s" text-anchor="middle" x="402" y="183" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">B</text><rect class="node" x="315" y="244" width="174" height="71" rx="12" style="--at:0.54s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.38s" d="M192 174H248V279H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.18s" text-anchor="middle" x="402" y="288" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">C</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 175-177</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>5  /  050</strong></header>
+         <section><h1>အတန်း မထည့်ရသေးခင် ပြင်ခိုင်းတဲ့စာ ဘယ်လို ရောက်လာသလဲ။</h1><div class="topics"><article style="--delay:0s"><b>Replication paths</b></article><article style="--delay:0.21s"><b>Insert on leader 1</b></article><article style="--delay:0.42s"><b>Update reaches leader 2</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 175–177</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 05　·　050</span><b>Replication topology</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">အေက ခရီးအသစ်ဖွင့်ပြီး စီက အချိန်ပြင်လိုက်တယ်။ ဘီဆီမှာ ပြင်ခိုင်းတာ အရင်ရောက်ရင် ချက်ချင်း သုံးလို့ရမလား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">ရောက်သလို သုံးမယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">မူလမှတ်တမ်း ရောက်အောင်စောင့်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 175-177</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 05　·　050</span><b>Replication topology</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">မူလခရီး မရောက်သေးဘူးဆိုတာ ပြင်စာကနေ ဘယ်လို သိမလဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 175-177</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 05　·　050</span><b>Replication topology</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">အရင်ရောက်တာနဲ့ အရင်ဖြစ်တာကို မရောပါနဲ့။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">A to B</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">create at 9</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">A to C</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">create at 2</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">C to B</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">edit at 5</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 175-177</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Replication topology</strong></header>
+         <section><h1>ဒီလို ပြောင်းပြန် ရောက်လာတာကြောင့် အပြိုင်ရေးထားတယ်လို့ ပြောလို့ရမလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 175–177</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: A to B
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Replication paths
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: create at 9
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Insert on leader 1
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: A to C
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Update reaches leader 2
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: create at 2
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: C to B
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: edit at 5
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -264,58 +123,28 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          5 edit
-          9 create
-      rerun:
-        status: success
-        output: |
-          4 create
-          5 edit
+    results: {}
 scenes:
-  - id: predict
-    chapter: မဖွင့်ရသေးတဲ့ ခရီးကို ပြင်ခိုင်းတယ်
-    narration: ခရီးစဉ် အသစ်တစ်ခုကို အေမှာ ဖွင့်လိုက်ပြီး အဲဒီခရီးစဉ်ကို စီက မြင်လို့ ထွက်ချိန်လေး ပြင်လိုက်ပါတယ်။ [[mark:choice]] ထူးဆန်းတာက ဘီဆီကျတော့ ခရီးစဉ် ဖွင့်တဲ့စာ မရောက်သေးဘဲ ထွက်ချိန် ပြင်ပေးပါဆိုတဲ့စာက အရင် ရောက်လာတယ်နော်။ [[mark:think]] ဘီက အဲဒီစာကို ရောက်ရောက်ချင်း သုံးလိုက်လို့ ရမလား၊ ခဏ သိမ်းထားရမလား။ [[mark:clue]] ကိုယ့်ဇယားထဲမှာ ခရီးစဉ်ကိုက မရှိသေးရင် ဘယ်အတန်းရဲ့ အချိန်ကို ပြင်ပေးရမလဲနော်။
+  - id: focus
+    chapter: အတန်း မထည့်ရသေးခင် ပြင်ခိုင်းတဲ့စာ ဘယ်လို ရောက်လာသလဲ။
+    narration: ပုံထဲမှာ client အေက အတန်းတစ်ကြောင်း အရင်ထည့်တယ်၊ ဘီက အဲဒီအတန်းကို မြင်ပြီးမှ ပြင်ပါတယ်။ ဒါပေမဲ့ leader နှစ်ကတော့ ပြင်ခိုင်းတဲ့စာကို အရင် ရလိုက်တယ်နော်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 175-177
+      - title: Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 175–177
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 175 · Figure 5-8
     narration: အခုပုံသုံးခုလုံးမှာ စက်လေးလုံးစီ တူပေမဲ့ ချိတ်ထားပုံ မတူပါဘူး။ ဘယ်ဘက်က တစ်ပတ် ပတ်ပို့တယ်၊ အလယ်က ဗဟိုစက်ကို ဖြတ်ပြီး ပို့တယ်၊ ညာဘက်မှာတော့ အချင်းချင်း တိုက်ရိုက် ပို့ပါတယ်။ အလယ်ပုံရဲ့ ဗဟိုကို လက်နဲ့ ကွယ်ကြည့်လိုက်ရင် ကျန်တဲ့ သုံးလုံးကြား စာပို့ဖို့ လမ်းမကျန်တော့ဘူးနော်။
@@ -323,7 +152,7 @@ scenes:
       - title: DDIA · 2017 · Ch. 5 · p. 175 · Figure 5-8
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -362,188 +191,75 @@ scenes:
         page: 3
         zoom: 1.72
         y: 0
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: ကဲ၊ ဘီဆီမှာ အစဉ် ဘယ်လို ပြောင်းပြန်ဖြစ်သွားလဲ whiteboard ပေါ်မှာ တွက်ကြည့်ရအောင်။ အေက ဘီဆီ ခရီးစဉ်ဖွင့်တဲ့စာ တိုက်ရိုက် ပို့တဲ့လမ်းက နှေးလို့ ကိုးစက္ကန့်ကျမှ ရောက်မယ်။ [[mark:next]] တစ်ချိန်တည်းမှာပဲ စီဆီ ပို့လိုက်တာကျတော့ နှစ်စက္ကန့်နဲ့ ရောက်ပါတယ်။ ဒါကြောင့် စီက ခရီးစဉ်ကို မြင်ပြီး ထွက်ချိန် ပြင်လိုက်နိုင်တာပေါ့။ [[mark:last]] စီကနေ ဘီဆီ ပြင်တဲ့စာ ထပ်ပို့တာ သုံးစက္ကန့် ကြာရင် စုစုပေါင်း ငါးစက္ကန့်မှာ ရောက်သွားပါပြီ။ တိုက်ရိုက် လာနေတဲ့ ခရီးစဉ်ဖွင့်စာထက် လေးစက္ကန့်တောင် စောသွားတယ်နော်။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      စက်ဝိုင်းပုံနဲ့ ကြယ်ပုံမှာ ကြားစက်ကနေ တစ်ဆင့်ပို့ရပါတယ်။ အချင်းချင်း တိုက်ရိုက် ဆက်ထားရင်တော့ လမ်းတစ်ခုနဲ့တစ်ခု ကြာချိန် ကွာနိုင်တယ်။
+      [[mark:board-1]] အေ ထည့်လိုက်တဲ့ အတန်းကို leader တစ်ကနေ ပို့ပေးတော့ leader သုံးဆီ အရင်ရောက်ပါတယ်။ ဘီက အဲဒီမှာ မြင်ပြီးမှ ပြင်လိုက်တာပါ။
+      [[mark:board-2]] သုံးကနေ နှစ်ဆီ ပို့တဲ့လမ်းက မြန်တော့ တစ်ဆီက လာနေတဲ့ မူလအတန်းကို ပြင်ချက်က ကျော်တက်သွားပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 175-177
+      - title: Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 175–177
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: ဒီတော့ အဖြေ ခ၊ မူလခရီးစဉ် ရောက်လာတဲ့အထိ ပြင်တဲ့စာကို သိမ်းထားရပါမယ်။ အတန်း ရှာမတွေ့လို့ဆိုပြီး ပယ်လိုက်ရင် နောက်မှ ခရီးစဉ် ရောက်လာတဲ့အခါ အချိန်ဟောင်းနဲ့ပဲ ကျန်ခဲ့မှာပါ။ [[mark:notes]] စက်တိုင်း တိုက်ရိုက် ချိတ်ထားရင် ကြားက တစ်လုံးပျက်လည်း အဆင်ပြေပေမဲ့ လမ်းကြောင်း ကွာတဲ့အတွက် အခုလို အစဉ်လွဲနိုင်ပါတယ်။ စက်ဝိုင်းပုံမှာတော့ ဘေးက တစ်လုံးဆီပဲ လွှဲမယ်၊ ကြယ်ပုံမှာ ဗဟိုကနေ ဖြန့်မယ်။ ဖြတ်လာတဲ့ စက်အမှတ်တွေ ထည့်ပေးလိုက်ရင် ပတ်ပြီး ပြန်လာတဲ့စာလည်း သိနိုင်တယ်။ ဒါပေမဲ့ ကြားစက် ပျက်ရင် လမ်းပြတ်နိုင်တယ်နော်။ ဘယ်ပုံစံ သုံးသုံး ဘာကိုမြင်ပြီးမှ ဘာလုပ်ခဲ့တာလဲဆိုတာ နာရီကြည့်ရုံနဲ့ မဆုံးဖြတ်သင့်ပါဘူး။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      ဒီလို ပြောင်းပြန် ရောက်လာတာကြောင့် အပြိုင်ရေးထားတယ်လို့ ပြောလို့ရမလား။
+      [[mark:answer]] မရပါဘူး။ ဘီက အေထည့်တာကို မြင်ပြီးမှ ပြင်ထားလို့ မူလအတန်းကို အရင်ထည့်ပြီးမှ ပြင်ချက်ကို သုံးရပါတယ်။
+
+      လမ်းမှာ အရင်ရောက်တဲ့ အစဉ်နဲ့ တကယ် မူတည်နေတဲ့ အစဉ် ကွာနိုင်ပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 175-177
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အခု Python မှာ စီကနေ တစ်ဆင့်သွားတဲ့ လမ်းအတွက် ကြာချိန်နှစ်ခုကို ပေါင်းထားပါတယ်။ စီမှာ ထွက်ချိန် ပြင်ဖို့ ကြာတာကိုတော့ ခဏ ဖယ်ထားမယ်နော်။ [[mark:select]] ဒီမှာ အချိန်နဲ့ စာအမျိုးအစား တွဲထားပေးတော့ အချိန်လိုက် စီကြည့်တာနဲ့ ဘယ်စာ အရင်ရောက်မလဲ သိနိုင်ပါပြီ။ [[mark:run]] Run ကြည့်ရအောင်။ [[mark:baseline]] ငါးစက္ကန့်မှာ ပြင်တဲ့စာ၊ ကိုးစက္ကန့်မှာမှ ဖွင့်တဲ့စာ ရောက်လာပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 175-177
+      - title: Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 175–177
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: direct = 9
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: 5 edit
-      - id: check-run-1
-        type: expect.output
-        at:
-          afterAction: run
-        contains: 9 create
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: 9 create
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: အခု အလုပ်လုပ်တဲ့ အစဉ်ကို လုံးဝ မပြောင်းဘဲ တိုက်ရိုက် သွားတဲ့လမ်းကိုပဲ မြန်အောင် လုပ်ကြည့်ချင်ပါတယ်။ [[mark:change]] ကိုးစက္ကန့် နေရာမှာ လေးစက္ကန့်လို့ ထည့်ကြည့်ပါဦး။ [[mark:insert]] စီကတစ်ဆင့်လာတာက ငါးစက္ကန့် ကြာတုန်းပဲနော်။ [[mark:rerun]] ကဲ၊ ထပ်ပြီး Run ကြည့်ပါမယ်။ [[mark:compare]] ကိုးစက္ကန့်တုန်းက ပြင်တဲ့စာ အရင်ရောက်ပေမဲ့ လေးစက္ကန့် ဖြစ်သွားတဲ့အခါ ဖွင့်တဲ့စာ အရင်ရောက်ပါတယ်။ လမ်းမှာ ကြာချိန် ပြောင်းတာနဲ့ အစဉ်ပါ ပြောင်းသွားတာပေါ့။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 175-177
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: direct = 9
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: ""
-        text: "direct = 4  # "
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: 4 create
-      - id: check-rerun-1
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: 5 edit
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: 4 create
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: ဒါဆို ပြင်တဲ့စာ တစ်စောင်တည်း ရထားတဲ့ ဘီက မူလခရီးစဉ်ကို စောင့်ရဦးမယ်ဆိုတာ ဘယ်လိုသိမလဲ။ [[mark:pause]] စီက အချိန်ပြင်တုန်းက မြင်ထားတဲ့ အချက်တွေထဲက ဘာကို ထည့်ပို့ပေးရမလဲ စဉ်းစားပါဦး။ [[mark:solution]] စီ မြင်ခဲ့တဲ့ ခရီးစဉ်အမှတ်ရော၊ အဲဒီအချိန်က version ရော တွဲပို့ပေးရပါမယ်။ ဒါဆို ဘီက သူ့ဆီမှာ အဲဒီအထိ ရောက်ပြီးပြီလား တိုက်စစ်လို့ ရပြီပေါ့။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 175-177
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: ဒီမှာ သိထားဖို့က ကိုယ့်ဆီ အရင်ရောက်လာတဲ့စာဟာ ဟိုဘက်မှာ အရင်ဆုံး ဖြစ်ခဲ့တာလို့ တန်းယူလို့ မရဘူးဆိုတာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 175-177
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

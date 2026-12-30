@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-136-timeliness-integrity
-  title: DDIA 136 · စောင့်ရင် ရမလား၊ ပြန်ပြင်မှ ရမလား
+  title: DDIA 136 · စာရင်းနောက်ကျတာနဲ့ စာရင်းမှားတာ ဘယ်လိုခွဲမလဲ။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,245 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        source = {"A", "B", "C"}
-        view = {"A", "B"}
-        pending = {"C"}
-        after_wait = view | pending
-        print("still missing", sorted(source - after_wait))
+        # Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 524–528
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: စောင့်ရင် ရမလား၊ ပြန်ပြင်မှ ရမလား
+    - id: focus
+      name: စာရင်းနောက်ကျတာနဲ့ စာရင်းမှားတာ ဘယ်လိုခွဲမလဲ။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 12　·　136</span><b>Timeliness and integrity</b></header><article data-fit>စောင့်ရင် ရမလား၊ ပြန်ပြင်မှ ရမလား</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="57" y="243" width="396" height="60" rx="8" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.65s" text-anchor="middle" x="255" y="281" font-family="Arial" font-size="23" font-weight="700" fill="#a3c8ee">LOG</text><rect class="node" x="57" y="148" width="396" height="60" rx="8" style="--at:0.28s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.95s" text-anchor="middle" x="255" y="186" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">VIEWS</text><path class="wire" style="--at:1.04s" d="M150 240v-29m-7 8l7 -8 7 8 M360 240v-29m-7 8l7 -8 7 8" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><rect class="node" x="57" y="53" width="396" height="60" rx="8" style="--at:0.56s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:2.25s" text-anchor="middle" x="255" y="91" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">APPS</text><path class="wire" style="--at:1.33s" d="M150 145v-29m-7 8l7 -8 7 8 M360 145v-29m-7 8l7 -8 7 8" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 524-528</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>12  /  136</strong></header>
+         <section><h1>စာရင်းနောက်ကျတာနဲ့ စာရင်းမှားတာ ဘယ်လိုခွဲမလဲ။</h1><div class="topics"><article style="--delay:0s"><b>Timeliness</b></article><article style="--delay:0.21s"><b>Integrity</b></article><article style="--delay:0.42s"><b>Exactly once</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 524–528</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 12　·　136</span><b>Timeliness and integrity</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">လက်မှတ်သုံးစောင် ရောင်းပြီး စာရင်းချုပ်မှာ နှစ်စောင်ပဲ ပေါ်တယ်။ စောင့်နေရုံနဲ့ တည့်သွားမလား ဆိုတာ ဖြေဖို့ ဘာအရင်ကြည့်မလဲ။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">တစ်မိနစ်ပြည့်ပြီလား</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">နောက်ဆုံးအရောင်းကို လိုက်ထည့်နိုင်သေးလား</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 524-528</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 12　·　136</span><b>Timeliness and integrity</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">ငွေပြန်အမ်းတာ နှစ်ခါ ထည့်မိလို့ စာရင်းပိုနေတယ်။ နောက်ထပ်တစ်နာရီ စောင့်ရင် ရမလား။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 524-528</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 12　·　136</span><b>Timeliness and integrity</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">အဟောင်းပဲ မြင်နေရတာလား၊ အမှားတကယ် ကျန်နေတာလား ခွဲစစ်ပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">2 processed</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">1 pending</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">3 processed</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">Only 2 shown</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Overbooked</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Compensate</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 524-528</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Timeliness and integrity</strong></header>
+         <section><h1>သုံးတဲ့လူဆီက ငွေနုတ်ပြီး ဆိုင်ဘက်ကို လုံးဝ မပေးဖြစ်တော့ရင် ဘယ်လို အမှားလဲ။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 524–528</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 2 processed
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Timeliness
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 1 pending
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Integrity
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 3 processed
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Exactly once
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Only 2 shown
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Overbooked
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Compensate
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -264,56 +123,28 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          still missing []
-      rerun:
-        status: success
-        output: |
-          still missing ['C']
+    results: {}
 scenes:
-  - id: predict
-    chapter: စောင့်ရင် ရမလား၊ ပြန်ပြင်မှ ရမလား
-    narration: လက်မှတ်သုံးစောင် ရောင်းပြီး စာရင်းချုပ်မှာ နှစ်စောင်ပဲ ပေါ်တယ်ဆိုပါစို့။ [[mark:choice]] စောင့်နေရုံနဲ့ တည့်သွားမလား ဆိုတာ ဖြေဖို့ ဘာအရင်ကြည့်မလဲ။ [[mark:think]] တစ်မိနစ်၊ နှစ်မိနစ် စောင့်ဖို့ထက် ပိုအရေးကြီးတာ ရှိတယ်နော်။ [[mark:clue]] စောင့်စာရင်းထဲမှာ ကျန်သေးတာလား၊ လုံးဝ လွတ်သွားတာလား ခွဲကြည့်ရအောင်။
+  - id: focus
+    chapter: စာရင်းနောက်ကျတာနဲ့ စာရင်းမှားတာ ဘယ်လိုခွဲမလဲ။
+    narration: Credit card စာရင်းမှာ ခုနက သုံးထားတာ မပေါ်သေးဘူး။ နောက်တစ်မျိုးက အဝင်အထွက်တွေကို ကိုယ်တိုင် ပြန်တွက်ကြည့်တော့ နောက်ဆုံးလက်ကျန်နဲ့ မကိုက်ဘူး။ နှစ်မျိုးစလုံးကို ခဏစောင့်လိုက်ရင် ပြေလည်မလား။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 524-528
+      - title: Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 524–528
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 524 · Integrity
     narration: အောက်ဆုံးက အဓိပ္ပာယ်ကို အပေါ်က Timeliness နဲ့ ယှဉ်ဖတ်လိုက်ရင် မိတ္တူ နောက်ကျတာက အချိန်ကြာရင် လိုက်မီနိုင်ပေမဲ့ မူရင်းဇယားထဲ ရှိတဲ့အချက်ကို အညွှန်းက မှားပြီး ချန်ခဲ့တာကိုတော့ ပြန်မေးရုံနဲ့ ပြင်မပေးနိုင်ပါဘူး။ နှစ်ခုစလုံးမှာ ကိုယ်မျှော်လင့်တဲ့ တန်ဖိုး မမြင်ရတာတော့ တူတယ်နော်။
@@ -321,7 +152,7 @@ scenes:
       - title: DDIA · 2017 · Ch. 12 · p. 524 · Integrity
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -388,180 +219,75 @@ scenes:
         page: 5
         zoom: 1.72
         y: 0
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: ကဲ၊ လက်မှတ်သုံးစောင်မှာ နောက်ဆုံးတစ်စောင် အစဉ်ထဲမှာ ကျန်နေသေးတယ်ဆိုရင် ဆက်လည်နိုင်ရင် သုံးစောင် ပြည့်သွားမယ်။ ဒီနေရာမှာ လိုက်မီဖို့ ဘယ်လောက်ကြာမလဲ တိုင်းကြည့်ရမယ်။ [[mark:next]] ဒုတိယမှာတော့ သုံးစောင်လုံး ဖတ်ပြီးသားဖြစ်ပေမဲ့ တစ်စောင် ကျော်မိတယ်။ ဒီအတိုင်း ထားရင် နှစ်စောင်ပဲ ကျန်မယ်ဆိုတော့ အမှားပြင်ပြီး မူရင်းက ပြန်တွက်ရပါမယ်။ [[mark:last]] ဒါပေမဲ့ ခုံပိုရောင်းမိရင် စာရင်းတည့်အောင်လုပ်ရုံနဲ့ မပြီးဘူးလေ။ ခရီးသည် သဘောတူတဲ့ အခြားခုံ ပြောင်းပေးတာ၊ ပြန်အမ်းတာလို အစားထိုးဖြေရှင်းမှု လိုပါတယ်။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      ပြီးခဲ့တဲ့ တစ်ရက်အတွင်း သုံးထားတာ မပေါ်သေးရင် စာရင်းတင်တာ နောက်ကျနေလို့ ဖြစ်နိုင်ပါတယ်။ နောက်မှ ပြန်ကြည့်ရင် ပေါ်လာမယ်ပေါ့။
+      [[mark:board-1]] အရင်လက်ကျန်နဲ့ ဒီတစ်ခါ စာရင်းထဲ ပါသမျှကို ပေါင်းနုတ်ကြည့်လို့ အပိတ်လက်ကျန်နဲ့ မကိုက်ဘူးဆိုရင်တော့ ဘယ်မှာ မှားသလဲ ရှာပြီး ပြင်ရပါပြီ။
+      [[mark:board-2]] အဝင်အထွက် တစ်ခုလောက် ကျန်ခဲ့ရင်ဖြစ်ဖြစ်၊ နှစ်ခါ ထည့်တွက်မိရင်ဖြစ်ဖြစ် ဒီလိုလွဲနိုင်တာကြောင့် ဖြစ်ရပ်တစ်ခုစီ တစ်ကြိမ်ပဲ သက်ရောက်ဖို့ လိုတာပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 524-528
+      - title: Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 524–528
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: ဒုတိယအဖြေအတိုင်း နောက်ဆုံးအရောင်းကို လိုက်ထည့်နိုင်သေးသလား သိဖို့ လိုပါတယ်။ ပြောင်းလဲမှု ရောက်ဖို့ ကြာနေတာက timeliness ပြဿနာပါ။ အမှားနဲ့ ကျော်သွားတာ၊ ထပ်ပေါင်းမိတာ၊ မူရင်းပျက်တာက integrity ပြဿနာ ဖြစ်နိုင်တဲ့အတွက် နှစ်စောင်ဆိုတဲ့ ကိန်းတူပေမဲ့ ဖြေရှင်းနည်း မတူပါဘူး။ [[mark:notes]] လက်ခံပြီးမှ စည်းကမ်းစစ်ပြီး ပြန်ပြင်ခွင့်ပေးတာက လုပ်ငန်းဆုံးဖြတ်ချက်ပါ၊ ဒါကြောင့် စောင့်စာရင်းသွင်းတာနဲ့ ခုံအတည်ပေးတာ ခွဲပြောရပြီး နောက်ပြန်ပြင်မရတဲ့ အဆင့်မတိုင်မီတော့ မဖြစ်မနေ ညှိစစ်ရပါမယ်။ အဲဒီလို လိုတဲ့နေရာမှာပဲ ညှိရင် ဒေသနှစ်ခု လိုင်းကျလည်း သီးခြားလုပ်နိုင်တဲ့ အလုပ်တွေ ဆက်လုပ်နိုင်တဲ့အတွက် ပြန်ဖြေရှင်းစရိတ်၊ ခရီးသည်အတွက် နစ်နာမှုနဲ့ ဝန်ဆောင်မှုရပ်ချိန်ကို အတူ ယှဉ်ကြည့်သင့်ပါတယ်။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      သုံးတဲ့လူဆီက ငွေနုတ်ပြီး ဆိုင်ဘက်ကို လုံးဝ မပေးဖြစ်တော့ရင် ဘယ်လို အမှားလဲ။
+      [[mark:answer]] ဒါက integrity ပျက်တာပါ။ ပေးဖို့ ကြာနေတာနဲ့ ပေးရမယ့်ငွေ လုံးဝ ပျောက်သွားတာ ကွာတယ်နော်။
+
+      အဖြေ ဘယ်လောက်မြန်မြန် မြင်ရသလဲနဲ့ စာရင်း ကိုက်သလားဆိုတာ သီးခြားစစ်ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 524-528
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: Python ထဲမှာ အခုမြင်နေရတဲ့ အရောင်းတွေထဲကို စောင့်နေတဲ့စာတွေ အကုန် ပေါင်းထည့်ကြည့်မယ်။ အဲဒီနောက် မူရင်းအစုထဲကနေ မြင်ရတာတွေ နုတ်လိုက်ရင် ဘာတွေ မရသေးလဲ သိရမယ်။ ဒါပေမဲ့ တန်ဖိုးမှားတာနဲ့ ထပ်တာတွေကိုတော့ ဒီစစ်ချက်တစ်ခုတည်းနဲ့ မမိပါဘူး။ [[mark:select]] C က စောင့်နေတဲ့အထဲမှာ ပါတော့ ဆက်တွက်ပြီးရင် ဘာကျန်မှာလဲ။ [[mark:run]] Run နှိပ်ပြီး အဖြေကို ကြည့်ရအောင်။ [[mark:baseline]] အလွတ်စာရင်းကို တွေ့ရပါတယ်။ အကုန် လိုက်မီသွားပြီပေါ့။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 524-528
+      - title: Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 524–528
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: pending = {"C"}
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: still missing []
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: still missing []
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: ဒီတစ်ခါ ကျန်တဲ့စာရင်းကို အလွတ်ဖြစ်အောင် ပြင်လိုက်ရင် အလုပ်အားလုံးပြီးချိန် ဘာကျန်မလဲ။ [[mark:change]] ဒီမှာ ခဏရပ်ပြီး ကိုယ်တိုင် အရင် စမ်းကြည့်ပါဦး။ [[mark:insert]] C ကို ထပ်လုပ်ပေးမယ့်စာ မရှိတော့ဘူးဆိုတဲ့ အခြေအနေကို အလွတ်အစုနဲ့ ပြထားပါတယ်။ [[mark:rerun]] ပြန်ပြီး Run ကြည့်မယ်။ [[mark:compare]] C ကို ဆက်ထည့်လို့ ရတုန်းက ဘာမှမလိုပေမဲ့ အခု စောင့်စာရင်းမှာ မရှိရင် C တစ်ခု လိုနေသေးတယ်ဆိုတာ မြင်ရပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 524-528
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: pending = {"C"}
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "source = {\"A\", \"B\", \"C\"}
-
-            view = {\"A\", \"B\"}\n"
-        text: "pending = set()  # "
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: still missing ['C']
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: still missing ['C']
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: ဒါဆို ငွေပြန်အမ်းတာ နှစ်ခါ ထည့်မိလို့ စာရင်းပိုနေတယ်လို့ ယူထားမယ်။ နောက်ထပ်တစ်နာရီ စောင့်ရင် ရမလား။ [[mark:pause]] ထပ်နေတဲ့စာကို ဘယ်အလုပ်က လိုက်ဖယ်ပေးမလဲ စဉ်းစားကြည့်ပါ။ [[mark:solution]] ထပ်နေတဲ့ စာရင်းကို အလိုလိုပြင်မယ့် အလုပ်မရှိရင် မရပါဘူး။ မူရင်းလုပ်ငန်းနံပါတ်နဲ့ ပြန်စစ်ပြီး ထပ်တာကို ပြင်ကြောင်း မှတ်တမ်းတင်ထားဖို့ လိုပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 524-528
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: အရောင်းတစ်စောင် ပျောက်နေပုံချင်း တူပေမဲ့ နောက်ကျနေတဲ့ စာရင်းကို စောင့်လို့ရပြီး၊ မှားနေတဲ့ စာရင်းကိုတော့ ဘယ်လောက်စောင့်စောင့် မပြင်ပေးရင် အမှားကျန်နေဦးမှာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 524-528
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

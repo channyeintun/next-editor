@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-109-batch-output
-  title: DDIA 109 · ရှာဖွေမှု ရလဒ်တစ်ဝက်ပဲ ရောက်သေးတယ်
+  title: DDIA 109 · သူငယ်ချင်းအဖြစ် အကြံပြုမယ့်စာရင်းကို ဘယ်လိုလဲမလဲ။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,246 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        expected = {"a", "b", "c"}
-        copied = {"a", "b"}
-        active = "v1"
-        if copied == expected:
-            active = "v2"
-        print(active, sorted(expected - copied))
+        # Martin Kleppmann · First edition (2017) · Chapter 10 · pp. 411–414
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: ရှာဖွေမှု ရလဒ်တစ်ဝက်ပဲ ရောက်သေးတယ်
+    - id: focus
+      name: သူငယ်ချင်းအဖြစ် အကြံပြုမယ့်စာရင်းကို ဘယ်လိုလဲမလဲ။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 10　·　109</span><b>Publishing batch outputs</b></header><article data-fit>ရှာဖွေမှု ရလဒ်တစ်ဝက်ပဲ ရောက်သေးတယ်</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="32" y="28" width="73" height="45" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.50s" d="M109 50C205 50 198 97 297 97" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/><path class="wire" style="--at:0.50s" d="M109 50C205 50 198 257 297 257" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/><rect class="node" x="32" y="112" width="73" height="45" rx="12" style="--at:0.11s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.71s" d="M109 134C205 134 198 97 297 97" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/><path class="wire" style="--at:0.71s" d="M109 134C205 134 198 257 297 257" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/><rect class="node" x="32" y="196" width="73" height="45" rx="12" style="--at:0.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.92s" d="M109 218C205 218 198 97 297 97" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/><path class="wire" style="--at:0.92s" d="M109 218C205 218 198 257 297 257" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/><rect class="node" x="32" y="280" width="73" height="45" rx="12" style="--at:0.33s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.13s" d="M109 302C205 302 198 97 297 97" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/><path class="wire" style="--at:1.13s" d="M109 302C205 302 198 257 297 257" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/><rect class="node" x="300" y="60" width="140" height="77" rx="12" style="--at:0.50s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.80s" text-anchor="middle" x="370" y="108" font-family="Arial" font-size="30" font-weight="700" fill="#73e3c6">A</text><rect class="node" x="300" y="220" width="140" height="77" rx="12" style="--at:0.50s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:2.00s" text-anchor="middle" x="370" y="268" font-family="Arial" font-size="30" font-weight="700" fill="#ffbb6c">B</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 411-414</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>10  /  109</strong></header>
+         <section><h1>သူငယ်ချင်းအဖြစ် အကြံပြုမယ့်စာရင်းကို ဘယ်လိုလဲမလဲ။</h1><div class="topics"><article style="--delay:0s"><b>User ID</b></article><article style="--delay:0.21s"><b>Bulk load</b></article><article style="--delay:0.42s"><b>Atomic switch</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 10 · pp. 411–414</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 10　·　109</span><b>Publishing batch outputs</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">စာကြည့်တိုက်ရဲ့ အညွှန်းအသစ်က ဖိုင်သုံးခုရှိတယ်။ နှစ်ခုကူးပြီးတဲ့အချိန် စက်ပိတ်သွားတယ်။ အဟောင်းက ပြည့်စုံနေသေးရင် ရှာဖွေသူတွေ ဘယ်အညွှန်း သုံးသင့်လဲ။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">အဟောင်း ဆက်သုံးမယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">ကူးပြီးသလောက် သုံးမယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 411-414</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 10　·　109</span><b>Publishing batch outputs</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">ဖိုင်အားလုံး ရောက်ပေမယ့် ကုဒ်အမှားကြောင့် အညွှန်းက အလွတ်ဖြစ်နေရင် ဘယ်လိုတားမလဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 411-414</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 10　·　109</span><b>Publishing batch outputs</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">ဖိုင်အသစ်ကို သပ်သပ်ဆောက်၊ စစ်ပြီးမှ ဖတ်သူဆီ အပြည့်ပေးပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Documents</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Word to IDs</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">2 of 3</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Keep v1</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">3 of 3</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">Switch to v2</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 411-414</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Publishing batch outputs</strong></header>
+         <section><h1>စာရင်းသစ်ထဲမှာ အမှားပါလာရင် အဟောင်းကို မဖျက်ထားတာက ဘယ်လို အသုံးဝင်မလဲ။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 10 · pp. 411–414</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Documents
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: User ID
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Word to IDs
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Bulk load
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 2 of 3
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Atomic switch
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Keep v1
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 3 of 3
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Switch to v2
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -265,56 +123,28 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          v1 ['c']
-      rerun:
-        status: success
-        output: |
-          v2 []
+    results: {}
 scenes:
-  - id: predict
-    chapter: ရှာဖွေမှု ရလဒ်တစ်ဝက်ပဲ ရောက်သေးတယ်
-    narration: စာကြည့်တိုက်အတွက် အညွှန်းအသစ် လုပ်ထားတာ ဖိုင်သုံးခု ရှိပါတယ်။ [[mark:choice]] အဲဒီထဲက နှစ်ခုကူးပြီးတဲ့အချိန် စက်ပိတ်သွားတယ်ဆိုပါစို့။ အဟောင်းက ပြည့်စုံနေသေးရင် ရှာဖွေသူတွေ ဘယ်အညွှန်း သုံးသင့်လဲ။ [[mark:think]] စာအုပ်လာရှာတဲ့သူဘက်ကနေ ခဏလောက် တွေးကြည့်ပါနော်။ [[mark:clue]] မကူးရသေးတဲ့ တတိယဖိုင်ထဲမှာ သူရှာတဲ့ စာအုပ်တစ်အုပ်တည်း ပါနေရင်ရော၊ သူ့ကို ဘယ်လိုအဖြေမျိုး ပေးမိမလဲ။
+  - id: focus
+    chapter: သူငယ်ချင်းအဖြစ် အကြံပြုမယ့်စာရင်းကို ဘယ်လိုလဲမလဲ။
+    narration: ဘယ်သူနဲ့ မိတ်ဆွေဖြစ်နိုင်သလဲဆိုတာ လူတိုင်းအတွက် ကြိုတွက်ထားတယ်ဆိုပါစို့။ တွက်ပြီးသမျှကို လက်ရှိသုံးနေတဲ့ database ထဲ တစ်ခုချင်း ရေးလိုက်ရင် ဘာဖြစ်မလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 411-414
+      - title: Martin Kleppmann · First edition (2017) · Chapter 10 · pp. 411–414
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 411 · Building search indexes
     narration: စာအုပ်ထဲက Lucene ဥပမာမှာ စကားလုံးတစ်လုံး ရိုက်ရှာရုံနဲ့ အဲဒီစကားလုံးပါတဲ့ စာတမ်းနံပါတ်တွေ ရပါတယ်။ အဲဒီ postings list ကို အစုလိုက် အရင်ဆောက်ထားတာ၊ အဲဒါမှ ဒီအလုပ်ရဲ့ အထွက်ကို နောက်ထပ် ရှာဖွေမှုတိုင်းမှာ ပြန်သုံးရတာပေါ့။
@@ -322,7 +152,7 @@ scenes:
       - title: DDIA · 2017 · Ch. 10 · p. 411 · Building search indexes
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -363,7 +193,7 @@ scenes:
         y: 0.255
   - id: read-4
     chapter: p. 414 · human fault tolerance
-    narration: ပထမအချက်မှာ ပြောတာက code အဟောင်း ပြန်တင်ရုံနဲ့ ရေးမှားပြီးသား စာရင်းက အလိုလို ပြန်မမှန်လာဘူးလေ။ ဒါပေမဲ့ အဝင်မူရင်း ကျန်သေးရင် အဖြေကို ပြန်ဆောက်လို့ရသလို မနေ့က အထွက်နဲ့ ဒီနေ့ ကွာဟချက်ကို စစ်တဲ့ အလုပ်တစ်ခုလည်း သီးခြားထားနိုင်ပါသေးတယ်။
+    narration: ပထမအချက်မှာ ပြောသလို database ထဲမှာ ရေးမှားခဲ့တာတွေက code အဟောင်း ပြန်တင်လိုက်ရုံနဲ့ ပြန်မမှန်လာဘူးလေ။ Batch အလုပ်မှာတော့ မူရင်းဖိုင်တွေကနေ ပြန်တွက်လို့ ရပါတယ်။ အောက်မှာလည်း အရင်တစ်ခေါက်က အဖြေနဲ့ ဒီတစ်ခေါက် ဘယ်လောက် ကွာသလဲ သီးသန့် တွက်ကြည့်နိုင်ပုံ ပြထားပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 10 · p. 414 · human fault tolerance
         url: https://dataintensive.net/
@@ -375,178 +205,75 @@ scenes:
         page: 4
         zoom: 1.72
         y: 0
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: အခု စာကြည့်တိုက်ဘက်ကို ပြန်လာရအောင်။ စာအုပ်နံပါတ်တွေနဲ့ စကားလုံးတွေကို ဖတ်ပြီး စကားလုံးတစ်လုံးစီကနေ ပါဝင်တဲ့ စာအုပ်နံပါတ်စာရင်းဆီ ပြန်ညွှန်းတဲ့ အညွှန်း ဆောက်ပါမယ်။ [[mark:next]] ဒီအဆင့်မှာ အပိုင်းနှစ်ခုသာ ပြီးသေးတော့ ဖတ်သူတွေက ပထမမူကို မြင်နေတုန်းပါ။ အလုပ်တစ်ခု ပျက်လို့ ပြန်လုပ်ရင် မအောင်မြင်တဲ့အကြိမ်ရဲ့ ဖိုင်တွေကို ဖယ်ပြီး အသစ် သပ်သပ်ထုတ်လိုက်မယ်။ [[mark:last]] သုံးခုစလုံးရပြီး အရွယ်နဲ့ ရလဒ်နမူနာတွေ စစ်ပြီးရင် ဖတ်မယ့်မူကို တစ်ချက်တည်း ပြောင်းပေးပါမယ်။ ဒါမှ လွဲနေတာတွေ့ရင် အဟောင်းကို ပြန်ရွေးလို့ရမှာပါ။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      လူတစ်ယောက် ဝင်လာရင် သူ့အတွက် အကြံပြုထားတဲ့စာရင်းကို သူ့ ID နဲ့ ရှာပေးရုံပါပဲ။
+      [[mark:board-1]] ဒီစာရင်းတွေကို အစအဆုံး ပြန်တွက်တဲ့အခါ Voldemort မှာ တိုက်ရိုက်ဖတ်လို့ရတဲ့ ဖိုင်တွေကို batch job ကနေ တစ်ခါတည်း ထုတ်ပေးနိုင်ပါတယ်။
+      [[mark:board-2]] ဖိုင်အသစ်တွေ ရောက်စုံတဲ့အထိ အဟောင်းကပဲ ဖတ်ပေးနေပြီး အဆင်သင့်ဖြစ်မှ အသစ်ဆီ ပြောင်းလိုက်တာပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 411-414
+      - title: Martin Kleppmann · First edition (2017) · Chapter 10 · pp. 411–414
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: မပြည့်တဲ့ အညွှန်းကို ဖွင့်ပေးရင် ရှိတဲ့စာအုပ်ကို မရှိဘူးလို့ မှားပြနိုင်လို့ ပထမအဖြေကို ယူရပါမယ်။ အဟောင်းကို ဆက်သုံးပြီး အသစ်ပြည့်စုံကြောင်း အရင်စစ်ရမှာပေါ့။ [[mark:notes]] အညွှန်းအပြင် ကုန်ပစ္စည်းအလိုက် အကြံပြုစာရင်းကိုလည်း key နဲ့တန်ဖိုး ဖိုင်တွေအဖြစ် ထုတ်ပြီး အစုလိုက် တင်နိုင်ပါတယ်။ စက်အများကြီးကနေ ဝန်ဆောင်မှုပေးနေတဲ့ စာရင်းထဲ တစ်ကြောင်းစီ လှမ်းရေးရင် ဝန်ပိနိုင်သလို မအောင်မြင်တဲ့အကြိမ်က ရေးပြီးသားတွေကို အလိုလို ပြန်ဖျက်မပေးနိုင်ဘူးလေ။ ပြင်တဲ့စာအုပ် နည်းရင် အညွှန်းတစ်ခုလုံး ပြန်ဆောက်တာနဲ့ အပိုင်းအသစ်လေးတွေ ထပ်ရေးပြီး နောက်မှ ပေါင်းတာ နှိုင်းကြည့်ဖို့ လိုပါတယ်။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      စာရင်းသစ်ထဲမှာ အမှားပါလာရင် အဟောင်းကို မဖျက်ထားတာက ဘယ်လို အသုံးဝင်မလဲ။
+      [[mark:answer]] အရင်ဖိုင်တွေဆီ ပြန်ပြောင်းပေးလိုက်ရုံပါပဲ။ တစ်ယောက်ချင်းစီရဲ့ အချက်တွေကို လိုက်ပြင်စရာ မလိုတော့ဘူးလေ။
+
+      စာရင်းတစ်ခုလုံး ပြန်တွက်တဲ့အခါ အဟောင်းကို ဆက်သုံးရင်း အသစ်ကို သီးသန့် တည်ဆောက်လို့ရပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 411-414
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ကဲ၊ Python နဲ့ မူရွေးတဲ့ အဆင့်ကိုပဲ စမ်းကြည့်ပါမယ်။ လိုအပ်တဲ့ ဖိုင်အမည်တွေနဲ့ ရောက်ပြီးသား ဖိုင်အမည်တွေကို အစုနှစ်ခု ခွဲထားပြီး နှစ်စု တူမတူ စစ်ပြီးမှ ဘယ်မူကို ဖတ်ခွင့်ပေးမလဲ ရွေးတာပါ။ [[mark:select]] ရွေးပြထားတဲ့ စာရင်းထဲမှာ ဖိုင်နှစ်ခုပဲ ရောက်သေးတယ်နော်။ [[mark:run]] ဒါဆို Run နှိပ်ကြည့်ပါမယ်။ [[mark:baseline]] ဒါကြောင့် ပထမမူကိုပဲ ဖတ်နေပြီး လိုနေတဲ့ဖိုင်က C လို့ ထွက်ပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 411-414
+      - title: Martin Kleppmann · First edition (2017) · Chapter 10 · pp. 411–414
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: copied = {"a", "b"}
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: v1 ['c']
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: v1 ['c']
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: အခု နောက်ဆုံးဖိုင် C ကိုပါ ရောက်ပြီးသားထဲ ထည့်လိုက်ရင် လိုနေတဲ့စာရင်းနဲ့ သုံးနေတဲ့မူ ဘာပြောင်းမလဲ။ [[mark:change]] သင်ခန်းစာကို ခဏရပ်ပြီး လိုက်ပြင်ကြည့်ပါ။ [[mark:insert]] ဖိုင်သုံးခုလုံးပါတဲ့ စာရင်းအသစ်ကို ထည့်လိုက်ပြီး အရင်စာရင်းကို comment အဖြစ် ချန်ထားမယ်။ [[mark:rerun]] Run နှိပ်လိုက်တဲ့အခါမှာတော့၊ [[mark:compare]] ပြင်လိုက်တဲ့အခါ ဒုတိယမူကို သုံးပြီး လိုနေတဲ့စာရင်း အလွတ်ဖြစ်သွားပါတယ်။ ဒါပေမဲ့ ဒီနမူနာမှာ ဖိုင်အမည်ပဲ စစ်ထားတာနော်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 411-414
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: copied = {"a", "b"}
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "expected = {\"a\", \"b\", \"c\"}\n"
-        text: 'copied = {"a", "b", "c"}  # '
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: v2 []
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: v2 []
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: နောက်ထပ် ပြဿနာတစ်ခု ရှိသေးတယ်။ ဖိုင်အားလုံး ရောက်ပေမဲ့ code အမှားကြောင့် အညွှန်းက အလွတ်ဖြစ်နေရင် ဘယ်လိုတားမလဲ။ [[mark:pause]] မူမပြောင်းခင် ဘယ်စာအုပ်ကို အရင်ရှာကြည့်မလဲ စဉ်းစားကြည့်ပါ။ [[mark:solution]] မူမပြောင်းမီ အဟောင်းနဲ့ စာအုပ်ရေ နှိုင်းမယ်၊ ပြီးရင် ပါရမယ့် စာအုပ်ကို စမ်းရှာမယ်။ မအောင်မြင်ရင် လက်ရှိမူကို ဆက်သုံးရပါမယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 411-414
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: စာအုပ်တကယ်ရှိရက်နဲ့ ရှာမတွေ့တာမျိုး မဖြစ်အောင် အညွှန်းအသစ်ကို သပ်သပ်ဆောက်ပြီး သေချာစစ်ပြီးမှ ဖတ်သူအားလုံးကို တစ်ပြိုင်တည်း ပြောင်းပေးရမှာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 10 · pp. 411-414
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

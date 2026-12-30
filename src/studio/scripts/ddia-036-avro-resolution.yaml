@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-036-avro-resolution
-  title: DDIA 036 · အစီအစဉ်ပြောင်းလည်း ခုံမှန်မလား
+  title: DDIA 036 · Avro မှာ tag မပါဘဲ အကွက်တွေကို ဘယ်လို ခွဲဖတ်သလဲ။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,244 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        writer = ["seat", "bus"]
-        values = [7, 21]
-        row = dict(zip(writer, values))
-        print(row["bus"], row["seat"], row.get("deck", 1))
+        # Martin Kleppmann · First edition (2017) · Chapter 4 · pp. 122–125
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: အစီအစဉ်ပြောင်းလည်း ခုံမှန်မလား
+    - id: focus
+      name: Avro မှာ tag မပါဘဲ အကွက်တွေကို ဘယ်လို ခွဲဖတ်သလဲ။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 04　·　036</span><b>Avro resolution</b></header><article data-fit>အစီအစဉ်ပြောင်းလည်း ခုံမှန်မလား</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="18" y="40" width="138" height="68" rx="12" style="--at:0.00s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><rect class="node" x="341" y="40" width="136" height="68" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.60s" d="M161 74H331m-12 -10l12 10 -12 10" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.40s" text-anchor="middle" x="87" y="83" font-family="Arial" font-size="22" font-weight="700" fill="#73e3c6">id</text><text class="label" style="--at:1.40s" text-anchor="middle" x="410" y="83" font-family="Arial" font-size="22" font-weight="700" fill="#ffbb6c">tag 1</text><rect class="node" x="18" y="140" width="138" height="68" rx="12" style="--at:0.09s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><rect class="node" x="341" y="140" width="136" height="68" rx="12" style="--at:0.12s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.82s" d="M161 174H331m-12 -10l12 10 -12 10" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.60s" text-anchor="middle" x="87" y="183" font-family="Arial" font-size="22" font-weight="700" fill="#73e3c6">qty</text><text class="label" style="--at:1.60s" text-anchor="middle" x="410" y="183" font-family="Arial" font-size="22" font-weight="700" fill="#ffbb6c">tag 2</text><rect class="node" x="18" y="240" width="138" height="68" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><rect class="node" x="341" y="240" width="136" height="68" rx="12" style="--at:0.24s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.04s" d="M161 274H331m-12 -10l12 10 -12 10" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.80s" text-anchor="middle" x="87" y="283" font-family="Arial" font-size="22" font-weight="700" fill="#73e3c6">zone</text><text class="label" style="--at:1.80s" text-anchor="middle" x="410" y="283" font-family="Arial" font-size="22" font-weight="700" fill="#ffbb6c">tag 3</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 122-125</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>4  /  036</strong></header>
+         <section><h1>Avro မှာ tag မပါဘဲ အကွက်တွေကို ဘယ်လို ခွဲဖတ်သလဲ။</h1><div class="topics"><article style="--delay:0s"><b>Writer schema</b></article><article style="--delay:0.21s"><b>Match by field name</b></article><article style="--delay:0.42s"><b>Skip and supply defaults</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 4 · pp. 122–125</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 04　·　036</span><b>Avro resolution</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ခုံနံပါတ်ကို အရင်ရေးပြီးမှ ကားနံပါတ် ရေးခဲ့တယ်။ အခု ကားကို အရင်ဖတ်ချင်ရင် Avro မှာ ဘယ်အစဉ်နဲ့ ဘိုက်တွေကို ဖြည်ရမလဲ။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">မူလရေးခဲ့တဲ့ အစဉ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">အခုလိုချင်တဲ့ အစဉ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 122-125</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 04　·　036</span><b>Avro resolution</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">ဖတ်သူမှာ အထပ်ကို လိုပြီး ဖြည့်စရာတန်ဖိုး မသတ်မှတ်ထားရင် ဘာဖြစ်မလဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 122-125</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 04　·　036</span><b>Avro resolution</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">ရေးသူအတိုင်း ဖြည်၊ ဖတ်သူအတွက် နာမည်နဲ့ ညှိပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">7, 21</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">seat, bus</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">bus, seat</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">21, 7</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">deck?</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">default 1</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 122-125</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Avro resolution</strong></header>
+         <section><h1>ဖတ်တဲ့ဘက်က userID ကို လိုချင်ပြီး default မပေးထားရင် ပုံထဲက record ကို ဖတ်လို့ရမလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 4 · pp. 122–125</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 7, 21
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Writer schema
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: seat, bus
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Match by field name
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: bus, seat
-      fontSize: 36
+      x: 515
+      y: 485
+      width: 410
+      height: 35
+      text: Skip and supply defaults
+      fontSize: 28
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 21, 7
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: deck?
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: default 1
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -263,56 +123,28 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          21 7 1
-      rerun:
-        status: success
-        output: |
-          7 21 1
+    results: {}
 scenes:
-  - id: predict
-    chapter: အစီအစဉ်ပြောင်းလည်း ခုံမှန်မလား
-    narration: အရင်တုန်းက လက်မှတ်တစ်စောင် သိမ်းတိုင်း ခုံနံပါတ်ကို အရင်ရေးပြီးမှ ကားနံပါတ်ကို ရေးခဲ့ပါတယ်။ [[mark:choice]] အခု ဖတ်မယ့်သူက ကားအရင်၊ ခုံနောက်ဆိုတဲ့ အစဉ်နဲ့ လိုချင်တယ်တဲ့။ [[mark:think]] Avro မှာ သိမ်းထားတဲ့ byte တွေကို ဖြည်မယ်ဆိုရင် ရေးခဲ့တဲ့ အစဉ်နဲ့ ဖြည်မလား၊ အခု ဖတ်ချင်တဲ့ အစဉ်နဲ့ ဖြည်မလား။ [[mark:clue]] ဒီတစ်ခါ byte တွေထဲမှာ အကွက်နာမည်ရော၊ အရင်က တွေ့ခဲ့တဲ့ tag နံပါတ်တွေပါ မပါတော့ဘူးနော်။
+  - id: focus
+    chapter: Avro မှာ tag မပါဘဲ အကွက်တွေကို ဘယ်လို ခွဲဖတ်သလဲ။
+    narration: အခု Martin ရဲ့ record ကို Avro နဲ့ သိမ်းလိုက်တော့ သုံးဆယ့်နှစ် byte ပဲ ကျန်ပါတယ်။ အကွက်နာမည်ရော နံပါတ်ပါ မပါရင် ဘာကို အရင်ဖတ်ရမလဲ ဘယ်လို သိပါ့မလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 122-125
+      - title: Martin Kleppmann · First edition (2017) · Chapter 4 · pp. 122–125
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 122 · Avro
     narration: စာအုပ်ထဲမှာ အပေါ်က Person နဲ့ အောက်က JSON ကို တွဲကြည့်လိုက်ရင်၊ နာမည်တူ အကွက်သုံးခုကိုပဲ ပုံစံ နှစ်မျိုးနဲ့ ရေးပြထားတာ တွေ့ရပါမယ်။ ကြိုက်တဲ့ကိန်း မပေးထားတာလည်း ဖြစ်နိုင်လို့ null နဲ့ long ထဲက တစ်ခုခု သုံးလို့ရအောင် ထည့်ထားတယ်၊ ဒါပေမဲ့ အကွက်နံပါတ် လုံးဝ မပါဘူးနော်။
@@ -320,7 +152,7 @@ scenes:
       - title: DDIA · 2017 · Ch. 4 · p. 122 · Avro
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -373,178 +205,75 @@ scenes:
         page: 4
         zoom: 1.72
         y: 0.127
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: ကဲ၊ ဒီပုံအတိုင်း လက်မှတ်တစ်စောင်နဲ့ တွဲကြည့်မယ်။ ရေးတဲ့သူရဲ့ schema မှာ ဘယ်နာမည်၊ ဘယ်အမျိုးအစားကို ဘယ်အစဉ်နဲ့ ထည့်ထားလဲဆိုတာ ပါပါတယ်။ အဲဒါကို ကြည့်လိုက်မှ ခုနစ်က ခုံ၊ နှစ်ဆယ့်တစ်က ကားလို့ သိရတာပါ။ [[mark:next]] ဖတ်တဲ့သူရဲ့ schema မှာတော့ ကားနံပါတ် အရင် လာတယ်နော်။ ဒီအဆင့်မှာ နာမည်ချင်း တိုက်ယူတာမို့ အစဉ်ပြောင်းလို့ ရသလို မလိုတဲ့ အကွက်တွေလည်း ကျော်ထားနိုင်ပါတယ်။ [[mark:last]] ဖတ်တဲ့ဘက်က အထပ်ပါ လိုချင်ပေမဲ့ မူလ လက်မှတ်မှာ မပါဘူးဆိုရင်ရော။ မပါခဲ့ရင် တစ်လို့ ယူပေးပါဆိုပြီး ဖတ်တဲ့သူဘက်မှာ default သတ်မှတ်ပေးနိုင်ပါတယ်။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      ရေးခဲ့တဲ့ schema ထဲမှာ အစဉ်နဲ့ အမျိုးအစား ပါလို့ Martin ပြီးတဲ့အခါ union ထဲက ဘယ်အမျိုးအစားကို သုံးထားလဲ အရင် ဖတ်ရမှန်း သိပါတယ်။
+      [[mark:board-1]] နောက်ပုံက userName ကို ကြည့်ပါ။ ရေးတဲ့ဘက်မှာ အပေါ်ဆုံး၊ ဖတ်တဲ့ဘက်မှာ တတိယနေရာ ဖြစ်ပေမဲ့ နာမည်တူလို့ တွဲပေးနိုင်ပါတယ်။
+      [[mark:board-2]] ဖတ်တဲ့သူ မလိုတဲ့ photoURL ကို ကျော်သွားနိုင်တယ်။ သူလိုချင်တဲ့ userID ကတော့ ရေးခဲ့တဲ့ဘက်မှာ မပါလို့ ဖတ်တဲ့ schema မှာ default ပေးထားရပါမယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 122-125
+      - title: Martin Kleppmann · First edition (2017) · Chapter 4 · pp. 122–125
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: ဒါကြောင့် အဖြေ က ပါ။ မူလ ရေးခဲ့တဲ့ အစဉ်နဲ့ အရင်ဖြည်မှ ခုနစ်က ခုံမှန်း သိရမယ်၊ အဲဒီနောက်မှ ဖတ်တဲ့သူ လိုချင်တဲ့ နာမည်တွေနဲ့ တိုက်ပြီး နေရာ ရွှေ့ပေးရတာပါ။ [[mark:notes]] အကွက် တိုးလိုက်ရင် ဖတ်တဲ့သူအသစ်မှာ default လိုသလို၊ အကွက် ဖြုတ်လိုက်ရင်လည်း ဖတ်တဲ့သူအဟောင်းမှာ default ရှိဖို့ လိုပါတယ်။ ဒီနေရာမှာ အကွက်ကိုက မပါတာလား၊ အကွက်ပါပြီး တန်ဖိုးမရှိတာလား ခွဲကြည့်ပါ။ ဒုတိယအတွက် null ပါတဲ့ union သတ်မှတ်ရပါတယ်။ နာမည်ပြောင်းရင် alias နဲ့ အဟောင်းကို ဖတ်နိုင်ပေမဲ့ အဟောင်းက အသစ်ကို မသိဘူးနော်။ union ထဲ အမျိုးအစား အသစ်တိုးလိုက်လို့ အဲဒီအမျိုးအစားနဲ့ ပို့လာရင်လည်း အဟောင်းက ဖတ်မရ ဖြစ်နိုင်ပါတယ်။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      ဖတ်တဲ့ဘက်က userID ကို လိုချင်ပြီး default မပေးထားရင် ပုံထဲက record ကို ဖတ်လို့ရမလား။
+      [[mark:answer]] အဲဒီအကွက်အတွက် ဘာထည့်ရမလဲ မသိတော့ schema နှစ်ခု ညှိတဲ့အဆင့်မှာ အမှားတက်ပါမယ်။
+
+      Avro မှာ ရေးခဲ့တဲ့ပုံစံနဲ့ အရင်ဖြည်ပြီး ဖတ်ချင်တဲ့ပုံစံနဲ့ ညှိပေးရပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 122-125
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: Python ထဲမှာတော့ byte တွေ ဖြည်ပြီးတဲ့နေရာကနေ စလိုက်မယ်။ zip က ရှေ့ဆုံးနာမည်နဲ့ ရှေ့ဆုံးတန်ဖိုး၊ ဒုတိယနာမည်နဲ့ ဒုတိယတန်ဖိုးကို အတွဲလိုက် လုပ်ပေးပါတယ်။ [[mark:select]] ဒီနာမည်တွေအတိုင်း တွဲပြီးရင် အောက်ဆုံးမှာ ကားကို အရင်ထုတ်မယ်၊ ခုံကို နောက်မှထုတ်မယ်၊ အထပ်မပါရင် ဘာထည့်ပေးမလဲ တွေ့လား။ [[mark:run]] ကဲ၊ Run ကြည့်ရအောင်။ [[mark:baseline]] ကားနှစ်ဆယ့်တစ်၊ ခုံခုနစ်၊ အထပ်တစ်တဲ့။ ရေးထားတဲ့ အစဉ်နဲ့ ပြန်ထုတ်တဲ့ အစဉ် မတူပေမဲ့ လက်မှတ်က မှန်နေပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 122-125
+      - title: Martin Kleppmann · First edition (2017) · Chapter 4 · pp. 122–125
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: '["seat", "bus"]'
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: 21 7 1
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: 21 7 1
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: ဒီတစ်ခါ ရေးခဲ့တဲ့ပုံစံကို မှားပြီး ပြောလိုက်ရင် ဘာဖြစ်မလဲ စမ်းကြည့်ကြမယ်။ [[mark:change]] တန်ဖိုးနှစ်ခုကို ဒီအတိုင်းထားပြီး အပေါ်က နာမည်နှစ်ခုကိုပဲ ကိုယ်တိုင် နေရာလဲကြည့်ပါ။ [[mark:insert]] အခု ပထမဆုံးတန်ဖိုး ခုနစ်ကို ဘာနဲ့ သွားတွဲတော့မလဲနော်။ [[mark:rerun]] Run ပြန်နှိပ်ကြည့်လိုက်မယ်။ [[mark:compare]] စောစောက ကားနှစ်ဆယ့်တစ်၊ ခုံခုနစ်ကနေ ကားခုနစ်၊ ခုံနှစ်ဆယ့်တစ် ဖြစ်သွားပါတယ်။ နာမည်နဲ့ ပြန်ရှာတဲ့အပိုင်း မှန်ပေမဲ့ အစကတည်းက တွဲပေးလိုက်တဲ့ အတွဲက မှားနေတာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 122-125
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: '["seat", "bus"]'
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "writer = "
-        text: '["bus", "seat"]  # '
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: 7 21 1
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: 7 21 1
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: အခု လက်မှတ်ဟောင်းမှာ အထပ်မပါတဲ့ ကိစ္စကို နည်းနည်း ပြောင်းစဉ်းစားကြည့်မယ်။ [[mark:pause]] ဖတ်တဲ့သူက အထပ်ကို လိုချင်တယ်၊ ဒါပေမဲ့ မပါရင် ဘာဖြည့်ရမလဲဆိုတာ သတ်မှတ်မပေးထားရင်ရော။ [[mark:solution]] Avro က သူ့ဘာသာ အောက်ထပ်လို့ ယူပေးမှာ မဟုတ်ဘူးနော်။ schema နှစ်ခု ညှိလို့ မရတော့လို့ ဖတ်တဲ့အချိန်မှာ error တက်လာပါမယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 122-125
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: ဒါကြောင့် Avro ကို စဉ်းစားတိုင်း အရင်ဆုံး ရေးခဲ့တဲ့သူရဲ့ schema နဲ့ ဖြည်ပါ၊ ပြီးမှ ဖတ်တဲ့သူ လိုချင်တဲ့ပုံစံကို နာမည်နဲ့ တိုက်ပြီး ပြန်ညှိပေးရတာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 4 · pp. 122-125
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

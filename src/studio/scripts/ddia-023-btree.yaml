@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-023-btree
-  title: DDIA 023 · စာမျက်နှာပြည့်ရင် ဘာဆက်ပြင်မလဲ
+  title: DDIA 023 · B-tree က ၂၅၁ ဆီ ဘယ်လမ်းက ရောက်လဲ
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,245 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        from bisect import bisect_right
-        cuts = [50]
-        pages = [[10,20], [30,40], [50,60]]
-        page = pages[bisect_right(cuts, 40)]
-        print(page, 40 in page)
+        # Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 79–83
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: စာမျက်နှာပြည့်ရင် ဘာဆက်ပြင်မလဲ
+    - id: focus
+      name: B-tree က ၂၅၁ ဆီ ဘယ်လမ်းက ရောက်လဲ
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 03　·　023</span><b>B-tree pages</b></header><article data-fit>စာမျက်နှာပြည့်ရင် ဘာဆက်ပြင်မလဲ</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="182" y="24" width="148" height="80" rx="12" style="--at:0.00s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.70s" text-anchor="middle" x="256" y="73" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">30    70</text><rect class="node" x="19" y="220" width="148" height="80" rx="12" style="--at:0.14s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.84s" text-anchor="middle" x="93" y="269" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">10    20</text><path class="wire" style="--at:0.86s" d="M256 108V145H93V210" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><rect class="node" x="182" y="220" width="148" height="80" rx="12" style="--at:0.28s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.98s" text-anchor="middle" x="256" y="269" font-family="Arial" font-size="26" font-weight="700" fill="#ffbb6c">40    50</text><path class="wire" style="--at:1.04s" d="M256 108V145H256V210" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><rect class="node" x="345" y="220" width="148" height="80" rx="12" style="--at:0.42s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><text class="label" style="--at:2.12s" text-anchor="middle" x="419" y="269" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">80    90</text><path class="wire" style="--at:1.22s" d="M256 108V145H419V210" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 79-83</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>3  /  023</strong></header>
+         <section><h1>B-tree က ၂၅၁ ဆီ ဘယ်လမ်းက ရောက်လဲ</h1><div class="topics"><article style="--delay:0s"><b>Root page</b></article><article style="--delay:0.21s"><b>Child page</b></article><article style="--delay:0.42s"><b>Split and update parent</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 79–83</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 03　·　023</span><b>B-tree pages</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">အညွှန်းစာမျက်နှာတစ်ခု ပြည့်သွားလို့ နှစ်ခုခွဲတယ်။ အောက်က စာမျက်နှာသစ်နှစ်ခု ရေးပြီးရင် ပြီးပြီလား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">နှစ်ခုစလုံးရှိရင် ပြီးပြီ</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">အပေါ်က လမ်းညွှန်လည်း ပြင်ရမယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 79-83</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 03　·　023</span><b>B-tree pages</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">အခု ခြားထားတဲ့နေရာမှာ သုံးဆယ်တိတိကို ရှာရင် ဘယ်အရွက်ကို ရွေးမလဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 79-83</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 03　·　023</span><b>B-tree pages</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">ခွဲတဲ့အခါ ဒေတာရှိရုံနဲ့ မပြီးဘူး။ အမြစ်ကနေ ရှာတွေ့ရမယ်။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Root</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Below 50</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Leaf full</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">10 20 30 40</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Parent</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">30 and 50</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 79-83</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>B-tree pages</strong></header>
+         <section><h1>Leaf ကို split လုပ်ပြီး parent ကို မပြင်သေးရင် page အသစ်တွေ ရှိနေတာနဲ့ ရှာလို့ရပြီလို့ ပြောလို့ ရမလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 79–83</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Root
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Root page
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Below 50
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Child page
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Leaf full
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Split and update parent
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 10 20 30 40
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Parent
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 30 and 50
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -264,69 +123,36 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          [10, 20] False
-      rerun:
-        status: success
-        output: |
-          [30, 40] True
+    results: {}
 scenes:
-  - id: predict
-    chapter: စာမျက်နှာပြည့်ရင် ဘာဆက်ပြင်မလဲ
-    narration: |-
-      B-tree ရဲ့ အောက်က page မှာ key အသစ်တစ်ခု ထည့်ချင်တာ နေရာမလောက်တော့ဘူး။ အောက်မှာ ရှိပြီးသား record တွေကို နှစ်ခြမ်း ခွဲလိုက်ဖို့ လိုပါပြီ။
-      [[mark:choice]] အောက်က စာမျက်နှာသစ်နှစ်ခု ရေးပြီးရင် ပြီးပြီလား။
-      [[mark:think]] မြင်တဲ့အတိုင်း တစ်ဖက်ကို ရွေးထားကြည့်ပါ။ စာအုပ်ထဲက ဥပမာနဲ့ နောက်တစ်ချက် တိုက်ကြည့်မယ်။
-      [[mark:clue]] အမြစ်ကနေ စဖတ်တဲ့သူက ဒုတိယစာမျက်နှာကို ဘယ်လိုသိမလဲ။
+  - id: focus
+    chapter: B-tree က ၂၅၁ ဆီ ဘယ်လမ်းက ရောက်လဲ
+    narration: Figure ၃-၆ မှာ key ၂၅၁ ကို ရှာပါတယ်။ Root page က record တန်ဖိုးမပေးဘဲ လမ်းကြောင်း ပေးထားတဲ့အတွက် ဘယ်ကို လိုက်ရသလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 79-83
+      - title: Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 79–83
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 79 · B-Trees
-    narration: |-
-      အခု B-tree မှာလည်း key အစဉ်ကို သုံးတုန်းပါပဲ။ SSTable လို segment ဖိုင်အသစ်တွေ တိုးသွားတဲ့အစား တည်နေရာရှိပြီးသား page တွေကို အပိုင်းလိုက် ဖတ်၊ လိုရင် အဲဒီနေရာကို ပြန်ရေးပါတယ်။ အပေါ် page တစ်ခုက နောက် page ဆီ ဘယ်လို ညွှန်သလဲဆိုတာ key တစ်ခု လိုက်ရှာပြီး ကြည့်ရအောင်။
+    narration: အခု B-tree မှာလည်း key အစဉ်ကို သုံးတုန်းပါပဲ။ SSTable လို segment ဖိုင်အသစ်တွေ တိုးသွားတဲ့အစား တည်နေရာရှိပြီးသား page တွေကို အပိုင်းလိုက် ဖတ်၊ လိုရင် အဲဒီနေရာကို ပြန်ရေးပါတယ်။ အပေါ် page တစ်ခုက နောက် page ဆီ ဘယ်လို ညွှန်သလဲဆိုတာ key တစ်ခု လိုက်ရှာပြီး ကြည့်ရအောင်။
     sources:
       - title: DDIA · 2017 · Ch. 3 · p. 79 · B-Trees
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -339,8 +165,7 @@ scenes:
         y: 1
   - id: read-2
     chapter: p. 80 · Figure 3-6
-    narration: |-
-      နှစ်ရာ့ငါးဆယ့်တစ်ကို ရှာတဲ့အခါ root မှာ နှစ်ရာနဲ့ သုံးရာကြားက မြားကို အရင်ဆင်းပါတယ်။ နောက် page ရောက်ရင် နှစ်ရာ့ငါးဆယ်နဲ့ နှစ်ရာ့ခုနစ်ဆယ်ကြား ထပ်ရွေးလိုက်တာနဲ့ လိုတဲ့ key ဆီ ရောက်လာမယ်။ တခြားအကိုင်းတွေကို ပြန်မဖတ်ခဲ့တာက ဒီပုံရဲ့ အရေးကြီးတဲ့အချက်ပါ။
+    narration: နှစ်ရာ့ငါးဆယ့်တစ်ကို ရှာတဲ့အခါ root မှာ နှစ်ရာနဲ့ သုံးရာကြားက မြားကို အရင်ဆင်းပါတယ်။ နောက် page ရောက်ရင် နှစ်ရာ့ငါးဆယ်နဲ့ နှစ်ရာ့ခုနစ်ဆယ်ကြား ထပ်ရွေးလိုက်တာနဲ့ လိုတဲ့ key ဆီ ရောက်လာမယ်။ တခြားအကိုင်းတွေကို ပြန်မဖတ်ခဲ့တာက ဒီပုံရဲ့ အရေးကြီးတဲ့အချက်ပါ။
     sources:
       - title: DDIA · 2017 · Ch. 3 · p. 80 · Figure 3-6
         url: https://dataintensive.net/
@@ -354,8 +179,7 @@ scenes:
         y: 0.626
   - id: read-3
     chapter: p. 81 · Figure 3-7
-    narration: |-
-      သုံးရာ့သုံးဆယ့်လေးကို ထည့်မယ့်အခါကျတော့ အောက်က page မှာ နေရာမကျန်တော့ဘူး။ အဲဒါကို နှစ်ခြမ်း ခွဲပြီးမှ အပေါ် page မှာ သုံးရာ့သုံးဆယ့်ခုနစ်ကို separator အဖြစ် ထပ်ထည့်ထားတယ်။ အဲဒါ မထည့်မိရင် ဘယ်အပိုင်းမှာ ဘယ် key ရှိလဲဆိုတာ နောက်တစ်ခါ ရှာမယ့်သူ မှန်အောင် လိုက်နိုင်တော့မှာ မဟုတ်ပါဘူး။
+    narration: သုံးရာ့သုံးဆယ့်လေးကို ထည့်မယ့်အခါကျတော့ အောက်က page မှာ နေရာမကျန်တော့ဘူး။ အဲဒါကို နှစ်ခြမ်း ခွဲပြီးမှ အပေါ် page မှာ သုံးရာ့သုံးဆယ့်ခုနစ်ကို separator အဖြစ် ထပ်ထည့်ထားတယ်။ အဲဒါ မထည့်မိရင် ဘယ်အပိုင်းမှာ ဘယ် key ရှိလဲဆိုတာ နောက်တစ်ခါ ရှာမယ့်သူ မှန်အောင် လိုက်နိုင်တော့မှာ မဟုတ်ပါဘူး။
     sources:
       - title: DDIA · 2017 · Ch. 3 · p. 81 · Figure 3-7
         url: https://dataintensive.net/
@@ -369,8 +193,7 @@ scenes:
         y: 0.58
   - id: read-4
     chapter: p. 82 · Making B-trees reliable
-    narration: |-
-      ဒီအဆင့်တွေ အလယ်မှာ မီးပြတ်တာကို စဉ်းစားကြည့်ပါ။ Page အသစ်ကို ရေးပြီးပေမဲ့ parent pointer မပြောင်းရသေးတာမျိုး ဖြစ်နိုင်ပါတယ်။ WAL မှာ ဘာပြင်မယ်ဆိုတာ ကြိုရေးပြီးမှ page တွေကို ထိတာဆိုရင် ပြန်ဖွင့်တဲ့အချိန် ဘယ်အလုပ် ဆက်လုပ်ရမလဲဆိုတာ log ကနေ သိနိုင်တယ်။
+    narration: ဒီအဆင့်တွေ အလယ်မှာ မီးပြတ်တာကို စဉ်းစားကြည့်ပါ။ Page အသစ်ကို ရေးပြီးပေမဲ့ parent pointer မပြောင်းရသေးတာမျိုး ဖြစ်နိုင်ပါတယ်။ WAL မှာ ဘာပြင်မယ်ဆိုတာ ကြိုရေးပြီးမှ page တွေကို ထိတာဆိုရင် ပြန်ဖွင့်တဲ့အချိန် ဘယ်အလုပ် ဆက်လုပ်ရမလဲဆိုတာ log ကနေ သိနိုင်တယ်။
     sources:
       - title: DDIA · 2017 · Ch. 3 · p. 82 · Making B-trees reliable
         url: https://dataintensive.net/
@@ -384,8 +207,7 @@ scenes:
         y: 0
   - id: read-5
     chapter: p. 83 · B+ tree
-    narration: |-
-      B+ tree ပုံစံမှာ record တွေကို အောက်ဆုံးမှာ ထားပြီး အပေါ်မှာ key range ခွဲဖို့ လိုတာပဲ ထားပါတယ်။ အပေါ် page သေးသေးတစ်ခုထဲမှာ အောက်က page ပိုများများကို ညွှန်းလို့ရရင် အောက်ဆုံးဆီ ရောက်ဖို့ အဆင့်နည်းလာတယ်။ အခု parent လမ်းညွှန်ကို မပြင်မိရင် ဘာဖြစ်မလဲ ဆက်စမ်းကြည့်ကြမယ်။
+    narration: B+ tree ပုံစံမှာ record တွေကို အောက်ဆုံးမှာ ထားပြီး အပေါ်မှာ key range ခွဲဖို့ လိုတာပဲ ထားပါတယ်။ အပေါ် page သေးသေးတစ်ခုထဲမှာ အောက်က page ပိုများများကို ညွှန်းလို့ရရင် အောက်ဆုံးဆီ ရောက်ဖို့ အဆင့်နည်းလာတယ်။ အခု parent လမ်းညွှန်ကို မပြင်မိရင် ဘာဖြစ်မလဲ ဆက်စမ်းကြည့်ကြမယ်။
     sources:
       - title: DDIA · 2017 · Ch. 3 · p. 83 · B+ tree
         url: https://dataintensive.net/
@@ -397,196 +219,75 @@ scenes:
         page: 5
         zoom: 1.72
         y: 1
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
     narration: |-
-      ရှေ့က အချက်ကို ဒီပေါ်မှာ လက်တွေ့ ဆွဲကြည့်မယ်။ B-tree မှာ အရွယ်တူ စာမျက်နှာတွေ ရှိတယ်။ အမြစ်က သော့ငါးဆယ်ထက် ငယ်ရင် ဘယ်ဘက်သွားလို့ ညွှန်မယ်။ တစ်ဆင့်မှာ လမ်းများများ ခွဲနိုင်လေ အစဉ်လိုက်ဖတ်ရတဲ့ အဆင့်နည်းလေပါ။
-      [[mark:next]] သုံးခုဆံ့တဲ့ အရွက်ထဲ လေးဆယ်ထည့်တော့ လေးခုဖြစ်သွားပြီ။ ဆယ်နဲ့ နှစ်ဆယ် တစ်ဖက်၊ သုံးဆယ်နဲ့ လေးဆယ် တစ်ဖက် ခွဲမယ်။
-      [[mark:last]] အပေါ်က ငါးဆယ်အပြင် သုံးဆယ်ကိုပါ ခွဲမှတ်အဖြစ်ထည့်ပြီး စာမျက်နှာအသစ်ကို ညွှန်မယ်။ မိဘလည်း ပြည့်ရင် အပေါ်အထိ ဆက်ခွဲရနိုင်တယ်။
+      ၂၅၁ ဟာ ၂၀၀ နဲ့ ၃၀၀ ကြား ကျလို့ root မှာ အဲဒီ reference ကို ရွေးပါတယ်။
+      [[mark:board-1]] နောက် page မှာ ၂၅၀ နဲ့ ၂၇၀ ကြား လမ်းကြောင်းကို ဆင်းမှ ၂၅၁ ရှိတဲ့ leaf ဆီ ရောက်သွားပါတယ်။
+      [[mark:board-2]] Figure ၃-၇ မှာ ၃၃၄ ထည့်လိုက်လို့ page ခွဲရတဲ့အခါ parent မှာ separator အသစ် ၃၃၇ ကို ထည့်ထားပါတယ်။ မီးပြတ်ချိန် ပြန်ပြင်ဖို့ WAL လိုနိုင်ပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 79-83
+      - title: Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 79–83
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
     narration: |-
-      ခုနက မေးခွန်းကို ပြန်ဖြေကြည့်ရင် အဖြေ ခ ပါ။ အောက်မှာ ဒေတာရှိလည်း အပေါ်ကနေ ညွှန်မထားရင် ရှာမရဘူး။ ဘယ်အပိုင်းကို ဘယ်နေရာမှာ ဖတ်ရမယ်ဆိုတဲ့ မိဘစာမျက်နှာ ပြင်ရမယ်။
-      [[mark:notes]] မူလနေရာမှာ ပြန်ရေးရင်း မီးပျက်ရင် တစ်ဝက်သာပြီးနိုင်တယ်။ ဒါကြောင့် ပြင်ချက်ကို အရင်အခိုင်အမာ မှတ်တမ်းတင်တဲ့ write ahead log နဲ့ ပြန်ဆယ်တယ်။ တစ်ပြိုင်တည်း ဝင်တဲ့သူတွေ အခွဲကြား မမြင်ဖို့ ခဏပိတ်တဲ့ latch သုံးတယ်။ တခြားနည်းမှာ အသစ်ကို သီးခြားရေး၊ မိဘတွေကိုပါ အသစ်ကူး၊ ပြီးမှ အမြစ်ကို လွှဲတယ်။ အရွက်ချင်း ချိတ်ထားရင် အပိုင်းအခြားအလိုက် ဖတ်ဖို့လွယ်တယ်။
+      Leaf ကို split လုပ်ပြီး parent ကို မပြင်သေးရင် page အသစ်တွေ ရှိနေတာနဲ့ ရှာလို့ရပြီလို့ ပြောလို့ ရမလား။
+      [[mark:answer]] Root ကနေ လာတဲ့ lookup က parent ရဲ့ လမ်းညွှန်ကို သုံးရပါတယ်။ Parent separator နဲ့ reference ကိုပါ တူအောင် ပြင်ရပါမယ်။
+
+      B-tree က key အပိုင်းအခြားကို သတ်မှတ်ပြီး page တစ်ခုချင်း ဆင်းလို့ရတဲ့ index ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 79-83
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: |-
-      ဒီအတိုင်း ဖြစ်မဖြစ် output နဲ့ စစ်လို့ရပါတယ်။ ခွဲမှတ်တွေကို ညာဘက်အထိ ဘယ်နှခု ကျော်ရသလဲဆိုတာ အရွက်အမှတ်အဖြစ် သုံးတယ်။ တစ်ဆင့်ပဲပါတဲ့ ဒီနမူနာမှာ အရွက်တွေ ခွဲထားပြီးသားပါ။
-      [[mark:select]] လေးဆယ်ကို ရှာဖို့ parent index ကို ကြည့်မယ်။ Cut က ငါးဆယ်ပဲ ရှိတော့ ဘယ် leaf ဆီ ညွှန်သလဲ။ အဲဒီ leaf ထဲမှာ ရှာတဲ့တန်ဖိုး တွေ့နိုင်မလား။
-      [[mark:run]] Output ကို ကြည့်ကြရအောင်။
-      [[mark:baseline]] ဆယ်နဲ့ နှစ်ဆယ်ရှိတဲ့ အပိုင်းကို ရောက်သွားပြီး False ထွက်ပါတယ်။ Parent ရဲ့ separator မပြည့်သေးတဲ့ ပုံစံကို ဒီမှာ ပြထားတာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 79-83
+      - title: Martin Kleppmann · First edition (2017) · Chapter 3 · pp. 79–83
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: cuts = [50]
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: "[10, 20] False"
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: "[10, 20] False"
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: |-
-      Parent မှာ သုံးဆယ်ကို separator အဖြစ် ထည့်လိုက်ရင် လေးဆယ်ကို ဘယ်အပိုင်းဆီ ပို့မလဲ။
-      [[mark:change]] ကျွန်တော်တို့ ပြောင်းမယ့်နေရာ ဒီမှာပါ။ ကိုယ်တိုင် အရင်လုပ်ကြည့်လို့ရတယ်။
-      [[mark:insert]] အရင်က ငါးဆယ်ပဲ ရှိတာနော်။ အခု သုံးဆယ်ကိုပါ ရှေ့မှာ ထည့်လိုက်တော့ လေးဆယ်က separator နှစ်ခုကြား ရောက်သွားပါပြီ။
-      [[mark:rerun]] ဒီတိုင်း Run လိုက်ပါမယ်။
-      [[mark:compare]] သုံးဆယ်နဲ့ လေးဆယ် ရှိတဲ့ block ဆီ ရောက်ပြီး True ဖြစ်သွားပြီ။ Leaf ကို ခွဲရုံအပြင် parent ရဲ့ လမ်းညွှန်တန်ဖိုးတွေကိုပါ ပြင်ရတဲ့အကြောင်း ဒီမှာ တွေ့ရပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 79-83
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: cuts = [50]
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "from bisect import bisect_right\n"
-        text: "cuts = [30, 50]  # "
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: "[30, 40] True"
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: "[30, 40] True"
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: |-
-      အခု ခြားထားတဲ့နေရာမှာ သုံးဆယ်တိတိကို ရှာရင် ဘယ်အရွက်ကို ရွေးမလဲ။
-      [[mark:pause]] ခုနက အဖြေနဲ့ တူမလား၊ ဘာအသစ် ပါလာသလဲဆိုတာ ကြည့်ပါ။
-      [[mark:solution]] ဒီနမူနာက ခွဲမှတ်နဲ့ တူရင် ညာဖက်သွားလို့ အလယ်အရွက်ကို ရွေးမယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 79-83
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: |-
-      Leaf ထဲမှာ တန်ဖိုးရှိနေတာနဲ့ ရှာလို့ရပြီလို့ အတည်မယူနိုင်တော့ဘူးနော်။ Root ကနေ အဲဒီ leaf ဆီ ရောက်အောင် parent မှာ သက်ဆိုင်တဲ့ key range ကို မှန်မှန် ညွှန်းထားပေးရပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 3 · pp. 79-83
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

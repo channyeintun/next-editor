@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-001-system-boundary
-  title: DDIA 001 · စာအုပ်ရှိလျက်နဲ့ ဘာလို့ ရှာမတွေ့တာလဲ
+  title: DDIA 001 · Database တစ်ခုတည်းနဲ့ ဘာလို့ မပြီးတာလဲ
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,310 +10,129 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        db = {17: "Rain"}
-        index = {}
-        delivered = False
-        if delivered:
-            index[db[17]] = 17
-        print(db[17], index.get("Rain"))
+        # Martin Kleppmann · First edition (2017) · Chapter 1 · pp. 1–5
+        # Follow the source through the PDF viewer.
   slides:
     - id: why-ddia
-      name: အဖြေမရရင် ထပ်ဝယ်လို့ ရမလား
+      name: ဘာကြောင့် DDIA ကို ဖတ်သင့်လဲ
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;display:grid;grid-template-rows:auto auto 1fr auto;gap:3vh;padding:6.5vh 6vw;background:#0c2130;color:#f6f3e9;font:500 min(2.1vw,3.74vh)/1.72 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
-        header{display:flex;justify-content:space-between;align-items:center;padding-bottom:1.8vh;border-bottom:1px solid #335260;color:#8ce5cb;font:700 min(1.42vw,2.53vh)/1.35 Arial;letter-spacing:.08em}
-        header span:last-child{color:#ffbf76}
-        h1{margin:0;font-size:min(3.35vw,5.95vh);line-height:1.6}
-        section{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2vw;min-height:0}
-        article{border:1px solid #4c9d91;border-radius:1.15vw;padding:4vh 2.1vw;background:#153344}
-        article:last-child{border-color:#d98f57}
-        article b{display:block;font-size:.81em;color:#8ce5cb;margin-bottom:1.4vh}
-        article:last-child b{color:#ffbf76}
-        i{color:#ffbf76;display:block;font:700 min(2.35vw,4.18vh)/1 Arial}
-        aside{border-left:.38vw solid #ffbf76;padding:.9vh 0 .9vh 1.25vw}
-        @keyframes appear{from{opacity:0;transform:translateY(.8vh)}}
-        @media(prefers-reduced-motion:no-preference){article,i,aside{animation:appear .5s ease both}i{animation-delay:.28s}article:last-child{animation-delay:.5s}aside{animation-delay:.8s}}
-        </style>
-        <main lang="my">
-          <header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>DDIA · 001</span></header>
-          <h1>အဖြေမရရင် ထပ်ဝယ်လို့ ရမလား</h1>
-          <section aria-label="လက်မှတ်ဝယ်တဲ့အခါ ဆိုင်နဲ့ ဖုန်းဘက်က မြင်ရပုံ">
-            <article><b>လက်မှတ်စနစ်</b>ခုံ ၇ ကို အတည်ပြုပြီးပြီ</article>
-            <i aria-hidden="true">— × —</i>
-            <article><b>ခရီးသည်ရဲ့ဖုန်း</b>အဖြေ မရသေးဘူး</article>
-          </section>
-          <aside>ထပ်နှိပ်ရင် လက်မှတ်တစ်စောင်ပဲ ထွက်မယ်လို့ ဘယ်လို အာမခံမလဲ။</aside>
-        </main>
-    - id: course-payoff
-      name: ဒီသင်တန်းပြီးရင် ဘာလုပ်နိုင်မလဲ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Preface</strong></header>
+         <section><h1>ဘာကြောင့် DDIA ကို ဖတ်သင့်လဲ</h1><div class="topics"><article style="--delay:0s"><b>Understand behavior</b></article><article style="--delay:0.21s"><b>Choose trade-offs</b></article><article style="--delay:0.42s"><b>Diagnose failures</b></article></div></section><footer>Martin Kleppmann · Preface · pp. xiii–xvi</footer></main>
+    - id: focus
+      name: Database တစ်ခုတည်းနဲ့ ဘာလို့ မပြီးတာလဲ
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;display:grid;grid-template-rows:auto auto 1fr auto;gap:3vh;padding:6.5vh 6vw;background:#0c2130;color:#f6f3e9;font:500 min(1.77vw,3.15vh)/1.73 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
-        header{padding-bottom:1.8vh;border-bottom:1px solid #335260;color:#8ce5cb;font:700 min(1.42vw,2.53vh)/1.35 Arial;letter-spacing:.08em}
-        h1{margin:0;font-size:min(3.35vw,5.95vh);line-height:1.6}
-        section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:1.5vw;min-height:0}
-        article{display:flex;flex-direction:column;justify-content:center;padding:2.4vh 1.45vw;border:1px solid #335260;border-top:.36vw solid #8ce5cb;border-radius:1vw;background:#153344}
-        article:nth-child(2){border-top-color:#ffbf76}
-        article:nth-child(3){border-top-color:#a3c8ee}
-        article b{display:block;margin-bottom:1.4vh;color:#f6f3e9;font-size:1.17em}
-        footer{display:flex;align-items:center;gap:1.45vw;padding:1.65vh 1.3vw;background:#153344;border-radius:.65vw;color:#bdeedc}
-        footer b{font-family:Arial;color:#ffbf76;font-size:.85em;letter-spacing:.06em}
-        @keyframes appear{from{opacity:0;transform:translateY(.8vh)}}
-        @media(prefers-reduced-motion:no-preference){article,footer{animation:appear .5s ease both}article:nth-child(2){animation-delay:.16s}article:nth-child(3){animation-delay:.32s}footer{animation-delay:.58s}}
-        </style>
-        <main lang="my">
-          <header>DESIGNING DATA-INTENSIVE APPLICATIONS</header>
-          <h1>ဒီသင်တန်းပြီးရင် ဘာလုပ်နိုင်မလဲ</h1>
-          <section>
-            <article><b>စည်းကမ်း သတ်မှတ်မယ်</b>ခုံတစ်ခုံကို တစ်ယောက်ပဲ အတည်ပြုမယ်</article>
-            <article><b>ပြဿနာကို စမ်းမယ်</b>အဖြေပျောက်ရင် request ပြန်ပို့ကြည့်မယ်</article>
-            <article><b>ရွေးတဲ့နည်းကို ရှင်းပြမယ်</b>ရှာတာမြန်ဖို့ ဒေတာ ဘယ်လောက်နောက်ကျခံမလဲ</article>
-          </section>
-          <footer><b>CAPSTONE</b>ခရီးသည်တင်ကား လက်မှတ်စနစ်</footer>
-        </main>
-    - id: opening
-      name: စာအုပ်ရှိလျက်နဲ့ ဘာလို့ ရှာမတွေ့တာလဲ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>1  /  001</strong></header>
+         <section><h1>Database တစ်ခုတည်းနဲ့ ဘာလို့ မပြီးတာလဲ</h1><div class="topics"><article style="--delay:0s"><b>Client API</b></article><article style="--delay:0.21s"><b>Primary database</b></article><article style="--delay:0.42s"><b>Cache and search index</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 1 · pp. 1–5</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 01　·　001</span><b>Data systems</b></header><article data-fit>စာအုပ်ရှိလျက်နဲ့ ဘာလို့ ရှာမတွေ့တာလဲ</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="24" y="138" width="164" height="76" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:0.45s" text-anchor="middle" x="106" y="184" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">BOOK 17</text><rect class="node" x="315" y="34" width="174" height="71" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.66s" d="M192 174H248V69H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.46s" text-anchor="middle" x="402" y="78" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">DB</text><rect class="node" x="315" y="139" width="174" height="71" rx="12" style="--at:0.36s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.02s" d="M192 174H248V174H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.82s" text-anchor="middle" x="402" y="183" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">INDEX</text><rect class="node" x="315" y="244" width="174" height="71" rx="12" style="--at:0.54s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.38s" d="M192 174H248V279H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.18s" text-anchor="middle" x="402" y="288" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">CACHE</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 1-5</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 01　·　001</span><b>Data systems</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">စာအုပ်ဆိုင်မှာ အသစ်ဝင်တဲ့စာအုပ်ကို နံပါတ်နဲ့ ခေါ်ကြည့်ရင် ပေါ်တယ်။ နာမည်နဲ့ ရှာရင် မတွေ့ဘူး။ သိမ်းတာ မအောင်မြင်လို့လား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">မသိမ်းမိတာ သေချာတယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">ရှာဖွေစာရင်း နောက်ကျနိုင်တယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 1-5</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 01　·　001</span><b>Data systems</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">ဈေးဟောင်းနဲ့ ပြထားတုန်း ဝယ်သူက ငွေချေလိုက်ရင် ဘယ်မှာ ပြန်စစ်မလဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 1-5</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 01　·　001</span><b>Data systems</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">မိတ္တူဆွဲတိုင်း ဘယ်သူက ဘယ်အချိန်မှာ ပြန်ညှိမလဲ သတ်မှတ်ပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Book 17</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">DB saved</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Title</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="21" font-weight="700" fill="#73e3c6">Index pending</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Old copy</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">Refresh</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 1-5</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Data systems</strong></header>
+         <section><h1>Database မှာ write ပြီးပြီ။ Cache ကို ပြင်ရမယ့် မြားပေါ်မှာ အလုပ် မပြီးသေးဘူးဆိုရင် cache ကနေ ဖတ်တဲ့ request တစ်ခု ဘာမြင်နိုင်လဲ။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 1 · pp. 1–5</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Book 17
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Client API
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: DB saved
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Primary database
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Title
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Cache and search index
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 370.75
-      width: 320
-      height: 42.5
-      strokeColor: "#1e1e1e"
-      text: Index pending
-      fontSize: 34
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Old copy
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Refresh
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
-      - 23
+      - 15
       - 27
 build:
   voiceProfile: pocket-alba-v1
@@ -324,135 +143,120 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          Rain None
-      rerun:
-        status: success
-        output: |
-          Rain 17
+    results: {}
 scenes:
   - id: why-learn
-    chapter: ဒီသင်တန်းကို ဘာကြောင့် လေ့လာသင့်လဲ
-    narration: |-
-      ခရီးသည်တစ်ယောက် ကားလက်မှတ် ဝယ်လိုက်တယ် ဆိုပါစို့။ စနစ်က ခုံနံပါတ် ၇ ကို အတည်ပြုပြီးပြီ။ ခရီးသည်ရဲ့ ဖုန်းဆီ အဖြေပြန်မရောက်ခင်မှာမှ လိုင်းပြတ်သွားတယ်။
-      [[mark:retry-question]] ဖုန်းမှာတော့ ဘာမှ အတည်ပြုမလာဘူးဆိုတော့ သူက ဝယ်တဲ့ခလုတ်ကို ထပ်နှိပ်မှာပေါ့။ အဲဒီအခါ စနစ်က အသစ်ဝယ်တာလား၊ ခုနက အမှာကိုပဲ ပြန်မေးတာလား ဘယ်လို သိမလဲ။ တခြားတစ်ယောက်က အဲဒီခုံကို တစ်ချိန်တည်း လာဝယ်ရင်ရော။
-      [[mark:why-study]] API ရေးပြီး database ထဲ သိမ်းတတ်ရင် သာမန်အချိန်မှာ ဒီ feature အလုပ်လုပ်ပါပြီ။ ခက်လာတာက တောင်းဆိုမှုတွေ ထပ်ဝင်တဲ့အခါ၊ စက်တွေ အဖြေမပြန်တဲ့အခါမှာပါ။ အဲဒီအချိန်မှာ ဘာကို အာမခံနိုင်မလဲဆိုတာ ဆုံးဖြတ်ပြီး တကယ်အလုပ်လုပ်ကြောင်း စမ်းနိုင်ဖို့ ဒီသင်တန်းကို လေ့လာတာပါ။
+    chapter: ဘာကြောင့် DDIA ကို ဖတ်သင့်လဲ
+    narration: နာမည်ကြီး system တွေ ဘာ tool သုံးသလဲဆိုတာ သိထားရုံနဲ့ ကိုယ့် service ဘာကြောင့် နှေးသွားလဲ မဖြေနိုင်သေးဘူးနော်။ ဒီစာအုပ်က data ကို ဘယ်လိုသိမ်း၊ ဘယ်လိုပြန်ဖတ်၊ ဘယ်လိုခွဲပေးသလဲ တွဲကြည့်ပြီး ပြဿနာပေါ်လာရင် အကြောင်းရင်းကို ရှာနိုင်အောင် သင်ပေးပါတယ်။ အဲဒီအချက်တွေက နောက်ထပ် system ဒီဇိုင်းဆွဲတဲ့အခါ ဘယ်နည်းက ကိုယ့်အလုပ်နဲ့ ကိုက်လဲ ဆုံးဖြတ်ဖို့ပါ အသုံးဝင်လာမယ်။ Kleppmann က ဒီရည်ရွယ်ချက်ကို Preface ထဲမှာ ဘယ်လိုရှင်းထားလဲ ကြည့်ရအောင်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · reliability, transactions, and the end-to-end argument
+      - title: Martin Kleppmann · DDIA (2017) · Preface · pp. xiii–xvi
         url: https://dataintensive.net/
     actions:
-      - id: show-why-ddia
+      - id: show-motivation
         type: slide.show
         at:
           scene: start
         slideId: why-ddia
-      - id: point-uncertain-reply
-        type: slide.point
-        at:
-          mark: retry-question
-        target:
-          x: 0.77
-          y: 0.59
-      - id: point-booking-guarantee
-        type: slide.point
-        at:
-          mark: why-study
-        target:
-          x: 0.17
-          y: 0.89
-  - id: course-outcomes
-    chapter: ဒီသင်တန်းပြီးရင် ဘာလုပ်နိုင်မလဲ
-    narration: |-
-      ဒီသင်တန်းပြီးရင် ဒီလိုစနစ်တစ်ခုအတွက် စည်းကမ်းကို ကိုယ်တိုင် သတ်မှတ်နိုင်ပါမယ်။ ဥပမာ ခုံတစ်ခုံကို လူနှစ်ယောက် ဝယ်လာရင် တစ်ယောက်ကိုပဲ အတည်ပြုရမယ်လို့ စပြီး ပြောနိုင်မယ်။
-      [[mark:testing-payoff]] ပြီးတော့ အမှာ သိမ်းပြီးမှ အဖြေပျောက်သွားတဲ့ ပုံစံမျိုး တမင် ဖန်တီးပြီး request ပြန်ပို့ကြည့်မယ်။ အစက လက်မှတ်ပဲ ပြန်ရသလား၊ အသစ်တစ်စောင် ထပ်ထွက်သွားသလား စစ်ကြမယ်။
-      [[mark:design-payoff]] ရှာတာမြန်ဖို့ search index သီးသန့်ထားရင် သိမ်းပြီးတာနဲ့ ချက်ချင်း မပေါ်နိုင်တဲ့ အချိန်လေး ရှိလာတတ်ပါတယ်။ ဘယ်နေရာမှာ နောက်ကျတာ ခံလို့ရလဲ၊ ခုံ အတည်ပြုတဲ့နေရာမှာရော ဘာကို မဖြစ်မနေ စစ်ပေးရမလဲဆိုတာ ကိုယ့်အဖွဲ့ကို အကြောင်းပြပြီး ရှင်းနိုင်လာမှာပါ။
-      [[mark:capstone-payoff]] အဲဒီဆုံးဖြတ်ချက်တွေကို အခန်းလိုက် မူရင်းစာအုပ်နဲ့ တွဲလေ့ကျင့်ပြီး နောက်ဆုံးမှာ ခရီးသည်တင်ကား လက်မှတ်စနစ်တစ်ခု ဒီဇိုင်းဆွဲကြမယ်။ အခုတော့ သိမ်းပြီးသား data ကို သုံးသူက မမြင်ရသေးတဲ့ ပိုသေးတဲ့ ဥပမာကနေ စလိုက်ရအောင်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · data systems, transactions, and derived data
-        url: https://dataintensive.net/
-    actions:
-      - id: show-course-payoff
-        type: slide.show
-        at:
-          scene: start
-        slideId: course-payoff
-      - id: point-testing-payoff
-        type: slide.point
-        at:
-          mark: testing-payoff
-        target:
-          x: 0.51
-          y: 0.59
-      - id: point-design-payoff
-        type: slide.point
-        at:
-          mark: design-payoff
-        target:
-          x: 0.81
-          y: 0.59
-      - id: point-capstone-payoff
-        type: slide.point
-        at:
-          mark: capstone-payoff
-        target:
-          x: 0.4
-          y: 0.884
-  - id: predict
-    chapter: စာအုပ်ရှိလျက်နဲ့ ဘာလို့ ရှာမတွေ့တာလဲ
-    narration: |-
-      ကိုယ်ရေးထားတဲ့ စာအုပ်ဆိုင် app ကို သုံးနေတဲ့ ဝန်ထမ်းက လှမ်းမေးတယ်။ ခုနက ထည့်လိုက်တဲ့ စာအုပ်ကို ရှာမတွေ့ဘူး၊ နောက်တစ်ခါ ထပ်ထည့်လိုက်ရမလားတဲ့။ ကိုယ်ဆိုရင် ဘာပြန်ပြောမလဲ။
-      [[mark:choice]] သူပေးတဲ့ စာအုပ်နံပါတ် ၁၇ နဲ့ ဖွင့်ကြည့်တော့ ခေါင်းစဉ်ရော ဈေးနှုန်းရော ပေါ်တယ်။ အဲဒီခေါင်းစဉ်ကိုပဲ ကူးပြီး ရှာကြည့်လိုက်တော့ တကယ် မတွေ့ဘူးနော်။
-      [[mark:think]] အခု မြင်ထားတဲ့ အချက်နဲ့ မသိမ်းမိဘူးလို့ ဆုံးဖြတ်လို့ ရပြီလား။ အဖြေတစ်ခု ရွေးထားကြည့်ပါ။
-      [[mark:clue]] ဒီသင်ခန်းစာ အဆုံးမှာ စာအုပ် မသိမ်းမိတာလား၊ ရှာတဲ့ဘက်က နောက်ကျနေတာလား ခွဲနိုင်ဖို့ ဘယ်နေရာတွေကို စစ်ရမလဲ ပြောနိုင်ပါလိမ့်မယ်။ နံပါတ်နဲ့ ဖွင့်တာ၊ နာမည်နဲ့ ရှာတာ ဘယ်လို လမ်းခွဲသွားနိုင်လဲ မူရင်းပုံနဲ့ ကြည့်ကြမယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 1-5
-        url: https://dataintensive.net/
-    actions:
-      - id: show-opening
-        type: slide.show
-        at:
-          scene: start
-        slideId: opening
-      - id: title
+      - id: point-motivation
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
-        target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
+          offsetMs: 1350
         target:
           x: 0.49
-          y: 0.82
+          y: 0.57
+  - id: preface-xiii
+    chapter: p. xiii · Preface
+    narration: Backend နဲ့ အလုပ်လုပ်နေရင် NoSQL၊ sharding၊ eventual consistency လို့ အကြိမ်ကြိမ် ကြားရတယ်နော်။ အသုံးအနှုန်းတွေ သိထားတာနဲ့ ကိုယ့် application အတွက် ဘယ်နည်းကို ရွေးသင့်လဲ မဆုံးဖြတ်နိုင်သေးဘူး။ Kleppmann က data ရဲ့ ပမာဏ၊ ရှုပ်ထွေးမှုနဲ့ ပြောင်းလဲနှုန်းတို့က အဓိကအခက်အခဲ ဖြစ်လာတဲ့ application တွေကို ဒီစာအုပ်ရဲ့ အစမှာ ခွဲပြထားပါတယ်။
+    sources:
+      - title: Martin Kleppmann · DDIA (2017) · Preface · p. xiii
+        url: https://dataintensive.net/
+    actions:
+      - id: hide-motivation
+        type: slide.close
+        at:
+          scene: start
+      - id: show-preface-xiii
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.48
+        y: 0.31
+  - id: preface-xiv
+    chapter: p. xiv · Tools and trade-offs
+    narration: Tool နာမည်တွေ ပြောင်းသွားပေမဲ့ အတွင်းမှာ သူတို့ ဖြေရှင်းနေရတဲ့ ပြဿနာတွေ ဆက်ရှိပါတယ်။ Database၊ cache၊ search index နဲ့ message queue တွေ ဘယ်လိုအလုပ်လုပ်လဲ သိလာရင် ဘယ်အလုပ်ကို ဘယ် tool နဲ့ တွဲလုပ်သင့်လဲ၊ အဖြေ လွဲလာရင် ဘယ်နေရာက စစ်သင့်လဲ အကြောင်းပြပြီး ဆုံးဖြတ်နိုင်လာမယ်။ ဒါက ဒီစာအုပ်ကို ဖတ်ရတဲ့ အဓိက အကျိုးပါ။
+    sources:
+      - title: Martin Kleppmann · DDIA (2017) · Preface · p. xiv
+        url: https://dataintensive.net/
+    actions:
+      - id: show-preface-xiv
+        type: pdf.show
+        at:
+          scene: start
+        page: 2
+        zoom: 1.48
+        y: 0.31
+  - id: preface-xv
+    chapter: p. xv · Audience and scope
+    narration: ဒီနည်းနဲ့ စဉ်းစားတတ်ဖို့ database engine တစ်ခုလုံး ကိုယ်တိုင်ရေးတတ်ဖို့ မလိုပါဘူး။ Web service ဆောက်ဖူးပြီး relational database နဲ့ SQL အခြေခံ ရှိရင် စာအုပ်ထဲက စနစ်တွေ ဘာကြောင့် ဒီလို ဒီဇိုင်းချထားလဲ လိုက်စဉ်းစားလို့ရပါတယ်။ ကိုယ်သုံးတဲ့ tool ကို ပြောင်းခွင့်မရှိရင်တောင် သူ့ကန့်သတ်ချက်တွေ သိရင် ပြဿနာရှာတာ ပိုတိကျလာမယ်။
+    sources:
+      - title: Martin Kleppmann · DDIA (2017) · Preface · p. xv
+        url: https://dataintensive.net/
+    actions:
+      - id: show-preface-xv
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.48
+        y: 0.31
+  - id: preface-xvi
+    chapter: p. xvi · Outline of This Book
+    narration: ဘယ်လိုစနစ်တစ်ခုဖြစ်ချင်လဲဆိုတာကို reliability၊ scalability နဲ့ maintainability သုံးချက်ကနေ စပါမယ်။ အဲဒီအခြေခံနဲ့ပဲ data ကို စက်အများကြား ခွဲသိမ်းတဲ့အခါ ဘာတွေ ပြောင်းသွားလဲ၊ နောက်တော့ သိမ်းထားတဲ့ data ကနေ search index လို ရလဒ်သစ်တွေ ဘယ်လို ထုတ်ပေးလဲ ဆက်ဖတ်မယ်။ အခု အစမှာ tool အများကြီးကို API တစ်ခုအောက်မှာ ပေါင်းထားတဲ့ မူရင်းပုံနဲ့ စကြည့်ရအောင်။
+    sources:
+      - title: Martin Kleppmann · DDIA (2017) · Preface · p. xvi
+        url: https://dataintensive.net/
+    actions:
+      - id: show-preface-xvi
+        type: pdf.show
+        at:
+          scene: start
+        page: 4
+        zoom: 1.48
+        y: 0.72
+  - id: focus
+    chapter: Database တစ်ခုတည်းနဲ့ ဘာလို့ မပြီးတာလဲ
+    narration: Server ဘက်မှာ cache တစ်ခု၊ database တစ်ခု၊ message queue တစ်ခု ထည့်လိုက်ပြီ။ ပစ္စည်းတစ်ခုချင်း အလုပ်လုပ်ပေမဲ့ အဲဒီသုံးခု ပေါင်းထားတဲ့ service က သုံးသူကို ဘာအာမခံပေးမလဲ။ ဒီမေးခွန်းကနေ DDIA ကို စကြည့်ရအောင်။
+    sources:
+      - title: Martin Kleppmann · First edition (2017) · Chapter 1 · pp. 1–5
+        url: https://dataintensive.net/
+    actions:
+      - id: close-preface
+        type: pdf.close
+        at:
+          scene: start
+      - id: show-focus
+        type: slide.show
+        at:
+          scene: start
+        slideId: focus
+      - id: point-focus
+        type: slide.point
+        at:
+          scene: start
+          offsetMs: 1350
+        target:
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 1 · Foundations of Data Systems
-    narration: |-
-      အဲဒီမေးခွန်းကို ဖြေဖို့ ဒီစာအုပ်က ဘယ်က စလဲဆိုတာ တစ်ချက်ကြည့်ရအောင်။ ပထမပိုင်းမှာ data အတွက် ဘာကတိပေးမလဲဆိုတာ အရင်ချပြီးမှ အဲဒီ data ကို ဘယ်ပုံစံနဲ့ ပြမလဲ၊ အောက်မှာ ဘယ်လိုသိမ်းမလဲ၊ လိုတဲ့အခါ တစ်နေရာကနေ တစ်နေရာ ဘယ်လိုပို့မလဲဆိုပြီး တစ်ဆင့်ချင်း ဆင်းသွားမှာပါ။
+    narration: အဲဒီမေးခွန်းကို ဖြေဖို့ ဒီစာအုပ်က ဘယ်က စလဲဆိုတာ တစ်ချက်ကြည့်ရအောင်။ ပထမပိုင်းမှာ data အတွက် ဘာကတိပေးမလဲဆိုတာ အရင်ချပြီးမှ အဲဒီ data ကို ဘယ်ပုံစံနဲ့ ပြမလဲ၊ အောက်မှာ ဘယ်လိုသိမ်းမလဲ၊ လိုတဲ့အခါ တစ်နေရာကနေ တစ်နေရာ ဘယ်လိုပို့မလဲဆိုပြီး တစ်ဆင့်ချင်း ဆင်းသွားမှာပါ။
     sources:
       - title: DDIA · 2017 · Ch. 1 · p. 1 · Foundations of Data Systems
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -460,13 +264,12 @@ scenes:
         type: pdf.show
         at:
           scene: start
-        page: 1
+        page: 9
         zoom: 1.68
         y: 0
   - id: read-2
     chapter: p. 2 · Reliability · Scalability · Maintainability
-    narration: |-
-      ဒီမြေပုံပေါ်က Reliability၊ Scalability နဲ့ Maintainability ဆိုတဲ့ ဖဲကြိုးသုံးခုကို ဆိုင်ရဲ့ system နဲ့ တွဲကြည့်ရင် ပိုမြင်သာပါတယ်။ စက်တစ်ခု လွဲသွားတဲ့အချိန်မှာ အမှာတွေ မှန်ဦးမလား၊ တစ်နေ့ကျ လူဆယ်ဆများလာရင် စောင့်နိုင်တဲ့အချိန်အတွင်း ဖြေနိုင်ဦးမလား၊ ဈေးသတ်မှတ်ပုံ ပြောင်းတဲ့နေ့မှာ ဘယ်လောက်ထိ ပြင်ရမလဲဆိုတဲ့ မေးခွန်းသုံးခုပါ။
+    narration: မြေပုံပေါ်က Reliability၊ Scalability နဲ့ Maintainability သုံးခုကို တွဲကြည့်ပါ။ ချို့ယွင်းနေတုန်း မှန်တဲ့အဖြေ ပြန်နိုင်မလား၊ ဝန်တက်လာရင် အဖြေရဖို့ ဘယ်လောက်ကြာမလဲ၊ လိုအပ်ချက် ပြောင်းတော့ ဘယ်လောက်ထိ ပြင်ရမလဲဆိုတဲ့ မေးခွန်းတွေပါ။
     sources:
       - title: DDIA · 2017 · Ch. 1 · p. 2 · Reliability · Scalability · Maintainability
         url: https://dataintensive.net/
@@ -475,13 +278,12 @@ scenes:
         type: pdf.show
         at:
           scene: start
-        page: 2
+        page: 10
         zoom: 1
         y: 0.5
   - id: read-3
     chapter: p. 3 · data-intensive
-    narration: |-
-      နံပါတ်တစ်ခုနဲ့ စာအုပ်တစ်အုပ်ကို ရှာတာကိုယ်တိုင်က တွက်ရခက်တဲ့အလုပ် မဟုတ်ပါဘူး။ ဒါပေမဲ့ စာအုပ်တွေ အများကြီး ရှိလာတဲ့အပြင် ဈေးတွေ၊ လက်ကျန်တွေ တစ်ချိန်လုံး ပြောင်းနေရင် သိမ်းထားတာနဲ့ ပြပေးတာ အမီလိုက်ဖို့ ခက်လာတယ်လေ။ အဲဒီအခက်အခဲမျိုးကို ဒီအဖွင့်မှာ data-intensive လို့ ခေါ်ထားတာပါ။
+    narration: Chapter ၁ အဖွင့်မှာ data-intensive ကို compute-intensive နဲ့ ခွဲထားပါတယ်။ တွက်ရတဲ့အလုပ်က မခက်ပေမဲ့ data များတယ်၊ ဆက်နွှယ်မှု ရှုပ်တယ်၊ ဒါမှမဟုတ် အမြဲ ပြောင်းနေတယ်ဆိုရင် အဲဒီ data ကို မှန်အောင် သိမ်းပြီး အချိန်မီ ပြန်ပေးရတာက အဓိကအခက်အခဲ ဖြစ်လာတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 1 · p. 3 · data-intensive
         url: https://dataintensive.net/
@@ -490,13 +292,12 @@ scenes:
         type: pdf.show
         at:
           scene: start
-        page: 3
+        page: 11
         zoom: 1.72
         y: 0.531
   - id: read-4
     chapter: p. 4 · Thinking About Data Systems
-    narration: |-
-      ဒါဆို အလုပ်တိုင်းကို database တစ်ခုတည်းနဲ့ လုပ်မလား။ ဒီစာမျက်နှာက Redis နဲ့ Kafka ဥပမာကို ကြည့်လိုက်ရင် database၊ cache၊ queue ဆိုတဲ့ နာမည်တွေက သပ်သပ်စီရှိပေမဲ့ အသုံးချလို့ရပုံတွေ ထပ်နေတတ်တာ တွေ့ရပါမယ်။ ဒါကြောင့် နာမည်ကနေ စရွေးမယ့်အစား ဘာကို မြန်စေချင်တာလဲ၊ ဘာကို ပျောက်လို့မရတာလဲဆိုတာ အရင် သတ်မှတ်ဖို့ လိုတာပါ။
+    narration: ဒါဆို အလုပ်တိုင်းကို database တစ်ခုတည်းနဲ့ လုပ်မလား။ ဒီစာမျက်နှာက Redis နဲ့ Kafka ဥပမာကို ကြည့်လိုက်ရင် database၊ cache၊ queue ဆိုတဲ့ နာမည်တွေက သပ်သပ်စီရှိပေမဲ့ အသုံးချလို့ရပုံတွေ ထပ်နေတတ်တာ တွေ့ရပါမယ်။ ဒါကြောင့် နာမည်ကနေ စရွေးမယ့်အစား ဘာကို မြန်စေချင်တာလဲ၊ ဘာကို ပျောက်လို့မရတာလဲဆိုတာ အရင် သတ်မှတ်ဖို့ လိုတာပါ။
     sources:
       - title: DDIA · 2017 · Ch. 1 · p. 4 · Thinking About Data Systems
         url: https://dataintensive.net/
@@ -505,13 +306,12 @@ scenes:
         type: pdf.show
         at:
           scene: start
-        page: 4
+        page: 12
         zoom: 1.68
         y: 0.604
   - id: read-5
     chapter: p. 5 · Figure 1-1
-    narration: |-
-      ကဲ၊ အခု ပုံအလယ်က Primary database ကို စကြည့်မယ်။ စာအုပ်အသစ်ကို အဲဒီမှာ ရေးပြီးပြီ။ အောက်ကို ဆင်းတဲ့မြားက အပြောင်းအလဲကို လိုက်ယူပြီး ဘယ်ဘက်က cache နဲ့ ညာဘက်က search index ဆီ ဆက်ပို့ပေးတာကို တွေ့မယ်။ ညာဘက်မြားမှာ ခဏကြာသွားပြီဆိုရင် နံပါတ်နဲ့တော့ ရနေပြီ၊ နာမည်နဲ့ ရှာတော့ မပေါ်သေးဘူးဆိုတဲ့ အစကပုံစံ ဖြစ်လာပါပြီ။
+    narration: ပုံအလယ်က primary database ကို စကြည့်ပါ။ အောက်က application code က ပြောင်းသွားတဲ့ data ကို ယူပြီး cache ဆီ တစ်ဖက်၊ search index ဆီ တစ်ဖက် ပို့ပေးပါတယ်။ အဲဒီမြားတစ်စင်း နောက်ကျသွားရင် အပေါ်ဘက်က ဖတ်တဲ့သူတွေ တူညီတဲ့ data မြင်မမြင်ဆိုတာ ချက်ချင်း မဖြေသင့်သေးဘူးနော်။
     sources:
       - title: DDIA · 2017 · Ch. 1 · p. 5 · Figure 1-1
         url: https://dataintensive.net/
@@ -520,13 +320,12 @@ scenes:
         type: pdf.show
         at:
           scene: start
-        page: 5
+        page: 13
         zoom: 2.05
         y: 0.094
   - id: read-6
     chapter: p. 5 · API
-    narration: |-
-      အပေါ်ဆုံးက သုံးသူဘက်ကို ပြန်ကြည့်ရင် သူက cache နဲ့ database ကို တစ်ခုချင်း ခေါ်နေတာ မဟုတ်ဘဲ API တစ်ခုပဲ ခေါ်နေတာပါ။ အဲဒီ API က သိမ်းပြီးတာနဲ့ ရှာလို့ရမယ်လို့ ကတိပေးထားရင် index ဘက်က နောက်ကျနေတာကိုပါ ဒီ service က တာဝန်ယူရပါတယ်။ ဆိုင်ရဲ့ အလုပ်ကို ချဲ့မဆွဲဘဲ အဲဒီချိတ်ဆက်မှုတွေကို whiteboard ပေါ် တင်ကြည့်မယ်။
+    narration: အပေါ်ဆုံးက သုံးသူဟာ API တစ်ခုပဲ ခေါ်တာပါ။ အောက်မှာ စနစ်တွေ သပ်သပ် လည်ပတ်နေတဲ့အတွက် ဘယ်ဘက်က အရင် ပြောင်းမလဲ လိုက်သိတဲ့သူက API ဘက်မှာ ရှိရမယ်။ စာပိုဒ်က cache invalidate လုပ်ပေးဖို့ကို အဲဒီလို ပေါင်းထားတဲ့ service က ကတိတစ်ခုအဖြစ် ပေးနိုင်တယ်လို့ ရှင်းထားပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 1 · p. 5 · API
         url: https://dataintensive.net/
@@ -535,203 +334,78 @@ scenes:
         type: pdf.show
         at:
           scene: start
-        page: 5
+        page: 13
         zoom: 1.72
         y: 0.688
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
     narration: |-
-      ဆိုင်ရဲ့ database ကို ဘယ်ဘက်မှာ ထားပြီး စာအုပ် ဆယ့်ခုနစ်ရဲ့ ဈေးကို ဒီတစ်နေရာကနေ အတည်ယူမယ်။
-      [[mark:next]] အဲဒီ record သိမ်းပြီးမှ အပြောင်းအလဲတစ်ခု ထွက်ပါတယ်။ Index က အဲဒီ event ကို လက်ခံရင် ခေါင်းစဉ်ထဲက စာလုံးနဲ့ စာအုပ်နံပါတ်ကို တွဲပေးလိုက်မယ်။
-      [[mark:last]] ပြီးတော့ လူကြည့်များတဲ့ စာမျက်နှာကို cache လုပ်ထားရင် ဈေးတစ်ခုတည်းကို နှစ်နေရာမှာ မြင်ရပြန်ပြီ။ ဒါကြောင့် ဈေးအသစ်ရေးတဲ့အခါ cache ထဲက အဟောင်းကိုပါ ဘယ်သူ ဖယ်ပေးမလဲဆိုတာ သတ်မှတ်ဖို့ လိုလာပါတယ်။
+      ပုံ ၁-၁ မှာ အပြင်က request ဟာ API တစ်ခုကိုပဲ ဝင်ပါတယ်။ အတွင်းက ဘယ် request မှာ cache ထိမလဲ၊ ဘယ် request မှာ database ထိမလဲဆိုတာ သုံးသူဘက်က သိထားဖို့ မလိုပါဘူး။
+      [[mark:board-1]] Cache မှာ မရှိတဲ့ read နဲ့ write ကို primary database ဆီ ပို့ထားတယ်။ အောက်က application code က database ရဲ့ အပြောင်းအလဲတွေကို သီးခြား လက်ခံပါတယ်။
+      [[mark:board-2]] အဲဒီ code က တစ်ဖက်မှာ cache ကို ဖယ်ရှား ဒါမှမဟုတ် ပြင်ပေးပြီး တစ်ဖက်မှာ search index ကို အမီလိုက်ပြင်ပါတယ်။ ပြီးတော့ API က background အလုပ်ကို message queue ဆီ သီးခြား ပို့ပေးနိုင်ပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 1-5
+      - title: Martin Kleppmann · First edition (2017) · Chapter 1 · pp. 1–5
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
     narration: |-
-      ဒီအတိုင်းဆို ရွေးစရာ ခ က ဘာကြောင့် ကိုက်လဲ မြင်ရပြီ။ စာအုပ်နံပါတ်နဲ့ ဖတ်လို့ရနေတဲ့အတွက် database မှာ ရှိနေပြီးသားပါ။ နာမည်ရှာတဲ့ဘက်က အဲဒီအပြောင်းအလဲကို လက်ခံပြီးမှ အဖြေ ပေါ်လာမှာလေ။
-      [[mark:notes]] အဲဒီကြားချိန်ကို ဘယ်လောက်ခံလို့ရလဲဆိုတာ အလုပ်ပေါ်မူတည်ပါတယ်။ ရောင်းရငွေကို ညတိုင်း တစ်ခါလောက် batch နဲ့ တွက်လို့ရပေမဲ့၊ လက်ကျန်က အမှာဝင်တိုင်း update ဖြစ်ဖို့ လိုနိုင်တယ်။ ဒီမတူတဲ့အချိန်နှစ်ခုကို ကုဒ်တိုလေးနဲ့ ခွဲထုတ်ပြီး မြင်အောင် လုပ်ကြည့်မယ်။
+      Database မှာ write ပြီးပြီ။ Cache ကို ပြင်ရမယ့် မြားပေါ်မှာ အလုပ် မပြီးသေးဘူးဆိုရင် cache ကနေ ဖတ်တဲ့ request တစ်ခု ဘာမြင်နိုင်လဲ။
+      [[mark:answer]] Cache ထဲမှာ အဟောင်း ကျန်နေနိုင်တယ်။ API က အပြောင်းအလဲကို အခုမြင်မယ်လို့ အာမခံပေးထားရင် ဘယ်အချိန်မှာ cache ကို ဖယ်မလဲ ဒါမှမဟုတ် ဘယ်နေရာက ဖတ်ပေးမလဲဆိုတာပါ ဒီဇိုင်းထဲ ပါရပါတယ်။
+
+      API တစ်ခုက ပေါင်းထားတဲ့စနစ်တစ်ခုလုံးအတွက် အာမခံပေးပါတယ်။ ဘယ် component က ဘယ်အချက်ကို ထိန်းပေးလဲ နားလည်မှ အဲဒီကတိတွေကို စစ်နိုင်မှာပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 1-5
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: |-
-      Python ထဲမှာ database နဲ့ index ကို dictionary နှစ်ခု ခွဲထားပါတယ်။ တကယ့် network မပါဘဲ event ရောက်ပြီလားဆိုတဲ့ အချက်တစ်ခုပဲ ပြောင်းကြည့်မှာပါ။
-      [[mark:select]] ဒီမှာ delivered ကို False လို့ ထားလိုက်ရင် print တစ်ကြောင်းတည်းမှာ ခေါင်းစဉ်နဲ့ နံပါတ် နှစ်ခုလုံး ရပါ့မလား။
-      [[mark:run]] တစ်ခါ Run ပြီး တိုက်ကြည့်မယ်။
-      [[mark:baseline]] စာအုပ်ခေါင်းစဉ်တော့ ရတယ်၊ အဲဒီခေါင်းစဉ်နဲ့ နံပါတ် ပြန်ရှာတော့ None ပဲ ရနေတယ်နော်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 1-5
+      - title: Martin Kleppmann · First edition (2017) · Chapter 1 · pp. 1–5
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: "False"
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: Rain None
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: Rain None
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: |-
-      ဒါဆို event ရောက်သွားတဲ့အပိုင်းကို ဆက်ပြီး ကစားကြည့်မယ်။
-      [[mark:change]] ခဏရပ်ပြီး ရွေးပြထားတဲ့တန်ဖိုးကို True ပြောင်းနိုင်ပါတယ်။
-      [[mark:insert]] ဒီတစ်ချက်ပြောင်းလိုက်တာ database ထဲမှာ ဘာအသစ်ရေးသွားသလဲ၊ ဒါမှမဟုတ် index ဘက်ကသာ ပြောင်းသွားတာလား။
-      [[mark:rerun]] Run တစ်ခါ ထပ်လုပ်ကြည့်ပါမယ်။
-      [[mark:compare]] ဘယ်ဘက်က ခေါင်းစဉ်က အရင်အတိုင်းပါပဲ။ ဒုတိယအဖြေကျမှ ဆယ့်ခုနစ် ဖြစ်သွားတယ်ဆိုတော့ ရှာလို့ရတဲ့အချိန်နဲ့ သိမ်းလို့ပြီးတဲ့အချိန်ကို ခုနက သီးခြားမြင်လိုက်ရတာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 1-5
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: "False"
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: 'db = {17: "Rain"}
-
-            index = {}
-
-            delivered = '
-        text: "True  # "
-        cadence: fast-explainer
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: Rain 17
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: Rain 17
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: |-
-      တစ်ခါတလေ မိတ္တူနောက်ကျတာက ရှာမတွေ့တာထက် ပိုအရေးကြီးလာတတ်ပါတယ်။ ဝယ်သူက cache ထဲက ဈေးဟောင်းကို မြင်ထားပြီး ငွေချေတော့မယ်ဆိုပါစို့။
-      [[mark:pause]] အမှာကို လက်ခံတဲ့နေရာမှာ ဘာထပ်စစ်မလဲ။
-      [[mark:solution]] Database မှာ လက်ရှိဈေးနဲ့ လက်ကျန်ကို ပြန်စစ်ပြီးမှ အတည်ပြုနိုင်ပါတယ်။ ပြထားတဲ့ဈေးနဲ့ ကွာသွားရင်တော့ ဝယ်သူကို ဈေးအသစ်နဲ့ ဆက်ဝယ်မဝယ် ပြန်မေးရမှာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 1-5
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: |-
-      ဒါဆို ဆိုင်က ထပ်ထည့်ရမလား မေးလာရင် နံပါတ် ၁၇ နဲ့ မူရင်းစာရင်းမှာ ရှိပြီးပြီလား၊ ရှာတဲ့ဘက်က အဲဒီစာအုပ်အထိ လိုက်မီပြီလား အရင်စစ်မယ်လို့ ပြောနိုင်ပြီနော်။ နောက်သင်ခန်းစာမှာ ဒေတာသိမ်းတဲ့ drive တစ်လုံး ပျက်သွားတဲ့အခါ အမှာကို ဘယ်အခြေအနေမှာ ဆက်လက်ခံနိုင်မလဲ ဆက်ကြည့်ကြမယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 1 · pp. 1-5
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

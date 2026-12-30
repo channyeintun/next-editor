@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-093-lamport-clock
-  title: DDIA 093 · အကြောင်းရင်းထက် နံပါတ်ကြီးစေမယ်
+  title: DDIA 093 · Counter က တစ်ကနေ ခြောက်ကို ဘာလို့ ခုန်သွားလဲ။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,245 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        local = 2
-        received = 8
-        carry = False
-        tick = max(local, received if carry else 0) + 1
-        print("reply", tick, "after question", tick > received)
+        # Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 343–347
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: အကြောင်းရင်းထက် နံပါတ်ကြီးစေမယ်
+    - id: focus
+      name: Counter က တစ်ကနေ ခြောက်ကို ဘာလို့ ခုန်သွားလဲ။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　093</span><b>Lamport timestamps</b></header><article data-fit>အကြောင်းရင်းထက် နံပါတ်ကြီးစေမယ်</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="25" y="138" width="156" height="74" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:1.20s" text-anchor="middle" x="103" y="184" font-family="Arial" font-size="24" font-weight="700" fill="#ffbb6c">PROPOSE</text><rect class="node" x="317" y="35" width="155" height="71" rx="12" style="--at:0.10s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.56s" d="M185 174H248V70H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.42s" text-anchor="middle" x="395" y="79" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">YES</text><rect class="node" x="317" y="140" width="155" height="71" rx="12" style="--at:0.24s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.91s" d="M185 174H248V175H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.77s" text-anchor="middle" x="395" y="184" font-family="Arial" font-size="26" font-weight="700" fill="#73e3c6">YES</text><rect class="node" x="317" y="245" width="155" height="71" rx="12" style="--at:0.38s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.26s" d="M185 174H248V280H308m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.12s" text-anchor="middle" x="395" y="289" font-family="Arial" font-size="26" font-weight="700" fill="#a3c8ee">WAIT</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 343-347</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>9  /  093</strong></header>
+         <section><h1>Counter က တစ်ကနေ ခြောက်ကို ဘာလို့ ခုန်သွားလဲ။</h1><div class="topics"><article style="--delay:0s"><b>Node 2 returns 5</b></article><article style="--delay:0.21s"><b>Node 1 advances</b></article><article style="--delay:0.42s"><b>Counter and node ID</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 343–347</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　093</span><b>Lamport timestamps</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ဌာနတစ်မှာ နောက်ဆုံးအလုပ်အမှတ် နှစ်ပါ။ ဌာနနှစ်က အမှတ်ရှစ် အလုပ်ကို ဖတ်ပြီး ပြန်ဖြေမယ်။ ကိုယ့်ဘက်မှာ သုံးလို့ပဲ တပ်လိုက်ရင် အမှတ်စဉ်နဲ့ စီတဲ့အခါ အဖြေ ဘယ်ရောက်မလဲ။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">မေးခွန်းနောက်မှာ ရှိမယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">မေးခွန်းရှေ့ ရောက်မယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 343-347</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　093</span><b>Lamport timestamps</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">ကိုယ့်အမှတ် ဆယ့်တစ်၊ လာတဲ့အမှတ် ခြောက်ဆို နောက်တစ်ခု ဘာပေးမလဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 343-347</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 09　·　093</span><b>Lamport timestamps</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">မြင်ဖူးသမျှအထဲက အကြီးဆုံးယူ၊ တစ်တိုးပြီး စက်နံပါတ်နဲ့ တွဲပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">local 2</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">seen 8</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">max + 1</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">9 at node 1</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">9 at node 2</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">tie by node</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 343-347</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Lamport timestamps</strong></header>
+         <section><h1>Lamport timestamp တစ်ခုက နောက်တစ်ခုထက် ကြီးနေရင် အငယ်ကို ဖတ်ပြီးမှ အကြီးကို ရေးခဲ့တယ်လို့ ပြောနိုင်မလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 343–347</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: local 2
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Node 2 returns 5
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: seen 8
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Node 1 advances
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: max + 1
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Counter and node ID
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 9 at node 1
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 9 at node 2
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: tie by node
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -264,56 +123,28 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          reply 3 after question False
-      rerun:
-        status: success
-        output: |
-          reply 9 after question True
+    results: {}
 scenes:
-  - id: predict
-    chapter: အကြောင်းရင်းထက် နံပါတ်ကြီးစေမယ်
-    narration: စာဝင်စာထွက်တွေကို နံပါတ်ပေးတဲ့ ဌာနနှစ်ခု ရှိတယ် ဆိုပါစို့။ ဌာနတစ်က အခုမှ အမှတ်နှစ်ပဲ ရောက်သေးတယ်။ [[mark:choice]] အဲဒီအချိန် ဌာနနှစ်ဆီက အမှတ်ရှစ်နဲ့ မေးခွန်းတစ်ခု ရောက်လာလို့ ပြန်ဖြေမယ်။ ကိုယ့်အလှည့်အတိုင်း သုံးလို့ တပ်လိုက်ရင်ရော။ [[mark:think]] အမှတ်စဉ်နဲ့ ပြန်စီတဲ့အခါ ကိုယ့်အဖြေက မေးခွန်းရဲ့ ရှေ့ရောက်မလား၊ နောက်ရောက်မလား။ [[mark:clue]] ကိန်းငယ်တာ အရင်ထုတ်မယ်ဆို သုံးနဲ့ ရှစ် ဘယ်ဟာ မြင်ရမလဲ ကြည့်ပါဦး။
+  - id: focus
+    chapter: Counter က တစ်ကနေ ခြောက်ကို ဘာလို့ ခုန်သွားလဲ။
+    narration: Figure 9-8 မှာ စက်တစ်လုံးရဲ့ counter က တစ်ပဲ ရှိသေးတယ်။ Client A ဆီက စာရောက်လာပြီး နောက်တစ်ကြိမ် အမှတ်ထုတ်လိုက်တော့ ခြောက်တဲ့။ အလယ်က နံပါတ်တွေ ဘယ်ရောက်သွားတာလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 343-347
+      - title: Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 343–347
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 343 · Sequence Number Ordering
     narration: ခုနက ပြောခဲ့သလို ဖတ်ဖူးသမျှကို တစ်ခုချင်း မှတ်ရတဲ့ စရိတ် မနည်းပါဘူး။ ဒီအောက်ပိုင်းက စိတ်ကူးက ရှေ့က အကြောင်းထက် နောက်က အကျိုးဟာ အမြဲ အမှတ်ပိုကြီးအောင် တပ်ထားနိုင်ရင် စီချင်တဲ့အခါ ကိန်းချင်း ယှဉ်လိုက်ရုံပဲလေ။
@@ -321,7 +152,7 @@ scenes:
       - title: DDIA · 2017 · Ch. 9 · p. 343 · Sequence Number Ordering
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -334,7 +165,7 @@ scenes:
         y: 1
   - id: read-2
     chapter: p. 344 · Noncausal sequence number generators
-    narration: ဒီမှာ တစ်စက်က မဂဏန်း၊ နောက်တစ်စက်က စုံဂဏန်း ထုတ်ရင် မထပ်ဘူးဆိုတာ မှန်ပါတယ်။ ဒါပေမဲ့ ပထမစက်က ကိုးရောက်ချိန် ဒုတိယစက်က နှစ်ပဲ ရှိသေးရင် ကိုးကို ဖတ်ပြီးမှ ရေးတာက လေးဖြစ်နေနိုင်တယ်။ အမှတ်တွေကို အုပ်စုလိုက် ကြိုခွဲပေးလည်း အဲဒီလို လွဲနိုင်တာပါ။
+    narration: ဒီမှာ တစ်စက်က မဂဏန်း၊ နောက်တစ်စက်က စုံဂဏန်း ထုတ်ရင် မထပ်ဘူးဆိုတာ မှန်ပါတယ်။ ဒါပေမဲ့ တစ်စက်နဲ့ တစ်စက် ကိုင်ရတဲ့ အလုပ်ပမာဏ မတူနိုင်တော့ အမှတ်ငယ်တိုင်း ရှေ့ကလို့ ပြောလို့ မရဘူးလေ။ အောက်ဆုံးမှာ အမှတ်တွေကို အုပ်စုလိုက် ကြိုခွဲပေးတဲ့ နည်းတစ်မျိုးပါ ပြထားပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 9 · p. 344 · Noncausal sequence number generators
         url: https://dataintensive.net/
@@ -388,178 +219,75 @@ scenes:
         page: 5
         zoom: 1.68
         y: 0
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: ကိုယ့်ဌာနတစ်ဆီ ပြန်လာမယ်။ ကိုယ်က နှစ်ပဲရှိသေးတယ်၊ လာမေးတဲ့လူက သူတွေ့ဖူးသမျှ အကြီးဆုံး ရှစ်ကို သယ်လာတယ်။ [[mark:next]] နှစ်နဲ့ ရှစ်မှာ ကြီးတာက ရှစ်မို့ တစ်ပေါင်းတော့ ကိုးရမယ်။ ကိုးနဲ့ ဌာနနံပါတ် တစ်ကို တွဲလိုက်တော့ မူလစာထက် ကြီးပြီး သီးသန့်လည်း ခွဲလို့ရပြီ။ [[mark:last]] ဌာနနှစ်ကလည်း ကိုးထွက်လာရင် ဌာနနံပါတ် ငယ်တဲ့ဘက်ကို ရှေ့ထားကြမယ်။ ဒီစည်းကမ်း တူတူသုံးရင် ဘယ်မိတ္တူမှာမဆို အစဉ်တူပါမယ်။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      ဒုတိယစက်ဆီက ငါးကို A က ရထားတယ်။ ကိုယ်တွေ့ဖူးသမျှထဲက အကြီးဆုံးကိန်းကို နောက်တစ်ခါ စာပို့တိုင်း ထည့်ပို့ပေးရပါတယ်။
+      [[mark:board-1]] ပထမစက်က တစ်ပဲ ရှိသေးပေမဲ့ ငါးကို တွေ့လိုက်တော့ သူ့ counter ကို ငါးအထိ မြှင့်လိုက်တယ်။ နောက်အလုပ်မှာ တစ်တိုးတော့ ခြောက်ရတာပေါ့။
+      [[mark:board-2]] အောက်မှာ B ရတဲ့ ကိန်းကလည်း ခြောက်ပါ။ ကိန်းတူရင် ဘယ်စက်က ထုတ်တာလဲဆိုတဲ့ အမှတ်နဲ့ ထပ်ယှဉ်တော့ နှစ်ခုကို အစဉ်စီလို့ ရပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 343-347
+      - title: Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 343–347
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: အစကလို သုံးလို့ပဲ တပ်ရင်တော့ မေးခွန်းရှေ့ကို အဖြေ ရောက်သွားမှာမို့ အဖြေ ခ ပါ။ Lamport နာရီက ခုနကလို မြင်ဖူးသမျှနဲ့ ကိုယ့်ကိန်းမှာ ကြီးတာကို ယူပြီးမှ တစ်တိုးတော့ ကိုး ရတာပါ။ [[mark:notes]] စုံမခွဲတာ၊ အပိုင်းခွဲတာက မထပ်အောင်ပဲ ကူညီတယ်။ စက်နာရီကလည်း လွဲနိုင်တယ်။ Lamport နဲ့ဆိုရင် ဖတ်ပြီးမှ ရေးတဲ့စာက အမှတ်ပိုကြီးရမယ်။ ပြောင်းပြန်တော့ မပြောနိုင်ဘူးနော်။ အမှတ်ကြီးနေရုံနဲ့ တကယ်ဖတ်ခဲ့မှန်း မသိရပါဘူး။ Version vector လို သီးခြားပြိုင်ဖြစ်တာ ခွဲမပြနိုင်ပေမဲ့ နေရာပိုသက်သာပါတယ်။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      Lamport timestamp တစ်ခုက နောက်တစ်ခုထက် ကြီးနေရင် အငယ်ကို ဖတ်ပြီးမှ အကြီးကို ရေးခဲ့တယ်လို့ ပြောနိုင်မလား။
+      [[mark:answer]] ပြောလို့ မရပါဘူး။ ဆက်စပ်နေတယ်ဆိုရင် နောက်ဟာက ပိုကြီးရမယ်လို့ပဲ ပြောနိုင်တာပါ။ သီးခြားလုပ်ကြတဲ့ အလုပ်တွေကိုလည်း ဒီနည်းက စီပေးထားတယ်လေ။
+
+      Lamport timestamp က အကြောင်းအကျိုး အစဉ်မပျက်အောင် စီပေးတယ်။ ဘယ်နှစ်ခု ဆက်စပ်သလဲတော့ မပြောပေးပါဘူး။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 343-347
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: Python ထဲမှာ ကိုယ့်ကိန်းက နှစ်၊ ဝင်လာတာက ရှစ်ပါ။ အောက်က max နဲ့ ကြီးတာယူပြီး တစ်ပေါင်းထားပါတယ်။ [[mark:select]] ဒါပေမဲ့ carry ကို False ထားတော့ ရှစ်အစား သုညပဲ သုံးသွားမယ်နော်။ [[mark:run]] ဘယ်နံပါတ် ထွက်လာမလဲ Run ကြည့်ရအောင်။ [[mark:baseline]] သုံး ဖြစ်နေပြီး မေးခွန်းနောက်မှာလားဆိုတာ False ပါ။ ရှစ်ရှေ့ ရောက်သွားတာပေါ့။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 343-347
+      - title: Martin Kleppmann · First edition (2017) · Chapter 9 · pp. 343–347
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: "False"
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: reply 3 after question False
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: reply 3 after question False
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: ဒီတစ်ခါ ဝင်လာတဲ့အမှတ်ကိုပါ တွဲယူပါမယ်။ [[mark:change]] Carry တစ်ခုတည်းကို ပြင်မယ်နော်။ [[mark:insert]] True ဖြစ်သွားတော့ နှစ်နဲ့ ရှစ်ထဲက အကြီးကို ရွေးတော့မယ်။ [[mark:rerun]] အဖြေက မေးခွန်းနောက် ရောက်မရောက် စစ်ကြည့်ပါမယ်။ [[mark:compare]] ကိုးနဲ့ True ရပါပြီ။ မသယ်ခဲ့တုန်းက သုံး၊ အခုတော့ ရှစ်ကို ကျော်ပြီးမှ အဖြေထွက်လာပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 343-347
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: "False"
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "local = 2\nreceived = 8\ncarry = "
-        text: "True  # "
-        cadence: fast-explainer
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: reply 9 after question True
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: reply 9 after question True
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: ဌာနတစ်မှာ ဆယ့်တစ် ရောက်နေတုန်း အပြင်ကလာတဲ့ အမှတ်က ခြောက်ပဲ ရှိရင်ရော။ [[mark:pause]] ခြောက်ကနေ စတိုးရမလား၊ ဆယ့်တစ်ကနေ စတိုးရမလား။ [[mark:solution]] ကိုယ့်ဆီက ဆယ့်တစ်က ပိုကြီးနေတော့ ဆယ့်နှစ် ပေးရမှာပါ။ အပြင်က အမှတ်ငယ်လာတိုင်း ကိုယ့်ကိန်းကို ပြန်လျှော့လို့ မရဘူးလေ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 343-347
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: ကိုယ့်ကိန်းနဲ့ ကိုယ်တွေ့ဖူးသမျှထဲက အကြီးဆုံးကို ယူပြီး တစ်တိုးမယ်၊ ပြီးမှ စက်နံပါတ်နဲ့ တွဲမယ်။ စာတွေကို စီလို့ရပြီဆိုတော့ ဘယ်အချိန်မှာ အစဉ်ကို အတည်ယူနိုင်မလဲ ဆက်ကြည့်ကြရအောင်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 9 · pp. 343-347
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

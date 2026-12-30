@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-140-data-responsibility
-  title: DDIA 140 · ခရီးစဉ်ပြီးရင် ဘာတွေ ဆက်သိမ်းမလဲ
+  title: DDIA 140 · ပြန်တွက်လို့ရဖို့ အမြဲသိမ်းထားသင့်သလား။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,246 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        from collections import Counter
-
-        trips = [("T21", "A"), ("T21", "B"), ("T30", "C")]
-        minimum = 2
-        counts = Counter(route for route, person in trips)
-        print({k: n for k, n in counts.items() if n >= minimum})
+        # Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 540–544
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: ခရီးစဉ်ပြီးရင် ဘာတွေ ဆက်သိမ်းမလဲ
+    - id: focus
+      name: ပြန်တွက်လို့ရဖို့ အမြဲသိမ်းထားသင့်သလား။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 12　·　140</span><b>Data stewardship</b></header><article data-fit>ခရီးစဉ်ပြီးရင် ဘာတွေ ဆက်သိမ်းမလဲ</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="24" y="138" width="164" height="76" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:0.45s" text-anchor="middle" x="106" y="184" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">TRIPS</text><rect class="node" x="315" y="84" width="174" height="71" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.66s" d="M192 174H248V119H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.46s" text-anchor="middle" x="402" y="128" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">T21</text><rect class="node" x="315" y="189" width="174" height="71" rx="12" style="--at:0.36s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.02s" d="M192 174H248V224H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.82s" text-anchor="middle" x="402" y="233" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">T30</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 540-544</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>12  /  140</strong></header>
+         <section><h1>ပြန်တွက်လို့ရဖို့ အမြဲသိမ်းထားသင့်သလား။</h1><div class="topics"><article style="--delay:0s"><b>Data as an asset</b></article><article style="--delay:0.21s"><b>Purpose</b></article><article style="--delay:0.42s"><b>Retention</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 540–544</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 12　·　140</span><b>Data stewardship</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">နောက်လ ကားဘယ်နှစီး ထပ်ထည့်မလဲ တွက်ဖို့ လမ်းကြောင်းတစ်ခုစီရဲ့ နေ့စဉ် လူဦးရေပဲ လိုတယ်။ ခရီးသည်နာမည်နဲ့ ဖုန်းနံပါတ်ကိုပါ ရေရှည် သုံးသပ်စာရင်းထဲ သိမ်းမှာလား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">နောင်အသုံးတည့်နိုင်လို့ အကုန်သိမ်းမယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">လိုတဲ့အရေအတွက်ပဲ ထုတ်ထားမယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 540-544</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 12　·　140</span><b>Data stewardship</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">ခရီးသည်တစ်ယောက်တည်းပါတဲ့ လမ်းကြောင်းကို ဖယ်ပစ်ရင် အဲဒီဒေသအတွက် ကားလိုအပ်ချက် လျော့တွက်မိမှာလား။ ဘယ်လိုပြင်မလဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 540-544</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 12　·　140</span><b>Data stewardship</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">စနစ်မှန်ကန်မှုကို စစ်သလို အဲဒီစနစ်က လူတွေအတွက် ဘာလုပ်ပေးသလဲ စစ်ပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Operations</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="21" font-weight="700" fill="#73e3c6">Scoped access</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Planning</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">Daily counts</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">Expiry</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">Check copies</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 540-544</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Data stewardship</strong></header>
+         <section><h1>နောက်မှ တစ်ခုခုအတွက် အသုံးဝင်နိုင်တယ်ဆိုတဲ့ အကြောင်းပြချက်တစ်ခုတည်းနဲ့ သိမ်းထားဖို့ လုံလောက်ပါ့မလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 540–544</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Operations
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Data as an asset
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 212.75
-      width: 320
-      height: 42.5
-      strokeColor: "#1e1e1e"
-      text: Scoped access
-      fontSize: 34
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Purpose
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Planning
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Retention
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Daily counts
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Expiry
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: Check copies
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -265,64 +123,36 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          {'T21': 2}
-      rerun:
-        status: success
-        output: |
-          {'T21': 2, 'T30': 1}
+    results: {}
 scenes:
-  - id: predict
-    chapter: ခရီးစဉ်ပြီးရင် ဘာတွေ ဆက်သိမ်းမလဲ
-    narration: နောက်လအတွက် ကားဘယ်နှစီး ထပ်ထည့်မလဲ စီစဉ်တော့ ကားဂိတ်က လမ်းကြောင်းတစ်ခုချင်းစီမှာ တစ်နေ့ လူဘယ်နှယောက် စီးသလဲ မေးလာပါတယ်။ [[mark:choice]] ဒီအလုပ်အတွက် ခရီးသည်နာမည်နဲ့ ဖုန်းနံပါတ်ကိုပါ ရေရှည် သုံးသပ်စာရင်းထဲ သိမ်းမှာလား။ [[mark:think]] လက်မှတ်ရောင်းပေးတဲ့သူနဲ့ ကားအရေအတွက် စီစဉ်တဲ့သူရဲ့ မေးခွန်းကို ခွဲကြည့်ပါဦး။ [[mark:clue]] အဲဒီလူ ဘယ်သူလဲ မသိဘဲ ကားဘယ်နှစီး လိုမလဲ ဖြေလို့ရသလားဆိုတာ အဓိကပါ။
+  - id: focus
+    chapter: ပြန်တွက်လို့ရဖို့ အမြဲသိမ်းထားသင့်သလား။
+    narration: မှတ်တမ်းတွေ မဖျက်ဘဲ သိမ်းထားရင် အမှားပြင်ပြီး အစက ပြန်တွက်လို့ရတာ ကျွန်တော်တို့ တွေ့ခဲ့ကြပါတယ်။ စာအုပ်အဆုံးမှာတော့ လူတွေရဲ့ ကိုယ်ရေးအချက်တွေဆိုရင် အဲဒီလို အမြဲသိမ်းထားတာ ဘယ်လို အကျိုးဆက်ရှိမလဲ ပြန်မေးထားပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 540-544
+      - title: Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 540–544
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 540 · Data as assets and power
-    narration: ဒီခေါင်းစဉ်အောက်မှာ သုံးစွဲမှုမှတ်တမ်းကို လုပ်ရင်းကိုင်ရင်း ကျန်ခဲ့တဲ့အချက်လို့ မြင်တာနဲ့ လုပ်ငန်းရဲ့ အဓိကပိုင်ဆိုင်မှုလို့ မြင်တာ နှိုင်းထားပါတယ်။ ဒါကို အောက်က data brokers ဥပမာနဲ့ ဆက်ကြည့်ရင် သူတို့ဆီမှာ စာရင်းအမျိုးမျိုး ပြန်ဆုံတဲ့အခါ တစ်နေရာတည်းမှာ မသိနိုင်တဲ့အချက်တွေပါ ပေါ်လာနိုင်ပါတယ်။
+    narration: ဒီခေါင်းစဉ်အောက်မှာ အွန်လိုင်းဝန်ဆောင်မှု သုံးရင်း ကျန်ခဲ့တဲ့အချက်တွေကို ဘယ်လို မြင်သလဲ ယှဉ်ပြထားပါတယ်။ အလုပ်လုပ်ရင်း ရလာတဲ့ ဘေးထွက်ပစ္စည်းလို့ မြင်တာနဲ့ ကုမ္ပဏီရဲ့ အဓိက ပိုင်ဆိုင်မှုလို့ မြင်တာ ကွာပါတယ်။ ဒုတိယအမြင်နဲ့ဆိုရင် ပိုပြီး စုထားချင်လာမှာပေါ့။
     sources:
       - title: DDIA · 2017 · Ch. 12 · p. 540 · Data as assets and power
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -389,181 +219,75 @@ scenes:
         page: 5
         zoom: 1.72
         y: 0.382
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: ဒါဆို လက်မှတ်ရောင်းဖို့ တကယ်လိုတဲ့ အချက်တွေကို သက်ဆိုင်သူတွေပဲ ဖတ်လို့ရအောင် ထားပါမယ်။ ဘာအတွက် သိမ်းထားသလဲ၊ ဘယ်အချိန်မှာ ဖျက်ရမလဲ၊ ဘယ်သူက တာဝန်ယူမလဲဆိုတာပါ တစ်ခါတည်း သတ်မှတ်ထားရမှာပါ။ [[mark:next]] ကားစီမံသူကို နေ့နဲ့လမ်းကြောင်းအလိုက် လူဦးရေ ပေးမယ်။ ဒါပေမဲ့ တစ်ယောက်ပဲ စီးတဲ့နေရာမှာ အခြားအချက်နဲ့ တွဲပြီး ဘယ်သူလဲ သိနိုင်သေးလို့ အုပ်စုပိုကြီးအောင် ပေါင်းဖို့ စဉ်းစားရပါမယ်။ [[mark:last]] သတ်မှတ်ကာလ ကုန်တဲ့အခါ အညွှန်းတွေ၊ ဆင့်ပွားစာရင်းတွေ၊ အရန်မိတ္တူတွေထဲမှာပါ ဖျက်ရမယ့် အချက် ကျန်နေသေးသလား ပြန်စစ်မယ်။ ပြန်တင်တဲ့အခါ ပြန်ပေါ်မလာဖို့လည်း စမ်းရပါမယ်။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      ကုမ္ပဏီတစ်ခု ဒေဝါလီခံသွားရင် စုထားတဲ့ ကိုယ်ရေးအချက်တွေပါ ပိုင်ဆိုင်မှုတစ်ခုအနေနဲ့ ရောင်းလိုက်နိုင်ပါတယ်။ စုတုန်းကလူနဲ့ နောက်ဆုံး သုံးမယ့်လူ တူချင်မှ တူမှာနော်။
+      [[mark:board-1]] စာအုပ်ထဲက ဥရောပ ညွှန်ကြားချက်ဟောင်းမှာတော့ ဘာအတွက် စုသလဲ အရင် ရှင်းရှင်း သတ်မှတ်ပြီး အဲဒီအတွက် လိုသလောက်ပဲ ယူဖို့ ပြောထားပါတယ်။
+      [[mark:board-2]] နောက်ဆုံးမှာ စာရေးသူက ကိုယ်ရေးအချက်တွေ မလိုတော့ရင် ဖျက်ပေးဖို့ အကြံပြုပါတယ်။ အမြဲတမ်း ပြန်ဖတ်နိုင်အောင် မှတ်တမ်းထားချင်တဲ့ နည်းနဲ့ ဒီနေရာမှာ ထိပ်တိုက် တွေ့တာပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 540-544
+      - title: Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 540–544
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: ဒုတိယအဖြေထဲက လူဦးရေကိုပဲ သိမ်းတာနဲ့ လုံလောက်ပါတယ်။ ဒီမေးခွန်းအတွက် ခရီးသည်အမည် မလိုပါဘူး။ ဒါပေမဲ့ ကိုယ် ကိုင်ထားသမျှ အချက်တွေကို နောင်တစ်ချိန်မှာ ဘယ်သူရနိုင်သလဲ၊ လူတွေအပေါ် ဘယ်လို သက်ရောက်နိုင်သလဲပါ စဉ်းစားရဦးမယ်နော်။ [[mark:notes]] ဒီအချက်တွေက ဝန်ထမ်း၊ အချက်အလက် ရောင်းဝယ်သူနဲ့ နောင်အုပ်ချုပ်သူတွေကို လူတစ်ယောက်အပေါ် အာဏာ ပေးနိုင်ပါတယ်။ စက်မှုခေတ်က စွန့်ပစ်ပစ္စည်းဒဏ်ကို တခြားသူတွေ ခံခဲ့ရသလို ကိုယ့်စနစ်ရဲ့ အကျိုးဆက်ကို ဘယ်သူ ခံနေရသလဲပေါ့။ သက်ဆိုင်ရာ စည်းမျဉ်းတွေနဲ့အတူ ဘာအတွက် သိမ်းသလဲ၊ ပြန်တွက်ဖို့ အကုန်လိုသလား၊ ဘယ်သူ ထိခိုက်နိုင်သလဲဆိုတာ ပုံမှန် ပြန်စစ်ရပါမယ်။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      နောက်မှ တစ်ခုခုအတွက် အသုံးဝင်နိုင်တယ်ဆိုတဲ့ အကြောင်းပြချက်တစ်ခုတည်းနဲ့ သိမ်းထားဖို့ လုံလောက်ပါ့မလား။
+      [[mark:answer]] မလုံလောက်ပါဘူး။ ဘာအကျိုးရနိုင်သလဲကို အဲဒီလူတွေအတွက် ဘယ်လိုအန္တရာယ် ရှိလာနိုင်သလဲဆိုတာနဲ့ တွဲပြီး ချိန်ဆရမှာပါ။
+
+      စနစ်တစ်ခု ပုံစံချတဲ့အခါ ဘာတွေ သိမ်းမလဲကနေ ဘယ်အချိန်မှာ ဖျက်ပေးမလဲအထိ ထည့်စဉ်းစားပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 540-544
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: ဒီနောက်ဆုံး Python နမူနာမှာ စာရင်းတစ်ကြောင်းကို ခရီးသည်တစ်ယောက်လို့ ယူပြီး နာမည်အစား ခရီးစဉ်အမှတ်ကိုပဲ Counter ဆီ ပေးမယ်။ ပြီးရင် သတ်မှတ်လူရေ ပြည့်တဲ့ အုပ်စုတွေကိုပဲ ပြမယ်။ ဒါပေမဲ့ ဖော်ပြမယ့်အချက်ကို ကန့်သတ်တာနဲ့ မူရင်းစာရင်းကို ဖျက်တာ ခွဲမှတ်စေချင်ပါတယ်။ [[mark:select]] အခု အနည်းဆုံး နှစ်ယောက် ပြည့်မှ ပြမယ်ဆိုတော့ ဘယ်ခရီးစဉ် ကျန်မလဲ။ [[mark:run]] Run နှိပ်ပြီး စစ်ကြည့်မယ်။ [[mark:baseline]] ခရီးစဉ် နှစ်ဆယ့်တစ်မှာ လူနှစ်ယောက် ရှိတယ်ဆိုတာပဲ ပေါ်လာပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 540-544
+      - title: Martin Kleppmann · First edition (2017) · Chapter 12 · pp. 540–544
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: minimum = 2
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: "{'T21': 2}"
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: "{'T21': 2}"
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: နောက်တစ်ခေါက် စမ်းကြည့်မယ်။ တစ်နေ့စာ နမူနာမှာ ပြမယ့်အုပ်စု အနည်းဆုံးလူရေ နှစ်ကို တစ် ပြောင်းရင် ဘယ်လမ်းကြောင်း တိုးလာမလဲ။ [[mark:change]] ခဏရပ်ပြီး ကိုယ်တိုင်လည်း ပြင်ကြည့်ပါနော်။ [[mark:insert]] တစ်ယောက်တည်း စီးတဲ့ ခရီးစဉ်ပါ မြင်ရအောင် အနည်းဆုံး လူဦးရေကို တစ်လို့ ပြောင်းလိုက်ပါတယ်။ [[mark:rerun]] ကဲ၊ ပြန်တွက်ကြည့်မယ်။ [[mark:compare]] အခု ခရီးစဉ် သုံးဆယ်မှာ တစ်ယောက် စီးတာပါ ပေါ်လာပါတယ်။ ဒါပေမဲ့ အနည်းဆုံး နှစ်ယောက်လို့ သတ်မှတ်လိုက်ရုံနဲ့ ဘယ်သူမှန်း ပြန်မသိနိုင်တော့ဘူးလို့ အာမခံလို့ မရသေးပါဘူးနော်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 540-544
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: minimum = 2
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "from collections import Counter
-
-
-            trips = [(\"T21\", \"A\"), (\"T21\", \"B\"), (\"T30\", \"C\")]\n"
-        text: "minimum = 1  # "
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: "{'T21': 2, 'T30': 1}"
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: "{'T21': 2, 'T30': 1}"
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: ဒါဆို ခရီးသည်တစ်ယောက်တည်းပါတဲ့ လမ်းကြောင်းကို ဖယ်ပစ်ရင် အဲဒီဒေသအတွက် ကားလိုအပ်ချက် လျော့တွက်မိမှာလား။ ဘယ်လိုပြင်မလဲ။ [[mark:pause]] အဲဒီခရီးစဉ်ကို ချန်မထားချင်သလို ဘယ်သူစီးသလဲ ဆိုတာလည်း မပေါ်စေချင်ဘူးနော်။ [[mark:solution]] လျော့တွက်မိနိုင်တာမို့ တစ်ရက်စာအစား ရက်သတ္တပတ်လိုက် စုနိုင်မလား စမ်းကြည့်ပါ။ အဲဒီနောက် ဆုံးဖြတ်ဖို့ လုံလောက်မှုနဲ့ တစ်ယောက်ချင်း ပြန်ခွဲသိနိုင်မှု နှစ်ခုလုံး ပြန်စစ်ရပါမယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 540-544
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: စာအုပ်အဆုံးမှာ ကားလက်မှတ် တစ်စောင်ဆီ ပြန်လာကြည့်ရအောင်။ စာရင်းထဲမှာ ငွေမှန်သလား၊ ခုံထပ်နေသလား စစ်ခဲ့သလိုပဲ၊ ဒီစနစ်ကို သုံးရတဲ့ ခရီးသည်အတွက် ဘာကောင်းကျိုး ရသလဲ၊ ဘယ်နေရာမှာ ထိခိုက်နိုင်သလဲဆိုတာပါ ကိုယ်တည်ဆောက်တဲ့ စနစ်တိုင်းမှာ ပြန်မေးကြည့်စေချင်ပါတယ်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 12 · pp. 540-544
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

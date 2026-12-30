@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-053-version-vectors
-  title: DDIA 053 · ဘယ်အပြင်အဆင်ကို ဘယ်သူ မြင်ပြီးပြီလဲ
+  title: DDIA 053 · ခြင်းထဲ ဂျုံမှုန့် ထပ်ထည့်တဲ့အခါ ကြက်ဥ ဘာလို့ မပျောက်တာလဲ။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,245 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        a = (2, 0)
-        b = (1, 1)
-        def covers(x, y):
-            return all(i >= j for i, j in zip(x, y))
-        print("concurrent", not covers(a, b) and not covers(b, a))
+        # Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 184–193
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: ဘယ်အပြင်အဆင်ကို ဘယ်သူ မြင်ပြီးပြီလဲ
+    - id: focus
+      name: ခြင်းထဲ ဂျုံမှုန့် ထပ်ထည့်တဲ့အခါ ကြက်ဥ ဘာလို့ မပျောက်တာလဲ။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 05　·　053</span><b>Version vectors</b></header><article data-fit>ဘယ်အပြင်အဆင်ကို ဘယ်သူ မြင်ပြီးပြီလဲ</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="24" y="138" width="164" height="76" rx="12" style="--at:0.00s" stroke="#ffbb6c" fill="#153344" stroke-width="3"/><text class="label" style="--at:0.45s" text-anchor="middle" x="106" y="184" font-family="Arial" font-size="23" font-weight="700" fill="#ffbb6c">VERSION</text><rect class="node" x="315" y="84" width="174" height="71" rx="12" style="--at:0.18s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.66s" d="M192 174H248V119H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.46s" text-anchor="middle" x="402" y="128" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">A</text><rect class="node" x="315" y="189" width="174" height="71" rx="12" style="--at:0.36s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.02s" d="M192 174H248V224H306m-10 -9l10 9 -10 9" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.82s" text-anchor="middle" x="402" y="233" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">B</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 184-193</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>5  /  053</strong></header>
+         <section><h1>ခြင်းထဲ ဂျုံမှုန့် ထပ်ထည့်တဲ့အခါ ကြက်ဥ ဘာလို့ မပျောက်တာလဲ။</h1><div class="topics"><article style="--delay:0s"><b>Milk at version 1</b></article><article style="--delay:0.21s"><b>Flour based on version 1</b></article><article style="--delay:0.42s"><b>Siblings and version vectors</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 184–193</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 05　·　053</span><b>Version vectors</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ခရီးမှတ်စုကို ဖုန်းနှစ်လုံးမှာ လိုင်းမမိဘဲ တစ်နာရီခြား ပြင်ထားတယ်။ တစ်ဖက်ပြင်တာကို တစ်ဖက်က လုံးဝမမြင်ဘူး။ ဒါတွေကို အပြိုင်ပြင်တယ်လို့ ယူနိုင်လား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">အပြိုင်လို့ ယူနိုင်တယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">နောက်ကျသူကိုပဲ ယူမယ်</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 184-193</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 05　·　053</span><b>Version vectors</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">သုံးနဲ့ တစ်၊ နှစ်နဲ့ နှစ်ဆို ဘယ်အကွက်က အပြိုင်ဖြစ်ကြောင်း ပြသလဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 184-193</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 05　·　053</span><b>Version vectors</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">နာရီကိုမကြည့်ခင် ဘယ်သူက ဘာကို မြင်ခဲ့လဲ မေးပါ။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">A sees</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">2, 0</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">B sees</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">1, 1</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="21" font-weight="700" fill="#a3c8ee">merge context</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">2, 1</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 184-193</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Version vectors</strong></header>
+         <section><h1>နောက်ဆုံး ခြင်းနှစ်ခုကို ပေါင်းတဲ့အခါ ရှိသမျှပစ္စည်းကို ထပ်မရေအောင် ပေါင်းရုံနဲ့ အမြဲ လုံလောက်မလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 184–193</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: A sees
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Milk at version 1
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 2, 0
-      fontSize: 36
+      x: 515
+      y: 340
+      width: 410
+      height: 35
+      text: Flour based on version 1
+      fontSize: 28
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: B sees
-      fontSize: 36
+      x: 515
+      y: 485
+      width: 410
+      height: 35
+      text: Siblings and version vectors
+      fontSize: 28
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 1, 1
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 528.75
-      width: 320
-      height: 42.5
-      strokeColor: "#1e1e1e"
-      text: merge context
-      fontSize: 34
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: 2, 1
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -264,56 +123,28 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          concurrent True
-      rerun:
-        status: success
-        output: |
-          concurrent False
+    results: {}
 scenes:
-  - id: predict
-    chapter: ဘယ်အပြင်အဆင်ကို ဘယ်သူ မြင်ပြီးပြီလဲ
-    narration: ခရီးမှတ်စုတစ်ခုကို ဖုန်းနှစ်လုံးကနေ ပြင်လိုက်တာ အချိန် တစ်နာရီကြီးတောင် ကွာပါတယ်။ [[mark:choice]] ဒါပေမဲ့ နှစ်လုံးစလုံး လိုင်းမမိတော့ တစ်ဖက်က ဘာပြင်လိုက်တယ်ဆိုတာ တစ်ဖက်က လုံးဝ မမြင်ရသေးဘူး။ [[mark:think]] ဒီလို တစ်နာရီခြားပြီး ပြင်ထားတာကိုရော အပြိုင် ပြင်ထားတယ်လို့ ပြောလို့ရမလား။ [[mark:clue]] နာရီပေါ်က အချိန်ကို ခဏ ဖယ်ထားပြီး ပထမဖုန်းက ပြင်ထားတာကို ဖတ်ပြီးမှ ဒုတိယဖုန်းက ဆက်ပြင်ခဲ့တာလား စဉ်းစားကြည့်ပါဦး။
+  - id: focus
+    chapter: ခြင်းထဲ ဂျုံမှုန့် ထပ်ထည့်တဲ့အခါ ကြက်ဥ ဘာလို့ မပျောက်တာလဲ။
+    narration: ဈေးခြင်းတောင်းတစ်ခုတည်းမှာ တစ်ယောက်က နို့၊ တစ်ယောက်က ကြက်ဥ ထည့်လိုက်ပါတယ်။ ပထမလူက ကြက်ဥ ပါမှန်းတောင် မသိဘဲ ဂျုံမှုန့် ထပ်ထည့်တော့ server က ဘယ်တန်ဖိုးတွေကို ဆက်သိမ်းထားမလဲ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 184-193
+      - title: Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 184–193
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 184 · Detecting Concurrent Writes
     narration: အောက်ဆုံးက စာပိုဒ်မှာ ဒီလို ပြင်ချက်နှစ်ခု ဆုံတဲ့အခါ ရေးတဲ့သူ နှစ်ယောက်တည်းကို ကြည့်လို့ မလုံလောက်တဲ့အကြောင်း ပါပါတယ်။ စောစောက read repair လုပ်ရင်းနဲ့ပဲဖြစ်ဖြစ်၊ ခဏ အပ်ထားတာကို ပြန်ပို့ရင်းနဲ့ပဲဖြစ်ဖြစ် တစ်ဖက်ပြင်တာ တစ်ဖက် မမြင်ခဲ့တဲ့ ပြင်ချက်နှစ်ခု လာဆုံနိုင်ပါတယ်။
@@ -321,7 +152,7 @@ scenes:
       - title: DDIA · 2017 · Ch. 5 · p. 184 · Detecting Concurrent Writes
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -362,7 +193,7 @@ scenes:
         y: 0
   - id: read-4
     chapter: p. 187 · Concurrency, Time, and Relativity
-    narration: အခု စာမျက်နှာအလယ်က network ပြတ်နေတဲ့ အခြေအနေဟာ ကျွန်တော်တို့ ဖုန်းနှစ်လုံးနဲ့ အတူတူပါပဲ။ ဒုတိယလူက အများကြီး နောက်ကျမှ ရေးလည်း ပထမလူ ရေးထားတာကို မမြင်ခဲ့ရင် အပြိုင် ဖြစ်နိုင်ပါတယ်။ အချိန်ချင်း ထပ်နေသလားထက် ဘယ်သူက ဘယ်သူ့အလုပ်ကို သိပြီးသားလဲဆိုတာ အရေးကြီးလာပြီနော်။
+    narration: စာမျက်နှာအလယ်မှာ network ပြတ်နေတဲ့အချိန်ကို ဥပမာပေးထားပါတယ်။ ဒုတိယလူက အများကြီး နောက်ကျမှ ရေးလည်း ပထမလူ ရေးထားတာကို မမြင်ခဲ့ရင် အပြိုင် ဖြစ်နိုင်ပါတယ်။ အချိန်ချင်း ထပ်နေသလားထက် ဘယ်သူက ဘယ်သူ့အလုပ်ကို သိပြီးသားလဲဆိုတာ အရေးကြီးလာပြီနော်။
     sources:
       - title: DDIA · 2017 · Ch. 5 · p. 187 · Concurrency, Time, and Relativity
         url: https://dataintensive.net/
@@ -418,7 +249,7 @@ scenes:
         y: 0.794
   - id: read-8
     chapter: p. 190 · Merging concurrently written values
-    narration: အလယ်နားက siblings ဆိုတာ အပြိုင်ပြင်ခဲ့တဲ့အတွက် တစ်ခုနဲ့တစ်ခု ဖုံးမရေးဘဲ ထားပေးလိုက်တဲ့ တန်ဖိုးတွေပါ။ ခြင်းနှစ်ခု ပြန်ပေါင်းရင် နို့နဲ့ ကြက်ဥကို တစ်ကြိမ်စီပဲ ရေမယ်။ ဒါပေမဲ့ အောက်ဆုံးမှာ ပြောသလို တစ်ဖက်က ဖယ်ပြီးသား ပစ္စည်းရှိရင်ရော၊ ရေဘူး ဥပမာကို ပြန်သတိရကြည့်ပါဦး။
+    narration: အလယ်နားက siblings ဆိုတာ အပြိုင်ပြင်ခဲ့တဲ့အတွက် တစ်ခုနဲ့တစ်ခု ဖုံးမရေးဘဲ ထားပေးလိုက်တဲ့ တန်ဖိုးတွေပါ။ ခြင်းနှစ်ခု ပြန်ပေါင်းရင် နို့နဲ့ ကြက်ဥကို တစ်ကြိမ်စီပဲ ရေမယ်။ ဒါပေမဲ့ အောက်ဆုံးက ဥပမာလို တစ်ဖက်က ပစ္စည်းတစ်ခု ဖယ်ထားခဲ့ရင် အဲဒီပစ္စည်း ပြန်မပေါ်လာဖို့ ဘာလိုဦးမလဲ။
     sources:
       - title: DDIA · 2017 · Ch. 5 · p. 190 · Merging concurrently written values
         url: https://dataintensive.net/
@@ -472,178 +303,75 @@ scenes:
         page: 10
         zoom: 1.68
         y: 0.638
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: အခု version vector ကို whiteboard မှာ ကိန်းနှစ်လုံးစီနဲ့ ဆွဲကြည့်ရအောင်။ ပထမနေရာက အေရဲ့ ပြင်ချက်၊ ဒုတိယနေရာက ဘီရဲ့ ပြင်ချက် ဘယ်အထိ မြင်ထားလဲ ပြတာပါ။ အေရဲ့ နှစ်ကြိမ်ကို သိပြီး ဘီရဲ့ ပြင်ချက် တစ်ခုမှ မသိသေးရင် နှစ်နဲ့ သုညလို့ ရေးမယ်။ [[mark:next]] တစ်ဖက်မှာ အေရဲ့ တစ်ကြိမ်၊ ဘီရဲ့ တစ်ကြိမ် သိပါတယ်။ ဘယ်ဘက်ကမှ တစ်ဖက် သိသမျှ အကုန် မသိသေးတော့ တစ်ခုနဲ့တစ်ခု ဖုံးမရေးဘဲ နှစ်ခုလုံး သိမ်းထားရပါမယ်။ [[mark:last]] နှစ်ခု ပေါင်းတော့မယ်ဆိုရင် နေရာတစ်ခုချင်းစီမှာ အကြီးဆုံးကို ယူလိုက်တော့ နှစ်နဲ့ တစ် ဖြစ်လာပါတယ်။ ဒီအထိ သိပြီးပြီလို့ တွဲပို့လိုက်ရင် နောက်ထပ် ရေးပေးမယ့်စက်က သူ့နေရာမှာ တစ် ထပ်တိုးပါမယ်။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      နို့ထည့်တဲ့သူက version တစ်ကို ရထားပါတယ်။ နောက်တစ်ယောက် ကြက်ဥထည့်လို့ နှစ်ဖြစ်သွားတာကိုတော့ သူ မမြင်သေးပါဘူး။
+      [[mark:board-1]] နို့နဲ့ ဂျုံမှုန့်ကို version တစ်နဲ့ တွဲပို့လာတော့ သူ မြင်ခဲ့တဲ့ နို့အဟောင်းကို အစားထိုးနိုင်ပါတယ်။ ကြက်ဥကို သူမမြင်ခဲ့လို့ တစ်ဖက်က ပြင်ချက်အဖြစ် ချန်ထားရတာပါ။
+      [[mark:board-2]] Version သုံးမှာ အပြိုင်ဖြစ်နေတဲ့ တန်ဖိုးနှစ်ခုလုံး ပြန်ပေးပါတယ်။ စက်အများကြီးက ရေးနိုင်တဲ့အခါ ဘယ်စက်ဆီက ဘယ်အထိ မြင်ထားလဲဆိုတာ version vector နဲ့ တွဲမှတ်နိုင်ပါတယ်။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 184-193
+      - title: Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 184–193
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: ဒီတော့ ဖုန်းနှစ်လုံးအတွက် အဖြေ က ပါ။ နာရီအရ ကွာပေမဲ့ တစ်ဖက်ပြင်တာကို တစ်ဖက်က မသိဘဲ သီးခြားစီ ပြင်ထားလို့ အပြိုင်လို့ ယူနိုင်ပါတယ်။ အရင် ပြင်ထားတာကို သိပြီးမှ နောက်တစ်ခု လုပ်ခဲ့တယ်ဆိုရင်တော့ ပထမတစ်ခုက ရှေ့မှာ ရှိတယ်ပေါ့။ ဒီဆက်စပ်မှုကို happens before လို့ ခေါ်ပါတယ်။ [[mark:notes]] စက်တစ်လုံးတည်းမှာ ရေးရင် version အမှတ်တစ်ခုနဲ့ လုံလောက်ပါတယ်။ တစ်ကို ဖတ်ပြီး ပြန်ရေးတဲ့သူက တစ်အထိ အစားထိုးနိုင်ပြီး သူမမြင်တဲ့ နှစ်ကို ချန်ခဲ့ရမယ်။ စက်တွေ များလာရင် တစ်စက်တစ်နေရာပါတဲ့ version vector ကို ဖတ်တုန်းက ယူထားပြီး ရေးတဲ့အခါ ပြန်ပို့ရပါတယ်။ အပြိုင်ဖြစ်မှန်း သိပြီးရင်လည်း ဘယ်လို ပေါင်းမလဲ သီးခြား ဆုံးဖြတ်ရဦးမှာပါ။ အချိန်အကြီးဆုံးပဲ ယူမိရင် အတည်ပြုပြီးသား ပြင်ချက်တောင် ပျောက်နိုင်တယ်နော်။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      နောက်ဆုံး ခြင်းနှစ်ခုကို ပေါင်းတဲ့အခါ ရှိသမျှပစ္စည်းကို ထပ်မရေအောင် ပေါင်းရုံနဲ့ အမြဲ လုံလောက်မလား။
+      [[mark:answer]] ဖယ်ထားတဲ့ ပစ္စည်းတစ်ခုက နောက်တစ်ဖက်မှာ ကျန်နေရင် ပြန်ပါလာနိုင်ပါတယ်။ ဖယ်လိုက်တဲ့ အကြောင်းကို version နဲ့ တွဲပြီး tombstone အဖြစ် မှတ်ပေးရပါတယ်။
+
+      အပြိုင်ဖြစ်မဖြစ် သိချင်ရင် ပြန်ရေးတဲ့သူ ဘယ်ပြင်ချက်ကို မြင်ပြီးသားလဲ ကြည့်ပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 184-193
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အခု Python ထဲမှာ တန်ဖိုးတွေ ပေါင်းမယ့်အပိုင်းကို ခဏထားပြီး နှစ်ဖက် ဘာတွေ သိထားလဲဆိုတာပဲ ယှဉ်ကြည့်မယ်။ zip နဲ့ ပထမကိန်းချင်း၊ ဒုတိယကိန်းချင်း တွဲပြီး နေရာတိုင်းမှာ တူတာ ဒါမှမဟုတ် ကြီးတာ ဟုတ်မဟုတ် အပြန်အလှန် စစ်ထားပါတယ်။ [[mark:select]] ဒီအတွဲလေးအတိုင်းဆို ဘယ်ဘက်က တစ်ဖက် သိသမျှ အကုန်သိနေမလဲ။ [[mark:run]] ကဲ၊ Run နှိပ်ကြည့်မယ်။ [[mark:baseline]] အပြိုင် ဖြစ်တယ်လို့ ထွက်လာပါတယ်။ ပထမနေရာမှာ အေက ပိုသိပြီး ဒုတိယနေရာမှာ ဘီက ပိုသိနေလို့ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 184-193
+      - title: Martin Kleppmann · First edition (2017) · Chapter 5 · pp. 184–193
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: b = (1, 1)
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: concurrent True
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: concurrent True
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: ဒါဆို ဘီက အေရဲ့ နှစ်ကြိမ်လုံးကို မြင်ပြီးသား ဖြစ်သွားပြီဆိုရင်ရော။ [[mark:change]] ဘီရဲ့ ပထမနေရာမှာ တစ်အစား နှစ် ထည့်ကြည့်ပါဦး။ [[mark:insert]] အခု နှစ်နဲ့ သုညကို နှစ်နဲ့ တစ်နဲ့ ယှဉ်ရင် နေရာနှစ်ခုလုံးမှာ ဘယ်သူက မငယ်တော့ဘူးလဲ။ [[mark:rerun]] တစ်ခါ ထပ်ပြီး Run ကြည့်မယ်။ [[mark:compare]] အစက တစ်ဖက်ကို တစ်နေရာစီ ပိုသိလို့ အပြိုင်ပါ။ အခုတော့ ဘီက အေ သိသမျှကိုပါ သိထားပြီးပြီမို့ အပြိုင် မဟုတ်တော့ပါဘူး။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 184-193
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: b = (1, 1)
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: "a = (2, 0)\n"
-        text: "b = (2, 1)  # "
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: concurrent False
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: concurrent False
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: ကဲ၊ ကိုယ်တိုင် စမ်းဖို့ သုံးနဲ့ တစ်ဆိုတဲ့ အတွဲနဲ့ နှစ်နဲ့ နှစ်ဆိုတဲ့ အတွဲကို ယှဉ်ကြည့်ရအောင်။ [[mark:pause]] ဘယ်နေရာတွေကို ကြည့်ပြီး အပြိုင် ဖြစ်မဖြစ် ပြောနိုင်မလဲ။ [[mark:solution]] ပထမနေရာမှာ သုံးက နှစ်ထက် ကြီးပေမဲ့ ဒုတိယမှာ တစ်က နှစ်ထက် ငယ်သွားပါတယ်။ တစ်ဖက်စီမှာ သူပဲ သိထားတာ ရှိနေတဲ့အတွက် နှစ်ခုလုံးကို ထိန်းထားရမှာပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 184-193
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: အပြိုင်ပြင်ထားတာလား သိချင်တဲ့အခါ အချိန် ဘယ်လောက် ကွာလဲ မကြည့်ခင် တစ်ယောက်က ပြင်လိုက်တာကို နောက်တစ်ယောက်က မြင်ပြီးမှ ဆက်ပြင်ခဲ့သလားဆိုတာ အရင် မေးကြည့်ပါ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 5 · pp. 184-193
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300

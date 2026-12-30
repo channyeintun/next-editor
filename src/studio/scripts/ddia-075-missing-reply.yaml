@@ -1,7 +1,7 @@
 schemaVersion: 1
 lesson:
   slug: ddia-075-missing-reply
-  title: DDIA 075 · အမှာစာ လမ်းမှာ ပျောက်သွားတာလား
+  title: DDIA 075 · အဖြေမရတာနဲ့ ဟိုဘက်စက် ပျက်ပြီလို့ သိနိုင်လား။
   locale: my-MM
   workspace:
     lessonType: python
@@ -10,245 +10,104 @@ lesson:
     sidebarStartsCollapsed: true
     files:
       main.py: |
-        outbound = True
-        reply_path = False
-        stored = outbound
-        seen = stored and reply_path
-        print("stored", stored, "reply", seen)
+        # Martin Kleppmann · First edition (2017) · Chapter 8 · pp. 277–281
+        # Follow the source through the PDF viewer.
   slides:
-    - id: opening
-      name: အမှာစာ လမ်းမှာ ပျောက်သွားတာလား
+    - id: focus
+      name: အဖြေမရတာနဲ့ ဟိုဘက်စက် ပျက်ပြီလို့ သိနိုင်လား။
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 08　·　075</span><b>Network uncertainty</b></header><article data-fit>အမှာစာ လမ်းမှာ ပျောက်သွားတာလား</article><aside><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="wire" style="--at:0.00s" d="M70 44V305M440 44V305" pathLength="1" stroke="#a3c8ee" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:0.30s" text-anchor="middle" x="70" y="30" font-family="Arial" font-size="22" font-weight="700" fill="#73e3c6">A</text><text class="label" style="--at:0.30s" text-anchor="middle" x="440" y="30" font-family="Arial" font-size="22" font-weight="700" fill="#73e3c6">B</text><circle class="node" style="--at:0.40s" cx="70" cy="62" r="9" stroke="#73e3c6" fill="#14384a" stroke-width="4"/><path class="wire" style="--at:0.55s" d="M70 62L440 127" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><circle class="node" style="--at:1.22s" cx="440" cy="127" r="8" stroke="#73e3c6" fill="#14384a" stroke-width="4"/><circle class="node" style="--at:1.00s" cx="440" cy="156" r="9" stroke="#73e3c6" fill="#14384a" stroke-width="4"/><path class="wire" style="--at:1.20s" d="M440 156L264 200" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><circle class="node" style="--at:1.87s" cx="264" cy="200" r="8" stroke="#ffbb6c" fill="#14384a" stroke-width="4"/><circle class="node" style="--at:1.60s" cx="70" cy="237" r="9" stroke="#73e3c6" fill="#14384a" stroke-width="4"/><path class="wire" style="--at:1.85s" d="M70 237L440 296" pathLength="1" stroke="#73e3c6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><circle class="node" style="--at:2.52s" cx="440" cy="296" r="8" stroke="#73e3c6" fill="#14384a" stroke-width="4"/><text class="label" style="--at:1.95s" text-anchor="middle" x="220" y="213" font-family="Arial" font-size="43" font-weight="700" fill="#ffbb6c">×</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 277-281</span></footer></main>
-    - id: choose
-      name: ကိုယ်တိုင် ရွေးကြည့်ပါ
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.6vw,6.4vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>8  /  075</strong></header>
+         <section><h1>အဖြေမရတာနဲ့ ဟိုဘက်စက် ပျက်ပြီလို့ သိနိုင်လား။</h1><div class="topics"><article style="--delay:0s"><b>Request lost</b></article><article style="--delay:0.21s"><b>Node fails</b></article><article style="--delay:0.42s"><b>Response lost</b></article></div></section><footer>Martin Kleppmann · First edition (2017) · Chapter 8 · pp. 277–281</footer></main>
+    - id: review
+      name: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
       contentType: html
       content: |-
         <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 08　·　075</span><b>Network uncertainty</b></header><section data-fit style="font-size:min(2.65vw,4.7vh)">ဖုန်းကနေ ဆိုင်ကို အမှာစာပို့တယ်။ ဆယ်စက္ကန့်ကြာတဲ့အထိ အဖြေမရဘူး။ ဆိုင်က အမှာစာ မရခဲ့ဘူးလို့ သေချာပြောနိုင်မလား။</section><section style="left:6%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">က</strong><div data-fit style="height:100%;display:flex;align-items:center">မရခဲ့တာ သေချာတယ်</div></section><section style="left:51%;top:62%;width:43%;height:19%;border:.15vw solid #53788c;border-radius:.8vw;padding:1vw 1.6vw;font-size:min(2.24vw,4vh);gap:1.5vw"><strong style="color:#ffbf76">ခ</strong><div data-fit style="height:100%;display:flex;align-items:center">မသိနိုင်သေးဘူး</div></section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 277-281</span></footer></main>
-    - id: task
-      name: အခြေအနေ ပြောင်းကြည့်မယ်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 08　·　075</span><b>Network uncertainty</b></header><section style="height:12%;color:#ffbf76;font-size:2vw">ကိုယ်တိုင် ဖြေကြည့်ပါ။</section><section data-fit style="top:31%;height:43%">အမှာစာကို အမှတ်တပ်ထားရင် အဆက်အသွယ် ပြန်ရချိန် ဘာမေးမလဲ။</section><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 277-281</span></footer></main>
-    - id: takeaway
-      name: မှတ်ထားရမယ့်အချက်
-      contentType: html
-      content: |-
-        <style>
-        *{box-sizing:border-box}body{margin:0}
-        main{width:100vw;height:100vh;overflow:hidden;position:relative;background:#0c2130;color:#f6f3e9;font:600 min(3.05vw,5.4vh)/1.85 Arial,Bur,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;overflow-wrap:anywhere;text-wrap:balance}
-        header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;color:#8ce5cb;font:700 min(1.52vw,2.7vh) Arial;letter-spacing:.075em}
-        header{top:7%;border-bottom:.13vw solid #335260;padding-bottom:1.3vw}
-        header b{color:#ffbf76}footer{bottom:6%;color:#b1c5cf;font-size:min(1.32vw,2.3vh)}
-        section{position:absolute;display:flex;align-items:center;left:6%;width:88%;top:19%;height:40%}
-        article{width:46%;position:absolute;left:6%;top:23%;height:54%;display:flex;flex-direction:column;justify-content:center;gap:1vw}
-        article b{color:#ffc27e;font:600 min(2.12vw,3.65vh) Arial}
-        aside{position:absolute;top:21%;left:53%;width:43%;height:60%;background:radial-gradient(#b3d6ea25 .09vw,transparent .1vw) 0 0/1.8vw 1.8vw}
-        svg{width:100%;height:100%;overflow:visible}
-        @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
-        @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-        @keyframes show{from{opacity:0}}
-        @media(prefers-reduced-motion:no-preference){
-        .node{transform-box:fill-box;transform-origin:center;animation:arrive .48s cubic-bezier(.2,.78,.26,1.2) var(--at,0s) backwards}
-        .wire{stroke-dasharray:1;animation:draw .7s ease-in-out var(--at,.7s) backwards}
-        .label{animation:show .4s ease var(--at,1.3s) backwards}}
-        </style><main lang="my"><header><span>DDIA　 /　 08　·　075</span><b>Network uncertainty</b></header><article data-fit style="font-size:min(2.55vw,4.4vh);width:42%">မကြားရတာက တစ်ဖက်မှာ မလုပ်ခဲ့ကြောင်း သက်သေမဟုတ်ပါဘူး။</article><aside style="left:50%;width:46%"><svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="node" x="3" y="26" width="214" height="73" rx="12" style="--at:0.00s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="26" width="214" height="73" rx="12" style="--at:0.17s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:0.45s" d="M225 63h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:1.05s" text-anchor="middle" x="110" y="70" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">send</text><text class="label" style="--at:1.05s" text-anchor="middle" x="410" y="70" font-family="Arial" font-size="23" font-weight="700" fill="#73e3c6">lost or late</text><rect class="node" x="3" y="132" width="214" height="73" rx="12" style="--at:1.22s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="132" width="214" height="73" rx="12" style="--at:1.39s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:1.67s" d="M225 169h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:2.27s" text-anchor="middle" x="110" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">delivered</text><text class="label" style="--at:2.27s" text-anchor="middle" x="410" y="176" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">app paused</text><rect class="node" x="3" y="238" width="214" height="73" rx="12" style="--at:2.44s" stroke="#a3c8ee" fill="#153344" stroke-width="3"/><rect class="node" x="303" y="238" width="214" height="73" rx="12" style="--at:2.61s" stroke="#73e3c6" fill="#153344" stroke-width="3"/><path class="wire" style="--at:2.89s" d="M225 275h70m-10 -9l10 9 -10 9" pathLength="1" stroke="#ffbb6c" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/><text class="label" style="--at:3.49s" text-anchor="middle" x="110" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#a3c8ee">processed</text><text class="label" style="--at:3.49s" text-anchor="middle" x="410" y="282" font-family="Arial" font-size="25" font-weight="700" fill="#73e3c6">reply lost</text></svg></aside><footer><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><span>2017　 /　 pp. 277-281</span></footer></main>
+         *{box-sizing:border-box}body{margin:0}
+         main{width:100vw;height:100vh;padding:7vh 7vw;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;color:#f2eee5;background:#0c2130;font:500 min(2vw,3.55vh)/1.67 Arial,"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif}
+         header{height:6vh;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #375568;color:#8ce5cb;font:700 min(1.48vw,2.6vh) Arial;letter-spacing:.07em}header strong{color:#f3c485}
+         section{display:grid;align-content:center;gap:4.5vh;min-height:0}
+         h1{margin:0;line-height:1.65;font-size:min(3.1vw,5.5vh);text-wrap:balance}
+         .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.46vw}
+         article{border-top:.32vw solid #8ce5cb;border-radius:.52vw;padding:2.3vh 1.3vw;background:#17374a;color:#c9f2e7;line-height:1.5;overflow-wrap:anywhere}
+         article:nth-child(2){border-color:#ffbf76;color:#ffdaa9}
+         article:nth-child(3){border-color:#a8d3f4;color:#d4ecff}
+         footer{align-self:end;color:#b9cfdd;font:600 min(1.39vw,2.47vh)/1.5 Arial}
+         @keyframes reveal{from{opacity:0;transform:translateY(2vh)}}
+         @media (prefers-reduced-motion:no-preference){article{animation:reveal .46s var(--delay) ease both}}
+         </style>
+         <main lang="my"><header><span>DESIGNING DATA-INTENSIVE APPLICATIONS</span><strong>Network uncertainty</strong></header>
+         <section><h1>ဒါဆို TCP က လက်ခံရရှိကြောင်း အကြောင်းပြန်လိုက်ရင် application က အလုပ်ပြီးပြီလို့ ယူလို့ရမလား။</h1></section><footer>Martin Kleppmann · First edition (2017) · Chapter 8 · pp. 277–281</footer></main>
   whiteboardAssets:
-    - id: step-1-1
+    - id: box-0
       kind: rectangle
-      x: 275
-      y: 181
-      width: 320
-      height: 106
+      x: 515
+      y: 165
+      width: 410
+      height: 95
       strokeColor: "#1971c2"
       rounded: true
-    - id: step-1-2
+    - id: label-0
       kind: text
-      x: 275
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: send
-      fontSize: 36
+      x: 515
+      y: 192.5
+      width: 410
+      height: 40
+      text: Request lost
+      fontSize: 32
       align: center
-    - id: step-1-3
-      kind: freedraw
-      x: 616
-      y: 215
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-1-4
+      strokeColor: "#202a35"
+    - id: box-1
       kind: rectangle
-      x: 756
-      y: 181
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
+      x: 515
+      y: 310
+      width: 410
+      height: 95
+      strokeColor: "#c76100"
       rounded: true
-    - id: step-1-5
+    - id: label-1
       kind: text
-      x: 756
-      y: 211.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: lost or late
-      fontSize: 36
+      x: 515
+      y: 337.5
+      width: 410
+      height: 40
+      text: Node fails
+      fontSize: 32
       align: center
-    - id: step-2-1
+      strokeColor: "#202a35"
+    - id: box-2
       kind: rectangle
-      x: 275
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
+      x: 515
+      y: 455
+      width: 410
+      height: 95
+      strokeColor: "#1f7b5c"
       rounded: true
-    - id: step-2-2
+    - id: label-2
       kind: text
-      x: 275
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: delivered
-      fontSize: 36
+      x: 515
+      y: 482.5
+      width: 410
+      height: 40
+      text: Response lost
+      fontSize: 32
       align: center
-    - id: step-2-3
-      kind: freedraw
-      x: 616
-      y: 373
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-2-4
-      kind: rectangle
-      x: 756
-      y: 339
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-2-5
-      kind: text
-      x: 756
-      y: 369.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: app paused
-      fontSize: 36
-      align: center
-    - id: step-3-1
-      kind: rectangle
-      x: 275
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#1971c2"
-      rounded: true
-    - id: step-3-2
-      kind: text
-      x: 275
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: processed
-      fontSize: 36
-      align: center
-    - id: step-3-3
-      kind: freedraw
-      x: 616
-      y: 531
-      width: 121
-      height: 37
-      strokeColor: "#f08c00"
-      stroke: arrow-right
-    - id: step-3-4
-      kind: rectangle
-      x: 756
-      y: 497
-      width: 320
-      height: 106
-      strokeColor: "#2f9e44"
-      rounded: true
-    - id: step-3-5
-      kind: text
-      x: 756
-      y: 527.5
-      width: 320
-      height: 45
-      strokeColor: "#1e1e1e"
-      text: reply lost
-      fontSize: 36
-      align: center
-    - id: step-3-6
-      kind: freedraw
-      x: 807
-      y: 609
-      width: 220
-      height: 12
-      strokeColor: "#2f9e44"
-      stroke: double-underline
+      strokeColor: "#202a35"
   pdf:
     local: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
@@ -264,56 +123,28 @@ runtime:
   dockStartsCollapsed: true
   fixture:
     latencyMs: 350
-    results:
-      run:
-        status: success
-        output: |
-          stored True reply False
-      rerun:
-        status: success
-        output: |
-          stored False reply False
+    results: {}
 scenes:
-  - id: predict
-    chapter: အမှာစာ လမ်းမှာ ပျောက်သွားတာလား
-    narration: ဖုန်းကနေ ဆိုင်ကို အမှာစာလေး ပို့လိုက်ပြီး ဆယ်စက္ကန့်လောက် စောင့်လိုက်တယ်။ [[mark:choice]] ဖုန်းမှာတော့ အခုထိ ဘာအဖြေမှ ပြန်မလာဘူး။ ဒီတစ်ချက်နဲ့ ဆိုင်က ကိုယ့်အမှာစာ မရလိုက်ဘူးလို့ ပြောလို့ရပြီလား။ [[mark:think]] ကိုယ်က ထပ်ပို့မယ်ဆိုရင် မပို့ခင် အဲဒါ သေချာချင်မှာပေါ့နော်။ [[mark:clue]] ဒီတော့ အမှာစာ သွားတဲ့လမ်းနဲ့ အဖြေပြန်လာတဲ့လမ်း ခွဲကြည့်ရအောင်။
+  - id: focus
+    chapter: အဖြေမရတာနဲ့ ဟိုဘက်စက် ပျက်ပြီလို့ သိနိုင်လား။
+    narration: Figure 8-1 မှာ Client က စာပို့ပြီး အဖြေစောင့်နေတယ်။ မေးခွန်းအမှတ်ကလေး သုံးခုစလုံး တူပေမဲ့ အောက်မှာ ဖြစ်နေတာချင်း မတူပါဘူး။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 277-281
+      - title: Martin Kleppmann · First edition (2017) · Chapter 8 · pp. 277–281
         url: https://dataintensive.net/
     actions:
-      - id: show-opening
+      - id: show-focus
         type: slide.show
         at:
           scene: start
-        slideId: opening
-      - id: title
+        slideId: focus
+      - id: point-focus
         type: slide.point
         at:
           scene: start
-          offsetMs: 700
+          offsetMs: 1350
         target:
-          x: 0.122
-          y: 0.773
-      - id: show-choose
-        type: slide.show
-        at:
-          mark: choice
-        slideId: choose
-      - id: question
-        type: slide.point
-        at:
-          mark: choice
-          offsetMs: 700
-        target:
-          x: 0.1
-          y: 0.586
-      - id: options
-        type: slide.point
-        at:
-          mark: think
-        target:
-          x: 0.49
-          y: 0.82
+          x: 0.11
+          y: 0.49
   - id: read-1
     chapter: p. 277 · Unreliable Networks
     narration: အောက်ဆုံးနားမှာ shared nothing လို့ ရေးထားပါတယ်။ ဒီဘက်ကနေ တစ်ဖက်စက်ရဲ့ memory ကို တိုက်ရိုက် လှမ်းကြည့်လို့ မရဘူးလေ။ သူ့ဆီ ရောက်သလားလို့ မေးချင်ရင်တောင် စိတ်မချရသေးတဲ့ ကွန်ရက်ပေါ်ကပဲ ထပ်မေးရတာပါ။
@@ -321,7 +152,7 @@ scenes:
       - title: DDIA · 2017 · Ch. 8 · p. 277 · Unreliable Networks
         url: https://dataintensive.net/
     actions:
-      - id: hide-choice
+      - id: close-focus
         type: slide.close
         at:
           scene: start
@@ -362,7 +193,7 @@ scenes:
         y: 0.296
   - id: read-4
     chapter: p. 280 · Detecting Faults
-    narration: တစ်ခါတလေတော့ ဒီအောက်က ဥပမာလို လက်ခံမယ့် program မရှိလို့ ချိတ်ဆက်ခွင့် ငြင်းလိုက်ကြောင်း ချက်ချင်း သိရတတ်ပါတယ်။ ဒါတောင် အဆက်မပြတ်ခင် ပို့ခဲ့တဲ့ အမှာက ဘယ်အဆင့်ထိ ရောက်ခဲ့လဲဆိုတာ မပြောနိုင်သေးပါဘူး။
+    narration: ဒီအောက်က ဥပမာမှာ လက်ခံမယ့် port မှာ နားထောင်နေတဲ့ process မရှိလို့ ချိတ်ဆက်ခွင့် ငြင်းလိုက်တာ ချက်ချင်း သိနိုင်ပါတယ်။ ဒါတောင် process မပျက်ခင် ပို့ခဲ့တဲ့ request ကို ဘယ်လောက်အထိ လုပ်ပြီးပြီလဲဆိုတာ မသိရသေးဘူးနော်။
     sources:
       - title: DDIA · 2017 · Ch. 8 · p. 280 · Detecting Faults
         url: https://dataintensive.net/
@@ -376,7 +207,7 @@ scenes:
         y: 0.553
   - id: read-5
     chapter: p. 281 · TCP
-    narration: အပေါ်က TCP အကြောင်းမှာ စာရောက်ပြီလို့ ဘယ်သူက ပြောသလဲ တစ်ချက် ခွဲကြည့်ပါဦး။ လက်ခံစက်ဆီ ရောက်ပြီးမှ app က ယူမဖတ်ရသေးခင် ပျက်နိုင်သေးတယ်လေ။ အမှာလက်ခံပြီးမှန်း သေချာချင်ရင် app ကိုယ်တိုင်က အဖြေပြန်ပေးဖို့ လိုပါတယ်။
+    narration: အပေါ်က TCP အကြောင်းမှာ စာရောက်ပြီလို့ ဘယ်သူက ပြောသလဲ ခွဲကြည့်ပါဦး။ လက်ခံစက်ဆီ ရောက်ပြီးမှ application က ယူမဖတ်ရသေးခင် ပျက်နိုင်သေးတယ်လေ။ အလုပ်ပြီးမှန်း သေချာချင်ရင် application ကိုယ်တိုင်က အဖြေပြန်ပေးဖို့ လိုပါတယ်။
     sources:
       - title: DDIA · 2017 · Ch. 8 · p. 281 · TCP
         url: https://dataintensive.net/
@@ -388,178 +219,75 @@ scenes:
         page: 5
         zoom: 1.72
         y: 0.117
-  - id: trace
-    chapter: သင်ပုန်းပေါ်မှာ တစ်ဆင့်စီ လိုက်ကြည့်မယ်
-    narration: သင်ပုန်းပေါ်မှာ အမှာစာနောက်ကနေ လိုက်ကြည့်ကြမယ်။ ပို့လိုက်တဲ့ packet လို့ ခေါ်တဲ့ စာအပိုင်းလေးတွေက လမ်းမှာ ပျောက်နိုင်သလို တန်းစီရလို့ ကိုယ်လက်လျှော့ပြီးမှ ရောက်နိုင်တယ်။ [[mark:next]] ဟောဒီမှာတော့ TCP က ရောက်ပြီလို့ ပြန်ပြောတယ်။ ဒါပေမဲ့ app က ခဏရပ်နေလို့ အမှာစာကို ဖတ်တောင် မဖတ်ရသေးပါဘူး။ [[mark:last]] နောက်ဆုံးအဖြစ်မှာ အမှာလက်ခံပြီး အပြန်လမ်းကျမှ အဖြေ ပျောက်သွားတယ်။ ဖုန်းပေါ်မှာတော့ ပထမတစ်ခါနဲ့ တစ်ပုံစံတည်းပဲနော်။
+  - id: explain
+    chapter: စာအုပ်ထဲက အချက်တွေကို ဆက်ကြည့်မယ်
+    narration: |-
+      ပထမပုံမှာ အသွားမြားပေါ်က ကြက်ခြေခတ်ကို ကြည့်ပါ။ မေးလိုက်တဲ့စာက ဟိုဘက်ကို ရောက်တောင် မရောက်လိုက်ဘူး။
+      [[mark:board-1]] အလယ်ပုံမှာ လက်ခံမယ့်စက်ဘက်က ပြဿနာ တက်နေတယ်။ ဒီဘက်က ကြည့်ရင်တော့ ခုနကလိုပဲ အဖြေမလာဘူးလေ။
+      [[mark:board-2]] နောက်ဆုံးပုံမှာ ဟိုဘက်က လုပ်ပြီးလို့ ပြန်တောင် ဖြေလိုက်ပြီ။ ဒီတစ်ခါ ပျောက်သွားတာ အပြန်မြားမှာပါ။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 277-281
+      - title: Martin Kleppmann · First edition (2017) · Chapter 8 · pp. 277–281
         url: https://dataintensive.net/
     actions:
-      - id: close-notes
+      - id: close-reading
         type: pdf.close
         at:
           scene: start
-      - id: draw-1
+      - id: board-0
         type: whiteboard.apply
         at:
           scene: start
         upsertIds:
-          - step-1-1
-          - step-1-2
-          - step-1-3
-          - step-1-4
-          - step-1-5
-        drawMs: 1825
-        open: true
+          - box-0
+          - label-0
+        drawMs: 900
         clear: true
-      - id: draw-2
+        open: true
+      - id: board-1
         type: whiteboard.apply
         at:
-          mark: next
+          mark: board-1
         upsertIds:
-          - step-2-1
-          - step-2-2
-          - step-2-3
-          - step-2-4
-          - step-2-5
-        drawMs: 1825
-      - id: draw-3
+          - box-1
+          - label-1
+        drawMs: 900
+      - id: board-2
         type: whiteboard.apply
         at:
-          mark: last
+          mark: board-2
         upsertIds:
-          - step-3-1
-          - step-3-2
-          - step-3-3
-          - step-3-4
-          - step-3-5
-          - step-3-6
-        drawMs: 2190
-  - id: reason
-    chapter: သင်ပုန်းပေါ်က အဖြေကို စစ်မယ်
-    narration: အဲဒါကြောင့် မသိနိုင်သေးဘူးဆိုတဲ့ အဖြေ ခ ပါ။ ကိုယ်သေချာတာက ဆယ်စက္ကန့်အတွင်း အဖြေမရတာပဲ။ စာက ဒီထက်ပိုကြာနေနိုင်သလို အမှာပြီးပြီး အဖြေပဲ ပျောက်နေတာလည်း ဖြစ်နိုင်ပါတယ်။ [[mark:notes]] စက်တစ်စုနဲ့ တစ်စုကြား အဆက်ပြတ်နေတာကို network partition လို့ ခေါ်ပါတယ်။ အရင်က တွေ့ခဲ့တဲ့ ဒေတာအပိုင်းခွဲတာနဲ့ အသုံးကွာတယ်နော်။ Router ဆီက မရောက်နိုင်ကြောင်း အမြဲကြားရမှာလည်း မဟုတ်ပါဘူး။ စမ်းသပ်တဲ့အခါ တစ်ဖက်လမ်းပဲ ဖြတ်ကြည့်ပြီး ပြန်ဆက်ချိန် ပုံမှန်အတိုင်း ပြန်အလုပ်လုပ်နိုင်မနိုင်ပါ စစ်ရပါတယ်။
+          - box-2
+          - label-2
+        drawMs: 900
+  - id: review
+    chapter: စာအုပ်ထဲက ဥပမာနဲ့ ပြန်စစ်မယ်
+    narration: |-
+      ဒါဆို TCP က လက်ခံရရှိကြောင်း အကြောင်းပြန်လိုက်ရင် application က အလုပ်ပြီးပြီလို့ ယူလို့ရမလား။
+      [[mark:answer]] မရသေးပါဘူး။ လက်ခံစက်ဆီ ရောက်ပေမဲ့ application က ယူမဖတ်ခင် ပျက်သွားနိုင်တယ်။ အလုပ်ပြီးကြောင်းကို application ကပဲ ပြန်ဖြေပေးရမှာပါ။
+
+      အဖြေမရတာ တစ်ချက်တည်းနဲ့ အလုပ်ပြီးမပြီး မဆုံးဖြတ်နိုင်ပါဘူး။
     sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 277-281
-        url: https://dataintensive.net/
-    actions: []
-  - id: experiment
-    chapter: Python နဲ့ စမ်းကြည့်မယ်
-    narration: အခု ကုဒ်လေးမှာ ရောက်တာနဲ့ ဆိုင်က သိမ်းတယ်လို့ ရိုးရိုးလေး ယူထားပြီး ဖုန်းမှာ မြင်ရဖို့ အပြန်လမ်းပါ ကောင်းရမယ်လို့ ရေးထားပါတယ်။ [[mark:select]] အသွားက ကောင်းတယ်၊ အပြန်က ပြတ်နေတယ်နော်။ [[mark:run]] ဆိုင်ဘက်နဲ့ ဖုန်းဘက် နှစ်ခုလုံးကို ထုတ်ကြည့်မယ်။ [[mark:baseline]] Stored က True၊ reply က False ပါ။ ဆိုင်ရပေမဲ့ ဖုန်းမှာ အဖြေ မရပါဘူး။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 277-281
+      - title: Martin Kleppmann · First edition (2017) · Chapter 8 · pp. 277–281
         url: https://dataintensive.net/
     actions:
-      - id: hide-board
+      - id: close-board
         type: whiteboard.apply
         at:
           scene: start
         open: false
-      - id: file
-        type: workspace.openFile
-        at:
-          scene: start
-        path: main.py
-      - id: value
-        type: editor.select
-        at:
-          mark: select
-        target:
-          file: main.py
-          text: outbound = True
-      - id: run
-        type: runtime.run
-        at:
-          mark: run
-      - id: check-run-0
-        type: expect.output
-        at:
-          afterAction: run
-        contains: stored True reply False
-      - id: point-original
-        type: console.point
-        at:
-          mark: baseline
-        target:
-          text: stored True reply False
-          occurrence: 1
-  - id: vary
-    chapter: တစ်နေရာပြင်ပြီး ပြန်စစ်မယ်
-    narration: ဒီတစ်ခါ အမှာစာကို ဆိုင်ဆီတောင် မရောက်အောင် လုပ်ကြည့်ပါမယ်။ [[mark:change]] အပေါ်က အသွားလမ်းကို ကြည့်ပါနော်။ [[mark:insert]] Outbound ကို False လို့ ပြောင်းလိုက်ပါတယ်။ ဖုန်းဘက်ကရော မတူတော့ဘူးလို့ ပြောနိုင်မလား။ [[mark:rerun]] Run နှိပ်ပြီး ယှဉ်ကြည့်ရအောင်။ [[mark:compare]] အခု နှစ်ခုလုံး False ပါ။ ဆိုင်က သိမ်းထားတာပဲ ကွာသွားတယ်၊ ဖုန်းပေါ်မှာ အဖြေမရတာကတော့ နှစ်ခါလုံး အတူတူပဲလေ။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 277-281
-        url: https://dataintensive.net/
-    actions:
-      - id: highlight
-        type: editor.select
-        at:
-          scene: start
-        target:
-          file: main.py
-          text: outbound = True
-      - id: modify
-        type: editor.type
-        at:
-          mark: insert
-        target:
-          file: main.py
-          after: ""
-        text: "outbound = False  # "
-        cadence: block
-      - id: rerun
-        type: runtime.run
-        at:
-          mark: rerun
-      - id: check-rerun-0
-        type: expect.output
-        at:
-          afterAction: rerun
-        contains: stored False reply False
-      - id: point-change
-        type: console.point
-        at:
-          mark: compare
-        target:
-          text: stored False reply False
-          occurrence: 1
-  - id: transfer
-    chapter: ကိုယ်တိုင် ဖြေကြည့်ပါ
-    narration: အမှာစာမှာ ကိုယ်ပိုင်အမှတ်လေး တပ်ပေးထားတယ် ဆိုပါစို့။ [[mark:pause]] လိုင်းပြန်ရရင် ဆိုင်ကို ဘာအရင်မေးရမလဲ။ [[mark:solution]] မူလအမှတ်နဲ့ အတည်ပြုထားပြီးပြီလား ပြန်မေးရပါမယ်။ ပထမစာက နောက်ကျမှ ရောက်လာနိုင်သေးလို့ ထပ်ပို့ရင်လည်း အဲဒီအမှတ်ပဲ ပြန်သုံးပေးပါနော်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 277-281
-        url: https://dataintensive.net/
-    actions:
-      - id: show-task
+      - id: show-review
         type: slide.show
         at:
           scene: start
-        slideId: task
-      - id: problem
-        type: slide.point
-        at:
-          mark: pause
-        target:
-          x: 0.12
-          y: 0.755
-  - id: recall
-    chapter: ပြန်မှတ်မယ်
-    narration: ကိုယ့်ဖုန်းမှာ ဘာမှ ပေါ်မလာတာနဲ့ ဆိုင်က ဘာမှမလုပ်ခဲ့ဘူးလို့ ကောက်ချက်ချလို့ မရသေးပါဘူး။ ဒါဆို ဘယ်လောက်ကြာတဲ့အထိ စောင့်ကြမလဲဆိုတာ ဆက်ကြည့်ရအောင်။
-    sources:
-      - title: Martin Kleppmann · Designing Data-Intensive Applications · First edition (2017) · Ch. 8 · pp. 277-281
-        url: https://dataintensive.net/
-    actions:
-      - id: show-takeaway
-        type: slide.show
-        at:
-          scene: start
-        slideId: takeaway
-      - id: point-rule
+        slideId: review
+      - id: point-review
         type: slide.point
         at:
           scene: start
-          offsetMs: 400
+          offsetMs: 1350
         target:
-          x: 0.126
-          y: 0.797
+          x: 0.14
+          y: 0.52
 checks:
   - type: timing.p95Ms
     max: 300
