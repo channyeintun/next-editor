@@ -6,7 +6,7 @@ import { CaptionStoreProvider } from "../../contexts/CaptionStoreContext";
 import { useCaptionStore } from "../../hooks/useCaptionStore";
 import type { CaptionTrack } from "../../core/src/types";
 
-const english: CaptionTrack = { id: "en", language: "en", label: "English", cues: [] };
+const english: CaptionTrack = { id: "en", language: "en", label: "en-US", cues: [] };
 const french: CaptionTrack = { id: "fr", language: "fr", cues: [] };
 
 const seen = { enabled: false, trackId: null as string | null, language: null as string | null };
@@ -41,6 +41,7 @@ describe("CaptionsMenuButton", () => {
     // One name in both states: aria-pressed says whether captions are on.
     const button = screen.getByRole("button", { name: "Captions", pressed: false });
     expect(button).not.toHaveAttribute("aria-haspopup");
+    expect(button).toContainElement(screen.getByText("English"));
     expect(button).toHaveAccessibleDescription("English");
     expect(screen.getByText("CC")).toHaveClass("line-through");
 
