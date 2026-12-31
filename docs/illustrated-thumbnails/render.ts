@@ -4,31 +4,35 @@ import { join } from "node:path";
 import { lessonScriptSlugs } from "../../scripts/lessonScriptsDir";
 import { placeArtwork, type Artwork, type Cover } from "./placeArtwork";
 
-interface Series {
+interface Design {
   course: string;
   titles: string[];
   format: "png" | "jpg";
   columns: number;
-  firstLesson?: 0 | 1;
-  includeCoursePrefix?: boolean;
   // A standalone cover is sheet zero. Otherwise its tile comes after the last lesson.
   separateCover: boolean;
   drawCover: (cover: Cover) => Artwork;
 }
 
+interface Series extends Design {
+  firstLesson?: 0 | 1;
+  includeCoursePrefix?: boolean;
+}
+
+interface CoverOutput {
+  folio: string;
+  paths: string[];
+}
+
 export async function render({
   course,
   titles,
-  format,
-  columns,
   firstLesson = 1,
   includeCoursePrefix = true,
-  separateCover,
-  drawCover,
+  ...design
 }: Series) {
   const output = join(import.meta.dirname, "..", course + "-thumbnails");
   const slugs = ["course", ...lessonScriptSlugs().filter((slug) => slug.startsWith(course + "-"))];
-  if (slugs.length !== titles.length) throw new Error("Check the cover titles for " + course);
   // Index zero is reserved for the course cover. A series can also have a lesson 000.
   const selected = process.argv.slice(2).map((arg) => {
     if (arg === "course") return 0;
@@ -36,6 +40,23 @@ export async function render({
     if (!/^\d+$/.test(arg) || !slugs[index]) throw new Error("Unknown cover number: " + arg);
     return index;
   });
+  const outputs = slugs.map((slug, index) => {
+    const folio = String(index ? index - 1 + firstLesson : 0).padStart(3, "0");
+    if (index && !slug.startsWith(course + "-" + folio + "-"))
+      throw new Error("Unexpected lesson order at " + slug);
+    const stem = index && !includeCoursePrefix ? slug.slice(course.length + 1) : slug;
+    const path = join(output, stem + "." + design.format);
+    return { folio, paths: selected.length && !selected.includes(index) ? [] : [path] };
+  });
+  await renderCovers({ course, titles, ...design }, outputs);
+}
+
+// Each design is encoded once, even when several editions use different filenames.
+export async function renderCovers(
+  { course, titles, format, columns, separateCover, drawCover }: Design,
+  outputs: CoverOutput[],
+) {
+  if (outputs.length !== titles.length) throw new Error("Check the cover titles for " + course);
   const browser = await chromium.launch({
     channel: "chrome",
     args: ["--disable-accelerated-2d-canvas"],
@@ -44,17 +65,14 @@ export async function render({
     const page = await browser.newPage({ offline: true });
     await page.setContent('<canvas width="1280" height="720"></canvas>');
     const loaded = new Set<number>();
-    for (const [index, slug] of slugs.entries()) {
-      if (selected.length && !selected.includes(index)) continue;
-      const folio = String(index ? index - 1 + firstLesson : 0).padStart(3, "0");
+    for (const [index, { folio, paths }] of outputs.entries()) {
+      if (!paths.length) continue;
       const lines = titles[index].toUpperCase().split("|");
-      if (index && !slug.startsWith(course + "-" + folio + "-"))
-        throw new Error("Unexpected lesson order at " + slug);
       if (
         !(lines.length === 2 || (!index && lines.length === 3)) ||
-        !lines.every((line) => /^[\p{Script=Latin}0-9& .?’-]+$/u.test(line))
+        !lines.every((line) => /^[\p{Script=Latin}0-9& .:?’-]+$/u.test(line))
       )
-        throw new Error("Check title for " + slug);
+        throw new Error("Check title for " + paths[0]);
 
       const position = index || (separateCover ? 0 : titles.length);
       const sheet = Math.ceil(position / (columns * columns));
@@ -84,15 +102,14 @@ export async function render({
         format,
         ...artwork,
       });
-      const stem = index && !includeCoursePrefix ? slug.slice(course.length + 1) : slug;
-      const path = join(output, stem + "." + format);
-      const buffer = Buffer.from(data, "base64");
+      let buffer: Buffer = Buffer.from(data, "base64");
       if (format === "png") {
         const { default: sharp } = await import("sharp");
-        await sharp(buffer)
+        buffer = await sharp(buffer)
           .png({ palette: true, colours: 224, dither: 0.1, effort: 2 })
-          .toFile(path);
-      } else writeFileSync(path, buffer);
+          .toBuffer();
+      }
+      for (const path of paths) writeFileSync(path, buffer);
     }
   } finally {
     await browser.close();
