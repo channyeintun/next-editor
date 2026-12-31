@@ -1,16 +1,8 @@
-// Executed in Chrome by render.ts. Keep the layout independent of files and network access.
-interface Cover {
-  index: number;
-  sheet: number;
-  folio: string;
-  lines: string[];
-}
-export function drawCover({ index, sheet, folio, lines }: Cover) {
-  const width = 1280,
-    height = 720;
-  const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
+import type { Cover } from "../illustrated-thumbnails/placeArtwork";
+
+export function drawCover({ index, folio, lines }: Cover) {
+  const canvas = document.querySelector("canvas")!;
+  const { width, height } = canvas;
   const ctx = canvas.getContext("2d")!;
   const ink = "#101e32",
     paper = "#fff3d6",
@@ -115,47 +107,5 @@ export function drawCover({ index, sheet, folio, lines }: Cover) {
     ctx.restore();
   }
   ctx.restore();
-  // Use the matching spot illustration as a paper cutout.
-  const art = document.getElementById("art" + sheet) as HTMLImageElement;
-  const tile = index ? (index - 1) % 9 : 0;
-  const n = art.width / (index ? 3 : 1);
-  const size = index ? 560 : 598,
-    x = index ? 680 : 657,
-    y = (height - size) / 2 - 2;
-  const cut = canvas.cloneNode() as HTMLCanvasElement;
-  const d = cut.getContext("2d")!;
-  const placeArt = (target: CanvasRenderingContext2D) =>
-    target.drawImage(art, (tile % 3) * n, Math.floor(tile / 3) * n, n, n, x, y, size, size);
-  placeArt(d);
-  d.globalCompositeOperation = "source-in";
-  d.fillStyle = paper;
-  d.fillRect(0, 0, width, height);
-  const sticker = canvas.cloneNode() as HTMLCanvasElement;
-  const s = sticker.getContext("2d")!;
-  for (let k = 0; k < 60; k++) {
-    s.drawImage(
-      cut,
-      Math.round(13 * Math.cos((k * Math.PI) / 30)),
-      Math.round(13 * Math.sin((k * Math.PI) / 30)),
-    );
-  }
-  ctx.shadowColor = ink;
-  ctx.shadowOffsetX = 7;
-  ctx.shadowOffsetY = 11;
-  ctx.drawImage(sticker, 0, 0);
-  ctx.shadowColor = "transparent";
-  placeArt(ctx);
-  // A subtle, deterministic paper grain.
-  const print = ctx.getImageData(0, 0, width, height);
-  const data = print.data;
-  let seed = index + 1;
-  for (let j = 0; j < data.length; j += 4) {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    const delta = (seed / 4294967296 - 0.53) * 11;
-    data[j] += delta;
-    data[j + 1] += delta;
-    data[j + 2] += delta;
-  }
-  ctx.putImageData(print, 0, 0);
-  return canvas.toDataURL("image/jpeg", 0.84).split(",")[1];
+  return { ink, paper, size: index ? 560 : 598, x: index ? 680 : 657 };
 }

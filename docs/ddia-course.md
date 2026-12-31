@@ -1,5 +1,7 @@
 # Designing Data-Intensive Applications · ဒေတာစနစ် တည်ဆောက်ပုံ
 
+![Designing Data-Intensive Applications](ddia-thumbnails/course.png)
+
 [ပထမသင်ခန်းစာ](ddia-review.html#lesson-001) · [အခန်းနဲ့ စာမျက်နှာ ရှာရန်](#contents) · [မူရင်းစာအုပ်နဲ့ သင်ကြားနည်း](ddia-teaching.md)
 
 ## ဒီစာအုပ်ကို ဘာကြောင့် ဖတ်သင့်သလဲ
