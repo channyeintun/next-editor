@@ -328,7 +328,7 @@ scenes:
           - ink-16
         drawMs: 2090
   - id: rule
-    narration: စီးရီးနှစ်ခုလုံး အဆုံးမရှိလည်း သတ်မှတ်ထားတဲ့ နေရာတစ်ခုအတွက် မြှောက်ပေါင်းရတာ အန်အပေါင်း ၁ စုံပဲ ရှိတယ်။ [[mark:read]] ဒါကြောင့် ရေတွက်တဲ့ ပြဿနာတွေမှာ ဒီနည်း သုံးနိုင်ပါတယ်။
+    narration: စီးရီးနှစ်ခုလုံး အဆုံးမရှိလည်း သတ်မှတ်ထားတဲ့ နေရာတစ်ခုအတွက် မြှောက်ပေါင်းရတာ အန် အပေါင်း ၁ စုံပဲ ရှိတယ်။ [[mark:read]] ဒါကြောင့် ရေတွက်တဲ့ ပြဿနာတွေမှာ ဒီနည်း သုံးနိုင်ပါတယ်။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 15.5   ·   p. 643
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/

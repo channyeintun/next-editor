@@ -235,7 +235,7 @@ runtime:
 scenes:
   - id: question
     chapter: အကြီးဆုံး တူညီတဲ့ အလျား
-    narration: ၈၄ လက်မနဲ့ ၃၀ လက်မရှိတဲ့ ကြိုးနှစ်ချောင်းကို အလျားတူ အပိုင်းလေးတွေ ဖြတ်မယ်။ [[mark:look]] အစမကျန်ချင်ရင် အရှည်ဆုံး ဘယ်လောက် ဖြတ်ရမလဲ။
+    narration: ၈၄ လက်မနဲ့ ၃၀ လက်မ ရှိတဲ့ ကြိုးနှစ်ချောင်းကို အလျားတူ အပိုင်းလေးတွေ ဖြတ်မယ်။ [[mark:look]] အစမကျန်ချင်ရင် အရှည်ဆုံး ဘယ်လောက် ဖြတ်ရမလဲ။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 8.1–8.2   ·   p. 243
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/

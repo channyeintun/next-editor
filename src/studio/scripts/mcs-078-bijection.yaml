@@ -235,7 +235,7 @@ runtime:
 scenes:
   - id: question
     chapter: စီရလွယ်တဲ့ဘက်က ရေတွက်မယ်
-    narration: မုန့်လေးခု တစ်ပုံစံတည်းပါ။ [[mark:look]] လူသုံးယောက်ကို အချို့ ဘာမှမရလည်း ခွဲပေးလို့ရရင် နည်းလမ်း ဘယ်နှမျိုး ရှိမလဲ။
+    narration: မုန့် လေးခု တစ်ပုံစံတည်းပါ။ [[mark:look]] လူသုံးယောက်ကို အချို့ ဘာမှမရလည်း ခွဲပေးလို့ရရင် နည်းလမ်း ဘယ်နှမျိုး ရှိမလဲ။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 14.1   ·   p. 551
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
@@ -330,7 +330,7 @@ scenes:
           - ink-16
         drawMs: 2090
   - id: rule
-    narration: တူညီတဲ့ ပစ္စည်း အန်ခုကို ခွဲပေးမယ့်သူ ကေယောက် ရှိရင် ခြားမျဉ်း ကေအနုတ် ၁ ကြောင်း လိုတယ်။ [[mark:read]] အစနဲ့ အဆုံးမှာ မျဉ်းထားလည်း ရတယ်။
+    narration: တူညီတဲ့ ပစ္စည်း အန်ခုကို ခွဲပေးမယ့်သူ ကေယောက် ရှိရင် ခြားမျဉ်း ကေ အနုတ် ၁ ကြောင်း လိုတယ်။ [[mark:read]] အစနဲ့ အဆုံးမှာ မျဉ်းထားလည်း ရတယ်။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 14.1   ·   p. 551
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
@@ -354,7 +354,7 @@ scenes:
           y: 0.62
   - id: experiment
     chapter: Python နဲ့ စစ်ကြည့်မယ်
-    narration: ဒီမှာ စက္ကူပေါ်က တွက်ချက်မှုနဲ့ စက်က တွက်ပေးတဲ့အဖြေ တူမတူ စစ်ကြမယ်။ [[mark:focus]] သုညခု ပေးရင် နည်းလမ်းမရှိတာလား၊ ခွဲဝေမှု တစ်မျိုးပဲ ရှိတာလား။ [[mark:execute]] အဖြေတွေကို တစ်ကြောင်းစီ ထုတ်ကြည့်မယ်။ [[mark:compare]] မုန့် ၃ ခုနဲ့ အကန့် ၂ ခုကို တန်းစီမယ်။ နေရာ ၅ ခုထဲက အကန့်ထားမယ့် ၂ ခု ရွေးတော့ ၁၀ မျိုး ရတယ်။
+    narration: ဒီမှာ စက္ကူပေါ်က တွက်ချက်မှုနဲ့ စက်က တွက်ပေးတဲ့အဖြေ တူမတူ စစ်ကြမယ်။ [[mark:focus]] သုညခု ပေးရင် နည်းလမ်း မရှိတာလား၊ ခွဲဝေမှု တစ်မျိုးပဲ ရှိတာလား။ [[mark:execute]] အဖြေတွေကို တစ်ကြောင်းစီ ထုတ်ကြည့်မယ်။ [[mark:compare]] မုန့် ၃ ခုနဲ့ အကန့် ၂ ခုကို တန်းစီမယ်။ နေရာ ၅ ခုထဲက အကန့်ထားမယ့် ၂ ခု ရွေးတော့ ၁၀ မျိုး ရတယ်။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 14.1   ·   p. 551
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/

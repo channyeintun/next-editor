@@ -277,7 +277,7 @@ runtime:
 scenes:
   - id: question
     chapter: အတန်းလိုက်လား ဒေါင်လိုက်လား
-    narration: အတန်းလေးတန်းရှိတဲ့ တြိဂံဇယားထဲမှာ ကော်လံနံပါတ်တွေ ဖြည့်ပါ။ [[mark:look]] ပထမတန်းမှာ ၁၊ ဒုတိယမှာ ၁ နဲ့ ၂၊ နောက်ဆုံးတန်းမှာ ၁ ကနေ ၄ အထိ ရှိမယ်။
+    narration: အတန်း လေးတန်းရှိတဲ့ တြိဂံဇယားထဲမှာ ကော်လံနံပါတ်တွေ ဖြည့်ပါ။ [[mark:look]] ပထမတန်းမှာ ၁၊ ဒုတိယမှာ ၁ နဲ့ ၂၊ နောက်ဆုံးတန်းမှာ ၁ ကနေ ၄ အထိ ရှိမယ်။
     sources:
       - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015), § 13.6   ·   p. 525
         url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
