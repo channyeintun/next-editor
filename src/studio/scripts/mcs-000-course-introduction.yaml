@@ -1,0 +1,477 @@
+schemaVersion: 1
+lesson:
+  slug: mcs-000-course-introduction
+  title: ကွန်ပျူတာသိပ္ပံအတွက် သင်္ချာ 000 · သင်တန်းနဲ့ စာအုပ် မိတ်ဆက်
+  locale: my-MM
+  workspace:
+    lessonType: python
+    name: Course introduction
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        # Mathematics for Computer Science · MIT 6.042J (Spring 2015)
+        # Eric Lehman, F. Thomson Leighton & Albert R. Meyer
+        # CC BY-NC-SA 3.0 · 5 Parts · 21 Chapters · 124 Lessons
+  slides:
+    - id: welcome
+      contentType: html
+      name: သင်တန်းနဲ့ စာအုပ် မိတ်ဆက်
+      content: '<style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#112444;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .figure{position:absolute;top:14%;height:72%;width:37%;right:6%;background:radial-gradient(circle,#ffffff18 1.3px,transparent 1.4px) 0 0 / 1.9vw 1.9vw} .math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.005em;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10%;left:8%;font:700 1.58vw Arial;letter-spacing:.12em;color:#61e6cc">MCS &nbsp; / &nbsp; 000 &nbsp; &nbsp; <span style="color:#d6ddea">COURSE INTRODUCTION</span></div><div class="figure"><svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><path d="M120 96 L360 96 L360 240 L120 240 L120 384 L360 384" fill="none" stroke="#ffffff33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="52" y="64" width="150" height="64" rx="16" fill="#112444" stroke="#61e6cc" stroke-width="4"/><text x="127" y="100" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="25" fill="#61e6cc">I · Proofs</text><rect x="278" y="64" width="156" height="64" rx="16" fill="#112444" stroke="#b4e787" stroke-width="4"/><text x="356" y="100" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="23" fill="#b4e787">II · Structures</text><rect x="278" y="208" width="156" height="64" rx="16" fill="#112444" stroke="#d4b4ff" stroke-width="4"/><text x="356" y="244" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="23" fill="#d4b4ff">III · Counting</text><rect x="52" y="208" width="170" height="64" rx="16" fill="#112444" stroke="#8adaff" stroke-width="4"/><text x="137" y="244" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="22" fill="#8adaff">IV · Probability</text><rect x="132" y="352" width="224" height="64" rx="16" fill="#112444" stroke="#ffd378" stroke-width="4"/><text x="244" y="388" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="23" fill="#ffd378">V · Recurrences</text></svg></div><div style="position:absolute;left:8%;top:24%;width:47%;height:34%;display:flex;align-items:center;font-size:3.55vw;line-height:1.85;font-weight:700;text-wrap:balance">ကွန်ပျူတာသိပ္ပံအတွက် သင်္ချာ</div><div style="position:absolute;left:8%;top:62%;width:47%;height:14%;font-size:2.35vw;line-height:1.6;color:#ffd378" class="math">MIT 6.042J · 5 Parts · 124 Lessons</div><div style="position:absolute;bottom:9%;left:8%;border-top:1px solid #ffffff50;padding-top:1vw;font:600 1.32vw Arial;letter-spacing:.09em;color:#d6ddea">MATHEMATICS FOR COMPUTER SCIENCE &nbsp; / &nbsp; INTRO</div></main>'
+    - id: how-to-learn
+      contentType: html
+      name: ဒီသင်တန်းကို ဘယ်လို လေ့လာမလဲ
+      content: |-
+        <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#112444;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .card{position:absolute;left:8vw;width:84vw;height:11.5vh;background:#ffffff0d;border-left:0.5vw solid #61e6cc;border-radius:0.8vw;padding:0 2.4vw;display:flex;align-items:center;gap:2vw;font-size:2.15vw;font-weight:700;line-height:1.6} .num{color:#ffd378;font:700 2.3vw Georgia,serif;min-width:3vw}</style><main class="mcs"><div style="position:absolute;top:9vh;left:8vw;font:700 1.55vw Arial;letter-spacing:.12em;color:#61e6cc">MCS &nbsp; / &nbsp; 000 &nbsp; &nbsp; <span style="color:#d6ddea">HOW EACH LESSON WORKS</span></div><div style="position:absolute;top:17vh;left:8vw;font-size:2.9vw;font-weight:700">သင်ခန်းစာတစ်ခုစီကို ဘယ်လို လေ့လာကြမလဲ</div><div class="card" style="top:30vh;border-left-color:#61e6cc"><span class="num">01</span><span>မေးခွန်းကို အရင်ဖတ်ပြီး ကိုယ်တိုင် ခန့်မှန်းကြည့်မယ်</span></div><div class="card" style="top:44vh;border-left-color:#b4e787"><span class="num">02</span><span>မူရင်းစာအုပ် စာမျက်နှာနဲ့ သင်ပုန်းပေါ်မှာ အဆင့်ဆင့် တွဲဖတ်မယ်</span></div><div class="card" style="top:58vh;border-left-color:#8adaff"><span class="num">03</span><span>Python ကုဒ်ကို ကိုယ်တိုင် ပြင်ပြီး Run စမ်းစစ်မယ်</span></div><div class="card" style="top:72vh;border-left-color:#ffd378"><span class="num">04</span><span>လေ့ကျင့်ခန်းနဲ့ မှတ်နည်းကို ကိုယ်တိုင် ပြန်ဖြေကြည့်မယ်</span></div><div style="position:absolute;bottom:6vh;width:100vw;text-align:center;color:#c6cfdf;font:1.4vw Arial">Pause anytime · Edit the code · Run it yourself</div></main>
+    - id: ready
+      contentType: html
+      name: သင်ခန်းစာ ၀၀၁ ကို စကြရအောင်
+      content: |-
+        <style>body{margin:0}*{box-sizing:border-box} .mcs{width:100vw;height:100vh;background:#112444;color:white;position:relative;overflow:hidden;font-family:Arial,Bur,"Myanmar Sangam MN","Noto Sans Myanmar",sans-serif} .math{font-family:Georgia,"Times New Roman",serif;white-space:nowrap}</style><main class="mcs"><div style="position:absolute;top:10vh;left:8vw;font:700 1.58vw Arial;letter-spacing:.12em;color:#61e6cc">MCS &nbsp; / &nbsp; 000 &nbsp; &nbsp; <span style="color:#d6ddea">NEXT UP · CHAPTER 1</span></div><div style="position:absolute;top:24vh;left:8vw;width:84vw;font-size:3.4vw;font-weight:700;line-height:1.75">အခန်း ၁ · What is a Proof?</div><div class="math" style="position:absolute;top:43vh;left:8vw;width:84vw;font-size:3.1vw;color:#ffd378">Proposition &nbsp; · &nbsp; Predicate &nbsp; · &nbsp; Counterexample</div><div style="position:absolute;top:58vh;left:8vw;width:84vw;padding-left:2.4vw;border-left:0.52vw solid #61e6cc;font-size:2.35vw;line-height:1.85;font-weight:700">စမ်းသပ်ချက် အများကြီးနဲ့ သက်သေမဖြစ်ပေမဲ့ ခြွင်းချက်တစ်ခုတည်းနဲ့ အဆိုတစ်ခုကို ငြင်းနိုင်ပါတယ်။</div><div style="position:absolute;bottom:8vh;width:100vw;text-align:center;color:#c6cfdf;font:1.43vw Arial">Mathematics for Computer Science · Lehman, Leighton &amp; Meyer · 2015 · CC BY-NC-SA 3.0</div></main>
+  whiteboardAssets:
+    - id: p1-box
+      kind: rectangle
+      x: 260
+      y: 185
+      width: 250
+      height: 150
+      strokeColor: "#1971c2"
+      rounded: true
+    - id: p1-title
+      kind: text
+      x: 260
+      y: 215
+      width: 250
+      height: 38
+      strokeColor: "#1971c2"
+      text: I · Proofs
+      align: center
+      fontSize: 30
+    - id: p1-sub
+      kind: text
+      x: 260
+      y: 270
+      width: 250
+      height: 36
+      strokeColor: "#1e1e1e"
+      text: Ch. 1–7 · 001–031
+      align: center
+      fontSize: 28
+    - id: arr-12
+      kind: freedraw
+      x: 520
+      y: 246
+      width: 40
+      height: 28
+      strokeColor: "#1971c2"
+      stroke: arrow-right
+    - id: p2-box
+      kind: rectangle
+      x: 570
+      y: 185
+      width: 250
+      height: 150
+      strokeColor: "#2f9e44"
+      rounded: true
+    - id: p2-title
+      kind: text
+      x: 570
+      y: 215
+      width: 250
+      height: 38
+      strokeColor: "#2f9e44"
+      text: II · Structures
+      align: center
+      fontSize: 30
+    - id: p2-sub
+      kind: text
+      x: 570
+      y: 270
+      width: 250
+      height: 36
+      strokeColor: "#1e1e1e"
+      text: Ch. 8–12 · 032–064
+      align: center
+      fontSize: 28
+    - id: arr-23
+      kind: freedraw
+      x: 830
+      y: 246
+      width: 40
+      height: 28
+      strokeColor: "#2f9e44"
+      stroke: arrow-right
+    - id: p3-box
+      kind: rectangle
+      x: 880
+      y: 185
+      width: 210
+      height: 150
+      strokeColor: "#6741d9"
+      rounded: true
+    - id: p3-title
+      kind: text
+      x: 880
+      y: 215
+      width: 210
+      height: 38
+      strokeColor: "#6741d9"
+      text: III · Counting
+      align: center
+      fontSize: 30
+    - id: p3-sub
+      kind: text
+      x: 880
+      y: 270
+      width: 210
+      height: 36
+      strokeColor: "#1e1e1e"
+      text: Ch. 13–15
+      align: center
+      fontSize: 28
+    - id: p4-box
+      kind: rectangle
+      x: 340
+      y: 420
+      width: 290
+      height: 150
+      strokeColor: "#f08c00"
+      rounded: true
+    - id: p4-title
+      kind: text
+      x: 340
+      y: 450
+      width: 290
+      height: 38
+      strokeColor: "#f08c00"
+      text: IV · Probability
+      align: center
+      fontSize: 30
+    - id: p4-sub
+      kind: text
+      x: 340
+      y: 505
+      width: 290
+      height: 36
+      strokeColor: "#1e1e1e"
+      text: Ch. 16–20 · 089–116
+      align: center
+      fontSize: 28
+    - id: arr-45
+      kind: freedraw
+      x: 650
+      y: 481
+      width: 60
+      height: 28
+      strokeColor: "#f08c00"
+      stroke: arrow-right
+    - id: p5-box
+      kind: rectangle
+      x: 730
+      y: 420
+      width: 290
+      height: 150
+      strokeColor: "#e03131"
+      rounded: true
+    - id: p5-title
+      kind: text
+      x: 730
+      y: 450
+      width: 290
+      height: 38
+      strokeColor: "#e03131"
+      text: V · Recurrences
+      align: center
+      fontSize: 30
+    - id: p5-sub
+      kind: text
+      x: 730
+      y: 505
+      width: 290
+      height: 36
+      strokeColor: "#1e1e1e"
+      text: Ch. 21 · 117–124
+      align: center
+      fontSize: 28
+  pdf:
+    asset: mit6_042js15_textbook.pdf
+    sha256: a07e73979a55f0be10633fcba12c0195f4475288a9b84331c8eb0de0e0a1571a
+    pages:
+      - 2
+      - 13
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 60999
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: true
+  fixture:
+    latencyMs: 350
+    results: {}
+scenes:
+  - id: welcome
+    chapter: သင်တန်းနဲ့ စာအုပ် မိတ်ဆက်
+    narration: ကွန်ပျူတာသိပ္ပံအတွက် သင်္ချာ သင်တန်းကနေ ကြိုဆိုပါတယ်။ Software ရေးတဲ့အခါ ကိုယ့် algorithm က တကယ် မှန်ရဲ့လား၊ input ကြီးလာရင် ဘယ်လောက် ကြာမလဲ၊ ကျပန်းအခြေအနေတွေမှာ ဘယ်လို ပြုမူမလဲဆိုတာ သိဖို့ သင်္ချာက အခြေခံအကျဆုံး ကိရိယာ ဖြစ်ပါတယ်။ [[mark:pillars]] ဒီသင်တန်းမှာ ပုံသေနည်းတွေ အလွတ်ကျက်မယ့်အစား၊ ကွန်ပျူတာသိပ္ပံ ပြဿနာတွေကို တိတိကျကျ စဉ်းစားတတ်အောင် အပိုင်း ၅ ပိုင်း၊ သင်ခန်းစာ ၁၂၄ ခုနဲ့ အဆင့်ဆင့် လေ့လာသွားကြမယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015) · Title & Contents
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-welcome
+        type: slide.show
+        at:
+          scene: start
+        slideId: welcome
+      - id: point-pillars
+        type: slide.point
+        at:
+          mark: pillars
+        target:
+          x: 0.25
+          y: 0.74
+  - id: book-cover
+    chapter: မူရင်းစာအုပ် · MIT 6.042J
+    narration: အရင်ဆုံး ဒီသင်တန်းရဲ့ မူရင်းစာအုပ်နဲ့ မိတ်ဆက်ပေးပါရစေ။ Eric Lehman၊ Thomson Leighton နဲ့ Albert Meyer တို့ ရေးထားတဲ့ Mathematics for Computer Science စာအုပ်၊ ၂၀၁၅ ခုနှစ် မေလထုတ် ဖြစ်ပါတယ်။ MIT ရဲ့ နာမည်ကြီး Computer Science သင်္ချာ ဘာသာရပ်မှာ သင်ကြားတဲ့ ကျောင်းသုံးစာအုပ်ဖြစ်ပြီး၊ Creative Commons လိုင်စင်နဲ့ လူတိုင်း လွတ်လပ်စွာ ဖတ်ရှုလေ့လာနိုင်အောင် မျှဝေထားတာပါ။ [[mark:license]] သင်ခန်းစာတိုင်းမှာ ဒီမူရင်း အင်္ဂလိပ်စာအုပ်ရဲ့ သက်ဆိုင်ရာ စာမျက်နှာတွေကို တိုက်ရိုက် ဖွင့်ပြပြီး၊ မြန်မာလို အတူတူ တွဲဖတ်သွားကြမှာ ဖြစ်ပါတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015) · p. i
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: CC BY-NC-SA 3.0
+        url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+    actions:
+      - id: hide-welcome
+        type: slide.close
+        at:
+          scene: start
+      - id: show-cover
+        type: pdf.show
+        at:
+          scene: start
+        page: 1
+        zoom: 1.5
+        x: 0.5
+        y: 0.35
+      - id: show-license
+        type: pdf.show
+        at:
+          mark: license
+        page: 1
+        zoom: 1.65
+        x: 0.5
+        y: 0.85
+  - id: contents-one-two
+    chapter: စာအုပ် မာတိကာ · အပိုင်း ၁ နဲ့ ၂
+    narration: စာအုပ်ထဲမှာ ဘာတွေ ပါမလဲဆိုတာ မာတိကာကို တစ်ချက် ကြည့်ရအောင်နော်။ ပထမအပိုင်းဖြစ်တဲ့ Proofs မှာတော့ သက်သေပြနည်း အခြေခံတွေ၊ ယုတ္တိဗေဒ၊ အစုနဲ့ function တွေ၊ ပြီးတော့ induction၊ recursion နဲ့ အနန္တအစုတွေအကြောင်း အခန်း ၁ ကနေ ၇ အထိ သင်သွားမယ်။ [[mark:part-two]] ဒုတိယအပိုင်းဖြစ်တဲ့ Structures ရောက်ရင်တော့၊ ကိန်းသီအိုရီနဲ့ RSA လျှို့ဝှက်ကုဒ်စနစ်အပြင်၊ directed graph တွေနဲ့ အလုပ်အစီအစဉ် ချနည်းတွေကို ဆက်ဖတ်ရမှာပါ။ [[mark:graphs]] ပြီးတော့ communication network တွေ၊ simple graph တွေ၊ coloring နဲ့ planar graph တွေအထိ အခန်း ၁၂ အဆုံး ပါဝင်ပါတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015) · Contents · pp. iii–v
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: toc-p1
+        type: pdf.show
+        at:
+          scene: start
+        page: 3
+        zoom: 1.4
+        x: 0.5
+        y: 0.28
+      - id: toc-p2
+        type: pdf.show
+        at:
+          mark: part-two
+        page: 4
+        zoom: 1.4
+        x: 0.5
+        y: 0.62
+      - id: toc-graphs
+        type: pdf.show
+        at:
+          mark: graphs
+        page: 5
+        zoom: 1.4
+        x: 0.5
+        y: 0.55
+  - id: contents-three-to-five
+    chapter: စာအုပ် မာတိကာ · အပိုင်း ၃ မှ ၅
+    narration: တတိယအပိုင်းဖြစ်တဲ့ Counting မှာ ပေါင်းလဒ်တွေ၊ algorithm မြန်နှုန်း ခန့်မှန်းတဲ့ asymptotic notation၊ ရေတွက်နည်း စည်းမျဉ်းတွေနဲ့ generating function တွေကို အခန်း ၁၃ ကနေ ၁၅ အထိ လေ့လာကြမယ်။ [[mark:part-four]] စတုတ္ထအပိုင်း Probability မှာတော့ ဖြစ်နိုင်ခြေ အခြေခံတွေ၊ Monty Hall ပဟေဠိ၊ conditional probability၊ Bayes စည်းမျဉ်း၊ random variable၊ မျှော်မှန်းတန်ဖိုးနဲ့ random walk တွေကို အခန်း ၁၆ ကနေ ၂၀ အထိ ဆက်သင်မှာပါ။ [[mark:part-five]] နောက်ဆုံး ပဉ္စမအပိုင်း Recurrences မှာတော့ Towers of Hanoi၊ Merge Sort နဲ့ QuickSort လို recursive algorithm တွေရဲ့ ကုန်ကျချိန်ကို တွက်ချက်တဲ့ နည်းလမ်းတွေနဲ့ အဆုံးသတ်ပါမယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015) · Contents · pp. vi–viii
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: toc-p3
+        type: pdf.show
+        at:
+          scene: start
+        page: 6
+        zoom: 1.4
+        x: 0.5
+        y: 0.45
+      - id: toc-p4
+        type: pdf.show
+        at:
+          mark: part-four
+        page: 7
+        zoom: 1.4
+        x: 0.5
+        y: 0.45
+      - id: toc-p5
+        type: pdf.show
+        at:
+          mark: part-five
+        page: 8
+        zoom: 1.5
+        x: 0.5
+        y: 0.25
+  - id: roadmap
+    chapter: သင်တန်းတစ်ခုလုံးရဲ့ မြေပုံ
+    narration: ဒီအပိုင်း ၅ ပိုင်း ဘယ်လို ချိတ်ဆက်ထားလဲ သင်ပုန်းပေါ်မှာ မြေပုံလေး ချကြည့်ရအောင်။ ပထမဆုံး အပိုင်း ၁ Proofs က သင်ခန်းစာ ၁ ကနေ ၃၁ အထိဖြစ်ပြီး၊ နောက်အပိုင်းတွေအားလုံးအတွက် စဉ်းစားပုံနဲ့ သက်သေပြပုံ အခြေခံကို တည်ဆောက်ပေးပါတယ်။ [[mark:draw-two]] အဲဒီကနေ အပိုင်း ၂ Structures က သင်ခန်းစာ ၃၂ ကနေ ၆၄ အထိ၊ ကိန်းတွေနဲ့ graph ဖွဲ့စည်းပုံတွေဆီ ဆက်သွားမယ်။ [[mark:draw-three]] အပိုင်း ၃ Counting ကတော့ ဖြစ်နိုင်တဲ့ အရေအတွက်နဲ့ ကြီးထွားနှုန်းတွေကို တွက်ချက်ပေးတာပါ။ [[mark:draw-four]] အပိုင်း ၄ Probability မှာ မသေချာမှုနဲ့ ပျမ်းမျှရလဒ်တွေကို ခွဲခြမ်းစိတ်ဖြာပြီး၊ [[mark:draw-five]] နောက်ဆုံး အပိုင်း ၅ Recurrences မှာတော့ ရှေ့က သင်ခဲ့သမျှကို ပေါင်းစပ်ပြီး recursive algorithm တွေရဲ့ စွမ်းဆောင်ရည်ကို တိုင်းတာသွားကြမယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015) · Contents · pp. iii–viii
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: close-toc
+        type: pdf.close
+        at:
+          scene: start
+      - id: board-p1
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: true
+        clear: true
+        upsertIds:
+          - p1-box
+          - p1-title
+          - p1-sub
+        drawMs: 1200
+      - id: board-p2
+        type: whiteboard.apply
+        at:
+          mark: draw-two
+        upsertIds:
+          - arr-12
+          - p2-box
+          - p2-title
+          - p2-sub
+        drawMs: 1500
+      - id: board-p3
+        type: whiteboard.apply
+        at:
+          mark: draw-three
+        upsertIds:
+          - arr-23
+          - p3-box
+          - p3-title
+          - p3-sub
+        drawMs: 1500
+      - id: board-p4
+        type: whiteboard.apply
+        at:
+          mark: draw-four
+        upsertIds:
+          - p4-box
+          - p4-title
+          - p4-sub
+        drawMs: 1200
+      - id: board-p5
+        type: whiteboard.apply
+        at:
+          mark: draw-five
+        upsertIds:
+          - arr-45
+          - p5-box
+          - p5-title
+          - p5-sub
+        drawMs: 1500
+  - id: why-proofs
+    chapter: မူရင်းစာအုပ် နိဒါန်း · ဘာကြောင့် သက်သေပြနည်းက စတာလဲ
+    narration: ဒါဆို စာအုပ်က ဘာကြောင့် သက်သေပြနည်းနဲ့ စထားတာလဲ။ စာမျက်နှာ ၃ က နိဒါန်းကို တွဲဖတ်ကြည့်ရအောင်။ Software နဲ့ hardware တွေဟာ အခြေအနေတိုင်းမှာ အမြဲ မှန်မှန်ကန်ကန် အလုပ်လုပ်မယ်ဆိုတာကို စမ်းသပ်မှု ဘယ်လောက်ပဲ လုပ်လုပ် အပြည့်အဝ အာမမခံနိုင်ပါဘူး။ စမ်းသပ်မှုက အမှားကိုပဲ ဖော်ပြနိုင်ပြီး၊ သက်သေပြချက်ကသာ အမြဲမှန်ကြောင်း အတည်ပြုပေးနိုင်တာလို့ စာရေးသူတွေက ရှင်းထားပါတယ်။ [[mark:proof-def]] စာမျက်နှာ ၄ မှာတော့ သင်္ချာသက်သေပြချက်ရဲ့ တိကျတဲ့ အဓိပ္ပာယ်ကို ပေးထားတယ်။ အခြေခံယူဆချက်ဖြစ်တဲ့ axiom တွေကနေ စပြီး၊ ယုတ္တိကျကျ ကောက်ချက်ချခြင်း အဆင့်ဆင့်နဲ့ အဆိုတစ်ခုဆီ ရောက်အောင် သွားတာကို သင်္ချာသက်သေပြချက်လို့ ခေါ်ပါတယ်။ ဒီသဘောတရားကပဲ အခန်း ၁ တစ်ခုလုံးရဲ့ အဓိက ကျောရိုး ဖြစ်ပါတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015) · Part I Introduction · pp. 3–4
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: close-board
+        type: whiteboard.apply
+        at:
+          scene: start
+        open: false
+      - id: show-intro-p3
+        type: pdf.show
+        at:
+          scene: start
+        page: 11
+        zoom: 1.7
+        x: 0.5
+        y: 0.42
+      - id: show-intro-p4
+        type: pdf.show
+        at:
+          mark: proof-def
+        page: 12
+        zoom: 1.85
+        x: 0.5
+        y: 0.36
+  - id: how-to-study
+    chapter: ဒီသင်တန်းကို ဘယ်လို လေ့လာမလဲ
+    narration: သင်ခန်းစာတိုင်းကို အကျိုးအရှိဆုံး ဖြစ်အောင် ဘယ်လို လေ့လာမလဲဆိုတာလည်း ပြောပြချင်ပါတယ်။ [[mark:step-1]] ပထမဆုံး သင်ခန်းစာအစမှာ မေးခွန်းလေးတစ်ခု ပါလာမယ်၊ အဖြေမကြည့်ခင် ကိုယ်တိုင် ခဏ ခန့်မှန်းကြည့်ပါနော်။ [[mark:step-2]] ဒုတိယအဆင့်မှာ မူရင်းစာအုပ် စာမျက်နှာကို တွဲဖတ်ပြီး၊ သင်ပုန်းပေါ်မှာ တစ်ဆင့်ချင်း ဆက်စပ် တွက်ပြသွားမယ်။ [[mark:step-3]] တတိယအဆင့်ကတော့ ဒီ editor ရဲ့ အားသာချက်ပါပဲ။ Python ကုဒ်တွေနဲ့ လက်တွေ့ စစ်ပြမှာမို့၊ ဘယ်အချိန်မဆို ခဏရပ်ပြီး ကိန်းဂဏန်းတွေ ကိုယ်တိုင် ပြင်၊ Run နှိပ် စမ်းကြည့်နိုင်ပါတယ်။ [[mark:step-4]] အဆုံးမှာတော့ လေ့ကျင့်ခန်းနဲ့ မှတ်နည်းကို ကိုယ်တိုင် ပြန်ဖြေပြီး နားလည်မှုကို စစ်ဆေးသွားကြမယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015) · Course overview
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: close-intro-pdf
+        type: pdf.close
+        at:
+          scene: start
+      - id: show-how
+        type: slide.show
+        at:
+          scene: start
+        slideId: how-to-learn
+      - id: point-step-1
+        type: slide.point
+        at:
+          mark: step-1
+        target:
+          x: 0.22
+          y: 0.39
+      - id: point-step-2
+        type: slide.point
+        at:
+          mark: step-2
+        target:
+          x: 0.22
+          y: 0.53
+      - id: point-step-3
+        type: slide.point
+        at:
+          mark: step-3
+        target:
+          x: 0.22
+          y: 0.67
+      - id: point-step-4
+        type: slide.point
+        at:
+          mark: step-4
+        target:
+          x: 0.22
+          y: 0.81
+  - id: bridge-to-001
+    chapter: သင်ခန်းစာ ၀၀၁ ကို စကြရအောင်
+    narration: ကဲ၊ စာအုပ်နဲ့ သင်တန်းပုံစံကို မြင်ပြီဆိုတော့ ပထမဆုံး သင်ခန်းစာဆီ သွားဖို့ အဆင်သင့် ဖြစ်ပါပြီ။ [[mark:next-ch1]] သင်ခန်းစာ ၁ မှာ သက်သေပြချက်ဆိုတာ ဘာလဲလို့ မေးတဲ့ အခန်း ၁ ကို စ ဖွင့်ပြီး၊ အဆိုဆိုတာ ဘာလဲ၊ ဥပမာ အနည်းငယ် စမ်းရုံနဲ့ ဘာကြောင့် သက်သေမဖြစ်သေးတာလဲ၊ ခြွင်းချက်တစ်ခုတည်းနဲ့ အဆိုတစ်ခုကို ဘယ်လို ငြင်းနိုင်လဲဆိုတာကို အတူတူ လေ့လာကြရအောင်။
+    sources:
+      - title: Lehman, Leighton & Meyer · Mathematics for Computer Science (2015) · Ch. 1 · p. 5
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: show-ready
+        type: slide.show
+        at:
+          scene: start
+        slideId: ready
+      - id: point-next
+        type: slide.point
+        at:
+          mark: next-ch1
+        target:
+          x: 0.26
+          y: 0.52
+checks:
+  - type: timing.p95Ms
+    max: 300
