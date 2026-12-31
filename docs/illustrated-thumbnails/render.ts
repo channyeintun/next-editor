@@ -9,6 +9,8 @@ interface Series {
   titles: string[];
   format: "png" | "jpg";
   columns: number;
+  firstLesson?: 0 | 1;
+  includeCoursePrefix?: boolean;
   // A standalone cover is sheet zero. Otherwise its tile comes after the last lesson.
   separateCover: boolean;
   drawCover: (cover: Cover) => Artwork;
@@ -19,17 +21,21 @@ export async function render({
   titles,
   format,
   columns,
+  firstLesson = 1,
+  includeCoursePrefix = true,
   separateCover,
   drawCover,
 }: Series) {
   const output = join(import.meta.dirname, "..", course + "-thumbnails");
   const slugs = ["course", ...lessonScriptSlugs().filter((slug) => slug.startsWith(course + "-"))];
   if (slugs.length !== titles.length) throw new Error("Check the cover titles for " + course);
-  const selected = process.argv.slice(2).map(Number);
-  for (const index of selected) {
-    if (!Number.isInteger(index) || !slugs[index])
-      throw new Error("Unknown cover number: " + index);
-  }
+  // Index zero is reserved for the course cover. A series can also have a lesson 000.
+  const selected = process.argv.slice(2).map((arg) => {
+    if (arg === "course") return 0;
+    const index = Number(arg) + 1 - firstLesson;
+    if (!/^\d+$/.test(arg) || !slugs[index]) throw new Error("Unknown cover number: " + arg);
+    return index;
+  });
   const browser = await chromium.launch({
     channel: "chrome",
     args: ["--disable-accelerated-2d-canvas"],
@@ -40,13 +46,13 @@ export async function render({
     const loaded = new Set<number>();
     for (const [index, slug] of slugs.entries()) {
       if (selected.length && !selected.includes(index)) continue;
-      const folio = String(index).padStart(3, "0");
+      const folio = String(index ? index - 1 + firstLesson : 0).padStart(3, "0");
       const lines = titles[index].toUpperCase().split("|");
       if (index && !slug.startsWith(course + "-" + folio + "-"))
         throw new Error("Unexpected lesson order at " + slug);
       if (
         !(lines.length === 2 || (!index && lines.length === 3)) ||
-        !lines.every((line) => /^[A-Z0-9& .?-]+$/.test(line))
+        !lines.every((line) => /^[\p{Script=Latin}0-9& .?’-]+$/u.test(line))
       )
         throw new Error("Check title for " + slug);
 
@@ -78,7 +84,8 @@ export async function render({
         format,
         ...artwork,
       });
-      const path = join(output, slug + "." + format);
+      const stem = index && !includeCoursePrefix ? slug.slice(course.length + 1) : slug;
+      const path = join(output, stem + "." + format);
       const buffer = Buffer.from(data, "base64");
       if (format === "png") {
         const { default: sharp } = await import("sharp");
