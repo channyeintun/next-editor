@@ -6,9 +6,9 @@
 
 မူရင်းစာအုပ်က [Aung Zay Thant](https://huggingface.co/aungzaythant) ရေးသားတဲ့ [Introduction to AI — A Shallow Dive, Volume 01 · Understanding AI Before Training It](../src/studio/scripts/Introduction-to-AI-A-Shallow-Dive-MM.pdf) ပါ။ စာရေးသူရဲ့ ခွင့်ပြုချက်နဲ့ မူရင်းမြန်မာဘာသာစာအုပ်ကို သင်ကြားရေးအတွက် အသုံးပြုထားပါတယ်။ သင်ခန်းစာထဲက ရှင်းလင်းချက်တွေနဲ့ Python လေ့ကျင့်ခန်းတွေကို စာအုပ်နဲ့ တွဲသုံးနိုင်အောင် ထပ်ဖြည့်ထားပါတယ်။
 
-**၀၀ · [သူငယ်ချင်းကို ကျေးဇူးတင်စကား](shallow-dive-thumbnails/00-thanks.png)**
+**၀၀ · [သင်တန်းမိတ်ဆက်နဲ့ သူငယ်ချင်းကို ကျေးဇူးတင်စကား](../src/studio/scripts/shallow-dive-00-thanks.yaml)** · [ပုံ](shallow-dive-thumbnails/00-thanks.png)
 
-သင်တန်းအစမှာ သင်ကြားသူကိုယ်တိုင် [စာအုပ်မျက်နှာဖုံး](../src/studio/scripts/Introduction-to-AI-A-Shallow-Dive-MM.pdf#page=1) ကို ဖွင့်ပြီး စာရေးသူကို ကျေးဇူးတင်စကား ပြောဖို့ သီးသန့်ထားပါတယ်။ အဲဒီအသံသွင်းချက်ပြီးမှ သင်ခန်းစာ ၀၁ ကို စပါ။
+[စာအုပ်မျက်နှာဖုံး](../src/studio/scripts/Introduction-to-AI-A-Shallow-Dive-MM.pdf#page=1) ကို အတူကြည့်ပြီး စာရေးသူ အောင်ဇေသန့်နဲ့ မိတ်ဆက်ပေးပါမယ်။ သူ့ရဲ့ [Hugging Face](https://huggingface.co/aungzaythant) မှာ “မင်္ဂလာပါ” ဆိုတဲ့ စာကို အသံထွက်ဖတ်ပေးတာနဲ့ ပြောလိုက်တဲ့အသံကို စာပြန်ရေးပေးတာ ဘယ်လိုကွာသလဲ ကြည့်ကြမယ်။ ပြီးရင် သင်ခန်းစာ ၂၂ ခုမှာ ဘာတွေ လက်တွေ့စမ်းမလဲ လေ့လာကြမယ်။
 
 ## လိုက်လုပ်နည်း
 
@@ -101,4 +101,4 @@
 
 ## Studio မှာ သင်ခန်းစာ ပြင်ဆင်ရန်
 
-`bun run dev` ဖွင့်ထားချိန်မှာ [သင်ခန်းစာ ၀၁](http://127.0.0.1:5173/studio?plan=shallow-dive-01-rules) ကို ဖွင့်နိုင်ပါတယ်။ Workflow မှာ `shallow-dive` အုပ်စုနဲ့ [သင်ခန်းစာပုံများ](shallow-dive-thumbnails/) ကို ရွေးပါ။ သင်ခန်းစာ ၂၂ ခုလုံးက `my-MM` ဖြစ်လို့ မြန်မာအသံကို ရွေးပြီးမှ အသံသွင်းပါ။ `course.png` က သင်တန်းမျက်နှာဖုံးပါ။ `00-thanks.png` က ကိုယ်တိုင် အသံသွင်းမယ့် အဖွင့်အတွက်ပါ။ အဖွင့်ကို အလိုအလျောက် အသံသွင်းမယ့် စာရင်းထဲမှာ မထည့်ထားပါဘူး။
+`bun run dev` ဖွင့်ထားချိန်မှာ [သင်ခန်းစာ ၀၀](http://127.0.0.1:5173/studio?plan=shallow-dive-00-thanks) ကနေ စနိုင်ပါတယ်။ Workflow မှာ `shallow-dive` အုပ်စုနဲ့ [သင်ခန်းစာပုံများ](shallow-dive-thumbnails/) ကို ရွေးပါ။ မိတ်ဆက်အပါအဝင် သင်ခန်းစာ ၂၃ ခုလုံးက `my-MM` ဖြစ်လို့ မြန်မာအသံကို ရွေးပြီးမှ အသံသွင်းပါ။ `course.png` က သင်တန်းမျက်နှာဖုံးပါ။ `00-thanks.png` က မြန်မာလို မိတ်ဆက်သင်ခန်းစာအတွက်ပါ။

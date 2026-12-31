@@ -23,15 +23,15 @@ const folders = selected.map(([locale, prefix]) => {
   mkdirSync(dir, { recursive: true });
   return { locale, prefix, dir };
 });
-const outputs = ["course", "00-thanks", ...lessons].map((stem, index) => {
+const outputs = ["course", ...lessons].map((stem, index) => {
   const folio = String(Math.max(0, index - 1)).padStart(2, "0");
   if (index && !stem.startsWith(folio + "-")) throw new Error("Unexpected lesson order at " + stem);
   const paths: string[] = [];
   for (const { locale, prefix, dir } of folders) {
-    // The introductory thank-you is recorded separately for the Burmese edition.
+    // Only the Burmese edition has lesson 00.
     if (index === 1 && locale !== "my") continue;
     const slug = prefix + "-" + stem;
-    if (index > 1 && !scripts.has(slug)) throw new Error("Missing counterpart: " + slug);
+    if (index && !scripts.has(slug)) throw new Error("Missing counterpart: " + slug);
     const name = index === 0 || locale === "my" ? stem : slug;
     paths.push(join(dir, name + ".png"));
   }

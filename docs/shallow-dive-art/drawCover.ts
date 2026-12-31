@@ -73,7 +73,7 @@ export function drawCover({ index, folio, lines }: Cover) {
   }
   ctx.restore();
 
-  // Three waves mark this series, including the separately recorded opening.
+  // Three waves mark this series.
   ctx.save();
   ctx.translate(63, index ? 91 : 57);
   for (const [i, color] of [

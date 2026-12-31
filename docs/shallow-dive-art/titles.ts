@@ -1,4 +1,4 @@
-// One set for all three editions. The course and the manual opening precede lessons 01–22.
+// The Burmese edition has lesson 00. All three editions share the cover and lessons 01–22.
 export const titles = [
   "AI:|A Shallow|Dive",
   "Thanks to|Aung Zay Thant",
