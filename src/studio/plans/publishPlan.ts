@@ -159,6 +159,8 @@ export const LESSON_SCRIPT_READER_PATHS: readonly string[] = [
   "src/studio/inPageDirector.ts",
   "src/studio/pdf.ts",
   "src/studio/pdfRender.ts",
+  "src/studio/plans/privateBooks.ts",
+  "infra/worker/routes/studioBooks.ts",
 ];
 
 /**

@@ -19,6 +19,7 @@ import {
   studioLessonSourcesOf,
 } from "./index";
 import type { PublishedScriptTexts } from "./publishedScriptFetch";
+import { PRIVATE_BOOKS } from "./privateBooks";
 import {
   parsePublishedScriptIndex,
   WORKING_TREE_SOURCE,
@@ -285,6 +286,25 @@ describe("lesson scripts in the folder", { timeout: 60_000 }, () => {
       expect(lesson.lesson.slug).toBe(slug);
       expect(lesson.lesson.title.length).toBeGreaterThan(0);
       expect(["live", "fixture"]).toContain(defaultRuntimeModeOf(lesson.runtime));
+    }
+  });
+
+  it("loads every DDIA and Modern ERP excerpt without a local file selection", () => {
+    for (const [prefix, book] of [
+      ["ddia-", PRIVATE_BOOKS.ddia],
+      ["modern-erp-", PRIVATE_BOOKS.modernErp],
+    ] as const) {
+      const course = lessonScripts().filter(({ slug }) => slug.startsWith(prefix));
+      expect(course.length).toBeGreaterThan(0);
+      for (const { slug, script } of course) {
+        expect({ slug, pdf: script.lesson.pdf }).toEqual({
+          slug,
+          pdf: {
+            ...book,
+            pages: [expect.any(Number), expect.any(Number)],
+          },
+        });
+      }
     }
   });
 

@@ -1,8 +1,8 @@
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { expect, it } from "vite-plus/test";
 import { parseLessonScriptYaml } from "./script/parseYaml";
+import { PRIVATE_BOOKS } from "./plans/privateBooks";
 
 interface LessonReading {
   n: number;
@@ -13,10 +13,7 @@ interface LessonReading {
 
 // The offline reader verifies the instructor's copy against Studio's shared edition.
 it("teaches the same original DDIA passages in Studio and offline", () => {
-  const asset = "Designing-data-intensive-applications.pdf";
-  const book = readFileSync(resolve(__dirname, "scripts", asset));
-  const digest = createHash("sha256").update(book).digest("hex");
-  expect(digest).toBe("3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394");
+  const { asset, sha256: digest } = PRIVATE_BOOKS.ddia;
   const html = readFileSync(resolve(__dirname, "../../docs/ddia-review.html"), "utf8");
   const data = html.match(/<script type="application\/json" id="data">([\s\S]*?)<\/script>/);
   if (!data) throw new Error("Missing offline DDIA readings");

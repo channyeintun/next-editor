@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
+import { PRIVATE_BOOKS } from "./privateBooks";
 import {
   lessonScriptReaderFiles,
   liveIndexMovedProblem,
@@ -188,6 +189,17 @@ describe("lessonScriptReaderFiles", () => {
       "src/studio/inPageDirector.ts",
     ]);
   });
+});
+
+it("publishes only the scripts for books provisioned per account", () => {
+  const next = index("c1", {
+    one: { ...entry("1"), pdf: PRIVATE_BOOKS.ddia.sha256 },
+    two: { ...entry("2"), pdf: PRIVATE_BOOKS.modernErp.sha256 },
+  });
+  expect(planPublish({ next, allowRemovals: false, defaultLessons: [], live: null }).puts).toEqual([
+    id("1"),
+    id("2"),
+  ]);
 });
 
 it("uploads a shared PDF once before the index, then reuses it on partial publishes", () => {

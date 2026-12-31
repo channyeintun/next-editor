@@ -1,3 +1,5 @@
+import { PRIVATE_BOOKS } from "../../src/studio/plans/privateBooks";
+
 // What the dev server refuses to serve from the repo root it serves
 // (vite.config.ts sets no root), wired into server.fs.deny by vite.config.ts.
 //
@@ -29,4 +31,6 @@ export const DEV_SERVER_FS_DENY = [
   ".dev.vars.*",
   "**/.wrangler/**",
   "**/.cloudflare/**",
+  // A leftover local copy must not bypass the authenticated book route.
+  ...Object.values(PRIVATE_BOOKS).map((book) => book.asset),
 ];

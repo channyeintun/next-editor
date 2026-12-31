@@ -879,7 +879,7 @@ Replace the example digest with the file's actual digest. The optional
 embedded in the offline recording. With `pages`, the source PDF can be up to
 32 MiB. The extracted pages must fit in 16 MiB. Omitting `pages` includes
 the entire file, which must then fit in 16 MiB.
-Use a distributable workbook. The source PDF is public when published.
+Use a distributable workbook for public assets. The source PDF is public when published.
 
 Commit the PDF with the scripts that reference it. Studio's dev server and
 `lesson-scripts.ts publish` verify the digest and share one immutable object
@@ -887,6 +887,23 @@ across all lessons using it. Changing the workbook requires updating its digest
 in each referencing lesson. Importing a YAML with an asset requires that
 object on the Studio server. A standalone import can instead pin `name` and
 `base64` with no data URL prefix.
+
+**Private R2 books.** DDIA and Modern ERP use `asset`, `sha256` and required
+`pages` with editions registered in `src/studio/plans/privateBooks.ts`. Keep the
+PDFs outside the checkout. The publisher includes only the lesson scripts and
+pins. Studio checks the signed-in account on each read and loads the book
+automatically. Rendered recordings and drafts contain the selected pages.
+Check permission before sharing them.
+
+Provision each matching file once per account from the repository root.
+Use the immutable D1 user ID for production. The local command targets
+the test account used by `bun scripts/studio-render.ts login --local`
+with the dev Worker running. Both commands verify the stored digest.
+
+```sh
+bun scripts/studio-book.ts --local /path/to/book.pdf
+bun scripts/studio-book.ts --remote /path/to/book.pdf <user-id>
+```
 
 For a book that stays on the instructor’s computer, use `local: book.pdf`
 in place of `asset: book.pdf`, keep the SHA-256 digest and specify `pages`.

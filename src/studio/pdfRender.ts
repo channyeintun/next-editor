@@ -1,6 +1,7 @@
 import { sha256Hex } from "../shared/sha256Hex";
 import { isPdfDocument } from "../core/src/pdf";
 import { pdfObjectId, publishedScriptObjectPath } from "./plans/publishedScripts";
+import { isPrivateBook, privateBookPath } from "./plans/privateBooks";
 import { selectedBook } from "./localBook";
 import { sharedPdfByteLimit, type StudioPdf, type SharedPdf } from "./pdf";
 import type { PdfDocument } from "../core/src/pdf";
@@ -17,14 +18,37 @@ function unpack(pin: Extract<StudioPdf, { base64: string }>): PdfDocument {
 // A course can prepare the same book twice per lesson (narration and render).
 // Keep just the last verified source for excerpts. Whole documents are handed
 // to the recorder, so they always get their own bytes and recording size check.
-let sharedBook: { sha256: string; bytes: Uint8Array } | undefined;
+let sharedBook: { sha256: string; bytes: Uint8Array; etag: string | null } | undefined;
+
+async function fetchPrivateBook(pin: SharedPdf, etag?: string | null) {
+  if (!pin.pages) throw new Error(`Private PDF ${pin.asset} requires a page range.`);
+  const response = await fetch(privateBookPath(pin.sha256), {
+    credentials: "same-origin",
+    cache: "no-store",
+    redirect: "error",
+    headers: etag ? { "If-None-Match": etag } : undefined,
+  });
+  if (response.status === 401 || response.status === 403 || response.status === 404) {
+    if (sharedBook && isPrivateBook(sharedBook.sha256)) sharedBook = undefined;
+    throw new Error(
+      response.status === 401
+        ? `Sign in to Studio to read ${pin.asset}.`
+        : `This account does not have access to ${pin.asset}. Sign in with an account that has this book.`,
+    );
+  }
+  return response;
+}
 
 async function fetchPdf(pin: SharedPdf): Promise<PdfDocument> {
-  if (pin.pages && sharedBook?.sha256 === pin.sha256)
-    return { name: pin.asset, bytes: sharedBook.bytes };
-  const response = await fetch(publishedScriptObjectPath(pdfObjectId(pin.sha256)), {
-    redirect: "error",
-  });
+  const cached = pin.pages && sharedBook?.sha256 === pin.sha256 ? sharedBook : undefined;
+  const restricted = isPrivateBook(pin.sha256);
+  if (cached && !restricted) return { name: pin.asset, bytes: cached.bytes };
+  // The Worker checks access on every private read, including conditional requests.
+  const response = restricted
+    ? await fetchPrivateBook(pin, cached?.etag)
+    : await fetch(publishedScriptObjectPath(pdfObjectId(pin.sha256)), { redirect: "error" });
+  if (response.status === 304 && cached?.etag && sharedBook === cached)
+    return { name: pin.asset, bytes: cached.bytes };
   if (!response.ok)
     throw new Error(`Cannot load shared PDF ${pin.asset} (HTTP ${response.status})`);
   const limit = sharedPdfByteLimit(pin);
@@ -34,7 +58,7 @@ async function fetchPdf(pin: SharedPdf): Promise<PdfDocument> {
   const source = { name: pin.asset, bytes };
   if (!isPdfDocument(source, limit) || (await sha256Hex(bytes)) !== pin.sha256)
     throw new Error(`Invalid PDF or digest mismatch: ${pin.asset}`);
-  if (pin.pages) sharedBook = { sha256: pin.sha256, bytes };
+  if (pin.pages) sharedBook = { sha256: pin.sha256, bytes, etag: response.headers.get("etag") };
   return source;
 }
 

@@ -38,6 +38,8 @@ describe("dev server fs.deny", () => {
       ".wrangler/tmp/bundle.js",
       "infra/.cloudflare/state/v3/d1/miniflare-D1DatabaseObject/db.sqlite",
       "infra/.cloudflare/output/v1/workers/default/bundle/index.js.map",
+      "src/studio/scripts/modern-erp-third-edition.pdf",
+      "src/studio/scripts/Designing-data-intensive-applications.pdf",
     ]) {
       expect({ path, denied: denied(`${repoRoot}${path}`) }).toEqual({ path, denied: true });
     }
@@ -51,6 +53,7 @@ describe("dev server fs.deny", () => {
       "src/main.tsx",
       "public/lessons/introduction/introduction.ne",
       "src/types/env.d.ts",
+      "src/studio/scripts/mit6_042js15_textbook.pdf",
     ]) {
       expect({ path, denied: denied(`${repoRoot}${path}`) }).toEqual({ path, denied: false });
     }

@@ -14,7 +14,7 @@ lesson:
         # Follow the original book using Studio’s Read with lesson.
         # PDF pages 228–230.
   pdf:
-    local: modern-erp-third-edition.pdf
+    asset: modern-erp-third-edition.pdf
     sha256: 059f5317f8d40dead1299a54d2cd161c7b58be9ccefb5abff0c7ed97672a2ff9
     pages:
       - 228

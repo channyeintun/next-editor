@@ -4,6 +4,7 @@ import { sha256Hex } from "../shared/sha256Hex";
 import { bookDigest, chooseBook, forgetBook } from "./localBook";
 import { preparePdf } from "./pdfRender";
 import type { LocalPdf, SharedPdf } from "./pdf";
+import * as privateBooks from "./plans/privateBooks";
 
 const { destroy, extractPages } = vi.hoisted(() => ({
   destroy: vi.fn<() => void>(),
@@ -17,6 +18,7 @@ vi.mock("../components/pdf/loadPdf", () => ({
 afterEach(() => {
   forgetBook();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
   vi.clearAllMocks();
 });
 function localPlan(sha256: string) {
@@ -89,6 +91,51 @@ it("extracts each worksheet from the same verified book and releases each PDF.js
   expect(fetch).toHaveBeenCalledOnce();
   expect(destroy).toHaveBeenCalledTimes(2);
 });
+it("revalidates private book access before reusing verified bytes and forgets denied copies", async () => {
+  const bytes = "%PDF-1.7\nprivate";
+  const plan = await sharedPlan(bytes);
+  const digest = plan.pdf.sha256;
+  // Use a synthetic book to exercise the real digest check without a private file.
+  vi.spyOn(privateBooks, "isPrivateBook").mockImplementation((id) => id === digest);
+  const etag = '"copy-1"';
+  const request = vi
+    .mocked(fetch)
+    .mockResolvedValueOnce(new Response(bytes, { headers: { etag } }))
+    .mockResolvedValueOnce(new Response(null, { status: 304 }))
+    .mockResolvedValueOnce(new Response(null, { status: 404 }))
+    .mockResolvedValueOnce(new Response(null, { status: 304 }));
+  const url = "/api/studio/books/" + digest;
+  const options = { credentials: "same-origin", cache: "no-store", redirect: "error" };
+  expect((await preparePdf(plan))?.excerpt?.pages).toEqual([13, 15]);
+  expect(request).toHaveBeenNthCalledWith(1, url, options);
+  await preparePdf({ ...plan, pdf: { ...plan.pdf, pages: [1, 3] } });
+  expect(request).toHaveBeenNthCalledWith(2, url, {
+    ...options,
+    headers: { "If-None-Match": etag },
+  });
+  expect(extractPages).toHaveBeenLastCalledWith([{ document: null, includePages: [[0, 2]] }]);
+  await expect(preparePdf(plan)).rejects.toThrow(/does not have access/);
+  await expect(preparePdf(plan)).rejects.toThrow(/HTTP 304/);
+  expect(request).toHaveBeenNthCalledWith(4, url, options);
+  expect(request).toHaveBeenCalledTimes(4);
+  expect(extractPages).toHaveBeenCalledTimes(2);
+});
+it.each(Object.values(privateBooks.PRIVATE_BOOKS))(
+  "never falls back to public storage or records a whole private book for $asset",
+  async ({ asset, sha256 }) => {
+    const plan = await sharedPlan("%PDF-1.7\nwrong edition");
+    plan.pdf = { asset, sha256, pages: [1, 3] };
+    const request = vi.mocked(fetch).mockResolvedValueOnce(new Response(null, { status: 401 }));
+    await expect(preparePdf(plan)).rejects.toThrow(/Sign in to Studio/);
+    await expect(preparePdf(plan)).rejects.toThrow(/digest mismatch/);
+    await expect(preparePdf({ ...plan, pdf: { asset, sha256 } })).rejects.toThrow(/page range/);
+    expect(request.mock.calls.map(([url]) => url)).toEqual([
+      "/api/studio/books/" + sha256,
+      "/api/studio/books/" + sha256,
+    ]);
+    expect(extractPages).not.toHaveBeenCalled();
+  },
+);
 it("allows a large shared book only as the source of a recording-sized excerpt", async () => {
   const bytes = new Uint8Array(PDF_BYTE_LIMIT + 1);
   bytes.set(new TextEncoder().encode("%PDF-1.7\nbook"));

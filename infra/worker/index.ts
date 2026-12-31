@@ -24,7 +24,9 @@ import { zigPlaygroundRoute } from "./routes/zigPlayground";
 import { collaborationRoute } from "./routes/collaboration";
 import { studioRoute } from "./routes/studio";
 import { athanlabRoute, athanlabTtsRoute } from "./routes/athanlab";
+import { studioBooksRoute } from "./routes/studioBooks";
 import { studioScriptsRoute } from "./routes/studioScripts";
+import { PRIVATE_BOOKS_PATH } from "../../src/studio/plans/privateBooks";
 import { PUBLISHED_SCRIPTS_PATH } from "../../src/studio/plans/publishedScripts";
 import { LANDING_DOCUMENT_URLS, serveAppShell, serveLandingDocument } from "./ssr/staticDocuments";
 import { serveLessonDetailDocument } from "./ssr/lessonDetailRoute";
@@ -147,6 +149,7 @@ app.route("/api/studio", studioRoute);
 // voices and usage, and the synthesis endpoint beside /api/studio/tts/voxcpm2.
 app.route("/api/studio/athanlab", athanlabRoute);
 app.route("/api/studio/tts/athanlab", athanlabTtsRoute);
+app.route(PRIVATE_BOOKS_PATH, studioBooksRoute);
 // The published lesson scripts the studio reads (public; routes/studioScripts.ts).
 app.route(PUBLISHED_SCRIPTS_PATH, studioScriptsRoute);
 // Slide-image R2 ingestion. The pre-/api/proxy-rename alias /api/slide-image

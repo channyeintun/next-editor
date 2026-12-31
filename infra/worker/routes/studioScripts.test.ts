@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { studioScriptsRoute } from "./studioScripts";
+import { PRIVATE_BOOKS } from "../../../src/studio/plans/privateBooks";
 import {
   PUBLISHED_SCRIPTS_PATH,
   PUBLISHED_SCRIPT_INDEX_KEY,
@@ -35,6 +36,19 @@ function bucketOf(stored: Record<string, { text: string; etag: string }>) {
 function request(path: string, init?: RequestInit) {
   return new Request(`https://nexteditor.dev${path}`, init);
 }
+
+it("blocks old public book URLs even if a copy remains in the bucket", async () => {
+  for (const { sha256 } of Object.values(PRIVATE_BOOKS)) {
+    const id = sha256 + ".pdf";
+    const { env, get } = bucketOf({
+      [publishedScriptObjectKey(id)]: { text: "book", etag: '"1"' },
+    });
+    const response = await studioScriptsRoute.request(request("/objects/" + id), undefined, env);
+    expect(response.status).toBe(404);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(get).not.toHaveBeenCalled();
+  }
+});
 
 describe("studioScriptsRoute index", () => {
   it("serves the index as JSON that revalidates, with its ETag", async () => {

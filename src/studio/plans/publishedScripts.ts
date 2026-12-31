@@ -1,4 +1,5 @@
 import type { StudioRuntimeMode } from "../plan";
+import { isPrivateBook } from "./privateBooks";
 
 /**
  * How the lesson scripts reach a studio that does not bundle them: the names
@@ -57,7 +58,9 @@ export function pdfObjectId(digest: string): string {
 }
 
 export function isPublishedObjectId(id: string): boolean {
-  return isPublishedScriptId(id.endsWith(".pdf") ? id.slice(0, -4) : id);
+  if (!id.endsWith(".pdf")) return isPublishedScriptId(id);
+  const digest = id.slice(0, -4);
+  return isPublishedScriptId(digest) && !isPrivateBook(digest);
 }
 
 export function publishedObjectContentType(id: string): string {
@@ -65,7 +68,7 @@ export function publishedObjectContentType(id: string): string {
 }
 
 export function publishedObjectIds(entry: PublishedScriptEntry): string[] {
-  return entry.pdf ? [pdfObjectId(entry.pdf), entry.id] : [entry.id];
+  return entry.pdf && !isPrivateBook(entry.pdf) ? [pdfObjectId(entry.pdf), entry.id] : [entry.id];
 }
 
 export function publishedScriptObjectPath(id: string): string {

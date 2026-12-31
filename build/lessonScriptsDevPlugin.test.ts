@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PDF_BYTE_LIMIT } from "../src/core/src/pdf";
+import { PRIVATE_BOOKS } from "../src/studio/plans/privateBooks";
 import {
   parsePublishedScriptIndex,
   PUBLISHED_SCRIPT_CONTENT_TYPE,
@@ -242,6 +243,26 @@ it("only indexes lessons that take excerpts from a shared book above the recordi
   expect(lessons["go-cube"].pdf).toBe(digest);
   expect(lessons["go-swap"]).toBeUndefined();
   expect(warnings).toEqual([expect.stringContaining("oversized PDF")]);
+});
+
+it("indexes a private book without a checkout copy or a public download", async () => {
+  const { asset, sha256 } = PRIVATE_BOOKS.modernErp;
+  const path = join(dir, "go-swap.yaml");
+  const original = readFileSync(path, "utf8");
+  const middleware = createLessonScriptsMiddleware(dir, (warning) => warnings.push(warning));
+  async function indexPin(pin: string) {
+    writeFileSync(path, original.replace("\nlesson:\n", `\nlesson:\n  pdf: {${pin}}\n`));
+    middleware.invalidate();
+    const index = await ask(middleware, "/api/studio/scripts/index");
+    return parsePublishedScriptIndex(JSON.parse(index.body.toString())).lessons["go-swap"];
+  }
+  const pin = `asset: ${asset}, sha256: ${sha256}`;
+  expect((await indexPin(pin + ", pages: [10, 18]")).pdf).toBe(sha256);
+  expect(warnings).toEqual([]);
+  expect((await ask(middleware, `/api/studio/scripts/objects/${sha256}.pdf`)).status).toBe(404);
+  expect(await indexPin(pin)).toBeUndefined();
+  expect(await indexPin(pin.replace(asset, "other.pdf") + ", pages: [1, 2]")).toBeUndefined();
+  expect(warnings[0]).toContain("Invalid private book pin");
 });
 
 it("serves a referenced worksheet by digest and leaves out lessons with stale pins", async () => {
