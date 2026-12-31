@@ -1,8 +1,8 @@
 import { sha256Hex } from "../shared/sha256Hex";
-import { isPdfDocument, PDF_BYTE_LIMIT } from "../core/src/pdf";
+import { isPdfDocument } from "../core/src/pdf";
 import { pdfObjectId, publishedScriptObjectPath } from "./plans/publishedScripts";
 import { selectedBook } from "./localBook";
-import type { StudioPdf, SharedPdf } from "./pdf";
+import { sharedPdfByteLimit, type StudioPdf, type SharedPdf } from "./pdf";
 import type { PdfDocument } from "../core/src/pdf";
 import type { LessonScript } from "./script/schema";
 import type { StudioPlan } from "./plan";
@@ -14,16 +14,27 @@ function unpack(pin: Extract<StudioPdf, { base64: string }>): PdfDocument {
   return { name: pin.name, bytes: Uint8Array.from(atob(pin.base64), (c) => c.charCodeAt(0)) };
 }
 
+// A course can prepare the same book twice per lesson (narration and render).
+// Keep just the last verified source for excerpts. Whole documents are handed
+// to the recorder, so they always get their own bytes and recording size check.
+let sharedBook: { sha256: string; bytes: Uint8Array } | undefined;
+
 async function fetchPdf(pin: SharedPdf): Promise<PdfDocument> {
+  if (pin.pages && sharedBook?.sha256 === pin.sha256)
+    return { name: pin.asset, bytes: sharedBook.bytes };
   const response = await fetch(publishedScriptObjectPath(pdfObjectId(pin.sha256)), {
     redirect: "error",
   });
-  if (!response.ok || Number(response.headers.get("content-length")) > PDF_BYTE_LIMIT)
+  if (!response.ok)
     throw new Error(`Cannot load shared PDF ${pin.asset} (HTTP ${response.status})`);
+  const limit = sharedPdfByteLimit(pin);
+  if (Number(response.headers.get("content-length")) > limit)
+    throw new Error(`Shared PDF exceeds ${limit / 1024 / 1024} MiB: ${pin.asset}`);
   const bytes = new Uint8Array(await response.arrayBuffer());
   const source = { name: pin.asset, bytes };
-  if (!isPdfDocument(source) || (await sha256Hex(bytes)) !== pin.sha256)
+  if (!isPdfDocument(source, limit) || (await sha256Hex(bytes)) !== pin.sha256)
     throw new Error(`Invalid PDF or digest mismatch: ${pin.asset}`);
+  if (pin.pages) sharedBook = { sha256: pin.sha256, bytes };
   return source;
 }
 

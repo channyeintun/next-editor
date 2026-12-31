@@ -790,8 +790,8 @@ checkpoints, and authored interactions rather than timestamps.
 
 ### PDF handouts
 
-To share a workbook across lessons, put the unencrypted PDF (up to 16 MiB)
-beside the YAML files in the scripts folder. Use a simple filename ending in
+To share a workbook across lessons, put the unencrypted PDF beside the YAML
+files in the scripts folder. Use a simple filename ending in
 `.pdf` and pin its lowercase SHA-256 digest from `shasum -a 256 book.pdf`.
 
 ```yaml
@@ -805,7 +805,9 @@ lesson:
 Replace the example digest with the file's actual digest. The optional
 `pages` range is inclusive. In this example Studio extracts pages 13 through
 15, and `pdf.show` page 1 means workbook page 13. Only that excerpt is
-embedded in the offline recording. Omitting `pages` includes the entire file.
+embedded in the offline recording. With `pages`, the source PDF can be up to
+32 MiB. The extracted pages must fit in 16 MiB. Omitting `pages` includes
+the entire file, which must then fit in 16 MiB.
 Use a distributable workbook. The source PDF is public when published.
 
 Commit the PDF with the scripts that reference it. Studio's dev server and

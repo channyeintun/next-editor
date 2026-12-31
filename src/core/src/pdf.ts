@@ -34,13 +34,16 @@ export interface PdfChanged {
 export const PDF_BYTE_LIMIT = 16 * 1024 * 1024;
 export const PDF_FIT = { zoom: 1, x: 0.5, y: 0.5 } as const;
 
-export function isPdfDocument(value: PdfDocument | undefined): value is PdfDocument {
+export function isPdfDocument(
+  value: PdfDocument | undefined,
+  byteLimit = PDF_BYTE_LIMIT,
+): value is PdfDocument {
   return (
     !!value &&
     typeof value.name === "string" &&
     value.name.length <= 255 &&
     value.bytes instanceof Uint8Array &&
-    value.bytes.length <= PDF_BYTE_LIMIT &&
+    value.bytes.length <= byteLimit &&
     new TextDecoder().decode(value.bytes.subarray(0, 1024)).includes("%PDF-")
   );
 }

@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, watch, type FSWatcher } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { join } from "node:path";
 import type { Plugin } from "vite";
+import type { SharedPdf } from "../src/studio/pdf";
 import type { PublishedScriptEntry } from "../src/studio/plans/publishedScripts";
 import {
   encodePublishedScriptIndex,
@@ -32,7 +33,7 @@ import { lessonScriptsDir } from "../scripts/lessonScriptsDir";
  */
 
 /** What one script's bytes gave: its entry and its slug, or why it has none. */
-type Parsed = { entry: PublishedScriptEntry; slug: string; asset?: string } | { problem: string };
+type Parsed = { entry: PublishedScriptEntry; slug: string; pdf?: SharedPdf } | { problem: string };
 
 interface Snapshot {
   indexText: string;
@@ -107,10 +108,7 @@ export function createLessonScriptsMiddleware(
           ({ entry, script }): Parsed => ({
             entry,
             slug: script.lesson.slug,
-            asset:
-              script.lesson.pdf && "asset" in script.lesson.pdf
-                ? script.lesson.pdf.asset
-                : undefined,
+            pdf: script.lesson.pdf && "asset" in script.lesson.pdf ? script.lesson.pdf : undefined,
           }),
           (error: unknown): Parsed => ({ problem: oneLine(error) }),
         );
@@ -125,9 +123,9 @@ export function createLessonScriptsMiddleware(
         }
         continue;
       }
-      if (parsed.asset && parsed.entry.pdf) {
+      if (parsed.pdf) {
         try {
-          await pdfs(parsed.asset, parsed.entry.pdf);
+          await pdfs(parsed.pdf);
         } catch (error) {
           const issue = oneLine(error);
           if (!warned.has(issue)) warn("lesson scripts: " + issue);

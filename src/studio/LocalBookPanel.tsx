@@ -11,7 +11,11 @@ const PdfViewer = lazy(() => import("../components/pdf/PdfViewer"));
 async function readingOf(source: StudioLessonSource) {
   const { script } = await source.load();
   const pin = script.lesson.pdf;
-  if (!pin || !("local" in pin) || pin.sha256 !== source.localPdf)
+  if (
+    !pin ||
+    !("sha256" in pin) ||
+    pin.sha256 !== ("local" in pin ? source.localPdf : source.sharedPdf)
+  )
     throw new Error("The lesson's source changed. Reload Studio.");
   const document = await prepareScriptPdf(script);
   if (!document) throw new Error("Missing lesson PDF.");
@@ -30,7 +34,7 @@ async function readingOf(source: StudioLessonSource) {
       return [
         {
           view: { document, isOpen: true, page, x, y, zoom },
-          heading: scene.chapter ?? `PDF · ${pin.pages[0] + page - 1}`,
+          heading: scene.chapter ?? `PDF · ${(pin.pages?.[0] ?? 1) + page - 1}`,
           text: narration.tokens.slice(start, end).join(" "),
         },
       ];
@@ -156,16 +160,18 @@ export default function LocalBookPanel({
             >
               Read with lesson →
             </button>
-            <button
-              type="button"
-              disabled={pending || disabled}
-              onClick={() => {
-                forgetBook();
-                setError("");
-              }}
-            >
-              Remove PDF
-            </button>
+            {source.localPdf && (
+              <button
+                type="button"
+                disabled={pending || disabled}
+                onClick={() => {
+                  forgetBook();
+                  setError("");
+                }}
+              >
+                Remove PDF
+              </button>
+            )}
           </>
         ) : (
           <label>
@@ -186,9 +192,11 @@ export default function LocalBookPanel({
         )}
         {pending && <span role="status">Opening PDF…</span>}
       </div>
-      <p className="mt-1 text-slate-400">
-        Choose once per tab. The book stays local. Recordings and drafts include the pages used.
-      </p>
+      {source.localPdf && (
+        <p className="mt-1 text-slate-400">
+          Choose once per tab. The book stays local. Recordings and drafts include the pages used.
+        </p>
+      )}
       {error && (
         <p role="alert" className="text-amber-300">
           {error}

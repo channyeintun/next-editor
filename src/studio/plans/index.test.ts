@@ -119,6 +119,19 @@ describe("studio lesson sources", () => {
     expect(loaded.script.lesson.title).toBe(script.lesson.title);
   });
 
+  it("offers a shared PDF for guided reading without asking for a local file", () => {
+    const { script } = lessonScriptOf(DEFAULT_ENGLISH_STUDIO_PLAN_SLUG);
+    const index = indexOf({ published: ID_A });
+    index.lessons.published.pdf = ID_B;
+    const pdf = { asset: "book.pdf", sha256: ID_B, pages: [2, 4] };
+    const mine = YAML.stringify({ ...script, lesson: { ...script.lesson, slug: "mine", pdf } });
+    const sources = studioLessonSourcesOf(index, { mine }, textsOf({}), noRefetch);
+    for (const source of [sources.published, sources.mine]) {
+      expect(source.sharedPdf).toBe(ID_B);
+      expect(source.localPdf).toBeUndefined();
+    }
+  });
+
   it("says a published script this studio cannot parse needs another studio", async () => {
     const source = studioLessonSourcesOf(
       indexOf({ lesson: ID_A }),

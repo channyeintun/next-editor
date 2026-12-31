@@ -214,7 +214,7 @@ async function headIndex(
         continue;
       }
       const pdf = script.lesson.pdf;
-      if (pdf && "asset" in pdf) await pdfs(pdf.asset, pdf.sha256);
+      if (pdf && "asset" in pdf) await pdfs(pdf);
       lessons[slugFromName!] = entry;
       bytesOf.set(entry.id, bytes);
     } catch (error) {

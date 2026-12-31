@@ -43,6 +43,8 @@ export interface StudioLessonSource {
   /** The runtime mode a render defaults to, or null when it is not known without loading the script. */
   runtimeMode: StudioRuntimeMode | null;
   imported: boolean;
+  /** Digest for guided reading from the shared script store or the instructor's file. */
+  sharedPdf?: string;
   localPdf?: string;
   /** The published script's id; null for an imported script. */
   id: string | null;
@@ -106,6 +108,9 @@ function importedSourceOf(slug: string, yamlText: string): StudioLessonSource {
       locale: script.lesson.locale,
       runtimeMode: defaultRuntimeModeOf(script.runtime),
       imported: true,
+      ...(script.lesson.pdf && "asset" in script.lesson.pdf
+        ? { sharedPdf: script.lesson.pdf.sha256 }
+        : {}),
       ...(script.lesson.pdf && "local" in script.lesson.pdf
         ? { localPdf: script.lesson.pdf.sha256 }
         : {}),
@@ -139,6 +144,7 @@ function publishedSourceOf(
     locale: entry.locale,
     runtimeMode: entry.runtimeMode,
     imported: false,
+    ...(entry.pdf ? { sharedPdf: entry.pdf } : {}),
     ...(entry.localPdf ? { localPdf: entry.localPdf } : {}),
     id: entry.id,
     problem: null,

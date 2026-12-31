@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { expect, it } from "vite-plus/test";
@@ -6,13 +7,16 @@ import { parseLessonScriptYaml } from "./script/parseYaml";
 interface LessonReading {
   n: number;
   slug: string;
-  pin: { local: string; sha256: string; pages: [number, number] };
+  pin: { asset: string; sha256: string; pages: [number, number] };
   reading: { p: number; folio?: string; anchor: string; text: string; zoom: number; y: number }[];
 }
 
-// The original is selected at runtime and intentionally absent from CI.
-// Check the offline edition and every Studio page cue against each other.
+// The offline reader verifies the instructor's copy against Studio's shared edition.
 it("teaches the same original DDIA passages in Studio and offline", () => {
+  const asset = "Designing-data-intensive-applications.pdf";
+  const book = readFileSync(resolve(__dirname, "scripts", asset));
+  const digest = createHash("sha256").update(book).digest("hex");
+  expect(digest).toBe("3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394");
   const html = readFileSync(resolve(__dirname, "../../docs/ddia-review.html"), "utf8");
   const data = html.match(/<script type="application\/json" id="data">([\s\S]*?)<\/script>/);
   if (!data) throw new Error("Missing offline DDIA readings");
@@ -38,10 +42,8 @@ it("teaches the same original DDIA passages in Studio and offline", () => {
     expect(script.lesson.slug).toBe(slug);
     expect(script.lesson.locale).toBe("my-MM");
     expect(script.lesson.pdf).toEqual(part.pin);
-    expect(part.pin.local).toBe("Designing-data-intensive-applications.pdf");
-    expect(part.pin.sha256).toBe(
-      "3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394",
-    );
+    expect(part.pin.asset).toBe(asset);
+    expect(part.pin.sha256).toBe(digest);
     const [first, last] = part.pin.pages;
     const stops = script.scenes.flatMap((scene) =>
       scene.actions.flatMap((action) => {

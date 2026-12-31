@@ -1470,11 +1470,11 @@ export default function StudioController() {
             />
           </div>
 
-          {source?.localPdf && (
+          {(source?.localPdf || source?.sharedPdf) && (
             <LocalBookPanel
               key={planSlug}
               source={source}
-              ready={source.localPdf === localBookDigest}
+              ready={!source.localPdf || source.localPdf === localBookDigest}
               disabled={busy}
             />
           )}

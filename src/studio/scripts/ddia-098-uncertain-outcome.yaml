@@ -109,7 +109,7 @@ lesson:
       align: center
       strokeColor: "#202a35"
   pdf:
-    local: Designing-data-intensive-applications.pdf
+    asset: Designing-data-intensive-applications.pdf
     sha256: 3480da3ae9a353067c574924e296bee55b63adfb4af43cbb852a98fdd91e0394
     pages:
       - 380

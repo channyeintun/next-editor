@@ -28,6 +28,11 @@ export const studioPdfSchema = z.union([sharedPdfSchema, localPdfSchema, inlineP
 export type StudioPdf = z.infer<typeof studioPdfSchema>;
 export type SharedPdf = z.infer<typeof sharedPdfSchema>;
 
+/** A larger source is safe only when Studio extracts a range before recording. */
+export function sharedPdfByteLimit(pin: SharedPdf) {
+  return pin.pages ? 32 * 1024 * 1024 : PDF_BYTE_LIMIT;
+}
+
 export const pdfActionFields = {
   "pdf.show": {
     page: pageNumber,

@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { PDF_BYTE_LIMIT } from "../src/core/src/pdf";
 import {
   parsePublishedScriptIndex,
   PUBLISHED_SCRIPT_CONTENT_TYPE,
@@ -215,6 +216,32 @@ describe("the dev server's lesson scripts", () => {
     expect(answer.status).toBe(200);
     expect(answer.body.byteLength).toBe(0);
   });
+});
+
+it("only indexes lessons that take excerpts from a shared book above the recording limit", async () => {
+  const bytes = Buffer.alloc(PDF_BYTE_LIMIT + 1);
+  bytes.write("%PDF-1.7\nbook");
+  writeFileSync(join(dir, "book.pdf"), bytes);
+  const digest = sha256(bytes);
+  // The range is indexed first. Reusing its digest must still check the whole-book limit.
+  for (const [slug, range] of [
+    ["go-cube", ", pages: [1, 3]"],
+    ["go-swap", ""],
+  ]) {
+    writeFileSync(
+      join(dir, slug + ".yaml"),
+      readFileSync(join(FIXTURES, slug + ".yaml"), "utf8").replace(
+        "\nlesson:\n",
+        `\nlesson:\n  pdf: {asset: book.pdf, sha256: ${digest}${range}}\n`,
+      ),
+    );
+  }
+  const middleware = createLessonScriptsMiddleware(dir, (warning) => warnings.push(warning));
+  const index = await ask(middleware, "/api/studio/scripts/index");
+  const { lessons } = parsePublishedScriptIndex(JSON.parse(index.body.toString()));
+  expect(lessons["go-cube"].pdf).toBe(digest);
+  expect(lessons["go-swap"]).toBeUndefined();
+  expect(warnings).toEqual([expect.stringContaining("oversized PDF")]);
 });
 
 it("serves a referenced worksheet by digest and leaves out lessons with stale pins", async () => {

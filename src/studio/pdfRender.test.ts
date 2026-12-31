@@ -67,8 +67,7 @@ it("enforces the recording size limit on the extracted pages", async () => {
   await expect(preparePdf(plan)).rejects.toThrow(/Cannot extract pages/);
   expect(destroy).toHaveBeenCalledOnce();
 });
-async function sharedPlan() {
-  const source = "%PDF-1.7\nbook";
+async function sharedPlan(source: string | Uint8Array<ArrayBuffer>) {
   const pin: SharedPdf = { asset: "book.pdf", sha256: await sha256Hex(source), pages: [13, 15] };
   vi.stubGlobal(
     "fetch",
@@ -76,8 +75,8 @@ async function sharedPlan() {
   );
   return { lesson: { slug: "example" }, pdf: pin, actions: [{ type: "pdf.show", page: 3 }] };
 }
-it("extracts local worksheet pages from the verified book, then releases the source", async () => {
-  const plan = await sharedPlan();
+it("extracts each worksheet from the same verified book and releases each PDF.js task", async () => {
+  const plan = await sharedPlan("%PDF-1.7\nworksheets");
   const excerpt = await preparePdf(plan);
   expect(fetch).toHaveBeenCalledWith("/api/studio/scripts/objects/" + plan.pdf.sha256 + ".pdf", {
     redirect: "error",
@@ -85,10 +84,35 @@ it("extracts local worksheet pages from the verified book, then releases the sou
   expect(extractPages).toHaveBeenCalledWith([{ document: null, includePages: [[12, 14]] }]);
   expect(excerpt?.excerpt).toEqual({ sha256: plan.pdf.sha256, pages: [13, 15] });
   expect(new TextDecoder().decode(excerpt?.bytes)).toBe("%PDF-1.7\nselected");
-  expect(destroy).toHaveBeenCalledOnce();
+  await preparePdf({ ...plan, pdf: { ...plan.pdf, pages: [1, 3] } });
+  expect(extractPages).toHaveBeenLastCalledWith([{ document: null, includePages: [[0, 2]] }]);
+  expect(fetch).toHaveBeenCalledOnce();
+  expect(destroy).toHaveBeenCalledTimes(2);
+});
+it("allows a large shared book only as the source of a recording-sized excerpt", async () => {
+  const bytes = new Uint8Array(PDF_BYTE_LIMIT + 1);
+  bytes.set(new TextEncoder().encode("%PDF-1.7\nbook"));
+  const plan = await sharedPlan(bytes);
+  const headers = { "content-length": String(bytes.length) };
+  vi.mocked(fetch).mockResolvedValueOnce(new Response(bytes, { headers }));
+  expect((await preparePdf(plan))?.excerpt?.pages).toEqual([13, 15]);
+  const whole = { ...plan, pdf: { ...plan.pdf, pages: undefined } };
+  await expect(preparePdf(whole)).rejects.toThrow(/Invalid PDF/);
+  vi.mocked(fetch).mockResolvedValueOnce(new Response(null, { headers }));
+  await expect(preparePdf(whole)).rejects.toThrow(/exceeds 16 MiB/);
+  expect(extractPages).toHaveBeenCalledOnce();
+});
+it("rejects a shared source over 32 MiB even when extracting a range", async () => {
+  const plan = await sharedPlan("%PDF-1.7\noversized");
+  const response = new Response(null, {
+    headers: { "content-length": String(32 * 1024 * 1024 + 1) },
+  });
+  vi.mocked(fetch).mockResolvedValueOnce(response);
+  await expect(preparePdf(plan)).rejects.toThrow(/exceeds 32 MiB/);
+  expect(extractPages).not.toHaveBeenCalled();
 });
 it("rejects a changed book, a missing source page or an out-of-range local page", async () => {
-  const plan = await sharedPlan();
+  const plan = await sharedPlan("%PDF-1.7\nchanged");
   await expect(
     preparePdf({ ...plan, pdf: { ...plan.pdf, sha256: "a".repeat(64) } }),
   ).rejects.toThrow(/digest mismatch/);
