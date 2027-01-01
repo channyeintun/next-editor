@@ -1,11 +1,11 @@
 schemaVersion: 1
 lesson:
   slug: algo-00m-recurrence-unrolling
-  title: "Module 0 · Lesson 00m: Recurrence ဖြည်တွက်နည်း — ကိုယ့်ကိုယ်ကိုယ် ပြန်ခေါ်တဲ့ ညီမျှခြင်းများ"
+  title: "Module 0 · Lesson 00m: Recurrences — စာရွက် ရှစ်ရွက်ကို ခွဲပေးလိုက်တာနဲ့ အလုပ် တစ်ဝက်ပဲ ကျန်တော့လား"
   locale: my-MM
   workspace:
     lessonType: javascript
-    name: Module 0 (00m) — Recurrence Unroller Lab
+    name: 00m · Recurrences
     entryFilePath: algorithm.js
     files:
       package.json: |
@@ -32,14 +32,25 @@ lesson:
           </head>
           <body>
             <main class="lab">
+              <details id="try-it">
+                <summary data-testid="try-case"><span>00M &nbsp; / &nbsp; Try it</span><span>Back to lab</span></summary>
+                <h2 lang="my">စာရွက် ၈ ရွက်ကို တစ်ဝက်စီ ခွဲမယ်။ နှစ်ဖက်စလုံး စစ်တဲ့နည်းနဲ့ တစ်ဖက်ပဲ စစ်တဲ့နည်းမှာ အလုပ် ဘယ်လောက် ကုန်လဲ။</h2>
+                <p>try.js</p>
+                <pre data-testid="try-input"></pre>
+                <button type="button" data-testid="try-check">Check prediction</button>
+                <div hidden>
+                  <p>Both sides / one side</p>
+                  <output data-testid="try-result" aria-live="polite"></output>
+                  <p lang="my">try.js မှာ 8 ကို 16 ပြောင်းပါ။ အရင် အထပ်တွေ ပိုကျယ်လာသလား။ အထပ်တစ်ထပ်ပဲ တိုးသလား။</p>
+                </div>
+              </details>
               <header class="head">
-                <div class="eyebrow">MODULE 0 · LESSON 00m</div>
                 <h1 data-testid="lab-title">Recurrence Unroller Lab</h1>
               </header>
 
               <section class="card">
                 <div class="row-top">
-                  <span class="label">UNROLL T(8) = 2T(n/2) + n</span>
+                  <span class="label">UNROLL T(n) = 2T(n/2) + n</span>
                   <span class="badge" data-testid="floor-badge">Floor 0 · work 8</span>
                 </div>
                 <div class="floors" data-testid="floors-box">
@@ -53,7 +64,7 @@ lesson:
 
               <section class="card">
                 <div class="row-top">
-                  <span class="label">EXACT RECURRENCE CHECK (n = 8)</span>
+                  <span class="label">RECURRENCE CHECK · n = 1, 2, 4, 8, …</span>
                   <button class="btn gold" data-testid="btn-calc">Compute T(n)</button>
                 </div>
                 <div class="stats">
@@ -66,11 +77,9 @@ lesson:
             <script type="module" src="./main.js"></script>
           </body>
         </html>
-      styles.css: >
+      styles.css: |
         :root { color-scheme: dark; }
-
         * { box-sizing: border-box; }
-
         body {
           margin: 0;
           padding: 16px;
@@ -78,18 +87,14 @@ lesson:
           color: #eef3fa;
           font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
         }
-
         .lab { display: flex; flex-direction: column; gap: 12px; max-width: 520px; margin: 0 auto; }
-
         .eyebrow {
           font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
           font-size: 11px;
           letter-spacing: 0.12em;
           color: #f6c453;
         }
-
         h1 { margin: 2px 0 0; font-size: 18px; }
-
         .card {
           background: #131c2e;
           border: 1px solid rgba(255, 255, 255, 0.1);
@@ -99,15 +104,12 @@ lesson:
           flex-direction: column;
           gap: 10px;
         }
-
         .row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-
         .label {
           font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
           font-size: 11px;
           color: #9fb0c8;
         }
-
         .badge {
           font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
           font-size: 11px;
@@ -118,9 +120,7 @@ lesson:
           color: #5fd3a7;
           border: 1px solid rgba(95, 211, 167, 0.35);
         }
-
         .floors { display: flex; flex-direction: column; gap: 6px; }
-
         .floor {
           background: #0d1422;
           border: 1px solid rgba(110, 181, 255, 0.25);
@@ -130,9 +130,7 @@ lesson:
           font-size: 12px;
           color: #93c5fd;
         }
-
         .controls { display: flex; gap: 8px; }
-
         .btn {
           border-radius: 8px;
           padding: 6px 12px;
@@ -141,14 +139,9 @@ lesson:
           cursor: pointer;
           border: 1px solid transparent;
         }
-
         .btn.gold { background: #f6c453; color: #0b101b; }
-
-        .btn.quiet { flex: 1; background: rgba(110, 181, 255, 0.12); color: #93c5fd; border-color: rgba(110, 181, 255,
-        0.3); }
-
+        .btn.quiet { flex: 1; background: rgba(110, 181, 255, 0.12); color: #93c5fd; border-color: rgba(110, 181, 255, 0.3); }
         .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-
         .stat {
           background: #0d1422;
           border: 1px solid rgba(255, 255, 255, 0.08);
@@ -158,34 +151,76 @@ lesson:
           font-size: 11.5px;
           color: #9fb0c8;
         }
-
         .stat strong { color: #5fd3a7; }
-
         .note { margin: 0; font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+
+        #try-it summary {
+          color: #88e8d1;
+          cursor: pointer;
+          width: fit-content;
+          font: 700 14px/2 system-ui, sans-serif;
+        }
+        #try-it[open] { padding: 6px 4px; text-align: left; color: #e6eff7; }
+        #try-it[open] ~ *, #try-it[open] summary span:first-child,
+        #try-it:not([open]) summary span:last-child { display: none; }
+        #try-it h2, #try-it p {
+          font: 500 16px/1.85 "Noto Sans Myanmar", system-ui, sans-serif;
+          margin: 20px 0 6px;
+          text-transform: none;
+          letter-spacing: normal;
+        }
+        #try-it h2 { font-size: 19px; font-weight: 700; }
+        #try-it pre, #try-it output {
+          display: block;
+          margin: 2px 0 20px;
+          padding: 14px 12px;
+          border-radius: 10px;
+          background: #172b40;
+          color: #ffcf86;
+          font: 600 18px/1.5 Menlo, monospace;
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+        }
+        #try-it output { color: #88e8d1; font-size: 22px; }
+        #try-it button {
+          cursor: pointer;
+          background: #88e8d1;
+          color: #102732;
+          border: none;
+          font: 700 16px/1.3 system-ui, sans-serif;
+          border-radius: 8px;
+          padding: 12px 16px;
+        }
       algorithm.js: |
-        // Lesson 00m: Unrolling self-referencing Recurrence equations
+        // Lesson 00m: Two costs for positive powers of two, including 1
         export const START_N = 8;
 
         // 1) T(n) = 2 * T(n / 2) + n,  T(1) = 1
         export function mergeRec(n) {
           if (n <= 1) return 1;
-          return 0;
+          let cost = 0;
+          return cost;
         }
 
         // 2) T(n) = T(n / 2) + 1,  T(1) = 1
         export function halveRec(n) {
           if (n <= 1) return 1;
-          return 0;
+          let work = 0;
+          return work;
         }
       main.js: |
+        import { size as trialInput, check as evaluateTrial } from "./try.js";
         import { START_N, halveRec, mergeRec } from "./algorithm.js";
 
-        const FLOORS = [
-          "L0: [ 8 ]  →  sum = 8",
-          "L1: [ 4 ] + [ 4 ]  →  sum = 8",
-          "L2: [ 2 ] + [ 2 ] + [ 2 ] + [ 2 ]  →  sum = 8",
-          "L3: 8 × [ 1 ]  →  sum = 8   (Total = 32)",
-        ];
+        const FLOORS = [];
+        for (let size = START_N; size >= 1; size /= 2) {
+          const level = FLOORS.length;
+          const count = 2 ** level;
+          const row = count <= 4
+            ? Array(count).fill("[ " + size + " ]").join(" + ")
+            : count + " × [ " + size + " ]";
+          FLOORS.push(`L${level}: ${row} → sum = ${count * size}`);
+        }
         let shown = 1;
 
         const floorBadge = document.querySelector('[data-testid="floor-badge"]');
@@ -199,10 +234,11 @@ lesson:
           for (let i = 0; i < shown; i += 1) {
             const div = document.createElement("div");
             div.className = "floor";
+            div.setAttribute("data-testid", `level-${i}`);
             div.textContent = FLOORS[i];
             floorsBox.appendChild(div);
           }
-          floorBadge.textContent = `Floors: ${shown} / 4 · sum ${shown * 8}`;
+          floorBadge.textContent = `Floors: ${shown} / ${FLOORS.length} · sum ${shown * START_N}`;
         }
 
         document.querySelector('[data-testid="btn-unroll"]').addEventListener("click", () => {
@@ -230,189 +266,374 @@ lesson:
         });
 
         renderFloors();
+
+        // Remember the open exercise when Vite reloads an edit to try.js.
+        const trial = document.querySelector("#try-it");
+        const outcome = trial.querySelector("output");
+        trial.querySelector("pre").textContent = "size = " + JSON.stringify(trialInput);
+        function revealTrial() {
+          outcome.textContent = String(evaluateTrial());
+          outcome.parentElement.hidden = false;
+          location.hash = "checked";
+        }
+        trial.querySelector("button").addEventListener("click", revealTrial);
+        trial.addEventListener("toggle", () => {
+          if (!trial.open) {
+            outcome.parentElement.hidden = true;
+            location.hash = "";
+          }
+        });
+        if (location.hash === "#checked") {
+          trial.open = true;
+          revealTrial();
+        }
       study-notes.md: |
-        # Lesson 00m Notes — Recurrence Unrolling
+        # 00m · Recurrences
 
-        - **Recurrence:** An equation defining a function $T(n)$ in terms of smaller calls to $T$ itself.
-        - **3 Canonical Patterns:**
-          1. $T(n) = T(n/2) + 1 \implies \Theta(\log_2 n)$ (halving — Binary Search).
-          2. $T(n) = T(n-1) + n \implies \frac{n(n+1)}{2} = \Theta(n^2)$ (staircase — Insertion Sort).
-          3. $T(n) = 2T(n/2) + n \implies \Theta(n \log_2 n)$ (every floor sums to $n$, $\log_2 n$ floors — Merge Sort).
+        စာရွက် ရှစ်ရွက်ကို ခွဲပေးလိုက်တာနဲ့ အလုပ် တစ်ဝက်ပဲ ကျန်တော့လား။
+
+        **ထပ်ခွဲတဲ့ အကြိမ်ရေနဲ့ တကယ် အလုပ်လုပ်ရတဲ့ အထပ်ရေ တစ်ခု ကွာတယ်။**
+
+        ## ကိုယ်တိုင် စမ်းကြည့်ပါ
+
+        စာရွက် ၈ ရွက်ကို တစ်ဝက်စီ ခွဲမယ်။ နှစ်ဖက်စလုံး စစ်တဲ့နည်းနဲ့ တစ်ဖက်ပဲ စစ်တဲ့နည်းမှာ အလုပ် ဘယ်လောက် ကုန်လဲ။
+
+        1. အဖြေ မဖွင့်ခင် ကိုယ်ထင်တာနဲ့ ဘာကြောင့်လဲ ဆိုတာကို ရေးထားပါ။
+        2. Preview ထဲက **Try it** ကို ဖွင့်ပြီး **Check prediction** နဲ့ တိုက်ကြည့်ပါ။
+        3. try.js မှာ 8 ကို 16 ပြောင်းပါ။ အရင် အထပ်တွေ ပိုကျယ်လာသလား။ အထပ်တစ်ထပ်ပဲ တိုးသလား။
+        4. အဖြေ နှစ်ခု ကွာခြားတာကို ရှင်းပြတဲ့ စာကြောင်းကို algorithm.js ထဲမှာ ရှာပါ။
+
+        ## နမူနာကို ပြန်တွက်ကြည့်မယ်
+
+        n = 8 ဆိုရင် 8 → 4 → 2 → 1 ပါ။ တစ်ထပ်ကို 8 ကုန်တာ 4 ထပ်ဆိုတော့ 32 ရတယ်။ တစ်ဖက်ပဲ လိုက်ပြီး တစ်ထပ် တစ်ခု ကုန်ရင်တော့ 4 ပါ။
+
+        ### Define the cost
+
+        - One → T(1) = 1
+        - Two piles → T(n) = 2T(n/2) + n
+        - One pile → H(n) = H(n/2) + 1
+
+        ### For n = a power of two
+
+        - Splits → log₂ n
+        - Levels → log₂ n + 1
+        - Both → n(log₂ n + 1)
+        - One → log₂ n + 1
+
+        ## ပုံထဲက စည်းကမ်း
+
+        T(n) = 2T(n/2) + n  ·  T(n) = n (log₂ n + 1) ။ ဒီမှာ n က 1, 2, 4, 8, … ထဲက ဖြစ်ရမယ်။ T(1) = 1 သတ်မှတ်ထားတယ်။ ကုဒ်က အရွယ်တူ နှစ်ပုံစာ စရိတ်ကို တစ်ခါ တွက်ပြီး နှစ်နဲ့ မြှောက်တာ။ သူ့ကိုယ်တိုင် ခေါ်ရတဲ့ အကြိမ်ရေနဲ့ တွက်ပေးတဲ့ စရိတ် တူစရာ မလိုဘူး။
+
+        ## နောက်တစ်ဆင့်
+
+        အောက်ဆုံးမှာ စရိတ် သုညလို့ သတ်မှတ်ရင် n = 8 အတွက် T(8) ဘယ်လောက် လျော့မလဲ။ တစ်ခုပဲ လိုက်တဲ့ H(8) အတွက်ကော။
+
+        ## ဖတ်စရာ
+
+        - [Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, §4.4 · The recursion-tree method](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/)
+        - [Dasgupta, Papadimitriou & Vazirani — Algorithms, §2.2 · Recurrence relations](https://people.eecs.berkeley.edu/~vazirani/algorithms/chap2.pdf)
+      try.js: |
+        import { mergeRec, halveRec } from "./algorithm.js";
+
+        export const size = 8;
+
+        export function check() {
+          return [mergeRec(size), halveRec(size)].join(" / ");
+        }
   slides:
-    - id: rc-1
+    - id: tasks
       contentType: html
-      name: "Recurrence Tree — Step 1: Boss Delegates to 2 Halves"
-      content: >
-        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
-          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
-            <rect width="1280" height="720" fill="#0b101b"/>
-            <text x="640" y="88" text-anchor="middle" fill="#f3efe6" font-size="38" font-weight="800">T(n) = 2T(n/2) + n  —  အလုပ်ခွဲပေးတဲ့ အထပ်လိုက် ဖြည်ကြည့်မယ်</text>
-
-            <rect x="470" y="160" width="340" height="96" rx="18" fill="#2c2414" stroke="#f6c453" stroke-width="4"/>
-            <text x="640" y="218" text-anchor="middle" fill="#f6c453" font-size="36" font-weight="800" font-family="ui-monospace,monospace">Floor 0:  n = 8</text>
-
-            <line x1="560" y1="256" x2="400" y2="370" stroke="#6eb5ff" stroke-width="4" stroke-dasharray="10 6"/>
-            <line x1="720" y1="256" x2="880" y2="370" stroke="#6eb5ff" stroke-width="4" stroke-dasharray="10 6"/>
-
-            <rect x="270" y="370" width="260" height="86" rx="16" fill="#131c2e" stroke="#6eb5ff" stroke-width="3" stroke-dasharray="8 6"/>
-            <text x="400" y="424" text-anchor="middle" fill="#93c5fd" font-size="30" font-weight="700" font-family="ui-monospace,monospace">T(4) = ?</text>
-
-            <rect x="750" y="370" width="260" height="86" rx="16" fill="#131c2e" stroke="#6eb5ff" stroke-width="3" stroke-dasharray="8 6"/>
-            <text x="880" y="424" text-anchor="middle" fill="#93c5fd" font-size="30" font-weight="700" font-family="ui-monospace,monospace">T(4) = ?</text>
-
-            <text x="640" y="576" text-anchor="middle" fill="#cbd5e1" font-size="28" font-weight="700">အပေါ်ထပ်မှာ အလုပ် 8 ခု လုပ်ပြီး၊ တစ်ဝက်စီ ၂ ဖွဲ့ ခွဲပေးလိုက်တယ်</text>
-          </svg>
-        </div>
-    - id: rc-2
+      name: Which piles still need work?
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Which piles still need work?</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">RECURRENCES</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    00M    +    01</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Which piles still need work?</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Sort</text>
+          <rect x="766.5" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="839" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">8</text>
+          <rect x="923.5" y="321.5" width="145" height="96" rx="14" fill="#6ee3c8" stroke="#6ee3c8" stroke-width="2"/><text x="996" y="388.31" fill="#0c1521" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">4</text>
+          <rect x="1080.5" y="321.5" width="145" height="96" rx="14" fill="#6ee3c8" stroke="#6ee3c8" stroke-width="2"/><text x="1153" y="388.31" fill="#0c1521" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">4</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Find</text>
+          <rect x="766.5" y="493.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="839" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">8</text>
+          <rect x="923.5" y="493.5" width="145" height="96" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/><text x="996" y="560.31" fill="#0c1521" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">4</text>
+          <rect x="1080.5" y="493.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1153" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">·</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Stop</text>
+          <text x="996" y="731.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">One sheet</text>
+        </svg>
+    - id: tree
       contentType: html
-      name: "Recurrence Tree — Step 2: Every Floor Sums to n"
-      content: >
-        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
-          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
-            <rect width="1280" height="720" fill="#0b101b"/>
-            <text x="640" y="84" text-anchor="middle" fill="#6eb5ff" font-size="38" font-weight="800">တစ်ထပ်ချင်း ဖြည်ချလိုက် — အထပ်တိုင်း စုစုပေါင်း n = 8 ပဲ!</text>
-
-            <g font-family="ui-monospace,monospace" text-anchor="middle">
-              <!-- L0 -->
-              <rect x="440" y="138" width="220" height="72" rx="14" fill="#2c2414" stroke="#f6c453" stroke-width="3"/>
-              <text x="550" y="184" fill="#f6c453" font-size="32" font-weight="800">8</text>
-              <text x="990" y="184" fill="#5fd3a7" font-size="30" font-weight="800">→  8</text>
-
-              <!-- L1 -->
-              <line x1="500" y1="210" x2="360" y2="274" stroke="#64748b" stroke-width="3"/>
-              <line x1="600" y1="210" x2="740" y2="274" stroke="#64748b" stroke-width="3"/>
-              <rect x="260" y="274" width="200" height="72" rx="14" fill="#132238" stroke="#6eb5ff" stroke-width="3"/>
-              <text x="360" y="320" fill="#6eb5ff" font-size="32" font-weight="800">4</text>
-              <rect x="640" y="274" width="200" height="72" rx="14" fill="#132238" stroke="#6eb5ff" stroke-width="3"/>
-              <text x="740" y="320" fill="#6eb5ff" font-size="32" font-weight="800">4</text>
-              <text x="990" y="320" fill="#5fd3a7" font-size="30" font-weight="800">→  4+4 = 8</text>
-
-              <!-- L2 -->
-              <line x1="330" y1="346" x2="230" y2="412" stroke="#64748b" stroke-width="2.5"/>
-              <line x1="390" y1="346" x2="450" y2="412" stroke="#64748b" stroke-width="2.5"/>
-              <line x1="710" y1="346" x2="650" y2="412" stroke="#64748b" stroke-width="2.5"/>
-              <line x1="770" y1="346" x2="870" y2="412" stroke="#64748b" stroke-width="2.5"/>
-
-              <rect x="160" y="412" width="140" height="68" rx="12" fill="#132520" stroke="#5fd3a7" stroke-width="3"/>
-              <text x="230" y="456" fill="#5fd3a7" font-size="30" font-weight="800">2</text>
-              <rect x="380" y="412" width="140" height="68" rx="12" fill="#132520" stroke="#5fd3a7" stroke-width="3"/>
-              <text x="450" y="456" fill="#5fd3a7" font-size="30" font-weight="800">2</text>
-              <rect x="580" y="412" width="140" height="68" rx="12" fill="#132520" stroke="#5fd3a7" stroke-width="3"/>
-              <text x="650" y="456" fill="#5fd3a7" font-size="30" font-weight="800">2</text>
-              <rect x="800" y="412" width="140" height="68" rx="12" fill="#132520" stroke="#5fd3a7" stroke-width="3"/>
-              <text x="870" y="456" fill="#5fd3a7" font-size="30" font-weight="800">2</text>
-              <text x="1040" y="456" fill="#5fd3a7" font-size="28" font-weight="800">→  2+2+2+2 = 8</text>
-            </g>
-
-            <text x="640" y="596" text-anchor="middle" fill="#f6c453" font-size="30" font-weight="800">အဖွဲ့ ၂ ဆ များလာပေမဲ့ အလုပ် ၂ ဆ သေးသွားလို့ အထပ်တိုင်း n ပဲ!</text>
-          </svg>
-        </div>
-    - id: rc-3
+      name: The cost at each level
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>The cost at each level</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">RECURRENCES</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    00M    +    02</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">The cost at each level</text>
+          <path d="M587.5 329 L341.25 457.66666666666663" stroke="#668097" stroke-width="5"/>
+          <path d="M587.5 329 L833.75 457.66666666666663" stroke="#668097" stroke-width="5"/>
+          <path d="M341.25 457.66666666666663 L218.125 586.3333333333333" stroke="#668097" stroke-width="5"/>
+          <path d="M341.25 457.66666666666663 L464.375 586.3333333333333" stroke="#668097" stroke-width="5"/>
+          <path d="M833.75 457.66666666666663 L710.625 586.3333333333333" stroke="#668097" stroke-width="5"/>
+          <path d="M833.75 457.66666666666663 L956.875 586.3333333333333" stroke="#668097" stroke-width="5"/>
+          <path d="M218.125 586.3333333333333 L156.5625 715" stroke="#668097" stroke-width="5"/>
+          <path d="M218.125 586.3333333333333 L279.6875 715" stroke="#668097" stroke-width="5"/>
+          <path d="M464.375 586.3333333333333 L402.8125 715" stroke="#668097" stroke-width="5"/>
+          <path d="M464.375 586.3333333333333 L525.9375 715" stroke="#668097" stroke-width="5"/>
+          <path d="M710.625 586.3333333333333 L649.0625 715" stroke="#668097" stroke-width="5"/>
+          <path d="M710.625 586.3333333333333 L772.1875 715" stroke="#668097" stroke-width="5"/>
+          <path d="M956.875 586.3333333333333 L895.3125 715" stroke="#668097" stroke-width="5"/>
+          <path d="M956.875 586.3333333333333 L1018.4375 715" stroke="#668097" stroke-width="5"/>
+          <rect x="531.5" y="286" width="112" height="86" rx="15" fill="#152738" stroke="#6ee3c8" stroke-width="2"/>
+          <text x="587.5" y="344.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">8</text>
+          <text x="1290" y="343.52" fill="#ffcb72" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">1 × 8 = 8</text>
+          <rect x="285.25" y="414.66666666666663" width="112" height="86" rx="15" fill="#152738" stroke="#6ee3c8" stroke-width="2"/>
+          <text x="341.25" y="473.3066666666666" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">4</text>
+          <rect x="777.75" y="414.66666666666663" width="112" height="86" rx="15" fill="#152738" stroke="#6ee3c8" stroke-width="2"/>
+          <text x="833.75" y="473.3066666666666" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">4</text>
+          <text x="1290" y="472.1866666666666" fill="#6ee3c8" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">2 × 4 = 8</text>
+          <rect x="162.125" y="543.3333333333333" width="112" height="86" rx="15" fill="#152738" stroke="#6ee3c8" stroke-width="2"/>
+          <text x="218.125" y="601.9733333333332" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">2</text>
+          <rect x="408.375" y="543.3333333333333" width="112" height="86" rx="15" fill="#152738" stroke="#6ee3c8" stroke-width="2"/>
+          <text x="464.375" y="601.9733333333332" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">2</text>
+          <rect x="654.625" y="543.3333333333333" width="112" height="86" rx="15" fill="#152738" stroke="#6ee3c8" stroke-width="2"/>
+          <text x="710.625" y="601.9733333333332" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">2</text>
+          <rect x="900.875" y="543.3333333333333" width="112" height="86" rx="15" fill="#152738" stroke="#6ee3c8" stroke-width="2"/>
+          <text x="956.875" y="601.9733333333332" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">2</text>
+          <text x="1290" y="600.8533333333332" fill="#6ee3c8" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">4 × 2 = 8</text>
+          <rect x="107.5" y="672" width="98.125" height="86" rx="15" fill="#152738" stroke="#6ee3c8" stroke-width="2"/>
+          <text x="156.5625" y="730.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">1</text>
+          <rect x="230.625" y="672" width="98.125" height="86" rx="15" fill="#152738" stroke="#6ee3c8" stroke-width="2"/>
+          <text x="279.6875" y="730.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">1</text>
+          <rect x="353.75" y="672" width="98.125" height="86" rx="15" fill="#152738" stroke="#6ee3c8" stroke-width="2"/>
+          <text x="402.8125" y="730.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">1</text>
+          <rect x="476.875" y="672" width="98.125" height="86" rx="15" fill="#152738" stroke="#6ee3c8" stroke-width="2"/>
+          <text x="525.9375" y="730.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">1</text>
+          <rect x="600" y="672" width="98.125" height="86" rx="15" fill="#152738" stroke="#6ee3c8" stroke-width="2"/>
+          <text x="649.0625" y="730.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">1</text>
+          <rect x="723.125" y="672" width="98.125" height="86" rx="15" fill="#152738" stroke="#6ee3c8" stroke-width="2"/>
+          <text x="772.1875" y="730.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">1</text>
+          <rect x="846.25" y="672" width="98.125" height="86" rx="15" fill="#152738" stroke="#6ee3c8" stroke-width="2"/>
+          <text x="895.3125" y="730.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">1</text>
+          <rect x="969.375" y="672" width="98.125" height="86" rx="15" fill="#152738" stroke="#6ee3c8" stroke-width="2"/>
+          <text x="1018.4375" y="730.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">1</text>
+          <text x="1290" y="729.52" fill="#6ee3c8" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">8 × 1 = 8</text>
+        </svg>
+    - id: path
       contentType: html
-      name: "Recurrence Tree — Step 3: n Per Floor × log2(n) Floors = n log2(n)"
-      content: >
-        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
-          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
-            <rect width="1280" height="720" fill="#0b101b"/>
-            <text x="640" y="90" text-anchor="middle" fill="#5fd3a7" font-size="38" font-weight="800">တစ်ထပ် n × အထပ်ပေါင်း log₂(n)  ⇒  n log₂(n)!</text>
-
-            <g font-family="ui-monospace,monospace" text-anchor="middle">
-              <rect x="190" y="168" width="420" height="170" rx="20" fill="#2c2414" stroke="#f6c453" stroke-width="3"/>
-              <text x="400" y="232" fill="#f6c453" font-size="30" font-weight="800">တစ်ထပ်ချင်း အလုပ်</text>
-              <text x="400" y="298" fill="#fde68a" font-size="44" font-weight="800">n</text>
-
-              <text x="640" y="274" fill="#eef3fa" font-size="54" font-weight="800">×</text>
-
-              <rect x="670" y="168" width="420" height="170" rx="20" fill="#132238" stroke="#6eb5ff" stroke-width="3"/>
-              <text x="880" y="232" fill="#6eb5ff" font-size="30" font-weight="800">ထက်ဝက်ခွဲ အထပ်ပေါင်း</text>
-              <text x="880" y="298" fill="#bfdbfe" font-size="44" font-weight="800">log₂(n) + 1</text>
-
-              <rect x="230" y="408" width="820" height="156" rx="22" fill="#132520" stroke="#5fd3a7" stroke-width="4"/>
-              <text x="640" y="476" fill="#5fd3a7" font-size="42" font-weight="800">T(n) = n (log₂ n + 1)</text>
-              <text x="640" y="532" fill="#cbd5e1" font-size="26">n = 8 ဆိုရင်  8 × (3 + 1)  =  32  ကွက်တိ!</text>
-            </g>
-          </svg>
-        </div>
+      name: Follow one side only
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Follow one side only</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">RECURRENCES</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    00M    +    03</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Follow one side only</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Work left</text>
+          <rect x="688" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="760.5" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">8</text>
+          <rect x="845" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="917.5" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">4</text>
+          <rect x="1002" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1074.5" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">2</text>
+          <rect x="1159" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1231.5" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">1</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Local cost</text>
+          <rect x="688" y="493.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="760.5" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">1</text>
+          <rect x="845" y="493.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="917.5" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">1</text>
+          <rect x="1002" y="493.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1074.5" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">1</text>
+          <rect x="1159" y="493.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1231.5" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">1</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Total</text>
+          <text x="996" y="731.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">1 + 1 + 1 + 1 = 4</text>
+        </svg>
   whiteboardAssets:
-    - id: r-title
+    - id: rec-title
       kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: Define the cost
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: rec-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: T(1) = 1
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: rec-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: One
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: rec-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: rec-step2
+      kind: text
+      x: 490
+      y: 350
+      width: 580
+      height: 50
+      text: T(n) = 2T(n/2) + n
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: rec-step2-1
+      kind: text
+      x: 285
+      y: 350
+      width: 204
+      height: 49
+      text: Two piles
+      fontSize: 35
+      strokeColor: "#1971c2"
+    - id: rec-step3
+      kind: text
+      x: 490
+      y: 455
+      width: 580
+      height: 50
+      text: H(n) = H(n/2) + 1
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: rec-step3-1
+      kind: text
+      x: 285
+      y: 455
+      width: 204
+      height: 50
+      text: One pile
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: rec-step3-2
+      kind: rectangle
       x: 265
-      y: 156
-      width: 820
-      height: 48
-      text: Recurrence — တစ်ဆင့်ချင်း ဖြည်တွက်နည်း
+      y: 443
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
+    - id: count-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: For n = a power of two
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: count-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: log₂ n
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: count-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: Splits
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: count-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: count-step2
+      kind: text
+      x: 490
+      y: 335
+      width: 580
+      height: 50
+      text: log₂ n + 1
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: count-step2-1
+      kind: text
+      x: 285
+      y: 335
+      width: 204
+      height: 50
+      text: Levels
       fontSize: 36
       strokeColor: "#1971c2"
-    - id: r-b1
+    - id: count-step3
+      kind: text
+      x: 490
+      y: 425
+      width: 580
+      height: 50
+      text: n(log₂ n + 1)
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: count-step3-1
+      kind: text
+      x: 285
+      y: 425
+      width: 204
+      height: 50
+      text: Both
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: count-step4
+      kind: text
+      x: 490
+      y: 515
+      width: 580
+      height: 50
+      text: log₂ n + 1
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: count-step4-1
+      kind: text
+      x: 285
+      y: 515
+      width: 204
+      height: 50
+      text: One
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: count-step4-2
       kind: rectangle
       x: 265
-      y: 228
-      width: 820
-      height: 170
-      rounded: true
-      strokeColor: "#1971c2"
-    - id: r-t1a
-      kind: text
-      x: 290
-      y: 244
-      width: 770
-      height: 38
-      text: 1) T(n) = T(n/2) + 1   (ထက်ဝက်ခွဲ)
-      fontSize: 28
-      strokeColor: "#1971c2"
-    - id: r-t1b
-      kind: text
-      x: 290
-      y: 292
-      width: 770
-      height: 38
-      text: T(8) → T(4)+1 → T(2)+2 → T(1)+3
-      fontSize: 28
-      strokeColor: "#1e1e1e"
-    - id: r-t1c
-      kind: text
-      x: 290
-      y: 340
-      width: 770
-      height: 38
-      text: ⇒  log₂(n) + 1  အဆင့်
-      fontSize: 28
-      strokeColor: "#2f9e44"
-    - id: r-b2
-      kind: rectangle
-      x: 265
-      y: 422
-      width: 820
-      height: 174
-      rounded: true
-      strokeColor: "#f08c00"
-    - id: r-t2a
-      kind: text
-      x: 290
-      y: 438
-      width: 770
-      height: 38
-      text: 2) T(n) = T(n − 1) + n   (၁ လျှော့)
-      fontSize: 28
-      strokeColor: "#f08c00"
-    - id: r-t2b
-      kind: text
-      x: 290
-      y: 486
-      width: 770
-      height: 38
-      text: n + (n−1) + ... + 1  (လှေကား ပေါင်းလဒ်!)
-      fontSize: 28
-      strokeColor: "#1e1e1e"
-    - id: r-t2c
-      kind: text
-      x: 290
-      y: 534
-      width: 770
-      height: 38
-      text: ⇒  n(n + 1) / 2   ≈   n²
-      fontSize: 28
-      strokeColor: "#e03131"
+      y: 503
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
 build:
   voiceProfile: pocket-alba-v1
   seed: 9639
@@ -425,149 +646,207 @@ runtime:
   expectedPort: 5173
   environment: {}
 scenes:
-  - id: what-is-recurrence
-    chapter: Recurrence ဆိုတာ ဘာလဲ — တစ်ဆင့်ချင်း ဖြည်တွက်ကြည့်ခြင်း
-    narration:
-      "[[mark:r-open]] ဒီနေ့ သင်မယ့် အင်္ဂလိပ်စကားလုံး Recurrence ဆိုတာ ဘာလဲ အရင် ရှင်းပြမယ်။ Recur ဆိုတာ ထပ်ဖြစ်တာ
-      — function တစ်ခုရဲ့ ကုန်ကျချိန် T of n ကို ပိုငယ်တဲ့ T တန်ဖိုးနဲ့ ပြန်ဖော်ပြထားတဲ့ ညီမျှခြင်းကို Recurrence လို့
-      ခေါ်ပါတယ်။ ဆယ်တန်းမှာ AP နဲ့ GP ပဲ သင်ခဲ့ရလို့ ဒါက အသစ် ဖြစ်နေမှာပါ။ [[mark:r-h1]] ဖြေရှင်းနည်းက လွယ်လွယ်လေး —
-      လိပ်ထားတာကို တစ်ဆင့်ချင်း ဖြည်ကြည့်မယ်၊ အင်္ဂလိပ်လို Unrolling လို့ ခေါ်ပါတယ်။ ပထမ ဥပမာ — T of n ညီမျှ T of n over
-      2 အပေါင်း ၁။ [[mark:r-h2]] n ညီမျှ ၈ ကနေ စဖြည်ကြည့်ပါ — T 8 ကနေ T 4 အပေါင်း ၁၊ အဲဒီကနေ T 2 အပေါင်း ၂၊ အဲဒီကနေ T 1
-      အပေါင်း ၃။ [[mark:r-h3]] ၈ ကို ၁ ရောက်အောင် ၃ ခါ ထက်ဝက်ခွဲရလို့ log base 2 of n အပေါင်း ၁ အဆင့်ပဲ ကုန်ပါတယ်။
-      [[mark:r-lin]] ဒုတိယ ဥပမာ — T of n ညီမျှ T of n minus 1 အပေါင်း n ဆိုရင်ရော။ [[mark:r-lin2]] ဖြည်ချလိုက်တော့ n
-      အပေါင်း n minus 1 အပေါင်း ၁ အထိ ဖြစ်သွားတယ် — ဟိုးတုန်းက သင်ခဲ့တဲ့ လှေကား ပေါင်းလဒ်ကြီးပါပဲ။ [[mark:r-lin3]]
-      ဒါကြောင့် အဖြေက n times n plus 1 divided by 2 — n နှစ်ထပ် ဖြစ်သွားပါတယ်။"
+  - id: piles
+    chapter: အပုံနှစ်ပုံထဲက ဘယ်နှပုံ ဆက်လုပ်မလဲ
+    narration: |
+      [[mark:hello]] စာရွက် ရှစ်ရွက်ကို လေးရွက်စီ နှစ်ပုံ ခွဲပေးလိုက်တယ်။ ဒါနဲ့ ကိုယ်လုပ်ရမယ့် အလုပ် တစ်ဝက် လျော့သွားပြီလို့ ပြောလို့ ရပြီလား။
+      [[mark:sort]] စာရွက်တွေကို နံပါတ်စဉ်အတိုင်း စီခိုင်းတာဆိုရင် ဒီဘက် လေးရွက် စီရမယ်။
+      [[mark:other]] ဟိုဘက် လေးရွက်ကိုလည်း စီရမယ်။ နှစ်ပုံ ပြန်ပေါင်းရဦးမယ်။
+      [[mark:find]] နဂိုကတည်းက စီပြီးသား အထဲမှာ နံပါတ်တစ်ခုကို ရှာခိုင်းရင်တော့ ဘယ်တစ်ဝက်ထဲမှာ ရှိနိုင်လဲ ခွဲလိုက်ရင် တစ်ပုံပဲ ဆက်ကြည့်ရတော့မယ်။
+      [[mark:end]] ဒီဥပမာ နှစ်ခုလုံးမှာ တစ်ရွက်ကျန်ရင် ရပ်မယ်။ အရွက်ရေကိုလည်း ရှစ်၊ ဆယ့်ခြောက်လို ထက်ဝက် အတိအကျ ခွဲသွားလို့ ရတာတွေ ယူပါမယ်။
     sources:
-      - title: CLRS 4th ed. — §4.4 (The Recursion-Tree Method for Solving Recurrences)
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, §4.4 · The recursion-tree method
         url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
-      - title: DPV — Algorithms, §2.2 (Recurrence Relations)
-        url: https://algorithmsbook.com/
     actions:
+      - at:
+          mark: hello
+        id: at-hello
+        type: slide.show
+        slideId: tasks
       - id: start-runtime
         type: runtime.start
         at:
-          mark: r-open
+          mark: sort
         timeoutMs: 45000
         retry:
           maxAttempts: 2
           delayMs: 500
-      - id: draw-r-title
-        type: whiteboard.apply
-        at:
-          mark: r-open
-        open: true
-        upsertIds:
-          - r-title
-        drawMs: 900
-      - id: draw-r-h1
-        type: whiteboard.apply
-        at:
-          mark: r-h1
-        upsertIds:
-          - r-b1
-          - r-t1a
-        drawMs: 1000
-      - id: draw-r-h2
-        type: whiteboard.apply
-        at:
-          mark: r-h2
-        upsertIds:
-          - r-t1b
-        drawMs: 900
-      - id: draw-r-h3
-        type: whiteboard.apply
-        at:
-          mark: r-h3
-        upsertIds:
-          - r-t1c
-        drawMs: 800
-      - id: draw-r-l1
-        type: whiteboard.apply
-        at:
-          mark: r-lin
-        upsertIds:
-          - r-b2
-          - r-t2a
-        drawMs: 1000
-      - id: draw-r-l2
-        type: whiteboard.apply
-        at:
-          mark: r-lin2
-        upsertIds:
-          - r-t2b
-        drawMs: 900
-      - id: draw-r-l3
-        type: whiteboard.apply
-        at:
-          mark: r-lin3
-        upsertIds:
-          - r-t2c
-        drawMs: 800
-  - id: boss-delegation-tree
-    chapter: အထပ်လိုက် သစ်ပင် — T(n) = 2T(n/2) + n ဘာလို့ n log n ဖြစ်သလဲ
-    narration:
-      "[[mark:t1-open]] အခု Algorithm လောကရဲ့ နာမည်အကြီးဆုံး Recurrence — T of n ညီမျှ 2 T of n over 2 အပေါင်း n
-      ကို ပုံနဲ့ ဖြည်ကြည့်ရအောင်။ [[mark:t1-pt]] အပေါ်ဆုံး အထပ်မှာ ခေါင်းဆောင်က အလုပ် ၈ ခု လုပ်ပြီး၊ တစ်ဝက်စီ ၄ ခု ၂
-      ဖွဲ့ ခွဲပေးလိုက်တယ် ဆိုပါစို့။ [[mark:t2-open]] အောက်ကို တစ်ထပ်ချင်း ဖြည်ချကြည့်လိုက်ပါ။ [[mark:t2-pt]]
-      ဒုတိယထပ်မှာ ၄ နဲ့ ၄ ပေါင်းတော့ ၈။ တတိယထပ်မှာ ၂ လေးလုံး ပေါင်းတော့လည်း ၈။ အဖွဲ့အရေအတွက် ၂ ဆ များလာပေမဲ့
-      အဖွဲ့တစ်ဖွဲ့ချင်းစီရဲ့ အလုပ်က ၂ ဆ သေးသွားလို့ အထပ်တိုင်း စုစုပေါင်း n ညီမျှ ၈ ပဲ ဖြစ်နေပါတယ်။ [[mark:t3-open]]
-      ဒါဆို စုစုပေါင်း အလုပ် ဘယ်လောက်လဲ တွက်ဖို့ အရမ်း လွယ်သွားပြီ။ [[mark:t3-pt]] တစ်ထပ်ကို အလုပ် n၊ ထက်ဝက်ခွဲ
-      အထပ်ပေါင်းက log base 2 of n အပေါင်း ၁ မို့ — မြှောက်လိုက်ရင် n times log base 2 of n plus 1 ဖြစ်သွားပါတယ်။
-      [[mark:open-lab]] ကဲ — အခု ညာဘက်က လက်တွေ့ စမ်းသပ်ခန်း Recurrence Unroller Lab ကို ဖွင့်ပြီး အထပ်တွေ ကိုယ်တိုင်
-      ဖြည်ကြည့်ကာ code ၂ ကြောင်း ရေးစမ်းကြည့်ကြမယ်။"
+      - at:
+          mark: sort
+        id: at-sort
+        type: slide.point
+        target:
+          x: 0.57719
+          y: 0.35722
+          width: 0.09062
+          height: 0.10667
+      - at:
+          mark: other
+        id: at-other
+        type: slide.point
+        target:
+          x: 0.67531
+          y: 0.35722
+          width: 0.09062
+          height: 0.10667
+      - at:
+          mark: find
+        id: at-find
+        type: slide.point
+        target:
+          x: 0.57719
+          y: 0.54833
+          width: 0.09062
+          height: 0.10667
+      - at:
+          mark: end
+        id: at-end
+        type: slide.point
+        target:
+          x: 0.52269
+          y: 0.74922
+          width: 0.19963
+          height: 0.08711
+  - id: rule
+    chapter: ခွဲပြီးသား အလုပ်ကို ပြန်သုံးမယ်
+    narration: |
+      [[mark:rec]] အခု အလုပ်ရေဖို့ စည်းကမ်းတစ်ခု သတ်မှတ်ကြမယ်။ နာရီနဲ့ အချိန်တိုင်းမှာ မဟုတ်ဘူးနော်။
+      [[mark:base]] တစ်ရွက်မှာ အလုပ် တစ်ခု ယူတယ်။ နှစ်နည်းလုံး ဒီအတိုင်းပဲ။
+      [[mark:both]] ပထမနည်းမှာ အရွယ် တစ်ဝက်စာ အလုပ် နှစ်ခါ။ ပြန်ပေါင်းရင် မူလအရွက်တိုင်း တစ်ခါစီ ကိုင်ရတယ်လို့ ယူမယ်။ ဒါကြောင့် အရွက်ရေကို ထပ်ပေါင်းထားတယ်။
+      [[mark:one]] ဒုတိယနည်းမှာ တစ်ဝက်ကို တစ်ခါပဲ ဆက်ကြည့်မယ်။ ဘယ်ဘက်ကို သွားမလဲ ဆုံးဖြတ်ဖို့ တစ်ခါစီ ကုန်မယ်။
+      [[mark:why]] ဒီလို အလုပ်ကြီးကို အလုပ်သေးရဲ့ စရိတ်နဲ့ ပြန်ရေးတာ recurrence လို့ ခေါ်တယ်။ ရှေ့က နှစ်ဟာ အရွယ်အစားလား၊ အကြိမ်ရေလား ခွဲတတ်ဖို့ လိုတယ်။
     sources:
-      - title: CLRS §4.4 · Roughgarden Part 1 Ch. 3
-        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+      - title: Dasgupta, Papadimitriou & Vazirani — Algorithms, §2.2 · Recurrence relations
+        url: https://people.eecs.berkeley.edu/~vazirani/algorithms/chap2.pdf
     actions:
-      - id: close-wb
-        type: whiteboard.apply
-        at:
-          mark: t1-open
-        open: false
-      - id: show-rc1
-        type: slide.show
-        at:
-          afterAction: close-wb
-        slideId: rc-1
-      - id: pt-rc1
-        type: slide.point
-        at:
-          mark: t1-pt
-        target:
-          x: 0.5
-          y: 0.29
-      - id: show-rc2
-        type: slide.show
-        at:
-          mark: t2-open
-        slideId: rc-2
-      - id: pt-rc2
-        type: slide.point
-        at:
-          mark: t2-pt
-        target:
-          x: 0.8
-          y: 0.46
-      - id: show-rc3
-        type: slide.show
-        at:
-          mark: t3-open
-        slideId: rc-3
-      - id: pt-rc3
-        type: slide.point
-        at:
-          mark: t3-pt
-        target:
-          x: 0.5
-          y: 0.68
-      - id: close-rc3
+      - id: leave-rec
         type: slide.close
         at:
-          mark: open-lab
+          mark: rec
+      - at:
+          mark: rec
+        id: at-rec
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - rec-title
+        drawMs: 670
+      - at:
+          mark: base
+        id: at-base
+        type: whiteboard.apply
+        upsertIds:
+          - rec-step1
+          - rec-step1-1
+          - rec-step1-2
+        drawMs: 1275
+      - at:
+          mark: both
+        id: at-both
+        type: whiteboard.apply
+        upsertIds:
+          - rec-step2
+          - rec-step2-1
+        drawMs: 850
+      - at:
+          mark: one
+        id: at-one
+        type: whiteboard.apply
+        upsertIds:
+          - rec-step3
+          - rec-step3-1
+          - rec-step3-2
+        drawMs: 1275
+      - at:
+          mark: why
+        id: at-why
+        type: whiteboard.point
+        target:
+          assetId: rec-step2
+  - id: tree
+    chapter: အထပ်တစ်ထပ်ချင်းစီမှာ ဘာတွေ ရေလဲ
+    narration: |
+      [[mark:tree]] ပထမနည်းကို ပုံနဲ့ ကြည့်မယ်။ အကွက်တစ်ခုမှာ ရေးထားတဲ့ နံပါတ်က သူကိုယ်တိုင် လုပ်တဲ့ စရိတ်ပဲ။ အောက်က အလုပ်တွေ မပါသေးဘူး။
+      [[mark:eight]] အပေါ်ဆုံးမှာ နှစ်ပုံ ပြန်ပေါင်းဖို့ ရှစ်။
+      [[mark:four]] ဒီဘက်မှာ လေး။
+      [[mark:fourmore]] ညာဘက်မှာလည်း လေး။ ဒီတစ်ထပ် စုစုပေါင်း ဘယ်လောက်လဲ။
+      [[mark:two]] နောက်တစ်ထပ်ကျ နှစ်စီ လေးခု။ ရှစ်ပဲ။ အပုံတွေ နှစ်ဆ တိုးပေမဲ့ တစ်ပုံစာ အလုပ်က တစ်ဝက် ဖြစ်သွားတယ်။
+      [[mark:leaves]] အောက်ဆုံးမှာ တစ်ရွက်စီ ရှစ်ခု။ ဒီမှာ ထပ်မခွဲပေမဲ့ အလုပ် တစ်ခုစီ ရေနေဆဲပဲ။
+      [[mark:lab]] အခု ပရိုဂရမ်မှာ အဲဒီအထပ်တွေကို တစ်ထပ်စီ ဖွင့်ကြည့်မယ်။ ပထမအထပ် ရှစ် ပါပြီးသား။ စုစုပေါင်းမှာ ရှစ်ကို ဘယ်နှခါ ပေါင်းရမလဲ မှန်းကြည့်ပါ။
+      [[mark:unroll]] နှစ်ထပ်မြောက် ပေါ်လာတယ်။
+      [[mark:pair]] လေးနဲ့ လေး။ အပေါ်နဲ့ ပေါင်းတော့ ဆယ့်ခြောက်။
+      [[mark:next]] သုံးထပ်မြောက်။
+      [[mark:third]] နှစ်စီ လေးပုံနဲ့ စုစုပေါင်း နှစ်ဆယ့်လေး။ ဒီမှာ ရပ်ရင် ဘာကျန်ခဲ့မလဲ။
+      [[mark:last]] တစ်ရွက်စီ ကျန်တဲ့ နောက်ဆုံးအထပ်လည်း ပါရမယ်။
+      [[mark:sum]] လေးထပ်၊ တစ်ထပ် ရှစ်။ စုစုပေါင်း သုံးဆယ့်နှစ်။
+    sources:
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, §4.4 · The recursion-tree method
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    actions:
+      - id: leave-tree
+        type: whiteboard.apply
+        at:
+          mark: tree
+        open: false
+      - at:
+          mark: tree
+        id: at-tree
+        type: slide.show
+        slideId: tree
+      - at:
+          mark: eight
+        id: at-eight
+        type: slide.point
+        target:
+          x: 0.33219
+          y: 0.31778
+          width: 0.07
+          height: 0.09556
+      - at:
+          mark: four
+        id: at-four
+        type: slide.point
+        target:
+          x: 0.17828
+          y: 0.46074
+          width: 0.07
+          height: 0.09556
+      - at:
+          mark: fourmore
+        id: at-fourmore
+        type: slide.point
+        target:
+          x: 0.48609
+          y: 0.46074
+          width: 0.07
+          height: 0.09556
+      - at:
+          mark: two
+        id: at-two
+        type: slide.point
+        target:
+          x: 0.72952
+          y: 0.61824
+          width: 0.15345
+          height: 0.06844
+      - at:
+          mark: leaves
+        id: at-leaves
+        type: slide.point
+        target:
+          x: 0.72952
+          y: 0.7612
+          width: 0.15345
+          height: 0.06844
+      - id: leave-lab
+        type: slide.close
+        at:
+          mark: lab
       - id: wait-ready
         type: runtime.waitForReady
         at:
-          mark: open-lab
+          mark: lab
         timeoutMs: 30000
         retry:
           maxAttempts: 2
@@ -597,25 +876,10 @@ scenes:
         type: runtime.collapseDock
         at:
           afterAction: expect-lab
-  - id: live-recurrence-lab
-    chapter: လက်တွေ့ Lab — အထပ်လိုက် ဖြည်ကြည့်ခြင်းနဲ့ Recurrence Code
-    narration:
-      ညာဘက် အပေါ်မှာ အထပ် 0 — အလုပ် ၈ ခုကနေ စထားပါတယ်။ [[mark:l-u1]] Unroll 1 Floor နှိပ်ကြည့်မယ် — အထပ် ၁ မှာ ၄
-      အပေါင်း ၄ ညီမျှ ၈ ထပ်ပေါ်လာပြီ။ [[mark:l-u2]] တစ်ချက် ထပ်နှိပ်မယ် — အထပ် ၂ မှာ ၂ လေးလုံး ပေါင်း ၈ ဖြစ်လာပြန်ပြီ။
-      [[mark:l-c1]] အခု အောက်က Compute T of n ခလုတ်ကို နှိပ်ကြည့်မယ် — code မဖြည့်ရသေးလို့ STUB ဖြစ်နေသေးတယ်။
-      [[mark:l-sel]] ဘယ်ဘက် algorithm ဖိုင်ထဲက mergeRec နဲ့ halveRec ကို ကြည့်ပါ။ [[mark:l-type1]] mergeRec ထဲမှာ 2
-      times mergeRec of n over 2 plus n ဆိုတဲ့ တစ်ကြောင်း ထည့်ရေးလိုက်မယ်။ [[mark:l-type2]] halveRec ထဲမှာလည်း halveRec
-      of n over 2 plus 1 တစ်ကြောင်း ထည့်လိုက်မယ်။ [[mark:l-c2]] ကဲ၊ Compute T of n ပြန်နှိပ်ကြည့်ရအောင်။ [[mark:l-ok1]]
-      n ညီမျှ ၈ အတွက် 2 T of n over 2 plus n က ၃၂ ကွက်တိ ထွက်လာပြီး၊ [[mark:l-ok2]] ထက်ဝက်ခွဲ T of n over 2 plus 1 ကတော့
-      ၄ အဆင့်တည်း ထွက်လာပါပြီ။
-    sources:
-      - title: CLRS Ch. 4 · DPV §2.2
-        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
-    actions:
       - id: click-u1
         type: preview.click
         at:
-          mark: l-u1
+          mark: unroll
         timeoutMs: 5000
         target:
           by: testId
@@ -635,10 +899,17 @@ scenes:
         retry:
           maxAttempts: 3
           delayMs: 250
+      - at:
+          mark: pair
+        id: at-pair
+        type: preview.point
+        target:
+          by: testId
+          value: level-1
       - id: click-u2
         type: preview.click
         at:
-          mark: l-u2
+          mark: next
         timeoutMs: 5000
         target:
           by: testId
@@ -658,10 +929,68 @@ scenes:
         retry:
           maxAttempts: 3
           delayMs: 250
+      - at:
+          mark: third
+        id: at-third
+        type: preview.point
+        target:
+          by: testId
+          value: level-2
+      - id: click-u3
+        type: preview.click
+        at:
+          mark: last
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: btn-unroll
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-u3
+        type: expect.preview
+        at:
+          afterAction: click-u3
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: floor-badge
+        textContains: 4 / 4
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: sum
+        id: at-sum
+        type: preview.point
+        target:
+          by: testId
+          value: floor-badge
+  - id: code
+    chapter: ခွဲတဲ့ အကြိမ်နဲ့ ရေတဲ့ အထပ် တူသလား
+    narration: |
+      [[mark:stub]] အခု တစ်ဆင့်ချင်း ဖြေလျှော့စရာ မလိုအောင် ရေးထားတဲ့အပိုင်း စမ်းမယ်။
+      [[mark:stop]] တစ်ရွက်ထိ ရောက်ရင် တစ်လို့ ဖြေဖို့ ရှိပြီးသား။ ဒါကို မေ့ရင် ဘယ်တော့ ရပ်ရမယ် မသိတော့ဘူး။
+      [[mark:write]] ပထမနည်းမှာ တစ်ဝက်စာ စရိတ်ကို မေးပြီး နှစ်ဆ ယူတယ်။
+      [[mark:twice]] အရွယ် တူရင် စရိတ် တူတယ်လို့ ယူထားလို့ တစ်ကြိမ်ပဲ တွက်ပြီး နှစ်နဲ့ မြှောက်တာပါ။ စာရွက် တကယ် စီတဲ့ ကုဒ်ကျတော့ နှစ်ပုံလုံး စီရမယ်နော်။
+      [[mark:second]] နောက်တစ်နည်းမှာ တစ်ဝက်စာ တစ်ခါပဲ ယူပြီး တစ် ပေါင်းမယ်။
+      [[mark:once]] အခု ရှစ်ကနေ လေး၊ နှစ်၊ တစ်အထိ နာမည် လေးခါ ပါမယ်။ အဖြေ ဘယ်လောက် ဖြစ်မလဲ။
+      [[mark:run]] နှစ်နည်းလုံး စစ်မယ်။
+      [[mark:total]] နှစ်ဖက်စလုံး လုပ်တဲ့ စရိတ် သုံးဆယ့်နှစ်။
+      [[mark:small]] တစ်ဖက်ပဲ လိုက်ရင် လေး။
+      [[mark:path]] ဘာလို့ သုံး မဟုတ်တာလဲ။
+      [[mark:sizes]] ရှစ်၊ လေး၊ နှစ်၊ တစ်။
+      [[mark:ones]] သုံးခါ ခွဲတယ်။ အစက တစ်ခါပါ ထည့်ရေလို့ လေးနေရာ ရှိတာပါ။
+    sources:
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, §4.4 · The recursion-tree method
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+      - title: Dasgupta, Papadimitriou & Vazirani — Algorithms, §2.2 · Recurrence relations
+        url: https://people.eecs.berkeley.edu/~vazirani/algorithms/chap2.pdf
+    actions:
       - id: click-c1
         type: preview.click
         at:
-          mark: l-c1
+          mark: stub
         timeoutMs: 5000
         target:
           by: testId
@@ -681,42 +1010,62 @@ scenes:
         retry:
           maxAttempts: 3
           delayMs: 250
-      - id: sel-rec
-        type: editor.select
-        at:
-          mark: l-sel
+      - at:
+          mark: stop
+        id: at-stop
+        type: editor.point
         target:
           file: algorithm.js
-          text: export function mergeRec(n) {
+          text: n <= 1) return 1
           occurrence: 1
       - id: type-merge
         type: editor.type
         at:
-          mark: l-type1
-        cadence: line-by-line
+          mark: write
+        cadence: block
         target:
           file: algorithm.js
           after: |2
-              if (n <= 1) return 1;
+              let cost = 0;
           occurrence: 1
         text: |2
-            return 2 * mergeRec(n / 2) + n;
+            cost = 2 * mergeRec(n / 2) + n;
+      - id: check-edit-1
+        type: expect.file
+        at:
+          afterAction: type-merge
+        path: algorithm.js
+        contains: cost = 2 * mergeRec(n / 2) + n;
+      - at:
+          mark: twice
+        id: at-twice
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: 2 * mergeRec(n / 2)
+          occurrence: 1
       - id: type-halve
         type: editor.type
         at:
-          mark: l-type2
-        cadence: line-by-line
+          mark: second
+        cadence: block
         target:
           file: algorithm.js
           after: |2
-              if (n <= 1) return 1;
-          occurrence: 2
+              let work = 0;
+          occurrence: 1
         text: |2
-            return halveRec(n / 2) + 1;
+            work = halveRec(n / 2) + 1;
+      - id: check-edit-2
+        type: expect.file
+        at:
+          afterAction: type-halve
+        path: algorithm.js
+        contains: work = halveRec(n / 2) + 1;
       - id: expect-reload
         type: expect.preview
         at:
-          afterAction: type-halve
+          afterAction: check-edit-2
         timeoutMs: 8000
         target:
           by: testId
@@ -725,10 +1074,18 @@ scenes:
         retry:
           maxAttempts: 3
           delayMs: 500
+      - at:
+          mark: once
+        id: at-once
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: work = halveRec(n / 2)
+          occurrence: 1
       - id: click-c2
         type: preview.click
         at:
-          mark: l-c2
+          mark: run
         timeoutMs: 5000
         target:
           by: testId
@@ -748,46 +1105,198 @@ scenes:
         retry:
           maxAttempts: 3
           delayMs: 250
-      - id: pt-m
-        type: preview.point
+      - id: verify-run-stat-halve
+        type: expect.preview
         at:
-          mark: l-ok1
-        target:
-          by: testId
-          value: stat-merge
-      - id: pt-h
-        type: preview.point
-        at:
-          mark: l-ok2
+          afterAction: expect-32
         target:
           by: testId
           value: stat-halve
-  - id: try-and-wrap
-    chapter: ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်ရရင်
-    narration:
-      "[[mark:w-try]] အခု ခဏ ရပ်ထားပြီး၊ START_N ကို ၈ ကနေ ၆၄ ပြောင်းပြီး Compute T of n ပြန်နှိပ်ကြည့်ပါ။
-      ထက်ဝက်ခွဲက ၇ အဆင့်တည်း ဖြစ်ချိန်မှာ 2 T of n over 2 plus n က ၄၄၈ ဖြစ်သွားတာ မြင်ရပါလိမ့်မယ်။ [[mark:w-wrap]] ဒါဆို
-      ပြန်ချုပ်ရရင်၊ Recurrence ညီမျှခြင်းတစ်ခု မြင်တိုင်း မကြောက်ပါနဲ့ — တစ်ထပ်ချင်း ဖြည်ကြည့်ပြီး တစ်ထပ်စာ အလုပ်နဲ့
-      အထပ်အရေအတွက် မြှောက်လိုက်ရုံပါပဲ။ Module 0 ရဲ့ နောက်ဆုံး သင်ခန်းစာ 00n မှာတော့ Graphs နဲ့ Trees အခြေခံကို
-      ဆက်ကြည့်မယ်။"
+        textContains: "4"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: total
+        id: at-total
+        type: preview.point
+        target:
+          by: testId
+          value: stat-merge
+      - at:
+          mark: small
+        id: at-small
+        type: preview.point
+        target:
+          by: testId
+          value: stat-halve
+      - at:
+          mark: path
+        id: at-path
+        type: slide.show
+        slideId: path
+      - at:
+          mark: sizes
+        id: at-sizes
+        readUntil: ones
+        type: slide.point
+        target:
+          x: 0.43
+          y: 0.35722
+          width: 0.385
+          height: 0.10667
+      - at:
+          mark: ones
+        id: at-ones
+        type: slide.point
+        target:
+          x: 0.43
+          y: 0.54833
+          width: 0.385
+          height: 0.10667
+  - id: try
+    chapter: အရွယ် နှစ်ဆ လုပ်ကြည့်ပါ
+    narration: |
+      [[mark:count]] တစ်ကို နှစ်ဆစီ လုပ်လာလို့ ရတဲ့ အရွယ်တိုင်းမှာ ဒီအတိုင်းပဲ။
+      [[mark:cuts]] ခွဲတဲ့ အကြိမ်ရေက အခြေ နှစ်နဲ့ လော့ဂ် ယူထားတာ။
+      [[mark:levels]] အထပ်ကို ရေရင် တစ် ပေါင်းရမယ်။
+      [[mark:merge]] နှစ်ဖက်လုံး လိုက်တဲ့ ကိစ္စမှာ တစ်ထပ်ကို မူလအရွယ်လောက် ကုန်တယ်။ အထပ်ရေနဲ့ မြှောက်ပါ။
+      [[mark:halve]] တစ်ဖက်ပဲ လိုက်တဲ့ ကိစ္စမှာတော့ တစ်ထပ် တစ်ခုစီ။
+      [[mark:try]] အခု တစ်ဆင့်ပဲ ပိုခွဲရတဲ့ ဆယ့်ခြောက်ရွက်နဲ့ စမ်းချင်တယ်။
+      [[mark:open]] အရင် ရှစ်ရွက်ရဲ့ စရိတ် နှစ်ခု ပြန်ဖြေပါ။
+      [[mark:see]] ကုဒ်နဲ့ တိုက်ကြည့်မယ်။
+      [[mark:result]] သုံးဆယ့်နှစ်နဲ့ လေး။ ရှစ်ရွက်ကို ဆယ့်ခြောက် လုပ်ရင် ပထမအဖြေ ခြောက်ဆယ့်လေး ဖြစ်မလား။
+      [[mark:edit]] ဒီမှာ ဆယ့်ခြောက်လို့ ပြောင်းပါ။ အရင်အထပ်တွေ အကုန် ပိုကျယ်သွားတဲ့အပြင် နောက်ထပ် ဘယ်နှရွက်စာ တစ်ထပ် ထပ်တိုးလာလဲ ရေကြည့်ပါ။
     sources:
-      - title: CLRS Ch. 4 · DPV §2.2
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, §4.4 · The recursion-tree method
         url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
     actions:
-      - id: sel-try
-        type: editor.select
+      - id: leave-count
+        type: slide.close
         at:
-          mark: w-try
+          mark: count
+      - at:
+          mark: count
+        id: at-count
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - count-title
+        drawMs: 670
+      - at:
+          mark: cuts
+        id: at-cuts
+        type: whiteboard.apply
+        upsertIds:
+          - count-step1
+          - count-step1-1
+          - count-step1-2
+        drawMs: 1275
+      - at:
+          mark: levels
+        id: at-levels
+        type: whiteboard.apply
+        upsertIds:
+          - count-step2
+          - count-step2-1
+        drawMs: 850
+      - at:
+          mark: merge
+        id: at-merge
+        type: whiteboard.apply
+        upsertIds:
+          - count-step3
+          - count-step3-1
+        drawMs: 850
+      - at:
+          mark: halve
+        id: at-halve
+        type: whiteboard.apply
+        upsertIds:
+          - count-step4
+          - count-step4-1
+          - count-step4-2
+        drawMs: 1275
+      - id: leave-try
+        type: whiteboard.apply
+        at:
+          mark: try
+        open: false
+      - id: open-trial
+        type: workspace.openFile
+        path: try.js
+        at:
+          mark: try
+          offsetMs: 1250
+      - id: click-try-case
+        type: preview.click
+        at:
+          mark: open
         target:
-          file: algorithm.js
-          text: export const START_N = 8;
-          occurrence: 1
-      - id: expect-file-rec
+          by: testId
+          value: try-case
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-input
+        type: expect.preview
+        at:
+          afterAction: click-try-case
+        target:
+          by: testId
+          value: try-input
+        textContains: "8"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: click-try-check
+        type: preview.click
+        at:
+          mark: see
+        target:
+          by: testId
+          value: try-check
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-result
+        type: expect.preview
+        at:
+          afterAction: click-try-check
+        target:
+          by: testId
+          value: try-result
+        textContains: 32 / 4
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: check-input
         type: expect.file
         at:
-          afterAction: sel-try
-        path: algorithm.js
-        contains: return 2 * mergeRec(n / 2) + n;
+          afterAction: verify-try-result
+        path: try.js
+        contains: size = 8
+      - at:
+          mark: result
+        id: at-result
+        type: preview.point
+        target:
+          by: testId
+          value: try-result
+      - at:
+          mark: edit
+        id: at-edit
+        type: editor.point
+        target:
+          file: try.js
+          text: 8;
+          occurrence: 1
 checks:
   - type: timing.p95Ms
     max: 300

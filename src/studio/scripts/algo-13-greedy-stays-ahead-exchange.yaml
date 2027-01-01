@@ -1,24 +1,11 @@
-# Algorithm Analysis & Design (Burmese) — Lesson 13:
-# Greedy Algorithms & Formal Proofs — "Greedy Stays Ahead" (Interval Scheduling) & Exchange Argument (Minimize Max Lateness)
-#
-# Primary Book Sources:
-#   - Jon Kleinberg & Éva Tardos, Algorithm Design (Pearson, 2005), Ch. 4.1 (Interval Scheduling — Theorem 4.1–4.2) & Ch. 4.2 (Scheduling to Minimize Lateness — Theorem 4.4–4.5)
-#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), Ch. 15.1–15.2 (Activity-Selection Problem & Elements of the Greedy Strategy)
-#   - Jeff Erickson, Algorithms (2019), Ch. 4 (Greedy Algorithms — Exchange Arguments & Counterexamples)
-#
-# Validate with:
-#   bun scripts/studio-director.ts src/studio/scripts/algo-13-greedy-stays-ahead-exchange.yaml
-#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-13-greedy-stays-ahead-exchange.yaml
-#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-13-greedy-stays-ahead-exchange.yaml
 schemaVersion: 1
-
 lesson:
   slug: algo-13-greedy-stays-ahead-exchange
-  title: "Algorithm Design 13: Greedy Proofs — Greedy Stays Ahead နဲ့ Exchange Argument သက်သေပြနည်း"
+  title: "Algorithm Design 13: Greedy scheduling — ခန်းမတစ်ခန်းမှာ ပွဲအများဆုံး ရအောင် ဘယ်ပွဲကို အရင်ယူမလဲ"
   locale: my-MM
   workspace:
     lessonType: javascript
-    name: Algorithm Design 13 — Greedy Proofs
+    name: 13 · Greedy scheduling
     entryFilePath: algorithm.js
     files:
       package.json: |
@@ -45,8 +32,19 @@ lesson:
           </head>
           <body>
             <main class="canvas-shell">
+              <details id="try-it">
+                <summary data-testid="try-case"><span>13 &nbsp; / &nbsp; Try it</span><span>Back to lab</span></summary>
+                <h2 lang="my">လေးနာရီမှာ ပထမပွဲပြီးတယ်။ လေးနာရီတိတိမှာ ဒုတိယပွဲကို စလို့ ရရင် စုစုပေါင်း ဘယ်နှပွဲ ရမလဲ။</h2>
+                <p>try.js</p>
+                <pre data-testid="try-input"></pre>
+                <button type="button" data-testid="try-check">Check prediction</button>
+                <div hidden>
+                  <p>Bookings</p>
+                  <output data-testid="try-result" aria-live="polite"></output>
+                  <p lang="my">try.js ထဲမှာ ဒုတိယပွဲ စချိန် 4 ကို 3 လို့ပြောင်းပါ။ ပထမပွဲနဲ့ နောက်ဆုံးပွဲကြား ဘယ်သူ ညပ်သွားသလဲ။</p>
+                </div>
+              </details>
               <header class="masthead">
-                <span class="kicker">Kleinberg &amp; Tardos §4.1–4.2 · CLRS 4e §15.1–15.2 · Erickson Ch. 4</span>
                 <h1 data-testid="lab-title">Greedy Timeline &amp; Exchange Lateness Lab</h1>
               </header>
 
@@ -75,7 +73,7 @@ lesson:
                   <span>SPT: <strong class="coral" data-testid="late-spt">—</strong></span>
                   <span>EDD: <strong class="sage" data-testid="late-edd">—</strong></span>
                 </div>
-                <p class="caption" data-testid="late-note">Implement Earliest Deadline First (EDD) in algorithm.js to eliminate inversions.</p>
+                <p class="caption" data-testid="late-note">Implement Earliest due date (EDD) in algorithm.js to eliminate inversions.</p>
               </section>
             </main>
             <script type="module" src="/main.js"></script>
@@ -191,6 +189,44 @@ lesson:
         .coral { color: #e87a6a; }
         .sage { color: #5fd3a7; }
         .caption { margin: 0; font-size: 11px; color: #94a3b8; }
+
+        #try-it summary {
+          color: #88e8d1;
+          cursor: pointer;
+          width: fit-content;
+          font: 700 14px/2 system-ui, sans-serif;
+        }
+        #try-it[open] { padding: 6px 4px; text-align: left; color: #e6eff7; }
+        #try-it[open] ~ *, #try-it[open] summary span:first-child,
+        #try-it:not([open]) summary span:last-child { display: none; }
+        #try-it h2, #try-it p {
+          font: 500 16px/1.85 "Noto Sans Myanmar", system-ui, sans-serif;
+          margin: 20px 0 6px;
+          text-transform: none;
+          letter-spacing: normal;
+        }
+        #try-it h2 { font-size: 19px; font-weight: 700; }
+        #try-it pre, #try-it output {
+          display: block;
+          margin: 2px 0 20px;
+          padding: 14px 12px;
+          border-radius: 10px;
+          background: #172b40;
+          color: #ffcf86;
+          font: 600 18px/1.5 Menlo, monospace;
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+        }
+        #try-it output { color: #88e8d1; font-size: 22px; }
+        #try-it button {
+          cursor: pointer;
+          background: #88e8d1;
+          color: #102732;
+          border: none;
+          font: 700 16px/1.3 system-ui, sans-serif;
+          border-radius: 8px;
+          padding: 12px 16px;
+        }
       algorithm.js: |
         // Lesson 13: Greedy Proofs (Kleinberg & Tardos §4.1–4.2 · CLRS 4e §15.1–15.2)
 
@@ -220,7 +256,11 @@ lesson:
           const chosen = [];
           let lastFinish = -Infinity;
           for (const iv of sorted) {
-            if (iv.s >= lastFinish) {
+            // Shortest-first visits jobs out of time order. Check every gap.
+            const fits = rule === "shortest"
+              ? chosen.every(x => iv.f <= x.s || x.f <= iv.s)
+              : iv.s >= lastFinish;
+            if (fits) {
               chosen.push(iv);
               lastFinish = iv.f;
             }
@@ -230,7 +270,7 @@ lesson:
 
         export function evaluateLateness(orderedJobs) {
           let time = 0;
-          let maxLateness = 0;
+          let maxLateness = orderedJobs.length ? -Infinity : 0;
           let inversions = 0;
           for (let i = 0; i < orderedJobs.length; i += 1) {
             for (let j = i + 1; j < orderedJobs.length; j += 1) {
@@ -240,7 +280,7 @@ lesson:
           const rows = orderedJobs.map((job) => {
             const start = time;
             time += job.t;
-            const late = Math.max(0, time - job.d);
+            const late = time - job.d;
             if (late > maxLateness) maxLateness = late;
             return { ...job, start, finish: time, late };
           });
@@ -253,11 +293,13 @@ lesson:
           return evaluateLateness(ordered);
         }
 
-        // Optimal Exchange-Proof Rule: Earliest Deadline First (EDD — KT §4.2)
+        // Optimal Exchange-Proof Rule: Earliest due date (EDD — KT §4.2)
         export function scheduleByEDD(jobs = LATENESS_JOBS) {
-          return scheduleBySPT(jobs);
+          const ordered = [...jobs];
+          return evaluateLateness(ordered);
         }
       main.js: |
+        import { start as trialInput, check as evaluateTrial } from "./try.js";
         import {
           INTERVALS,
           LATENESS_JOBS,
@@ -321,9 +363,9 @@ lesson:
             const stroke = picked ? (isOpt ? "#8ce8c4" : "#f2a195") : "rgba(148,163,184,0.34)";
             const dash = picked ? "" : ' stroke-dasharray="3 2"';
             svg += `<text x="24" y="${y + 11}" text-anchor="end" fill="${picked ? "#f6f1e7" : "#64748b"}" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">${iv.id}</text>`;
-            svg += `<rect x="${bx.toFixed(1)}" y="${y}" width="${bw.toFixed(1)}" height="14" rx="4" fill="${fill}" fill-opacity="${picked ? "0.86" : "1"}" stroke="${stroke}" stroke-width="1.2"${dash}/>`;
+            svg += `<rect data-testid="row-${idx}" x="${bx.toFixed(1)}" y="${y}" width="${bw.toFixed(1)}" height="14" rx="4" fill="${fill}" fill-opacity="${picked ? "0.86" : "1"}" stroke="${stroke}" stroke-width="1.2"${dash}/>`;
             if (bw >= 44) {
-              svg += `<text x="${(bx + bw / 2).toFixed(1)}" y="${y + 10.5}" text-anchor="middle" fill="${picked ? "#0b0f17" : "#94a3b8"}" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">[${iv.s},${iv.f}]</text>`;
+              svg += `<text x="${(bx + bw / 2).toFixed(1)}" y="${y + 10.5}" text-anchor="middle" fill="${picked ? "#0b0f17" : "#94a3b8"}" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">[${iv.s},${iv.f})</text>`;
             }
           });
 
@@ -352,11 +394,11 @@ lesson:
         function renderLateness() {
           const spt = scheduleBySPT(LATENESS_JOBS);
           const edd = scheduleByEDD(LATENESS_JOBS);
-          const improved = edd.maxLateness < spt.maxLateness;
+          const improved = edd.inversions === 0;
           const maxVal = Math.max(spt.maxLateness, edd.maxLateness, 1);
           const trackW = 225;
           const wSpt = Math.max(10, (spt.maxLateness / maxVal) * trackW);
-          const wEdd = edd.maxLateness === 0 ? 12 : Math.max(10, (edd.maxLateness / maxVal) * trackW);
+          const wEdd = edd.maxLateness === 0 ? 0 : Math.max(10, (edd.maxLateness / maxVal) * trackW);
 
           let svg = '<defs><pattern id="lg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern></defs>';
           svg += '<rect width="380" height="98" fill="url(#lg)"/>';
@@ -372,9 +414,9 @@ lesson:
           svg += '<text x="86" y="64" text-anchor="end" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="10" font-weight="700">EDD Order</text>';
           svg += `<rect x="96" y="53" width="${wEdd.toFixed(1)}" height="16" rx="4" fill="${improved ? "#5fd3a7" : "#e4b363"}" fill-opacity="0.9"/>`;
           if (improved) {
-            svg += `<text x="${(96 + wEdd + 8).toFixed(1)}" y="64.5" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">L_max = ${edd.maxLateness} (${edd.inversions} inversions — OPT!)</text>`;
+            svg += `<text x="${(96 + wEdd + 8).toFixed(1)}" y="64.5" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">L_max = ${edd.maxLateness} (${edd.inversions} inv)</text>`;
           } else {
-            svg += `<text x="104" y="64.5" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">L_max = ${edd.maxLateness} (stubbed SPT)</text>`;
+            svg += `<text x="104" y="64.5" fill="#e4b363" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">Sort by d to compare</text>`;
           }
 
           lateSvg.innerHTML = svg;
@@ -382,7 +424,7 @@ lesson:
           lateEdd.textContent = `L_max=${edd.maxLateness} (${edd.inversions} inv)`;
           lateNote.textContent = improved
             ? `EDD removed all ${spt.inversions} deadline inversions — max lateness dropped from ${spt.maxLateness} to ${edd.maxLateness}!`
-            : `Both have L_max=${spt.maxLateness} (${spt.inversions} inversions). Sort by deadline d in algorithm.js!`;
+            : `Input order is still unsorted. Put the smallest due date first.`;
         }
 
         btnShortest.addEventListener("click", () => {
@@ -399,616 +441,465 @@ lesson:
 
         renderIntervals();
         renderLateness();
+
+        // Remember the open exercise when Vite reloads an edit to try.js.
+        const trial = document.querySelector("#try-it");
+        const outcome = trial.querySelector("output");
+        trial.querySelector("pre").textContent = "start = " + JSON.stringify(trialInput);
+        function revealTrial() {
+          outcome.textContent = String(evaluateTrial());
+          outcome.parentElement.hidden = false;
+          location.hash = "checked";
+        }
+        trial.querySelector("button").addEventListener("click", revealTrial);
+        trial.addEventListener("toggle", () => {
+          if (!trial.open) {
+            outcome.parentElement.hidden = true;
+            location.hash = "";
+          }
+        });
+        if (location.hash === "#checked") {
+          trial.open = true;
+          revealTrial();
+        }
       study-notes.md: |
-        # Lesson 13 · Greedy Proofs: "Greedy Stays Ahead" & Exchange Arguments
+        # 13 · Greedy scheduling
 
-        ## ကိုးကားစာအုပ်များ (Canonical Books)
-        1. **Jon Kleinberg & Éva Tardos**, *Algorithm Design* (2005), Ch. 4.1 (Interval Scheduling — Theorems 4.1–4.2) & Ch. 4.2 (Minimizing Max Lateness — Theorems 4.4–4.5)
-        2. **CLRS (4th ed.)**, Ch. 15.1–15.2 (*Activity-Selection Problem & Elements of the Greedy Strategy*)
-        3. **Jeff Erickson**, *Algorithms* (2019), Ch. 4 (*Greedy Algorithms — Counterexamples & Exchange Proofs*)
+        ခန်းမတစ်ခန်းမှာ ပွဲအများဆုံး ရအောင် ဘယ်ပွဲကို အရင်ယူမလဲ။
 
-        ## ၁။ Counterexamples First — ဘာလို့ Greedy တိုင်း မမှန်တာလဲ
-        - Interval Scheduling တွင် **Earliest Start** (`[0, 12]`) သည် ၁ ခုတည်းသာ ရပြီး၊ **Shortest Duration** (`[3,5], [7,9]`) သည် ၂ ခုသာ ရကာ၊ **Fewest Conflicts** ပင်လျှင် 11-interval counterexample တွင် ကျရှုံးသည် (KT §4.1)။
-        - **Earliest Finish Time (EFT)** တစ်ခုတည်းသာ ကျန်ရှိသော အချိန်အများဆုံး ချန်ထားပေးနိုင်၍ Optimal ဖြစ်သည်။
-        - **Interval Partitioning (Min Rooms):** အလုပ်အားလုံး စီရန် Earliest Start + Min-Heap by finish time သည် max overlap depth `d` အခန်းတိတိ သုံး၍ Optimal ဖြစ်သည်။
+        **ပွဲရေကို ကြည့်ရင် ပြီးချိန်။ အကုန် အပ်ရင် ချိန်းချိန်။**
 
-        ## ၂။ Proof Template 1 — "Greedy Stays Ahead" (KT Theorem 4.1–4.2)
-        - Greedy ရွေးချယ်မှု $i_1, i_2, \dots, i_k$ နှင့် မည်သည့် Optimal $j_1, j_2, \dots, j_m$ မဆိုအတွက်:
-          - **Induction Claim:** $f(i_r) \le f(j_r)$ for all $1 \le r \le k$.
-          - **Base ($r=1$):** EFT ရွေးထား၍ $f(i_1) \le f(j_1)$.
-          - **Step ($r-1 \to r$):** $f(i_{r-1}) \le f(j_{r-1}) \le s(j_r)$ ဖြစ်၍ $j_r$ သည် Greedy အတွက် compatible candidate ဖြစ်ကာ $f(i_r) \le f(j_r)$.
-          - **Contradiction:** $m > k$ ဖြစ်လျှင် $f(i_k) \le f(j_k) \le s(j_{k+1})$ ဖြစ်၍ Greedy သည် $j_{k+1}$ ကို ဆက်ရွေးရမည် — ရပ်တန့်ထားခြင်းနှင့် ဆန့်ကျင်! ထို့ကြောင့် $k = m$.
+        ## ကိုယ်တိုင် စမ်းကြည့်ပါ
 
-        ## ၃။ Proof Template 2 — Exchange Argument (EDD, KT Theorem 4.4–4.5)
-        - **Adjacent Inversion Lemma:** Inversion `≥ 1` ရှိလျှင် ကပ်ရက် inversion `(i, i+1)` (`d_i > d_{i+1}`) အမြဲ ရှိသည်။
-        - Adjacent inversion $(i, j)$ ကို $(j, i)$ သို့ လဲလှယ်လိုက်လျှင် $j$ သည် ပိုစောပြီး၍ $L'_j < L_j$ ဖြစ်ကာ $i$ ၏ ပြီးချိန်အသစ်သည် မူလ $f_j$ ဖြစ်၍ $L'_i = f_j - d_i < f_j - d_j = L_j$.
-        - Live Lab (`LATENESS_JOBS`): SPT `[J3, J5, J1, J4, J2]` တွင် **8 inversions, `L_max = 8`** vs EDD `[J2, J4, J3, J1, J5]` တွင် **0 inversions, `L_max = 0`**!
+        လေးနာရီမှာ ပထမပွဲပြီးတယ်။ လေးနာရီတိတိမှာ ဒုတိယပွဲကို စလို့ ရရင် စုစုပေါင်း ဘယ်နှပွဲ ရမလဲ။
 
-        ## ၄။ Greedy ကန့်သတ်ချက် — Weighted Interval Scheduling
-        - အလုပ်တစ်ခုချင်းစီတွင် Weight (တန်ဖိုး) ပါလာလျှင် EFT Greedy ကျရှုံးသွားပြီး **Module 5 Dynamic Programming** လိုအပ်လာသည်။
+        1. အဖြေ မဖွင့်ခင် ကိုယ်ထင်တာနဲ့ ဘာကြောင့်လဲ ဆိုတာကို ရေးထားပါ။
+        2. Preview ထဲက **Try it** ကို ဖွင့်ပြီး **Check prediction** နဲ့ တိုက်ကြည့်ပါ။
+        3. try.js ထဲမှာ ဒုတိယပွဲ စချိန် 4 ကို 3 လို့ပြောင်းပါ။ ပထမပွဲနဲ့ နောက်ဆုံးပွဲကြား ဘယ်သူ ညပ်သွားသလဲ။
+        4. အဖြေ နှစ်ခု ကွာခြားတာကို ရှင်းပြတဲ့ စာကြောင်းကို algorithm.js ထဲမှာ ရှာပါ။
 
+        ## နမူနာကို ပြန်တွက်ကြည့်မယ်
+
+        ခန်းမ လွတ်ချိန်ကို ကြည့်ပါ။ A [0, 12) ကို ယူရင် တစ်ပွဲတည်း။ C, E ကို ယူရင် နှစ်ပွဲ။ B, D, F အစဉ်နဲ့ သုံးပွဲ ရတယ်။ အစောဆုံး ပြီးချိန်က နောက်လူအတွက် အခန်းကို အမြန်ဆုံး လွှတ်ပေးတယ်။
+
+        ### What does going first save?
+
+        - Best list → X     Y     Z
+        - Earliest → end(B) ≤ end(X)
+        - Next → end(X) ≤ start(Y)
+        - Replace → B     Y     Z
+        - Repeat → same count, same room
+
+        ### Adjacent jobs, both ready
+
+        - Given → dᵢ > dⱼ
+        - Before → j finishes at T
+        - After → j earlier, i at T
+        - Bound → T − dᵢ < T − dⱼ
+        - Repeat → until no inversion
+
+        ## ပုံထဲက စည်းကမ်း
+
+        EXCHANGE ARGUMENT (EDD) မှာ Swap လုပ်ရမယ့်အတွဲက dᵢ > dⱼ ဖြစ်တဲ့ ဘေးချင်းကပ် နှစ်ခု။ EXCHANGE (i, j) → (j, i) လုပ်လိုက်ရင် အများဆုံး နောက်ကျချိန် မတိုးနိုင်ဘူး။ Earliest due date (EDD) နဲ့ စီရုံဆို O(n log n)။ အတွဲမှားသမျှ ရေပြတဲ့ သရုပ်ပြကုဒ်က O(n²) ထပ်ကုန်တယ်။ အလုပ်တွေ အစကတည်းက အဆင်သင့်၊ စက်တစ်လုံး၊ ပြောင်းချိန် သုညလို့ ယူထားတယ်။
+
+        ## နောက်တစ်ဆင့်
+
+        B နဲ့ D ကို ပွဲကြေး ၃ စီ၊ C ကို ၁၀ ပေးရင် ဘယ်ပွဲ ရွေးမလဲ။ သင်ခန်းစာ ၁၆ မှာ ဒီပြဿနာ ပြန်ပေါ်မယ်။
+
+        ## ဖတ်စရာ
+
+        - [Kleinberg & Tardos — Algorithm Design, §§4.1–4.2 · Interval scheduling and minimizing maximum lateness](https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259/9780321295354)
+        - [Jeff Erickson — Algorithms, ch. 4 · Greedy choices and exchange arguments](https://jeffe.cs.illinois.edu/teaching/algorithms/book/04-greedy.pdf)
+        - [Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, §15.1 · Activity selection](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/)
+      try.js: |
+        import { selectIntervals } from "./algorithm.js";
+
+        export const start = 4;
+
+        export function check() {
+          const jobs = [
+            { id: "B", s: 0, f: 4 },
+            { id: "D", s: start, f: 8 },
+            { id: "F", s: 8, f: 12 },
+          ];
+          return selectIntervals(jobs, "eft").map(x => x.id).join(" ");
+        }
   slides:
-    - id: s1-greedy-traps
+    - id: hall
       contentType: html
-      name: "Counterexamples First — Why Earliest Start & Shortest Duration Fail"
+      name: One hall. How many bookings?
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg13a" cx="22%" cy="14%" r="85%">
-              <stop offset="0%" stop-color="#182236"/>
-              <stop offset="62%" stop-color="#0d1320"/>
-              <stop offset="100%" stop-color="#080c14"/>
-            </radialGradient>
-            <pattern id="grid13a" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <rect width="1600" height="900" fill="url(#bg13a)"/>
-          <rect width="1600" height="900" fill="url(#grid13a)"/>
-
-          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">MODULE 4 · LESSON 13 · GREEDY ALGORITHMS &amp; FORMAL PROOFS</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Counterexamples First: Why Most Greedy Rules Fail</text>
-          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
-
-          <!-- Column 1: Earliest Start Trap -->
-          <text x="84" y="232" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">TRAP 01 · EARLIEST START TIME</text>
-          <text x="84" y="264" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">Picks 1 giant job that blocks everything:</text>
-          <line x1="84" y1="455" x2="500" y2="455" stroke="rgba(242,237,228,0.22)" stroke-width="1.5"/>
-          <rect x="88" y="308" width="404" height="30" rx="6" fill="#e87a6a" fill-opacity="0.88"/>
-          <text x="290" y="329" text-anchor="middle" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="16" font-weight="700">A [0, 12]  (PICKED → BLOCKS ALL)</text>
-          <rect x="88" y="356" width="128" height="24" rx="5" fill="rgba(148,163,184,0.15)" stroke="rgba(148,163,184,0.4)" stroke-dasharray="4 3"/>
-          <rect x="226" y="356" width="128" height="24" rx="5" fill="rgba(148,163,184,0.15)" stroke="rgba(148,163,184,0.4)" stroke-dasharray="4 3"/>
-          <rect x="364" y="356" width="128" height="24" rx="5" fill="rgba(148,163,184,0.15)" stroke="rgba(148,163,184,0.4)" stroke-dasharray="4 3"/>
-          <text x="84" y="510" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="22" font-weight="700">Result: 1 job  (OPT = 3)</text>
-          <text x="84" y="548" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">Can be arbitrarily bad: 1 vs n jobs!</text>
-
-          <line x1="542" y1="210" x2="542" y2="604" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <!-- Column 2: Shortest Duration Trap -->
-          <text x="584" y="232" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">TRAP 02 · SHORTEST DURATION</text>
-          <text x="584" y="264" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">Short middle job bridges two neighbors:</text>
-          <line x1="584" y1="455" x2="1000" y2="455" stroke="rgba(242,237,228,0.22)" stroke-width="1.5"/>
-          <rect x="588" y="308" width="186" height="26" rx="5" fill="rgba(148,163,184,0.15)" stroke="rgba(148,163,184,0.4)" stroke-dasharray="4 3"/>
-          <rect x="810" y="308" width="186" height="26" rx="5" fill="rgba(148,163,184,0.15)" stroke="rgba(148,163,184,0.4)" stroke-dasharray="4 3"/>
-          <rect x="740" y="352" width="106" height="30" rx="6" fill="#e4b363" fill-opacity="0.9"/>
-          <text x="793" y="373" text-anchor="middle" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="15" font-weight="700">SHORT</text>
-          <text x="584" y="510" fill="#e4b363" font-family="ui-monospace,monospace" font-size="22" font-weight="700">Result: 1 job  (OPT = 2)</text>
-          <text x="584" y="548" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">Even "fewest conflicts" fails on 11 jobs!</text>
-
-          <line x1="1044" y1="210" x2="1044" y2="604" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <!-- Column 3: Earliest Finish Time (Optimal!) -->
-          <text x="1086" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">OPTIMAL · EARLIEST FINISH (EFT)</text>
-          <text x="1086" y="264" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">Frees the resource as early as possible:</text>
-          <line x1="1086" y1="455" x2="1510" y2="455" stroke="rgba(242,237,228,0.22)" stroke-width="1.5"/>
-          <rect x="1090" y="308" width="132" height="30" rx="6" fill="#5fd3a7" fill-opacity="0.9"/>
-          <text x="1156" y="329" text-anchor="middle" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="15" font-weight="700">B [0, 4]</text>
-          <rect x="1230" y="352" width="132" height="30" rx="6" fill="#5fd3a7" fill-opacity="0.9"/>
-          <text x="1296" y="373" text-anchor="middle" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="15" font-weight="700">D [4, 8]</text>
-          <rect x="1370" y="396" width="132" height="30" rx="6" fill="#5fd3a7" fill-opacity="0.9"/>
-          <text x="1436" y="417" text-anchor="middle" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="15" font-weight="700">F [8, 12]</text>
-          <line x1="1222" y1="296" x2="1222" y2="455" stroke="#e4b363" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <line x1="1362" y1="296" x2="1362" y2="455" stroke="#e4b363" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <text x="1086" y="510" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">Result: 3 jobs  (PROVEN OPT)</text>
-          <text x="1086" y="548" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">O(n log n) sort + linear scan!</text>
-
-          <!-- Bottom Principle Rule -->
-          <line x1="84" y1="638" x2="1516" y2="638" stroke="rgba(228,179,99,0.28)" stroke-width="1.5"/>
-          <text x="84" y="688" fill="#e4b363" font-family="ui-monospace,monospace" font-size="20" font-weight="700">GOLDEN RULE OF GREEDY DESIGN (KLEINBERG &amp; TARDOS CH. 4):</text>
-          <text x="84" y="732" fill="#f6f1e7" font-family="system-ui,sans-serif" font-size="22">Never trust a greedy heuristic without a formal proof — either "Greedy Stays Ahead" or an "Exchange Argument".</text>
-
-          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Kleinberg &amp; Tardos, Algorithm Design §4.1 · CLRS 4e §15.1 · Jeff Erickson, Algorithms Ch. 4</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>One hall. How many bookings?</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">GREEDY SCHEDULING</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    13    +    01</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">One hall. How many bookings?</text>
+          <text x="335" y="315" fill="#aabacc" font-family="Menlo,monospace" font-size="33" font-weight="500" text-anchor="middle">0</text>
+          <rect x="335" y="335" width="2" height="430" rx="0" fill="#344459" stroke="none" stroke-width="2"/>
+          <text x="426.6666666666667" y="315" fill="#aabacc" font-family="Menlo,monospace" font-size="33" font-weight="500" text-anchor="middle">1</text>
+          <rect x="426.6666666666667" y="335" width="2" height="430" rx="0" fill="#344459" stroke="none" stroke-width="2"/>
+          <text x="518.3333333333334" y="315" fill="#aabacc" font-family="Menlo,monospace" font-size="33" font-weight="500" text-anchor="middle">2</text>
+          <rect x="518.3333333333334" y="335" width="2" height="430" rx="0" fill="#344459" stroke="none" stroke-width="2"/>
+          <text x="610" y="315" fill="#aabacc" font-family="Menlo,monospace" font-size="33" font-weight="500" text-anchor="middle">3</text>
+          <rect x="610" y="335" width="2" height="430" rx="0" fill="#344459" stroke="none" stroke-width="2"/>
+          <text x="701.6666666666667" y="315" fill="#aabacc" font-family="Menlo,monospace" font-size="33" font-weight="500" text-anchor="middle">4</text>
+          <rect x="701.6666666666667" y="335" width="2" height="430" rx="0" fill="#344459" stroke="none" stroke-width="2"/>
+          <text x="793.3333333333334" y="315" fill="#aabacc" font-family="Menlo,monospace" font-size="33" font-weight="500" text-anchor="middle">5</text>
+          <rect x="793.3333333333334" y="335" width="2" height="430" rx="0" fill="#344459" stroke="none" stroke-width="2"/>
+          <text x="885" y="315" fill="#aabacc" font-family="Menlo,monospace" font-size="33" font-weight="500" text-anchor="middle">6</text>
+          <rect x="885" y="335" width="2" height="430" rx="0" fill="#344459" stroke="none" stroke-width="2"/>
+          <text x="976.6666666666667" y="315" fill="#aabacc" font-family="Menlo,monospace" font-size="33" font-weight="500" text-anchor="middle">7</text>
+          <rect x="976.6666666666667" y="335" width="2" height="430" rx="0" fill="#344459" stroke="none" stroke-width="2"/>
+          <text x="1068.3333333333335" y="315" fill="#aabacc" font-family="Menlo,monospace" font-size="33" font-weight="500" text-anchor="middle">8</text>
+          <rect x="1068.3333333333335" y="335" width="2" height="430" rx="0" fill="#344459" stroke="none" stroke-width="2"/>
+          <text x="1160" y="315" fill="#aabacc" font-family="Menlo,monospace" font-size="33" font-weight="500" text-anchor="middle">9</text>
+          <rect x="1160" y="335" width="2" height="430" rx="0" fill="#344459" stroke="none" stroke-width="2"/>
+          <text x="1251.6666666666667" y="315" fill="#aabacc" font-family="Menlo,monospace" font-size="33" font-weight="500" text-anchor="middle">10</text>
+          <rect x="1251.6666666666667" y="335" width="2" height="430" rx="0" fill="#344459" stroke="none" stroke-width="2"/>
+          <text x="1343.3333333333335" y="315" fill="#aabacc" font-family="Menlo,monospace" font-size="33" font-weight="500" text-anchor="middle">11</text>
+          <rect x="1343.3333333333335" y="335" width="2" height="430" rx="0" fill="#344459" stroke="none" stroke-width="2"/>
+          <text x="1435" y="315" fill="#aabacc" font-family="Menlo,monospace" font-size="33" font-weight="500" text-anchor="middle">12</text>
+          <rect x="1435" y="335" width="2" height="430" rx="0" fill="#344459" stroke="none" stroke-width="2"/>
+          <text x="120" y="399.75" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="35" font-weight="600" text-anchor="start">A</text>
+          <rect x="335" y="354.75" width="1100" height="66" rx="10" fill="#4c6885" stroke="none" stroke-width="2"/>
+          <text x="885" y="398.75" fill="#eef4f5" font-family="Menlo,monospace" font-size="32" font-weight="700" text-anchor="middle">All day</text>
+          <text x="120" y="507.25" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="35" font-weight="600" text-anchor="start">B</text>
+          <rect x="335" y="462.25" width="366.66666666666674" height="66" rx="10" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="518.3333333333334" y="506.25" fill="#0c1521" font-family="Menlo,monospace" font-size="32" font-weight="700" text-anchor="middle">0 to 4</text>
+          <text x="120" y="614.75" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="35" font-weight="600" text-anchor="start">D</text>
+          <rect x="701.6666666666667" y="569.75" width="366.66666666666674" height="66" rx="10" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="885.0000000000001" y="613.75" fill="#0c1521" font-family="Menlo,monospace" font-size="32" font-weight="700" text-anchor="middle">4 to 8</text>
+          <text x="120" y="722.25" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="35" font-weight="600" text-anchor="start">F</text>
+          <rect x="1068.3333333333335" y="677.25" width="366.6666666666665" height="66" rx="10" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="1251.6666666666667" y="721.25" fill="#0c1521" font-family="Menlo,monospace" font-size="32" font-weight="700" text-anchor="middle">8 to 12</text>
         </svg>
-
-    - id: s1b-counterexample-and-stays-ahead-trace
+    - id: conflict
       contentType: html
-      name: "Fewest-Conflicts Counterexample + Interval Partitioning & 5-Job Lateness Hand-Trace"
+      name: The shortest booking
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="a13-bg1" cx="18%" cy="6%" r="85%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="68%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="a13-grid1" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.038)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 32px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .body{font:500 17px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 16.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
-            .tag{font:700 15px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1px}
-            .cite{font:600 15.5px system-ui,sans-serif;fill:#94a3b8}
-          </style>
-          <rect width="1600" height="900" fill="url(#a13-bg1)"/>
-          <rect width="1600" height="900" fill="url(#a13-grid1)"/>
-          <text x="60" y="72" class="tag" fill="#e4b363">COUNTEREXAMPLES &amp; HAND TRACE · KLEINBERG &amp; TARDOS §4.1–4.2</text>
-          <text x="60" y="130" class="title">Trap 03 Fewest Conflicts + Min-Rooms &amp; SPT vs EDD 5-Job လက်တွက် ဇယား</text>
-
-          <!-- Left Plate: Fewest Conflicts & Interval Partitioning -->
-          <rect x="60" y="174" width="725" height="610" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(232,122,106,0.36)" stroke-width="1.8"/>
-          <text x="90" y="220" class="tag" fill="#e87a6a">1. TRAP 03: FEWEST CONFLICTS FAILS ON 11 INTERVALS (KT §4.1)</text>
-
-          <rect x="90" y="244" width="665" height="234" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
-          <!-- 4 top optimal intervals -->
-          <rect x="130" y="266" width="136" height="26" rx="5" fill="rgba(95,211,167,0.28)" stroke="#5fd3a7"/>
-          <rect x="280" y="266" width="136" height="26" rx="5" fill="rgba(95,211,167,0.28)" stroke="#5fd3a7"/>
-          <rect x="430" y="266" width="136" height="26" rx="5" fill="rgba(95,211,167,0.28)" stroke="#5fd3a7"/>
-          <rect x="580" y="266" width="136" height="26" rx="5" fill="rgba(95,211,167,0.28)" stroke="#5fd3a7"/>
-          <!-- Middle 2-conflict trap bridging 2nd & 3rd -->
-          <rect x="334" y="308" width="178" height="28" rx="5" fill="#e87a6a"/>
-          <text x="423" y="327" text-anchor="middle" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="13" font-weight="700">2 conflicts (TRAP!)</text>
-          <!-- 3 extra blockers under 1st/2nd and 3rd/4th so top middle two have 3+ conflicts -->
-          <rect x="200" y="352" width="124" height="16" rx="4" fill="rgba(148,163,184,0.22)"/>
-          <rect x="200" y="376" width="124" height="16" rx="4" fill="rgba(148,163,184,0.22)"/>
-          <rect x="200" y="400" width="124" height="16" rx="4" fill="rgba(148,163,184,0.22)"/>
-          <rect x="522" y="352" width="124" height="16" rx="4" fill="rgba(148,163,184,0.22)"/>
-          <rect x="522" y="376" width="124" height="16" rx="4" fill="rgba(148,163,184,0.22)"/>
-          <rect x="522" y="400" width="124" height="16" rx="4" fill="rgba(148,163,184,0.22)"/>
-          <text x="114" y="456" class="body" fill="#e87a6a">Fewest-Conflicts picks red (only 2 conflicts) → max 3 jobs vs OPT 4!</text>
-
-          <rect x="90" y="496" width="665" height="264" rx="14" fill="rgba(110,181,255,0.08)" stroke="rgba(110,181,255,0.35)"/>
-          <text x="114" y="538" class="h2" fill="#6eb5ff">Dual Problem: Interval Partitioning (Min Lecture Halls):</text>
-          <text x="114" y="582" class="body">အလုပ် အားလုံး ကို အခန်းအနည်းဆုံး ခွဲထည့်ချင်ရင် Earliest Finish မဟုတ်ဘဲ:</text>
-          <text x="114" y="626" class="math" fill="#5fd3a7">Sort by Earliest Start + Min-Heap of Room Finish Times!</text>
-          <text x="114" y="672" class="body">Proof: အခန်းအသစ် k ဖွင့်တိုင်း အချိန်တစ်ခုတည်းမှာ အလုပ် k ခု ထပ်နေလို့</text>
-          <text x="114" y="718" class="math" fill="#e4b363">Rooms Used = Depth d (Lower Bound) ⇒ 100% Optimal!</text>
-
-          <!-- Right Plate: Exact Live Lab 5-Job SPT vs EDD Trace -->
-          <rect x="815" y="174" width="725" height="610" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.36)" stroke-width="1.8"/>
-          <text x="845" y="220" class="tag" fill="#5fd3a7">2. EXACT LIVE LAB TRACE: SPT (L_max=8) VS EDD (L_max=0)</text>
-
-          <rect x="845" y="244" width="665" height="234" rx="14" fill="rgba(232,122,106,0.08)" stroke="rgba(232,122,106,0.36)"/>
-          <text x="869" y="284" class="h2" fill="#e87a6a">SPT Heuristic (Shortest Time t first → 8 Inversions!):</text>
-          <text x="869" y="328" class="math" fill="#cbd5e1">J3(t=2,d=9) → f=2, L=0 · J5(t=2,d=15) → f=4, L=0</text>
-          <text x="869" y="366" class="math" fill="#cbd5e1">J1(t=3,d=14) → f=7, L=0 · J4(t=3,d=8) → f=10, L=2</text>
-          <text x="869" y="404" class="math" fill="#e87a6a">J2(t=4,d=6) → f=14, L = 14 − 6 = 8!! (Disaster!)</text>
-          <text x="869" y="452" class="body" fill="#cbd5e1">Urgent deadline d=6 ကို အရှည်ဆုံးမို့ နောက်ဆုံး ချန်ထားမိ!</text>
-
-          <rect x="845" y="496" width="665" height="264" rx="14" fill="rgba(95,211,167,0.08)" stroke="rgba(95,211,167,0.36)"/>
-          <text x="869" y="538" class="h2" fill="#5fd3a7">EDD Optimal (Sort by Deadline d asc → 0 Inversions!):</text>
-          <text x="869" y="582" class="math" fill="#f6f1e7">J2(t=4,d=6) → f=4 ≤ 6 (L=0) · J4(t=3,d=8) → f=7 ≤ 8</text>
-          <text x="869" y="622" class="math" fill="#f6f1e7">J3(t=2,d=9) → f=9 ≤ 9 (L=0) · J1(t=3,d=14) → f=12 ≤ 14</text>
-          <text x="869" y="662" class="math" fill="#5fd3a7">J5(t=2,d=15) → f=14 ≤ 15 (L=0) ⇒ L_max = 0 (ALL ON TIME!)</text>
-          <text x="869" y="718" class="body" fill="#e4b363">Notice: Job duration t ကို လုံးဝ မကြည့်ဘဲ Deadline d တစ်ခုတည်း စီ!</text>
-
-          <rect x="60" y="810" width="1480" height="52" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
-          <text x="86" y="843" class="cite">Books: Kleinberg &amp; Tardos §4.1 (Interval Partitioning, 11-Job Counterexample) &amp; §4.2 (EDD Scheduling)</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>The shortest booking</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">GREEDY SCHEDULING</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    13    +    02</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">The shortest booking</text>
+          <text x="335" y="315" fill="#aabacc" font-family="Menlo,monospace" font-size="33" font-weight="500" text-anchor="middle">0</text>
+          <rect x="335" y="335" width="2" height="336" rx="0" fill="#344459" stroke="none" stroke-width="2"/>
+          <text x="472.5" y="315" fill="#aabacc" font-family="Menlo,monospace" font-size="33" font-weight="500" text-anchor="middle">1</text>
+          <rect x="472.5" y="335" width="2" height="336" rx="0" fill="#344459" stroke="none" stroke-width="2"/>
+          <text x="610" y="315" fill="#aabacc" font-family="Menlo,monospace" font-size="33" font-weight="500" text-anchor="middle">2</text>
+          <rect x="610" y="335" width="2" height="336" rx="0" fill="#344459" stroke="none" stroke-width="2"/>
+          <text x="747.5" y="315" fill="#aabacc" font-family="Menlo,monospace" font-size="33" font-weight="500" text-anchor="middle">3</text>
+          <rect x="747.5" y="335" width="2" height="336" rx="0" fill="#344459" stroke="none" stroke-width="2"/>
+          <text x="885" y="315" fill="#aabacc" font-family="Menlo,monospace" font-size="33" font-weight="500" text-anchor="middle">4</text>
+          <rect x="885" y="335" width="2" height="336" rx="0" fill="#344459" stroke="none" stroke-width="2"/>
+          <text x="1022.5" y="315" fill="#aabacc" font-family="Menlo,monospace" font-size="33" font-weight="500" text-anchor="middle">5</text>
+          <rect x="1022.5" y="335" width="2" height="336" rx="0" fill="#344459" stroke="none" stroke-width="2"/>
+          <text x="1160" y="315" fill="#aabacc" font-family="Menlo,monospace" font-size="33" font-weight="500" text-anchor="middle">6</text>
+          <rect x="1160" y="335" width="2" height="336" rx="0" fill="#344459" stroke="none" stroke-width="2"/>
+          <text x="1297.5" y="315" fill="#aabacc" font-family="Menlo,monospace" font-size="33" font-weight="500" text-anchor="middle">7</text>
+          <rect x="1297.5" y="335" width="2" height="336" rx="0" fill="#344459" stroke="none" stroke-width="2"/>
+          <text x="1435" y="315" fill="#aabacc" font-family="Menlo,monospace" font-size="33" font-weight="500" text-anchor="middle">8</text>
+          <rect x="1435" y="335" width="2" height="336" rx="0" fill="#344459" stroke="none" stroke-width="2"/>
+          <text x="120" y="402" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="35" font-weight="600" text-anchor="start">B</text>
+          <rect x="335" y="357" width="550" height="66" rx="10" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="610" y="401" fill="#0c1521" font-family="Menlo,monospace" font-size="32" font-weight="700" text-anchor="middle">0 to 4</text>
+          <text x="120" y="514" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="35" font-weight="600" text-anchor="start">C</text>
+          <rect x="747.5" y="469" width="275" height="66" rx="10" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="885" y="513" fill="#0c1521" font-family="Menlo,monospace" font-size="32" font-weight="700" text-anchor="middle">3 to 5</text>
+          <text x="120" y="626" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="35" font-weight="600" text-anchor="start">D</text>
+          <rect x="885" y="581" width="550" height="66" rx="10" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="1160" y="625" fill="#0c1521" font-family="Menlo,monospace" font-size="32" font-weight="700" text-anchor="middle">4 to 8</text>
         </svg>
-
-    - id: s2-exchange-lateness
+    - id: late
       contentType: html
-      name: "Proof Template #2 — Inversion Elimination & Exchange Argument (EDD)"
+      name: Now every job must finish
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg13b" cx="76%" cy="16%" r="85%">
-              <stop offset="0%" stop-color="#192136"/>
-              <stop offset="65%" stop-color="#0d1320"/>
-              <stop offset="100%" stop-color="#080c14"/>
-            </radialGradient>
-            <pattern id="grid13b" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-            <marker id="ar-ex" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#e4b363"/>
-            </marker>
-          </defs>
-          <rect width="1600" height="900" fill="url(#bg13b)"/>
-          <rect width="1600" height="900" fill="url(#grid13b)"/>
-
-          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">PROOF TEMPLATE #2 · EXCHANGE ARGUMENT (KLEINBERG &amp; TARDOS §4.2)</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="42" font-weight="700">Minimizing Maximum Lateness: Swapping Adjacent Inversions</text>
-          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
-
-          <!-- Left Column: Visual Gantt Swap Diagram -->
-          <text x="76" y="232" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="17.5" font-weight="700">BEFORE SWAP: SCHEDULE O HAS ADJACENT INVERSION (dᵢ &gt; dⱼ)</text>
-          <rect x="76" y="264" width="100" height="58" rx="6" fill="rgba(148,163,184,0.12)" stroke="rgba(148,163,184,0.3)"/>
-          <text x="126" y="299" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">prefix</text>
-          <rect x="180" y="264" width="210" height="58" rx="6" fill="rgba(232,122,106,0.22)" stroke="#e87a6a" stroke-width="2.2"/>
-          <text x="285" y="290" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Job i (tᵢ)</text>
-          <text x="285" y="312" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="13.5">deadline dᵢ (LATER)</text>
-          <rect x="394" y="264" width="186" height="58" rx="6" fill="rgba(110,181,255,0.2)" stroke="#6eb5ff" stroke-width="2.2"/>
-          <text x="487" y="290" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Job j (tⱼ)</text>
-          <text x="487" y="312" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="13">deadline dⱼ (URGENT)</text>
-          <rect x="584" y="264" width="100" height="58" rx="6" fill="rgba(148,163,184,0.12)" stroke="rgba(148,163,184,0.3)"/>
-          <text x="634" y="299" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">suffix</text>
-          <line x1="582" y1="252" x2="582" y2="332" stroke="#5fd3a7" stroke-width="2" stroke-dasharray="5 4"/>
-          <text x="582" y="352" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15">fⱼ = s + tᵢ + tⱼ</text>
-
-          <!-- Swap arrow -->
-          <line x1="365" y1="358" x2="365" y2="420" stroke="#e4b363" stroke-width="3" marker-end="url(#ar-ex)"/>
-          <text x="385" y="396" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">EXCHANGE (i, j) → (j, i)</text>
-
-          <text x="76" y="468" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17.5" font-weight="700">AFTER SWAP: SCHEDULE O' (1 FEWER INVERSION, SAME ENDPOINT!)</text>
-          <rect x="76" y="498" width="100" height="58" rx="6" fill="rgba(148,163,184,0.12)" stroke="rgba(148,163,184,0.3)"/>
-          <text x="126" y="533" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">prefix</text>
-          <rect x="180" y="498" width="186" height="58" rx="6" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7" stroke-width="2.2"/>
-          <text x="273" y="524" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Job j (tⱼ)</text>
-          <text x="273" y="546" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="13.5">finishes EARLIER!</text>
-          <rect x="370" y="498" width="210" height="58" rx="6" fill="rgba(228,179,99,0.2)" stroke="#e4b363" stroke-width="2.2"/>
-          <text x="475" y="524" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Job i (tᵢ)</text>
-          <text x="475" y="546" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="13.5">f'ᵢ = fⱼ (old end!)</text>
-          <rect x="584" y="498" width="100" height="58" rx="6" fill="rgba(148,163,184,0.12)" stroke="rgba(148,163,184,0.3)"/>
-          <text x="634" y="533" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">suffix</text>
-
-          <line x1="582" y1="488" x2="582" y2="570" stroke="#5fd3a7" stroke-width="2" stroke-dasharray="5 4"/>
-          <text x="582" y="588" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15">f'ᵢ = fⱼ (same end!)</text>
-          <text x="76" y="636" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19.5">• Prefix and suffix completion times are 100% UNCHANGED!</text>
-          <text x="76" y="672" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19.5">• Total duration tᵢ + tⱼ is identical before and after swap.</text>
-
-          <!-- Vertical Divider -->
-          <line x1="768" y1="210" x2="768" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <!-- Right Column: Formal Algebraic Proof -->
-          <text x="822" y="232" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">FORMAL INEQUALITY PROOF (KT THEOREM 4.4–4.5)</text>
-
-          <text x="822" y="286" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">1. Job j moves strictly earlier:</text>
-          <text x="848" y="324" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="21">f'ⱼ &lt; fⱼ   ⇒   L'ⱼ ≤ Lⱼ</text>
-
-          <line x1="822" y1="356" x2="1500" y2="356" stroke="rgba(242,237,228,0.1)"/>
-          <text x="822" y="400" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">2. Job i finishes at old fⱼ, with larger deadline dᵢ &gt; dⱼ:</text>
-          <text x="848" y="442" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="22">L'ᵢ  =  f'ᵢ − dᵢ  =  fⱼ − dᵢ</text>
-          <text x="848" y="484" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="22">     &lt;  fⱼ − dⱼ  =  Lⱼ</text>
-
-          <line x1="822" y1="518" x2="1500" y2="518" stroke="rgba(242,237,228,0.1)"/>
-          <text x="822" y="562" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">3. Therefore Maximum Lateness NEVER increases:</text>
-          <text x="848" y="606" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="22">max(L'ᵢ, L'ⱼ)  ≤  Lⱼ  ≤  L_max(O)</text>
-
-          <line x1="822" y1="642" x2="1500" y2="642" stroke="rgba(242,237,228,0.1)"/>
-          <text x="822" y="688" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">4. Repeat at most n(n−1)/2 adjacent swaps:</text>
-          <text x="822" y="726" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">Every inversion vanishes ⇒ O transforms into EDD</text>
-          <text x="822" y="758" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="20">with L_max(EDD) ≤ L_max(O). Q.E.D.!</text>
-
-          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Kleinberg &amp; Tardos §4.2 (Theorem 4.4–4.5) · Jeff Erickson Ch. 4 (Exchange Arguments)</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Now every job must finish</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">GREEDY SCHEDULING</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    13    +    03</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Now every job must finish</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Job i</text>
+          <text x="996" y="387.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">3 hours    due at 10</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Job j</text>
+          <text x="996" y="559.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">4 hours    due at 5</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Start</text>
+          <text x="996" y="731.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">Both ready at 0</text>
         </svg>
-
-    - id: s2b-exchange-step-trace-and-idle
+    - id: swap
       contentType: html
-      name: "Adjacent Inversion Existence Lemma + 4-Variant Greedy vs DP Diagnostic Matrix"
+      name: Finish time minus due date
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="a13-bg2" cx="18%" cy="6%" r="85%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="68%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="a13-grid2" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.038)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 34px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .body{font:500 17px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 16.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
-            .tag{font:700 15.5px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.2px}
-            .cite{font:600 15.5px system-ui,sans-serif;fill:#94a3b8}
-          </style>
-          <rect width="1600" height="900" fill="url(#a13-bg2)"/>
-          <rect width="1600" height="900" fill="url(#a13-grid2)"/>
-          <text x="60" y="72" class="tag" fill="#e4b363">RIGOROUS PROOF DETAILS · KLEINBERG &amp; TARDOS LEMMA 4.3–4.4 · ERICKSON CH. 4</text>
-          <text x="60" y="130" class="title">Adjacent Inversion Existence Lemma (KT §4.2) + Scheduling ၄ မျိုး ခွဲခြားဇယား</text>
-
-          <!-- Left Plate: Idle Gap + Adjacent Inversion Lemma -->
-          <rect x="60" y="172" width="725" height="618" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.36)" stroke-width="1.8"/>
-          <text x="90" y="218" class="tag" fill="#e4b363">1. TWO HIDDEN LEMMAS THAT MAKE EXCHANGE RIGOROUS</text>
-
-          <rect x="90" y="242" width="665" height="184" rx="14" fill="#0d1320" stroke="rgba(110,181,255,0.35)"/>
-          <text x="114" y="280" class="h2" fill="#6eb5ff">Lemma A (No Idle Time): Gaps Can Always Be Closed</text>
-          <text x="114" y="320" class="body">OPT schedule ထဲမှာ CPU အားနေတဲ့ gap ရှိရင် နောက်အလုပ်တွေ</text>
-          <text x="114" y="356" class="body">ရှေ့ဆွဲကပ်လိုက်တာနဲ့ ပြီးချိန် f_k တိုင်း လျော့ပြီး L_max ဘယ်တော့မှ မတိုး!</text>
-          <text x="114" y="398" class="math" fill="#5fd3a7">⇒ Only need to compare tight, zero-idle permutations!</text>
-
-          <rect x="90" y="444" width="665" height="324" rx="14" fill="rgba(184,156,247,0.08)" stroke="rgba(184,156,247,0.35)"/>
-          <text x="114" y="482" class="h2" fill="#b89cf7">Lemma B (Why an ADJACENT Inversion Must Exist):</text>
-          <text x="114" y="522" class="body">Schedule O မှာ inversion ၁ ခုခု ရှိရင် ကပ်ရက် (i, i+1) inversion အမြဲ ရှိ:</text>
-          <text x="114" y="564" class="math" fill="#f6f1e7">Contrapositive (00a): If d₁ ≤ d₂ ≤ … ≤ dₙ for all adjacent</text>
-          <text x="114" y="600" class="math" fill="#5fd3a7">pairs ⇒ by transitivity d_a ≤ d_b for ALL a &lt; b (0 inv!)</text>
-          <text x="114" y="652" class="body" fill="#e4b363">Live Lab Concrete Swap: (J1 d=14, J4 d=8) at t=4..10:</text>
-          <text x="114" y="694" class="math" fill="#5fd3a7">Before: L(J4)=10−8=2 → Swap → After: L(J4)=0, L(J1)=0!</text>
-          <text x="114" y="736" class="body" fill="#94a3b8">Bubble-sort style adjacent swaps strictly decrease #inversions to 0!</text>
-
-          <!-- Right Plate: 4-Variant Diagnostic Matrix -->
-          <rect x="815" y="172" width="725" height="618" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.36)" stroke-width="1.8"/>
-          <text x="845" y="218" class="tag" fill="#5fd3a7">2. SCHEDULING DIAGNOSTIC — CHOOSE THE RIGHT ENGINE!</text>
-
-          <rect x="845" y="242" width="665" height="110" rx="12" fill="#0d1320" stroke="rgba(95,211,167,0.34)"/>
-          <text x="869" y="280" class="h2" fill="#5fd3a7">1. Max Count of Disjoint Intervals (1 Room)</text>
-          <text x="869" y="322" class="math" fill="#f6f1e7">EFT Greedy · O(n log n) · Proof: Stays Ahead</text>
-
-          <rect x="845" y="366" width="665" height="110" rx="12" fill="#0d1320" stroke="rgba(110,181,255,0.34)"/>
-          <text x="869" y="404" class="h2" fill="#6eb5ff">2. Schedule ALL Intervals in Min Rooms</text>
-          <text x="869" y="446" class="math" fill="#f6f1e7">Earliest Start + Min-Heap · O(n log n) · Depth d</text>
-
-          <rect x="845" y="490" width="665" height="110" rx="12" fill="#0d1320" stroke="rgba(228,179,99,0.36)"/>
-          <text x="869" y="528" class="h2" fill="#e4b363">3. Minimize Max Lateness (1 Machine, All Jobs)</text>
-          <text x="869" y="570" class="math" fill="#f6f1e7">EDD Greedy · O(n log n) · Proof: Exchange (Inv→0)</text>
-
-          <rect x="845" y="614" width="665" height="154" rx="12" fill="rgba(232,122,106,0.1)" stroke="rgba(232,122,106,0.4)"/>
-          <text x="869" y="652" class="h2" fill="#e87a6a">4. Weighted Interval Max Profit (Weights wᵢ)</text>
-          <text x="869" y="694" class="math" fill="#e87a6a">GREEDY FAILS! → Module 5 DP: O(n log n)!</text>
-          <text x="869" y="736" class="body">OPT(j) = max(wⱼ + OPT(p(j)), OPT(j − 1)) — Lesson 16!</text>
-
-          <rect x="60" y="812" width="1480" height="52" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
-          <text x="86" y="845" class="cite">Books: Kleinberg &amp; Tardos §4.1–4.2 (Lemmas 4.3–4.4) &amp; §6.1 · CLRS 4e §15.1–15.2</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Finish time minus due date</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">GREEDY SCHEDULING</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    13    +    04</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Finish time minus due date</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">i then j</text>
+          <text x="996" y="387.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">3 − 10     7 − 5</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">j then i</text>
+          <text x="996" y="559.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">4 − 5      7 − 10</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Last finish</text>
+          <text x="996" y="731.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">7 either way</text>
         </svg>
-
-    - id: s3-engineering-limits
-      contentType: html
-      name: "Senior Engineering — Where Greedy Shines vs Where Greedy Breaks (Weighted Intervals)"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg13c" cx="50%" cy="12%" r="88%">
-              <stop offset="0%" stop-color="#182236"/>
-              <stop offset="65%" stop-color="#0d1320"/>
-              <stop offset="100%" stop-color="#080c14"/>
-            </radialGradient>
-            <pattern id="grid13c" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <rect width="1600" height="900" fill="url(#bg13c)"/>
-          <rect width="1600" height="900" fill="url(#grid13c)"/>
-
-          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">SENIOR ENGINEERING PERSPECTIVE · GREEDY BOUNDARIES</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Production Scheduling &amp; The Exact Moment Greedy Breaks</text>
-          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
-
-          <!-- Left Column: Real-Time Systems (EDF) -->
-          <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">01 · LINUX SCHED_DEADLINE (EDF)</text>
-          <text x="84" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Liu &amp; Layland (1973) proved preemptive Earliest</text>
-          <text x="102" y="308" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">Deadline First achieves 100% CPU utilization!</text>
-          <text x="84" y="352" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Powers Linux kernel SCHED_DEADLINE, audio</text>
-          <text x="102" y="386" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">DSP pipelines &amp; robotics control loops.</text>
-          <text x="84" y="430" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Interval Partitioning (min rooms = max overlap</text>
-          <text x="102" y="464" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">depth d) uses a Min-Heap by finish time!</text>
-          <line x1="84" y1="518" x2="720" y2="518" stroke="rgba(242,237,228,0.12)"/>
-          <text x="84" y="564" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">TWO PROOF TEMPLATES TO MASTER:</text>
-          <text x="84" y="606" fill="#f6f1e7" font-family="system-ui,sans-serif" font-size="20">1. Greedy Stays Ahead → measure prefix progress</text>
-          <text x="84" y="644" fill="#f6f1e7" font-family="system-ui,sans-serif" font-size="20">2. Exchange Argument → transform OPT into Greedy</text>
-          <text x="84" y="682" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">(Lesson 14 Huffman &amp; Lesson 15 Belady both use Exchange!)</text>
-
-          <line x1="768" y1="210" x2="768" y2="755" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <!-- Right Column: Weighted Interval Counterexample -->
-          <text x="822" y="232" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">02 · ADD WEIGHTS → GREEDY COLLAPSES!</text>
-          <text x="822" y="268" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">Suppose each interval earns revenue wᵢ (Weighted Interval Scheduling):</text>
-
-          <!-- Counterexample Diagram -->
-          <line x1="822" y1="516" x2="1488" y2="516" stroke="rgba(242,237,228,0.22)" stroke-width="1.5"/>
-          <rect x="822" y="330" width="316" height="46" rx="7" fill="rgba(232,122,106,0.25)" stroke="#e87a6a" stroke-width="2.2"/>
-          <text x="980" y="359" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">Job 1 [0, 4] · weight = $2</text>
-          <rect x="1166" y="330" width="316" height="46" rx="7" fill="rgba(232,122,106,0.25)" stroke="#e87a6a" stroke-width="2.2"/>
-          <text x="1324" y="359" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">Job 3 [5, 9] · weight = $2</text>
-
-          <rect x="922" y="416" width="460" height="48" rx="7" fill="rgba(95,211,167,0.25)" stroke="#5fd3a7" stroke-width="2.6"/>
-          <text x="1152" y="446" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18.5" font-weight="700">Job 2 [2, 7] · weight = $100 (OPT!)</text>
-
-          <text x="822" y="576" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="20" font-weight="700">EFT Greedy picks Job 1 + Job 3 = $4</text>
-          <text x="822" y="616" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">True Optimum picks Job 2 alone = $100!</text>
-          <text x="822" y="666" fill="#b89cf7" font-family="system-ui,sans-serif" font-size="20">→ Whenever local irrevocable choices can trap global value,</text>
-          <text x="844" y="700" fill="#b89cf7" font-family="system-ui,sans-serif" font-size="20">switch from Greedy to Dynamic Programming (Module 5!).</text>
-
-          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Kleinberg &amp; Tardos §4.1–4.2 &amp; §6.1 · CLRS 4e §15.1–15.2 · Liu &amp; Layland (1973)</text>
-        </svg>
-
-    - id: s4-recap
-      contentType: html
-      name: "Lesson 13 Recap & Canonical Book References"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg13d" cx="20%" cy="20%" r="80%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="100%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="grid13d" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
-            .body{font:500 19.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
-            .tag{font:700 17px ui-monospace,monospace;letter-spacing:2px;fill:#5fd3a7}
-            .cite{font:600 16px ui-monospace,monospace;fill:#8c96a8}
-          </style>
-          <rect width="1600" height="900" fill="url(#bg13d)"/>
-          <rect width="1600" height="900" fill="url(#grid13d)"/>
-
-          <text x="90" y="76" class="tag">LESSON 13 RECAP · GREEDY PROOF TEMPLATES</text>
-          <text x="90" y="136" class="title">Greedy သက်သေပြနည်း အနှစ်ချုပ် ၄ ချက်</text>
-          <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <text x="90" y="232" class="h2" fill="#e87a6a">၁။ Counterexamples First</text>
-          <text x="90" y="270" class="body">Earliest Start နဲ့ Shortest Duration ကျရှုံး — သက်သေမရှိဘဲ Greedy ကို မယုံရ</text>
-          <line x1="90" y1="302" x2="770" y2="302" stroke="rgba(242,237,228,0.1)"/>
-
-          <text x="90" y="358" class="h2" fill="#5fd3a7">၂။ "Greedy Stays Ahead" Induction (KT §4.1)</text>
-          <text x="90" y="396" class="body">EFT တွင် f(iᵣ) ≤ f(jᵣ) ကို induction နဲ့ သက်သေပြပြီး contradiction ဖြင့် k = m</text>
-          <line x1="90" y1="428" x2="770" y2="428" stroke="rgba(242,237,228,0.1)"/>
-
-          <text x="90" y="484" class="h2" fill="#e4b363">၃။ Exchange Argument — Inversion Elimination (KT §4.2)</text>
-          <text x="90" y="522" class="body">Adjacent inversion (dᵢ &gt; dⱼ) လဲတိုင်း L_max မတိုးဘဲ EDD (0 inv) ရောက်</text>
-          <line x1="90" y1="554" x2="770" y2="554" stroke="rgba(242,237,228,0.1)"/>
-
-          <text x="90" y="610" class="h2" fill="#b89cf7">၄။ Weighted Intervals Break Greedy</text>
-          <text x="90" y="648" class="body">Weight ပါလာလျှင် EFT ကျရှုံး — Module 5 Dynamic Programming သို့ ကူးရ</text>
-
-          <line x1="825" y1="196" x2="825" y2="755" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <text x="870" y="232" class="tag" fill="#e4b363">CANONICAL BOOK REFERENCES</text>
-          <text x="870" y="294" class="h2">• Kleinberg &amp; Tardos (2005)</text>
-          <text x="894" y="328" class="body">Algorithm Design, §4.1 &amp; §4.2 (Theorems 4.1–4.5)</text>
-          <text x="870" y="394" class="h2">• CLRS (4th ed.)</text>
-          <text x="894" y="428" class="body">Introduction to Algorithms, §15.1–15.2</text>
-          <text x="870" y="494" class="h2">• Jeff Erickson (2019)</text>
-          <text x="894" y="528" class="body">Algorithms, Ch. 4 (Greedy Proofs)</text>
-          <line x1="870" y1="588" x2="1485" y2="588" stroke="rgba(242,237,228,0.14)"/>
-          <text x="870" y="650" class="h2" fill="#5fd3a7">Next Lesson 14 → Huffman Coding &amp; Shannon Entropy</text>
-
-          <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
-          <text x="90" y="842" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 13 Complete — Edit LATENESS_JOBS in algorithm.js to test EDD!</text>
-        </svg>
-
   whiteboardAssets:
-    # KT Theorem 4.1–4.2 "Greedy Stays Ahead" Induction (strictly inside 250..1100, 150..650)
-    - {
-        id: gr-title,
-        kind: text,
-        x: 265,
-        y: 162,
-        width: 820,
-        height: 46,
-        text: "KT Theorem 4.1: Greedy Stays Ahead",
-        fontSize: 36,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: gr-claim,
-        kind: text,
-        x: 265,
-        y: 220,
-        width: 820,
-        height: 38,
-        text: "Claim: f(i_r) <= f(j_r) for all r = 1..k",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: gr-b1,
-        kind: rectangle,
-        x: 265,
-        y: 274,
-        width: 390,
-        height: 120,
-        rounded: true,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: gr-b1t,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 290,
-        width: 390,
-        height: 36,
-        text: "Base Case (r = 1)",
-        fontSize: 28,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: gr-b1f,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 336,
-        width: 390,
-        height: 36,
-        text: "EFT => f(i_1) <= f(j_1)",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: gr-arr,
-        kind: freedraw,
-        stroke: arrow-right,
-        x: 660,
-        y: 318,
-        width: 42,
-        height: 32,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: gr-b2,
-        kind: rectangle,
-        x: 708,
-        y: 274,
-        width: 380,
-        height: 120,
-        rounded: true,
-        strokeColor: "#6741d9",
-      }
-    - {
-        id: gr-b2t,
-        kind: text,
-        align: center,
-        x: 708,
-        y: 290,
-        width: 380,
-        height: 36,
-        text: "Step (r - 1 -> r)",
-        fontSize: 28,
-        strokeColor: "#6741d9",
-      }
-    - {
-        id: gr-b2f,
-        kind: text,
-        align: center,
-        x: 708,
-        y: 336,
-        width: 380,
-        height: 36,
-        text: "j_r fits => f(i_r) <= f(j_r)",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: gr-bot,
-        kind: rectangle,
-        x: 265,
-        y: 426,
-        width: 823,
-        height: 150,
-        rounded: true,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: gr-bot1,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 446,
-        width: 823,
-        height: 38,
-        text: "If OPT had m > k: j_(k+1) fits after i_k!",
-        fontSize: 28,
-        strokeColor: "#e03131",
-      }
-    - {
-        id: gr-bot2,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 504,
-        width: 823,
-        height: 38,
-        text: "Contradiction! Greedy stops only when done => k = m",
-        fontSize: 28,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: gr-chk,
-        kind: freedraw,
-        stroke: check,
-        x: 1030,
-        y: 446,
-        width: 42,
-        height: 42,
-        strokeColor: "#2f9e44",
-      }
-
+    - id: ahead-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: What does going first save?
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: ahead-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: X     Y     Z
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: ahead-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 49
+      text: Best list
+      fontSize: 35
+      strokeColor: "#d9480f"
+    - id: ahead-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: ahead-step2
+      kind: text
+      x: 490
+      y: 319
+      width: 580
+      height: 50
+      text: end(B) ≤ end(X)
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: ahead-step2-1
+      kind: text
+      x: 285
+      y: 319
+      width: 204
+      height: 50
+      text: Earliest
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: ahead-step3
+      kind: text
+      x: 490
+      y: 393
+      width: 580
+      height: 50
+      text: end(X) ≤ start(Y)
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: ahead-step3-1
+      kind: text
+      x: 285
+      y: 393
+      width: 204
+      height: 50
+      text: Next
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: ahead-step4
+      kind: text
+      x: 490
+      y: 467
+      width: 580
+      height: 50
+      text: B     Y     Z
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: ahead-step4-1
+      kind: text
+      x: 285
+      y: 467
+      width: 204
+      height: 50
+      text: Replace
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: ahead-step5
+      kind: text
+      x: 490
+      y: 541
+      width: 580
+      height: 50
+      text: same count, same room
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: ahead-step5-1
+      kind: text
+      x: 285
+      y: 541
+      width: 204
+      height: 50
+      text: Repeat
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: ahead-step5-2
+      kind: rectangle
+      x: 265
+      y: 529
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
+    - id: order-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: Adjacent jobs, both ready
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: order-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: dᵢ > dⱼ
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: order-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: Given
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: order-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: order-step2
+      kind: text
+      x: 490
+      y: 319
+      width: 580
+      height: 50
+      text: j finishes at T
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: order-step2-1
+      kind: text
+      x: 285
+      y: 319
+      width: 204
+      height: 50
+      text: Before
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: order-step3
+      kind: text
+      x: 490
+      y: 393
+      width: 580
+      height: 50
+      text: j earlier, i at T
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: order-step3-1
+      kind: text
+      x: 285
+      y: 393
+      width: 204
+      height: 50
+      text: After
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: order-step4
+      kind: text
+      x: 490
+      y: 467
+      width: 580
+      height: 50
+      text: T − dᵢ < T − dⱼ
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: order-step4-1
+      kind: text
+      x: 285
+      y: 467
+      width: 204
+      height: 50
+      text: Bound
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: order-step5
+      kind: text
+      x: 490
+      y: 541
+      width: 580
+      height: 50
+      text: until no inversion
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: order-step5-1
+      kind: text
+      x: 285
+      y: 541
+      width: 204
+      height: 50
+      text: Repeat
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: order-step5-2
+      kind: rectangle
+      x: 265
+      y: 529
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
+  pdf:
+    asset: algorithm-design-festival.pdf
+    sha256: f6521a1d90d5d8e55d26a49513761e75428b6b3dd5adbd34d8bf765957204258
+    pages:
+      - 1
+      - 1
 build:
   voiceProfile: pocket-alba-v1
   seed: 9613
-
 runtime:
   kind: webcontainer
   adapterVersion: 1
@@ -1017,397 +908,745 @@ runtime:
   runCommand: pnpm dev
   expectedPort: 5173
   environment: {}
-
 scenes:
-  - id: greedy-counterexamples
-    chapter: "Counterexamples First — ဘာလို့ Greedy တိုင်း မမှန်တာလဲ"
-    narration: >-
-      [[mark:s1-start]] မင်္ဂလာပါ ခင်ဗျာ။ Algorithm Analysis and Design Module 4 — Greedy Algorithms
-      နဲ့ Formal Optimality Proofs ရဲ့ ပထမဆုံးသင်ခန်းစာ ၁၃ ကနေ ကြိုဆိုပါတယ်။
-      [[mark:s1-books]] ဒီနေ့သင်ခန်းစာကို Jon Kleinberg နဲ့ Éva Tardos ရဲ့ Algorithm Design အခန်း ၄
-      အပိုင်း ၁ နဲ့ ၂၊ CLRS စတုတ္ထအကြိမ်ထုတ် အခန်း ၁၅ နဲ့ Jeff Erickson ရဲ့ Algorithms အခန်း ၄
-      တို့အပေါ် အခြေခံပြီး သင်ကြားသွားမှာ ဖြစ်ပါတယ်။
-      [[mark:s1-traps]] Greedy algorithm တွေက ရေးရလွယ်သလောက် ထောင်ချောက် အရမ်းများပါတယ်။ Interval
-      Scheduling ပြဿနာ — အခန်းတစ်ခန်းတည်းမှာ အချိန်မထပ်ဘဲ အလုပ်အများဆုံး ရွေးချင်တဲ့အခါ ဘယ်ဘက်
-      Trap 01 ကို ကြည့်ပါ။ အစောဆုံးစတဲ့ Earliest Start ကို ရွေးလိုက်ရင် A လို အရှည်ကြီးတစ်ခုက
-      ကျန်တာအားလုံးကို ပိတ်ဆို့ပစ်ပြီး ၁ ခုတည်းပဲ ရပါတယ်။
-      [[mark:s1-short]] အလယ်က Trap 02 — အတိုဆုံးအလုပ် Shortest Duration ကို ရွေးရင်လည်း အလယ်ကနေ
-      ဘေးနှစ်ခုလုံးကို ခွထားတဲ့ အလုပ်တိုလေးတစ်ခုကို ရွေးမိပြီး ၂ ခုအစား ၁ ခုတည်း ရသွားပါတယ်။
-      [[mark:s1-eft]] ညာဘက်က Earliest Finish Time — အစောဆုံး ပြီးမယ့်အလုပ်ကို ရွေးတဲ့နည်းတစ်ခုတည်းသာ
-      ကျန်တဲ့အချိန် အများဆုံး ချန်ထားပေးနိုင်လို့ B၊ D၊ F ၃ ခုလုံး အကောင်းဆုံး ရရှိစေတာပါ။
-      ဒါပေမဲ့ ဘာကြောင့် input တိုင်းမှာ ၁၀၀ ရာခိုင်နှုန်း မှန်ကြောင်း ယုံကြည်နိုင်သလဲ — သက်သေပြနည်း
-      နှစ်မျိုးကို အခု သင်္ချာနဲ့ တည်ဆောက်ကြည့်ကြမယ်။
+  - id: booking
+    chapter: ခန်းမတစ်ခန်းနဲ့ တစ်နေ့တာ
+    narration: |
+      [[mark:hello]] ကိုယ်က ရပ်ကွက်ခန်းမကို ငှားပေးရတဲ့သူ ဆိုပါစို့။ လာမေးတဲ့သူတိုင်းကို ငှားလို့တော့ မရဘူး။ အချိန်တွေ ထပ်နေတယ်။ အဖွဲ့အများဆုံး သုံးရအောင် စီစဉ်ပေးချင်တယ်။
+      [[mark:whole]] ဒီအဖွဲ့က မနက် စဖွင့်ချိန်ကနေ ပိတ်ချိန်အထိ ယူချင်တယ်။ အရင်ဆုံး ရောက်လာတာလည်း သူပဲ။ လက်ခံလိုက်ရင် ဘယ်နှဖွဲ့ သုံးရမလဲ။
+      [[mark:morning]] တစ်ဖွဲ့ပဲ ရတော့မှာ။ ဒီအဖွဲ့လည်း မနက် အတူတူ စချင်တာ။ ဒါပေမယ့် လေးနာရီပဲ ယူမယ်တဲ့။
+      [[mark:noon]] သူဆင်းတာနဲ့ နောက်တစ်ဖွဲ့ တန်းဝင်မယ်။ ခန်းမရှင်းချိန် မယူဘူးလို့ အရင် သဘောတူထားရအောင်။
+      [[mark:night]] ညနေ နောက်တစ်ဖွဲ့။ သုံးဖွဲ့တောင် ရသွားတယ်။ ဒါဆို အချိန် အတိုဆုံးယူတဲ့သူကို ဦးစားပေးရင် ကောင်းမလား။
     sources:
-      - {
-          title: "Kleinberg & Tardos — Algorithm Design, §4.1 (Interval Scheduling Counterexamples)",
-          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
-        }
-      - {
-          title: "CLRS 4th ed. — §15.1 (An Activity-Selection Problem)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
+      - title: Kleinberg & Tardos — Algorithm Design, §§4.1–4.2 · Interval scheduling and minimizing maximum lateness
+        url: https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259/9780321295354
     actions:
-      - {
-          id: show-s1,
-          type: slide.show,
-          at: { mark: s1-start, offsetMs: -400 },
-          slideId: s1-greedy-traps,
-        }
+      - at:
+          mark: hello
+        id: at-hello
+        type: slide.show
+        slideId: hall
       - id: start-runtime
         type: runtime.start
-        at: { mark: s1-books }
+        at:
+          mark: whole
         timeoutMs: 45000
-        retry: { maxAttempts: 2, delayMs: 500 }
-      - { id: pt-s1-t1, type: slide.point, at: { mark: s1-traps }, target: { x: 0.19, y: 0.44 } }
-      - { id: pt-s1-t2, type: slide.point, at: { mark: s1-short }, target: { x: 0.50, y: 0.44 } }
-      - { id: pt-s1-eft, type: slide.point, at: { mark: s1-eft }, target: { x: 0.81, y: 0.44 } }
-
-  - id: fewest-conflicts-and-lateness-trace
-    chapter: "Fewest-Conflicts Counterexample၊ Min-Rooms Partitioning နဲ့ 5-Job Lateness Trace"
-    narration: >-
-      [[mark:s1b-open]] အင်တာဗျူးတွေမှာ လူအများစု စဉ်းစားမိတတ်တဲ့ တတိယထောင်ချောက် — တခြားအလုပ်တွေနဲ့
-      အထပ်အနည်းဆုံး Fewest Conflicts ကို ရွေးရင်ကော မှန်သလား။
-      [[mark:s1b-fc]] ဘယ်ဘက်အပေါ်ပုံ — Kleinberg and Tardos အခန်း ၄ ဒသမ ၁ ရဲ့ ၁၁ ခုပါ counterexample
-      ကို ကြည့်ပါ။ အလယ်က အနီရောင်အလုပ်ဟာ conflict ၂ ခုတည်း ရှိပေမဲ့ သူ့ကို အရင်ရွေးမိလိုက်တာနဲ့
-      အပေါ်က အစိမ်းရောင် ၄ ခုအစား ၃ ခုပဲ ရတော့လို့ Fewest Conflicts လည်း ကျရှုံးပါတယ်။
-      [[mark:s1b-part]] အောက်မှာတော့ ဆင်တူတဲ့ Interval Partitioning — အလုပ်အားလုံးကို အခန်းအနည်းဆုံး
-      ခွဲထည့်ချင်ရင် Earliest Start နဲ့ စီပြီး သင်ခန်းစာ ၇ က Min-Heap နဲ့ ပြီးချိန် အစောဆုံးအခန်းကို
-      ပြန်သုံးလိုက်တာနဲ့ အထပ်အများဆုံး Depth d အခန်းတိတိ သုံးပြီး Optimal ဖြစ်ပါတယ်။
-      [[mark:s1b-late]] ညာဘက်မှာ Live Lab ထဲက အလုပ် ၅ ခု Lateness ကို လက်တွက် ယှဉ်ကြည့်ပါ။
-      အလုပ်တိုတာ အရင်လုပ်တဲ့ SPT မှာ deadline ၆ ဖြစ်တဲ့ J2 ကို နောက်ဆုံး ချန်ထားမိလို့ ပြီးချိန် ၁၄ —
-      L_max ၈ အထိ နောက်ကျသွားပါတယ်။ Deadline အငယ်ဆုံးက စီတဲ့ EDD မှာတော့ ၅ ခုလုံး အချိန်မီပြီး
-      L_max သုည ဖြစ်သွားပါတယ်။
+        retry:
+          maxAttempts: 2
+          delayMs: 500
+      - at:
+          mark: whole
+        id: at-whole
+        type: slide.point
+        target:
+          x: 0.20938
+          y: 0.39417
+          width: 0.6875
+          height: 0.07333
+      - at:
+          mark: morning
+        id: at-morning
+        type: slide.point
+        target:
+          x: 0.20938
+          y: 0.51361
+          width: 0.22917
+          height: 0.07333
+      - at:
+          mark: noon
+        id: at-noon
+        type: slide.point
+        target:
+          x: 0.43854
+          y: 0.63306
+          width: 0.22917
+          height: 0.07333
+      - at:
+          mark: night
+        id: at-night
+        type: slide.point
+        target:
+          x: 0.66771
+          y: 0.7525
+          width: 0.22917
+          height: 0.07333
+  - id: squeeze
+    chapter: တိုပေမယ့် အလယ်မှာ ညပ်နေတဲ့ပွဲ
+    narration: |
+      [[mark:trap]] အဲဒီစိတ်ကူးကို ဒီသုံးပွဲနဲ့ စမ်းကြည့်မယ်။ ခဏရပ်ပြီး ကိုယ်ဆို ဘယ်နှပွဲ လက်ခံမလဲ တွက်ကြည့်ပါ။
+      [[mark:read]] သုံးနာရီကနေ ငါးနာရီအထိ။
+      [[mark:left]] နှစ်နာရီပဲ ယူတာ။ ဒါပေမယ့် သူဝင်လာချိန်မှာ ဒီအဖွဲ့က မပြီးသေးဘူး။
+      [[mark:right]] သူပြန်ထွက်တော့ ဒီအဖွဲ့ရဲ့ စချိန် ကျော်နေပြီ။ နှစ်ပွဲလုံး ဆုံးရှုံးသွားတယ်။ အချိန် ဘယ်လောက်ကြာလဲထက် ခန်းမ ဘယ်တော့ ပြန်လွတ်မလဲလို့ မေးကြည့်ရအောင်။
+      [[mark:lab]] အခု အဖွဲ့ ခြောက်ဖွဲ့ တင်ထားတယ်။ ပထမတစ်ခေါက်မှာ စချိန်တူရင် ပိုကြာတဲ့သူကို ယူထားတယ်။ မနက်ကနေ ညအထိ ပိတ်သွားတဲ့ ပုံကို အရင်ကြည့်ပါ။
+      [[mark:bar]] အပေါ်ဆုံး တစ်ကြောင်းက နေရာအကုန် ယူထားတာနော်။
+      [[mark:short]] အချိန်တိုဆုံး အစဉ်နဲ့ ယူခိုင်းကြည့်ပါ။ နှစ်ပွဲတော့ ဝင်သွားတယ်။ ဘယ်ပွဲတွေ လွတ်သွားလဲ။
+      [[mark:middle]] ခုနက အလယ်မှာ ညပ်နေတဲ့ ပွဲလေး တွေ့ပြီနော်။ ဒီတစ်ခါ အစောဆုံး ပြီးမယ့်ပွဲကို ယူမယ်။
+      [[mark:first]] သူပြီးတဲ့အချိန်ကစပြီး ယူလို့ရသေးတဲ့ အထဲက အစောဆုံး ပြီးတဲ့သူကို ထပ်ယူတယ်။
+      [[mark:gap]] လေးနာရီနဲ့ ရှစ်နာရီကြား အပြည့်ဝင်သွားတယ်။ သုံးပွဲ ရပြီ။ ဟုတ်ပြီ၊ ဒီတစ်ခါ ကံကောင်းတာ ဖြစ်နေရင်ရော။
     sources:
-      - {
-          title: "Kleinberg & Tardos — Algorithm Design, §4.1 (Interval Partitioning) & §4.2 (EDD)",
-          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
-        }
+      - title: Jeff Erickson — Algorithms, ch. 4 · Greedy choices and exchange arguments
+        url: https://jeffe.cs.illinois.edu/teaching/algorithms/book/04-greedy.pdf
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, §15.1 · Activity selection
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
     actions:
-      - {
-          id: show-s1b,
-          type: slide.show,
-          at: { mark: s1b-open },
-          slideId: s1b-counterexample-and-stays-ahead-trace,
-        }
-      - { id: pt-s1b-fc, type: slide.point, at: { mark: s1b-fc }, target: { x: 0.27, y: 0.40 } }
-      - { id: pt-s1b-pt, type: slide.point, at: { mark: s1b-part }, target: { x: 0.27, y: 0.72 } }
-      - { id: pt-s1b-lt, type: slide.point, at: { mark: s1b-late }, target: { x: 0.72, y: 0.56 } }
-
-  - id: stays-ahead-and-exchange-proofs
-    chapter: "Math from Scratch: Greedy Stays Ahead Induction နဲ့ Exchange Argument (EDD)"
-    narration: >-
-      [[mark:wb-open]] ပထမဆုံး Kleinberg and Tardos Theorem 4.1 ဖြစ်တဲ့ Greedy Stays Ahead
-      သက်သေပြနည်းကို Whiteboard ပေါ်မှာ Mathematical Induction နဲ့ အဆင့်ဆင့် ရေးကြမယ်။
-      Greedy ရွေးတဲ့ အလုပ်တွေကို i sub 1 ကနေ i sub k၊ မည်သည့် Optimal ဖြေရှင်းချက်ကိုမဆို
-      j sub 1 ကနေ j sub m လို့ ထားပါမယ်။ ကျွန်တော်တို့ သက်သေပြချင်တာက အဆင့် r တိုင်းမှာ Greedy ရဲ့
-      ပြီးချိန် f of i sub r ဟာ Optimal ရဲ့ ပြီးချိန် f of j sub r ထက် အမြဲ စောနေရမယ်ဆိုတဲ့ claim ပါ။
-      [[mark:wb-base]] Base case r equals 1 မှာ Greedy ဟာ အစောဆုံးပြီးတဲ့အလုပ်ကို ရွေးထားလို့
-      f of i sub 1 ဟာ f of j sub 1 ထက် အမြဲ နည်းပါတယ်။
-      [[mark:wb-step]] Inductive step မှာ r minus 1 မှာ မှန်တယ်လို့ ယူဆလိုက်ရင် f of i sub r minus 1
-      ဟာ f of j sub r minus 1 ထက် စောပြီး၊ အဲဒါဟာ j sub r စတဲ့အချိန် s of j sub r ထက် စောနေတာမို့
-      j sub r ဟာ Greedy အတွက်လည်း ရွေးလို့ရတဲ့ candidate ဖြစ်နေပါတယ်။ Greedy က candidate ထဲက
-      အစောဆုံးပြီးတာကို ရွေးတာမို့ f of i sub r ဟာ f of j sub r ထက် အမြဲ စောနေပါပြီ။
-      [[mark:wb-bot]] နောက်ဆုံး Contradiction အဆင့်ကို ကြည့်ပါ။ Optimal က Greedy ထက် ပိုများပြီး
-      m greater than k ဖြစ်ခဲ့ရင် j sub k plus 1 ဟာ i sub k နောက်မှာ ဆက်ထည့်လို့ ရနေမှာမို့ Greedy
-      ရပ်တန့်ထားခြင်းနဲ့ ဆန့်ကျင်သွားပါပြီ။ ဒါကြောင့် k equals m — EFT ဟာ Optimal ဖြစ်ကြောင်း
-      ခိုင်ခိုင်မာမာ သက်သေပြပြီး ဖြစ်သွားပါပြီ။
-      [[mark:s2-open]] ဒုတိယသက်သေပြနည်းဖြစ်တဲ့ Exchange Argument ကို Kleinberg and Tardos Section 4.2
-      က Minimize Maximum Lateness ပြဿနာနဲ့ Slide မှာ ကြည့်ကြမယ်။
-      [[mark:s2-swap]] ဘယ်ဘက် Gantt ပုံကို ကြည့်ပါ။ Schedule O ထဲမှာ deadline နောက်ကျတဲ့ Job i ကို
-      deadline ပိုစောတဲ့ Job j ရှေ့မှာ ထားမိရင် အဲဒါကို Inversion လို့ ခေါ်ပါတယ်။ အဲဒီကပ်ရက်
-      Job i နဲ့ j နှစ်ခုကို နေရာချင်း လဲလှယ်လိုက်တဲ့အခါ ရှေ့က prefix နဲ့ နောက်က suffix အားလုံးရဲ့
-      အချိန်တွေ လုံးဝ မပြောင်းလဲပါဘူး။
-      [[mark:s2-alg]] ညာဘက် သင်္ချာကို ကြည့်ပါ။ Job j က ပိုစောပြီးသွားလို့ သူ့ lateness လျော့သွားပါတယ်။
-      Job i ကတော့ မူလ Job j ပြီးခဲ့တဲ့ f sub j မှာ ပြီးသွားပေမဲ့ d sub i ဟာ d sub j ထက် ကြီးတာမို့
-      Job i ရဲ့ lateness အသစ်ဟာ မူလ Job j ရဲ့ lateness ထက် အမြဲ နည်းနေပါတယ်။ ဒါကြောင့် Swap တိုင်းဟာ
-      Max Lateness မတိုးဘဲ Inversion ၁ ခု လျော့သွားကာ Inversion သုည ဖြစ်တဲ့ Earliest Deadline First —
-      EDD ဟာ Optimal ဖြစ်ကြောင်း Q.E.D. သက်သေပြပြီး ဖြစ်သွားပါပြီ။
-    sources:
-      - {
-          title: "Kleinberg & Tardos — Algorithm Design, §4.1 Theorem 4.1–4.2 & §4.2 Theorem 4.4–4.5",
-          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
-        }
-      - {
-          title: "Jeff Erickson — Algorithms, Ch. 4 (Greedy Stays Ahead & Exchange Arguments)",
-          url: "https://jeffe.cs.illinois.edu/teaching/algorithms/",
-        }
-    actions:
-      - { id: close-s1b, type: slide.close, at: { mark: wb-open } }
-      - {
-          id: wb-open,
-          type: whiteboard.apply,
-          at: { mark: wb-open },
-          open: true,
-          upsertIds: [gr-title, gr-claim],
-          drawMs: 900,
-        }
-      - {
-          id: wb-base,
-          type: whiteboard.apply,
-          at: { mark: wb-base },
-          upsertIds: [gr-b1, gr-b1t, gr-b1f],
-          drawMs: 1100,
-        }
-      - {
-          id: wb-step,
-          type: whiteboard.apply,
-          at: { mark: wb-step },
-          upsertIds: [gr-arr, gr-b2, gr-b2t, gr-b2f],
-          drawMs: 1300,
-        }
-      - {
-          id: wb-bot,
-          type: whiteboard.apply,
-          at: { mark: wb-bot },
-          upsertIds: [gr-bot, gr-bot1, gr-bot2, gr-chk],
-          drawMs: 1300,
-        }
-      - { id: wb-close, type: whiteboard.apply, at: { mark: s2-open }, open: false }
-      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-exchange-lateness }
-      - { id: pt-s2-sw, type: slide.point, at: { mark: s2-swap }, target: { x: 0.28, y: 0.50 } }
-      - { id: pt-s2-al, type: slide.point, at: { mark: s2-alg }, target: { x: 0.72, y: 0.56 } }
-
-  - id: adjacent-inversion-and-diagnostic
-    chapter: "Adjacent Inversion Existence Lemma နဲ့ Scheduling ၄ မျိုး ခွဲခြားဇယား"
-    narration: >-
-      [[mark:s2b-open]] Exchange Argument ကို အပေါ်ယံ မဟုတ်ဘဲ CS Honors အဆင့် တိကျအောင်
-      လိုအပ်တဲ့ လျှို့ဝှက် Lemma ၂ ခုကို ထပ်စစ်ကြည့်မယ်။
-      [[mark:s2b-lem]] ပထမ — No-Idle-Time Lemma ပါ။ OPT schedule ထဲ CPU အားနေတဲ့ ကြားကွက်ရှိရင်
-      ရှေ့ဆွဲကပ်လိုက်တာနဲ့ ပြီးချိန်တိုင်း လျော့ပြီး L_max ဘယ်တော့မှ မတိုးပါဘူး။ ဒုတိယ —
-      Inversion ရှိရင် ကပ်ရက် Adjacent Inversion ဘာလို့ မဖြစ်မနေ ရှိရတာလဲ။ Module 0 သင်ခန်းစာ 00a က
-      Contrapositive သုံးလိုက်ပါ — ကပ်ရက်တိုင်း d sub i less than or equal d sub i plus 1 ဖြစ်နေရင်
-      အားလုံး စီပြီးသားဖြစ်ပြီး Inversion သုည ဖြစ်သွားမှာပါ။
-      [[mark:s2b-mat]] ညာဘက်ဇယားမှာ Scheduling ပြဿနာ ၄ မျိုးကို ယှဉ်ကြည့်ပါ။ အခန်း ၁ ခန်း
-      အများဆုံးအလုပ်က EFT Greedy၊ အလုပ်အားလုံး အခန်းအနည်းဆုံးက Earliest Start plus Min-Heap၊
-      Max Lateness အနည်းဆုံးက EDD Greedy — ဒါပေမဲ့ Weight ပါလာတာနဲ့ Greedy ကျရှုံးပြီး Module 5
-      Dynamic Programming သို့ ကူးရပါတယ်။
-      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး Earliest Start နဲ့
-      Shortest Duration ထောင်ချောက်တွေကို ကိုယ်တိုင် နှိပ်စမ်းကာ algorithm.js ထဲမှာ Earliest
-      Deadline First ကို တိုက်ရိုက် ရေးထည့်ပြီး Inversion ၈ ခုလုံး ပျောက်သွားပုံကို စမ်းကြည့်ကြမယ်။
-    sources:
-      - {
-          title: "Kleinberg & Tardos — Algorithm Design, §4.2 (Lemmas 4.3–4.4) & §6.1",
-          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
-        }
-    actions:
-      - {
-          id: show-s2b,
-          type: slide.show,
-          at: { mark: s2b-open },
-          slideId: s2b-exchange-step-trace-and-idle,
-        }
-      - { id: pt-s2b-lm, type: slide.point, at: { mark: s2b-lem }, target: { x: 0.28, y: 0.56 } }
-      - { id: pt-s2b-mt, type: slide.point, at: { mark: s2b-mat }, target: { x: 0.72, y: 0.56 } }
-      - { id: close-s2b, type: slide.close, at: { mark: open-lab } }
+      - at:
+          mark: trap
+        id: at-trap
+        type: slide.show
+        slideId: conflict
+      - at:
+          mark: read
+        id: at-read
+        readUntil: left
+        type: slide.point
+        target:
+          x: 0.46719
+          y: 0.52111
+          width: 0.17188
+          height: 0.07333
+      - at:
+          mark: left
+        id: at-left
+        type: slide.point
+        target:
+          x: 0.20938
+          y: 0.39667
+          width: 0.34375
+          height: 0.07333
+      - at:
+          mark: right
+        id: at-right
+        type: slide.point
+        target:
+          x: 0.55312
+          y: 0.64556
+          width: 0.34375
+          height: 0.07333
+      - id: leave-lab
+        type: slide.close
+        at:
+          mark: lab
       - id: wait-ready
         type: runtime.waitForReady
-        at: { mark: open-lab }
+        at:
+          mark: lab
         timeoutMs: 30000
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: open-preview
         type: preview.open
-        at: { afterAction: wait-ready }
+        at:
+          afterAction: wait-ready
         timeoutMs: 10000
         mode: docked
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: expect-lab-title
         type: expect.preview
-        at: { afterAction: open-preview }
+        at:
+          afterAction: open-preview
         timeoutMs: 5000
-        target: { by: testId, value: lab-title }
-        textContains: "Greedy Timeline"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: lab-title
+        textContains: Greedy Timeline
+        retry:
+          maxAttempts: 3
+          delayMs: 250
       - id: collapse-dock
         type: runtime.collapseDock
-        at: { afterAction: expect-lab-title }
-
-  - id: live-interval-counterexamples
-    chapter: "လက်တွေ့ Lab အပိုင်း ၁ — Interval Counterexamples နဲ့ SPT Lateness ကြည့်မယ်"
-    narration: >-
-      [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်း Timeline မှာ အလုပ် ၆ ခု — A ကနေ F ကို ကြည့်ပါ။
-      လက်ရှိ Earliest Start နည်းက A တစ်ခုတည်းကိုပဲ ရွေးမိပြီး ကျန် ၅ ခုလုံး ပိတ်ဆို့နေပါတယ်။
-      [[mark:l1-short]] အခု Shortest ခလုတ်ကို နှိပ်ကြည့်မယ်။ အတိုဆုံး C နဲ့ E ၂ ခုပဲ ရပြီး
-      ၃ ခုအကောင်းဆုံးကို လွဲချော်နေသေးတာ တွေ့ရပါမယ်။
-      [[mark:l1-eft]] အခု Earliest Finish ခလုတ်ကို နှိပ်လိုက်မယ်။ ကြည့်လိုက်ပါ — B၊ D၊ F ၃ ခုလုံး
-      ရွေးသွားပြီး ရွှေရောင် frontier မျဉ်းတွေနဲ့ Greedy Stays Ahead ဖြစ်နေတာကို တိုက်ရိုက် တွေ့ရပါပြီ။
-      [[mark:l1-l1]] အောက်ဘက်က Minimize Max Lateness မှာ Evaluate နှိပ်ကြည့်မယ်။ အလုပ်တိုတာ
-      အရင်လုပ်တဲ့ SPT နည်းဟာ ခုနက လက်တွက်ပြတဲ့အတိုင်း deadline inversion ၈ ခု ဖြစ်ပြီး Max Lateness ၈
-      အထိ နောက်ကျနေပါတယ်။
-    sources:
-      - {
-          title: "Kleinberg & Tardos — Algorithm Design, §4.1 (Interval Scheduling Interactive Lab)",
-          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
-        }
-    actions:
-      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
-      - {
-          id: pt-iv,
-          type: preview.point,
-          at: { mark: l1-open },
-          target: { by: testId, value: interval-panel },
-        }
+        at:
+          afterAction: expect-lab-title
+      - at:
+          mark: bar
+        id: at-bar
+        type: preview.point
+        target:
+          by: testId
+          value: row-0
       - id: click-short
         type: preview.click
-        at: { mark: l1-short }
+        at:
+          mark: short
         timeoutMs: 5000
-        target: { by: testId, value: btn-shortest }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: btn-shortest
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-short
         type: expect.preview
-        at: { afterAction: click-short }
+        at:
+          afterAction: click-short
         timeoutMs: 5000
-        target: { by: testId, value: iv-meta }
-        textContains: "2 JOBS"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: iv-meta
+        textContains: 2 JOBS
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: middle
+        id: at-middle
+        type: preview.point
+        target:
+          by: testId
+          value: row-2
       - id: click-eft
         type: preview.click
-        at: { mark: l1-eft }
+        at:
+          mark: first
         timeoutMs: 5000
-        target: { by: testId, value: btn-eft }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: btn-eft
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-eft
         type: expect.preview
-        at: { afterAction: click-eft }
+        at:
+          afterAction: click-eft
         timeoutMs: 5000
-        target: { by: testId, value: iv-meta }
-        textContains: "3 JOBS (OPT)"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - id: click-l1
-        type: preview.click
-        at: { mark: l1-l1 }
-        timeoutMs: 5000
-        target: { by: testId, value: run-late-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
-      - id: expect-spt8
-        type: expect.preview
-        at: { afterAction: click-l1 }
-        timeoutMs: 5000
-        target: { by: testId, value: late-spt }
-        textContains: "L_max=8"
-        retry: { maxAttempts: 3, delayMs: 250 }
-
-  - id: live-edd-exchange-code
-    chapter: "လက်တွေ့ Lab အပိုင်း ၂ — EDD ကုဒ် ဖြည့်ရေးပြီး Inversion 8 → 0 ချေဖျက်မယ်"
-    narration: >-
-      [[mark:l2-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက scheduleByEDD ဖန်ရှင်ကို ကြည့်ပါ။ လက်ရှိ
-      scheduleBySPT ကိုပဲ ပြန်ခေါ်ထားလို့ deadline inversion ၈ ခု ဖြစ်နေတာပါ။
-      [[mark:l2-type]] Kleinberg and Tardos Section 4.2 Exchange Proof အတိုင်း job duration t ကို
-      လုံးဝ မကြည့်ဘဲ deadline d အလိုက် အငယ်ဆုံးကနေ အကြီးဆုံး စီပေးမယ့် EDD sorting ကို အခုပဲ
-      တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
-      [[mark:l2-l2]] ကဲ၊ Vite reload ဖြစ်သွားပြီဆိုတော့ Evaluate ပြန်နှိပ်ကြည့်မယ်။
-      [[mark:l2-res]] ကြည့်လိုက်ပါ။ Deadline inversion ၈ ခုလုံး သုည ဖြစ်သွားပြီး Max Lateness ဟာ
-      ၈ ကနေ ၀ အထိ ကျဆင်းသွားကာ အလုပ် ၅ ခုလုံး အချိန်မီ ပြီးသွားကြောင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
+        target:
+          by: testId
+          value: iv-meta
+        textContains: 3 JOBS (OPT)
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: gap
+        id: at-gap
+        type: preview.point
+        target:
+          by: testId
+          value: row-3
+  - id: safe
+    chapter: အကောင်းဆုံး စာရင်းကို လဲပြမယ်
+    narration: |
+      [[mark:list]] တခြားတစ်ယောက်က အဖြေ အကောင်းဆုံး စာရင်းတစ်ခု ကိုယ့်ဆီ ပေးလိုက်တယ် ဆိုပါစို့။ သူ့စာရင်းကို နည်းနည်း ပြင်ကြည့်မယ်။
+      [[mark:best]] အချိန်အစဉ်နဲ့ ပထမပွဲက X ပါ။ နောက်က ပွဲတွေကို လောလောဆယ် မထိဘူး။
+      [[mark:ours]] ကိုယ်ရွေးတဲ့ B က အားလုံးထဲမှာ အစောဆုံး ပြီးတာ။ ဒါကြောင့် X ပြီးချိန်ထက် နောက်မကျနိုင်ဘူး။
+      [[mark:next]] Y က နဂိုကတည်းက X ပြီးမှ စတယ်။ ဒါဆို B နဲ့ ထပ်နိုင်ပါ့မလား။
+      [[mark:replace]] မထပ်နိုင်ဘူး။ X နေရာ B ထည့်ပြီး ကျန်တဲ့ပွဲ အကုန် ဒီအတိုင်း ထားလို့ရတယ်။ အရေအတွက် တစ်ပွဲမှ မလျော့ဘူး။
+      [[mark:repeat]] B ပြီးတဲ့နောက် လွတ်နေသေးတဲ့အချိန်အတွက်လည်း ဒီလိုပဲ ထပ်လဲလို့ရတယ်။ နောက်ဆုံးမှာ သူ့အကောင်းဆုံး စာရင်းကို ကိုယ့်နည်းနဲ့ ရွေးတဲ့စာရင်း ဖြစ်အောင် လဲယူနိုင်ပြီ။
+      [[mark:back]] အခု ကုဒ်မှာ အဲဒီ စည်းကမ်းနှစ်ချက် ဘယ်မှာ ရေးထားလဲ လိုက်ရှာမယ်။
+      [[mark:byend]] အဆုံးအချိန်နဲ့ စီတယ်။ တူရင် စချိန်နဲ့ ထပ်စီတယ်။
+      [[mark:touch]] ဒီမှာ ညီမျှတာပါ ယူထားတာ သတိထားပါ။ လေးနာရီမှာ ပြီးပြီး လေးနာရီမှာ စလို့ ရတဲ့ကိစ္စ ဒီမှာ ဆုံးဖြတ်တယ်။
     sources:
-      - {
-          title: "Kleinberg & Tardos — Algorithm Design, §4.2 (EDD Implementation)",
-          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
-        }
+      - title: Jeff Erickson — Algorithms, ch. 4 · Greedy choices and exchange arguments
+        url: https://jeffe.cs.illinois.edu/teaching/algorithms/book/04-greedy.pdf
     actions:
-      - id: sel-edd
-        type: editor.select
-        at: { mark: l2-sel }
+      - at:
+          mark: list
+        id: at-list
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - ahead-title
+        drawMs: 670
+      - at:
+          mark: best
+        id: at-best
+        type: whiteboard.apply
+        upsertIds:
+          - ahead-step1
+          - ahead-step1-1
+          - ahead-step1-2
+        drawMs: 1275
+      - at:
+          mark: ours
+        id: at-ours
+        type: whiteboard.apply
+        upsertIds:
+          - ahead-step2
+          - ahead-step2-1
+        drawMs: 850
+      - at:
+          mark: next
+        id: at-next
+        type: whiteboard.apply
+        upsertIds:
+          - ahead-step3
+          - ahead-step3-1
+        drawMs: 850
+      - at:
+          mark: replace
+        id: at-replace
+        type: whiteboard.apply
+        upsertIds:
+          - ahead-step4
+          - ahead-step4-1
+        drawMs: 850
+      - at:
+          mark: repeat
+        id: at-repeat
+        type: whiteboard.apply
+        upsertIds:
+          - ahead-step5
+          - ahead-step5-1
+          - ahead-step5-2
+        drawMs: 1275
+      - id: leave-back
+        type: whiteboard.apply
+        at:
+          mark: back
+        open: false
+      - at:
+          mark: byend
+        id: at-byend
+        type: editor.point
         target:
           file: algorithm.js
-          text: "export function scheduleByEDD(jobs = LATENESS_JOBS) {"
+          text: a.f - b.f || a.s - b.s
+          occurrence: 1
+      - at:
+          mark: touch
+        id: at-touch
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: iv.s >= lastFinish
+          occurrence: 1
+  - id: promise
+    chapter: အခု အလုပ်တိုင်းကို လက်ခံပြီးပြီ
+    narration: |
+      [[mark:all]] တစ်ချက် ပြောင်းမယ်။ ပုံနှိပ်ဆိုင်မှာ ဖိတ်စာ နှစ်မျိုး အပ်ထားတယ်။ နှစ်မျိုးလုံး အပြီးလုပ်ပေးရမယ်။ စက်က တစ်လုံးတည်း။ အများဆုံး နောက်ကျမယ့် အချိန်ကို နည်းစေချင်တယ်။
+      [[mark:later]] ဒီအလုပ်က သုံးနာရီ ကြာမယ်။ ဆယ်နာရီ မတိုင်ခင် အပ်ရမယ်။
+      [[mark:urgent]] ဒီတစ်ခုက လေးနာရီ ကြာမယ်။ ငါးနာရီမှာ လာယူမယ်။ အချိန်တိုတဲ့အလုပ်ကို အရင်လုပ်ရင် ဘယ်သူ စောင့်ရမလဲ။
+      [[mark:subtract]] ပြီးချိန်ထဲက ချိန်းထားတဲ့အချိန် နုတ်မယ်။ အနုတ် ထွက်ရင် စောတယ်။ အပေါင်း ဆိုရင် နောက်ကျတယ်။
+      [[mark:twolate]] အလုပ်တိုတာကို အရင်လုပ်ရင် ငါးနာရီမှာ လာယူမယ့်သူ ခုနစ်နာရီအထိ စောင့်ရတယ်။ နှစ်နာရီ နောက်ကျတယ်။
+      [[mark:early]] သူ့ကို အရင်လုပ်ပေးရင် တစ်နာရီ စောတယ်။ နောက်လူလည်း သုံးနာရီ စောတယ်။ အကြီးဆုံးတန်ဖိုးက အနုတ် တစ် ဖြစ်သွားပြီ။
+      [[mark:same]] စက်ပိတ်ချိန်က ခုနစ်နာရီပဲ။ ဒီအချက်ကို သုံးပြီး ခုနကလို လဲကြည့်ရအောင်။
+    sources:
+      - title: Kleinberg & Tardos — Algorithm Design, §§4.1–4.2 · Interval scheduling and minimizing maximum lateness
+        url: https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259/9780321295354
+    actions:
+      - at:
+          mark: all
+        id: at-all
+        type: slide.show
+        slideId: late
+      - at:
+          mark: later
+        id: at-later
+        type: slide.point
+        target:
+          x: 0.4068
+          y: 0.367
+          width: 0.4314
+          height: 0.08711
+      - at:
+          mark: urgent
+        id: at-urgent
+        type: slide.point
+        target:
+          x: 0.41734
+          y: 0.55811
+          width: 0.41033
+          height: 0.08711
+      - at:
+          mark: subtract
+        id: at-subtract
+        type: slide.show
+        slideId: swap
+      - at:
+          mark: twolate
+        id: at-twolate
+        type: slide.point
+        target:
+          x: 0.68383
+          y: 0.367
+          width: 0.1091
+          height: 0.08711
+      - at:
+          mark: early
+        id: at-early
+        type: slide.point
+        target:
+          x: 0.44153
+          y: 0.55811
+          width: 0.1091
+          height: 0.08711
+      - at:
+          mark: same
+        id: at-same
+        type: slide.point
+        target:
+          x: 0.49108
+          y: 0.74922
+          width: 0.26284
+          height: 0.08711
+  - id: exchange
+    chapter: ဘေးချင်းကပ် နှစ်ခုကို လဲမယ်
+    narration: |
+      [[mark:pair]] စလုပ်ချိန်ကတည်းက အလုပ်အားလုံး ရောက်ပြီးသား။ ကြားမှာ စက်ရပ်ထားလို့ အကျိုးမရှိဘူး။ အဲဒီအခါ ဘေးချင်းကပ် နှစ်ခုကို ကြည့်ပါ။
+      [[mark:inverted]] နောက်မှပေးရမယ့် အလုပ်ကို ရှေ့က လုပ်မိထားတယ်။
+      [[mark:time]] ဒီနှစ်ခုလုံး ပြီးချိန်ကို T လို့ ခေါ်လိုက်မယ်။ မူလမှာ အရေးကြီးတဲ့ ဒုတိယလူက အဲဒီအချိန်အထိ စောင့်ခဲ့ရတယ်။
+      [[mark:after]] လဲလိုက်ရင် သူ အရင်ပြီးသွားတယ်။ ရှေ့ကလူက အခုမှ T မှာ ပြီးမယ်။ သူ့အတွက် ပိုဆိုးသွားမလား။
+      [[mark:bound]] သူတစ်ယောက်တည်း ကြည့်ရင် နောက်ကျသွားတယ်။ ဒါပေမယ့် သူ့ချိန်းချိန်က ပိုနောက်ကျတာမို့ အရင်က ဒုတိယလူ ခံခဲ့ရတာထက် မဆိုးနိုင်ဘူး။
+      [[mark:finish]] ကျန်တဲ့သူတွေလည်း ပြီးချိန်မရွေ့ဘူး။ အတွဲမှားတာ မကျန်တဲ့အထိ လဲသွားရင် ချိန်းချိန်အစဉ်အတိုင်း ဖြစ်ပြီ။ အများဆုံး နောက်ကျချိန်က တိုးမလာဘူး။
+    sources:
+      - title: Kleinberg & Tardos — Algorithm Design, §§4.1–4.2 · Interval scheduling and minimizing maximum lateness
+        url: https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259/9780321295354
+      - title: Jeff Erickson — Algorithms, ch. 4 · Greedy choices and exchange arguments
+        url: https://jeffe.cs.illinois.edu/teaching/algorithms/book/04-greedy.pdf
+    actions:
+      - id: leave-pair
+        type: slide.close
+        at:
+          mark: pair
+      - at:
+          mark: pair
+        id: at-pair
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - order-title
+        drawMs: 670
+      - at:
+          mark: inverted
+        id: at-inverted
+        type: whiteboard.apply
+        upsertIds:
+          - order-step1
+          - order-step1-1
+          - order-step1-2
+        drawMs: 1275
+      - at:
+          mark: time
+        id: at-time
+        type: whiteboard.apply
+        upsertIds:
+          - order-step2
+          - order-step2-1
+        drawMs: 850
+      - at:
+          mark: after
+        id: at-after
+        type: whiteboard.apply
+        upsertIds:
+          - order-step3
+          - order-step3-1
+        drawMs: 850
+      - at:
+          mark: bound
+        id: at-bound
+        type: whiteboard.apply
+        upsertIds:
+          - order-step4
+          - order-step4-1
+        drawMs: 850
+      - at:
+          mark: finish
+        id: at-finish
+        type: whiteboard.apply
+        upsertIds:
+          - order-step5
+          - order-step5-1
+          - order-step5-2
+        drawMs: 1275
+  - id: run
+    chapter: ရှစ်နာရီကို သက်သာမလား
+    narration: |
+      [[mark:close]] ဆိုင်မှာ အလုပ် ငါးခု ရောက်နေတာနဲ့ စမ်းမယ်။ အချိန်တိုတဲ့ အလုပ်တွေ အရင် လုပ်ခိုင်းကြည့်ပါ။
+      [[mark:sp]] အဆိုးဆုံး အလုပ်တစ်ခု ဘယ်လောက် နောက်ကျနေသလဲ ကြည့်ရအောင်။
+      [[mark:eight]] ရှစ်နာရီတောင် နောက်ကျနေတယ်။ အချိန်လေးနာရီ လိုတဲ့အလုပ်ကို ခြောက်နာရီမှာ အပ်ရမှာ။ ဆယ့်လေးနာရီမှ ပြီးတယ်။
+      [[mark:diff]] ဒီမှာပဲ ပြီးချိန်ထဲက ချိန်းချိန်ကို နုတ်ယူထားတယ်။ အနုတ် ထွက်လည်း ဒီအတိုင်းပဲ ထားတယ်နော်။
+      [[mark:type]] အခု အလုပ် ကြာချိန်အစား ဘယ်သူ့ကို ဘယ်အချိန် အပ်ဖို့ ချိန်းထားလဲ ဆိုတဲ့ အချက်နဲ့ အရင်စီမယ်။
+      [[mark:deadline]] ရက်ချိန်း စောတဲ့သူ ရှေ့ရောက်မယ်။ ဒီတစ်ကြောင်းအတွက် အလုပ်တွေကို စီရတဲ့ စရိတ် ကုန်မယ်။
+      [[mark:run]] ပြန်စစ်ကြည့်ရအောင်။ ရှစ်နာရီကနေ ဘယ်လောက်အထိ လျှော့ချလိုက်နိုင်သလဲ။
+      [[mark:zero]] သုည။ အဆိုးဆုံးတောင် အချိန်မီတယ်။ ဘယ်သူမှ နောက်မကျတာ ဒီအလုပ် ငါးခုအတွက်ပါ။ အလုပ်များလွန်းရင် စီပေးရုံနဲ့ အကုန် အချိန်မီမယ်လို့ မပြောနိုင်ဘူး။
+      [[mark:inv]] စာရင်းထဲမှာ နေရာမှားတဲ့ အတွဲကို ပြချင်လို့ ဒီနေရာမှာ နှစ်ခုစီ ထပ်စစ်ထားတယ်။ ဒီတွက်ချက်မှုက နှစ်ထပ်ကွင်းနဲ့မို့ စီတာထက်တောင် ပိုကုန်နိုင်တယ်။
+    sources:
+      - title: Kleinberg & Tardos — Algorithm Design, §§4.1–4.2 · Interval scheduling and minimizing maximum lateness
+        url: https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259/9780321295354
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, §15.1 · Activity selection
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    actions:
+      - id: leave-close
+        type: whiteboard.apply
+        at:
+          mark: close
+        open: false
+      - id: click-l1
+        type: preview.click
+        at:
+          mark: sp
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: run-late-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-spt8
+        type: expect.preview
+        at:
+          afterAction: click-l1
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: late-spt
+        textContains: L_max=8
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: eight
+        id: at-eight
+        type: preview.point
+        target:
+          by: testId
+          value: late-spt
+      - at:
+          mark: diff
+        id: at-diff
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: time - job.d
           occurrence: 1
       - id: type-edd
         type: editor.type
-        at: { mark: l2-type }
+        at:
+          mark: type
         cadence: block
         target:
           file: algorithm.js
-          after: "export function scheduleByEDD(jobs = LATENESS_JOBS) {\n"
+          after: |2
+              const ordered = [...jobs];
           occurrence: 1
-        text: |
-          const ordered = [...jobs].sort((a, b) => a.d - b.d || a.id.localeCompare(b.id));
-          return evaluateLateness(ordered);
+        text: |2
+            ordered.sort((a, b) => a.d - b.d);
+      - id: check-edit-1
+        type: expect.file
+        at:
+          afterAction: type-edd
+        path: algorithm.js
+        contains: ordered.sort((a, b) => a.d - b.d);
       - id: expect-reload
         type: expect.preview
-        at: { afterAction: type-edd }
+        at:
+          afterAction: check-edit-1
         timeoutMs: 8000
-        target: { by: testId, value: lab-title }
-        textContains: "Greedy Timeline"
-        retry: { maxAttempts: 3, delayMs: 500 }
-      - id: click-l2
-        type: preview.click
-        at: { mark: l2-l2 }
-        timeoutMs: 5000
-        target: { by: testId, value: run-late-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
-      - id: expect-edd0
-        type: expect.preview
-        at: { afterAction: click-l2 }
-        timeoutMs: 5000
-        target: { by: testId, value: late-edd }
-        textContains: "L_max=0"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - {
-          id: pt-late,
-          type: preview.point,
-          at: { mark: l2-res },
-          target: { by: testId, value: lateness-panel },
-        }
-
-  - id: engineering-and-greedy-limits
-    chapter: "Senior Engineer အမြင် — Linux SCHED_DEADLINE နဲ့ Greedy ကျရှုံးတဲ့အခိုက်အတန့်"
-    narration: >-
-      [[mark:s3-open]] Senior Engineer တွေအတွက် Greedy scheduling ရဲ့ လက်တွေ့အသုံးချမှုနဲ့
-      အရေးကြီးဆုံး ကန့်သတ်ချက်ကို ကြည့်ကြမယ်။
-      [[mark:s3-edf]] ဘယ်ဘက်မှာ ၁၉၇၃ ခုနှစ် Liu နဲ့ Layland တို့ သက်သေပြခဲ့တဲ့ Preemptive Earliest
-      Deadline First ဟာ Linux kernel ရဲ့ SCHED_DEADLINE၊ real-time audio နဲ့ robotics control loop
-      တွေမှာ CPU ၁၀၀ ရာခိုင်နှုန်းအထိ အသုံးချပေးနိုင်တဲ့ အခြေခံအုတ်မြစ် ဖြစ်ပါတယ်။
-      [[mark:s3-break]] ဒါပေမဲ့ ညာဘက်ပုံကို သေချာကြည့်ပါ။ Interval Scheduling မှာ အလုပ်တစ်ခုချင်းစီအတွက်
-      ငွေကြေးတန်ဖိုး Weight ပါလာတာနဲ့ တစ်ပြိုင်နက် Earliest Finish Greedy ချက်ချင်း ကျရှုံးသွားပါတယ်။
-      Job 1 နဲ့ Job 3 က ၂ ဒေါ်လာစီပဲ ရပြီး အလယ်က Job 2 တစ်ခုတည်းက ၁၀၀ ဒေါ်လာ ရနေရင် EFT Greedy က
-      Job 1 နဲ့ 3 ကို ရွေးမိပြီး ၄ ဒေါ်လာပဲ ရကာ ၁၀၀ ဒေါ်လာကို လွဲချော်သွားပါတယ်။
-      [[mark:s3-dp]] ဒါဟာ Greedy ကနေ Module 5 မှာ သင်မယ့် Dynamic Programming ဆီ ဘယ်အချိန် ကူးပြောင်းရမလဲဆိုတဲ့
-      တိကျတဲ့ နယ်နိမိတ် ဖြစ်ပါတယ်။
-    sources:
-      - {
-          title: "Kleinberg & Tardos — Algorithm Design, §4.1–4.2 & §6.1 (Weighted Interval Scheduling)",
-          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
-        }
-    actions:
-      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-engineering-limits }
-      - { id: pt-s3-edf, type: slide.point, at: { mark: s3-edf }, target: { x: 0.25, y: 0.44 } }
-      - { id: pt-s3-brk, type: slide.point, at: { mark: s3-break }, target: { x: 0.75, y: 0.52 } }
-
-  - id: recap-and-handover
-    chapter: "အနှစ်ချုပ်နဲ့ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်း"
-    narration: >-
-      [[mark:s4-open]] သင်ခန်းစာ ၁၃ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
-      [[mark:s4-12]] ပထမ — Earliest Start နဲ့ Shortest Duration လို ထင်ယောင်ထင်မှား Greedy တွေကို
-      Counterexample နဲ့ အရင် ဖြိုချရပါတယ်။ ဒုတိယ — Earliest Finish Time ကို Greedy Stays Ahead
-      Induction နဲ့ Contradiction တွဲပြီး သက်သေပြခဲ့ပါတယ်။
-      [[mark:s4-34]] တတိယ — Minimize Max Lateness မှာ Adjacent Inversion လဲတိုင်း L_max မတိုးကြောင်း
-      Exchange Argument နဲ့ EDD ကို သက်သေပြခဲ့ပါတယ်။ စတုတ္ထ — Weight ပါလာရင် Greedy ကျရှုံးပြီး
-      Dynamic Programming လိုအပ်လာပါတယ်။
-      [[mark:s4-try]] အခု Pause လုပ်ပြီး algorithm.js ထဲက LATENESS_JOBS deadline တန်ဖိုးတွေကို
-      ကိုယ်တိုင် ပြောင်းကာ Evaluate နှိပ်ပြီး EDD ဟာ SPT ထက် အမြဲ သာနေကြောင်း စမ်းကြည့်ပါ။
-      [[mark:s4-next]] နောက်သင်ခန်းစာ ၁၄ မှာ Exchange Argument ကိုပဲ ထပ်သုံးပြီး Data Compression
-      လောကကို ပြောင်းလဲခဲ့တဲ့ Huffman Coding နဲ့ Shannon Entropy ကို လေ့လာကြမယ် ခင်ဗျာ။
-    sources:
-      - {
-          title: "Kleinberg & Tardos §4.1–4.2 · CLRS 4e §15.1–15.2 · Erickson Ch. 4",
-          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
-        }
-    actions:
-      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-recap }
-      - { id: pt-s4-12, type: slide.point, at: { mark: s4-12 }, target: { x: 0.27, y: 0.40 } }
-      - { id: pt-s4-34, type: slide.point, at: { mark: s4-34 }, target: { x: 0.27, y: 0.68 } }
-      - { id: close-s4, type: slide.close, at: { mark: s4-try } }
-      - id: sel-try
-        type: editor.select
-        at: { mark: s4-try }
+        target:
+          by: testId
+          value: lab-title
+        textContains: Greedy Timeline
+        retry:
+          maxAttempts: 3
+          delayMs: 500
+      - at:
+          mark: deadline
+        id: at-deadline
+        type: editor.point
         target:
           file: algorithm.js
-          text: "export const LATENESS_JOBS = ["
+          text: a.d - b.d
           occurrence: 1
-      - id: expect-file-edd
+      - id: click-l2
+        type: preview.click
+        at:
+          mark: run
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: run-late-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-edd0
+        type: expect.preview
+        at:
+          afterAction: click-l2
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: late-edd
+        textContains: L_max=0
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: zero
+        id: at-zero
+        type: preview.point
+        target:
+          by: testId
+          value: late-edd
+      - at:
+          mark: inv
+        id: at-inv
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: orderedJobs[i].d > orderedJobs[j].d
+          occurrence: 1
+  - id: fair
+    chapter: စာအုပ်ပွဲရဲ့ ခန်းမ တောင်းထားသူ လေးဖွဲ့
+    narration: |
+      [[mark:case-atfair]] ကဲ၊ စာအုပ်ပွဲ ကူစီစဉ်ပေးဖို့ ကိုယ့်ကို ခေါ်လိုက်ပြီ။ ဒီစာရွက်လေး သိမ်းထားမယ်နော်။
+      [[mark:case-fairtitle]] ဘယ်သူ့ကို ခန်းမ ပေးမလဲ။
+      [[mark:case-joint]] ဒီမှာ ဆယ်နာရီတိတိ ပထမပွဲ သိမ်းမယ်။
+      [[mark:case-nextslot]] ဒုတိယပွဲကလည်း ဆယ်နာရီမှာပဲ စချင်တယ်။ နှစ်ပွဲလုံး လက်ခံလို့ ရပါ့မလား။
+      [[mark:case-touch]] ပွဲတစ်ပွဲ သိမ်းတာနဲ့ နောက်တစ်ပွဲ တန်းဝင်ခွင့် ရှိတယ်။ ဒီတော့ တတိယပွဲကိုပါ ထည့်လို့ရတယ်။
+      [[mark:case-longslot]] အောက်ဆုံးက ပွဲကို လက်ခံလိုက်ရင်တော့ ခုနက သုံးပွဲထဲက ဘယ်နှပွဲ ကျန်မလဲ။
+      [[mark:case-tease]] တစ်ပွဲမှ မကျန်ဘူး။ ဒါပေမဲ့ ညာဘက်က ဆယ့်တစ်ကို မြင်ပြီလား။ ပွဲကြေးပါ စဉ်းစားရမယ့်နေ့ ဒီစာရွက်ကို ပြန်ထုတ်မယ်။
+    sources:
+      - title: Kleinberg & Tardos — Algorithm Design, §§4.1–4.2 · Interval scheduling and minimizing maximum lateness
+        url: https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259/9780321295354
+    actions:
+      - at:
+          mark: case-atfair
+        id: at-case-atfair
+        type: pdf.show
+        page: 1
+      - at:
+          mark: case-fairtitle
+        id: at-case-fairtitle
+        readUntil: case-joint
+        type: surface.point
+        target:
+          id: pdf-sheet
+          region:
+            x: 0.03438
+            y: 0.1177
+            width: 0.39727
+            height: 0.09852
+      - at:
+          mark: case-joint
+        id: at-case-joint
+        type: pdf.highlight
+        target:
+          x: 0.3777
+          y: 0.33359
+          width: 0.06959
+          height: 0.05981
+      - at:
+          mark: case-nextslot
+        id: at-case-nextslot
+        type: pdf.point
+        target:
+          x: 0.4425
+          y: 0.5644
+      - at:
+          mark: case-touch
+        id: at-case-touch
+        type: pdf.point
+        target:
+          x: 0.6363
+          y: 0.6755
+      - at:
+          mark: case-longslot
+        id: at-case-longslot
+        type: pdf.point
+        target:
+          x: 0.4353
+          y: 0.7866
+      - at:
+          mark: case-tease
+        id: at-case-tease
+        type: pdf.point
+        target:
+          x: 0.8623
+          y: 0.7873
+  - id: handoff
+    chapter: ခန်းမကို ပြန်ယူမယ်
+    narration: |
+      [[mark:turn]] ခန်းမဘက် ပြန်လှည့်မယ်။ အခု ပွဲသုံးပွဲပဲ ကျန်တယ်။ အလယ်ပွဲ စချိန်ကို ကိုယ်တိုင် ချိန်ပေးပါ။
+      [[mark:open]] လေးနာရီမှာ ပထမပွဲပြီးတယ်။ အဲဒီအချိန် တန်းဝင်လို့ ရတယ်ဆိုရင် သုံးပွဲလုံး ရမလား။
+      [[mark:answer]] ပွဲနာမည်တွေ အစဉ်အတိုင်း ကြည့်ပါ။
+      [[mark:three]] သုံးပွဲလုံး ရတယ်။ အခု အလယ်ပွဲကို တစ်နာရီ ရှေ့တိုးမယ် ဆိုရင်ရော။
+      [[mark:change]] လေးကို သုံးလို့ ပြောင်းကြည့်ပါ။ ဘယ်ပွဲ ပြုတ်သွားလဲ။ နောက်တစ်ခါ ပွဲကြေးပါ ထည့်ရမယ်ဆိုရင် ရတဲ့ပွဲ အရေအတွက်နဲ့ပဲ ဆုံးဖြတ်လို့ ရဦးမလား။
+    sources:
+      - title: Kleinberg & Tardos — Algorithm Design, §§4.1–4.2 · Interval scheduling and minimizing maximum lateness
+        url: https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259/9780321295354
+    actions:
+      - id: leave-turn
+        type: pdf.close
+        at:
+          mark: turn
+      - id: open-trial
+        type: workspace.openFile
+        path: try.js
+        at:
+          mark: turn
+          offsetMs: 1250
+      - id: click-try-case
+        type: preview.click
+        at:
+          mark: open
+        target:
+          by: testId
+          value: try-case
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-input
+        type: expect.preview
+        at:
+          afterAction: click-try-case
+        target:
+          by: testId
+          value: try-input
+        textContains: "4"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: click-try-check
+        type: preview.click
+        at:
+          mark: answer
+        target:
+          by: testId
+          value: try-check
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-result
+        type: expect.preview
+        at:
+          afterAction: click-try-check
+        target:
+          by: testId
+          value: try-result
+        textContains: B D F
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: check-input
         type: expect.file
-        at: { afterAction: sel-try }
-        path: algorithm.js
-        contains: "a.d - b.d"
-
+        at:
+          afterAction: verify-try-result
+        path: try.js
+        contains: start = 4
+      - at:
+          mark: three
+        id: at-three
+        type: preview.point
+        target:
+          by: testId
+          value: try-result
+      - at:
+          mark: change
+        id: at-change
+        type: editor.point
+        target:
+          file: try.js
+          text: 4;
+          occurrence: 1
 checks:
-  - { type: timing.p95Ms, max: 300 }
+  - type: timing.p95Ms
+    max: 300

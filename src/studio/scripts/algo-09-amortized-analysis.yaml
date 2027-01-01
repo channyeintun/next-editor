@@ -1,24 +1,11 @@
-# Algorithm Analysis & Design (Burmese) — Lesson 09:
-# Amortized Analysis — Telescoping Sums, Aggregate, Banker's Accounting & Tarjan's Potential Method (Φ)
-#
-# Primary Book Sources:
-#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), Ch. 16.1–16.4 (Amortized Analysis & Dynamic Tables)
-#   - Robert Endre Tarjan, "Amortized Computational Complexity" (SIAM J. Alg. Disc. Meth., 1985)
-#   - Jeff Erickson, Algorithms, Ch. 10 (Amortized Analysis — Dynamic Arrays, Binary Counters & Two-Stack Queues)
-#
-# Validate with:
-#   bun scripts/studio-director.ts src/studio/scripts/algo-09-amortized-analysis.yaml
-#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-09-amortized-analysis.yaml
-#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-09-amortized-analysis.yaml
 schemaVersion: 1
-
 lesson:
   slug: algo-09-amortized-analysis
-  title: "Algorithm Design 09: Amortized Analysis — Aggregate၊ Accounting နဲ့ Tarjan ရဲ့ Potential Method (Φ)"
+  title: "Algorithm Design 09: Amortized analysis — အခန်းတစ်ခန်း တိုးလိုက်တာနဲ့ အကုန် ပြောင်းရွှေ့ရရင်"
   locale: my-MM
   workspace:
     lessonType: javascript
-    name: Algorithm Design 09 — Amortized Analysis
+    name: 09 · Amortized analysis
     entryFilePath: algorithm.js
     files:
       package.json: |
@@ -45,8 +32,19 @@ lesson:
           </head>
           <body>
             <main class="canvas-shell">
+              <details id="try-it">
+                <summary data-testid="try-case"><span>09 &nbsp; / &nbsp; Try it</span><span>Back to lab</span></summary>
+                <h2 lang="my">၆၄ ခုဆံ့တဲ့ array ထဲ နောက်တစ်ခု ဝင်လာရင် စရိတ် ဘယ်လောက် တိုးမလဲ။</h2>
+                <p>try.js</p>
+                <pre data-testid="try-input"></pre>
+                <button type="button" data-testid="try-check">Check prediction</button>
+                <div hidden>
+                  <p>Writes + copies</p>
+                  <output data-testid="try-result" aria-live="polite"></output>
+                  <p lang="my">try.js မှာ 64 ကို 65 ပြောင်းပါ။ နောက်ဆုံး တစ်ကြိမ်အတွက် စရိတ်ကို နှုတ်ကြည့်ပါ။</p>
+                </div>
+              </details>
               <header class="masthead">
-                <span class="kicker">CLRS Ch. 16 · Tarjan (1985) · Erickson Ch. 10</span>
                 <h1 data-testid="lab-title">Dynamic Table &amp; Potential Wave Φ(D)</h1>
               </header>
 
@@ -74,7 +72,7 @@ lesson:
                 </div>
                 <svg class="duel-svg" viewBox="0 0 380 96" data-testid="duel-svg"></svg>
                 <div class="duel-stats">
-                  <span>Linear (+4): <strong class="coral" data-testid="lin-ops">—</strong></span>
+                  <span>Fixed (+4): <strong class="coral" data-testid="lin-ops">—</strong></span>
                   <span>Doubling (2×): <strong class="sage" data-testid="dbl-ops">—</strong></span>
                 </div>
                 <p class="caption" data-testid="duel-note">Compare constant increment (+4) vs geometric doubling (2×).</p>
@@ -203,6 +201,44 @@ lesson:
         .coral { color: #e87a6a; }
         .sage { color: #5fd3a7; }
         .caption { margin: 0; font-size: 11px; color: #9ea8b9; }
+
+        #try-it summary {
+          color: #88e8d1;
+          cursor: pointer;
+          width: fit-content;
+          font: 700 14px/2 system-ui, sans-serif;
+        }
+        #try-it[open] { padding: 6px 4px; text-align: left; color: #e6eff7; }
+        #try-it[open] ~ *, #try-it[open] summary span:first-child,
+        #try-it:not([open]) summary span:last-child { display: none; }
+        #try-it h2, #try-it p {
+          font: 500 16px/1.85 "Noto Sans Myanmar", system-ui, sans-serif;
+          margin: 20px 0 6px;
+          text-transform: none;
+          letter-spacing: normal;
+        }
+        #try-it h2 { font-size: 19px; font-weight: 700; }
+        #try-it pre, #try-it output {
+          display: block;
+          margin: 2px 0 20px;
+          padding: 14px 12px;
+          border-radius: 10px;
+          background: #172b40;
+          color: #ffcf86;
+          font: 600 18px/1.5 Menlo, monospace;
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+        }
+        #try-it output { color: #88e8d1; font-size: 22px; }
+        #try-it button {
+          cursor: pointer;
+          background: #88e8d1;
+          color: #102732;
+          border: none;
+          font: 700 16px/1.3 system-ui, sans-serif;
+          border-radius: 8px;
+          padding: 12px 16px;
+        }
       algorithm.js: |
         // CLRS 4th ed., Ch. 16.3–16.4 & Robert Tarjan (1985)
         // Potential function for a doubling dynamic table: Phi(D) = max(0, 2*size - capacity)
@@ -235,27 +271,34 @@ lesson:
 
         // Linear-increment resize (+4 slots each time): total cost becomes Θ(n^2)!
         export function simulateLinearResize(n, increment = 4) {
+          return simulateResize(n, cap => cap + increment);
+        }
+
+        function simulateResize(n, nextCapacity) {
           let cap = 1;
           let size = 0;
           let totalOps = 0;
           let resizes = 0;
           for (let i = 1; i <= n; i += 1) {
             if (size === cap) {
-              cap += increment;
+              cap = nextCapacity(cap);
               totalOps += size;
               resizes += 1;
             }
             size += 1;
             totalOps += 1;
           }
-          return { totalOps, resizes, avg: (totalOps / n).toFixed(2) };
+          return { totalOps, resizes, avg: (n ? totalOps / n : 0).toFixed(2) };
         }
 
         // CLRS Ch. 16.4 — Geometric 2x doubling resize: total cost <= 3n => O(1) amortized!
         export function simulateDoublingResize(n) {
-          return { totalOps: null, resizes: 0, avg: "—" };
+          let grow;
+          if (!grow) return { totalOps: null, resizes: 0, avg: "—" };
+          return simulateResize(n, grow);
         }
       main.js: |
+        import { pushes as trialInput, check as evaluateTrial } from "./try.js";
         import {
           DUEL_PUSHES,
           potential,
@@ -290,7 +333,7 @@ lesson:
           const plotW = W - padL - padR;
           const plotH = H - padT - padB;
           const maxSteps = Math.max(16, hist.length);
-          const maxY = Math.max(18, ...hist.map((h) => Math.max(h.actualCost, h.phi)) + 2);
+          const maxY = Math.max(18, ...hist.map(h => Math.max(h.actualCost, h.phi) + 2));
 
           const xOf = (s) => padL + ((s - 1) / Math.max(1, maxSteps - 1)) * plotW;
           const yOf = (v) => padT + plotH - (v / maxY) * plotH;
@@ -323,14 +366,14 @@ lesson:
             svg += `<polyline points="${pts.join(" ")}" fill="none" stroke="#e4b363" stroke-width="2.2" stroke-linejoin="round"/>`;
           }
 
-          // Actual cost vertical stems (spiking on powers of 2!)
+          // Actual cost vertical stems (spiking just after powers of two)
           hist.forEach((h) => {
             const x = xOf(h.step);
             const y0 = yOf(0);
             const yc = yOf(h.actualCost);
             const col = h.resized ? "#e87a6a" : "#6eb5ff";
             svg += `<line x1="${x}" y1="${y0}" x2="${x}" y2="${yc}" stroke="${col}" stroke-width="${h.resized ? 3 : 2}" stroke-linecap="round"/>`;
-            svg += `<circle cx="${x}" cy="${yc}" r="${h.resized ? 3.5 : 2.3}" fill="${col}"/>`;
+            svg += `<circle data-testid="item-${h.step}" cx="${x}" cy="${yc}" r="${h.resized ? 3.5 : 2.3}" fill="${col}"/>`;
           });
 
           // Axes & Legend
@@ -351,7 +394,7 @@ lesson:
             ribbonEl.append(div);
           }
 
-          readoutEl.textContent = `n=${last.size}, cap=${last.capacity}, c=${last.actualCost}, Φ=${last.phi}`;
+          readoutEl.innerHTML = `n=${last.size}, cap=${last.capacity}, <b data-testid="actual">c=${last.actualCost}</b>, <b data-testid="saved">Φ=${last.phi}</b>`;
           statusEl.textContent = `ĉᵢ = ${last.amortized} · Φ ≥ 0`;
         }
 
@@ -360,7 +403,7 @@ lesson:
           const wLin = Math.round((lin.totalOps / maxOps) * 240);
           const wDbl = dbl.totalOps ? Math.max(18, Math.round((dbl.totalOps / maxOps) * 240)) : 0;
           duelSvg.innerHTML = `
-            <text x="12" y="24" font-size="10.5" fill="#dfd8cc" font-weight="600">Linear (+4)</text>
+            <text x="12" y="24" font-size="10.5" fill="#dfd8cc" font-weight="600">Fixed (+4)</text>
             <rect x="100" y="12" width="246" height="18" rx="5" fill="rgba(242,237,228,0.06)"/>
             <rect x="100" y="12" width="${wLin}" height="18" rx="5" fill="#e87a6a"/>
             <text x="106" y="25" font-size="10" font-weight="700" fill="#0b0f17">${lin.totalOps} ops (${lin.resizes} resizes)</text>
@@ -393,653 +436,389 @@ lesson:
           dblEl.textContent = dbl.totalOps === null ? "PENDING" : `${dbl.totalOps} ops (${dbl.avg}/op)`;
           renderDuel(lin, dbl);
           if (dbl.totalOps === null) {
-            noteEl.textContent = `Linear (+4) exploded to ${lin.totalOps} ops! Implement 2x doubling in algorithm.js.`;
+            noteEl.textContent = `Fixed (+4) used ${lin.totalOps} ops! Implement 2x doubling in algorithm.js.`;
           } else {
-            noteEl.textContent = `Doubling finished in ${dbl.totalOps} ops (< 2n) — O(1) amortized verified!`;
+            noteEl.textContent = `${DUEL_PUSHES} writes + ${dbl.totalOps - DUEL_PUSHES} copies. Try one more push.`;
           }
         });
 
         duelNEl.textContent = String(DUEL_PUSHES);
         renderPlot();
-        duelSvg.innerHTML = `<text x="190" y="52" text-anchor="middle" font-size="11" fill="#8b95a7">Click "Simulate 64 Pushes" to plot Linear (+4) vs Doubling (2×)</text>`;
+        duelSvg.innerHTML = `<text x="190" y="52" text-anchor="middle" font-size="11" fill="#8b95a7">Click "Simulate 64 Pushes" to plot Fixed (+4) vs Doubling (2×)</text>`;
+
+        // Remember the open exercise when Vite reloads an edit to try.js.
+        const trial = document.querySelector("#try-it");
+        const outcome = trial.querySelector("output");
+        trial.querySelector("pre").textContent = "pushes = " + JSON.stringify(trialInput);
+        function revealTrial() {
+          outcome.textContent = String(evaluateTrial());
+          outcome.parentElement.hidden = false;
+          location.hash = "checked";
+        }
+        trial.querySelector("button").addEventListener("click", revealTrial);
+        trial.addEventListener("toggle", () => {
+          if (!trial.open) {
+            outcome.parentElement.hidden = true;
+            location.hash = "";
+          }
+        });
+        if (location.hash === "#checked") {
+          trial.open = true;
+          revealTrial();
+        }
       study-notes.md: |
-        # Lesson 09: Amortized Analysis — Aggregate၊ Accounting နဲ့ Tarjan ရဲ့ Potential Method (Φ)
+        # 09 · Amortized analysis
 
-        ## ကိုးကားစာအုပ်များ (Canonical Books)
-        1. **CLRS (4th ed.)** — *Introduction to Algorithms*, Ch. 16.1–16.4 (Amortized Analysis & Dynamic Tables)
-        2. **Robert Endre Tarjan** — "Amortized Computational Complexity" (*SIAM J. Alg. Disc. Meth.*, 1985)
-        3. **Jeff Erickson** — *Algorithms*, Ch. 10 (Amortized Analysis)
+        အခန်းတစ်ခန်း တိုးလိုက်တာနဲ့ အကုန် ပြောင်းရွှေ့ရရင်။
 
-        ## ၁။ Telescoping Sum (သင်္ချာအခြေခံ သုညမှ)
-        - `Σ_{i=1}^{n} (Φ(D_i) − Φ(D_{i−1})) = Φ(D_n) − Φ(D_0)`
-        - အလယ်က `+Φ(D_1)` နှင့် `−Φ(D_1)` စသည်တို့ အားလုံး ချေပျက်သွားသည်။
+        **တကယ့်စရိတ်နဲ့ ကြိုပေးထားတဲ့ စရိတ်ကို ခွဲပါ။**
 
-        ## ၂။ Tarjan's Physicist Potential Method (CLRS Ch. 16.3)
-        - **Amortized cost:** `ĉ_i = c_i + Φ(D_i) − Φ(D_{i−1})`
-        - **Total guarantee:** `Φ(D_n) ≥ Φ(D_0)` မှန်လျှင် `Σ c_i ≤ Σ ĉ_i` (Worst-case sequence bound — NO probability!)
-        - **Dynamic Table Doubling:** `Φ(D) = 2·size − cap ≥ 0` ထားပါ။
-          - Normal push (`size < cap`): `ĉ = 1 + 2 = 3`
-          - Resize push (`size = cap = k`, doubles to `2k`): `c = k + 1`, `ΔΦ = 2 − k` ⇒ `ĉ = (k + 1) + (2 − k) = 3`!
-          - Concrete 9-push check: `Σ c_i = 24`, `Σ ĉ_i = 26`, `Φ(9) − Φ(0) = 2` (`26 = 24 + 2` exact!).
-        - **Linear `+4` vs Doubling `2×` on `n = 64`:** Linear copies `1+5+9+…+61 = 496` + `64` writes `= 560 ops` (`Θ(n²)`), vs Doubling copies `1+2+4+8+16+32 = 63` + `64` writes `= 127 ops` (`< 2n`)!
+        ## ကိုယ်တိုင် စမ်းကြည့်ပါ
 
-        ## ၃။ Shrink-at-1/2 Thrashing vs Shrink-at-1/4 Hysteresis (CLRS Ch. 16.4)
-        - Half full မှာ shrink လုပ်ရင် boundary မှာ push/pop တစ်လှည့်စီလုပ်တိုင်း `Θ(n)` resize ဖြစ် (Thrashing!)။
-        - `size = cap / 4` ရောက်မှ `cap / 2` သို့ လျှော့ပေးပြီး Piecewise Potential `Φ = 2n − cap` (`α ≥ ½`) / `Φ = cap/2 − n` (`α < ½`) သုံးလျှင် `O(1)` amortized ထိန်းထားနိုင်!
+        ၆၄ ခုဆံ့တဲ့ array ထဲ နောက်တစ်ခု ဝင်လာရင် စရိတ် ဘယ်လောက် တိုးမလဲ။
 
-        ## ၄။ ကိုယ်တိုင် စမ်းသပ်ရန် (Pause & Try)
-        - `algorithm.js` ထဲက `DUEL_PUSHES = 64` ကို `512` ပြောင်းပြီး Simulate နှိပ်ကြည့်ပါ — Linear (+4) က `33,280` ops ပေါက်ကွဲချိန် Doubling က `1,023` ops (`< 2n`) သာ ရှိနေတာ စစ်ဆေးပါ!
+        1. အဖြေ မဖွင့်ခင် ကိုယ်ထင်တာနဲ့ ဘာကြောင့်လဲ ဆိုတာကို ရေးထားပါ။
+        2. Preview ထဲက **Try it** ကို ဖွင့်ပြီး **Check prediction** နဲ့ တိုက်ကြည့်ပါ။
+        3. try.js မှာ 64 ကို 65 ပြောင်းပါ။ နောက်ဆုံး တစ်ကြိမ်အတွက် စရိတ်ကို နှုတ်ကြည့်ပါ။
+        4. အဖြေ နှစ်ခု ကွာခြားတာကို ရှင်းပြတဲ့ စာကြောင်းကို algorithm.js ထဲမှာ ရှာပါ။
 
+        ## နမူနာကို ပြန်တွက်ကြည့်မယ်
+
+        Spike c₉ = 9 ဖြစ်တယ်။ အဟောင်းရှစ်ခု ကူးပြီး အသစ်တစ်ခု ရေးတယ်။ လက်ကျန် ၈ ကနေ ၂ လျော့သွားလို့ ဒီအလှည့်မှာ ၃ ပဲ ထပ်ယူရတယ်။
+
+        ### Pay for the next move
+
+        - Saved → Φ = 2 × size − capacity
+        - Ordinary → 1 + (2) = 3
+        - Before → n = 8, cap = 8, Φ = 8
+        - After → n = 9, cap = 16, Φ = 2
+        - Charge → 9 + (2 − 8) = 3
+
+        ### What cancels?
+
+        - Charge 1 → c₁ + Φ₁ − Φ₀
+        - Charge 2 → c₂ + Φ₂ − Φ₁
+        - Together → c₁ + c₂ + Φ₂ − Φ₀
+        - n pushes → actual ≤ 3n
+
+        ## ပုံထဲက စည်းကမ်း
+
+        Potential အတွက် Φ = 2n − cap ကို တစ်ခုရှိပြီးကတည်းက သုံးမယ်။ အလွတ်မှာ သုညထားတယ်။ ĉᵢ = cᵢ + Φ(Dᵢ) − Φ(Dᵢ₋₁) ပါ။ ပထမ push မှာ ၂၊ နောက်ပိုင်း Amortized ĉᵢ = 3။ အားလုံးပါရင် ≤ 3n ဖြစ်ပြီး 2n အောက်မှာ အမြဲရှိမယ်လို့ အာမမခံနိုင်ဘူး။
+
+        ## နောက်တစ်ဆင့်
+
+        ယူပြီး ပြန်ထုတ်တာပါ ထည့်ချင်ရင် တစ်ဝက်ပြည့်တာနဲ့ ပြန်လျှော့တာ ဘာကြောင့် မကောင်းနိုင်သလဲ။ ထည့်၊ ထုတ် တစ်ခုစီ အလှည့်ကျ စမ်းပါ။
+
+        ## ဖတ်စရာ
+
+        - [Jeff Erickson — Algorithms, extra notes 9 · Amortized analysis](https://jeffe.cs.illinois.edu/teaching/algorithms/notes/09-amortize.pdf)
+        - [Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, §§16.1–16.4 · Aggregate analysis, accounting, potential and dynamic tables](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/)
+        - [Robert E. Tarjan — Amortized Computational Complexity (1985)](https://epubs.siam.org/doi/10.1137/0606031)
+      try.js: |
+        import { simulateDoublingResize } from "./algorithm.js";
+
+        export const pushes = 64;
+
+        export function check() {
+          const { totalOps } = simulateDoublingResize(pushes);
+          return totalOps + " ops";
+        }
   slides:
-    - id: s1-telescoping-and-spikes
+    - id: box
       contentType: html
-      name: "Amortized Analysis နှင့် Telescoping Cancellation — ဘာလို့ Average-Case မဟုတ်တာလဲ"
+      name: Room for one more?
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bgGlow" cx="25%" cy="15%" r="75%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="100%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="draftGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-            <linearGradient id="waveArea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#e4b363" stop-opacity="0.34"/>
-              <stop offset="100%" stop-color="#e4b363" stop-opacity="0.02"/>
-            </linearGradient>
-          </defs>
-          <style>
-            .title{font:700 35px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 25px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
-            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
-            .math{font:700 24px ui-monospace,monospace;fill:#e4b363}
-            .tag{font:700 17px system-ui,sans-serif;letter-spacing:2px;fill:#e4b363}
-            .cite{font:600 16px system-ui,sans-serif;fill:#8c96a8}
-            @keyframes drawArc{from{stroke-dashoffset:240}to{stroke-dashoffset:0}}
-            .arc{stroke-dasharray:240;animation:drawArc 1.6s .3s ease-out both}
-            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-          </style>
-          <rect width="1600" height="900" fill="url(#bgGlow)"/>
-          <rect width="1600" height="900" fill="url(#draftGrid)"/>
-
-          <text x="90" y="76" class="tag">MODULE 3 · LESSON 09 · CLRS CH. 16 · ROBERT TARJAN (1985)</text>
-          <text x="90" y="134" class="title">Amortized Analysis: ရှားပါးတဲ့ Spike ကြီးတွေကို စုဆောင်းထားတဲ့ Energy နဲ့ ချေဖျက်ခြင်း</text>
-          <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <!-- Left: Coordinate-plane Plot of Dynamic Array Spikes + Potential Sawtooth -->
-          <text x="90" y="212" class="h2" style="font-size:22.5px" fill="#6eb5ff">၁။ Dynamic Array (push) — Actual Spikes cᵢ vs. Potential Φ(Dᵢ)</text>
-          <g transform="translate(90, 238)">
-            <!-- Axes -->
-            <line x1="55" y1="305" x2="725" y2="305" stroke="rgba(242,237,228,0.45)" stroke-width="2"/>
-            <line x1="55" y1="20" x2="55" y2="305" stroke="rgba(242,237,228,0.45)" stroke-width="2"/>
-            <!-- Sawtooth Potential Area (cap 1->2->4->8->16) -->
-            <polygon points="95,305 95,288 135,305 175,270 215,235 255,305 295,270 335,235 375,200 415,165 455,305 495,270 535,235 575,200 615,165 655,130 695,95 695,305" fill="url(#waveArea)"/>
-            <polyline points="95,288 135,305 175,270 215,235 255,305 295,270 335,235 375,200 415,165 455,305 495,270 535,235 575,200 615,165 655,130 695,95" fill="none" stroke="#e4b363" stroke-width="3.5" stroke-linejoin="round"/>
-            <!-- Flat Amortized Line c_hat = 3 -->
-            <line x1="55" y1="252" x2="725" y2="252" stroke="#5fd3a7" stroke-width="2.5" stroke-dasharray="10 7"/>
-            <text x="720" y="242" text-anchor="end" font-size="18" font-weight="700" fill="#5fd3a7">Amortized ĉᵢ = 3 (Constant!)</text>
-            <!-- Cost Spikes at i = 2, 3, 5, 9 -->
-            <line x1="95" y1="305" x2="95" y2="288" stroke="#6eb5ff" stroke-width="5"/>
-            <line x1="135" y1="305" x2="135" y2="270" stroke="#e87a6a" stroke-width="6"/><circle cx="135" cy="270" r="6" fill="#e87a6a"/>
-            <line x1="175" y1="305" x2="175" y2="252" stroke="#e87a6a" stroke-width="6"/><circle cx="175" cy="252" r="6" fill="#e87a6a"/>
-            <line x1="255" y1="305" x2="255" y2="218" stroke="#e87a6a" stroke-width="6"/><circle cx="255" cy="218" r="6" fill="#e87a6a"/>
-            <line x1="455" y1="305" x2="455" y2="145" stroke="#e87a6a" stroke-width="7"/><circle cx="455" cy="145" r="7" fill="#e87a6a"/>
-            <text x="455" y="124" text-anchor="middle" font-size="17" font-weight="700" fill="#e87a6a">Spike c₉ = 9</text>
-            <text x="512" y="64" font-size="17" font-weight="700" fill="#e4b363">Stored Φ drops to 0</text>
-            <text x="512" y="88" font-size="16" fill="#c6cedb">to pay for the copy!</text>
-            <!-- X labels -->
-            <text x="135" y="330" text-anchor="middle" font-size="15" fill="#8c96a8">2</text>
-            <text x="175" y="330" text-anchor="middle" font-size="15" fill="#8c96a8">3</text>
-            <text x="255" y="330" text-anchor="middle" font-size="15" fill="#8c96a8">5</text>
-            <text x="455" y="330" text-anchor="middle" font-size="15" fill="#8c96a8">9</text>
-            <text x="695" y="330" text-anchor="middle" font-size="15" fill="#8c96a8">16</text>
-          </g>
-          <text x="90" y="618" class="body">• Naive worst-case: push ၁ ခါ O(n) × n ခါ = O(n²) လို့ လွန်ကဲစွာ တွက်မိ!</text>
-          <text x="90" y="656" class="body" fill="#5fd3a7">• Amortized (Deterministic Worst-Case Sequence!): Probability လုံးဝ မပါဘဲ</text>
-          <text x="108" y="690" class="body" fill="#5fd3a7">  ဘယ် sequence n ခုမဆို စုစုပေါင်း ≤ 3n ဖြစ်ကြောင်း ၁၀၀% အာမခံ!</text>
-
-          <!-- Right: Telescoping Sum Cancellation Arcs (Math from Scratch) -->
-          <line x1="850" y1="205" x2="850" y2="755" stroke="rgba(242,237,228,0.12)" stroke-width="1.5"/>
-          <text x="890" y="212" class="h2" fill="#e4b363">၂။ သင်္ချာအခြေခံ — Telescoping Sum (ချေပျက် ပေါင်းလဒ်)</text>
-          <text x="890" y="262" class="body">Tarjan (1985) Potential Method ရဲ့ တစ်ခုတည်းသော သင်္ချာအင်ဂျင်:</text>
-          <text x="890" y="318" class="math" fill="#f6f1e7">ĉᵢ  =  cᵢ  +  Φ(Dᵢ)  −  Φ(Dᵢ₋₁)</text>
-
-          <!-- Visual Telescoping Terms with curved cancellation arcs -->
-          <g transform="translate(890, 360)">
-            <text x="0" y="42" class="math" style="font-size:21px" fill="#c6cedb">(Φ₁ − Φ₀)  +  (Φ₂ − Φ₁)  +  (Φ₃ − Φ₂)  + … +  (Φₙ − Φₙ₋₁)</text>
-            <!-- Cancellation arc 1: Φ1 and -Φ1 -->
-            <path d="M 24 16 Q 112 -28 206 16" fill="none" stroke="#e87a6a" stroke-width="3" class="arc"/>
-            <text x="115" y="-12" text-anchor="middle" font-size="14" font-weight="700" fill="#e87a6a">cancel!</text>
-            <!-- Cancellation arc 2: Φ2 and -Φ2 -->
-            <path d="M 164 56 Q 252 102 346 56" fill="none" stroke="#b89cf7" stroke-width="3" class="arc"/>
-            <text x="255" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#b89cf7">cancel!</text>
-            <!-- Cancellation arc 3: Φ3 ... -Φ_{n-1} -->
-            <path d="M 304 16 Q 425 -28 552 16" fill="none" stroke="#6eb5ff" stroke-width="3" class="arc"/>
-          </g>
-
-          <line x1="890" y1="495" x2="1490" y2="495" stroke="rgba(242,237,228,0.18)" stroke-width="1.5"/>
-          <text x="890" y="546" class="math" fill="#5fd3a7">Σ ĉᵢ  =  Σ cᵢ  +  Φ(Dₙ) − Φ(D₀)</text>
-          <text x="890" y="605" class="body">အစ Φ(D₀) = 0 နှင့် အဆင့်တိုင်း Φ(Dᵢ) ≥ 0 (အကြွေး မတင်) ဖြစ်လျှင်:</text>
-          <text x="890" y="660" class="math" fill="#e4b363">Σ cᵢ  ≤  Σ ĉᵢ    (Actual Cost ≤ Amortized Cost!)</text>
-          <text x="890" y="715" class="body" fill="#c6cedb">→ ဘဏ်ထဲ ပိုက်ဆံ ကြိုစုထားသလို ပေါက်ကွဲတဲ့အဆင့်မှာ ထုတ်သုံးတာပါ!</text>
-
-          <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
-          <text x="90" y="842" class="cite">Books: CLRS 4th ed., Ch. 16.1–16.3 · Robert E. Tarjan, "Amortized Computational Complexity" (SIAM 1985) · Erickson Ch. 10</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Room for one more?</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">AMORTIZED ANALYSIS</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    09    +    01</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Room for one more?</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Full</text>
+          <rect x="688" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="760.5" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">A</text>
+          <rect x="845" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="917.5" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">B</text>
+          <rect x="1002" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1074.5" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">C</text>
+          <rect x="1159" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1231.5" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">D</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Move</text>
+          <rect x="546" y="493.5" width="102" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="597" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">A</text>
+          <rect x="660" y="493.5" width="102" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="711" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">B</text>
+          <rect x="774" y="493.5" width="102" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="825" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">C</text>
+          <rect x="888" y="493.5" width="102" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="939" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">D</text>
+          <rect x="1002" y="493.5" width="102" height="96" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/><text x="1053" y="560.31" fill="#0c1521" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">E</text>
+          <rect x="1116" y="493.5" width="102" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1167" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">_</text>
+          <rect x="1230" y="493.5" width="102" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1281" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">_</text>
+          <rect x="1344" y="493.5" width="102" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1395" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">_</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Next</text>
+          <rect x="546" y="665.5" width="102" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="597" y="732.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">A</text>
+          <rect x="660" y="665.5" width="102" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="711" y="732.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">B</text>
+          <rect x="774" y="665.5" width="102" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="825" y="732.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">C</text>
+          <rect x="888" y="665.5" width="102" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="939" y="732.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">D</text>
+          <rect x="1002" y="665.5" width="102" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1053" y="732.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">E</text>
+          <rect x="1116" y="665.5" width="102" height="96" rx="14" fill="#adbcfa" stroke="#adbcfa" stroke-width="2"/><text x="1167" y="732.31" fill="#0c1521" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">F</text>
+          <rect x="1230" y="665.5" width="102" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1281" y="732.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">_</text>
+          <rect x="1344" y="665.5" width="102" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1395" y="732.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">_</text>
         </svg>
-
-    - id: s1b-push-ledger-trace
+    - id: compare
       contentType: html
-      name: "Dynamic Table 9-Push လက်တွက် Ledger ဇယား & Binary Counter 8-Step Φ Trace"
+      name: How often will we move?
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="a09-bg1" cx="18%" cy="6%" r="85%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="68%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="a09-grid1" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.038)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 34px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 21.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .body{font:500 18px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 18.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
-            .tbl{font:700 18px ui-monospace,"SF Mono",Menlo,monospace}
-            .tag{font:700 15.5px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.3px}
-            .cite{font:600 15.5px system-ui,sans-serif;fill:#94a3b8}
-          </style>
-          <rect width="1600" height="900" fill="url(#a09-bg1)"/>
-          <rect width="1600" height="900" fill="url(#a09-grid1)"/>
-          <text x="65" y="76" class="tag" fill="#e4b363">CONCRETE NUMERICAL LEDGER · CLRS CH. 16.3 · TARJAN (1985)</text>
-          <text x="65" y="132" class="title">Push 1 မှ 9 အထိ Tarjan Potential Ledger ဇယား + Binary Counter Φ = #1-bits Trace</text>
-
-          <!-- Left Plate: 9-Push Exact Ledger -->
-          <rect x="65" y="182" width="765" height="600" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.36)" stroke-width="1.8"/>
-          <text x="95" y="228" class="tag" fill="#e4b363">1. DYNAMIC TABLE LEDGER (Φ = 2·n − cap, Start Φ₀ = 0)</text>
-
-          <rect x="95" y="250" width="705" height="398" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)" stroke-width="1.5"/>
-          <text x="118" y="284" class="tbl" fill="#94a3b8">Step</text>
-          <text x="208" y="284" text-anchor="end" class="tbl" fill="#94a3b8">n</text>
-          <text x="274" y="284" text-anchor="end" class="tbl" fill="#94a3b8">cap</text>
-          <text x="304" y="284" class="tbl" fill="#94a3b8">Event</text>
-          <text x="446" y="284" text-anchor="end" class="tbl" fill="#94a3b8">cᵢ</text>
-          <text x="512" y="284" text-anchor="end" class="tbl" fill="#94a3b8">Φᵢ</text>
-          <text x="594" y="284" text-anchor="end" class="tbl" fill="#94a3b8">ΔΦᵢ</text>
-          <text x="776" y="284" text-anchor="end" class="tbl" fill="#94a3b8">ĉᵢ = cᵢ+ΔΦᵢ</text>
-          <line x1="114" y1="298" x2="780" y2="298" stroke="rgba(242,237,228,0.16)" stroke-width="1.2"/>
-
-          <text x="118" y="330" class="tbl" fill="#cbd5e1">i=1</text><text x="208" y="330" text-anchor="end" class="tbl" fill="#cbd5e1">1</text><text x="274" y="330" text-anchor="end" class="tbl" fill="#cbd5e1">1</text><text x="304" y="330" class="tbl" fill="#cbd5e1">init</text><text x="446" y="330" text-anchor="end" class="tbl" fill="#cbd5e1">1</text><text x="512" y="330" text-anchor="end" class="tbl" fill="#cbd5e1">1</text><text x="594" y="330" text-anchor="end" class="tbl" fill="#cbd5e1">+1</text><text x="716" y="330" text-anchor="end" class="tbl" fill="#5fd3a7">2</text>
-          <text x="118" y="362" class="tbl" fill="#e87a6a">i=2</text><text x="208" y="362" text-anchor="end" class="tbl" fill="#e87a6a">2</text><text x="274" y="362" text-anchor="end" class="tbl" fill="#e87a6a">2</text><text x="304" y="362" class="tbl" fill="#e87a6a">RESIZE</text><text x="446" y="362" text-anchor="end" class="tbl" fill="#e87a6a">2</text><text x="512" y="362" text-anchor="end" class="tbl" fill="#e87a6a">2</text><text x="594" y="362" text-anchor="end" class="tbl" fill="#e87a6a">+1</text><text x="742" y="362" text-anchor="end" class="tbl" fill="#e4b363">3 ★</text>
-          <text x="118" y="394" class="tbl" fill="#e87a6a">i=3</text><text x="208" y="394" text-anchor="end" class="tbl" fill="#e87a6a">3</text><text x="274" y="394" text-anchor="end" class="tbl" fill="#e87a6a">4</text><text x="304" y="394" class="tbl" fill="#e87a6a">RESIZE</text><text x="446" y="394" text-anchor="end" class="tbl" fill="#e87a6a">3</text><text x="512" y="394" text-anchor="end" class="tbl" fill="#e87a6a">2</text><text x="594" y="394" text-anchor="end" class="tbl" fill="#e87a6a">0</text><text x="742" y="394" text-anchor="end" class="tbl" fill="#e4b363">3 ★</text>
-          <text x="118" y="426" class="tbl" fill="#6eb5ff">i=4</text><text x="208" y="426" text-anchor="end" class="tbl" fill="#6eb5ff">4</text><text x="274" y="426" text-anchor="end" class="tbl" fill="#6eb5ff">4</text><text x="304" y="426" class="tbl" fill="#6eb5ff">normal</text><text x="446" y="426" text-anchor="end" class="tbl" fill="#6eb5ff">1</text><text x="512" y="426" text-anchor="end" class="tbl" fill="#6eb5ff">4</text><text x="594" y="426" text-anchor="end" class="tbl" fill="#6eb5ff">+2</text><text x="716" y="426" text-anchor="end" class="tbl" fill="#5fd3a7">3</text>
-          <text x="118" y="458" class="tbl" fill="#e87a6a">i=5</text><text x="208" y="458" text-anchor="end" class="tbl" fill="#e87a6a">5</text><text x="274" y="458" text-anchor="end" class="tbl" fill="#e87a6a">8</text><text x="304" y="458" class="tbl" fill="#e87a6a">RESIZE</text><text x="446" y="458" text-anchor="end" class="tbl" fill="#e87a6a">5</text><text x="512" y="458" text-anchor="end" class="tbl" fill="#e87a6a">2</text><text x="594" y="458" text-anchor="end" class="tbl" fill="#e87a6a">−2</text><text x="742" y="458" text-anchor="end" class="tbl" fill="#e4b363">3 ★</text>
-          <text x="118" y="490" class="tbl" fill="#6eb5ff">i=6</text><text x="208" y="490" text-anchor="end" class="tbl" fill="#6eb5ff">6</text><text x="274" y="490" text-anchor="end" class="tbl" fill="#6eb5ff">8</text><text x="304" y="490" class="tbl" fill="#6eb5ff">normal</text><text x="446" y="490" text-anchor="end" class="tbl" fill="#6eb5ff">1</text><text x="512" y="490" text-anchor="end" class="tbl" fill="#6eb5ff">4</text><text x="594" y="490" text-anchor="end" class="tbl" fill="#6eb5ff">+2</text><text x="716" y="490" text-anchor="end" class="tbl" fill="#5fd3a7">3</text>
-          <text x="118" y="522" class="tbl" fill="#6eb5ff">i=7</text><text x="208" y="522" text-anchor="end" class="tbl" fill="#6eb5ff">7</text><text x="274" y="522" text-anchor="end" class="tbl" fill="#6eb5ff">8</text><text x="304" y="522" class="tbl" fill="#6eb5ff">normal</text><text x="446" y="522" text-anchor="end" class="tbl" fill="#6eb5ff">1</text><text x="512" y="522" text-anchor="end" class="tbl" fill="#6eb5ff">6</text><text x="594" y="522" text-anchor="end" class="tbl" fill="#6eb5ff">+2</text><text x="716" y="522" text-anchor="end" class="tbl" fill="#5fd3a7">3</text>
-          <text x="118" y="554" class="tbl" fill="#6eb5ff">i=8</text><text x="208" y="554" text-anchor="end" class="tbl" fill="#6eb5ff">8</text><text x="274" y="554" text-anchor="end" class="tbl" fill="#6eb5ff">8</text><text x="304" y="554" class="tbl" fill="#6eb5ff">normal</text><text x="446" y="554" text-anchor="end" class="tbl" fill="#6eb5ff">1</text><text x="512" y="554" text-anchor="end" class="tbl" fill="#6eb5ff">8</text><text x="594" y="554" text-anchor="end" class="tbl" fill="#6eb5ff">+2</text><text x="716" y="554" text-anchor="end" class="tbl" fill="#5fd3a7">3</text>
-          <text x="118" y="586" class="tbl" fill="#e87a6a">i=9</text><text x="208" y="586" text-anchor="end" class="tbl" fill="#e87a6a">9</text><text x="274" y="586" text-anchor="end" class="tbl" fill="#e87a6a">16</text><text x="304" y="586" class="tbl" fill="#e87a6a">RESIZE</text><text x="446" y="586" text-anchor="end" class="tbl" fill="#e87a6a">9</text><text x="512" y="586" text-anchor="end" class="tbl" fill="#e87a6a">2</text><text x="594" y="586" text-anchor="end" class="tbl" fill="#e87a6a">−6</text><text x="742" y="586" text-anchor="end" class="tbl" fill="#e4b363">3 ★</text>
-
-          <line x1="114" y1="604" x2="780" y2="604" stroke="rgba(242,237,228,0.16)" stroke-width="1.2"/>
-          <text x="118" y="634" class="tbl" fill="#5fd3a7">SUM:</text>
-          <text x="446" y="634" text-anchor="end" class="tbl" fill="#5fd3a7">Σ cᵢ = 24</text>
-          <text x="615" y="634" text-anchor="end" class="tbl" fill="#5fd3a7">Φ₉−Φ₀ = +2</text>
-          <text x="776" y="634" text-anchor="end" class="tbl" fill="#5fd3a7">Σ ĉᵢ = 26!</text>
-
-          <rect x="95" y="664" width="705" height="96" rx="12" fill="rgba(95,211,167,0.09)" stroke="rgba(95,211,167,0.34)" stroke-width="1.5"/>
-          <text x="120" y="700" class="h2" fill="#5fd3a7">Telescoping Exact Check: 24 + (2 − 0) = 26!</text>
-          <text x="120" y="736" class="body">i = 9 မှာ c₉ = 9 ကြီး ပေါက်ပေမဲ့ ΔΦ = −6 ချေပေးလို့ ĉ₉ = 3 တိတိ!</text>
-
-          <!-- Right Plate: Binary Counter 8-Step Trace -->
-          <rect x="850" y="182" width="685" height="600" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(184,156,247,0.36)" stroke-width="1.8"/>
-          <text x="880" y="228" class="tag" fill="#b89cf7">2. BINARY COUNTER TRACE (Φ = # OF 1-BITS)</text>
-
-          <rect x="880" y="250" width="625" height="340" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)" stroke-width="1.5"/>
-          <text x="904" y="286" class="tbl" fill="#94a3b8">Val</text>
-          <text x="990" y="286" class="tbl" fill="#94a3b8">Bits</text>
-          <text x="1165" y="286" text-anchor="end" class="tbl" fill="#94a3b8">Flips cᵢ</text>
-          <text x="1285" y="286" text-anchor="end" class="tbl" fill="#94a3b8">Φ (#1s)</text>
-          <text x="1378" y="286" text-anchor="end" class="tbl" fill="#94a3b8">ΔΦᵢ</text>
-          <text x="1474" y="286" text-anchor="end" class="tbl" fill="#94a3b8">ĉᵢ</text>
-          <line x1="900" y1="300" x2="1484" y2="300" stroke="rgba(242,237,228,0.16)" stroke-width="1.2"/>
-
-          <text x="904" y="334" class="tbl" fill="#cbd5e1">0→1</text><text x="990" y="334" class="tbl" fill="#cbd5e1">0001</text><text x="1145" y="334" text-anchor="end" class="tbl" fill="#cbd5e1">1</text><text x="1265" y="334" text-anchor="end" class="tbl" fill="#cbd5e1">1</text><text x="1372" y="334" text-anchor="end" class="tbl" fill="#cbd5e1">+1</text><text x="1450" y="334" text-anchor="end" class="tbl" fill="#5fd3a7">2</text>
-          <text x="904" y="368" class="tbl" fill="#cbd5e1">1→2</text><text x="990" y="368" class="tbl" fill="#cbd5e1">0010</text><text x="1145" y="368" text-anchor="end" class="tbl" fill="#cbd5e1">2</text><text x="1265" y="368" text-anchor="end" class="tbl" fill="#cbd5e1">1</text><text x="1372" y="368" text-anchor="end" class="tbl" fill="#cbd5e1">0</text><text x="1450" y="368" text-anchor="end" class="tbl" fill="#5fd3a7">2</text>
-          <text x="904" y="402" class="tbl" fill="#cbd5e1">2→3</text><text x="990" y="402" class="tbl" fill="#cbd5e1">0011</text><text x="1145" y="402" text-anchor="end" class="tbl" fill="#cbd5e1">1</text><text x="1265" y="402" text-anchor="end" class="tbl" fill="#cbd5e1">2</text><text x="1372" y="402" text-anchor="end" class="tbl" fill="#cbd5e1">+1</text><text x="1450" y="402" text-anchor="end" class="tbl" fill="#5fd3a7">2</text>
-          <text x="904" y="436" class="tbl" fill="#e87a6a">3→4</text><text x="990" y="436" class="tbl" fill="#e87a6a">0100</text><text x="1145" y="436" text-anchor="end" class="tbl" fill="#e87a6a">3</text><text x="1265" y="436" text-anchor="end" class="tbl" fill="#e87a6a">1</text><text x="1372" y="436" text-anchor="end" class="tbl" fill="#e87a6a">−1</text><text x="1478" y="436" text-anchor="end" class="tbl" fill="#e4b363">2 ★</text>
-          <text x="904" y="470" class="tbl" fill="#cbd5e1">4→5</text><text x="990" y="470" class="tbl" fill="#cbd5e1">0101</text><text x="1145" y="470" text-anchor="end" class="tbl" fill="#cbd5e1">1</text><text x="1265" y="470" text-anchor="end" class="tbl" fill="#cbd5e1">2</text><text x="1372" y="470" text-anchor="end" class="tbl" fill="#cbd5e1">+1</text><text x="1450" y="470" text-anchor="end" class="tbl" fill="#5fd3a7">2</text>
-          <text x="904" y="504" class="tbl" fill="#cbd5e1">5→6</text><text x="990" y="504" class="tbl" fill="#cbd5e1">0110</text><text x="1145" y="504" text-anchor="end" class="tbl" fill="#cbd5e1">2</text><text x="1265" y="504" text-anchor="end" class="tbl" fill="#cbd5e1">2</text><text x="1372" y="504" text-anchor="end" class="tbl" fill="#cbd5e1">0</text><text x="1450" y="504" text-anchor="end" class="tbl" fill="#5fd3a7">2</text>
-          <text x="904" y="538" class="tbl" fill="#cbd5e1">6→7</text><text x="990" y="538" class="tbl" fill="#cbd5e1">0111</text><text x="1145" y="538" text-anchor="end" class="tbl" fill="#cbd5e1">1</text><text x="1265" y="538" text-anchor="end" class="tbl" fill="#cbd5e1">3</text><text x="1372" y="538" text-anchor="end" class="tbl" fill="#cbd5e1">+1</text><text x="1450" y="538" text-anchor="end" class="tbl" fill="#5fd3a7">2</text>
-          <text x="904" y="572" class="tbl" fill="#e87a6a">7→8</text><text x="990" y="572" class="tbl" fill="#e87a6a">1000</text><text x="1145" y="572" text-anchor="end" class="tbl" fill="#e87a6a">4</text><text x="1265" y="572" text-anchor="end" class="tbl" fill="#e87a6a">1</text><text x="1372" y="572" text-anchor="end" class="tbl" fill="#e87a6a">−2</text><text x="1478" y="572" text-anchor="end" class="tbl" fill="#e4b363">2 ★</text>
-
-          <rect x="880" y="610" width="625" height="150" rx="14" fill="rgba(184,156,247,0.09)" stroke="rgba(184,156,247,0.36)" stroke-width="1.5"/>
-          <text x="906" y="648" class="h2" fill="#b89cf7">General 1-Line Proof (t trailing 1-bits reset):</text>
-          <text x="906" y="692" class="math" fill="#f6f1e7">cᵢ = t + 1  (t resets 1→0, 1 flip 0→1)</text>
-          <text x="906" y="732" class="math" fill="#5fd3a7">ΔΦ = 1 − t  ⇒  ĉᵢ = (t + 1) + (1 − t) = 2!</text>
-
-          <rect x="65" y="808" width="1470" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
-          <text x="92" y="842" class="cite">Books: CLRS 4e Ch. 16.3 (Dynamic Table &amp; Binary Counter Potential Proof) · Erickson Ch. 10</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>How often will we move?</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">AMORTIZED ANALYSIS</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    09    +    02</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">How often will we move?</text>
+          <rect x="94" y="295" width="1412" height="209" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="151" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="412.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Add four</text>
+          <text x="996" y="421.28" fill="#eef4f5" font-family="Menlo,monospace" font-size="66" font-weight="600" text-anchor="middle">1 → 5 → 9 → 13 → 17</text>
+          <rect x="94" y="527" width="1412" height="209" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="556" width="7" height="151" rx="3" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="150" y="644.94" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Double</text>
+          <text x="996" y="653.28" fill="#eef4f5" font-family="Menlo,monospace" font-size="66" font-weight="600" text-anchor="middle">1 → 2 → 4 → 8 → 16</text>
         </svg>
-
-    - id: s2-three-methods-and-queue
+    - id: bill
       contentType: html
-      name: "Amortized တွက်နည်း ၃ မျိုး (Aggregate, Accounting, Potential) နှင့် Two-Stack Queue"
+      name: Is one slow push a problem?
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg2" cx="80%" cy="20%" r="80%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="100%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="grid2" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 35px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 22.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
-            .body{font:500 19.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
-            .math{font:700 22px ui-monospace,monospace;fill:#e4b363}
-            .tag{font:700 17px system-ui,sans-serif;letter-spacing:2px;fill:#6eb5ff}
-            .cite{font:600 16px system-ui,sans-serif;fill:#8c96a8}
-          </style>
-          <rect width="1600" height="900" fill="url(#bg2)"/>
-          <rect width="1600" height="900" fill="url(#grid2)"/>
-
-          <text x="90" y="76" class="tag">CLRS CHAPTER 16.1–16.3 · ERICKSON CHAPTER 10 · THREE EQUIVALENT LENSES</text>
-          <text x="90" y="134" class="title">Amortized သက်သေပြနည်း ၃ မျိုး — Binary Counter နှင့် Two-Stack Queue ဥပမာများ</text>
-          <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <!-- Three clean editorial columns separated by hairlines, NOT bulky colored boxes -->
-          <text x="90" y="216" class="tag" fill="#6eb5ff">01 · AGGREGATE METHOD</text>
-          <text x="90" y="260" class="h2">စုစုပေါင်းကုန်ကျစရိတ် T(n) / n</text>
-          <text x="90" y="308" class="body">Binary Counter ကို 0 မှ n အထိ တိုး:</text>
-          <text x="90" y="346" class="body">• Bit 0: အကြိမ်တိုင်း ပြောင်း (n)</text>
-          <text x="90" y="382" class="body">• Bit 1: 2 ကြိမ်တစ်ခါ (⌊n/2⌋)</text>
-          <text x="90" y="418" class="body">• Bit k: 2ᵏ ကြိမ်တစ်ခါ (⌊n/2ᵏ⌋)</text>
-          <text x="90" y="472" class="math" fill="#5fd3a7">Σ (n / 2ᵏ) &lt; 2n  ⇒  O(1) / inc!</text>
-
-          <line x1="560" y1="196" x2="560" y2="500" stroke="rgba(242,237,228,0.12)" stroke-width="1.5"/>
-
-          <text x="595" y="216" class="tag" fill="#e4b363">02 · BANKER'S ACCOUNTING</text>
-          <text x="595" y="260" class="h2">ဒင်္ဂါး ကြိုကောက်ပြီး Object ပေါ် တင်ထား</text>
-          <text x="595" y="308" class="body">Dynamic Array push တစ်ခါ = 3 coins:</text>
-          <text x="595" y="346" class="body">• Coin 1: အခု element ရေးခ ပေး</text>
-          <text x="595" y="382" class="body">• Coin 2: နောက် resize မှာ ကိုယ့်ကူးခ စု</text>
-          <text x="595" y="418" class="body">• Coin 3: ရှေ့က အဟောင်း ၁ ခု ကူးခ စု</text>
-          <text x="595" y="472" class="math" fill="#e4b363">Credit ≥ 0 always ⇒ 3 / push!</text>
-
-          <line x1="1065" y1="196" x2="1065" y2="500" stroke="rgba(242,237,228,0.12)" stroke-width="1.5"/>
-
-          <text x="1100" y="216" class="tag" fill="#b89cf7">03 · PHYSICIST POTENTIAL Φ</text>
-          <text x="1100" y="260" class="h2">Data Structure တစ်ခုလုံးရဲ့ Energy Φ(D)</text>
-          <text x="1100" y="308" class="body">Doubling Array: Φ(D) = 2n − cap</text>
-          <text x="1100" y="346" class="body">• Normal: c=1, ΔΦ=+2 ⇒ ĉ = 3</text>
-          <text x="1100" y="382" class="body">• Resize (n=cap=k → 2k):</text>
-          <text x="1100" y="418" class="body">  c=k+1, ΔΦ=2−k ⇒ ĉ = 3!</text>
-          <text x="1100" y="472" class="math" fill="#b89cf7">Binary Counter: Φ = # of 1-bits!</text>
-
-          <!-- Bottom Architectural Diagram: Two-Stack Queue Visual -->
-          <line x1="90" y1="522" x2="1510" y2="522" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-          <text x="90" y="566" class="h2" fill="#5fd3a7">လက်တွေ့ ဥပမာ: Stack ၂ ခု (Inbox &amp; Outbox) ဖြင့် O(1) Amortized Queue တည်ဆောက်ခြင်း</text>
-
-          <!-- Inbox Stack -->
-          <g transform="translate(90, 618)">
-            <path d="M0,0 L0,130 L204,130 L204,0" fill="none" stroke="#6eb5ff" stroke-width="3"/>
-            <rect x="14" y="84" width="176" height="36" rx="6" fill="rgba(110,181,255,0.22)" stroke="#6eb5ff"/>
-            <text x="102" y="108" text-anchor="middle" class="math" style="font-size:17.5px" fill="#f2ede4">x₁ (+2 coins)</text>
-            <rect x="14" y="40" width="176" height="36" rx="6" fill="rgba(110,181,255,0.22)" stroke="#6eb5ff"/>
-            <text x="102" y="64" text-anchor="middle" class="math" style="font-size:17.5px" fill="#f2ede4">x₂ (+2 coins)</text>
-            <text x="102" y="162" text-anchor="middle" class="body" style="font-size:18px" fill="#6eb5ff">INBOX Stack (Push: 3 coins)</text>
-          </g>
-
-          <!-- Transfer Label (cleanly above arc with generous line spacing) -->
-          <text x="498" y="618" text-anchor="middle" class="body" style="font-size:18px" fill="#e4b363">Outbox ဗလာဖြစ်မှ တစ်ခါတည်း ပြောင်း</text>
-          <text x="498" y="652" text-anchor="middle" class="body" style="font-size:16.5px" fill="#94a3b8">(Element တိုင်း ၁ ခါသာ ကူးရ → coin ၂ ခုနဲ့ ရှင်း!)</text>
-
-          <!-- Curved Transfer Arc -->
-          <path d="M 318 712 Q 498 656 672 712" fill="none" stroke="#e4b363" stroke-width="3.5" stroke-dasharray="8 5"/>
-          <polygon points="668,702 686,716 664,720" fill="#e4b363"/>
-
-          <!-- Outbox Stack -->
-          <g transform="translate(702, 618)">
-            <path d="M0,0 L0,130 L204,130 L204,0" fill="none" stroke="#5fd3a7" stroke-width="3"/>
-            <rect x="14" y="84" width="176" height="36" rx="6" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7"/>
-            <text x="102" y="108" text-anchor="middle" class="math" style="font-size:17.5px" fill="#f2ede4">x₂ (+1 coin)</text>
-            <rect x="14" y="40" width="176" height="36" rx="6" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7"/>
-            <text x="102" y="64" text-anchor="middle" class="math" style="font-size:17.5px" fill="#f2ede4">x₁ → Dequeue!</text>
-            <text x="102" y="162" text-anchor="middle" class="body" style="font-size:18px" fill="#5fd3a7">OUTBOX Stack (Pop: 0 extra!)</text>
-          </g>
-
-          <!-- Formula Summary on right -->
-          <text x="955" y="654" class="math" fill="#e4b363">Potential Φ = 2 · |Inbox|</text>
-          <text x="955" y="698" class="body">• Enqueue: c = 1, ΔΦ = +2 ⇒ ĉ = 3</text>
-          <text x="955" y="736" class="body">• Dequeue (transfer k): c = k+1, ΔΦ = −2k ⇒ ĉ ≤ 1!</text>
-
-          <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
-          <text x="90" y="842" class="cite">Books: CLRS 4th ed., Ch. 16.1–16.3 · Jeff Erickson, Algorithms Ch. 10 (Two-Stack Queue &amp; Binary Counter)</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Is one slow push a problem?</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">AMORTIZED ANALYSIS</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    09    +    03</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Is one slow push a problem?</text>
+          <rect x="94" y="295" width="1412" height="209" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="151" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="412.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Batch</text>
+          <text x="996" y="421.28" fill="#eef4f5" font-family="Menlo,monospace" font-size="66" font-weight="600" text-anchor="middle">64 writes + 63 copies</text>
+          <rect x="94" y="527" width="1412" height="209" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="556" width="7" height="151" rx="3" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="150" y="644.94" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Live input</text>
+          <text x="996" y="653.28" fill="#eef4f5" font-family="Menlo,monospace" font-size="66" font-weight="600" text-anchor="middle">one push at a time</text>
         </svg>
-
-    - id: s2b-linear-vs-hysteresis-math
-      contentType: html
-      name: "Linear (+4) 560 vs Doubling (2×) 127 သက်သေပြချက် & Shrink-at-1/4 Piecewise Φ"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="a09-bg2" cx="18%" cy="6%" r="85%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="68%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="a09-grid2" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.038)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 34px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .body{font:500 18px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 18.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
-            .tag{font:700 15.5px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.3px}
-            .cite{font:600 15.5px system-ui,sans-serif;fill:#94a3b8}
-          </style>
-          <rect width="1600" height="900" fill="url(#a09-bg2)"/>
-          <rect width="1600" height="900" fill="url(#a09-grid2)"/>
-          <text x="65" y="76" class="tag" fill="#e4b363">ARITHMETIC VS GEOMETRIC SERIES &amp; SHRINK POTENTIAL · CLRS CH. 16.4 · MODULE 00b</text>
-          <text x="65" y="132" class="title">Linear +4 ဘာလို့ 560 ops (Θ(n²)) ပေါက်ကွဲသလဲ — Shrink-at-1/4 Piecewise Φ Proof</text>
-
-          <!-- Left Plate: Exact 560 vs 127 Derivation -->
-          <rect x="65" y="182" width="720" height="598" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(232,122,106,0.36)" stroke-width="1.8"/>
-          <text x="95" y="230" class="tag" fill="#e87a6a">1. EXACT LAB MATH ON n = 64 PUSHES (MODULE 00b SERIES!)</text>
-
-          <rect x="95" y="254" width="660" height="240" rx="14" fill="rgba(232,122,106,0.08)" stroke="rgba(232,122,106,0.36)" stroke-width="1.5"/>
-          <text x="120" y="296" class="h2" fill="#e87a6a">Linear (+4 slots): Arithmetic Series → Θ(n²)</text>
-          <text x="120" y="338" class="body">Resizes at n = 1, 5, 9, 13, …, 61 (စုစုပေါင်း 16 ကြိမ်!):</text>
-          <text x="120" y="380" class="math" fill="#f6f1e7">Copies = 1 + 5 + 9 + … + 61 = 16·(1+61)/2 = 496</text>
-          <text x="120" y="422" class="math" fill="#e87a6a">Total = 496 copies + 64 writes = 560 ops (8.75/op)!</text>
-          <text x="120" y="466" class="body" fill="#cbd5e1">General n: Σ (4j) = Θ(n²/8) = Θ(n²) — n=512 မှာ 33,280 ops!</text>
-
-          <rect x="95" y="514" width="660" height="240" rx="14" fill="rgba(95,211,167,0.08)" stroke="rgba(95,211,167,0.36)" stroke-width="1.5"/>
-          <text x="120" y="556" class="h2" fill="#5fd3a7">Doubling (2×): Geometric Series → Θ(n)</text>
-          <text x="120" y="598" class="body">Resizes at n = 1, 2, 4, 8, 16, 32 (6 ကြိမ်သာ!):</text>
-          <text x="120" y="640" class="math" fill="#f6f1e7">Copies = 1 + 2 + 4 + 8 + 16 + 32 = 2⁶ − 1 = 63</text>
-          <text x="120" y="682" class="math" fill="#5fd3a7">Total = 63 copies + 64 writes = 127 ops (1.98/op)!</text>
-          <text x="120" y="726" class="body" fill="#cbd5e1">General n: Copies &lt; n ⇒ Total &lt; 2n (n=512 မှာ 1,023 ops!)</text>
-
-          <!-- Right Plate: CLRS 16.4 Piecewise Potential for Grow + Shrink-at-1/4 -->
-          <rect x="810" y="182" width="725" height="598" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.36)" stroke-width="1.8"/>
-          <text x="840" y="230" class="tag" fill="#6eb5ff">2. CLRS CH. 16.4 PIECEWISE Φ FOR GROW (2×) + SHRINK (¼)</text>
-
-          <rect x="840" y="254" width="665" height="200" rx="14" fill="#0d1320" stroke="rgba(110,181,255,0.34)" stroke-width="1.5"/>
-          <text x="865" y="296" class="h2" fill="#e4b363">V-Shaped Potential Centered at α = n / cap = ½:</text>
-          <text x="865" y="342" class="math" fill="#5fd3a7">If α ≥ ½:  Φ(D) = 2·n − cap    (saves for Grow)</text>
-          <text x="865" y="386" class="math" fill="#b89cf7">If α &lt; ½:  Φ(D) = cap / 2 − n  (saves for Shrink)</text>
-          <text x="865" y="430" class="body" fill="#cbd5e1">α = ½ တိုင်းမှာ Φ = 0 ဖြစ်ပြီး ဘယ်နေရာမဆို Φ(D) ≥ 0!</text>
-
-          <rect x="840" y="474" width="665" height="280" rx="14" fill="rgba(184,156,247,0.08)" stroke="rgba(184,156,247,0.35)" stroke-width="1.5"/>
-          <text x="865" y="516" class="h2" fill="#b89cf7">Check Shrink Event (n = cap/4 → new cap = cap/2):</text>
-          <text x="865" y="560" class="body">• Shrink မဖြစ်ခင်: n = k, cap = 4k ⇒ Φ_before = 2k − k = k!</text>
-          <text x="865" y="602" class="body">• Pop ၁ ခု ဖျက်ပြီး Shrink (cap: 4k → 2k, n = k − 1):</text>
-          <text x="865" y="646" class="math" fill="#f6f1e7">  Actual cost c = k (1 delete + k−1 copies)</text>
-          <text x="865" y="688" class="math" fill="#6eb5ff">  Φ_after = k − (k − 1) = 1 ⇒ ΔΦ = 1 − k</text>
-          <text x="865" y="730" class="math" fill="#5fd3a7">  ĉ_pop = k + (1 − k) = 1! (Grow + Shrink = O(1)!)</text>
-
-          <rect x="65" y="808" width="1470" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
-          <text x="92" y="842" class="cite">Books: CLRS 4e Ch. 16.4 (Dynamic Table Expansion &amp; Contraction Potential Proof) · Tarjan (1985)</text>
-        </svg>
-
-    - id: s3-hysteresis-and-engineering
-      contentType: html
-      name: "Senior Engineer အမြင် — Shrink-at-1/4 Hysteresis၊ Tail Latency p99 နှင့် Growth Factor 1.5×"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg3" cx="50%" cy="10%" r="80%">
-              <stop offset="0%" stop-color="#191f2e"/>
-              <stop offset="100%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="grid3" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 25px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
-            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
-            .math{font:700 21px ui-monospace,monospace;fill:#e4b363}
-            .tag{font:700 17px system-ui,sans-serif;letter-spacing:2px;fill:#e87a6a}
-            .cite{font:600 16px system-ui,sans-serif;fill:#8c96a8}
-          </style>
-          <rect width="1600" height="900" fill="url(#bg3)"/>
-          <rect width="1600" height="900" fill="url(#grid3)"/>
-
-          <text x="90" y="76" class="tag">SENIOR ENGINEER REALITY · CLRS CH. 16.4 (SHRINKING TABLES) · PRODUCTION VECTOR TUNING</text>
-          <text x="90" y="136" class="title">Amortized O(1) မှာ Senior Engineer တွေ သတိထားရမယ့် လက်တွေ့ ပြဿနာ ၃ ခု</text>
-          <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <!-- Top Diagram: Shrink at 1/2 Thrashing vs Shrink at 1/4 Hysteresis Gauge -->
-          <text x="90" y="206" class="h2" fill="#e4b363">၁။ Shrink-at-½ Thrashing vs. Shrink-at-¼ Hysteresis (CLRS Ch. 16.4)</text>
-
-          <!-- Horizontal Occupancy Gauge -->
-          <g transform="translate(110, 274)">
-            <rect x="0" y="25" width="1360" height="44" rx="22" fill="rgba(242,237,228,0.06)" stroke="rgba(242,237,228,0.2)"/>
-            <!-- Zones -->
-            <rect x="0" y="25" width="340" height="44" rx="22" fill="rgba(232,122,106,0.28)"/>
-            <rect x="340" y="25" width="340" height="44" fill="rgba(95,211,167,0.18)"/>
-            <rect x="680" y="25" width="680" height="44" rx="22" fill="rgba(110,181,255,0.16)"/>
-            <!-- Markers -->
-            <line x1="340" y1="12" x2="340" y2="85" stroke="#5fd3a7" stroke-width="3"/>
-            <text x="340" y="108" text-anchor="middle" class="math" fill="#5fd3a7">¼ cap (Safe Shrink → ½)</text>
-            <line x1="680" y1="12" x2="680" y2="85" stroke="#e87a6a" stroke-width="3" stroke-dasharray="6 4"/>
-            <text x="680" y="108" text-anchor="middle" class="math" fill="#e87a6a">½ cap (THRASHING TRAP!)</text>
-            <line x1="1360" y1="12" x2="1360" y2="85" stroke="#e4b363" stroke-width="3"/>
-            <text x="1310" y="108" text-anchor="end" class="math" fill="#e4b363">100% cap (Grow → 2×)</text>
-            <!-- Thrashing oscillation arrow around 50% -->
-            <path d="M 640 12 Q 680 -12 720 12" fill="none" stroke="#e87a6a" stroke-width="3"/>
-            <text x="680" y="-12" text-anchor="middle" font-size="16" font-weight="700" fill="#e87a6a">Push/Pop ping-pong = Θ(n) EVERY step!</text>
-          </g>
-
-          <line x1="90" y1="414" x2="1510" y2="414" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <!-- Bottom 2 Editorial Columns: Tail Latency & 1.5x vs 2x Growth -->
-          <text x="90" y="466" class="h2" fill="#e87a6a">၂။ Amortized O(1) ≠ Real-Time p99 Latency!</text>
-          <text x="90" y="516" class="body">• Amortized O(1) က ပျမ်းမျှအားဖြင့် မြန်ပေမဲ့ Resize ဖြစ်တဲ့ ၁ ချက်မှာ</text>
-          <text x="110" y="554" class="body">O(n) pause (stop-the-world spike) တကယ် ဖြစ်ပါတယ်!</text>
-          <text x="90" y="608" class="body" fill="#5fd3a7">• Redis &amp; High-Frequency Trading ဖြေရှင်းနည်း (De-amortization):</text>
-          <text x="110" y="648" class="body">Incremental Rehashing — table အဟောင်းမှ အသစ်သို့ op တိုင်း</text>
-          <text x="110" y="686" class="body">bucket ၂ ခုစီ ဖြည်းဖြည်း ကူးပေးပြီး Worst-Case O(1) ဖြစ်အောင် ပြောင်း!</text>
-
-          <line x1="815" y1="440" x2="815" y2="765" stroke="rgba(242,237,228,0.12)" stroke-width="1.5"/>
-
-          <text x="855" y="466" class="h2" fill="#6eb5ff">၃။ ဘာလို့ C++ MSVC &amp; Rust/Java တွေက 1.5× သုံးကြသလဲ?</text>
-          <text x="855" y="516" class="body">• Growth factor 2× မှာ 1 + 2 + 4 + … + 2ᵏ⁻¹ = 2ᵏ − 1 &lt; 2ᵏ ဖြစ်လို့</text>
-          <text x="875" y="554" class="body">အရင်လွတ်သွားတဲ့ memory block တွေ ပြန်သုံးလို့ မရ (fragmentation)!</text>
-          <text x="855" y="608" class="body" fill="#e4b363">• Golden Ratio φ ≈ 1.618 အောက် 1.5× သုံးရင်:</text>
-          <text x="875" y="648" class="body">အရင်က လွတ်ထားတဲ့ contiguous memory ကို allocator က ပြန်သုံးနိုင်ပြီး</text>
-          <text x="875" y="686" class="body">RAM အလေအလွင့်လည်း 50% မှ 33% အထိ လျော့ကျသွားတယ်!</text>
-
-          <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
-          <text x="90" y="842" class="cite">Books: CLRS 4th ed., Ch. 16.4 (Dynamic Tables — Expansion &amp; Contraction) · Tarjan (1985) · Redis Incremental Rehash</text>
-        </svg>
-
-    - id: s4-recap
-      contentType: html
-      name: "Lesson 09 အနှစ်ချုပ်နဲ့ စာအုပ်ကိုးကားစာရင်း"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg4" cx="20%" cy="20%" r="80%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="100%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="grid4" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 25px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
-            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
-            .tag{font:700 17px system-ui,sans-serif;letter-spacing:2px;fill:#5fd3a7}
-            .cite{font:600 16px system-ui,sans-serif;fill:#8c96a8}
-          </style>
-          <rect width="1600" height="900" fill="url(#bg4)"/>
-          <rect width="1600" height="900" fill="url(#grid4)"/>
-
-          <text x="90" y="76" class="tag">LESSON 09 RECAP · AMORTIZED ANALYSIS &amp; TARJAN POTENTIAL Φ</text>
-          <text x="90" y="136" class="title">ဒီသင်ခန်းစာက ယူသွားရမယ့် အနှစ်ချုပ် ၄ ချက်</text>
-          <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <text x="90" y="232" class="h2" fill="#e4b363">၁။ Telescoping Sum &amp; Deterministic Guarantee</text>
-          <text x="90" y="272" class="body">Amortized ဟာ Probability မဟုတ် — ဘယ် sequence မဆို Σ cᵢ ≤ Σ ĉᵢ အာမခံ</text>
-          <line x1="90" y1="305" x2="770" y2="305" stroke="rgba(242,237,228,0.1)"/>
-
-          <text x="90" y="362" class="h2" fill="#6eb5ff">၂။ Potential Method: ĉᵢ = cᵢ + Φ(Dᵢ) − Φ(Dᵢ₋₁)</text>
-          <text x="90" y="402" class="body">Doubling Dynamic Array (Φ = 2n − cap) မှာ Normal ရော Resize ပါ ĉᵢ = 3!</text>
-          <line x1="90" y1="435" x2="770" y2="435" stroke="rgba(242,237,228,0.1)"/>
-
-          <text x="90" y="492" class="h2" fill="#5fd3a7">၃။ Linear (+4) Θ(n²) vs Doubling (2×) Θ(n)</text>
-          <text x="90" y="532" class="body">n = 64 မှာ Linear 560 ops vs Doubling 127 ops (&lt; 2n)</text>
-          <line x1="90" y1="565" x2="770" y2="565" stroke="rgba(242,237,228,0.1)"/>
-
-          <text x="90" y="622" class="h2" fill="#e87a6a">၄။ Shrink-at-¼ Hysteresis &amp; Incremental Rehashing</text>
-          <text x="90" y="662" class="body">½ မှာ shrink မလုပ်ဘဲ ¼ မှာ လျှော့ · p99 latency အတွက် de-amortize လုပ်</text>
-
-          <line x1="825" y1="196" x2="825" y2="765" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <text x="870" y="232" class="tag" fill="#e4b363">CANONICAL BOOK REFERENCES</text>
-          <text x="870" y="296" class="h2">• Cormen, Leiserson, Rivest &amp; Stein (CLRS 4e)</text>
-          <text x="894" y="332" class="body">Introduction to Algorithms, Ch. 16.1–16.4</text>
-          <text x="870" y="400" class="h2">• Robert Endre Tarjan</text>
-          <text x="894" y="436" class="body">"Amortized Computational Complexity" (SIAM, 1985)</text>
-          <text x="870" y="504" class="h2">• Jeff Erickson</text>
-          <text x="894" y="540" class="body">Algorithms, Ch. 10 (Amortized Analysis)</text>
-          <line x1="870" y1="600" x2="1480" y2="600" stroke="rgba(242,237,228,0.14)"/>
-          <text x="870" y="646" class="h2" fill="#6eb5ff">Next Lesson 10 → Balanced BSTs,</text>
-          <text x="870" y="698" class="h2" fill="#6eb5ff">Rotations &amp; Red-Black Trees</text>
-
-          <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
-          <text x="90" y="842" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 09 Complete — Try DUEL_PUSHES = 512 in algorithm.js!</text>
-        </svg>
-
   whiteboardAssets:
-    # Board 1 — Potential Proof for Dynamic Table Doubling (strictly inside 250..1100, 150..650)
-    - {
-        id: p-title,
-        kind: text,
-        x: 265,
-        y: 162,
-        width: 820,
-        height: 46,
-        text: "Tarjan Potential: Phi = 2*size - cap",
-        fontSize: 36,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: p-norm,
-        kind: rectangle,
-        x: 265,
-        y: 235,
-        width: 390,
-        height: 155,
-        rounded: true,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: p-norm-t,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 254,
-        width: 390,
-        height: 36,
-        text: "Normal Push (size < cap)",
-        fontSize: 28,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: p-norm-f,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 318,
-        width: 390,
-        height: 36,
-        text: "c=1, dPhi=+2 => c_hat=3",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: p-res,
-        kind: rectangle,
-        x: 685,
-        y: 235,
-        width: 400,
-        height: 155,
-        rounded: true,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: p-res-t,
-        kind: text,
-        align: center,
-        x: 685,
-        y: 254,
-        width: 400,
-        height: 36,
-        text: "Resize (k -> 2k)",
-        fontSize: 28,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: p-res-f,
-        kind: text,
-        align: center,
-        x: 685,
-        y: 318,
-        width: 400,
-        height: 36,
-        text: "c=k+1, dPhi=2-k => 3!",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: p-sum,
-        kind: rectangle,
-        x: 265,
-        y: 440,
-        width: 820,
-        height: 130,
-        rounded: true,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: p-sum-t,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 484,
-        width: 820,
-        height: 40,
-        text: "Every push has c_hat = 3 => Total <= 3n!",
-        fontSize: 30,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: p-chk,
-        kind: freedraw,
-        stroke: check,
-        x: 1020,
-        y: 482,
-        width: 44,
-        height: 44,
-        strokeColor: "#2f9e44",
-      }
-
+    - id: credits-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: Pay for the next move
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: credits-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: Φ = 2 × size − capacity
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: credits-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: Saved
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: credits-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: credits-step2
+      kind: text
+      x: 490
+      y: 319
+      width: 580
+      height: 50
+      text: 1 + (2) = 3
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: credits-step2-1
+      kind: text
+      x: 285
+      y: 319
+      width: 204
+      height: 50
+      text: Ordinary
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: credits-step3
+      kind: text
+      x: 490
+      y: 393
+      width: 580
+      height: 50
+      text: n = 8, cap = 8, Φ = 8
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: credits-step3-1
+      kind: text
+      x: 285
+      y: 393
+      width: 204
+      height: 50
+      text: Before
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: credits-step4
+      kind: text
+      x: 490
+      y: 467
+      width: 580
+      height: 50
+      text: n = 9, cap = 16, Φ = 2
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: credits-step4-1
+      kind: text
+      x: 285
+      y: 467
+      width: 204
+      height: 50
+      text: After
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: credits-step5
+      kind: text
+      x: 490
+      y: 541
+      width: 580
+      height: 50
+      text: 9 + (2 − 8) = 3
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: credits-step5-1
+      kind: text
+      x: 285
+      y: 541
+      width: 204
+      height: 50
+      text: Charge
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: credits-step5-2
+      kind: rectangle
+      x: 265
+      y: 529
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
+    - id: proof-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: What cancels?
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: proof-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: c₁ + Φ₁ − Φ₀
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: proof-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: Charge 1
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: proof-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: proof-step2
+      kind: text
+      x: 490
+      y: 335
+      width: 580
+      height: 50
+      text: c₂ + Φ₂ − Φ₁
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: proof-step2-1
+      kind: text
+      x: 285
+      y: 335
+      width: 204
+      height: 50
+      text: Charge 2
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: proof-step3
+      kind: text
+      x: 490
+      y: 425
+      width: 580
+      height: 50
+      text: c₁ + c₂ + Φ₂ − Φ₀
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: proof-step3-1
+      kind: text
+      x: 285
+      y: 425
+      width: 204
+      height: 50
+      text: Together
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: proof-step4
+      kind: text
+      x: 490
+      y: 515
+      width: 580
+      height: 50
+      text: actual ≤ 3n
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: proof-step4-1
+      kind: text
+      x: 285
+      y: 515
+      width: 204
+      height: 50
+      text: n pushes
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: proof-step4-2
+      kind: rectangle
+      x: 265
+      y: 503
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
 build:
   voiceProfile: pocket-alba-v1
   seed: 9609
-
 runtime:
   kind: webcontainer
   adapterVersion: 1
@@ -1048,416 +827,653 @@ runtime:
   runCommand: pnpm dev
   expectedPort: 5173
   environment: {}
-
 scenes:
-  - id: amortized-and-telescoping
-    chapter: Amortized Analysis နဲ့ Telescoping Sum — Spike တွေကို Energy နဲ့ ချေဖျက်ခြင်း
-    narration: >-
-      [[mark:s1-start]] မင်္ဂလာပါ ခင်ဗျာ။ Algorithm Analysis and Design Module 3 — သင်ခန်းစာ ၉
-      ကနေ ကြိုဆိုပါတယ်။ Python list append၊ JavaScript array push၊ C++ vector push_back တွေဟာ
-      တစ်ခါတစ်ရံ Memory နှစ်ဆ ချဲ့ပြီး O of n ကူးရပေမဲ့ ဘာလို့ O of 1 လို့ ခေါ်ကြတာလဲ။
-      [[mark:s1-books]] ဒီနေ့မှာတော့ CLRS စတုတ္ထအကြိမ်ထုတ် အခန်း ၁၆၊ Robert Tarjan ရဲ့ ၁၉၈၅
-      သမိုင်းဝင် စာတမ်း Amortized Computational Complexity နဲ့ Jeff Erickson ရဲ့ Algorithms
-      အခန်း ၁၀ တို့အပေါ် အခြေခံပြီး Amortized Analysis ကို သုညကနေ သက်သေပြ လေ့လာကြမယ်။
-      [[mark:s1-wave]] ဘယ်ဘက်က ဂရပ်ကို ကြည့်ပါ။ Dynamic array မှာ အနီရောင် Resize Spike တွေဟာ
-      အကြိမ်တိုင်း မဖြစ်ဘဲ ၂၊ ၃၊ ၅၊ ၉၊ ၁၇ ဆိုတဲ့ 2 power k နေရာတွေမှာပဲ ဖြစ်ပါတယ်။
-      Amortized Analysis ဟာ Average-case Probability လုံးဝ မဟုတ်ပါဘူး — ဘယ် operation sequence
-      n ခုအတွက်မဆို စုစုပေါင်း ကုန်ကျစရိတ် 3n ထက် မကျော်ကြောင်း Deterministic အာမခံတာပါ။
-      [[mark:s1-tele]] ညာဘက်က Telescoping Sum ကို ကြည့်ပါ။ Tarjan ရဲ့ Potential Method မှာ
-      Amortized cost c hat sub i ဟာ actual cost c sub i plus Phi of D sub i minus Phi of D sub i minus 1
-      ဖြစ်ပါတယ်။ [[mark:s1-tele2]] n ကြိမ် ပေါင်းချလိုက်ရင် အလယ်က plus Phi 1 နဲ့ minus Phi 1၊ plus Phi 2 နဲ့
-      minus Phi 2 အကုန် ချေပျက်သွားပြီး နောက်ဆုံး Phi of D sub n minus Phi of D sub 0 ပဲ ကျန်ပါတယ်။
-      Phi ဟာ ဘယ်တော့မှ သုညအောက် မဆင်းရင် စုစုပေါင်း Actual Cost ဟာ Amortized Cost ထက်
-      အမြဲ ငယ် သို့မဟုတ် ညီနေမှာ သေချာပါတယ်။
+  - id: counter
+    chapter: တစ်ခု ထပ်ထည့်တဲ့ တန်ဖိုး
+    narration: |
+      [[mark:full]] စာကြည့်တိုက်က ကတ်လေးကတ် ထည့်ထားတဲ့ ဗန်းလေး ပြည့်သွားပြီ။ ငါးကတ်မြောက် ရောက်လာတော့ ဘေးမှာ နေရာလွတ် မရှိဘူး။ တစ်ကတ် ထပ်ထည့်တာ ဘယ်နှကတ်စာ အလုပ်ဖြစ်သွားမလဲ။
+      [[mark:old]] A၊ B၊ C၊ D။
+      [[mark:move]] နှစ်ဆကျယ်တဲ့ ဗန်းအသစ်ထဲ လေးကတ်စလုံး ပြောင်းပြီးမှ E ကို ထည့်ရတယ်။ တစ်ကတ် ရေးတာကို တစ်ချက် ယူရင် ၅ ချက် ကုန်တယ်။
+      [[mark:cheap]] နောက်တစ်ကတ် F ဝင်တော့ နေရာရှိပြီးသား။ တစ်ချက်ပဲ ကုန်မယ်။ ဒါနဲ့ တစ်ကတ်စီ ထည့်ရတာ ကိန်းသေစရိတ်လို့ ဘာကြောင့် ပြောနေကြသလဲ။
     sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 16.1–16.3 (Amortized Analysis: Aggregate, Accounting & Potential Methods)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-      - {
-          title: "Robert Endre Tarjan — Amortized Computational Complexity (SIAM J. Alg. Disc. Meth., 1985)",
-          url: "https://epubs.siam.org/doi/10.1137/0606031",
-        }
-      - {
-          title: "Jeff Erickson — Algorithms, Ch. 10 (Amortized Analysis)",
-          url: "https://jeffe.cs.illinois.edu/teaching/algorithms/",
-        }
+      - title: Jeff Erickson — Algorithms, extra notes 9 · Amortized analysis
+        url: https://jeffe.cs.illinois.edu/teaching/algorithms/notes/09-amortize.pdf
     actions:
-      - {
-          id: show-s1,
-          type: slide.show,
-          at: { mark: s1-start, offsetMs: -400 },
-          slideId: s1-telescoping-and-spikes,
-        }
+      - at:
+          mark: full
+        id: at-full
+        type: slide.show
+        slideId: box
       - id: start-runtime
         type: runtime.start
-        at: { mark: s1-books }
+        at:
+          mark: old
         timeoutMs: 45000
-        retry: { maxAttempts: 2, delayMs: 500 }
-      - { id: pt-s1-wave, type: slide.point, at: { mark: s1-wave }, target: { x: 0.28, y: 0.56 } }
-      - { id: pt-s1-tele, type: slide.point, at: { mark: s1-tele }, target: { x: 0.74, y: 0.52 } }
-
-  - id: concrete-ledger-and-binary-counter
-    chapter: Dynamic Table 9-Push လက်တွက် Ledger ဇယား နဲ့ Binary Counter Φ Trace
-    narration: >-
-      [[mark:s1b-open]] Potential Function Phi equals 2n minus cap ကို ဖော်မြူလာသက်သက် မယုံဘဲ
-      Push ၁ ကနေ ၉ အထိ ဂဏန်းအစစ်တွေနဲ့ စာရင်းဇယား Ledger ဆွဲစစ်ကြည့်မယ်။
-      [[mark:s1b-tbl]] Push ၁ မှာ cap ၁၊ c ၁၊ Phi ၁ ဖြစ်ပြီး Push ၂ နဲ့ ၃ မှာ Resize ဖြစ်ပေမဲ့
-      c hat က ၃ တိတိ ထွက်ပါတယ်။ Push ၅ မှာ cap ၄ ကနေ ၈ ချဲ့လို့ c ၅ ဖြစ်ချိန် Phi က ၄ ကနေ ၂
-      ကျသွားကာ delta Phi အနုတ် ၂ ဖြစ်လို့ 5 minus 2 ညီမျှခြင်း ၃ ပါ။ Push ၉ မှာ c ၉ ကြီး
-      ပေါက်ကွဲပေမဲ့ Phi က ၈ ကနေ ၂ အထိ ၆ ခု ထိုးဆင်းပေးလိုက်လို့ 9 minus 6 ညီမျှခြင်း ၃ တိတိပါ။
-      [[mark:s1b-chk]] စုစုပေါင်း Actual cost ၂၄ ပေါင်း နောက်ဆုံး Phi ၂ ဟာ စုစုပေါင်း Amortized
-      cost ၂၆ နဲ့ တစ်ဂဏန်းမလွဲ ထပ်တူကျနေပါတယ်။
-      [[mark:s1b-bin]] ညာဘက်မှာတော့ Binary Counter ၀ ကနေ ၈ အထိ တစ်ဆင့်ချင်း ကြည့်ပါ။
-      Potential Phi ကို bit 1 အရေအတွက် ထားလိုက်ပါ။ ၇ — 0111 ကနေ ၈ — 1000 ပြောင်းချိန်
-      bit ၄ လုံး ပြောင်းရပေမဲ့ 1-bit ၃ လုံးက ၀ ဖြစ်သွားပြီး ၁ လုံးသာ တိုးလို့ delta Phi အနုတ် ၂
-      ဖြစ်ကာ 4 minus 2 ညီမျှခြင်း ၂ ပါ။ ယေဘုယျ t လုံး reset ဖြစ်ရင် t plus 1 plus 1 minus t —
-      အမြဲ ၂ တိတိ ထွက်ပါတယ်။
+        retry:
+          maxAttempts: 2
+          delayMs: 500
+      - at:
+          mark: old
+        id: at-old
+        readUntil: move
+        type: slide.point
+        target:
+          x: 0.43
+          y: 0.35722
+          width: 0.385
+          height: 0.10667
+      - at:
+          mark: move
+        id: at-move
+        type: slide.point
+        target:
+          x: 0.62625
+          y: 0.54833
+          width: 0.06375
+          height: 0.10667
+      - at:
+          mark: cheap
+        id: at-cheap
+        type: slide.point
+        target:
+          x: 0.6975
+          y: 0.73944
+          width: 0.06375
+          height: 0.10667
+  - id: wave
+    chapter: အထွတ်တစ်ခုရဲ့ အဓိပ္ပာယ်
+    narration: |
+      [[mark:lab]] Dynamic array ကို Preview ထဲမှာ တစ်ကတ်နဲ့ စ ထားတယ်။ နေရာ ပြည့်တိုင်း နှစ်ဆတိုးမယ်။ ကတ်တစ်ကတ် တကယ် ထည့်ရတဲ့ စရိတ်နဲ့ နောက်တစ်ကြိမ်အတွက် စုထားတာကို ခွဲကြည့်မယ်။
+      [[mark:base]] ကတ်တစ်ကတ်၊ အခန်းတစ်ခန်း။ နောက်ထပ် ရှစ်ကတ် ထည့်လိုက်ရင် အဆုံးမှာ တစ်ကတ်စာ လွတ်နေမလား၊ ဗန်းထပ်ပြောင်းရမလား။
+      [[mark:nine]] ကိုးကတ်မြောက်မှာ ရှစ်ခန်းပြည့်သွားတဲ့ ဗန်းကနေ ၁၆ ခန်းဆံ့တဲ့ ဗန်းကို ပြောင်းလိုက်ရတယ်။
+      [[mark:spike]] အနီရောင် အထွတ်က ဒီတစ်ကြိမ်ရဲ့ တကယ့်စရိတ်။ ရှစ်ကတ် ရွှေ့ပြီး တစ်ကတ် ထပ်ရေးလို့ ၉။
+      [[mark:ordinary]] ရွှေရောင်မျဉ်းက အခု ၂ ပဲ ကျန်တယ်။ ဒီတစ်ကြိမ်မှာ အရင် စုထားသမျှထဲက တချို့ကို ပြန်သုံးလိုက်တယ်လို့ တွေးကြည့်ပါ။
+      [[mark:next]] နောက်ထပ် ရှစ်ကတ် ထည့်ပြန်တော့ ၁၇ ကတ်မြောက်မှာ ၃၂ ခန်း လိုလာပြီ။
+      [[mark:high]] ဒီတစ်ကြိမ် စရိတ်က ၁၇။ ၉ ထက် ပိုကြီးလာပေမဲ့ ၉ ကနေ ၁၇ ကြားမှာ ပြောင်းရွှေ့စရာမလိုတဲ့ အလှည့် ဘယ်လောက် ရလိုက်လဲ။
+      [[mark:flat]] ဒီစာရင်းမှာတော့ ၃ လို့ပဲ ပြတယ်။ ဒီ ၃ နဲ့ ခုနက ၁၇ ဘာကွာလဲ တွက်ကြည့်ရအောင်။
     sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 16.3 (The Potential Method: Binary Counter & Dynamic Table)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-      - {
-          title: "Jeff Erickson — Algorithms, Ch. 10 (Amortized Analysis Ledger Examples)",
-          url: "https://jeffe.cs.illinois.edu/teaching/algorithms/",
-        }
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, §§16.1–16.4 · Aggregate analysis, accounting, potential and dynamic tables
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
     actions:
-      - { id: show-s1b, type: slide.show, at: { mark: s1b-open }, slideId: s1b-push-ledger-trace }
-      - { id: pt-s1b-tbl, type: slide.point, at: { mark: s1b-tbl }, target: { x: 0.28, y: 0.50 } }
-      - { id: pt-s1b-chk, type: slide.point, at: { mark: s1b-chk }, target: { x: 0.28, y: 0.78 } }
-      - { id: pt-s1b-bin, type: slide.point, at: { mark: s1b-bin }, target: { x: 0.74, y: 0.56 } }
-
-  - id: three-methods-and-potential-board
-    chapter: တွက်နည်း ၃ မျိုး (Aggregate, Accounting, Potential) နဲ့ Two-Stack Queue
-    narration: >-
-      [[mark:s2-open]] CLRS အခန်း ၁၆ မှာ Amortized တွက်နည်း ၃ မျိုး ပေးထားပြီး သုံးခုလုံးက
-      တူညီတဲ့ သင်္ချာအမှန်တရားကို ရှုထောင့် ၃ ခုက ကြည့်တာပါ။
-      [[mark:s2-agg]] ပထမ — Aggregate Method ပါ။ Binary Counter ကို ၀ ကနေ n အထိ တိုးတဲ့အခါ
-      Bit 0 က n ခါ၊ Bit 1 က n over 2 ခါ၊ Bit k က n over 2 power k ခါသာ ပြောင်းလို့
-      Geometric Series အရ စုစုပေါင်း 2n အောက်ပဲ ပြောင်းပြီး O of 1 amortized ဖြစ်ပါတယ်။
-      [[mark:s2-acc]] ဒုတိယ — Banker Accounting Method ပါ။ Dynamic Array push တစ်ခါတိုင်း
-      ဒင်္ဂါး ၃ ပြား ကြိုကောက်ပြီး ၁ ပြားကို အခု ရေးခပေး၊ ကျန် ၂ ပြားကို array ထဲမှာ
-      စုထားလိုက်တာနဲ့ Resize ဖြစ်တဲ့အချိန် စုထားတဲ့ ဒင်္ဂါးတွေက ကူးခအကုန် ရှင်းပေးသွားပါတယ်။
-      [[mark:s2-q]] အောက်က Two-Stack Queue ကို ကြည့်ပါ — Erickson အခန်း ၁၀ ရဲ့ ဂန္ထဝင် ဥပမာပါ။
-      Inbox နဲ့ Outbox stack ၂ ခုသုံးပြီး Enqueue တိုင်း Inbox ထဲ ထည့်၊ Dequeue မှာ Outbox ဗလာဖြစ်မှ
-      Inbox တစ်ခုလုံး ပြောင်းထည့်လိုက်ပါတယ်။ Potential Phi ကို 2 times Inbox size ထားလိုက်တာနဲ့
-      Enqueue ဟာ ၃၊ Dequeue ဟာ ၁ အောက် ဖြစ်ပြီး O of 1 amortized Queue ဖြစ်သွားပါတယ်။
-      [[mark:wb1-open]] အခု Dynamic Table Doubling အတွက် Tarjan ရဲ့ Potential Function
-      Phi equals 2 times size minus capacity ကို Whiteboard ပေါ်မှာ တိတိကျကျ တွက်ပြမယ်။
-      [[mark:wb1-norm]] Normal Push — capacity မပြည့်သေးရင် actual cost ၁ ဖြစ်ပြီး size ၁ တိုးလို့
-      delta Phi က plus 2 ဖြစ်ကာ Amortized cost ၁ ပေါင်း ၂ — ၃ ဖြစ်ပါတယ်။
-      [[mark:wb1-res]] Resize Push — size နဲ့ capacity နှစ်ခုလုံး k ဖြစ်ပြီး 2k နှစ်ဆ ချဲ့တဲ့အခါ
-      actual cost က k plus 1 ဖြစ်ပေမဲ့ Potential ဟာ k ကနေ ၂ အထိ ကျသွားလို့ delta Phi က
-      2 minus k ဖြစ်ပါတယ်။ k plus 1 နဲ့ 2 minus k ပေါင်းလိုက်တော့ k တွေ ချေပျက်သွားပြီး
-      Amortized cost ၃ တိတိပဲ ပြန်ထွက်ပါတယ်။
-      [[mark:wb1-sum]] ဒါကြောင့် Normal ဖြစ်ဖြစ် Resize ဖြစ်ဖြစ် Push တိုင်းရဲ့ Amortized Cost ဟာ
-      ၃ တိတိဖြစ်ပြီး n ကြိမ်အတွက် စုစုပေါင်း 3n ထက် ဘယ်တော့မှ မကျော်တော့ပါဘူး။
-    sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 16.1–16.4 (Binary Counter & Dynamic Table Potential Proof)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-      - {
-          title: "Jeff Erickson — Algorithms, Ch. 10 (Two-Stack Queue Potential)",
-          url: "https://jeffe.cs.illinois.edu/teaching/algorithms/",
-        }
-    actions:
-      - {
-          id: show-s2,
-          type: slide.show,
-          at: { mark: s2-open },
-          slideId: s2-three-methods-and-queue,
-        }
-      - { id: pt-s2-agg, type: slide.point, at: { mark: s2-agg }, target: { x: 0.18, y: 0.44 } }
-      - { id: pt-s2-acc, type: slide.point, at: { mark: s2-acc }, target: { x: 0.50, y: 0.44 } }
-      - { id: pt-s2-q, type: slide.point, at: { mark: s2-q }, target: { x: 0.50, y: 0.76 } }
-      - { id: close-s2, type: slide.close, at: { mark: wb1-open } }
-      - {
-          id: wb1-open,
-          type: whiteboard.apply,
-          at: { mark: wb1-open },
-          open: true,
-          upsertIds: [p-title],
-          drawMs: 700,
-        }
-      - {
-          id: wb1-norm,
-          type: whiteboard.apply,
-          at: { mark: wb1-norm },
-          upsertIds: [p-norm, p-norm-t, p-norm-f],
-          drawMs: 1100,
-        }
-      - {
-          id: wb1-res,
-          type: whiteboard.apply,
-          at: { mark: wb1-res },
-          upsertIds: [p-res, p-res-t, p-res-f],
-          drawMs: 1100,
-        }
-      - {
-          id: wb1-sum,
-          type: whiteboard.apply,
-          at: { mark: wb1-sum },
-          upsertIds: [p-sum, p-sum-t, p-chk],
-          drawMs: 1100,
-        }
-
-  - id: linear-blowup-and-shrink-potential
-    chapter: Linear +4 560 ops vs Doubling 127 ops သက်သေပြချက် နဲ့ Shrink-at-1/4 Piecewise Φ
-    narration: >-
-      [[mark:s2b-open]] အခု Live Lab မဖွင့်ခင် ဘာလို့ ပြည့်တိုင်း ၄ ကွက်တိုးတဲ့ Linear plus 4 က
-      Theta of n squared ပေါက်ကွဲပြီး Doubling 2x က Linear ဖြစ်တာလဲ Module 0 သင်ခန်းစာ 00b ရဲ့
-      Arithmetic နဲ့ Geometric Series ၂ ခုနဲ့ တိုက်ရိုက် တွက်ပြမယ်။
-      [[mark:s2b-lin]] n ၆၄ push မှာ Linear plus 4 ဟာ ၁၊ ၅၊ ၉ ကနေ ၆၁ အထိ ၁၆ ကြိမ် resize ဖြစ်ပြီး
-      ကူးရတဲ့ အရေအတွက်ဟာ Arithmetic Series ၁၆ မြှောက် ၆၂ စား ၂ — ၄၉၆ ကြိမ်ပါ။ ရေးခ ၆၄ ပေါင်းတော့
-      ၅၆၀ ops တိတိ ထွက်ပါတယ်။ [[mark:s2b-dbl]] Doubling 2x မှာတော့ ၁၊ ၂၊ ၄၊ ၈၊ ၁၆၊ ၃၂ — ၆ ကြိမ်ပဲ
-      resize ဖြစ်ပြီး Geometric Series ၆၃ ပေါင်း ရေးခ ၆၄ ညီမျှခြင်း ၁၂၇ ops တိတိပါ။
-      [[mark:s2b-shrink]] ညာဘက်မှာ CLRS အခန်း ၁၆ ဒသမ ၄ ရဲ့ Shrink-at-quarter Piecewise Potential ကို
-      ကြည့်ပါ။ Load factor တစ်ဝက်အထက်မှာ Phi equals 2n minus cap၊ တစ်ဝက်အောက်မှာ Phi equals
-      half cap minus n ထားလိုက်ပါ။ တစ်ဝက်မှာ Phi ၀ ဖြစ်ပြီး လေးပုံတစ်ပုံ n equals k၊ cap equals 4k
-      ရောက်တဲ့အချိန် စုထားတဲ့ Phi k ခုက Shrink ကူးခ k ကို အပြည့် ရှင်းပေးသွားလို့ pop ရော push ပါ
-      နှစ်ခုလုံး O of 1 amortized ဖြစ်သွားပါတယ်။
-      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး Potential Sawtooth Wave နဲ့
-      Resize Spike တွေ တိုက်ရိုက် ဘယ်လို ချေပျက်သွားလဲ မျက်မြင် ကြည့်ကာ၊ ခုနက လက်တွက်ပြခဲ့တဲ့
-      Linear ၅၆၀ ops နဲ့ Doubling ၁၂၇ ops ကို algorithm.js ထဲ တိုက်ရိုက် ယှဉ်ပြိုင်ကြည့်ကြရအောင်ပါ။
-    sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 16.4 (Dynamic Table Expansion & Contraction — Piecewise Potential)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - { id: wb1-close, type: whiteboard.apply, at: { mark: s2b-open }, open: false }
-      - {
-          id: show-s2b,
-          type: slide.show,
-          at: { mark: s2b-open },
-          slideId: s2b-linear-vs-hysteresis-math,
-        }
-      - { id: pt-s2b-lin, type: slide.point, at: { mark: s2b-lin }, target: { x: 0.27, y: 0.42 } }
-      - { id: pt-s2b-dbl, type: slide.point, at: { mark: s2b-dbl }, target: { x: 0.27, y: 0.70 } }
-      - { id: pt-s2b-sh, type: slide.point, at: { mark: s2b-shrink }, target: { x: 0.72, y: 0.56 } }
-      - { id: close-s2b, type: slide.close, at: { mark: open-lab } }
+      - id: leave-lab
+        type: slide.close
+        at:
+          mark: lab
       - id: wait-ready
         type: runtime.waitForReady
-        at: { mark: open-lab }
+        at:
+          mark: lab
         timeoutMs: 30000
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: open-preview
         type: preview.open
-        at: { afterAction: wait-ready }
+        at:
+          afterAction: wait-ready
         timeoutMs: 10000
         mode: docked
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: expect-lab-title
         type: expect.preview
-        at: { afterAction: open-preview }
+        at:
+          afterAction: open-preview
         timeoutMs: 5000
-        target: { by: testId, value: lab-title }
-        textContains: "Dynamic Table"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: lab-title
+        textContains: Dynamic Table
+        retry:
+          maxAttempts: 3
+          delayMs: 250
       - id: collapse-dock
         type: runtime.collapseDock
-        at: { afterAction: expect-lab-title }
-
-  - id: live-potential-wave-exploration
-    chapter: လက်တွေ့ Lab အပိုင်း ၁ — Potential Sawtooth Wave နဲ့ Linear (+4) Explosion ကြည့်မယ်
-    narration: >-
-      [[mark:l1-open]] ညာဘက် Live Lab အပေါ်က SVG ဂရပ်ကို ကြည့်ပါ။ အစိမ်းရောင် မျဉ်းပြတ်က
-      Amortized ceiling ၃ ဖြစ်ပြီး၊ ရွှေရောင် မျဉ်းက Tarjan Potential Phi ဖြစ်ပါတယ်။
-      အောက်က Capacity ribbon မှာ အခု n ၁၊ cap ၁ ပြည့်နေပါပြီ။
-      [[mark:l1-p8]] Push times 8 ခလုတ်ကို နှိပ်ပြီး element ၈ ခု ဆက်တိုက် ထည့်ကြည့်မယ်။
-      ကြည့်လိုက်ပါ — n ၂၊ ၃၊ ၅၊ ၉ မှာ အနီရောင် Resize Spike တွေ ထိုးတက်သွားတိုင်း ရွှေရောင်
-      Potential လှိုင်းက သုညနားအထိ ထိုးဆင်းပြီး ကုန်ကျစရိတ်ကို ချေဖျက်ပေးလိုက်လို့ အပေါ်ညာဘက်
-      Amortized cost ဟာ ခုနက Ledger ဇယားအတိုင်း အမြဲ ၃ တိတိ ဖြစ်နေပါတယ်။
-      [[mark:l1-p8-2]] နောက်တစ်ခါ Push times 8 ထပ်နှိပ်လိုက်ရင် Capacity ၁၆ ပြည့်ပြီး n ၁၇ မှာ
-      ၃၂ အထိ ချဲ့သွားချိန်မှာလည်း Sawtooth လှိုင်းက အတိအကျ ချေဖျက်ပေးနေတာ တွေ့ရပါတယ်။
-      [[mark:l1-duel1]] အခု အောက်အကွက်မှာ Simulate 64 Pushes နှိပ်ကြည့်မယ်။ Linear plus 4 —
-      ပြည့်တိုင်း ၄ ကွက်သာ တိုးပေးတဲ့နည်းဟာ Resize ၁၆ ကြိမ် ဖြစ်ပြီး ခုနက တွက်ပြတဲ့အတိုင်း
-      စုစုပေါင်း operation ၅၆၀ ကြိမ် — ပျမ်းမျှ ၈ ဒသမ ၇၅ ကြိမ်အထိ ပေါက်ကွဲသွားပါတယ်။
-    sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 16.3–16.4 (Interactive Potential Wave & Linear Resize Blow-Up)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
-      - {
-          id: pt-wave,
-          type: preview.point,
-          at: { mark: l1-open },
-          target: { by: testId, value: wave-panel },
-        }
+        at:
+          afterAction: expect-lab-title
+      - at:
+          mark: base
+        id: at-base
+        type: preview.point
+        target:
+          by: testId
+          value: step-readout
       - id: click-p8-1
         type: preview.click
-        at: { mark: l1-p8 }
+        at:
+          mark: nine
         timeoutMs: 5000
-        target: { by: testId, value: push8-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: push8-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-p9
         type: expect.preview
-        at: { afterAction: click-p8-1 }
+        at:
+          afterAction: click-p8-1
         timeoutMs: 5000
-        target: { by: testId, value: step-readout }
-        textContains: "n=9, cap=16"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: step-readout
+        textContains: n=9, cap=16
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: verify-nine-actual
+        type: expect.preview
+        at:
+          afterAction: expect-p9
+        target:
+          by: testId
+          value: actual
+        textContains: "9"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: verify-nine-saved
+        type: expect.preview
+        at:
+          afterAction: verify-nine-actual
+        target:
+          by: testId
+          value: saved
+        textContains: "2"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: spike
+        id: at-spike
+        type: preview.point
+        target:
+          by: testId
+          value: item-9
+      - at:
+          mark: ordinary
+        id: at-ordinary
+        type: preview.point
+        target:
+          by: testId
+          value: saved
       - id: click-p8-2
         type: preview.click
-        at: { mark: l1-p8-2 }
+        at:
+          mark: next
         timeoutMs: 5000
-        target: { by: testId, value: push8-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: push8-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-p17
         type: expect.preview
-        at: { afterAction: click-p8-2 }
+        at:
+          afterAction: click-p8-2
         timeoutMs: 5000
-        target: { by: testId, value: step-readout }
-        textContains: "n=17, cap=32"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: step-readout
+        textContains: n=17, cap=32
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: verify-next-actual
+        type: expect.preview
+        at:
+          afterAction: expect-p17
+        target:
+          by: testId
+          value: actual
+        textContains: "17"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: verify-next-saved
+        type: expect.preview
+        at:
+          afterAction: verify-next-actual
+        target:
+          by: testId
+          value: saved
+        textContains: "2"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: high
+        id: at-high
+        type: preview.point
+        target:
+          by: testId
+          value: actual
+      - at:
+          mark: flat
+        id: at-flat
+        type: preview.point
+        target:
+          by: testId
+          value: amort-status
+  - id: balance
+    chapter: စုငွေလို သဘောထားကြည့်မယ်
+    narration: |
+      [[mark:start]] ကြာတဲ့အလှည့်ရဲ့ စရိတ်တစ်ချို့ကို မြန်တဲ့အလှည့်တွေမှာ ကြိုပေးထားတယ်လို့ စာရင်းလုပ်မယ်။ ဒီစာရင်းထဲက လက်ကျန်ကို potential လို့ ခေါ်တယ်။
+      [[mark:potential]] ကတ်ရေရဲ့ နှစ်ဆထဲက ဆံ့တဲ့ အခန်းရေကို နုတ်မယ်။ ဒီလို ထည့်ရုံပဲ ထည့်ပြီး နှစ်ဆတိုးတဲ့ ပုံစံမှာ ကတ်ရှိနေပြီဆို လက်ကျန် အနုတ် မဖြစ်ဘူး။
+      [[mark:save]] ဗန်းမပြောင်းရတဲ့အလှည့်မှာ ကတ် တစ်ကတ် တိုးတော့ လက်ကျန် ၂ တိုးတယ်။ တကယ်ရေးတာ ၁ ချက်၊ ကြိုစုတာ ၂ ချက်၊ စာရင်းထဲမှာ ၃ ချက် ယူမယ်။
+      [[mark:before]] ရှစ်ကတ် ပြည့်တဲ့အချိန် ကတ်ရေနဲ့ အခန်းရေ တူတယ်။ လက်ကျန်လည်း ၈။
+      [[mark:after]] ကိုးကတ်ဖြစ်တော့ အခန်းရေက ၁၆။ ကိုးနှစ်လီ ၁၈ ထဲက ၁၆ နုတ်ရင် လက်ကျန် ၂ ပဲ။
+      [[mark:charge]] တကယ်က ၉ ကုန်တယ်။ ဒါပေမဲ့ လက်ကျန်ထဲက ၆ သုံးလိုက်လို့ ဒီအလှည့်မှာ ထပ်တောင်းရတာ ၃ ပဲ။
+      [[mark:general]] ဘယ်အရွယ်မှာပဲ ပြည့်ပြည့် လက်ကျန်က အဟောင်းအရွယ်နဲ့ တူတယ်။ နှစ်ဆပြောင်းပြီး တစ်ကတ် ထည့်လိုက်ရင် လက်ကျန် ၂ ပဲ ဖြစ်တယ်။ ဒါကြောင့် ပြောင်းတဲ့ အလှည့်တိုင်းလည်း ၃ ပဲ တောင်းရမယ်။
+    sources:
+      - title: Jeff Erickson — Algorithms, extra notes 9 · Amortized analysis
+        url: https://jeffe.cs.illinois.edu/teaching/algorithms/notes/09-amortize.pdf
+      - title: Robert E. Tarjan — Amortized Computational Complexity (1985)
+        url: https://epubs.siam.org/doi/10.1137/0606031
+    actions:
+      - at:
+          mark: start
+        id: at-start
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - credits-title
+        drawMs: 670
+      - at:
+          mark: potential
+        id: at-potential
+        type: whiteboard.apply
+        upsertIds:
+          - credits-step1
+          - credits-step1-1
+          - credits-step1-2
+        drawMs: 1275
+      - at:
+          mark: save
+        id: at-save
+        type: whiteboard.apply
+        upsertIds:
+          - credits-step2
+          - credits-step2-1
+        drawMs: 850
+      - at:
+          mark: before
+        id: at-before
+        type: whiteboard.apply
+        upsertIds:
+          - credits-step3
+          - credits-step3-1
+        drawMs: 850
+      - at:
+          mark: after
+        id: at-after
+        type: whiteboard.apply
+        upsertIds:
+          - credits-step4
+          - credits-step4-1
+        drawMs: 850
+      - at:
+          mark: charge
+        id: at-charge
+        type: whiteboard.apply
+        upsertIds:
+          - credits-step5
+          - credits-step5-1
+          - credits-step5-2
+        drawMs: 1275
+      - at:
+          mark: general
+        id: at-general
+        type: whiteboard.point
+        target:
+          assetId: credits-step3
+  - id: total
+    chapter: တစ်ဆင့်ချင်းစီ ပေါင်းလိုက်ရင်
+    narration: |
+      [[mark:proof]] ဒီလို စာရင်းရွှေ့ထားတာကြောင့် တကယ့်စရိတ် ပျောက်မသွားဘူးဆိုတာ ဘယ်လို ပြမလဲ။ နှစ်လှည့်ပဲ အရင် ရေးမယ်။
+      [[mark:first]] ပထမတစ်ကြိမ် တကယ်ကုန်တာကို လက်ကျန်အသစ် ပေါင်းပြီး လက်ကျန်အဟောင်း နုတ်တယ်။ အစမှာ အလွတ်အတွက် လက်ကျန် သုည ယူထားမယ်။
+      [[mark:second]] နောက်အကြိမ်မှာလည်း အတူတူပဲ။ ပထမအကြိမ်က လက်ကျန်အသစ်ဟာ ဒုတိယအကြိမ်ရဲ့ လက်ကျန်အဟောင်း ဖြစ်နေပြီ။
+      [[mark:telescope]] နှစ်ခု ပေါင်းတော့ ကြားက တစ်ပေါင်း တစ်နုတ် ပျောက်သွားတယ်။ စာရင်း ဘယ်လောက် ရှည်ရှည် အလယ်ကဟာတွေ ဒီလိုပဲ ချေသွားမှာ။
+      [[mark:limit]] အစမှာ သုည၊ အဆုံးမှာ အနုတ်မဖြစ်ဘူး။ ဆိုတော့ တကယ်ကုန်တာက တောင်းထားသမျှထက် မပိုနိုင်ဘူး။ n ကြိမ်အတွက် အများဆုံး သုံးဆပဲ။
+      [[mark:caution]] ဒါကို amortized constant time လို့ ခေါ်တယ်။ ကျပန်း ဘာမှ ရွေးထားစရာ မလိုဘူး။ ဒီအတိုင်း ဆက်ထည့်သွားတဲ့ ဘယ်အတွဲလိုက်အတွက်မဆို စုစုပေါင်းကို ကန့်နိုင်တာ။
+    sources:
+      - title: Jeff Erickson — Algorithms, extra notes 9 · Amortized analysis
+        url: https://jeffe.cs.illinois.edu/teaching/algorithms/notes/09-amortize.pdf
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, §§16.1–16.4 · Aggregate analysis, accounting, potential and dynamic tables
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    actions:
+      - id: leave-proof
+        type: whiteboard.apply
+        at:
+          mark: proof
+        open: false
+      - at:
+          mark: proof
+        id: at-proof
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - proof-title
+        drawMs: 670
+      - at:
+          mark: first
+        id: at-first
+        type: whiteboard.apply
+        upsertIds:
+          - proof-step1
+          - proof-step1-1
+          - proof-step1-2
+        drawMs: 1275
+      - at:
+          mark: second
+        id: at-second
+        type: whiteboard.apply
+        upsertIds:
+          - proof-step2
+          - proof-step2-1
+        drawMs: 850
+      - at:
+          mark: telescope
+        id: at-telescope
+        type: whiteboard.apply
+        upsertIds:
+          - proof-step3
+          - proof-step3-1
+        drawMs: 850
+      - at:
+          mark: limit
+        id: at-limit
+        type: whiteboard.apply
+        upsertIds:
+          - proof-step4
+          - proof-step4-1
+          - proof-step4-2
+        drawMs: 1275
+      - at:
+          mark: caution
+        id: at-caution
+        type: whiteboard.point
+        target:
+          assetId: proof-step4
+  - id: policy
+    chapter: လေးခန်းစီ တိုးတာနဲ့ ယှဉ်မယ်
+    narration: |
+      [[mark:policy]] နေရာ အပိုကြီး မဝယ်ချင်လို့ တစ်ခါပြောင်းရင် လေးခန်းစီပဲ တိုးမယ်ဆိုရင်ရော။
+      [[mark:fixed]] ၁၊ ၅၊ ၉၊ ၁၃ နဲ့ ဆက်သွားတော့ လေးကတ် ထည့်တိုင်း တစ်ခါ ပြောင်းရတယ်။ တစ်ခါပြောင်းရင် သယ်ရတဲ့ ကတ်ရေကတော့ လေးကတ်စီ ပိုများလာတယ်။
+      [[mark:double]] နှစ်ဆတိုးရင် အဟောင်းအရွယ်က တစ်၊ နှစ်၊ လေး၊ ရှစ်။ ပေါင်းလိုက်တာ နောက်ဆုံးအရွယ်ထက် တစ်ခုပဲ လျော့တယ်။ ကတ် ၆၄ ခုအထိဆို ဘယ်နှကတ် ပြန်ကူးရမလဲ။
+      [[mark:back]] တစ်ကတ်ကနေ ၆၄ ကတ်အထိ ထည့်ပြီး အဟောင်းကူးတာနဲ့ အသစ်ရေးတာ ပေါင်းရေမယ်။
+      [[mark:run]] လေးခန်းစီ တိုးတဲ့ နည်းနဲ့ အရင် စမ်းလိုက်ပြီ။
+      [[mark:amount]] ၅၆၀ ချက်။ ၆၄ ချက်ပဲ အသစ်အတွက် ကုန်တာ။ ကျန်တာ အဟောင်းတွေ ထပ်ထပ် ကူးနေရတဲ့ စရိတ်ပါ။
+      [[mark:where]] ပြည့်တဲ့အခါ ဒီစာကြောင်းမှာ အဟောင်းအရေအတွက်ကို ထည့်တွက်တယ်။ ဘယ်လောက် တိုးမလဲသာ ပြောင်းရင် ကျန်တဲ့တွက်နည်း တူရမယ်။
+      [[mark:grow]] လေးခန်းပေါင်းတဲ့နေရာမှာ ဗန်းအဟောင်း အရွယ်ရဲ့ နှစ်ဆ လိုချင်တယ်။
+      [[mark:type]] အရွယ်အသစ် တွက်ပေးမယ့် function လေးတစ်ကြောင်း ဖြည့်ပြီး ခုနက တွက်နည်းကိုပဲ ပြန်သုံးမယ်။
+      [[mark:repeat]] ၆၄ ခု ထည့်တာချင်း တူတဲ့ အဖြေ နှစ်ခု ပြန်ယှဉ်ကြည့်မယ်။
+      [[mark:value]] ၁၂၇ ချက်။ အသစ်ရေးတာ ၆၄၊ ပြန်ကူးတာ ၆၃။ အဲဒါနဲ့ အမြဲ နှစ်ဆအောက်မှာရှိတယ်လို့ ကောက်ချက် ချလို့ရပြီလား။
+    sources:
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, §§16.1–16.4 · Aggregate analysis, accounting, potential and dynamic tables
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    actions:
+      - id: leave-policy
+        type: whiteboard.apply
+        at:
+          mark: policy
+        open: false
+      - at:
+          mark: policy
+        id: at-policy
+        type: slide.show
+        slideId: compare
+      - at:
+          mark: fixed
+        id: at-fixed
+        type: slide.point
+        target:
+          x: 0.38159
+          y: 0.39256
+          width: 0.48182
+          height: 0.10267
+      - at:
+          mark: double
+        id: at-double
+        type: slide.point
+        target:
+          x: 0.39401
+          y: 0.65033
+          width: 0.45698
+          height: 0.10267
+      - id: leave-back
+        type: slide.close
+        at:
+          mark: back
       - id: click-duel1
         type: preview.click
-        at: { mark: l1-duel1 }
+        at:
+          mark: run
         timeoutMs: 5000
-        target: { by: testId, value: run-duel-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: run-duel-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-lin-560
         type: expect.preview
-        at: { afterAction: click-duel1 }
+        at:
+          afterAction: click-duel1
         timeoutMs: 5000
-        target: { by: testId, value: lin-ops }
-        textContains: "560 ops"
-        retry: { maxAttempts: 3, delayMs: 250 }
-
-  - id: live-doubling-resize-code
-    chapter: လက်တွေ့ Lab အပိုင်း ၂ — Doubling 2× ကုဒ် ဖြည့်ရေးပြီး 560 vs 127 ယှဉ်ပြိုင်မယ်
-    narration: >-
-      [[mark:l2-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက simulateDoublingResize ဖန်ရှင်ကို ကြည့်ပါ။
-      အပေါ်က simulateLinearResize နဲ့ ကွာခြားချက်က တစ်ကြောင်းတည်းပါ — cap plus equals increment
-      အစား cap times equals 2 — ပြည့်တိုင်း နှစ်ဆ ချဲ့လိုက်တာနဲ့ Arithmetic Series ကနေ
-      Geometric Series ဖြစ်သွားပြီး Theta of n squared ကနေ Theta of n ပြောင်းသွားတာပါ။
-      [[mark:l2-type]] CLRS အခန်း ၁၆ ဒသမ ၄ Geometric Doubling ကုဒ်ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
-      [[mark:l2-duel2]] Preview ပြန်တက်လာပြီဆိုတော့ Simulate 64 Pushes ပြန်နှိပ်ကြည့်မယ်။
-      [[mark:l2-res]] ကြည့်လိုက်ပါ။ Doubling 2x ဟာ Resize ၆ ကြိမ်တည်းနဲ့ ခုနက လက်တွက်ပြတဲ့အတိုင်း
-      စုစုပေါင်း operation ၁၂၇ ကြိမ် — ပျမ်းမျှ ၁ ဒသမ ၉၈ ကြိမ်တည်းနဲ့ ပြီးသွားပြီး Linear plus 4 ရဲ့
-      ၅၆၀ ကြိမ်ကို ပြတ်ပြတ်သားသား အနိုင်ရသွားပါပြီ။
-    sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 16.4 (Dynamic Tables — Doubling vs Linear Expansion)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - id: sel-dbl
-        type: editor.select
-        at: { mark: l2-sel }
+        target:
+          by: testId
+          value: lin-ops
+        textContains: 560 ops
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: amount
+        id: at-amount
+        type: preview.point
+        target:
+          by: testId
+          value: lin-ops
+      - at:
+          mark: where
+        id: at-where
+        type: editor.point
         target:
           file: algorithm.js
-          text: "export function simulateDoublingResize(n) {"
+          text: totalOps += size
+          occurrence: 1
+      - at:
+          mark: grow
+        id: at-grow
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: grow;
           occurrence: 1
       - id: type-dbl
         type: editor.type
-        at: { mark: l2-type }
+        at:
+          mark: type
         cadence: block
         target:
           file: algorithm.js
-          after: "export function simulateDoublingResize(n) {\n"
+          after: |2
+              let grow;
           occurrence: 1
-        text: "  let cap = 1;\n  let size = 0;\n  let totalOps = 0;\n  let resizes = 0;\n  for (let i = 1; i <= n; i += 1) {\n    if (size === cap) {\n      cap *= 2;\n      totalOps += size;\n      resizes += 1;\n    }\n    size += 1;\n    totalOps += 1;\n  }\n  return { totalOps, resizes, avg: (totalOps / n).toFixed(2) };\n"
+        text: |2
+            grow = cap => cap * 2;
+      - id: check-edit-1
+        type: expect.file
+        at:
+          afterAction: type-dbl
+        path: algorithm.js
+        contains: grow = cap => cap * 2;
       - id: expect-reload
         type: expect.preview
-        at: { afterAction: type-dbl }
+        at:
+          afterAction: check-edit-1
         timeoutMs: 8000
-        target: { by: testId, value: lab-title }
-        textContains: "Dynamic Table"
-        retry: { maxAttempts: 3, delayMs: 500 }
+        target:
+          by: testId
+          value: lab-title
+        textContains: Dynamic Table
+        retry:
+          maxAttempts: 3
+          delayMs: 500
       - id: click-duel2
         type: preview.click
-        at: { mark: l2-duel2 }
+        at:
+          mark: repeat
         timeoutMs: 5000
-        target: { by: testId, value: run-duel-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: run-duel-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-dbl-127
         type: expect.preview
-        at: { afterAction: click-duel2 }
+        at:
+          afterAction: click-duel2
         timeoutMs: 5000
-        target: { by: testId, value: dbl-ops }
-        textContains: "127 ops"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - {
-          id: pt-duel,
-          type: preview.point,
-          at: { mark: l2-res },
-          target: { by: testId, value: compare-panel },
-        }
-
-  - id: senior-hysteresis-engineering
-    chapter: Senior Engineer အမြင် — Shrink-at-1/4 Hysteresis၊ p99 Latency နဲ့ 1.5× Growth
-    narration: >-
-      [[mark:s3-open]] Senior Engineer တစ်ယောက်အနေနဲ့ Amortized O of 1 ကို production မှာ
-      အသုံးချတဲ့အခါ CLRS အခန်း ၁၆ ဒသမ ၄ က သတိပေးထားတဲ့ လက်တွေ့ ပြဿနာ ၃ ခုကို ကြည့်ကြမယ်။
-      [[mark:s3-hyst]] ပထမ — Shrink-at-half Thrashing ထောင်ချောက်ပါ။ Dynamic table ကို
-      တစ်ဝက်ကျော်တာနဲ့ တစ်ဝက် ပြန်ချုံ့မယ်ဆိုရင်၊ အဲဒီ နယ်စပ်မှာ push တစ်ခါ pop တစ်ခါ
-      လှည့်လုပ်တိုင်း O of n resize ကြီး အကြိမ်တိုင်း ဖြစ်ပြီး စနစ် နှေးသွားပါမယ်။
-      ဒါကြောင့် လေးပုံတစ်ပုံ — 1 over 4 ရောက်မှ တစ်ဝက်သို့ လျှော့ပေးတဲ့ Hysteresis ကို သုံးရပါတယ်။
-      [[mark:s3-p99]] ဒုတိယ — Amortized O of 1 ဟာ Real-Time p99 Latency မဟုတ်ပါဘူး။
-      Resize ဖြစ်တဲ့ ၁ ချက်မှာ O of n pause ဖြစ်လို့ Redis လို low-latency server တွေမှာ
-      table ဟောင်းကနေ အသစ်ဆီ operation တိုင်း bucket ၂ ခုစီ ဖြည်းဖြည်း ကူးပေးတဲ့
-      Incremental Rehashing — De-amortization ကို သုံးကြပါတယ်။
-      [[mark:s3-grow]] တတိယ — Growth factor 2x အစား Golden Ratio 1.618 အောက်ဖြစ်တဲ့ 1.5x ကို
-      C++ MSVC နဲ့ Java ArrayList တွေမှာ သုံးခြင်းဖြင့် အရင်လွတ်သွားတဲ့ memory block တွေကို
-      allocator က ပြန်သုံးနိုင်ပြီး RAM fragmentation သက်သာစေပါတယ်။
-    sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 16.4 (Table Expansion and Contraction — Shrink at 1/4)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - {
-          id: show-s3,
-          type: slide.show,
-          at: { mark: s3-open },
-          slideId: s3-hysteresis-and-engineering,
-        }
-      - { id: pt-s3-hyst, type: slide.point, at: { mark: s3-hyst }, target: { x: 0.45, y: 0.36 } }
-      - { id: pt-s3-p99, type: slide.point, at: { mark: s3-p99 }, target: { x: 0.27, y: 0.68 } }
-      - { id: pt-s3-grow, type: slide.point, at: { mark: s3-grow }, target: { x: 0.73, y: 0.68 } }
-
-  - id: recap-and-handover
-    chapter: အနှစ်ချုပ်နဲ့ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်း
-    narration: >-
-      [[mark:s4-open]] သင်ခန်းစာ ၉ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
-      [[mark:s4-12]] ပထမ — Telescoping Sum ကြောင့် Amortized Analysis ဟာ ဘယ် sequence မဆို
-      Deterministic worst-case အာမခံပေးပါတယ်။ ဒုတိယ — Tarjan ရဲ့ Potential Phi equals 2n minus cap
-      ဖြင့် Doubling push တိုင်း Amortized cost ၃ ဖြစ်ကြောင်း သက်သေပြခဲ့ပါတယ်။
-      [[mark:s4-34]] တတိယ — n ၆၄ မှာ Linear plus 4 ဟာ ၅၆၀ ops ဖြစ်ပြီး Doubling 2x ဟာ
-      ၁၂၇ ops ပဲ ကြာပါတယ်။ စတုတ္ထ — Shrink-at-quarter Hysteresis နဲ့ Incremental Rehashing ဟာ
-      production အတွက် အဓိကပါ။
-      [[mark:s4-try]] အခု ဒီနေရာမှာ Pause လုပ်ပြီး algorithm.js ထိပ်က DUEL_PUSHES ကို ၆၄ ကနေ
-      ၅၁၂ ပြောင်းပြီး Simulate ပြန်နှိပ်ကြည့်ပါ။ Linear plus 4 က ၃၃,၂၈၀ ops ပေါက်ကွဲချိန်
-      Doubling က ၁,၀၂၃ ops ပဲ ရှိနေတာ တွေ့ရပါလိမ့်မယ်။ [[mark:s4-next]] နောက်သင်ခန်းစာ ၁၀
-      မှာတော့ Balanced Search Trees — Rotations၊ Red-Black Tree 5 Invariants နဲ့ 2-3 Tree
-      Isomorphism ကို ဆက်လက် လေ့လာကြမယ် ခင်ဗျာ။
-    sources:
-      - {
-          title: "CLRS 4e Ch. 16 · Tarjan (1985) · Erickson Ch. 10",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-recap }
-      - { id: pt-s4-12, type: slide.point, at: { mark: s4-12 }, target: { x: 0.27, y: 0.42 } }
-      - { id: pt-s4-34, type: slide.point, at: { mark: s4-34 }, target: { x: 0.27, y: 0.70 } }
-      - { id: close-s4, type: slide.close, at: { mark: s4-try } }
-      - id: sel-try
-        type: editor.select
-        at: { mark: s4-try }
         target:
-          file: algorithm.js
-          text: "export const DUEL_PUSHES = 64;"
-          occurrence: 1
-      - id: expect-file-dbl
+          by: testId
+          value: dbl-ops
+        textContains: 127 ops
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: value
+        id: at-value
+        type: preview.point
+        target:
+          by: testId
+          value: dbl-ops
+  - id: trial
+    chapter: တစ်ကတ် အချိန်ကို မမေ့ပါနဲ့
+    narration: |
+      [[mark:bill]] နှစ်ခု ခွဲစဉ်းစားစေချင်တယ်။ ညဘက် ကတ်အားလုံး တစ်ခါတည်းသွင်းတာနဲ့ လူတစ်ယောက်က ကောင်တာမှာ ရပ်စောင့်နေတာ။
+      [[mark:batch]] တစ်ခါတည်းသွင်းတဲ့ အလုပ်မှာ စုစုပေါင်း ကုန်ကျချိန်က အဓိက။
+      [[mark:live]] ကောင်တာမှာ ရပ်စောင့်နေသူအတွက်တော့ သူ့အလှည့်မှာ ဘယ်လောက် ကြာမလဲက အဓိက။ အရေအတွက် ကြိုသိရင် နေရာ ကြိုယူထားလို့ရတယ်။
+      [[mark:trial]] အခု ဗန်းပြည့်တဲ့အချိန် တစ်ယောက် ထပ်ရောက်လာတာကို စမ်းမယ်။
+      [[mark:open]] ၆၄ ယောက် မြောက်အထိ စုစုပေါင်း ဘယ်လောက်လဲ တစ်ခါ ပြန်မှတ်ကြည့်ပါ။
+      [[mark:test]] ဒါက စစချင်းကနေ အခုအထိ ကုန်ခဲ့တဲ့ အလုပ်အားလုံးပါ။
+      [[mark:basevalue]] ၁၂၇ ကို မှတ်ထားပါ။ နောက်တစ်ယောက်အတွက် ပြန်ကူးရမယ့် အရေအတွက်ကို ထည့်စဉ်းစားပါ။
+      [[mark:input]] ခဏရပ်ပြီး ၆၄ ကို ၆၅ ပြောင်းပါ။ အသစ်ရတဲ့ အဖြေထဲက ၁၂၇ ကို နုတ်ကြည့်။ တစ်လှည့်တည်း ကြာနိုင်တာနဲ့ အလှည့်အားလုံး ပေါင်းရင် သက်သာတာ ဘယ်လို တွဲမှန်နေလဲ ပြောပြနိုင်ပြီလား။
+    sources:
+      - title: Jeff Erickson — Algorithms, extra notes 9 · Amortized analysis
+        url: https://jeffe.cs.illinois.edu/teaching/algorithms/notes/09-amortize.pdf
+    actions:
+      - at:
+          mark: bill
+        id: at-bill
+        type: slide.show
+        slideId: bill
+      - at:
+          mark: batch
+        id: at-batch
+        type: slide.point
+        target:
+          x: 0.35676
+          y: 0.39256
+          width: 0.53148
+          height: 0.10267
+      - at:
+          mark: live
+        id: at-live
+        type: slide.point
+        target:
+          x: 0.39401
+          y: 0.65033
+          width: 0.45698
+          height: 0.10267
+      - id: leave-trial
+        type: slide.close
+        at:
+          mark: trial
+      - id: open-trial
+        type: workspace.openFile
+        path: try.js
+        at:
+          mark: trial
+          offsetMs: 1250
+      - id: click-try-case
+        type: preview.click
+        at:
+          mark: open
+        target:
+          by: testId
+          value: try-case
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-input
+        type: expect.preview
+        at:
+          afterAction: click-try-case
+        target:
+          by: testId
+          value: try-input
+        textContains: "64"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: click-try-check
+        type: preview.click
+        at:
+          mark: test
+        target:
+          by: testId
+          value: try-check
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-result
+        type: expect.preview
+        at:
+          afterAction: click-try-check
+        target:
+          by: testId
+          value: try-result
+        textContains: 127 ops
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: check-input
         type: expect.file
-        at: { afterAction: sel-try }
-        path: algorithm.js
-        contains: "cap *= 2;"
-
+        at:
+          afterAction: verify-try-result
+        path: try.js
+        contains: pushes = 64
+      - at:
+          mark: basevalue
+        id: at-basevalue
+        type: preview.point
+        target:
+          by: testId
+          value: try-result
+      - at:
+          mark: input
+        id: at-input
+        type: editor.point
+        target:
+          file: try.js
+          text: 64;
+          occurrence: 1
 checks:
-  - { type: timing.p95Ms, max: 300 }
+  - type: timing.p95Ms
+    max: 300

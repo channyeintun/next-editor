@@ -1,26 +1,11 @@
-# Algorithm Analysis & Design (Burmese) — Module 0 · Lesson 00b:
-# Proof by Contradiction — How to Prove Something Is Impossible Without Checking Forever
-#
-# Pedagogy: Courtroom Detective metaphor + Concrete Parity Warmup (2,3,4,5) ->
-# Step-by-step pen-drawn √2 proof -> Live Fraction Hunter Lab.
-#
-# Primary Book Sources:
-#   - Lehman, Leighton & Meyer, Mathematics for Computer Science (MIT 6.042J), §1.8
-#   - Kenneth H. Rosen, Discrete Mathematics and Its Applications (8th ed.), §1.7
-#
-# Validate with:
-#   bun scripts/studio-director.ts src/studio/scripts/algo-00b-proof-by-contradiction.yaml
-#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-00b-proof-by-contradiction.yaml
-#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-00b-proof-by-contradiction.yaml
 schemaVersion: 1
-
 lesson:
   slug: algo-00b-proof-by-contradiction
-  title: "Module 0 · Lesson 00b: Proof by Contradiction — ဆန့်ကျင်ဘက် ယူဆပြီး ဖမ်းနည်း"
+  title: "Module 0 · Lesson 00b: Contradiction — နည်းနည်းပဲ ကွာတော့ရင် အတိအကျ တူပြီလား"
   locale: my-MM
   workspace:
     lessonType: javascript
-    name: Module 0 (00b) — √2 Fraction Hunter Lab
+    name: 00b · Contradiction
     entryFilePath: algorithm.js
     files:
       package.json: |
@@ -47,6 +32,18 @@ lesson:
           </head>
           <body>
             <main class="shell">
+              <details id="try-it">
+                <summary data-testid="try-case"><span>00B &nbsp; / &nbsp; Try it</span><span>Back to lab</span></summary>
+                <h2 lang="my">အောက်ကိန်း 12 ယူရင် ရလာတဲ့ အပေါ်ကိန်းရဲ့ နှစ်ထပ်က 2b² ထက် ကြီးလား၊ ငယ်လား။</h2>
+                <p>try.js</p>
+                <pre data-testid="try-input"></pre>
+                <button type="button" data-testid="try-check">Check prediction</button>
+                <div hidden>
+                  <p>a² − 2b²</p>
+                  <output data-testid="try-result" aria-live="polite"></output>
+                  <p lang="my">try.js မှာ 12 ကို 29 ပြောင်းပါ။ ကွာချက်ရဲ့ သင်္ကေတ ပြောင်းသလား။ သုည ရပြီလား။</p>
+                </div>
+              </details>
               <header class="head">
                 <h1 data-testid="lab-title">√2 Fraction Hunter</h1>
                 <p class="sub">a² နဲ့ 2b² တူမယ့် ကိန်းပြည့်အတွဲ (a, b) ရှာကြည့်မယ်</p>
@@ -194,6 +191,44 @@ lesson:
         }
         .stat strong { color: #5fd3a7; }
         .note { margin: 0; font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+
+        #try-it summary {
+          color: #88e8d1;
+          cursor: pointer;
+          width: fit-content;
+          font: 700 14px/2 system-ui, sans-serif;
+        }
+        #try-it[open] { padding: 6px 4px; text-align: left; color: #e6eff7; }
+        #try-it[open] ~ *, #try-it[open] summary span:first-child,
+        #try-it:not([open]) summary span:last-child { display: none; }
+        #try-it h2, #try-it p {
+          font: 500 16px/1.85 "Noto Sans Myanmar", system-ui, sans-serif;
+          margin: 20px 0 6px;
+          text-transform: none;
+          letter-spacing: normal;
+        }
+        #try-it h2 { font-size: 19px; font-weight: 700; }
+        #try-it pre, #try-it output {
+          display: block;
+          margin: 2px 0 20px;
+          padding: 14px 12px;
+          border-radius: 10px;
+          background: #172b40;
+          color: #ffcf86;
+          font: 600 18px/1.5 Menlo, monospace;
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+        }
+        #try-it output { color: #88e8d1; font-size: 22px; }
+        #try-it button {
+          cursor: pointer;
+          background: #88e8d1;
+          color: #102732;
+          border: none;
+          font: 700 16px/1.3 system-ui, sans-serif;
+          border-radius: 8px;
+          padding: 12px 16px;
+        }
       algorithm.js: |
         // Lesson 00b: Can any integer fraction a/b satisfy a*a === 2*b*b?
         export const MAX_B = 50;
@@ -202,19 +237,21 @@ lesson:
           const a = Math.round(b * Math.SQRT2);
           const a2 = a * a;
           const twoB2 = 2 * b * b;
-          return { a, b, a2, twoB2, gap: Math.abs(a2 - twoB2) };
+          const error = Math.abs(a / b - Math.SQRT2);
+          return { a, b, a2, twoB2, gap: Math.abs(a2 - twoB2), error };
         }
 
         // b = 1 မှ maxB အထိ စစ်ပြီး exact hit ရှိမရှိ ရှာမယ်
         export function huntFractions(maxB = MAX_B) {
           let exactHits = 0;
           let best = null;
+          let checked = 0;
           for (let b = 1; b <= maxB; b += 1) {
-            // b တစ်ခုချင်းစီကို testDenominator နဲ့ စစ်မယ်
           }
-          return { checked: best ? maxB : 0, exactHits, best };
+          return { checked, exactHits, best };
         }
       main.js: |
+        import { denominator as trialInput, check as evaluateTrial } from "./try.js";
         import { MAX_B, huntFractions, testDenominator } from "./algorithm.js";
 
         const badge = document.querySelector('[data-testid="frac-badge"]');
@@ -245,9 +282,9 @@ lesson:
             return;
           }
           statHits.innerHTML = `Exact hits: <strong>${res.exactHits} / ${res.checked}</strong>`;
-          statBest.innerHTML = `Closest: <strong>${res.best.a}/${res.best.b} (gap ${res.best.gap})</strong>`;
+          statBest.innerHTML = `Closest: <strong>${res.best.a}/${res.best.b} (error ≈ ${res.best.error.toFixed(6)})</strong>`;
           scanNote.textContent =
-            `b = 1..${res.checked} အားလုံး စစ်ပြီးပြီ — exact hit လုံးဝ 0 ခု (Contradiction မှန်တယ်)!`;
+            `b = 1..${res.checked} အတွင်း အတိအကျ တူတာ ${res.exactHits} ခု။ ဒီစစ်ချက်က အဲဒီအတွင်းအတွက်ပဲ။`;
         }
 
         document.querySelector('[data-testid="btn-b5"]').addEventListener("click", () => showOne(5));
@@ -255,378 +292,327 @@ lesson:
         document.querySelector('[data-testid="btn-scan"]').addEventListener("click", runScan);
 
         showOne(5);
+
+        // Remember the open exercise when Vite reloads an edit to try.js.
+        const trial = document.querySelector("#try-it");
+        const outcome = trial.querySelector("output");
+        trial.querySelector("pre").textContent = "denominator = " + JSON.stringify(trialInput);
+        function revealTrial() {
+          outcome.textContent = String(evaluateTrial());
+          outcome.parentElement.hidden = false;
+          location.hash = "checked";
+        }
+        trial.querySelector("button").addEventListener("click", revealTrial);
+        trial.addEventListener("toggle", () => {
+          if (!trial.open) {
+            outcome.parentElement.hidden = true;
+            location.hash = "";
+          }
+        });
+        if (location.hash === "#checked") {
+          trial.open = true;
+          revealTrial();
+        }
       study-notes.md: |
-        # Lesson 00b Notes — Proof by Contradiction
+        # 00b · Contradiction
 
-        1. **Parity Rule:** Even² = Even, Odd² = Odd $\implies$ if $a^2$ is even, then $a$ MUST be even.
-        2. **Proof that $\sqrt{2}$ is irrational:**
-           - Suppose $\sqrt{2} = a/b$ in lowest terms (cannot both be even).
-           - Square both sides: $a^2 = 2b^2 \implies a^2$ is even $\implies a = 2k$.
-           - Substitute: $(2k)^2 = 2b^2 \implies 4k^2 = 2b^2 \implies b^2 = 2k^2 \implies b$ is even too!
-           - Contradiction! Both $a$ and $b$ are even, breaking "lowest terms".
-        3. **Blueprint:** Assume the opposite $\to$ follow valid steps $\to$ hit an impossibility $\to$ original claim must be true.
+        နည်းနည်းပဲ ကွာတော့ရင် အတိအကျ တူပြီလား။
 
+        **အကြိမ်ငါးဆယ် စမ်းတာနဲ့ ကိန်းတိုင်းအတွက် သက်သေပြတာ ခွဲပါ။**
+
+        ## ကိုယ်တိုင် စမ်းကြည့်ပါ
+
+        အောက်ကိန်း 12 ယူရင် ရလာတဲ့ အပေါ်ကိန်းရဲ့ နှစ်ထပ်က 2b² ထက် ကြီးလား၊ ငယ်လား။
+
+        1. အဖြေ မဖွင့်ခင် ကိုယ်ထင်တာနဲ့ ဘာကြောင့်လဲ ဆိုတာကို ရေးထားပါ။
+        2. Preview ထဲက **Try it** ကို ဖွင့်ပြီး **Check prediction** နဲ့ တိုက်ကြည့်ပါ။
+        3. try.js မှာ 12 ကို 29 ပြောင်းပါ။ ကွာချက်ရဲ့ သင်္ကေတ ပြောင်းသလား။ သုည ရပြီလား။
+        4. အဖြေ နှစ်ခု ကွာခြားတာကို ရှင်းပြတဲ့ စာကြောင်းကို algorithm.js ထဲမှာ ရှာပါ။
+
+        ## နမူနာကို ပြန်တွက်ကြည့်မယ်
+
+        5 နဲ့ 12 ကို အောက်ကိန်း ယူရင် 7² − 2·5² = −1 နဲ့ 17² − 2·12² = 1 ရတယ်။ 1 ကနေ 50 အတွင်း √2 နဲ့ အနီးဆုံး အပိုင်းကိန်းက 41/29။ 41² − 2·29² = −1 ပဲ။
+
+        ### Suppose a/b is in lowest terms
+
+        - Assume → √2 = a / b
+        - Square → a² = 2b²
+        - Even a → a = 2k
+        - Replace → 4k² = 2b²
+        - Even b → b² = 2k²
+
+        ### Keep track of the conflict
+
+        - Start → a/b fully reduced
+        - End → 2 divides a and b
+        - Conflict → both cannot be true
+
+        ## ပုံထဲက စည်းကမ်း
+
+        √2 = a / b  ·  a² = 2b²  ·  b² = 2k² ။ a, b အပေါင်းကိန်းပြည့် ဖြစ်ပြီး ထပ်ချုံ့မရဘူးလို့ ယူထားတယ်။ (2k + 1)² = 4k² + 4k + 1 ဖြစ်လို့ နှစ်ထပ်ကိန်း စုံရင် မူလလည်း စုံရမယ်။ a = 2k ကို ထည့်လိုက်တော့ b ပါ စုံနေတယ်။ နှစ်နဲ့ ထပ်ချုံ့လို့ ရနေတာက Contradiction ပါ။
+
+        ## နောက်တစ်ဆင့်
+
+        √4 ကို ဒီနည်းအတိုင်း စမ်းကြည့်ပါ။ a = 2k အစားထိုးပြီးရင် b ပါ စုံတယ်ဆိုတဲ့ အဆင့် ရောက်သေးသလား။
+
+        ## ဖတ်စရာ
+
+        - [Lehman, Leighton & Meyer — Mathematics for Computer Science, §1.8 · Proof by contradiction](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/)
+        - [Kenneth H. Rosen — Discrete Mathematics and Its Applications, §1.7 · Methods of proof](https://www.mheducation.com/highered/product/discrete-mathematics-and-its-applications-rosen.html)
+      try.js: |
+        import { testDenominator } from "./algorithm.js";
+
+        export const denominator = 12;
+
+        export function check() {
+          const { a2, twoB2 } = testDenominator(denominator);
+          return a2 - twoB2;
+        }
   whiteboardAssets:
-    # ---- Board 1: Concrete Even/Odd Warmup (2, 3, 4, 5) ----
-    - {
-        id: e-title,
-        kind: text,
-        x: 270,
-        y: 158,
-        width: 780,
-        height: 48,
-        text: "စုံ နဲ့ မ — နှစ်ထပ်တင်ရင် ဘာဖြစ်လဲ?",
-        fontSize: 36,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: e-even-box,
-        kind: rectangle,
-        x: 270,
-        y: 234,
-        width: 370,
-        height: 146,
-        rounded: true,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: e-even-1,
-        kind: text,
-        align: center,
-        x: 270,
-        y: 256,
-        width: 370,
-        height: 38,
-        text: "2² = 4   (စုံ)",
-        fontSize: 30,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: e-even-2,
-        kind: text,
-        align: center,
-        x: 270,
-        y: 312,
-        width: 370,
-        height: 38,
-        text: "4² = 16  (စုံ)",
-        fontSize: 30,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: e-odd-box,
-        kind: rectangle,
-        x: 690,
-        y: 234,
-        width: 370,
-        height: 146,
-        rounded: true,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: e-odd-1,
-        kind: text,
-        align: center,
-        x: 690,
-        y: 256,
-        width: 370,
-        height: 38,
-        text: "3² = 9   (မ)",
-        fontSize: 30,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: e-odd-2,
-        kind: text,
-        align: center,
-        x: 690,
-        y: 312,
-        width: 370,
-        height: 38,
-        text: "5² = 25  (မ)",
-        fontSize: 30,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: e-arr,
-        kind: freedraw,
-        stroke: arrow-down,
-        x: 635,
-        y: 394,
-        width: 48,
-        height: 62,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: e-rule-box,
-        kind: rectangle,
-        x: 310,
-        y: 468,
-        width: 710,
-        height: 108,
-        rounded: true,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: e-rule-txt,
-        kind: text,
-        align: center,
-        x: 310,
-        y: 500,
-        width: 710,
-        height: 42,
-        text: "a² က စုံဂဏန်း  ⇒  a ကိုယ်တိုင်လည်း စုံ!",
-        fontSize: 32,
-        strokeColor: "#2f9e44",
-      }
-
-    # ---- Board 2: The 4-Step √2 Detective Proof ----
-    - {
-        id: d-s1-box,
-        kind: rectangle,
-        x: 270,
-        y: 158,
-        width: 790,
-        height: 76,
-        rounded: true,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: d-s1-txt,
-        kind: text,
-        align: center,
-        x: 270,
-        y: 177,
-        width: 790,
-        height: 38,
-        text: "1) ယူဆ:  √2 = a / b  (အရှင်းဆုံး — ၂ ခုလုံး မစုံ)",
-        fontSize: 28,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: d-s2-a,
-        kind: text,
-        x: 280,
-        y: 266,
-        width: 320,
-        height: 40,
-        text: "2)  a² = 2b²",
-        fontSize: 32,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: d-s2-arr,
-        kind: freedraw,
-        stroke: arrow-right,
-        x: 560,
-        y: 268,
-        width: 68,
-        height: 34,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: d-s2-b,
-        kind: text,
-        x: 645,
-        y: 266,
-        width: 420,
-        height: 40,
-        text: "a စုံ  ⇒  a = 2k",
-        fontSize: 32,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: d-s3-a,
-        kind: text,
-        x: 280,
-        y: 346,
-        width: 780,
-        height: 40,
-        text: "3)  (2k)² = 2b²   ⇒   4k² = 2b²",
-        fontSize: 32,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: d-s3-b,
-        kind: text,
-        x: 280,
-        y: 414,
-        width: 780,
-        height: 40,
-        text: "     b² = 2k²   ⇒   b လည်း စုံ!",
-        fontSize: 32,
-        strokeColor: "#e03131",
-      }
-    - {
-        id: d-circ-a,
-        kind: freedraw,
-        stroke: circle,
-        x: 635,
-        y: 254,
-        width: 115,
-        height: 58,
-        strokeColor: "#e03131",
-      }
-    - {
-        id: d-circ-b,
-        kind: freedraw,
-        stroke: circle,
-        x: 590,
-        y: 402,
-        width: 240,
-        height: 58,
-        strokeColor: "#e03131",
-      }
-    - {
-        id: d-boom-box,
-        kind: rectangle,
-        x: 270,
-        y: 492,
-        width: 790,
-        height: 110,
-        rounded: true,
-        strokeColor: "#e03131",
-      }
-    - {
-        id: d-boom-1,
-        kind: text,
-        align: center,
-        x: 270,
-        y: 508,
-        width: 790,
-        height: 38,
-        text: "4) ✗ ဝိရောဓိ! a ရော b ပါ စုံဖြစ်နေပြီ!",
-        fontSize: 30,
-        strokeColor: "#e03131",
-      }
-    - {
-        id: d-boom-2,
-        kind: text,
-        align: center,
-        x: 270,
-        y: 554,
-        width: 790,
-        height: 36,
-        text: "ဒါကြောင့် √2 ကို a/b နဲ့ ဘယ်တော့မှ ရေးမရ!",
-        fontSize: 28,
-        strokeColor: "#6741d9",
-      }
-
-    # ---- Board 3: The 3-Step Detective Recipe ----
-    - {
-        id: r-title,
-        kind: text,
-        x: 270,
-        y: 162,
-        width: 780,
-        height: 48,
-        text: "Proof by Contradiction — အဆင့် ၃ ဆင့်",
-        fontSize: 36,
-        strokeColor: "#6741d9",
-      }
-    - {
-        id: r-b1,
-        kind: rectangle,
-        x: 255,
-        y: 258,
-        width: 255,
-        height: 150,
-        rounded: true,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: r-t1,
-        kind: text,
-        align: center,
-        x: 255,
-        y: 312,
-        width: 255,
-        height: 40,
-        text: "1. ဆန့်ကျင်ဘက်ယူ",
-        fontSize: 28,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: r-a1,
-        kind: freedraw,
-        stroke: arrow-right,
-        x: 516,
-        y: 316,
-        width: 42,
-        height: 34,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: r-b2,
-        kind: rectangle,
-        x: 564,
-        y: 258,
-        width: 245,
-        height: 150,
-        rounded: true,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: r-t2,
-        kind: text,
-        align: center,
-        x: 564,
-        y: 312,
-        width: 245,
-        height: 40,
-        text: "2. လိုက်တွက်",
-        fontSize: 28,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: r-a2,
-        kind: freedraw,
-        stroke: arrow-right,
-        x: 814,
-        y: 316,
-        width: 42,
-        height: 34,
-        strokeColor: "#e03131",
-      }
-    - {
-        id: r-b3,
-        kind: rectangle,
-        x: 862,
-        y: 258,
-        width: 228,
-        height: 150,
-        rounded: true,
-        strokeColor: "#e03131",
-      }
-    - {
-        id: r-t3,
-        kind: text,
-        align: center,
-        x: 862,
-        y: 312,
-        width: 228,
-        height: 40,
-        text: "3. ဝိရောဓိ မိ!",
-        fontSize: 28,
-        strokeColor: "#e03131",
-      }
-    - {
-        id: r-foot,
-        kind: text,
-        align: center,
-        x: 270,
-        y: 472,
-        width: 810,
-        height: 40,
-        text: "အဆုံးမရှိ မစမ်းဘဲ ၁၀၀% မဖြစ်နိုင်ကြောင်း အာမခံနိုင်!",
-        fontSize: 28,
-        strokeColor: "#2f9e44",
-      }
-
+    - id: proof-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: Suppose a/b is in lowest terms
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: proof-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: √2 = a / b
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: proof-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: Assume
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: proof-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: proof-step2
+      kind: text
+      x: 490
+      y: 319
+      width: 580
+      height: 50
+      text: a² = 2b²
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: proof-step2-1
+      kind: text
+      x: 285
+      y: 319
+      width: 204
+      height: 50
+      text: Square
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: proof-step3
+      kind: text
+      x: 490
+      y: 393
+      width: 580
+      height: 50
+      text: a = 2k
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: proof-step3-1
+      kind: text
+      x: 285
+      y: 393
+      width: 204
+      height: 50
+      text: Even a
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: proof-step4
+      kind: text
+      x: 490
+      y: 467
+      width: 580
+      height: 50
+      text: 4k² = 2b²
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: proof-step4-1
+      kind: text
+      x: 285
+      y: 467
+      width: 204
+      height: 50
+      text: Replace
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: proof-step5
+      kind: text
+      x: 490
+      y: 541
+      width: 580
+      height: 50
+      text: b² = 2k²
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: proof-step5-1
+      kind: text
+      x: 285
+      y: 541
+      width: 204
+      height: 50
+      text: Even b
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: proof-step5-2
+      kind: rectangle
+      x: 265
+      y: 529
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
+    - id: plan-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: Keep track of the conflict
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: plan-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: a/b fully reduced
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: plan-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: Start
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: plan-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: plan-step2
+      kind: text
+      x: 490
+      y: 350
+      width: 580
+      height: 50
+      text: 2 divides a and b
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: plan-step2-1
+      kind: text
+      x: 285
+      y: 350
+      width: 204
+      height: 50
+      text: End
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: plan-step3
+      kind: text
+      x: 490
+      y: 455
+      width: 580
+      height: 50
+      text: both cannot be true
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: plan-step3-1
+      kind: text
+      x: 285
+      y: 455
+      width: 204
+      height: 50
+      text: Conflict
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: plan-step3-2
+      kind: rectangle
+      x: 265
+      y: 443
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
+  slides:
+    - id: square
+      contentType: html
+      name: A square of area 2
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>A square of area 2</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">CONTRADICTION</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    00B    +    01</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">A square of area 2</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Side</text>
+          <text x="996" y="387.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">√2</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Guess</text>
+          <text x="996" y="559.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">7 / 5</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Check</text>
+          <text x="996" y="731.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">Does 7² = 2 × 5² ?</text>
+        </svg>
+    - id: parity
+      contentType: html
+      name: What if a is odd?
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>What if a is odd?</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">CONTRADICTION</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    00B    +    02</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">What if a is odd?</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Pick</text>
+          <text x="996" y="387.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">a = 2k + 1</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Square</text>
+          <text x="996" y="559.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">a² = 4k² + 4k + 1</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Left over</text>
+          <text x="996" y="731.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">1</text>
+        </svg>
 build:
   voiceProfile: pocket-alba-v1
   seed: 9598
-
 runtime:
   kind: webcontainer
   adapterVersion: 1
@@ -635,361 +621,572 @@ runtime:
   runCommand: pnpm dev
   expectedPort: 5173
   environment: {}
-
 scenes:
-  - id: parity-warmup
-    chapter: "အပိုင်းကိန်း ရှာမရတဲ့ ပဟေဠိနဲ့ စုံ-မ အခြေခံ"
-    narration: >-
-      [[mark:e-open]] ဒီနေ့ Proof by Contradiction ကို ကြည့်မယ် — Proof ဆိုတာ သက်သေပြချက်၊ Contradiction ဆိုတာ ဝိရောဓိ —
-      တစ်ပြိုင်နက် မမှန်နိုင်တဲ့ ဆန့်ကျင်ဘက် အခြေအနေပါ။ ဥပမာ — နှစ်ရဲ့ နှစ်ထပ်ကိန်းရင်း root 2 ကို
-      အပိုင်းကိန်း အတိအကျ ရေးလို့ မရဘူးတဲ့။ အပိုင်းကိန်းတွေက အဆုံးမရှိ အများကြီး ရှိနေတာ —
-      အားလုံး လိုက်မစမ်းဘဲ ဘယ်လို ၁၀၀ ရာခိုင်နှုန်း သေချာပြောနိုင်မလဲ။
-      [[mark:e-even]] အဲဒီလှည့်ကွက်ကို မကြည့်ခင် ရိုးရှင်းတဲ့ စုံနဲ့ မ ဂဏန်းလေးတွေ အရင် ကြည့်ရအောင်။
-      ၂ နှစ်ထပ်က ၄၊ ၄ နှစ်ထပ်က ၁၆ — စုံဂဏန်းကို နှစ်ထပ်တင်ရင် အမြဲ စုံဂဏန်းပဲ ထွက်ပါတယ်။
-      [[mark:e-odd]] ၃ နှစ်ထပ်က ၉၊ ၅ နှစ်ထပ်က ၂၅ — မဂဏန်းကို နှစ်ထပ်တင်ရင်တော့ အမြဲ မဂဏန်းပဲ ထွက်တယ်။
-      [[mark:e-rule]] ဒါဆို ပြောင်းပြန် စဉ်းစားကြည့်ပါ။ ကိန်းတစ်ခုရဲ့ နှစ်ထပ်က စုံဂဏန်း ဖြစ်နေရင်၊
-      မူလကိန်းက မဂဏန်း ဖြစ်နိုင်ပါ့မလား။ လုံးဝ မဖြစ်နိုင်ဘူးနော် — မူလကိန်း ကိုယ်တိုင်လည်း စုံဂဏန်း ဖြစ်ကို ဖြစ်ရမယ်။
+  - id: guess
+    chapter: လက်တစ်လုံးခြားပဲ လိုနေတယ်
+    narration: |
+      [[mark:hello]] ကြမ်းခင်းဧရိယာ နှစ်ယူနစ် ရှိတဲ့ စတုရန်းတစ်ချပ် ဖြတ်ချင်တယ်။ ဆိုင်က ဘေးတစ်ဖက် အရှည်ကို အပိုင်းကိန်းနဲ့ အတိအကျ ရေးပေးပါတဲ့။ ဘာ ရေးပေးမလဲ။
+      [[mark:side]] ကိုယ့်ကိုယ်ကိုယ် မြှောက်ရင် နှစ်ရမယ့် အပေါင်းကိန်း။ နှစ်ရဲ့ နှစ်ထပ်ကိန်းရင်းပါ။
+      [[mark:guess]] ငါးပုံ ခုနစ်ပုံ။
+      [[mark:check]] ဒီလို ရေးရင်ရော။ ဧရိယာ တိတိကျကျ နှစ်ရဖို့ ခုနစ်ရဲ့ နှစ်ထပ်ဟာ ငါးရဲ့ နှစ်ထပ် နှစ်ဆနဲ့ ညီရမယ်။
+      [[mark:lab]] အပိုင်းကိန်းရဲ့ အပေါ်နဲ့ အောက်ကို သီးခြား မြှောက်ပြထားတယ်။ ပထမကွက်နဲ့ ဒုတိယကွက်က ကိန်းတွေကို နှိုင်းကြည့်ပါ။ ဒဿမကို ဖြတ်ပြီး တူမတူ ကြည့်စရာ မလိုဘူး။
+      [[mark:five]] ဒီဘက် လေးဆယ့်ကိုး။
+      [[mark:fifty]] ဟိုဘက် ငါးဆယ်။ တစ် လိုနေတယ်။ အောက်ကိန်းကို ဆယ့်နှစ် ယူရင် တူမလား။
+      [[mark:next]] အပေါ်ကိန်း ဆယ့်ခုနစ် ရတယ်။
+      [[mark:larger]] ဆယ့်ခုနစ်ကို သူနဲ့သူ မြှောက်တော့ နှစ်ရာ့ရှစ်ဆယ့်ကိုး။
+      [[mark:gap]] ဒီဘက် နှစ်ရာ့ရှစ်ဆယ့်ရှစ်။ အခု တစ် ပိုသွားပြန်ပြီ။
     sources:
-      - {
-          title: "Lehman, Leighton & Meyer — Mathematics for Computer Science (MIT 6.042J), §1.8",
-          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
-        }
+      - title: Lehman, Leighton & Meyer — Mathematics for Computer Science, §1.8 · Proof by contradiction
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
     actions:
+      - at:
+          mark: hello
+        id: at-hello
+        type: slide.show
+        slideId: square
       - id: start-runtime
         type: runtime.start
-        at: { mark: e-open }
+        at:
+          mark: side
         timeoutMs: 45000
-        retry: { maxAttempts: 2, delayMs: 500 }
-      - {
-          id: draw-e-title,
-          type: whiteboard.apply,
-          at: { mark: e-open },
-          open: true,
-          upsertIds: [e-title],
-          drawMs: 900,
-        }
-      - {
-          id: draw-e-even,
-          type: whiteboard.apply,
-          at: { mark: e-even },
-          upsertIds: [e-even-box, e-even-1, e-even-2],
-          drawMs: 1200,
-        }
-      - {
-          id: draw-e-odd,
-          type: whiteboard.apply,
-          at: { mark: e-odd },
-          upsertIds: [e-odd-box, e-odd-1, e-odd-2],
-          drawMs: 1200,
-        }
-      - {
-          id: draw-e-rule,
-          type: whiteboard.apply,
-          at: { mark: e-rule },
-          upsertIds: [e-arr, e-rule-box, e-rule-txt],
-          drawMs: 1300,
-        }
-
-  - id: detective-proof
-    chapter: "စုံထောက်နည်း — √2 ကို အပိုင်းကိန်း ရေးမရကြောင်း အဆင့် ၄ ဆင့်နဲ့ ဖမ်းခြင်း"
-    narration: >-
-      [[mark:d-s1]] အခု စုံထောက် တစ်ယောက်လို တွေးကြည့်ရအောင်။ root 2 ကို အပိုင်းကိန်း ရေးလို့ ရတယ်လို့
-      ခဏ ဟန်ဆောင်ပြီး ယူဆလိုက်မယ်။ ပြီးတော့ ၆ ပုံ ၄ ကို ၃ ပုံ ၂ ဖြစ်အောင် ချေထားသလို၊ ထပ်ချေစရာ မကျန်တော့တဲ့
-      အရှင်းဆုံး အပိုင်းကိန်း a ပိုင်း b လို့ ရေးထားမယ်။ ဆိုလိုတာက a နဲ့ b နှစ်ခုလုံး စုံဂဏန်း မဖြစ်ရဘူး။
-      [[mark:d-s2]] ကဲ၊ နှစ်ဖက်လုံး နှစ်ထပ်တင်လိုက်ရင် a နှစ်ထပ်ဟာ 2 b နှစ်ထပ်နဲ့ ညီသွားပြီ။
-      [[mark:d-s2b]] ၂ နဲ့ မြှောက်ထားတာမို့ a နှစ်ထပ်က စုံဂဏန်း ဖြစ်နေတယ်။ ခုနက စည်းမျဉ်းအရ a ကိုယ်တိုင်လည်း
-      စုံဂဏန်း ဖြစ်ရမှာမို့၊ a ကို 2 k လို့ ရေးလို့ ရပါတယ်။
-      [[mark:d-s3]] အခု အဲဒီ 2 k ကို a နေရာမှာ ပြန်ထည့်ကြည့်မယ်။ 2 k နှစ်ထပ်က 4 k နှစ်ထပ် ဖြစ်သွားပြီ။
-      [[mark:d-s3b]] နှစ်ဖက်လုံးကို ၂ နဲ့ စားလိုက်တော့ b နှစ်ထပ်က 2 k နှစ်ထပ် ဖြစ်သွားပြန်ရော။
-      အဲဒါဆို b နှစ်ထပ်လည်း စုံဂဏန်း — ဒါကြောင့် b ကိုယ်တိုင်လည်း စုံဂဏန်း ဖြစ်သွားပြီ။
-      [[mark:d-catch]] ခဏ ရပ်လိုက်ပါ — အခု a လည်း စုံဂဏန်း၊ b လည်း စုံဂဏန်း ဖြစ်နေပြီ။
-      [[mark:d-back]] အပေါ်ဆုံးက ကိုယ်တို့ ယူဆချက်ကို ပြန်ကြည့်လိုက်ပါ။ ထပ်ချေစရာ မကျန်တော့လို့ နှစ်ခုလုံး
-      စုံဂဏန်း မဖြစ်ရဘူးလို့ အစတုန်းက ပြောထားတယ်လေ။
-      [[mark:d-boom]] ကိုယ့်စကားနဲ့ ကိုယ် ပြန်ငြိသွားပြီ — အဲဒါကို ဝိရောဓိ Contradiction လို့ ခေါ်ပါတယ်။
-      အဆင့်တိုင်းက မှန်နေပါလျက် မဖြစ်နိုင်တာ ထွက်လာတာမို့၊ အစယူဆချက်က လုံးဝ မှားနေတာ သေချာသွားပြီ။
-      ဒါကြောင့် root 2 ကို အပိုင်းကိန်းနဲ့ ဘယ်တော့မှ ရေးလို့ မရပါဘူး။
-    sources:
-      - {
-          title: "MIT 6.042J — §1.8 (Euclid's Proof that √2 Is Irrational)",
-          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
-        }
-      - {
-          title: "Kenneth H. Rosen — Discrete Mathematics, §1.7 (Proof by Contradiction)",
-          url: "https://www.mheducation.com/highered/product/discrete-mathematics-applications-rosen/M9781259676512.html",
-        }
-    actions:
-      - {
-          id: draw-d-s1,
-          type: whiteboard.apply,
-          at: { mark: d-s1 },
-          clear: true,
-          upsertIds: [d-s1-box, d-s1-txt],
-          drawMs: 1100,
-        }
-      - {
-          id: draw-d-s2,
-          type: whiteboard.apply,
-          at: { mark: d-s2 },
-          upsertIds: [d-s2-a],
-          drawMs: 700,
-        }
-      - {
-          id: draw-d-s2b,
-          type: whiteboard.apply,
-          at: { mark: d-s2b },
-          upsertIds: [d-s2-arr, d-s2-b],
-          drawMs: 1000,
-        }
-      - {
-          id: draw-d-s3,
-          type: whiteboard.apply,
-          at: { mark: d-s3 },
-          upsertIds: [d-s3-a],
-          drawMs: 900,
-        }
-      - {
-          id: draw-d-s3b,
-          type: whiteboard.apply,
-          at: { mark: d-s3b },
-          upsertIds: [d-s3-b],
-          drawMs: 900,
-        }
-      - {
-          id: draw-d-catch,
-          type: whiteboard.apply,
-          at: { mark: d-catch },
-          upsertIds: [d-circ-a, d-circ-b],
-          drawMs: 900,
-        }
-      - { id: pt-d-s1, type: whiteboard.point, at: { mark: d-back }, target: { assetId: d-s1-box } }
-      - {
-          id: draw-d-boom,
-          type: whiteboard.apply,
-          at: { mark: d-boom },
-          upsertIds: [d-boom-box, d-boom-1, d-boom-2],
-          drawMs: 1300,
-        }
-
-  - id: recipe-and-open
-    chapter: "Proof by Contradiction ၏ အဆင့် ၃ ဆင့်"
-    narration: >-
-      [[mark:r-open]] ဒီနည်းက အဆင့် ၃ ဆင့်တည်းပါ။
-      [[mark:r-1]] ပထမ — ကိုယ် သက်သေပြချင်တာရဲ့ ဆန့်ကျင်ဘက်ကို မှန်တယ်လို့ ခဏ ယူဆလိုက်မယ်။
-      [[mark:r-2]] ဒုတိယ — မှန်ကန်တဲ့ သင်္ချာအဆင့်တွေနဲ့ ဆက်တွက်ကြည့်မယ်။
-      [[mark:r-3]] တတိယ — မဖြစ်နိုင်တဲ့ ဝိရောဓိ တစ်ခုနဲ့ ဝင်တိုက်မိတာနဲ့၊ မူလအဆိုက ၁၀၀ ရာခိုင်နှုန်း
-      မှန်ကြောင်း သက်သေပြပြီးသား ဖြစ်သွားပါတယ်။
-      [[mark:open-lab]] အခု ညာဘက်က Fraction — အပိုင်းကိန်းတွေ လိုက်ရှာတဲ့ Fraction Hunter Lab ကို ဖွင့်ပြီး၊
-      ကွန်ပျူတာနဲ့ အပိုင်းကိန်းတွေ အများကြီး လိုက်ရှာကြည့်ရင် a နှစ်ထပ်နဲ့ 2 b နှစ်ထပ် ဘယ်လောက် နီးနီး
-      ဘာလို့ ဘယ်တော့မှ မတူနိုင်လဲ ကိုယ်တိုင် မြင်ကြည့်ရအောင်။
-    sources:
-      - {
-          title: "MIT 6.042J — §1.8 (Proof by Contradiction)",
-          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
-        }
-    actions:
-      - {
-          id: draw-r-title,
-          type: whiteboard.apply,
-          at: { mark: r-open },
-          clear: true,
-          upsertIds: [r-title],
-          drawMs: 800,
-        }
-      - {
-          id: draw-r-1,
-          type: whiteboard.apply,
-          at: { mark: r-1 },
-          upsertIds: [r-b1, r-t1],
-          drawMs: 900,
-        }
-      - {
-          id: draw-r-2,
-          type: whiteboard.apply,
-          at: { mark: r-2 },
-          upsertIds: [r-a1, r-b2, r-t2],
-          drawMs: 1100,
-        }
-      - {
-          id: draw-r-3,
-          type: whiteboard.apply,
-          at: { mark: r-3 },
-          upsertIds: [r-a2, r-b3, r-t3, r-foot],
-          drawMs: 1400,
-        }
-      - { id: close-wb, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+        retry:
+          maxAttempts: 2
+          delayMs: 500
+      - at:
+          mark: side
+        id: at-side
+        type: slide.point
+        target:
+          x: 0.59643
+          y: 0.367
+          width: 0.05214
+          height: 0.08711
+      - at:
+          mark: guess
+        id: at-guess
+        readUntil: check
+        type: slide.point
+        target:
+          x: 0.56483
+          y: 0.55811
+          width: 0.11535
+          height: 0.08711
+      - at:
+          mark: check
+        id: at-check
+        type: slide.point
+        target:
+          x: 0.42787
+          y: 0.74922
+          width: 0.38926
+          height: 0.08711
+      - id: leave-lab
+        type: slide.close
+        at:
+          mark: lab
       - id: wait-ready
         type: runtime.waitForReady
-        at: { mark: open-lab }
+        at:
+          mark: lab
         timeoutMs: 30000
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: open-preview
         type: preview.open
-        at: { afterAction: wait-ready }
+        at:
+          afterAction: wait-ready
         timeoutMs: 10000
         mode: docked
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: expect-lab
         type: expect.preview
-        at: { afterAction: open-preview }
+        at:
+          afterAction: open-preview
         timeoutMs: 5000
-        target: { by: testId, value: lab-title }
-        textContains: "Fraction Hunter"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: lab-title
+        textContains: Fraction Hunter
+        retry:
+          maxAttempts: 3
+          delayMs: 250
       - id: collapse-dock
         type: runtime.collapseDock
-        at: { afterAction: expect-lab }
-
-  - id: live-fraction-hunter
-    chapter: "လက်တွေ့ စမ်းသပ်ခြင်း — a² နဲ့ 2b² ဘယ်လောက် နီးနီး ဘာလို့ မတူနိုင်လဲ"
-    narration: >-
-      ညာဘက်မှာ b ကို ၅ ထားပြီး စမ်းထားတာ တွေ့ရမယ်။
-      [[mark:h-a2]] ၇ နှစ်ထပ်က ၄၉ ဖြစ်ပြီး၊
-      [[mark:h-2b2]] ၅ နှစ်ထပ်ရဲ့ နှစ်ဆက ၅၀ ဖြစ်နေတယ်။
-      [[mark:h-gap]] ကြားထဲမှာ ၁ လေးပဲ ကွာနေတာနော် — အရမ်း နီးနေပြီ။
-      [[mark:h-b12]] ပိုကြီးတဲ့ ဂဏန်း b ကို ၁၂ ထားပြီး စမ်းကြည့်ရအောင်။
-      [[mark:h-b12-gap]] ၁၇ နှစ်ထပ်က ၂၈၉၊ ၁၂ နှစ်ထပ် နှစ်ဆက ၂၈၈ — ပြန်ပြီး ၁ ကွာနေပြန်ပြီ။
-      [[mark:h-scan1]] အခု အောက်က Scan — အားလုံး လှည့်စစ်တဲ့ ခလုတ်ကို နှိပ်ကြည့်မယ် —
-      လောလောဆယ် code မဖြည့်ရသေးလို့ STUB လို့ ပြနေသေးတယ်။
-      [[mark:h-sel]] ဘယ်ဘက် algorithm ဖိုင်ထဲက huntFractions ကို ကြည့်လိုက်ပါ။
-      [[mark:h-type]] b ကို ၁ ကနေ ၅၀ အထိ လှည့်စစ်တဲ့ အပိုင်းထဲမှာ၊ a နှစ်ထပ်နဲ့ 2 b နှစ်ထပ် ကွက်တိ တူတဲ့
-      exact hit ရှိမရှိ စစ်တဲ့ စာကြောင်းလေး ၃ ကြောင်း ထည့်ရေးလိုက်မယ်။ ပြီးတော့ အနီးဆုံး အပိုင်းကိန်းကိုပါ မှတ်ထားမယ်။
-      [[mark:h-scan2]] ကဲ၊ Scan ခလုတ်ကို ပြန်နှိပ်ကြည့်ရအောင်။
-      [[mark:h-res]] ကွက်တိတူတဲ့ Exact hits ကို ကြည့်ပါ — ၅၀ လုံး စစ်ပြီးတာတောင် သုညပဲ ထွက်ပါတယ်။
-      [[mark:h-best]] အနီးဆုံးဖြစ်တဲ့ ၄၁ ပိုင်း ၂၉ တောင်မှ ၁ ကွာနေတုန်းပဲ။
-    sources:
-      - {
-          title: "MIT 6.042J — §1.8 (Irrationality of √2)",
-          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
-        }
-    actions:
-      - {
-          id: pt-a2,
-          type: preview.point,
-          at: { mark: h-a2 },
-          target: { by: testId, value: val-a2 },
-        }
-      - {
-          id: pt-2b2,
-          type: preview.point,
-          at: { mark: h-2b2 },
-          target: { by: testId, value: val-2b2 },
-        }
-      - {
-          id: pt-gap,
-          type: preview.point,
-          at: { mark: h-gap },
-          target: { by: testId, value: val-gap },
-        }
+        at:
+          afterAction: expect-lab
+      - at:
+          mark: five
+        id: at-five
+        type: preview.point
+        target:
+          by: testId
+          value: val-a2
+      - at:
+          mark: fifty
+        id: at-fifty
+        type: preview.point
+        target:
+          by: testId
+          value: val-2b2
       - id: click-b12
         type: preview.click
-        at: { mark: h-b12 }
+        at:
+          mark: next
         timeoutMs: 5000
-        target: { by: testId, value: btn-b12 }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: btn-b12
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-b12
         type: expect.preview
-        at: { afterAction: click-b12 }
+        at:
+          afterAction: click-b12
         timeoutMs: 5000
-        target: { by: testId, value: val-a2 }
+        target:
+          by: testId
+          value: val-a2
         textContains: "289"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - {
-          id: pt-b12-gap,
-          type: preview.point,
-          at: { mark: h-b12-gap },
-          target: { by: testId, value: val-gap },
-        }
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: larger
+        id: at-larger
+        type: preview.point
+        target:
+          by: testId
+          value: val-a2
+      - at:
+          mark: gap
+        id: at-gap
+        type: preview.point
+        target:
+          by: testId
+          value: val-2b2
+  - id: search
+    chapter: အောက်ကိန်း ငါးဆယ်ထိ စစ်မယ်
+    narration: |
+      [[mark:scan]] တစ်ခုချင်း နှိပ်နေလို့ ကြာတယ်။ အောက်ကိန်း တစ်ကနေ ငါးဆယ်ထိ စစ်ခိုင်းမယ်။
+      [[mark:missing]] မစစ်ရသေးဘူး။ ဘယ်လို စစ်ခိုင်းမလဲ။
+      [[mark:round]] အောက်ကိန်းတစ်ခု သတ်မှတ်တဲ့အခါ ကိုယ်လိုချင်တဲ့ အရှည်နဲ့ မြှောက်ပြီး အနီးဆုံး ကိန်းပြည့်ကို အပေါ်ကိန်းအဖြစ် ယူထားတယ်။
+      [[mark:cal]] တူမတူ တကယ် စစ်ရင်တော့ နှစ်ထပ်တင်ထားတဲ့ ကိန်းပြည့် နှစ်ခုကိုပဲ သုံးမယ်။
+      [[mark:step]] ဒီကနေ တစ်ခုပြီး တစ်ခု ယူလို့ရပြီ။ အတိအကျ တူတာ ရေမယ်။ အနီးဆုံးကိုလည်း သီးခြား မှတ်မယ်။
+      [[mark:fill]] စစ်တဲ့ အကြိမ်တိုင်း တစ်တိုးမယ်။ တူတဲ့ အကြိမ်ကျမှ တခြားစာရင်းမှာ ထပ်တိုးမယ်။
+      [[mark:exact]] ဒီနှစ်ခု ညီမှ အတိအကျ တူတယ်။
+      [[mark:best]] အနီးဆုံးကို ရှာရင်တော့ အပိုင်းကိန်းရဲ့ တန်ဖိုးနဲ့ ကိုယ်လိုချင်တဲ့ အရှည် ဘယ်လောက် ကွာသလဲ ကြည့်တယ်။
+      [[mark:done]] ငါးဆယ်လုံး စစ်လိုက်မယ်။
+      [[mark:near]] နှစ်ဆယ့်ကိုးပုံ လေးဆယ့်တစ်ပုံက အနီးဆုံးပဲ။
+      [[mark:hits]] တူတာ တစ်ခုမှ မတွေ့ဘူး။ ဒါနဲ့ လုံးဝ မရှိဘူးလို့ ဆိုင်ကို ပြန်ပြောလို့ ရပြီလား။ ငါးဆယ့်တစ်က စပြီး မစစ်ရသေးဘူးနော်။
+    sources:
+      - title: Kenneth H. Rosen — Discrete Mathematics and Its Applications, §1.7 · Methods of proof
+        url: https://www.mheducation.com/highered/product/discrete-mathematics-and-its-applications-rosen.html
+    actions:
       - id: click-scan-1
         type: preview.click
-        at: { mark: h-scan1 }
+        at:
+          mark: scan
         timeoutMs: 5000
-        target: { by: testId, value: btn-scan }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: btn-scan
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-stub
         type: expect.preview
-        at: { afterAction: click-scan-1 }
+        at:
+          afterAction: click-scan-1
         timeoutMs: 5000
-        target: { by: testId, value: stat-hits }
-        textContains: "STUB"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - id: sel-hunt
-        type: editor.select
-        at: { mark: h-sel }
+        target:
+          by: testId
+          value: stat-hits
+        textContains: STUB
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: missing
+        id: at-missing
+        type: preview.point
+        target:
+          by: testId
+          value: stat-hits
+      - at:
+          mark: round
+        id: at-round
+        type: editor.point
         target:
           file: algorithm.js
-          text: "export function huntFractions(maxB = MAX_B) {"
+          text: Math.round(b * Math.SQRT2)
+          occurrence: 1
+      - at:
+          mark: cal
+        id: at-cal
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: twoB2 = 2 * b * b
+          occurrence: 1
+      - at:
+          mark: step
+        id: at-step
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: for (let b = 1
           occurrence: 1
       - id: type-hunt
         type: editor.type
-        at: { mark: h-type }
-        cadence: line-by-line
+        at:
+          mark: fill
+        cadence: block
         target:
           file: algorithm.js
-          after: "    // b တစ်ခုချင်းစီကို testDenominator နဲ့ စစ်မယ်\n"
+          after: |2
+              for (let b = 1; b <= maxB; b += 1) {
           occurrence: 1
-        text: |
+        text: |2
+              const cur = testDenominator(b);
+              checked += 1;
+              if (cur.a2 === cur.twoB2) exactHits += 1;
+              if (!best || cur.error < best.error) best = cur;
+      - id: check-edit-1
+        type: expect.file
+        at:
+          afterAction: type-hunt
+        path: algorithm.js
+        contains: |-
           const cur = testDenominator(b);
-          if (cur.gap === 0) exactHits += 1;
-          if (!best || cur.gap < best.gap) best = cur;
+              checked += 1;
+              if (cur.a2 === cur.twoB2) exactHits += 1;
+              if (!best || cur.error < best.error) best = cur;
       - id: expect-reload
         type: expect.preview
-        at: { afterAction: type-hunt }
+        at:
+          afterAction: check-edit-1
         timeoutMs: 8000
-        target: { by: testId, value: lab-title }
-        textContains: "Fraction Hunter"
-        retry: { maxAttempts: 3, delayMs: 500 }
-      - id: click-scan-2
-        type: preview.click
-        at: { mark: h-scan2 }
-        timeoutMs: 5000
-        target: { by: testId, value: btn-scan }
-        retry: { maxAttempts: 1, delayMs: 0 }
-      - id: expect-zero
-        type: expect.preview
-        at: { afterAction: click-scan-2 }
-        timeoutMs: 5000
-        target: { by: testId, value: stat-hits }
-        textContains: "0 / 50"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - {
-          id: pt-hits,
-          type: preview.point,
-          at: { mark: h-res },
-          target: { by: testId, value: stat-hits },
-        }
-      - {
-          id: pt-best,
-          type: preview.point,
-          at: { mark: h-best },
-          target: { by: testId, value: stat-best },
-        }
-
-  - id: try-and-wrap
-    chapter: "ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်ရရင်"
-    narration: >-
-      [[mark:w-try]] အခု ဗီဒီယိုကို ခဏ ရပ်ထားပြီး၊ MAX_B ကို ၅၀ ကနေ ၅၀၀၀ ပြောင်းကြည့်ပါ။
-      Scan ပြန်နှိပ်ကြည့် — ၅၀၀၀ ထိ စစ်လည်း ကွက်တိတူတဲ့ အဖြေက သုညပဲ ဖြစ်နေမှာပါ။
-      [[mark:w-wrap]] ဒါဆို ပြန်ချုပ်ရရင်၊ အဆုံးမရှိ လိုက်စစ်မရတဲ့ အရာကို မဖြစ်နိုင်ဘူးလို့ သက်သေပြချင်ရင်
-      ဆန့်ကျင်ဘက်ကို ခဏ ယူဆပြီး ဝိရောဓိ Contradiction မိအောင် ဖမ်းလိုက်ရုံပါပဲ။
-      နောက် သင်ခန်းစာမှာတော့ ဒိုမီနို အချပ်တွေ ဆင့်လဲသလို သက်သေပြတဲ့ Induction နည်းကို ဆက်ကြည့်မယ်။
-    sources:
-      - {
-          title: "MIT 6.042J §1.8 · Rosen §1.7",
-          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
-        }
-    actions:
-      - id: sel-maxb
-        type: editor.select
-        at: { mark: w-try }
+        target:
+          by: testId
+          value: lab-title
+        textContains: Fraction Hunter
+        retry:
+          maxAttempts: 3
+          delayMs: 500
+      - at:
+          mark: exact
+        id: at-exact
+        type: editor.point
         target:
           file: algorithm.js
-          text: "export const MAX_B = 50;"
+          text: cur.a2 === cur.twoB2
           occurrence: 1
-      - id: expect-file-hunt
+      - at:
+          mark: best
+        id: at-best
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: cur.error < best.error
+          occurrence: 1
+      - id: click-scan-2
+        type: preview.click
+        at:
+          mark: done
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: btn-scan
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-zero
+        type: expect.preview
+        at:
+          afterAction: click-scan-2
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: stat-hits
+        textContains: 0 / 50
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: verify-done-stat-best
+        type: expect.preview
+        at:
+          afterAction: expect-zero
+        target:
+          by: testId
+          value: stat-best
+        textContains: "41"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: near
+        id: at-near
+        type: preview.point
+        target:
+          by: testId
+          value: stat-best
+      - at:
+          mark: hits
+        id: at-hits
+        type: preview.point
+        target:
+          by: testId
+          value: stat-hits
+  - id: odd
+    chapter: စုံကိန်း ဖြစ်ရတဲ့ အကြောင်း
+    narration: |
+      [[mark:odd]] စစ်နေရင် မပြီးတော့ဘူး။ ဒီအစား အချက်လေး တစ်ချက် သုံးမယ်။ ကိန်းတစ်ခုကို နှစ်ထပ်တင်လို့ စုံကိန်း ရရင် မူလကိန်းလည်း စုံကိန်း ဖြစ်ရမယ်။ ဘာလို့လဲ။
+      [[mark:pick]] မူလက မ ကိန်းလို့ ထားကြည့်ပါ။ နှစ်လုံးစီ အတွဲဖွဲ့ရင် တစ်လုံး ပိုတယ်။
+      [[mark:times]] ဒီအတိုင်း သူ့ကိုယ်သူ မြှောက်ရင် ရှေ့နှစ်စုက နှစ်နဲ့ စားပြတ်တယ်။ နောက်ဆုံးမှာ ဘာ ကျန်သေးလဲ။
+      [[mark:remain]] တစ် ကျန်တယ်။ မ ကိန်းကို မြှောက်ထားရင် မ ကိန်းပဲ ရမှာ။ ဒါဆို ကိုယ်လိုတဲ့ အချက် ရပြီ။
+    sources:
+      - title: Kenneth H. Rosen — Discrete Mathematics and Its Applications, §1.7 · Methods of proof
+        url: https://www.mheducation.com/highered/product/discrete-mathematics-and-its-applications-rosen.html
+    actions:
+      - at:
+          mark: odd
+        id: at-odd
+        type: slide.show
+        slideId: parity
+      - at:
+          mark: pick
+        id: at-pick
+        type: slide.point
+        target:
+          x: 0.51215
+          y: 0.367
+          width: 0.2207
+          height: 0.08711
+      - at:
+          mark: times
+        id: at-times
+        type: slide.point
+        target:
+          x: 0.43841
+          y: 0.55811
+          width: 0.36819
+          height: 0.08711
+      - at:
+          mark: remain
+        id: at-remain
+        type: slide.point
+        target:
+          x: 0.60696
+          y: 0.74922
+          width: 0.03107
+          height: 0.08711
+  - id: proof
+    chapter: အစက စကားနဲ့ အဆုံးက စကား ငြိသွားမယ်
+    narration: |
+      [[mark:proof]] ဆိုင်က ပြောသလို အတိအကျ ရေးလို့ရတယ်ပဲ ထားပါတော့။ အောက်ကိန်းက သုည မဖြစ်ရဘူး။ အပေါ်အောက် နှစ်ခုလုံးကို ထပ်ချုံ့လို့ မရတဲ့အထိ ချုံ့ထားပါ။
+      [[mark:assume]] ချုံ့ပြီးသား အပေါ်ကိန်းကို အေ၊ အောက်ကိန်းကို ဘီလို့ ခေါ်မယ်။
+      [[mark:sq]] နှစ်ထပ်တင်ပြီး အောက်ကိန်း ရှင်းလိုက်တယ်။ ညာဘက်မှာ နှစ်ဆ ဖြစ်နေလို့ ဘယ်ဘက်ကလည်း စုံကိန်း ဖြစ်ရမယ်။
+      [[mark:a]] ဒါဆို အေကိုယ်တိုင် စုံကိန်း။ ကိန်းပြည့်တစ်ခုရဲ့ နှစ်ဆလို့ ရေးမယ်။
+      [[mark:insert]] အဲဒါကို အပေါ်မှာ အစားထိုးရင် လေးဆ ရတယ်။ နှစ်ဘက်လုံးကို နှစ်နဲ့ စားကြည့်ပါ။
+      [[mark:b]] ဒီတစ်ခါ ဘီရဲ့ နှစ်ထပ်က စုံကိန်း ဖြစ်နေပြန်ပြီ။ ဒါဆို ဘီကိုယ်တိုင်ရော။
+      [[mark:why]] ဘီလည်း စုံကိန်း။ ဒီမှာ ဘာနဲ့ ငြိသွားသလဲ။
+      [[mark:claim]] အစက ထပ်ချုံ့လို့ မရတော့ဘူး။
+      [[mark:result]] အခု အပေါ်ရော အောက်ရော နှစ်နဲ့ ထပ်ချုံ့လို့ ရနေပြီ။
+      [[mark:conflict]] ဒီစကား နှစ်ခွန်း တွဲမှန်လို့ မရဘူး။ အစက အတိအကျ ရေးလို့ရတယ်လို့ ယူခဲ့တာကို စွန့်ရမယ်။ ဒါကို contradiction နဲ့ သက်သေပြတယ်လို့ ခေါ်တယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer — Mathematics for Computer Science, §1.8 · Proof by contradiction
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: leave-proof
+        type: slide.close
+        at:
+          mark: proof
+      - at:
+          mark: proof
+        id: at-proof
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - proof-title
+        drawMs: 670
+      - at:
+          mark: assume
+        id: at-assume
+        type: whiteboard.apply
+        upsertIds:
+          - proof-step1
+          - proof-step1-1
+          - proof-step1-2
+        drawMs: 1275
+      - at:
+          mark: sq
+        id: at-sq
+        type: whiteboard.apply
+        upsertIds:
+          - proof-step2
+          - proof-step2-1
+        drawMs: 850
+      - at:
+          mark: a
+        id: at-a
+        type: whiteboard.apply
+        upsertIds:
+          - proof-step3
+          - proof-step3-1
+        drawMs: 850
+      - at:
+          mark: insert
+        id: at-insert
+        type: whiteboard.apply
+        upsertIds:
+          - proof-step4
+          - proof-step4-1
+        drawMs: 850
+      - at:
+          mark: b
+        id: at-b
+        type: whiteboard.apply
+        upsertIds:
+          - proof-step5
+          - proof-step5-1
+          - proof-step5-2
+        drawMs: 1275
+      - id: leave-why
+        type: whiteboard.apply
+        at:
+          mark: why
+        open: false
+      - at:
+          mark: why
+        id: at-why
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - plan-title
+        drawMs: 670
+      - at:
+          mark: claim
+        id: at-claim
+        type: whiteboard.apply
+        upsertIds:
+          - plan-step1
+          - plan-step1-1
+          - plan-step1-2
+        drawMs: 1275
+      - at:
+          mark: result
+        id: at-result
+        type: whiteboard.apply
+        upsertIds:
+          - plan-step2
+          - plan-step2-1
+        drawMs: 850
+      - at:
+          mark: conflict
+        id: at-conflict
+        type: whiteboard.apply
+        upsertIds:
+          - plan-step3
+          - plan-step3-1
+          - plan-step3-2
+        drawMs: 1275
+  - id: try
+    chapter: ဘယ်ဘက် တစ် ပိုနေလဲ
+    narration: |
+      [[mark:try]] အခု လက်တွေ့ တစ်ကွက် ပြန်ကြည့်မယ်။ အပေါ်ကိန်းရဲ့ နှစ်ထပ်ကနေ အောက်ကိန်းရဲ့ နှစ်ထပ် နှစ်ဆကို နုတ်မယ်။
+      [[mark:open]] အောက်ကိန်း ဆယ့်နှစ်မှာ တစ် ပိုခဲ့သလား၊ တစ် လိုခဲ့သလား။
+      [[mark:reveal]] ပြန်စစ်ပါ။
+      [[mark:resultnow]] တစ် ပိုခဲ့တယ်။ အနီးဆုံးလို့ တွေ့ထားတဲ့ အတွဲကို စမ်းပါဦး။
+      [[mark:edit]] ဒီမှာ နှစ်ဆယ့်ကိုး ပြောင်းလိုက်ပါ။ တစ် လိုနေသလား။ ဘယ်လောက်နီးနီး သုညတော့ မရနိုင်တဲ့ အကြောင်း အခု ဆိုင်ရှင်ကို ရှင်းပြနိုင်ပြီနော်။
+    sources:
+      - title: Lehman, Leighton & Meyer — Mathematics for Computer Science, §1.8 · Proof by contradiction
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: leave-try
+        type: whiteboard.apply
+        at:
+          mark: try
+        open: false
+      - id: open-trial
+        type: workspace.openFile
+        path: try.js
+        at:
+          mark: try
+          offsetMs: 1250
+      - id: click-try-case
+        type: preview.click
+        at:
+          mark: open
+        target:
+          by: testId
+          value: try-case
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-input
+        type: expect.preview
+        at:
+          afterAction: click-try-case
+        target:
+          by: testId
+          value: try-input
+        textContains: "12"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: click-try-check
+        type: preview.click
+        at:
+          mark: reveal
+        target:
+          by: testId
+          value: try-check
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-result
+        type: expect.preview
+        at:
+          afterAction: click-try-check
+        target:
+          by: testId
+          value: try-result
+        textContains: "1"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: check-input
         type: expect.file
-        at: { afterAction: sel-maxb }
-        path: algorithm.js
-        contains: "if (cur.gap === 0) exactHits += 1;"
-
+        at:
+          afterAction: verify-try-result
+        path: try.js
+        contains: denominator = 12
+      - at:
+          mark: resultnow
+        id: at-resultnow
+        type: preview.point
+        target:
+          by: testId
+          value: try-result
+      - at:
+          mark: edit
+        id: at-edit
+        type: editor.point
+        target:
+          file: try.js
+          text: 12;
+          occurrence: 1
 checks:
-  - { type: timing.p95Ms, max: 300 }
+  - type: timing.p95Ms
+    max: 300

@@ -1,32 +1,52 @@
-# Module 7 Companion Workbook — Network Flows, Strings, Number Theory & FFT
+# Module 7 · Flow, strings and algebra
 
-> **သက်ဆိုင်ရာ သင်ခန်းစာများ:** `algo-24-max-flow-min-cut` · `algo-25-string-matching-kmp-tries` · `algo-26-number-theory-fft`
-> **အဓိက ကျမ်းကိုးစာအုပ်များ:** Kleinberg & Tardos (_Algorithm Design_, Ch. 7) · CLRS 4e (Ch. 24, 30, 31, 32) · DPV (_Algorithms_, Ch. 1, §2.6, §7.2) · Jeff Erickson (_Algorithms_, Ch. 10–11) · Sedgewick & Wayne (_Algorithms_ 4e, Ch. 5) · Knuth (_TAOCP_ Vol. 2) · Knuth–Morris–Pratt (1977)
-> **အကြံပြု လေ့လာချိန်:** ၄ – ၅ နာရီ
+[သင်ခန်းစာမြေပုံ](../algorithm-design-course.md) · [စမ်းမယ်](../algorithm-design-review.html#lab/24) · [မှတ်စု](../algorithm-design-review.html#notes/24) · [ပုစ္ဆာစာအုပ်](./README.md)
+
+## တွဲပြီးသားကို ဖြုတ်ပေးမလား
+
+ခင်က စာရင်းသွင်းတာနဲ့ လက်မှတ်ရောင်းတာ နှစ်ခုလုံး လုပ်တတ်တယ်။ ဇော်က လက်မှတ်ပဲ ရောင်းတတ်တယ်။ ခင်က လက်မှတ် ရောင်းနေပြီဆိုရင် ဇော့်အတွက် အလုပ်ကျန်သေးလား။
+
+<details>
+<summary>အရင် ခန့်မှန်းပြီးမှ ဖွင့်ပါ</summary>
+
+လက်ရှိ တာဝန်ကို မပြောင်းရင် သူလုပ်တတ်တဲ့ တစ်နေရာ ပြည့်နေပြီ။ ခင်ကို စာရင်းသွင်းတဲ့ဘက် ပို့လိုက်ရင် ဇော့်အတွက် တစ်နေရာ ရမယ်။ အတွဲဟောင်း တစ်တွဲ ပြန်ဖြုတ်ပြီး အတွဲသစ် နှစ်တွဲ ချိတ်တာ။
+
+</details>
+
+**တစ်ချက် ပြောင်းမယ်။** အလုပ်တစ်ခု အသစ် ထပ်ထည့်ပါ။ လူနှစ်ယောက်ထဲက ဘယ်သူမှ အဲဒီအလုပ် မလုပ်တတ်ရင် စားပွဲ တိုးသွားပေမယ့် အလုပ်ရတဲ့ အရေအတွက် တိုးမလား။
+
+<details>
+<summary>ပြောင်းပြီးရင်</summary>
+
+လူနှစ်ယောက်ပဲ ရှိတယ်။ အသစ်ထည့်တဲ့ စားပွဲဆီ သွားနိုင်သူလည်း မရှိဘူး။
+
+</details>
+
+**ကိုယ်တိုင် စမ်းဖို့** [24](../algorithm-design-review.html#24) · [25](../algorithm-design-review.html#25) · [26](../algorithm-design-review.html#26)
+
+## Theorem & Complexity notes
+
+| Domain               | အဓိက သီအိုရီ / ဖော်မြူလာ                                                                                                               | Complexity                                    |
+| :------------------- | :------------------------------------------------------------------------------------------------------------------------------ | :-------------------------------------------- |
+| **Max-flow min-cut** | For feasible $f$, let $S$ be reachable from $s$ in the residual graph. If $t\notin S$, then $\lvert f\rvert=c(S,V\setminus S)$. | Edmonds–Karp $O(VE^2)$ with adjacency lists   |
+| **KMP**              | After a full match return to the longest proper border.                                                                         | $O(n+m)$ time plus output, $O(m)$ extra space |
+| **Euclid**           | $\gcd(a,b)=\gcd(b,a\bmod b)$ when $a\ge b>0$                                                                                    | $O(\log(b+1))$ remainder operations           |
+| **Cooley-Tukey FFT** | $A(x) = E(x^2) + x O(x^2)$ at $\omega_n^k = e^{2\pi i k/n}$ (Halving + Negation)                                                | **$O(n \log n)$** convolution                 |
 
 ---
 
-## Pre-Flight Theorem & Complexity Quick-Reference
+## Problem 1 · Max-Flow Min-Cut Duality Proof & CLRS Fig. 24.1 Verification
 
-| Domain               | အဓိက သီအိုရီ / ဖော်မြူလာ                                                                      | Complexity                                    |
-| :------------------- | :------------------------------------------------------------------------------------- | :-------------------------------------------- |
-| **Max-Flow Min-Cut** | No $s$-$t$ path in $G_f \iff                                                           | f^*                                           | = c(A, B)$ ($A = \text{reach}_{G_f}(s)$) | Edmonds-Karp $O(VE^2)$ · Dinic $O(V^2E)$ / $O(E\sqrt{V})$ |
-| **Rabin-Karp & KMP** | $H_{s+1} = (d(H_s - T[s]d^{m-1}) + T[s+m]) \bmod q$ · Potential $\Phi = q$             | RK Exp $O(n+m)$ · KMP Worst **$\Theta(n+m)$** |
-| **Euclid & RSA**     | $ax + by = \gcd(a,b)$ · $ed \equiv 1 \pmod{\phi(N)} \implies (m^e)^d \equiv m \pmod N$ | GCD & `modPow`: **$O(\log b)$**               |
-| **Cooley-Tukey FFT** | $A(x) = E(x^2) + x O(x^2)$ at $\omega_n^k = e^{2\pi i k/n}$ (Halving + Negation)       | **$O(n \log n)$** convolution                 |
+ပြန်ကြည့်ဖို့ [24](../algorithm-design-review.html#notes/24)
 
----
-
-## Problem 1 (`★☆☆☆☆` — Max-Flow Min-Cut Duality Proof & CLRS Fig. 24.1 Verification)
-
-**Reference:** _Kleinberg & Tardos_ §7.2 · _CLRS 4e_ §24.2 & Fig. 24.1 · _DPV_ §7.2
+_Kleinberg & Tardos_ §7.2 · _CLRS 4e_ §24.2 & Fig. 24.1 · _DPV_ §7.2
 
 1. **Weak Duality Proof:** မည်သည့် Feasible Flow $f$ နှင့် မည်သည့် $s$-$t$ Cut $(A, B)$ မဆိုအတွက် $|f| = f^{\text{out}}(A) - f^{\text{in}}(A) \le c(A, B)$ ဖြစ်ကြောင်း Flow Conservation ကို $v \in A \setminus \{s\}$ အားလုံးပေါ် ပေါင်းခြင်းဖြင့် သက်သေပြပါ။
 2. **Strong Duality Proof:** $G_f$ တွင် Augmenting Path မရှိတော့ချိန် $A = \{v : v \text{ reachable from } s \text{ in } G_f\}$ ထားလျှင် $A \to B$ edge တိုင်း $f(e) = c(e)$ နှင့် $B \to A$ edge တိုင်း $f(e) = 0$ ဖြစ်ရမည်ဖြစ်၍ $|f| = c(A, B)$ ဖြစ်ကြောင်း သက်သေပြပါ။
 3. CLRS Fig. 24.1 (`S→A:16, S→B:13, A→C:12, B→A:4, B→D:14, C→B:9, C→T:20, D→C:7, D→T:4`) တွင် BFS ၃ ကြိမ်ပြီးနောက် ဘာကြောင့် `C→B (cap 9)` ကို Min-Cut capacity ထဲ မပေါင်းရသနည်း ရှင်းပြပါ။
 
 <details>
-<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+<summary>အရိပ်အမြွက် ၁</summary>
 
 1. $|f| = f^{\text{out}}(s) - f^{\text{in}}(s) + \sum_{v \in A \setminus \{s\}} \underbrace{(f^{\text{out}}(v) - f^{\text{in}}(v))}_{=0}$။ $A$ အတွင်းရှိ Edge $(u, w)$ ($u, w \in A$) သည် $u$ ၌ $+f$ နှင့် $w$ ၌ $-f$ ဖြစ်၍ အချင်းချင်း ကျေသွားမည်!
 2. $u \in A, v \in B$ တွင် $f(u, v) < c(u, v)$ ဖြစ်နေလျှင် Forward residual $(u, v)$ ရှိနေ၍ $v \in A$ ဖြစ်သွားမည် (Contradiction!)။ $w \in B, u \in A$ တွင် $f(w, u) > 0$ ဖြစ်နေလျှင် Backward residual $(u, w)$ ရှိနေ၍ $w \in A$ ဖြစ်သွားမည် (Contradiction!)။
@@ -34,14 +54,14 @@
 </details>
 
 <details>
-<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+<summary>အရိပ်အမြွက် ၂</summary>
 
 CLRS Fig. 24.1 တွင် $A = \{S, A, B, D\}$, $B = \{C, T\}$ ဖြစ်သဖြင့် `C→B` သည် **$B$ မှ $A$ သို့ ပြန်ဝင်သော edge** ဖြစ်သည်။ Cut capacity $c(A, B)$ သည် $A \to B$ သွားသော edge များ (`A→C=12`, `D→C=7`, `D→T=4`) ကိုသာ ပေါင်း၍ $12 + 7 + 4 = 23$ ဖြစ်သည်!
 
 </details>
 
 <details>
-<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် သက်သေပြချက်</summary>
+<summary>ကိုယ်တိုင် စမ်းပြီးမှ အဖြေ ကြည့်ပါ</summary>
 
 ### Formal Proof of Max-Flow Min-Cut Theorem (KT §7.2 / CLRS Thm. 24.6)
 
@@ -58,9 +78,11 @@ CLRS Fig. 24.1 တွင် $A = \{S, A, B, D\}$, $B = \{C, T\}$ ဖြစ်သ
 
 ---
 
-## Problem 2 (`★★☆☆☆` — Maximum Bipartite Matching via Edmonds-Karp Reduction)
+## Problem 2 · Maximum Bipartite Matching via Edmonds-Karp Reduction
 
-**Reference:** _Kleinberg & Tardos_ §7.5 · _CLRS 4e_ §24.3 · _Erickson_ Ch. 11
+ပြန်ကြည့်ဖို့ [24](../algorithm-design-review.html#notes/24)
+
+_Kleinberg & Tardos_ §7.5 · _DPV_ §7.3 · [Erickson, Ch. 11, Applications of Flows and Cuts](https://jeffe.cs.illinois.edu/teaching/algorithms/book/11-maxflowapps.pdf)
 
 Ride-hailing Platform တစ်ခုတွင် Driver $L = \{0, \dots, m-1\}$ နှင့် Rider $R = \{0, \dots, k-1\}$ ကြား လိုက်ဖက်သော Edge list `pairs` ပေးထားသည်။
 
@@ -68,21 +90,21 @@ Ride-hailing Platform တစ်ခုတွင် Driver $L = \{0, \dots, m-1\}$
 2. `maxBipartiteMatching(numL, numR, pairs)` ကို Edmonds-Karp ဖြင့် ရေးသားပြီး Greedy matching ကျရှုံးသော 4-node Z-graph (`L0-R0, L0-R1, L1-R0`) တွင် Backward residual undo ဖြင့် Size **2** (Perfect matching) ရှာနိုင်ကြောင်း စမ်းသပ်ပါ။
 
 <details>
-<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+<summary>အရိပ်အမြွက် ၁</summary>
 
 Node indexing: `S = 0`, Left `l` = `1 + l`, Right `r` = `1 + numL + r`, `T = 1 + numL + numR`။ Edmonds-Karp ပြီးနောက် `l -> r` တွင် Residual forward capacity `0` ဖြစ်နေသော (သို့မဟုတ် reverse edge `cap[rNode][lNode] === 1` ဖြစ်နေသော) အတွဲများသည် Matched pairs များဖြစ်သည်!
 
 </details>
 
 <details>
-<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+<summary>အရိပ်အမြွက် ၂</summary>
 
 Z-graph (`L0-R0, L0-R1, L1-R0`): Greedy က `L0-R0` ကို အရင်တွဲလိုက်လျှင် `L1` ကျန်သွားသော်လည်း Max-Flow တွင် `S -> L1 -> R0 ->(backward undo) L0 -> R1 -> T` ဖြင့် `L0-R0` ကို ဖျက်ပြီး `{L0-R1, L1-R0}` Perfect Matching ၂ တွဲ ရသည်!
 
 </details>
 
 <details>
-<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် Reference Code</summary>
+<summary>ကိုယ်တိုင် စမ်းပြီးမှ အဖြေ ကြည့်ပါ</summary>
 
 ### Reference Implementation (Max Bipartite Matching via Edmonds-Karp)
 
@@ -151,15 +173,17 @@ console.assert(m4.size === 4, "4x4 perfect matching found");
 
 ---
 
-## Problem 3 (`★★★☆☆` — KMP Amortized Potential Proof, Zero-Backtrack Matcher & Trie Prefix Engine)
+## Problem 3 · KMP Amortized Potential Proof, Zero-Backtrack Matcher & Trie Prefix Engine
 
-**Reference:** _CLRS 4e_ §32.4 · _Sedgewick & Wayne_ §5.2–5.3 · _Knuth–Morris–Pratt (1977)_
+ပြန်ကြည့်ဖို့ [25](../algorithm-design-review.html#notes/25)
+
+_CLRS 4e_ §32.4 · _Sedgewick & Wayne_ §5.2–5.3 · _Knuth–Morris–Pratt (1977)_
 
 1. **KMP Potential Proof ($\Phi = q$):** `kmpSearch` တွင် `for (i = 0 .. n-1)` အတွင်း `while (q > 0 && P[q] !== T[i]) q = pi[q-1]` ပါဝင်နေသော်လည်း စုစုပေါင်း Character comparisons သည် $2n + 2m = \Theta(n + m)$ ထက် ဘယ်တော့မှ မကျော်ကြောင်း Potential Function $\Phi = q \ge 0$ ဖြင့် သက်သေပြပါ။
 2. **KMP + Trie Production Kit:** (က) Pattern ၏ Overlapping occurrences အားလုံး (ဥပမာ `"AAAA"` ထဲတွင် `"AA"` သည် `[0, 1, 2]` ၃ နေရာ!) ကို ရှာပေးသော `kmpFindAll(text, pat)` နှင့် (ခ) $O(L)$ prefix autocomplete ပေးသော `PrefixTrie` class ကို ရေးသားစမ်းသပ်ပါ။
 
 <details>
-<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+<summary>အရိပ်အမြွက် ၁</summary>
 
 - KMP overlapping hits: `q === m` ဖြစ်တိုင်း Match မှတ်ပြီး `q = 0` မထားပါနှင့် — **`q = pi[q - 1]`** ထားမှသာ Overlapping match များ မလွတ်မည်!
 - Potential Proof: `for` loop တစ်ကြိမ်တွင် `q` သည် အများဆုံး $+1$ သာ တိုးနိုင် (စုစုပေါင်း $+n$)။ `while` jump တစ်ကြိမ်တိုင်း $\pi[q-1] < q$ ဖြစ်၍ `q` သည် အနည်းဆုံး $-1$ ကျဆင်းသည်။ `q >= 0` အမြဲဖြစ်သဖြင့် `while` jumps $\le n$!
@@ -167,14 +191,14 @@ console.assert(m4.size === 4, "4x4 perfect matching found");
 </details>
 
 <details>
-<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+<summary>အရိပ်အမြွက် ၂</summary>
 
 `PrefixTrie`: Node တိုင်းတွင် `{ children: new Map(), isWord: false }` ထားပြီး `autocomplete(prefix)` သည် `prefix` အတိုင်း $O(L)$ ဆင်းသွားကာ ထို Subtree အောက်မှ စကားလုံးအားလုံး DFS စုထုတ်ပေးသည်။
 
 </details>
 
 <details>
-<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် Reference Code</summary>
+<summary>ကိုယ်တိုင် စမ်းပြီးမှ အဖြေ ကြည့်ပါ</summary>
 
 ### Amortized Proof ($\Phi = q$, CLRS §32.4)
 
@@ -185,7 +209,9 @@ Let $\Phi = q \ge 0$ (starting at $\Phi_0 = 0$). In each of the $n$ iterations o
 - Thus $\Delta \Phi_i \le 1 - t_i$, so the amortized comparison cost of iteration $i$ is $\hat{c}_i = (t_i + 1) + (1 - t_i) = 2$!
   Summing over $n$ iterations gives total scan comparisons $\le 2n$ (and identically $\le 2m$ to compute $\pi$), proving exact worst-case $\Theta(n + m)$! $\blacksquare$
 
-### Reference Implementation (Overlapping KMP + Prefix Trie)
+### Overlapping matches and a trie
+
+The matcher reports zero-based JavaScript string offsets and treats the empty pattern as no query. The `for…of` loops in the trie traverse code points. If you want to count what a reader perceives as one character, choose a unit and use it consistently on both inputs.
 
 ```js
 function kmpFindAll(text, pat) {
@@ -253,113 +279,103 @@ console.assert(trie.autocomplete("xyz").length === 0, "Unknown prefix returns em
 
 ---
 
-## Problem 4 (`★★★★☆` — Lamé's Fibonacci Bound, Extended Euclid & Full BigInt RSA Engine)
+## Problem 4 · Equal bundles and Euclid's algorithm
 
-**Reference:** _DPV_ §1.2–1.4 · _CLRS 4e_ Ch. 31 · _Knuth TAOCP_ Vol. 2
+ပြန်ကြည့်ဖို့ [26](../algorithm-design-review.html#notes/26)
 
-1. **Lamé's Theorem Proof:** Euclid's GCD (`gcd(a, b) = gcd(b, a mod b)`) သည် ခြေလှမ်း ၂ ခုတိုင်း $a \bmod b < a / 2$ ဖြစ်ကြောင်း ($a \ge b > 0$) Case split ($b \le a/2$ vs $b > a/2$) ဖြင့် သက်သေပြပြီး Step count $\le 2\log_2 b$ ဖြစ်ကြောင်း ပြပါ။ _(Worst-case input သည် ဆက်တိုက် Fibonacci ကိန်းများ $F\_{k+1}, F_k$ ဖြစ်သည်!)_
-2. **BigInt RSA Engine:** `extGcdBigInt(a, b)`, `modPowBigInt(base, exp, mod)` နှင့် `rsaKeygen(p, q, e)` ကို BigInt ဖြင့် ရေးပြီး Large primes $p = 1000003,\; q = 1000033,\; e = 65537$ ဖြင့် Message `m = 20261216n` ကို Encrypt $\to$ Decrypt Round-trip နှင့် Digital Signature Sign/Verify နှစ်ခုလုံး စမ်းသပ်ပါ!
+စာအုပ် ၄၈ အုပ်နဲ့ ကတ် ၁၈ ကတ်ကို တစ်ထုပ်နဲ့ တစ်ထုပ် ပါတဲ့အရေအတွက် တူအောင် ခွဲမယ်။ စာအုပ်ရော ကတ်ပါ အကုန် သုံးရမယ်။ ဘယ်နှထုပ်အထိ ရမလဲ။
+
+1. ၄၈ ထဲက ၁၈ ကို နှစ်ခါ နုတ်ပြီး ၁၂ ကျန်တယ်။ ၁၈ နဲ့ ၁၂ ကို ဆက်တွက်ရင် အဖြေ မပြောင်းတာကို **နှစ်ဖက်စလုံး** ကနေ သက်သေပြပါ။
+2. တစ်ခါစားပြီးတိုင်း ကျန်တဲ့ကိန်းက အရင်စားတဲ့ ကိန်းရဲ့ ထက်ဝက်အောက် အမြဲကျသလား။ ၁၇ ကို ၉ နဲ့ စားကြည့်ပါ။ တစ်ကြိမ်နဲ့ အမြဲမရရင် နှစ်ကြိမ် စဉ်းစားပါ။
+3. ပစ္စည်း အမျိုးအစား နှစ်ခုထက် ပိုလာရင်လည်း အထုပ်အများဆုံးနဲ့ တစ်ထုပ်စာ အရေအတွက်တွေကို ပြန်ပေးတဲ့ `packFair(counts)` ရေးပါ။ စာရင်းထဲက တစ်မျိုး သုည ဖြစ်နိုင်တယ်။ တစ်ခုမှ မရှိရင် ၀ ထုပ်လို့ သတ်မှတ်ပါ။
 
 <details>
-<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+<summary>အရိပ်အမြွက် ၁</summary>
 
-1. $a \ge b > 0$ အတွက်:
-   - Case 1 ($b \le a/2$): $a \bmod b < b \le a/2$!
-   - Case 2 ($b > a/2$): $a = 1 \cdot b + (a - b)$ ဖြစ်၍ $a \bmod b = a - b < a - a/2 = a/2$!
-2. Digital Signature: Sender သည် Private key $d$ ဖြင့် $\text{sig} = m^d \bmod N$ ထိုးပြီး၊ Receiver သည် Public key $e$ ဖြင့် $\text{sig}^e \bmod N \stackrel{?}{=} m$ စစ်ဆေးသည်!
+ကိုယ်ရွေးတဲ့ အထုပ်အရေအတွက်နဲ့ ၄၈ ရော ၁၈ ပါ စားပြတ်ရမယ်။ အဲဒီအရေအတွက်နဲ့ $48 - 2\cdot18$ ကို စားကြည့်ပါ။
 
 </details>
 
 <details>
-<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+<summary>အရိပ်အမြွက် ၂</summary>
 
-BigInt Extended Euclid တွင် `q = a / b` သည် BigInt floor division အတိအကျ ဖြစ်သည်။ Private key $d = ((x \bmod \phi) + \phi) \bmod \phi$ ကို ပြန်စစ်ရန် `(e * d) % phi === 1n` assert ထည့်ပါ!
+$a=qb+r$ လို့ ရေးပါ။ $r$ က $b/2$ ထက် မငယ်ရင် နောက်တစ်ကြိမ် $b$ ကို $r$ နဲ့ စားတဲ့အခါ ဘယ်လောက် ကျန်နိုင်လဲ။
 
 </details>
 
 <details>
-<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် Reference Code</summary>
+<summary>အဖြေနဲ့ စမ်းသပ်ချက်</summary>
 
-### Proof that $a \bmod b < a / 2$ (DPV §1.2)
+$a,b$ နှစ်ခုလုံးကို $d$ နဲ့ စားပြတ်ရင် $r=a-qb$ ကိုလည်း စားပြတ်မယ်။ ပြောင်းပြန်ဘက်က ကြည့်ရင် $b,r$ ကို စားပြတ်တဲ့ $d$ က $a=qb+r$ ကိုလည်း စားပြတ်တယ်။ အများဆုံး တူညီတဲ့ စားကိန်းဟာ အဆင့်တိုင်းမှာ မပြောင်းဘူး။
 
-Let $a \ge b > 0$:
+$$
+(48,18)\to(18,12)\to(12,6)\to(6,0).
+$$
 
-- If $b \le a/2$, then by definition of remainder $a \bmod b < b \le a/2$.
-- If $b > a/2$, then $b$ fits into $a$ exactly once, so $a \bmod b = a - b < a - a/2 = a/2$.
-  Thus after 2 recursive calls `(a, b) → (b, a mod b) → (a mod b, b mod (a mod b))`, **both** arguments shrink by at least half $\implies$ at most $2 \log_2 b + 1 = O(\log b)$ divisions! $\blacksquare$
+အထုပ် ၆ ထုပ်၊ တစ်ထုပ်ကို စာအုပ် ၈ အုပ်နဲ့ ကတ် ၃ ကတ်။ စတစ်ကာ ၂၀ ခု ထပ်ထည့်ပြီး စတစ်ကာပါ အညီအမျှ ခွဲရရင် $6$ နဲ့ $20$ ရဲ့ ဘုံစားကိန်းကို ထပ်ရှာရမယ်။
 
-### Reference Implementation (BigInt Extended Euclid + Large-Prime RSA Encrypt & Sign)
+၁၇ ကို ၉ နဲ့ စားရင် အကြွင်း ၈။ ဒါက ၉ ရဲ့ ထက်ဝက်ထက် များတယ်။ အဲဒီနောက် ၉ ကို ၈ နဲ့ စားတော့ အကြွင်း ၁ ပဲ။ ယေဘုယျအားဖြင့် $0<r<b$ ဖြစ်တဲ့အခါ $r<b/2$ ဆို ပထမတစ်ကြိမ်နဲ့ လုံလောက်တယ်။ $r\ge b/2$ ဆိုရင် $b\bmod r\le b-r\le b/2$။ နှစ်ကြိမ်အတွင်း အနည်းဆုံး ထက်ဝက်လျော့တယ်။ $m$ မျိုး၊ အများဆုံး အရေအတွက် $M$ ဆို $O(m\log(M+2))$ ကြိမ်အတွင်း စားပြီးမယ်။ ဒီမှာ စားတဲ့ အကြိမ်ကို ရေထားတယ်။
 
 ```js
-function extGcdBig(a, b) {
-  if (b === 0n) return { g: a, x: 1n, y: 0n };
-  const r = extGcdBig(b, a % b);
-  return { g: r.g, x: r.y, y: r.x - (a / b) * r.y };
+function gcd(a, b) {
+  while (b !== 0) [a, b] = [b, a % b];
+  return a;
 }
 
-function modPowBig(base, exp, mod) {
-  let res = 1n;
-  let b = ((base % mod) + mod) % mod;
-  let e = exp;
-  while (e > 0n) {
-    if (e & 1n) res = (res * b) % mod;
-    b = (b * b) % mod;
-    e >>= 1n;
+function packFair(counts) {
+  if (!counts.every((x) => Number.isSafeInteger(x) && x >= 0)) {
+    throw new RangeError("Use whole, nonnegative counts");
   }
-  return res;
+  const packs = counts.reduce(gcd, 0);
+  const each = counts.map((x) => (packs === 0 ? 0 : x / packs));
+  return { packs, each };
 }
 
-function rsaKeygen(p, q, e = 65537n) {
-  const N = p * q;
-  const phi = (p - 1n) * (q - 1n);
-  const { g, x } = extGcdBig(e, phi);
-  if (g !== 1n) throw new Error("e and phi(N) must be coprime");
-  const d = ((x % phi) + phi) % phi;
-  return { N, e, d, phi };
+for (const [stock, expected] of [
+  [[48, 18], 6],
+  [[48, 18, 20], 2],
+  [[0, 18, 48], 6],
+  [[17, 9], 1],
+  [[0, 0], 0],
+  [[], 0],
+]) {
+  const { packs, each } = packFair(stock);
+  console.assert(packs === expected, "Wrong number of bundles");
+  console.assert(each.every((n, i) => Number.isInteger(n) && n * packs === stock[i]));
 }
-
-const keys = rsaKeygen(1000003n, 1000033n, 65537n);
-console.assert((keys.e * keys.d) % keys.phi === 1n, "Bézout inverse verified");
-
-const msg = 20261216n;
-const cipher = modPowBig(msg, keys.e, keys.N);
-const plain = modPowBig(cipher, keys.d, keys.N);
-console.assert(plain === msg && cipher !== msg, "RSA 12-digit encryption round-trip exact");
-
-// Digital Signature: sign with d, verify with e
-const sig = modPowBig(msg, keys.d, keys.N);
-console.assert(modPowBig(sig, keys.e, keys.N) === msg, "RSA signature verified");
 ```
 
 </details>
 
 ---
 
-## Problem 5 (`★★★★★` — Cooley-Tukey FFT $O(n \log n)$ Applied to Fast Big-Integer Multiplication)
+## Problem 5 · From book prices to decimal multiplication
 
-**Reference:** _DPV_ §2.6 · _CLRS 4e_ Ch. 30 · _Knuth TAOCP_ Vol. 2
+ပြန်ကြည့်ဖို့ [26](../algorithm-design-review.html#notes/26)
 
-FFT သည် Polynomial မြှောက်ရုံသာမက **ဂဏန်းကြီး (Big Integer) နှစ်ခုကို Base-10 (သို့မဟုတ် Base-$10^3$) Polynomial အဖြစ် ပြောင်းပြီး $O(n \log n)$ ဖြင့် မြှောက်ရာတွင်** (Schönhage-Strassen ၏ အခြေခံ!) တိုက်ရိုက် အသုံးပြုနိုင်သည်။
+_DPV_ §2.6 · _CLRS 4e_ Ch. 30 · _Knuth TAOCP_ Vol. 2
+
+သင်ခန်းစာ ၂၆ မှာ ဈေးနှစ်ခု ပေါင်းပြီး ၃ ကျပ်တန် အတွဲတွေကို ရေတွက်ခဲ့တယ်။ $[1,2,3,4]$ နဲ့ $[2,1,0,1]$ မြှောက်ကြည့်ရင် $x^3$ ရဲ့ coefficient က $1\cdot 1+2\cdot 0+3\cdot 1+4\cdot 2=12$။ ဒီ ၁၂ ကို ဈေးပေါင်း ၃ ရတဲ့ အတွဲအရေအတွက် အဖြစ် ဖတ်နိုင်တယ်။ တစ်ဖက်က ဒါတွေကို ဂဏန်းတွေရဲ့ နေရာတန်ဖိုးလို ဖတ်ချင်ရင် ဆယ်ပြည့်တိုင်း အရှေ့ကို တစ်ခု ပို့ပေးရမယ်။
 
 1. Complex Roots of Unity ၏ **Halving Lemma** ($(\omega_n^k)^2 = \omega_{n/2}^{k \bmod (n/2)}$) နှင့် **Negation Lemma** ($\omega_n^{k + n/2} = -\omega_n^k$) နှစ်ခုကြောင့် $T(n) = 2T(n/2) + O(n) = O(n \log n)$ ရကြောင်း အနှစ်ချုပ် သက်သေပြပါ။
-2. Iterative / Recursive Cooley-Tukey FFT ကို အသုံးပြုပြီး Arbitrary-length decimal string နှစ်ခုကို မြှောက်ပေးသော `bigIntMultiplyFFT(strA, strB)` (Carry propagation အပါအဝင်!) ကို ရေးသားပြီး JavaScript `BigInt` multiplication နှင့် ဂဏန်း ၅၀ လုံးကျော်အထိ တိတိကျကျ ကိုက်ညီကြောင်း Verify လုပ်ပါ!
+2. ဆယ်အခြေပြုစနစ်နဲ့ ရေးထားတဲ့ အနုတ်မဟုတ်သော ကိန်းပြည့် နှစ်ခုကို ဂဏန်းတစ်လုံးစီ ခွဲပြီး `bigIntMultiplyFFT(strA, strB)` ရေးပါ။ အောက်က နမူနာတွေမှာ `BigInt` နဲ့ တိုက်စစ်ပါ။ ဂဏန်း ပိုများလာရင် floating-point rounding ကြောင့် အမြဲတမ်း အတိအကျ ရမယ်လို့ ဘာလို့ ကတိမပေးနိုင်သလဲ။
 
 <details>
-<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+<summary>အရိပ်အမြွက် ၁</summary>
 
 `"1234"` ကို Polynomial $4 + 3x + 2x^2 + 1x^3$ (least-significant digit first `[4, 3, 2, 1]`) အဖြစ် ပြောင်းပါ။ FFT convolution ပြီးရင် Coefficient တိုင်းကို Round လုပ်ပြီး Base-10 carry (`carry = Math.floor(sum / 10)`, `digit = sum % 10`) ရှေ့သို့ ဆက်ပို့ပေးပါ!
 
 </details>
 
 <details>
-<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+<summary>အရိပ်အမြွက် ၂</summary>
 
-Zero-padding length `n` သည် အနည်းဆုံး `strA.length + strB.length` ဖြစ်သော 2 ပါဝါ ဖြစ်ရမည်။ Carry loop ပြီးလျှင် Leading zeros များကို ဖယ်ပြီး Reverse ပြန်လှန်ပါ (အဖြေ 0 ဖြစ်လျှင် `"0"` ချန်ထားပါ)။
+ပထမစာရင်း အရှည် $a$၊ ဒုတိယစာရင်း အရှည် $b$ ဆို coefficient $a+b-1$ ခုထိ ရနိုင်တယ်။ အဲဒီထက် မငယ်တဲ့ နှစ်ရဲ့ ထပ်ကိန်းအထိ သုည ဖြည့်ပါ။ နောက်ဆုံး carry ကျန်ရင် ဆက်ထည့်ပါ။
 
 </details>
 
 <details>
-<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် Reference Code</summary>
+<summary>ကိုယ်တိုင် စမ်းပြီးမှ အဖြေ ကြည့်ပါ</summary>
 
 ### FFT $O(n \log n)$ Proof Summary
 
@@ -403,11 +419,12 @@ function fft(a, invert = false) {
 }
 
 function bigIntMultiplyFFT(strA, strB) {
+  if (!/^\d+$/.test(strA) || !/^\d+$/.test(strB)) throw new RangeError("Use decimal digits");
   if (strA === "0" || strB === "0") return "0";
   const da = [...strA].reverse().map(Number);
   const db = [...strB].reverse().map(Number);
   let n = 1;
-  while (n < da.length + db.length) n <<= 1;
+  while (n < da.length + db.length - 1) n *= 2;
   const fa = Array.from({ length: n }, (_, i) => [da[i] || 0, 0]);
   const fb = Array.from({ length: n }, (_, i) => [db[i] || 0, 0]);
   const ya = fft(fa, false);
@@ -438,16 +455,28 @@ const B = "27182818284590452353602874713527";
 const prodFFT = bigIntMultiplyFFT(A, B);
 const prodExact = (BigInt(A) * BigInt(B)).toString();
 console.assert(prodFFT === prodExact, `FFT BigInt mismatch:\n${prodFFT}\n${prodExact}`);
+for (const [x, y] of [
+  ["9", "9"],
+  ["0099", "010"],
+  ["4321", "1012"],
+  ["0", "4"],
+]) {
+  console.assert(bigIntMultiplyFFT(x, y) === String(BigInt(x) * BigInt(y)));
+}
 ```
+
+This calculation rounds each real coefficient to the nearest integer. It works only while the absolute numerical error in every coefficient stays below $1/2$. The tests check these examples. They do not bound that error for longer inputs.
 
 </details>
 
 ---
 
-## Module 7 Mastery Self-Audit
+## Module 7 · ကိုယ့်ကိုယ်ကို စစ်မယ်
 
 - [ ] Max-Flow Min-Cut Weak & Strong Duality ကို Residual Reachability $A$ ဖြင့် အလွတ်သက်သေပြနိုင်ပြီ။
-- [ ] Bipartite Matching နှင့် Baseball Elimination တို့ကို Max-Flow Network အဖြစ် Model လုပ်နိုင်ပြီ။
+- [ ] လက်ရှိ အတွဲ ပြန်ဖျက်ခွင့်ပေးလိုက်ရင် လူတစ်ယောက် ပိုရလာတဲ့ နမူနာ ဆွဲပြနိုင်တယ်။
 - [ ] KMP ၏ Potential Function $\Phi = q$ သက်သေပြချက်နှင့် Overlapping Matcher ကို ရေးတတ်ပြီ။
-- [ ] Extended Euclid Bézout Identity နှင့် BigInt RSA Encrypt/Decrypt/Sign ကို ကိုယ်တိုင် တည်ဆောက်နိုင်ပြီ။
+- [ ] ပစ္စည်း အမျိုးအစား သုံးမျိုး အတူခွဲတဲ့အခါ ပထမနှစ်မျိုးရဲ့ GCD ကို ဘာကြောင့် ပြန်သုံးလို့ရသလဲ ပြနိုင်တယ်။
 - [ ] Cooley-Tukey FFT $O(n \log n)$ ကို Big-Integer Multiplication တွင် အသုံးချပြနိုင်ပြီ။
+
+[အပတ်စဉ် အစီအစဉ်](./README.md) · [စာအုပ်ပွဲ](./festival.md) · [မူရင်း ဖတ်စရာ](../algorithm-design-reference.md)

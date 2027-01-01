@@ -1,24 +1,11 @@
-# Algorithm Analysis & Design (Burmese) — Lesson 11:
-# Memory Hierarchy & External-Memory Algorithms — Disk I/O Model (log_B N), B-Trees & Database B+-Trees
-#
-# Primary Book Sources:
-#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), Ch. 18 (B-Trees — Theorem 18.1, B-TREE-SPLIT-CHILD, B-TREE-INSERT)
-#   - Donald E. Knuth, The Art of Computer Programming, Vol. 3, §6.2.4 (Multiway Trees — Bayer & McCreight 1972)
-#   - Steven S. Skiena, The Algorithm Design Manual, 3rd ed., Ch. 3 & War Stories (External Memory & Disk Locality)
-#
-# Validate with:
-#   bun scripts/studio-director.ts src/studio/scripts/algo-11-btrees-cache-external.yaml
-#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-11-btrees-cache-external.yaml
-#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-11-btrees-cache-external.yaml
 schemaVersion: 1
-
 lesson:
   slug: algo-11-btrees-cache-external
-  title: "Algorithm Design 11: Memory Hierarchy & B-Trees — Disk I/O Model နဲ့ Database Index ဒီဇိုင်း"
+  title: "Algorithm Design 11: B-trees & page reads — စာမျက်နှာ တစ်ရွက်ဖတ်တိုင်း လမ်းဘယ်နှလမ်း ခွဲနိုင်မလဲ"
   locale: my-MM
   workspace:
     lessonType: javascript
-    name: Algorithm Design 11 — B-Trees & Disk I/O
+    name: 11 · B-trees & page reads
     entryFilePath: algorithm.js
     files:
       package.json: |
@@ -45,8 +32,19 @@ lesson:
           </head>
           <body>
             <main class="canvas-shell">
+              <details id="try-it">
+                <summary data-testid="try-case"><span>11 &nbsp; / &nbsp; Try it</span><span>Back to lab</span></summary>
+                <h2 lang="my">အနည်းဆုံး degree ၂ ဆိုရင် key ၁၄ ခုနဲ့ လေးထပ်ရှိလို့ ရပြီလား။</h2>
+                <p>try.js</p>
+                <pre data-testid="try-input"></pre>
+                <button type="button" data-testid="try-check">Check prediction</button>
+                <div hidden>
+                  <p>Upper bound · root through leaf</p>
+                  <output data-testid="try-result" aria-live="polite"></output>
+                  <p lang="my">try.js မှာ 14 ကို 15 ပြောင်းပါ။ လေးထပ်ရှိနိုင်တာနဲ့ လေးထပ်ရှိရမယ်ဆိုတာ ခွဲကြည့်ပါ။</p>
+                </div>
+              </details>
               <header class="masthead">
-                <span class="kicker">CLRS Ch. 18 · Knuth TAOCP Vol. 3 §6.2.4 · Bayer–McCreight (1972)</span>
                 <h1 data-testid="lab-title">B-Tree Page Split &amp; Disk I/O Lab</h1>
               </header>
 
@@ -67,7 +65,7 @@ lesson:
 
               <section class="plate" data-testid="io-panel">
                 <div class="plate-bar">
-                  <span class="plate-title">2. Disk I/O Seeks for N = 1 Billion Records</span>
+                  <span class="plate-title">2. Cold page reads · 1 billion keys</span>
                   <button type="button" class="act primary" data-testid="run-io-btn">Compute I/O</button>
                 </div>
                 <svg class="io-svg" viewBox="0 0 380 96" data-testid="io-svg"></svg>
@@ -75,7 +73,7 @@ lesson:
                   <span>Binary (B=2): <strong class="coral" data-testid="io-bin">—</strong></span>
                   <span>B-Tree (t=512): <strong class="sage" data-testid="io-bt">—</strong></span>
                 </div>
-                <p class="caption" data-testid="io-note">Compare Binary Tree vs 4KB-Page B-Tree disk seeks on 10⁹ rows.</p>
+                <p class="caption" data-testid="io-note">Assume one node per page. Count a full path without caching.</p>
               </section>
             </main>
             <script type="module" src="/main.js"></script>
@@ -174,6 +172,44 @@ lesson:
         .coral { color: #e87a6a; }
         .sage { color: #5fd3a7; }
         .caption { margin: 0; font-size: 11px; color: #9ea8b9; }
+
+        #try-it summary {
+          color: #88e8d1;
+          cursor: pointer;
+          width: fit-content;
+          font: 700 14px/2 system-ui, sans-serif;
+        }
+        #try-it[open] { padding: 6px 4px; text-align: left; color: #e6eff7; }
+        #try-it[open] ~ *, #try-it[open] summary span:first-child,
+        #try-it:not([open]) summary span:last-child { display: none; }
+        #try-it h2, #try-it p {
+          font: 500 16px/1.85 "Noto Sans Myanmar", system-ui, sans-serif;
+          margin: 20px 0 6px;
+          text-transform: none;
+          letter-spacing: normal;
+        }
+        #try-it h2 { font-size: 19px; font-weight: 700; }
+        #try-it pre, #try-it output {
+          display: block;
+          margin: 2px 0 20px;
+          padding: 14px 12px;
+          border-radius: 10px;
+          background: #172b40;
+          color: #ffcf86;
+          font: 600 18px/1.5 Menlo, monospace;
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+        }
+        #try-it output { color: #88e8d1; font-size: 22px; }
+        #try-it button {
+          cursor: pointer;
+          background: #88e8d1;
+          color: #102732;
+          border: none;
+          font: 700 16px/1.3 system-ui, sans-serif;
+          border-radius: 8px;
+          padding: 12px 16px;
+        }
       algorithm.js: |
         // CLRS 4th ed., Ch. 18.1–18.2 — B-Tree Split & Theorem 18.1 Disk Page Height
 
@@ -235,9 +271,15 @@ lesson:
 
         // CLRS Theorem 18.1 — Maximum Disk Page Reads: 1 + floor(log_t((N + 1) / 2))
         export function bTreeMaxPages(n, t) {
-          return null;
+          // Minimum keys at edge height h: 2 * t^h - 1.
+          if (n < 1) return 0;
+          if (!Number.isInteger(t) || t < 2) throw new RangeError("degree");
+          let pages = null;
+          let scale = 2;
+          return pages;
         }
       main.js: |
+        import { keys as trialInput, check as evaluateTrial } from "./try.js";
         import {
           DB_RECORDS,
           INSERT_QUEUE,
@@ -266,7 +308,7 @@ lesson:
           keys.forEach((k, i) => {
             const sx = x0 + 5 + i * slotW;
             if (i > 0) s += `<line x1="${sx}" y1="${cy - 16}" x2="${sx}" y2="${cy + 16}" stroke="rgba(242,237,228,0.2)"/>`;
-            s += `<text x="${sx + slotW / 2}" y="${cy + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#f6f1e7" font-family="ui-monospace,monospace">${k}</text>`;
+            s += `<text data-testid="key-${k}" x="${sx + slotW / 2}" y="${cy + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#f6f1e7" font-family="ui-monospace,monospace">${k}</text>`;
           });
           return s;
         }
@@ -278,7 +320,7 @@ lesson:
 
           let svg = "";
           if (r.leaf) {
-            svg += `<text x="190" y="34" text-anchor="middle" font-size="10.5" fill="#e4b363">4KB Leaf Page (Full: 3 / 3 keys)</text>`;
+            svg += `<text x="190" y="34" text-anchor="middle" font-size="10.5" fill="#e4b363">Leaf page (Full: 3 / 3 keys)</text>`;
             svg += drawPage(190, 86, r.keys, "#e4b363");
           } else {
             const count = r.children.length;
@@ -309,13 +351,13 @@ lesson:
             <text x="12" y="24" font-size="10.5" fill="#dfd8cc" font-weight="600">Binary (B=2)</text>
             <rect x="112" y="12" width="246" height="18" rx="5" fill="rgba(242,237,228,0.06)"/>
             <rect x="112" y="12" width="${wBin}" height="18" rx="5" fill="#e87a6a"/>
-            <text x="118" y="25" font-size="10" font-weight="700" fill="#0b0f17">${binPages} Disk Seeks (~3.0 ms SSD)</text>
+            <text x="118" y="25" font-size="10" font-weight="700" fill="#0b0f17">${binPages} pages (one node per page)</text>
 
             <text x="12" y="64" font-size="10.5" fill="#dfd8cc" font-weight="600">B-Tree (t=${PAGE_DEGREE_T})</text>
             <rect x="112" y="52" width="246" height="18" rx="5" fill="rgba(242,237,228,0.06)"/>
             ${btPages ? `<rect x="112" y="52" width="${wBt}" height="18" rx="5" fill="#5fd3a7"/>` : ""}
-            <text x="${112 + wBt + 6}" y="65" font-size="10" font-weight="700" fill="${btPages ? "#5fd3a7" : "#e4b363"}">${btPages ? `${btPages} Pages (~0.4 ms)` : "PENDING"}</text>
-            <text x="12" y="86" font-size="9.5" fill="#8b95a7">CLRS Thm. 18.1: h ≤ log_t((N+1)/2) — wide pages crush tree height!</text>
+            <text x="${112 + wBt + 6}" y="65" font-size="10" font-weight="700" fill="${btPages ? "#5fd3a7" : "#e4b363"}">${btPages ? `${btPages} pages` : "PENDING"}</text>
+            <text x="12" y="86" font-size="9.5" fill="#8b95a7">Cold lookup to a leaf · h counts edges, reads ≤ h + 1</text>
           `;
         }
 
@@ -331,634 +373,261 @@ lesson:
           renderBTree();
         });
         document.querySelector('[data-testid="run-io-btn"]').addEventListener("click", () => {
-          const binPages = Math.ceil(Math.log2(DB_RECORDS));
+          const binPages = Math.ceil(Math.log2(DB_RECORDS + 1));
           const btPages = bTreeMaxPages(DB_RECORDS, PAGE_DEGREE_T);
           binEl.textContent = `${binPages} pages`;
           btEl.textContent = btPages === null ? "PENDING" : `${btPages} pages`;
           renderIO(binPages, btPages);
           if (btPages === null) {
-            ioNoteEl.textContent = `Binary search needs ${binPages} random disk seeks. Implement CLRS Thm. 18.1!`;
+            ioNoteEl.textContent = `Compute the B-tree bound in algorithm.js.`;
           } else {
-            ioNoteEl.textContent = `B-Tree (t=${PAGE_DEGREE_T}) cuts 10⁹ lookup from ${binPages} seeks down to ${btPages} pages!`;
+            ioNoteEl.textContent = `B-tree bound: ${btPages} pages. The binary tree assumes one node per page and minimum height.`;
           }
         });
 
         renderBTree();
         ioSvg.innerHTML = `<text x="190" y="52" text-anchor="middle" font-size="11" fill="#8b95a7">Click "Compute I/O" to compare Binary vs B-Tree disk seeks</text>`;
+
+        // Remember the open exercise when Vite reloads an edit to try.js.
+        const trial = document.querySelector("#try-it");
+        const outcome = trial.querySelector("output");
+        trial.querySelector("pre").textContent = "keys = " + JSON.stringify(trialInput);
+        function revealTrial() {
+          outcome.textContent = String(evaluateTrial());
+          outcome.parentElement.hidden = false;
+          location.hash = "checked";
+        }
+        trial.querySelector("button").addEventListener("click", revealTrial);
+        trial.addEventListener("toggle", () => {
+          if (!trial.open) {
+            outcome.parentElement.hidden = true;
+            location.hash = "";
+          }
+        });
+        if (location.hash === "#checked") {
+          trial.open = true;
+          revealTrial();
+        }
       study-notes.md: |
-        # Lesson 11: Memory Hierarchy & B-Trees — Disk I/O Model နဲ့ Database Index ဒီဇိုင်း
+        # 11 · B-trees & page reads
 
-        ## ကိုးကားစာအုပ်များ (Canonical Books)
-        1. **CLRS (4th ed.)** — *Introduction to Algorithms*, Ch. 18 (B-Trees — Theorem 18.1, Split & Insert)
-        2. **Donald E. Knuth** — *The Art of Computer Programming*, Vol. 3, §6.2.4 (Multiway Trees — Bayer & McCreight 1972)
-        3. **Steven S. Skiena** — *The Algorithm Design Manual*, 3rd ed., Ch. 3 & War Stories
+        စာမျက်နှာ တစ်ရွက်ဖတ်တိုင်း လမ်းဘယ်နှလမ်း ခွဲနိုင်မလဲ။
 
-        ## ၁။ RAM Illusion vs Real Memory Hierarchy
-        - L1 Cache: `~1 ns` · L2: `~4 ns` · L3: `~15 ns` · RAM: `~100 ns` · NVMe SSD: `~100,000 ns` (`100,000×` slower than L1!)
-        - Disk သည် byte ၁ ခုချင်း မဖတ်ဘဲ **4 KB – 16 KB Page (Block)** တစ်ပြားလုံး တစ်ခါတည်း ဖတ်သည်။
+        **အမြင့်ဆုံးကို ကန့်ဖို့ အလွတ်ဆုံး ဖြစ်နိုင်တဲ့ page တွေကို တွက်ပါ။**
 
-        ## ၂။ CLRS Theorem 18.1 — Byte-Budget Fanout & Base-t Logarithm Power
-        - 16 KB InnoDB/PostgreSQL Page (`16,256` usable bytes) ÷ `16` bytes (`8B key + 8B ptr`) ≈ `1,016` fanout (`t = 512`)!
-        - Minimum degree `t` ရှိ B-Tree တွင် Node တိုင်း Key `t−1` မှ `2t−1` ခုအထိ သိမ်းသည် (`2t−1` သည် မကိန်းဖြစ်၍ Median ၁ လုံး တင်လိုက်လျှင် ဘယ်ညာ `t−1` စီ အတိအကျ ကျန်!)။
-        - အမြင့် `h ≤ log_t((n + 1) / 2)` (`N = 10⁹, t = 512` တွင် Binary `30` seeks vs B-Tree **`4` pages**; Top 2 levels RAM Buffer Pool ထဲ cache ထားလျှင် SSD ၂ ချက်တည်း!)။
+        ## ကိုယ်တိုင် စမ်းကြည့်ပါ
 
-        ## ၃။ B+-Tree vs LSM-Tree & External Merge Sort
-        - B+-Tree (PostgreSQL, MySQL InnoDB, SQLite): Internal nodes တွင် Routing Keys သာ ထား၍ Fanout ပိုကျယ်ပြီး၊ Leaf pages များကို Doubly-Linked List ချိတ်ထားသဖြင့် Range Scan (`BETWEEN`) အလွန်မြန်။
-        - External Merge Sort: `O((N/B) log_{M/B}(N/B))` I/Os (Min-Heap `k`-way merge ဖြင့် 100GB ကို 1GB RAM ပေါ် 2 passes တည်း စီနိုင်!)။ LSM-Tree (RocksDB/Cassandra) သည် sequential append + merge compaction ဖြင့် write amplification ကို ချုံ့သည်။
+        အနည်းဆုံး degree ၂ ဆိုရင် key ၁၄ ခုနဲ့ လေးထပ်ရှိလို့ ရပြီလား။
 
-        ## ၄။ ကိုယ်တိုင် စမ်းသပ်ရန် (Pause & Try)
-        - `algorithm.js` ထဲက `PAGE_DEGREE_T = 512` ကို `1024` (16KB PostgreSQL/InnoDB page) ပြောင်းပြီး Compute I/O နှိပ်ကြည့်ပါ — ၁ ဘီလီယံ record ကို Page ဘယ်နှစ်ပြားတည်းနဲ့ ရှာနိုင်သလဲ စစ်ဆေးပါ!
+        1. အဖြေ မဖွင့်ခင် ကိုယ်ထင်တာနဲ့ ဘာကြောင့်လဲ ဆိုတာကို ရေးထားပါ။
+        2. Preview ထဲက **Try it** ကို ဖွင့်ပြီး **Check prediction** နဲ့ တိုက်ကြည့်ပါ။
+        3. try.js မှာ 14 ကို 15 ပြောင်းပါ။ လေးထပ်ရှိနိုင်တာနဲ့ လေးထပ်ရှိရမယ်ဆိုတာ ခွဲကြည့်ပါ။
+        4. အဖြေ နှစ်ခု ကွာခြားတာကို ရှင်းပြတဲ့ စာကြောင်းကို algorithm.js ထဲမှာ ရှာပါ။
 
+        ## နမူနာကို ပြန်တွက်ကြည့်မယ်
+
+        Full Page မှာ 10၊ 20 ★၊ 30 ရှိတယ်။ Split လုပ်ရင် 20 ကို root တင်၊ 10 နဲ့ 30 ကို အောက်မှာခွဲထားတယ်။ နောက်တစ်ခါ ကလေးကွဲရုံနဲ့ အမြင့် မတိုးရဘူး။
+
+        ### Minimum keys at edge height h
+
+        - Root → ≥ 1 key, ≥ 2 children
+        - Below → ≥ t − 1 keys per page
+        - Total → n ≥ 2 × tʰ − 1
+        - Levels → 1 + floor(logₜ((n+1)/2))
+
+        ## ပုံထဲက စည်းကမ်း
+
+        COLD PAGE READS အတွက် root ကနေ အောက်ဆုံးအထိ လင့်ခ်အရေအတွက် h ≤ log_t((n+1)/2)။ t = 2 နဲ့ ၇ လုံးအတွက် 3 levels၊ t = 512 နဲ့ သန်းတစ်ထောင်အတွက် ≤ 4 pages။ တစ်ကြောင်းစာ နမူနာမှာ 1 node per page၊ Binary tree · 30 pages ဆိုတာ အနိမ့်ဆုံး အမြင့်ကို ယူထားတာပါ။ cache နဲ့ အချိန်ကို တိုင်းမထားဘူး။
+
+        ## နောက်တစ်ဆင့်
+
+        disk စာမျက်နှာ အရွယ်တစ်ခုတည်းနဲ့ t ကို ဆုံးဖြတ်မရပါ။ key နဲ့ pointer စီ ဘယ်လောက် နေရာယူလဲ၊ page ခေါင်းစီးက ဘယ်လောက် ကျန်သလဲ ထည့်တွက်ကြည့်ပါ။
+
+        ## ဖတ်စရာ
+
+        - [Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, §§18.1–18.2 · B-tree height, disk access and splitting a child](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/)
+        - [Donald E. Knuth — The Art of Computer Programming, vol. 3, §6.2.4 · Multiway trees](https://www-cs-faculty.stanford.edu/~knuth/taocp.html)
+      try.js: |
+        import { bTreeMaxPages } from "./algorithm.js";
+
+        export const keys = 14;
+
+        export function check() {
+          return bTreeMaxPages(keys, 2) + " pages";
+        }
   slides:
-    - id: s1-memory-strata
+    - id: pages
       contentType: html
-      name: "RAM Illusion vs Real Memory Latency Strata — 4KB Page Transfer Model"
+      name: A billion keys. How many pages?
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg11a" cx="20%" cy="15%" r="80%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="100%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="grid11a" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 25px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
-            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
-            .math{font:700 22px ui-monospace,monospace;fill:#e4b363}
-            .tag{font:700 17px system-ui,sans-serif;letter-spacing:2px;fill:#e4b363}
-            .cite{font:600 16px system-ui,sans-serif;fill:#8c96a8}
-          </style>
-          <rect width="1600" height="900" fill="url(#bg11a)"/>
-          <rect width="1600" height="900" fill="url(#grid11a)"/>
-
-          <text x="90" y="76" class="tag">MODULE 3 · LESSON 11 · CLRS CH. 18.1 (DISK ACCESS MODEL) · SKIENA</text>
-          <text x="90" y="136" class="title">RAM Model ရဲ့ အိပ်မက် vs တကယ့် Hardware — Memory Latency အလွှာ ၅ လွှာ</text>
-          <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <!-- Left: Architectural Pyramid Strata (Trapezoid layers, NOT generic boxes!) -->
-          <text x="90" y="214" class="h2" fill="#6eb5ff">၁။ Hardware Latency Strata (Logarithmic Gap!)</text>
-          <g transform="translate(105, 245)">
-            <polygon points="280,0 380,0 415,72 245,72" fill="rgba(95,211,167,0.28)" stroke="#5fd3a7" stroke-width="2"/>
-            <text x="330" y="45" text-anchor="middle" font-size="20" font-weight="800" fill="#5fd3a7">L1 · 1 ns</text>
-            <text x="455" y="45" class="body" fill="#5fd3a7">≈ 1 second (စားပွဲပေါ်က စာရွက်)</text>
-
-            <polygon points="240,84 420,84 460,156 200,156" fill="rgba(110,181,255,0.22)" stroke="#6eb5ff" stroke-width="2"/>
-            <text x="330" y="129" text-anchor="middle" font-size="20" font-weight="800" fill="#6eb5ff">L2/L3 · 10 ns</text>
-            <text x="495" y="129" class="body" fill="#6eb5ff">≈ 10 seconds</text>
-
-            <polygon points="195,168 465,168 510,248 150,248" fill="rgba(228,179,99,0.22)" stroke="#e4b363" stroke-width="2"/>
-            <text x="330" y="216" text-anchor="middle" font-size="21" font-weight="800" fill="#e4b363">Main RAM · 100 ns</text>
-            <text x="545" y="216" class="body" fill="#e4b363">≈ 2 minutes (တစ်ခန်းကျော် ယူ)</text>
-
-            <polygon points="145,260 515,260 565,350 95,350" fill="rgba(184,156,247,0.22)" stroke="#b89cf7" stroke-width="2"/>
-            <text x="330" y="314" text-anchor="middle" font-size="21" font-weight="800" fill="#b89cf7">NVMe SSD · 100,000 ns</text>
-            <text x="595" y="314" class="body" fill="#b89cf7">≈ 1.2 DAYS! (100,000×)</text>
-
-            <polygon points="90,362 570,362 630,455 30,455" fill="rgba(232,122,106,0.24)" stroke="#e87a6a" stroke-width="2"/>
-            <text x="330" y="418" text-anchor="middle" font-size="22" font-weight="800" fill="#e87a6a">HDD Disk · 10,000,000 ns</text>
-            <text x="330" y="492" text-anchor="middle" class="body" fill="#e87a6a">≈ 4 MONTHS! (10,000,000× slower than L1!)</text>
-          </g>
-
-          <!-- Right: External-Memory I/O Model -->
-          <line x1="940" y1="196" x2="940" y2="765" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-          <text x="980" y="214" class="h2" fill="#e4b363">၂။ External-Memory I/O Model (CLRS Ch. 18.1)</text>
-          <text x="980" y="274" class="body">SSD / Disk ဟာ byte ၁ ခုတည်း မဖတ်ဘဲ</text>
-          <text x="980" y="312" class="body" fill="#5fd3a7">4 KB – 16 KB Page (Block B) တစ်ပြားလုံး</text>
-          <text x="980" y="350" class="body">တစ်ခါတည်း RAM ထဲ ဆွဲတင်ပေးတယ်!</text>
-
-          <line x1="980" y1="390" x2="1490" y2="390" stroke="rgba(242,237,228,0.14)"/>
-          <text x="980" y="440" class="h2" fill="#e87a6a">Binary Tree ဘာလို့ SSD မှာ ရှုံးသလဲ?</text>
-          <text x="980" y="488" class="body">• Page တစ်ပြား 4,096 bytes ဆွဲတင်ပြီးမှ</text>
-          <text x="1000" y="526" class="body">Key ၁ လုံး (16 bytes) ပဲ သုံးပြီး 99.6% လွှင့်ပစ်!</text>
-          <text x="980" y="578" class="math" fill="#e87a6a">1 Billion Rows → log₂(10⁹) = 30 Disk Seeks</text>
-
-          <line x1="980" y1="615" x2="1490" y2="615" stroke="rgba(242,237,228,0.14)"/>
-          <text x="980" y="665" class="h2" fill="#5fd3a7">B-Tree အကြံဉာဏ် (Bayer &amp; McCreight 1972):</text>
-          <text x="980" y="712" class="body">Node ၁ ခု = Disk Page ၁ ပြား (Keys 512 ခု!)</text>
-          <text x="980" y="754" class="math" fill="#5fd3a7">log₅₁₂(10⁹) ≈ 3.3 → 4 Pages ONLY!</text>
-
-          <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
-          <text x="90" y="842" class="cite">Books: CLRS 4th ed., Ch. 18.1 (Definition of B-Trees) · Knuth TAOCP Vol. 3 §6.2.4 · Skiena, Algorithm Design Manual</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>A billion keys. How many pages?</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">B-TREES &amp; PAGE READS</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    11    +    01</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="75" font-weight="700" text-anchor="start">A billion keys. How many pages?</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">One key</text>
+          <rect x="923.5" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="996" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">50</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Several keys</text>
+          <rect x="766.5" y="493.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="839" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">10</text>
+          <rect x="923.5" y="493.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="996" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">20</text>
+          <rect x="1080.5" y="493.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1153" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">30</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Routes</text>
+          <text x="996" y="731.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">&lt;10   10…20   20…30   &gt;30</text>
         </svg>
-
-    - id: s1b-page-fanout-math
+    - id: split
       contentType: html
-      name: "16 KB Page Byte-Budget တွက်ချက်မှု & CLRS B-Tree စည်းမျဉ်း ၆ ချက်"
+      name: Make room for key 40
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="a11-bg1" cx="18%" cy="6%" r="85%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="68%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="a11-grid1" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.038)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 35px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 20.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .body{font:500 17.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 18px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
-            .tbl{font:700 17px ui-monospace,"SF Mono",Menlo,monospace}
-            .tag{font:700 15.5px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.2px}
-            .cite{font:600 15.5px system-ui,sans-serif;fill:#94a3b8}
-          </style>
-          <rect width="1600" height="900" fill="url(#a11-bg1)"/>
-          <rect width="1600" height="900" fill="url(#a11-grid1)"/>
-          <text x="60" y="72" class="tag" fill="#e4b363">PAGE BYTE-BUDGET &amp; INVARIANTS · CLRS CH. 18.1 · MODULE 00b CHANGE OF BASE</text>
-          <text x="60" y="130" class="title">16 KB Database Page Byte-Budget တွက်ချက်မှု + B-Tree စည်းမျဉ်း ၆ ချက်</text>
-
-          <!-- Left Plate: 16KB Page Byte-Budget & Log Base Table -->
-          <rect x="60" y="176" width="725" height="606" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.36)" stroke-width="1.8"/>
-          <text x="92" y="224" class="tag" fill="#5fd3a7">1. REAL 16 KB PAGE BYTE BUDGET (POSTGRESQL / INNODB)</text>
-
-          <rect x="92" y="250" width="661" height="196" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
-          <text x="116" y="290" class="math" fill="#f6f1e7">Page = 16,384 B − 128 B header = 16,256 B usable</text>
-          <text x="116" y="330" class="math" fill="#6eb5ff">Entry = 8 B BIGINT key + 8 B page ptr = 16 B</text>
-          <text x="116" y="370" class="math" fill="#5fd3a7">Fanout = ⌊16,256 / 16⌋ = 1,016 (t ≈ 512!)</text>
-          <text x="116" y="416" class="body">Root + Level 1 (~512 pages = 8 MB) ကို RAM Buffer Pool ထဲ cache!</text>
-
-          <rect x="92" y="468" width="661" height="288" rx="14" fill="rgba(228,179,99,0.08)" stroke="rgba(228,179,99,0.34)"/>
-          <text x="116" y="506" class="tbl" fill="#94a3b8">Dataset Rows N</text>
-          <text x="332" y="506" class="tbl" fill="#94a3b8">Binary log₂N</text>
-          <text x="478" y="506" class="tbl" fill="#94a3b8">B-Tree (t=512)</text>
-          <text x="640" y="506" class="tbl" fill="#94a3b8">SSD I/Os*</text>
-          <line x1="114" y1="522" x2="732" y2="522" stroke="rgba(242,237,228,0.15)"/>
-          <text x="116" y="558" class="tbl" fill="#cbd5e1">1,000,000 (10⁶)</text>
-          <text x="332" y="558" class="tbl" fill="#cbd5e1">20 seeks</text>
-          <text x="478" y="558" class="tbl" fill="#cbd5e1">3 pages</text>
-          <text x="640" y="558" class="tbl" fill="#cbd5e1">1 read!</text>
-          <text x="116" y="598" class="tbl" fill="#5fd3a7">1,000,000,000 (10⁹)</text>
-          <text x="332" y="598" class="tbl" fill="#5fd3a7">30 seeks</text>
-          <text x="478" y="598" class="tbl" fill="#5fd3a7">4 pages</text>
-          <text x="640" y="598" class="tbl" fill="#5fd3a7">2 reads!</text>
-          <text x="116" y="638" class="tbl" fill="#e4b363">1,000,000,000,000</text>
-          <text x="332" y="638" class="tbl" fill="#e4b363">40 seeks</text>
-          <text x="478" y="638" class="tbl" fill="#e4b363">5 pages</text>
-          <text x="640" y="638" class="tbl" fill="#e4b363">3 reads!</text>
-          <text x="116" y="688" class="body" fill="#cbd5e1">Change of Base (00b): log₅₁₂(N) = log₂(N) / log₂(512) = log₂(N) / 9!</text>
-          <text x="116" y="726" class="body" fill="#94a3b8">*Assuming top 2 levels (~8 MB) reside hot in RAM Buffer Pool.</text>
-
-          <!-- Right Plate: Why 2t-1 (Odd) & The 6 Properties -->
-          <rect x="815" y="176" width="725" height="606" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.36)" stroke-width="1.8"/>
-          <text x="847" y="224" class="tag" fill="#6eb5ff">2. CLRS CH. 18.1 — B-TREE PROPERTIES &amp; WHY 2t − 1 IS ODD</text>
-
-          <rect x="847" y="250" width="661" height="278" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
-          <text x="871" y="292" class="body">① Non-root node တိုင်းမှာ keys: <tspan fill="#e4b363" font-weight="700">t − 1 ≤ k ≤ 2t − 1</tspan> (≥50% full!)</text>
-          <text x="871" y="334" class="body">② Root မှာ အနည်းဆုံး key 1 ခု (empty မဟုတ်လျှင်)</text>
-          <text x="871" y="376" class="body">③ Key k ခု ရှိ internal node တိုင်းမှာ sorted child <tspan fill="#6eb5ff" font-weight="700">k + 1</tspan> ခု ရှိ</text>
-          <text x="871" y="418" class="body">④ Node အတွင်း Keys အားလုံး ငယ်စဉ်ကြီးလိုက် စီထား (Binary Search!)</text>
-          <text x="871" y="460" class="body">⑤ <tspan fill="#5fd3a7" font-weight="700">Leaf အားလုံး အမြင့် h အတိအကျ တူညီရမယ်</tspan></text>
-          <text x="871" y="502" class="body">⑥ Split ဖြစ်မှ Root အပေါ်သို့ +1 အမြင့် တိုး (Bottom-Up Balance!)</text>
-
-          <rect x="847" y="550" width="661" height="206" rx="14" fill="rgba(184,156,247,0.09)" stroke="rgba(184,156,247,0.36)"/>
-          <text x="871" y="592" class="h2" fill="#b89cf7">ဘာလို့ Max Keys ကို 2t မထားဘဲ မကိန်း 2t − 1 ထားတာလဲ?</text>
-          <text x="871" y="636" class="tbl" fill="#e4b363">Full Node (2t − 1) = (t − 1) Left + 1 Median + (t − 1) Right</text>
-          <text x="871" y="682" class="body">Median ၁ လုံးကို Parent ဆီ တွန်းတင်လိုက်ချိန်မှာ ဘယ်နဲ့ညာ Page</text>
-          <text x="871" y="720" class="body" fill="#5fd3a7">နှစ်ပြားလုံး အနည်းဆုံး t − 1 စည်းမျဉ်းနဲ့ တစ်လုံးမလွဲ ကိုက်ညီ!</text>
-
-          <rect x="60" y="808" width="1480" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
-          <text x="86" y="842" class="cite">Books: CLRS 4e Ch. 18.1 (Definition of B-Trees &amp; Disk Access Model) · Knuth TAOCP Vol. 3 §6.2.4</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Make room for key 40</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">B-TREES &amp; PAGE READS</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    11    +    02</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Make room for key 40</text>
+          <path d="M587.5 329 L341.25 715" stroke="#668097" stroke-width="5"/>
+          <path d="M587.5 329 L833.75 715" stroke="#668097" stroke-width="5"/>
+          <rect x="531.5" y="276.5" width="112" height="105" rx="15" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="587.5" y="344.64" fill="#0b1523" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">20</text>
+          <text x="1290" y="343.52" fill="#ffcb72" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">Root</text>
+          <rect x="285.25" y="662.5" width="112" height="105" rx="15" fill="#152738" stroke="#adbcfa" stroke-width="2"/>
+          <text x="341.25" y="730.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">10</text>
+          <rect x="719.75" y="662.5" width="228" height="105" rx="15" fill="#152738" stroke="#adbcfa" stroke-width="2"/>
+          <text x="833.75" y="730.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">30, 40</text>
+          <text x="1290" y="729.52" fill="#adbcfa" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">Leaves</text>
         </svg>
-
-    - id: s2-btree-anatomy-split
+    - id: size
       contentType: html
-      name: "B-Tree Page Anatomy၊ Proactive Split နှင့် CLRS Theorem 18.1 (h ≤ log_t((n+1)/2))"
+      name: How few keys fill h levels?
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg11b" cx="75%" cy="15%" r="80%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="100%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="grid11b" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 35px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
-            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
-            .math{font:700 22px ui-monospace,monospace;fill:#e4b363}
-            .tag{font:700 17px system-ui,sans-serif;letter-spacing:2px;fill:#5fd3a7}
-            .cite{font:600 16px system-ui,sans-serif;fill:#8c96a8}
-          </style>
-          <rect width="1600" height="900" fill="url(#bg11b)"/>
-          <rect width="1600" height="900" fill="url(#grid11b)"/>
-
-          <text x="80" y="74" class="tag">CLRS CHAPTER 18.1–18.2 (THEOREM 18.1 &amp; B-TREE-SPLIT-CHILD)</text>
-          <text x="80" y="132" class="title">B-Tree ဘယ်လို ကြီးထွားသလဲ — Proactive Median Split နဲ့ အမြင့် h ≤ log_t((n+1)/2)</text>
-          <line x1="80" y1="160" x2="1520" y2="160" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <!-- Left: Visual Split Diagram -->
-          <text x="80" y="212" class="h2" fill="#e4b363">၁။ Full Page Split (Median Key ကို အပေါ်သို့ တွန်းတင်!)</text>
-
-          <!-- Full Page before split -->
-          <g transform="translate(150, 272)">
-            <text x="235" y="0" text-anchor="middle" class="body" fill="#e87a6a">Full Page (2t − 1 = 3 keys)</text>
-            <rect x="65" y="16" width="340" height="58" rx="10" fill="#182133" stroke="#e87a6a" stroke-width="2.5"/>
-            <line x1="178" y1="16" x2="178" y2="74" stroke="rgba(242,237,228,0.2)"/>
-            <line x1="292" y1="16" x2="292" y2="74" stroke="rgba(242,237,228,0.2)"/>
-            <text x="122" y="54" text-anchor="middle" class="math" fill="#f2ede4">10</text>
-            <rect x="180" y="18" width="110" height="54" fill="rgba(228,179,99,0.25)"/>
-            <text x="235" y="54" text-anchor="middle" class="math" fill="#e4b363">20 ★</text>
-            <text x="348" y="54" text-anchor="middle" class="math" fill="#f2ede4">30</text>
-          </g>
-
-          <!-- Downward Split Arrow -->
-          <path d="M 385 364 L 385 416" stroke="#5fd3a7" stroke-width="3.5"/>
-          <polygon points="374,412 396,412 385,430" fill="#5fd3a7"/>
-          <text x="410" y="400" class="body" fill="#5fd3a7">Split Child (Promote 20!)</text>
-
-          <!-- After split: Parent [20] with children [10] and [30 | 40] -->
-          <g transform="translate(120, 444)">
-            <rect x="200" y="0" width="130" height="54" rx="10" fill="#182133" stroke="#e4b363" stroke-width="2.5"/>
-            <text x="265" y="36" text-anchor="middle" class="math" fill="#e4b363">20</text>
-
-            <path d="M 225 54 C 225 96, 130 96, 130 132" fill="none" stroke="#6eb5ff" stroke-width="2.5"/>
-            <path d="M 305 54 C 305 96, 415 96, 415 132" fill="none" stroke="#6eb5ff" stroke-width="2.5"/>
-
-            <rect x="65" y="132" width="130" height="54" rx="10" fill="#182133" stroke="#5fd3a7" stroke-width="2.5"/>
-            <text x="130" y="168" text-anchor="middle" class="math" fill="#f2ede4">10</text>
-
-            <rect x="305" y="132" width="220" height="54" rx="10" fill="#182133" stroke="#5fd3a7" stroke-width="2.5"/>
-            <line x1="415" y1="132" x2="415" y2="186" stroke="rgba(242,237,228,0.2)"/>
-            <text x="360" y="168" text-anchor="middle" class="math" fill="#f2ede4">30</text>
-            <text x="470" y="168" text-anchor="middle" class="math" fill="#5fd3a7">40</text>
-          </g>
-          <text x="90" y="692" class="body">• B-Tree ဟာ Root မှာပဲ အမြင့် တိုးလို့ Leaf တိုင်း အမြင့် အမြဲ တူ!</text>
-          <text x="90" y="734" class="body" fill="#6eb5ff">• Single-Pass Proactive Split: ဆင်းရင်း ပြည့်နေတဲ့ node တွေ့တာနဲ့ ကြိုခွဲ</text>
-
-          <!-- Right: CLRS Theorem 18.1 Proof -->
-          <line x1="800" y1="196" x2="800" y2="765" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-          <text x="840" y="216" class="h2" fill="#6eb5ff">၂။ CLRS Theorem 18.1 Height Proof (Geometric Series!)</text>
-          <text x="840" y="274" class="body">Minimum degree t ≥ 2 ရှိ B-Tree မှာ အနည်းဆုံး Key အရေအတွက်:</text>
-          <text x="840" y="324" class="body">• Depth 0 (Root): ≥ 1 key, ≥ 2 children</text>
-          <text x="840" y="366" class="body">• Depth 1: ≥ 2 nodes, each ≥ (t − 1) keys</text>
-          <text x="840" y="408" class="body">• Depth k: ≥ 2·t^(k−1) nodes, each ≥ (t − 1) keys</text>
-
-          <line x1="840" y1="445" x2="1490" y2="445" stroke="rgba(242,237,228,0.14)"/>
-          <text x="840" y="495" class="math" fill="#f2ede4">n  ≥  1 + (t − 1) · Σ_(k=1..h) 2 · t^(k−1)</text>
-          <text x="840" y="546" class="math" fill="#6eb5ff">   =  1 + 2(t − 1) · (tʰ − 1) / (t − 1)</text>
-          <text x="840" y="597" class="math" fill="#5fd3a7">   =  2 · tʰ − 1</text>
-          <text x="840" y="655" class="math" fill="#e4b363">⇒  h  ≤  log_t( (n + 1) / 2 )   Q.E.D.!</text>
-          <text x="840" y="715" class="body" fill="#c6cedb">t = 512 မှာ 2 · 512³ − 1 = 268 Million Keys ကို Depth 3 တည်းနဲ့ ဆံ့!</text>
-
-          <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
-          <text x="90" y="842" class="cite">Books: CLRS 4th ed., Ch. 18.1–18.2 (Theorem 18.1 &amp; B-TREE-SPLIT-CHILD) · Knuth TAOCP Vol. 3 §6.2.4</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>How few keys fill h levels?</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">B-TREES &amp; PAGE READS</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    11    +    03</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">How few keys fill h levels?</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Edge height 0</text>
+          <text x="996" y="387.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">1</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Edge height 1</text>
+          <text x="996" y="559.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">1 + 2(t − 1)</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Edge height 2</text>
+          <text x="996" y="731.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">1 + 2(t − 1)(1 + t)</text>
         </svg>
-
-    - id: s2b-btree-split-trace-and-lsm
-      contentType: html
-      name: "Keys 40, 50, 60 Proactive Split လက်တွက် Trace + External Merge Sort & LSM-Tree"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="a11-bg2" cx="18%" cy="6%" r="85%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="68%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="a11-grid2" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.038)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 34px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .body{font:500 17.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 17.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
-            .tag{font:700 15.5px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.2px}
-            .cite{font:600 15.5px system-ui,sans-serif;fill:#94a3b8}
-          </style>
-          <rect width="1600" height="900" fill="url(#a11-bg2)"/>
-          <rect width="1600" height="900" fill="url(#a11-grid2)"/>
-          <text x="60" y="72" class="tag" fill="#e4b363">HAND TRACE &amp; EXTERNAL SORTING · CLRS CH. 18.2 · KNUTH TAOCP VOL. 3 §5.4</text>
-          <text x="60" y="130" class="title">Proactive Split (+40, +50, +60) လက်တွက် Trace + External Merge Sort &amp; LSM-Tree</text>
-
-          <!-- Left Plate: Exact Lab Trace (+40, +50, +60) -->
-          <rect x="60" y="176" width="725" height="606" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.36)" stroke-width="1.8"/>
-          <text x="92" y="224" class="tag" fill="#e4b363">1. SINGLE-PASS PROACTIVE SPLIT TRACE (t = 2, MAX = 3 KEYS)</text>
-
-          <rect x="92" y="250" width="661" height="506" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
-          <text x="116" y="294" class="math" fill="#cbd5e1">Start: Root = [10 | 20 | 30]  (FULL! h=1, splits=0)</text>
-          <line x1="114" y1="314" x2="730" y2="314" stroke="rgba(242,237,228,0.12)"/>
-
-          <text x="116" y="354" class="math" fill="#e87a6a">Step 1 (+40): Root is FULL → Split FIRST, then insert!</text>
-          <text x="116" y="390" class="body">Promote median 20 → New Root [20], Leaves [10] &amp; [30, 40]</text>
-          <text x="116" y="426" class="math" fill="#5fd3a7">State: h = 2, splits = 1  (Root grew UPWARD!)</text>
-          <line x1="114" y1="446" x2="730" y2="446" stroke="rgba(242,237,228,0.12)"/>
-
-          <text x="116" y="486" class="math" fill="#6eb5ff">Step 2 (+50): Root [20] &amp; right leaf [30,40] not full</text>
-          <text x="116" y="524" class="body">Insert directly → Leaves [10] &amp; [30, 40, 50] (now FULL!)</text>
-          <line x1="114" y1="546" x2="730" y2="546" stroke="rgba(242,237,228,0.12)"/>
-
-          <text x="116" y="586" class="math" fill="#e4b363">Step 3 (+60): Going right sees FULL [30,40,50] → Split!</text>
-          <text x="116" y="622" class="body">Promote 40 into Root [20 | 40] (Root has room — NO height gain!)</text>
-          <text x="116" y="660" class="math" fill="#5fd3a7">Leaves: [10], [30], [50, 60] · h = 2, splits = 2!</text>
-          <text x="116" y="714" class="body" fill="#94a3b8">Single-Pass Benefit: ပြန်တက်စရာ မလိုလို့ Concurrency Page Lock နည်း!</text>
-
-          <!-- Right Plate: External Merge Sort & Write Amplification -->
-          <rect x="815" y="176" width="725" height="606" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(184,156,247,0.36)" stroke-width="1.8"/>
-          <text x="847" y="224" class="tag" fill="#b89cf7">2. EXTERNAL MERGE SORT &amp; WRITE AMPLIFICATION</text>
-
-          <rect x="847" y="250" width="661" height="236" rx="14" fill="#0d1320" stroke="rgba(110,181,255,0.35)"/>
-          <text x="871" y="292" class="h2" fill="#6eb5ff">Sorting 100 GB Data on 1 GB RAM (Knuth §5.4):</text>
-          <text x="871" y="336" class="body">① Run Generation: 1 GB စီ RAM ထဲ စီပြီး Disk ပေါ် 100 runs ရေး</text>
-          <text x="871" y="376" class="body">② 100-Way Merge: Run တိုင်းမှ 10 MB buffer + Size-100 Min-Heap!</text>
-          <text x="871" y="420" class="math" fill="#5fd3a7">I/O Cost = O((N/B) · log_(M/B)(N/B)) → 2 Passes ONLY!</text>
-          <text x="871" y="460" class="body" fill="#94a3b8">(Lesson 07 Min-Heap + Sequential Disk Streaming!)</text>
-
-          <rect x="847" y="510" width="661" height="246" rx="14" fill="rgba(232,122,106,0.08)" stroke="rgba(232,122,106,0.36)"/>
-          <text x="871" y="552" class="h2" fill="#e87a6a">B+-Tree Write Amplification vs LSM-Tree:</text>
-          <text x="871" y="596" class="body">• B+-Tree Random Insert: 100-byte row ၁ ခုပြင်ဖို့ 16 KB Page</text>
-          <text x="871" y="634" class="body">  တစ်ပြားလုံး rewrite လုပ်ရ (160× Write Amplification!)</text>
-          <text x="871" y="678" class="body" fill="#b89cf7">• LSM-Tree (RocksDB / Cassandra): RAM MemTable + Append-Only</text>
-          <text x="871" y="716" class="body">  SSTables + Background External Merge Sort + Bloom Filter Reads!</text>
-
-          <rect x="60" y="808" width="1480" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
-          <text x="86" y="842" class="cite">Books: CLRS 4e Ch. 18.2 (B-TREE-INSERT) · Knuth TAOCP Vol. 3 §5.4 (External Sorting) · Kleppmann DDIA Ch. 3</text>
-        </svg>
-
-    - id: s3-bplus-databases
-      contentType: html
-      name: "Senior Engineer အမြင် — B+-Trees (PostgreSQL / InnoDB) နဲ့ External Merge Sort"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg11c" cx="50%" cy="15%" r="80%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="100%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="grid11c" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 25px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
-            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
-            .math{font:700 18.5px ui-monospace,monospace;fill:#e4b363}
-            .tag{font:700 17px system-ui,sans-serif;letter-spacing:2px;fill:#6eb5ff}
-            .cite{font:600 16px system-ui,sans-serif;fill:#8c96a8}
-          </style>
-          <rect width="1600" height="900" fill="url(#bg11c)"/>
-          <rect width="1600" height="900" fill="url(#grid11c)"/>
-
-          <text x="90" y="76" class="tag">SENIOR ENGINEER DATABASES · POSTGRESQL · MYSQL INNODB · SQLITE</text>
-          <text x="90" y="136" class="title">Real Databases တွေမှာ ဘာလို့ B-Tree ထက် B+-Tree ကို ပိုသုံးကြသလဲ</text>
-          <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <!-- Top Architectural Illustration: B+-Tree Leaf Doubly-Linked List -->
-          <text x="90" y="214" class="h2" fill="#5fd3a7">B+-Tree Architecture: Internal Routing Pages + Linked Leaf Pages</text>
-          <g transform="translate(150, 240)">
-            <!-- Root -->
-            <rect x="295" y="0" width="710" height="54" rx="10" fill="#182133" stroke="#e4b363" stroke-width="2.5"/>
-            <text x="650" y="34" text-anchor="middle" class="math">Internal Router: [ 30 | 60 ] (Keys only — huge fanout!)</text>
-
-            <path d="M 460 54 C 460 96, 190 90, 190 132" fill="none" stroke="#6eb5ff" stroke-width="2.5"/>
-            <path d="M 650 54 L 650 132" fill="none" stroke="#6eb5ff" stroke-width="2.5"/>
-            <path d="M 840 54 C 840 96, 1110 90, 1110 132" fill="none" stroke="#6eb5ff" stroke-width="2.5"/>
-
-            <!-- Leaf 1, 2, 3 linked horizontally -->
-            <rect x="20" y="132" width="340" height="62" rx="10" fill="rgba(95,211,167,0.14)" stroke="#5fd3a7" stroke-width="2.5"/>
-            <text x="190" y="170" text-anchor="middle" class="math" fill="#5fd3a7">Leaf 1: 10, 20, 25 (rows)</text>
-
-            <line x1="364" y1="163" x2="476" y2="163" stroke="#e4b363" stroke-width="3.5"/>
-            <polygon points="466,154 480,163 466,172" fill="#e4b363"/>
-            <polygon points="374,154 360,163 374,172" fill="#e4b363"/>
-
-            <rect x="480" y="132" width="340" height="62" rx="10" fill="rgba(95,211,167,0.14)" stroke="#5fd3a7" stroke-width="2.5"/>
-            <text x="650" y="170" text-anchor="middle" class="math" fill="#5fd3a7">Leaf 2: 30, 40, 55 (rows)</text>
-
-            <line x1="824" y1="163" x2="936" y2="163" stroke="#e4b363" stroke-width="3.5"/>
-            <polygon points="926,154 940,163 926,172" fill="#e4b363"/>
-            <polygon points="834,154 820,163 834,172" fill="#e4b363"/>
-
-            <rect x="940" y="132" width="340" height="62" rx="10" fill="rgba(95,211,167,0.14)" stroke="#5fd3a7" stroke-width="2.5"/>
-            <text x="1110" y="170" text-anchor="middle" class="math" fill="#5fd3a7">Leaf 3: 60, 75, 90 (rows)</text>
-          </g>
-
-          <line x1="90" y1="470" x2="1510" y2="470" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <!-- Bottom 3 Engineering Insights -->
-          <text x="90" y="524" class="tag" fill="#5fd3a7">01 · SEQUENTIAL RANGE SCANS</text>
-          <text x="90" y="568" class="body">SELECT * WHERE id BETWEEN 20 AND 80:</text>
-          <text x="90" y="608" class="body">Leaf 1 ကို ၁ ခါ ရှာပြီးတာနဲ့ Tree အပေါ်</text>
-          <text x="90" y="646" class="body">ပြန်တက်စရာ မလိုဘဲ Leaf ⇄ Leaf</text>
-          <text x="90" y="684" class="body" fill="#5fd3a7">တိုက်ရိုက် ဆက်တိုက် ဖတ်သွားနိုင်!</text>
-
-          <line x1="560" y1="495" x2="560" y2="755" stroke="rgba(242,237,228,0.12)" stroke-width="1.5"/>
-
-          <text x="600" y="524" class="tag" fill="#e4b363">02 · HIGHER INTERNAL FANOUT</text>
-          <text x="600" y="568" class="body">Internal page ထဲ row payload မထည့်ဘဲ</text>
-          <text x="600" y="608" class="body">Key + Child Pointer သာ ထည့်လို့ 16KB</text>
-          <text x="600" y="646" class="body">InnoDB page တစ်ပြားမှာ Keys 1,000+ ဆံ့ပြီး</text>
-          <text x="600" y="684" class="body" fill="#e4b363">Top 2 levels ကို RAM Buffer Pool ထဲ cache!</text>
-
-          <line x1="1065" y1="495" x2="1065" y2="755" stroke="rgba(242,237,228,0.12)" stroke-width="1.5"/>
-
-          <text x="1105" y="524" class="tag" fill="#b89cf7">03 · B+-TREE VS LSM-TREE</text>
-          <text x="1105" y="568" class="body">• B+-Tree (Postgres/MySQL): Read-optimized</text>
-          <text x="1105" y="608" class="body">  In-place page updates + fast point reads</text>
-          <text x="1105" y="646" class="body">• LSM-Tree (RocksDB/Cassandra): Write-heavy</text>
-          <text x="1105" y="684" class="body" fill="#b89cf7">  Sequential append + External Merge Sort!</text>
-
-          <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
-          <text x="90" y="842" class="cite">Books: CLRS 4e Ch. 18 · Knuth TAOCP Vol. 3 §6.2.4 (B*-Trees &amp; B+-Trees) · Skiena War Stories</text>
-        </svg>
-
-    - id: s4-recap
-      contentType: html
-      name: "Lesson 11 အနှစ်ချုပ်နဲ့ စာအုပ်ကိုးကားစာရင်း"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg11d" cx="20%" cy="20%" r="80%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="100%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="grid11d" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
-            .body{font:500 18.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
-            .tag{font:700 17px system-ui,sans-serif;letter-spacing:2px;fill:#5fd3a7}
-            .cite{font:600 16px system-ui,sans-serif;fill:#8c96a8}
-          </style>
-          <rect width="1600" height="900" fill="url(#bg11d)"/>
-          <rect width="1600" height="900" fill="url(#grid11d)"/>
-
-          <text x="90" y="76" class="tag">LESSON 11 RECAP · MEMORY HIERARCHY &amp; B-TREES</text>
-          <text x="90" y="136" class="title">ဒီသင်ခန်းစာက ယူသွားရမယ့် အနှစ်ချုပ် ၄ ချက်</text>
-          <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <text x="90" y="232" class="h2" fill="#e87a6a">၁။ Real Hardware Latency Strata</text>
-          <text x="90" y="272" class="body">SSD (100 μs) သည် L1 Cache (1 ns) ထက် 100,000× နှေး၍ Page Transfer ကို လျှော့ရ</text>
-          <line x1="90" y1="305" x2="770" y2="305" stroke="rgba(242,237,228,0.1)"/>
-
-          <text x="90" y="362" class="h2" fill="#e4b363">၂။ Proactive Split-Child &amp; Root Growth</text>
-          <text x="90" y="402" class="body">Full page median ကို အပေါ်တွန်းတင်လို့ Leaf အားလုံး အမြင့် အမြဲ ညီညာ</text>
-          <line x1="90" y1="435" x2="770" y2="435" stroke="rgba(242,237,228,0.1)"/>
-
-          <text x="90" y="492" class="h2" fill="#5fd3a7">၃။ CLRS Theorem 18.1: h ≤ log_t((n+1)/2)</text>
-          <text x="90" y="532" class="body">1 Billion rows မှာ Binary 30 seeks မှ B-Tree (t=512) 4 pages သို့ ကျုံ့</text>
-          <line x1="90" y1="565" x2="770" y2="565" stroke="rgba(242,237,228,0.1)"/>
-
-          <text x="90" y="622" class="h2" fill="#6eb5ff">၄။ B+-Tree Database Index</text>
-          <text x="90" y="662" class="body">Internal router keys + Doubly-linked leaf pages (PostgreSQL, InnoDB, SQLite)</text>
-
-          <line x1="825" y1="196" x2="825" y2="765" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <text x="870" y="232" class="tag" fill="#e4b363">CANONICAL BOOK REFERENCES</text>
-          <text x="870" y="296" class="h2">• CLRS (4th ed.)</text>
-          <text x="894" y="332" class="body">Introduction to Algorithms, Ch. 18 (B-Trees)</text>
-          <text x="870" y="400" class="h2">• Donald E. Knuth</text>
-          <text x="894" y="436" class="body">TAOCP Vol. 3, §6.2.4 (Multiway Trees)</text>
-          <text x="870" y="504" class="h2">• Steven S. Skiena</text>
-          <text x="894" y="540" class="body">The Algorithm Design Manual (3e), External Memory</text>
-          <line x1="870" y1="600" x2="1480" y2="600" stroke="rgba(242,237,228,0.14)"/>
-          <text x="870" y="656" class="h2" fill="#5fd3a7">Next Lesson 12 → Union-Find, Path Compression &amp; α(n)</text>
-
-          <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
-          <text x="90" y="842" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 11 Complete — Try PAGE_DEGREE_T = 1024 in algorithm.js!</text>
-        </svg>
-
   whiteboardAssets:
-    # Board 1 — Binary Tree vs B-Tree Base-B Logarithm Scaling (strictly inside 250..1100, 150..650)
-    - {
-        id: bt-title,
-        kind: text,
-        x: 265,
-        y: 162,
-        width: 820,
-        height: 46,
-        text: "Why log_B(N) Crushes log_2(N) on Disk",
-        fontSize: 36,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: bt-bin,
-        kind: rectangle,
-        x: 265,
-        y: 235,
-        width: 390,
-        height: 155,
-        rounded: true,
-        strokeColor: "#e03131",
-      }
-    - {
-        id: bt-bin-t,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 254,
-        width: 390,
-        height: 36,
-        text: "Binary Tree (B = 2)",
-        fontSize: 28,
-        strokeColor: "#e03131",
-      }
-    - {
-        id: bt-bin-f,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 318,
-        width: 390,
-        height: 36,
-        text: "log2(10^9) = 30 seeks",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: bt-arr,
-        kind: freedraw,
-        stroke: arrow-right,
-        x: 660,
-        y: 295,
-        width: 42,
-        height: 32,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: bt-wide,
-        kind: rectangle,
-        x: 708,
-        y: 235,
-        width: 380,
-        height: 155,
-        rounded: true,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: bt-wide-t,
-        kind: text,
-        align: center,
-        x: 708,
-        y: 254,
-        width: 380,
-        height: 36,
-        text: "B-Tree (t = 512)",
-        fontSize: 28,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: bt-wide-f,
-        kind: text,
-        align: center,
-        x: 708,
-        y: 318,
-        width: 380,
-        height: 36,
-        text: "log512(10^9) <= 4 pages!",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: bt-bot,
-        kind: rectangle,
-        x: 265,
-        y: 440,
-        width: 823,
-        height: 120,
-        rounded: true,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: bt-bot-t,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 482,
-        width: 823,
-        height: 40,
-        text: "1 Page = 4KB = 512 Keys -> 7.5x Fewer Disk Seeks!",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: bt-chk,
-        kind: freedraw,
-        stroke: check,
-        x: 1020,
-        y: 480,
-        width: 44,
-        height: 44,
-        strokeColor: "#2f9e44",
-      }
-
+    - id: pages-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: Minimum keys at edge height h
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: pages-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: ≥ 1 key, ≥ 2 children
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: pages-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: Root
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: pages-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: pages-step2
+      kind: text
+      x: 490
+      y: 335
+      width: 580
+      height: 50
+      text: ≥ t − 1 keys per page
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: pages-step2-1
+      kind: text
+      x: 285
+      y: 335
+      width: 204
+      height: 50
+      text: Below
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: pages-step3
+      kind: text
+      x: 490
+      y: 425
+      width: 580
+      height: 50
+      text: n ≥ 2 × tʰ − 1
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: pages-step3-1
+      kind: text
+      x: 285
+      y: 425
+      width: 204
+      height: 50
+      text: Total
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: pages-step4
+      kind: text
+      x: 490
+      y: 515
+      width: 580
+      height: 49
+      text: 1 + floor(logₜ((n+1)/2))
+      fontSize: 35
+      strokeColor: "#087f5b"
+    - id: pages-step4-1
+      kind: text
+      x: 285
+      y: 515
+      width: 204
+      height: 49
+      text: Levels
+      fontSize: 35
+      strokeColor: "#087f5b"
+    - id: pages-step4-2
+      kind: rectangle
+      x: 265
+      y: 503
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
 build:
   voiceProfile: pocket-alba-v1
   seed: 9611
-
 runtime:
   kind: webcontainer
   adapterVersion: 1
@@ -967,408 +636,576 @@ runtime:
   runCommand: pnpm dev
   expectedPort: 5173
   environment: {}
-
 scenes:
-  - id: memory-hierarchy-and-io
-    chapter: RAM Model အိပ်မက် vs တကယ့် Hardware — Memory Latency အလွှာ ၅ လွှာ
-    narration: >-
-      [[mark:s1-start]] မင်္ဂလာပါ ခင်ဗျာ။ Algorithm Analysis and Design သင်ခန်းစာ ၁၁ ကနေ
-      ကြိုဆိုပါတယ်။ သင်ခန်းစာ ၁၀ မှာ Red-Black Tree ဟာ RAM ထဲမှာ O of log n ဖြစ်ပေမဲ့
-      Database SSD ပေါ်မှာ ဘာလို့ မသုံးကြတာလဲ မေးခွန်း ချန်ထားခဲ့ပါတယ်။
-      [[mark:s1-books]] ဒီနေ့မှာတော့ CLRS စတုတ္ထအကြိမ်ထုတ် အခန်း ၁၈၊ Donald Knuth ရဲ့
-      TAOCP အတွဲ ၃ အခန်း ၆ ဒသမ ၂ ဒသမ ၄ နဲ့ Steven Skiena တို့အပေါ် အခြေခံပြီး Memory Hierarchy၊
-      Disk I/O Model နဲ့ B-Trees ကို အတွင်းကျကျ လေ့လာကြမယ်။
-      [[mark:s1-strata]] ဘယ်ဘက်က Latency အလွှာ ပိရမစ်ကို ကြည့်ပါ။ CPU L1 Cache က ၁ နာနိုစက္ကန့်
-      ကြာချိန်မှာ Main RAM က ၁၀၀ နာနိုစက္ကန့်၊ NVMe SSD က ၁၀၀,၀၀၀ နာနိုစက္ကန့် ကြာပါတယ်။
-      L1 Cache ကို ၁ စက္ကန့်လို့ တင်စားရင် NVMe SSD ဖတ်တာဟာ ၁ ရက်ကျော် ကြာပြီး၊ HDD ဖတ်တာဟာ
-      ၄ လလောက် ကြာပါတယ်။
-      [[mark:s1-io]] ဒါကြောင့် CLRS အခန်း ၁၈ ဒသမ ၁ ရဲ့ External-Memory Model မှာ CPU
-      နှိုင်းယှဉ်အကြိမ်ရေထက် 4KB Disk Page ဘယ်နှစ်ပြား ဖတ်ရလဲဆိုတာက အသက်ဖြစ်လာပါတယ်။
-      Binary Tree ဟာ 4KB Page တစ်ပြား ဆွဲတင်ပြီးမှ Key ၁ လုံးတည်း သုံးကာ ၉၉ ရာခိုင်နှုန်းကျော်
-      လွှင့်ပစ်နေလို့ ၁ ဘီလီယံ record မှာ Disk Seek ၃၀ ကြိမ် လုပ်ရပါတယ်။ ၁၉၇၂ ခုနှစ်
-      Bayer နဲ့ McCreight တို့ရဲ့ B-Tree ကတော့ Page တစ်ပြားထဲ Key ၅၁၂ ခု အပြည့် ထည့်လိုက်တာနဲ့
-      Disk ဖတ်ရမှုကို ၄ ပြားတည်းအထိ ချုံ့ပစ်လိုက်ပါတယ်။
+  - id: library
+    chapter: ကုန်ကျစရိတ် ယူနစ်ပြောင်းမယ်
+    narration: |
+      [[mark:page]] အသင်းဝင် တစ်ယောက်ရဲ့ နံပါတ်ရှာဖို့ မှတ်တမ်းစာအုပ်ကြီးထဲက စာမျက်နှာတွေ ထုတ်ဖတ်ရမယ်။ စာမျက်နှာတစ်ရွက် ဖွင့်ရတာ စာတစ်ကြောင်း ဖတ်တာထက် အများကြီး ပိုကြာရင် ဘာကို လျှော့ချင်မလဲ။
+      [[mark:one]] key ၅၀ တစ်လုံးပဲ ပါရင် ရှေ့ဘက် ဆက်သွားရမလား၊ နောက်ဘက်လား နှစ်လမ်း ရွေးနိုင်တယ်။
+      [[mark:several]] တစ်ဆယ်၊ နှစ်ဆယ်၊ သုံးဆယ်။
+      [[mark:lanes]] ဒီသုံးလုံးကို တစ်ရွက်တည်းမှာ ဖတ်ရရင် ကိုယ်ရှာတဲ့ key က တစ်ခုခုနဲ့ တူနေရင် တန်းရပ်မယ်။ မတူရင် လမ်းလေးလမ်း ခွဲနိုင်တယ်။ ၂၅ ကို ရှာရင် ဘယ်နှစ်ခုကြား ဆင်းမလဲ။
+      [[mark:count]] ၂၀ နဲ့ ၃၀ ကြားပါ။ စာမျက်နှာထဲမှာ နည်းနည်း ပိုနှိုင်းရပေမဲ့ နောက်ထပ် စာမျက်နှာ အများကြီး ဖွင့်ရတာကို လျှော့ချနိုင်တယ်။ ဒီနေ့ စရိတ်ကို page ဘယ်နှရွက် ဖတ်ရလဲနဲ့ တိုင်းမယ်။
     sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 18.1 (Definition of B-Trees & Disk Access Model)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-      - {
-          title: "Donald E. Knuth — TAOCP Vol. 3, §6.2.4 (Multiway Trees — Bayer & McCreight 1972)",
-          url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html",
-        }
+      - title: Donald E. Knuth — The Art of Computer Programming, vol. 3, §6.2.4 · Multiway trees
+        url: https://www-cs-faculty.stanford.edu/~knuth/taocp.html
     actions:
-      - {
-          id: show-s1,
-          type: slide.show,
-          at: { mark: s1-start, offsetMs: -400 },
-          slideId: s1-memory-strata,
-        }
+      - at:
+          mark: page
+        id: at-page
+        type: slide.show
+        slideId: pages
       - id: start-runtime
         type: runtime.start
-        at: { mark: s1-books }
+        at:
+          mark: one
         timeoutMs: 45000
-        retry: { maxAttempts: 2, delayMs: 500 }
-      - { id: pt-s1-st, type: slide.point, at: { mark: s1-strata }, target: { x: 0.28, y: 0.54 } }
-      - { id: pt-s1-io, type: slide.point, at: { mark: s1-io }, target: { x: 0.76, y: 0.56 } }
-
-  - id: page-budget-and-six-properties
-    chapter: 16 KB Page Byte-Budget တွက်ချက်မှု နဲ့ CLRS B-Tree စည်းမျဉ်း ၆ ချက်
-    narration: >-
-      [[mark:s1b-open]] t equals 512 ဆိုတဲ့ ဂဏန်းက ဘယ်က ထွက်လာတာလဲ။ Database Senior Engineer
-      တစ်ယောက်လို 16 KB Page တစ်ပြားရဲ့ Byte-Budget ကို ကိုယ်တိုင် တွက်ကြည့်မယ်။
-      [[mark:s1b-byte]] MySQL InnoDB ရဲ့ 16 KB Page — ၁၆,၃၈၄ byte ထဲက header ၁၂၈ byte နှုတ်ရင်
-      ၁၆,၂၅၆ byte ကျန်ပါတယ်။ 8-byte BIGINT Key နဲ့ 8-byte Page Pointer — တစ်ခု ၁၆ byte နဲ့
-      စားချလိုက်တော့ Page တစ်ပြားမှာ child pointer ၁,၀၁၆ ခုအထိ ဆံ့ပါတယ်။
-      [[mark:s1b-base]] ဒါကြောင့် Module 0 သင်ခန်းစာ 00b ရဲ့ Change of Base အရ log base 512 of N
-      ဟာ log base 2 of N ကို ၉ နဲ့ စားချလိုက်သလို ၉ ဆ ကျုံ့သွားပါတယ်။ Root နဲ့ Level 1 — 8 MB
-      လောက်ကို RAM Buffer Pool ထဲ သိမ်းထားလိုက်ရင် ၁ ဘီလီယံ record ရှာဖို့ SSD ၂ ချက်တည်း ဖတ်ရုံပါပဲ။
-      [[mark:s1b-prop]] ညာဘက်မှာ CLRS အခန်း ၁၈ ဒသမ ၁ ရဲ့ B-Tree စည်းမျဉ်း ၆ ချက်ကို ကြည့်ပါ။
-      Root မဟုတ်တဲ့ Page တိုင်းမှာ Key အနည်းဆုံး t minus 1 ကနေ အများဆုံး 2t minus 1 အထိ
-      ရှိရလို့ SSD page တိုင်း အနည်းဆုံး ၅၀ ရာခိုင်နှုန်း ပြည့်နေပြီး နေရာအလေအလွင့် မရှိပါဘူး။
-      [[mark:s1b-odd]] ဘာလို့ အများဆုံးကို 2t မထားဘဲ မကိန်း 2t minus 1 ထားတာလဲ။ Full Page ကို
-      ခွဲချိန်မှာ အလယ် Median Key ၁ လုံးကို Parent ဆီ တင်လိုက်ရင် ဘယ်ဘက် t minus 1 နဲ့ ညာဘက်
-      t minus 1 အတိအကျ ကျန်ပြီး အနည်းဆုံး စည်းမျဉ်းနဲ့ တစ်လုံးမလွဲ ကိုက်ညီအောင်ပါ။
+        retry:
+          maxAttempts: 2
+          delayMs: 500
+      - at:
+          mark: one
+        id: at-one
+        type: slide.point
+        target:
+          x: 0.57719
+          y: 0.35722
+          width: 0.09062
+          height: 0.10667
+      - at:
+          mark: several
+        id: at-several
+        readUntil: lanes
+        type: slide.point
+        target:
+          x: 0.47906
+          y: 0.54833
+          width: 0.28687
+          height: 0.10667
+      - at:
+          mark: lanes
+        id: at-lanes
+        type: slide.point
+        target:
+          x: 0.35413
+          y: 0.74922
+          width: 0.53675
+          height: 0.08711
+  - id: split
+    chapter: ပြည့်တဲ့အရွက်ကို ဘယ်လို ခွဲမလဲ
+    narration: |
+      [[mark:predict-split]] ၄၀ ထပ်ထည့်ရမယ်ဆိုရင် အခုပုံလို နှစ်ခြမ်း ခွဲလိုက်မယ်။
+      [[mark:separator]] ၂၀ က နှစ်ခြမ်းကို ခွဲပေးတယ်။ သူ့ထက် ငယ်တာတွေ ဘယ်၊ သူ့ထက် ကြီးတာတွေ ညာ။
+      [[mark:right]] ၄၀ က ၃၀ နဲ့ အတူ အောက်ဘက်မှာ ရှိတယ်။ ဒီပုံ တကယ် ထွက်လာမလား လက်တွေ့ စမ်းကြည့်မယ်။
+      [[mark:lab]] Preview ထဲက B-tree အသေးလေးကို အရင်ကြည့်မယ်။ ဒီမှာ အနည်းဆုံး degree ကို ၂ သတ်မှတ်ထားတယ်။ page တစ်ရွက်မှာ အများဆုံး key သုံးခု၊ ကလေး လေးယောက် ရှိနိုင်တယ်။
+      [[mark:middle]] အခု ၁၀၊ ၂၀၊ ၃၀ နဲ့ ပြည့်နေပြီ။ နောက်က ၄၀ ဝင်လာရင် အလယ်က ၂၀ ကို အပေါ် ပို့ပေးရမယ်။ သူနဲ့အတူ အပေါ် လိုက်တက်မယ့် နံပါတ် ရှိသေးလား။
+      [[mark:insert]] ပထမဆုံး root ကို ခွဲရတာမို့ အပေါ်မှာ ထပ်သစ်တစ်ထပ် ရလာတယ်။ ၄၀ က ၂၀ ထက် ကြီးတော့ ညာဘက်မှာ ၃၀ နဲ့ သွားပေါင်းမယ်။
+      [[mark:new]] ခုနက ၂၀ က လမ်းခွဲပေးတဲ့ key ဖြစ်သွားပြီ။ အောက်မှာ ရှိသေးသလား။ ဒီ B-tree မှာ အပေါ် တင်လိုက်တဲ့ ၂၀ ကို ကလေးထဲမှာ ထပ်မထားဘူး။
+      [[mark:more]] ၅၀ ထည့်လိုက်တော့ ညာအရွက်မှာ ၃၀၊ ၄၀၊ ၅၀ နဲ့ ပြည့်သွားပြန်ပြီ။
+      [[mark:predict]] နောက်ထပ် ၆၀ အတွက် လမ်းဖွင့်ဖို့ ဒီသုံးခုထဲက ဘယ်ဟာ အပေါ်တက်မလဲ။ တက်သွားရင် အမြင့်ပါ တိုးမလား။
+      [[mark:again]] ၄၀ ကို အပေါ်တင်လိုက်တယ်။ ဒီတစ်ခါ root မှာ နေရာလွတ် ရှိနေတော့ အထပ်တိုးစရာ မလိုဘူး။
+      [[mark:two]] ခွဲတာ နှစ်ကြိမ် ရှိသွားပြီး အမြင့်က နှစ်ထပ်တည်း။ အောက်ဆုံး အရွက်တွေ တစ်ထပ်တည်းမှာ ရှိနေတုန်းပဲ။
+      [[mark:reason]] ပြည့်တဲ့ page မှာ key အရေအတွက်က t ရဲ့ နှစ်ဆထဲက ၁ နုတ်ထားသလောက်။ အလယ်ကို ယူရင် ဘယ်ဘက် ညာဘက်မှာ t ထက် တစ်လုံးလျော့စီ အတိအကျ ကျန်တယ်။
+      [[mark:place]] အလယ်က key ကို သူ့မိဘထဲ လမ်းခွဲတဲ့ နေရာမှာ ထည့်ပေးတယ်။ ဆင်းမယ့် ကလေး ပြည့်နေရင် မဆင်းခင် ခွဲထားလို့ မိဘမှာ နေရာရှိတာ စိတ်ချရတယ်။
     sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 18.1 (Definition of B-Trees & Minimum Degree t)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, §§18.1–18.2 · B-tree height, disk access and splitting a child
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
     actions:
-      - { id: show-s1b, type: slide.show, at: { mark: s1b-open }, slideId: s1b-page-fanout-math }
-      - { id: pt-s1b-by, type: slide.point, at: { mark: s1b-byte }, target: { x: 0.28, y: 0.40 } }
-      - { id: pt-s1b-bs, type: slide.point, at: { mark: s1b-base }, target: { x: 0.28, y: 0.68 } }
-      - { id: pt-s1b-pr, type: slide.point, at: { mark: s1b-prop }, target: { x: 0.72, y: 0.44 } }
-      - { id: pt-s1b-od, type: slide.point, at: { mark: s1b-odd }, target: { x: 0.72, y: 0.74 } }
-
-  - id: btree-split-and-theorem
-    chapter: B-Tree Proactive Median Split နဲ့ CLRS Theorem 18.1 (h ≤ log_t((n+1)/2))
-    narration: >-
-      [[mark:s2-open]] B-Tree ဟာ ဘယ်လို ကြီးထွားပြီး Leaf တိုင်း အမြင့် အမြဲ ညီနေတာလဲ ကြည့်ကြမယ်။
-      [[mark:s2-split]] ဘယ်ဘက်က Page Split ပုံကို ကြည့်ပါ။ Minimum degree t equals 2 မှာ
-      Page တစ်ပြား အများဆုံး Key ၃ လုံး — 10၊ 20၊ 30 ဆံ့ပါတယ်။ ၄၀ ထပ်ထည့်ချင်တဲ့အခါ
-      Full Page ကို ခွဲထုတ်ပြီး အလယ် Median Key ၂၀ ကို အပေါ် Root အသစ်ဆီ တွန်းတင်လိုက်ကာ
-      ဘယ်ဘက် ၁၀ နဲ့ ညာဘက် ၃၀၊ ၄၀ ဆိုပြီး ၂ ခြမ်း ခွဲပေးလိုက်ပါတယ်။ B-Tree ဟာ အောက်ကို
-      မကြီးဘဲ Root မှာပဲ အပေါ်ကို ကြီးထွားလို့ အရွက်တိုင်း အမြင့် အမြဲ တူညီနေပါတယ်။
-      [[mark:s2-thm]] ညာဘက်က CLRS Theorem 18.1 သက်သေပြချက်ကို ကြည့်ပါ။ Root မှာ အနည်းဆုံး
-      Key ၁ ခုနဲ့ သား ၂ ယောက်၊ Depth k မှာ အနည်းဆုံး node 2 times t power k minus 1 ခုနဲ့
-      တစ်ခုချင်းစီမှာ Key t minus 1 ခု ရှိပါတယ်။ သင်ခန်းစာ ၃ က Geometric Series နဲ့ ပေါင်းချလိုက်တော့
-      n greater than or equal 2 times t power h minus 1 ရပြီး၊ h less than or equal log base t of
-      n plus 1 over 2 ဖြစ်ကြောင်း Q.E.D. သက်သေပြပြီး ဖြစ်သွားပါပြီ။
-      [[mark:wb1-open]] Base 2 နဲ့ Base 512 ဘယ်လောက် ကွာခြားသွားသလဲ Whiteboard မှာ ယှဉ်ပြမယ်။
-      [[mark:wb1-bin]] Binary Tree မှာ ၁ ဘီလီယံ record ရှာဖို့ log base 2 of 10 power 9 —
-      Disk Seek ၃၀ ကြိမ် လိုပါတယ်။ [[mark:wb1-wide]] B-Tree t equals 512 မှာတော့ log base 512 of
-      10 power 9 ဟာ Page ၄ ပြားတည်းပဲ လိုပါတယ်။ [[mark:wb1-bot]] Page တစ်ပြား 4KB ထဲမှာ
-      Key ၅၁၂ ခု ထည့်ထားလို့ Disk I/O ၇ ဆခွဲ သက်သာသွားတာ ဖြစ်ပါတယ်။
-    sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 18.1–18.2 (Theorem 18.1 Height Proof & B-TREE-SPLIT-CHILD)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-btree-anatomy-split }
-      - { id: pt-s2-sp, type: slide.point, at: { mark: s2-split }, target: { x: 0.25, y: 0.56 } }
-      - { id: pt-s2-thm, type: slide.point, at: { mark: s2-thm }, target: { x: 0.72, y: 0.62 } }
-      - { id: close-s2, type: slide.close, at: { mark: wb1-open } }
-      - {
-          id: wb1-open,
-          type: whiteboard.apply,
-          at: { mark: wb1-open },
-          open: true,
-          upsertIds: [bt-title],
-          drawMs: 700,
-        }
-      - {
-          id: wb1-bin,
-          type: whiteboard.apply,
-          at: { mark: wb1-bin },
-          upsertIds: [bt-bin, bt-bin-t, bt-bin-f],
-          drawMs: 1100,
-        }
-      - {
-          id: wb1-wide,
-          type: whiteboard.apply,
-          at: { mark: wb1-wide },
-          upsertIds: [bt-arr, bt-wide, bt-wide-t, bt-wide-f],
-          drawMs: 1300,
-        }
-      - {
-          id: wb1-bot,
-          type: whiteboard.apply,
-          at: { mark: wb1-bot },
-          upsertIds: [bt-bot, bt-bot-t, bt-chk],
-          drawMs: 1100,
-        }
-
-  - id: proactive-split-trace-and-external-sort
-    chapter: Proactive Split (+40, +50, +60) လက်တွက် Trace + External Merge Sort & LSM-Tree
-    narration: >-
-      [[mark:s2b-open]] CLRS အခန်း ၁၈ ဒသမ ၂ ရဲ့ Single-Pass Proactive Split ကို ၁၀၊ ၂၀၊ ၃၀
-      အပြည့် Page ပေါ်မှာ ၄၀၊ ၅၀၊ ၆၀ ထည့်ပြီး လက်တွက် trace လိုက်ကြည့်မယ်။
-      [[mark:s2b-tr]] ၄၀ ထည့်ဖို့ Root ၁၀၊ ၂၀၊ ၃၀ ကို ကြည့်တော့ ၃ လုံးပြည့်နေလို့ မဆင်းခင်
-      ကြိုခွဲပြီး Median ၂၀ ကို Root အသစ်တင်၊ ဘယ် ၁၀ နဲ့ ညာ ၃၀၊ ၄၀ ဖြစ်သွားပါတယ်။
-      ၅၀ ထည့်တော့ ညာ Page ၃၀၊ ၄၀၊ ၅၀ ပြည့်သွားပါတယ်။ ၆၀ ထည့်ဖို့ ဆင်းချိန် ညာ Page ပြည့်နေလို့
-      ကြိုခွဲကာ ၄၀ ကို Root ၂၀၊ ၄၀ ထဲ တင်လိုက်ပြီး Leaf ၃ ပြား ဖြစ်သွားပေမဲ့ Height ၂ အတိုင်းပါ။
-      ပြန်တက်စရာ မလိုလို့ Multi-thread Database မှာ Page Lock ကိုင်ရချိန် နည်းသွားပါတယ်။
-      [[mark:s2b-ext]] ညာဘက်အပေါ်မှာ Knuth အတွဲ ၃ အခန်း ၅ ဒသမ ၄ ရဲ့ External Merge Sort ကို
-      ကြည့်ပါ။ 1 GB RAM နဲ့ 100 GB ဖိုင်ကို စီချင်ရင် 1 GB စီ sorted run ၁၀၀ လုပ်ပြီး
-      သင်ခန်းစာ ၇ က Size-100 Min-Heap နဲ့ တစ်ခါတည်း ပေါင်းစီလိုက်တာနဲ့ Disk ၂ ပတ်တည်းနဲ့ ပြီးပါတယ်။
-      [[mark:s2b-lsm]] အောက်မှာတော့ B+-Tree မှာ 100-byte row ၁ ခုပြင်ဖို့ 16 KB Page တစ်ပြားလုံး
-      ပြန်ရေးရတဲ့ Write Amplification ပြဿနာကို RocksDB နဲ့ Cassandra တွေက LSM-Tree — Sequential
-      Append နဲ့ Background External Merge Sort သုံးပြီး ဘယ်လို ဖြေရှင်းသလဲ တွေ့နိုင်ပါတယ်။
-      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး Full Root Page ၁၀၊ ၂၀၊ ၃၀
-      ထဲကို ခုနက လက်တွက်ပြခဲ့တဲ့ ၄၀၊ ၅၀၊ ၆၀ တစ်လုံးချင်း ထည့်ကာ Median Key အပေါ် တက်သွားပုံကို
-      မျက်မြင် ကြည့်ပြီး CLRS Theorem 18.1 ဖော်မြူလာကို algorithm.js ထဲ ရေးထည့် စမ်းသပ်ကြည့်ကြမယ်။
-    sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 18.2 (Single-Pass B-TREE-INSERT & Proactive Split)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-      - {
-          title: "Donald E. Knuth — TAOCP Vol. 3, §5.4 (External Sorting)",
-          url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html",
-        }
-    actions:
-      - { id: wb1-close, type: whiteboard.apply, at: { mark: s2b-open }, open: false }
-      - {
-          id: show-s2b,
-          type: slide.show,
-          at: { mark: s2b-open },
-          slideId: s2b-btree-split-trace-and-lsm,
-        }
-      - { id: pt-s2b-tr, type: slide.point, at: { mark: s2b-tr }, target: { x: 0.28, y: 0.54 } }
-      - { id: pt-s2b-ex, type: slide.point, at: { mark: s2b-ext }, target: { x: 0.72, y: 0.42 } }
-      - { id: pt-s2b-ls, type: slide.point, at: { mark: s2b-lsm }, target: { x: 0.72, y: 0.72 } }
-      - { id: close-s2b, type: slide.close, at: { mark: open-lab } }
+      - at:
+          mark: predict-split
+        id: at-predict-split
+        type: slide.show
+        slideId: split
+      - at:
+          mark: separator
+        id: at-separator
+        type: slide.point
+        target:
+          x: 0.33219
+          y: 0.30722
+          width: 0.07
+          height: 0.11667
+      - at:
+          mark: right
+        id: at-right
+        type: slide.point
+        target:
+          x: 0.44984
+          y: 0.73611
+          width: 0.1425
+          height: 0.11667
+      - id: leave-lab
+        type: slide.close
+        at:
+          mark: lab
       - id: wait-ready
         type: runtime.waitForReady
-        at: { mark: open-lab }
+        at:
+          mark: lab
         timeoutMs: 30000
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: open-preview
         type: preview.open
-        at: { afterAction: wait-ready }
+        at:
+          afterAction: wait-ready
         timeoutMs: 10000
         mode: docked
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: expect-lab-title
         type: expect.preview
-        at: { afterAction: open-preview }
+        at:
+          afterAction: open-preview
         timeoutMs: 5000
-        target: { by: testId, value: lab-title }
-        textContains: "B-Tree Page Split"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: lab-title
+        textContains: B-Tree Page Split
+        retry:
+          maxAttempts: 3
+          delayMs: 250
       - id: collapse-dock
         type: runtime.collapseDock
-        at: { afterAction: expect-lab-title }
-
-  - id: live-btree-split-exploration
-    chapter: လက်တွေ့ Lab အပိုင်း ၁ — B-Tree Live Page Splitting Trace (+40, +50, +60)
-    narration: >-
-      [[mark:l1-open]] ညာဘက် Live Lab အပေါ်က B-Tree SVG မှာ Full Page ၁၀၊ ၂၀၊ ၃၀ ကို ကြည့်ပါ။
-      Height ၁၊ Splits ၀ ဖြစ်နေပါတယ်။ t equals 2 ဖြစ်လို့ Page တစ်ပြား အများဆုံး Key ၃ လုံးပဲ ဆံ့ပါတယ်။
-      [[mark:l1-i1]] Insert Next နှိပ်ပြီး ၄၀ ထည့်လိုက်မယ်။ ချက်ချင်း Median ၂၀ အပေါ် Root
-      တက်သွားပြီး ဘယ်ဘက် ၁၀ နဲ့ ညာဘက် ၃၀၊ ၄၀ — Height ၂၊ Split ၁ ကြိမ် ဖြစ်သွားတာကို
-      မျက်မြင် တွေ့ရပါပြီ။
-      [[mark:l1-i2]] နောက်တစ်ချက် နှိပ်ပြီး ၅၀ ထည့်လိုက်မယ် — ညာဘက် Page ၃၀၊ ၄၀၊ ၅၀
-      ပြည့်သွားပြီး Split မလိုဘဲ Inserted 50 ဖြစ်သွားပါပြီ။
-      [[mark:l1-i3]] တတိယအချက် ၆၀ ထည့်လိုက်တဲ့အခါ ညာဘက် Page ကို ကြိုခွဲပြီး Median ၄၀ ကို Root
-      ၂၀၊ ၄၀ ထဲ တွန်းတင်လိုက်လို့ Leaf Page ၃ ပြား ဖြစ်သွားပေမဲ့ Height က ၂ အတိုင်းပဲ
-      ကျန်နေပါတယ်။
-      [[mark:l1-io1]] အခု အောက်အကွက်မှာ Compute I/O နှိပ်ကြည့်မယ်။ ၁ ဘီလီယံ record မှာ
-      Binary Tree က Disk Seek ၃၀ ပြား လိုအပ်ပြီး B-Tree ကတော့ PENDING ဖြစ်နေပါသေးတယ်။
-    sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 18.2 (Interactive B-TREE-SPLIT-CHILD Trace)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
-      - {
-          id: pt-bt,
-          type: preview.point,
-          at: { mark: l1-open },
-          target: { by: testId, value: btree-panel },
-        }
+        at:
+          afterAction: expect-lab-title
+      - at:
+          mark: middle
+        id: at-middle
+        type: preview.point
+        target:
+          by: testId
+          value: key-20
       - id: click-i1
         type: preview.click
-        at: { mark: l1-i1 }
+        at:
+          mark: insert
         timeoutMs: 5000
-        target: { by: testId, value: ins-next-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: ins-next-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-i1
         type: expect.preview
-        at: { afterAction: click-i1 }
+        at:
+          afterAction: click-i1
         timeoutMs: 5000
-        target: { by: testId, value: btree-meta }
-        textContains: "HEIGHT 2 · 1 SPLITS"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: btree-meta
+        textContains: HEIGHT 2 · 1 SPLITS
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: new
+        id: at-new
+        type: preview.point
+        target:
+          by: testId
+          value: key-20
       - id: click-i2
         type: preview.click
-        at: { mark: l1-i2 }
+        at:
+          mark: more
         timeoutMs: 5000
-        target: { by: testId, value: ins-next-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: ins-next-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-i2
         type: expect.preview
-        at: { afterAction: click-i2 }
+        at:
+          afterAction: click-i2
         timeoutMs: 5000
-        target: { by: testId, value: btree-status }
-        textContains: "Inserted 50"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: btree-status
+        textContains: Inserted 50
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: predict
+        id: at-predict
+        type: preview.point
+        target:
+          by: testId
+          value: key-40
       - id: click-i3
         type: preview.click
-        at: { mark: l1-i3 }
+        at:
+          mark: again
         timeoutMs: 5000
-        target: { by: testId, value: ins-next-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: ins-next-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-i3
         type: expect.preview
-        at: { afterAction: click-i3 }
+        at:
+          afterAction: click-i3
         timeoutMs: 5000
-        target: { by: testId, value: btree-meta }
-        textContains: "HEIGHT 2 · 2 SPLITS"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - id: click-io1
-        type: preview.click
-        at: { mark: l1-io1 }
-        timeoutMs: 5000
-        target: { by: testId, value: run-io-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
-      - id: expect-bin-30
-        type: expect.preview
-        at: { afterAction: click-io1 }
-        timeoutMs: 5000
-        target: { by: testId, value: io-bin }
-        textContains: "30 pages"
-        retry: { maxAttempts: 3, delayMs: 250 }
-
-  - id: live-theorem18-io-code
-    chapter: လက်တွေ့ Lab အပိုင်း ၂ — CLRS Theorem 18.1 ကုဒ် ဖြည့်ရေးပြီး 30 vs 4 Pages စစ်မယ်
-    narration: >-
-      [[mark:l2-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက bTreeMaxPages ဖန်ရှင်ကို ကြည့်ပါ။ JavaScript မှာ
-      base t logarithm တိုက်ရိုက် မပါပေမဲ့ Change of Base သုံးပြီး Math dot log of n plus 1 over 2
-      ကို Math dot log of t နဲ့ စားကာ Root ၁ ပြား ပေါင်းပေးလိုက်ရုံပါပဲ။
-      [[mark:l2-type]] CLRS Theorem 18.1 အတိုင်း 1 plus floor of log of n plus 1 over 2 divided by
-      log of t ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
-      [[mark:l2-io2]] Vite ပြန်တက်လာပြီဆိုတော့ Compute I/O ပြန်နှိပ်ကြည့်မယ်။
-      [[mark:l2-res]] ကြည့်လိုက်ပါ။ B-Tree t equals 512 ဟာ ၁ ဘီလီယံ record ကို Binary Tree ရဲ့
-      ၃၀ ပြားအစား Disk Page ၄ ပြားတည်းနဲ့ ရှာပေးနိုင်ကြောင်း တိုက်ရိုက် အတည်ပြုလိုက်ပါပြီ။
-    sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 18.1 (Theorem 18.1 Implementation)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - id: sel-io
-        type: editor.select
-        at: { mark: l2-sel }
+        target:
+          by: testId
+          value: btree-meta
+        textContains: HEIGHT 2 · 2 SPLITS
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: two
+        id: at-two
+        type: preview.point
+        target:
+          by: testId
+          value: btree-meta
+      - at:
+          mark: reason
+        id: at-reason
+        type: editor.point
         target:
           file: algorithm.js
-          text: "export function bTreeMaxPages(n, t) {"
+          text: median = full.keys[t - 1]
+          occurrence: 1
+      - at:
+          mark: place
+        id: at-place
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: parent.keys.splice(idx, 0, median)
+          occurrence: 1
+  - id: bound
+    chapter: အမြင့်ဆုံး ဖြစ်နိုင်တဲ့ ပုံစံ
+    narration: |
+      [[mark:size]] အခု စာရင်းတစ်ခုလုံးမှာ key ဘယ်နှလုံးရှိလဲပဲ သိတယ်။ အဆိုးဆုံး ဘယ်နှထပ် ဆင်းရနိုင်မလဲ။ ဒီမေးခွန်းမှာ page တွေ အပြည့်ထည့်ထားတာကို ယူတွက်သင့်သလား။
+      [[mark:sparse]] တတ်နိုင်သမျှ နည်းနည်းစီ ထည့်မှ ပိုမြင့်လို့ရမယ်။ root တစ်ခုတည်းမှာ key တစ်ခု ရှိရင် ရပြီ။ အမြင့်ကို ဒီနေရာက စပြီး ဆင်းရတဲ့ လင့်ခ် အရေအတွက်နဲ့ ရေမယ်။
+      [[mark:children]] နောက်တစ်ထပ်ဆင်းရင် root အောက်မှာ အနည်းဆုံး နှစ်ရွက်။ တစ်ရွက်စီမှာ အနည်းဆုံး t ထဲက ၁ နုတ်သလောက် key ရှိရမယ်။
+      [[mark:third]] နောက်ထပ် ဆင်းရင် အဲဒီနှစ်ရွက်ရဲ့ အောက်မှာ တစ်ရွက်စီကနေ အနည်းဆုံး t လမ်းစီ ပွားမယ်။ t ကို ၂ ထားရင် တစ်၊ နှစ်၊ လေးနဲ့ စုစုပေါင်း အနည်းဆုံး ၇ လုံးပဲ။
+      [[mark:bill]] page တစ်ရွက်မှာ ဘယ်နှခု ဆံ့သလဲနဲ့ စာရင်းပါ key အရေအတွက်ကနေ အမြင့်ကို ကန့်ကြည့်ရအောင်။
+      [[mark:base]] အလွတ် မဟုတ်တဲ့ root မှာ key အနည်းဆုံး တစ်လုံး။ သူ့အောက် ထပ်ဆင်းရသေးရင် ကလေး အနည်းဆုံး နှစ်ယောက်။
+      [[mark:below]] ကျန်တဲ့ page တိုင်းမှာ အနည်းဆုံး t ထဲက ၁ နုတ်သလောက်။ အထပ်လိုက် နှစ်ရွက်၊ t ရဲ့ နှစ်ဆ၊ t နှစ်ထပ်ရဲ့ နှစ်ဆနဲ့ ဆက်သွားမယ်။
+      [[mark:fold]] အဲဒီ page အရေအတွက်တွေ ပေါင်းပြီး တစ်ရွက်စာ အနည်းဆုံး key နဲ့ မြှောက်ရင် ကြားက အပေါင်းအနုတ်တွေ ချေသွားမယ်။ root ပါ ထည့်တော့ အနည်းဆုံး ၂ အမြှောက် t ရဲ့ h ထပ်ထဲက ၁ နုတ်ထားသလောက်။
+      [[mark:log]] ဒီမညီမျှခြင်းကို h အတွက် ပြန်ရှင်းရင် log base t ရတယ်။ အောက်ဘက် ကိန်းပြည့် ယူပြီး root အတွက် တစ်ပေါင်းလိုက်ရင် ဖတ်ရမယ့် page အရေအတွက်ရဲ့ အပေါ်ကန့်သတ်ချက် ရပြီ။
+      [[mark:extra]] လင့်ခ် သုံးခု ဆင်းရတဲ့ လမ်းတစ်လမ်းမှာ page လေးရွက် ရှိတယ်။ တစ်ပိုနေတာ အစမှာ root တစ်ရွက် ဖတ်ရလို့ပါ။
+    sources:
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, §§18.1–18.2 · B-tree height, disk access and splitting a child
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    actions:
+      - at:
+          mark: size
+        id: at-size
+        type: slide.show
+        slideId: size
+      - at:
+          mark: sparse
+        id: at-sparse
+        type: slide.point
+        target:
+          x: 0.60696
+          y: 0.367
+          width: 0.03107
+          height: 0.08711
+      - at:
+          mark: children
+        id: at-children
+        type: slide.point
+        target:
+          x: 0.49108
+          y: 0.55811
+          width: 0.26284
+          height: 0.08711
+      - at:
+          mark: third
+        id: at-third
+        type: slide.point
+        target:
+          x: 0.41734
+          y: 0.74922
+          width: 0.41033
+          height: 0.08711
+      - id: leave-bill
+        type: slide.close
+        at:
+          mark: bill
+      - at:
+          mark: bill
+        id: at-bill
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - pages-title
+        drawMs: 670
+      - at:
+          mark: base
+        id: at-base
+        type: whiteboard.apply
+        upsertIds:
+          - pages-step1
+          - pages-step1-1
+          - pages-step1-2
+        drawMs: 1275
+      - at:
+          mark: below
+        id: at-below
+        type: whiteboard.apply
+        upsertIds:
+          - pages-step2
+          - pages-step2-1
+        drawMs: 850
+      - at:
+          mark: fold
+        id: at-fold
+        type: whiteboard.apply
+        upsertIds:
+          - pages-step3
+          - pages-step3-1
+        drawMs: 850
+      - at:
+          mark: log
+        id: at-log
+        type: whiteboard.apply
+        upsertIds:
+          - pages-step4
+          - pages-step4-1
+          - pages-step4-2
+        drawMs: 1275
+      - at:
+          mark: extra
+        id: at-extra
+        type: whiteboard.point
+        target:
+          assetId: pages-step3
+  - id: model
+    chapter: စာရင်း သန်းတစ်ထောင်
+    narration: |
+      [[mark:back]] အခု key သန်းတစ်ထောင်နဲ့ ယှဉ်မယ်။ node တစ်ခုကို တစ်ရွက် သတ်မှတ်မယ်။ cache ထဲမှာ တစ်ရွက်မှ မရှိသေးဘူး။ အောက်ဆုံးအထိ လိုက်ဖတ်ရတဲ့ လမ်းအရှည်ကို တွက်မယ်။
+      [[mark:run]] အနိမ့်ဆုံး ဖြစ်အောင် ဆောက်ထားတဲ့ binary tree မှာ တစ်ဆင့်တိုးတိုင်း နေရာ အကြမ်းဖျင်း နှစ်ဆတိုးတယ်။
+      [[mark:binary]] အရှည်ဆုံးလမ်းမှာ အရွက် ၃၀ ဖတ်ရမယ်။ အခု B-tree မှာ t ကို ၅၁၂ လို့ သတ်မှတ်လိုက်ရင် ဘယ်နှရွက်နဲ့ လောက်မလဲ။ တစ်ရွက်ရဲ့ ဆံ့ဝင်မှုကို ဒီပုံစံအတိုင်း ရွေးထားတာပါ။
+      [[mark:init]] ခုနက တွက်ထားတဲ့ ပုံသေနည်းထဲက ၂ နဲ့ စ မယ်။ log ကို ဒသမနဲ့ တွက်မယ့်အစား တစ်ထပ် ထပ်မြင့်လို့ ရသေးသလားလို့ အဆင့်လိုက် စစ်မယ်။
+      [[mark:type]] စာရင်း တစ်ခုလုံးရဲ့ key အရေအတွက်ကို ၁ ပေါင်းထားတာထက် မကျော်သေးသရွေ့ အဆင့်တစ်ဆင့် တိုးမယ်။
+      [[mark:boundary]] တန်းတူဖြစ်ရင်လည်း အဲဒီအမြင့်မှာ လိုတဲ့ အနည်းဆုံး key အရေအတွက် ကွက်တိ ရှိနေပြီ။ ဒါကြောင့် ညီတာကိုပါ ထည့်ထားရတယ်။
+      [[mark:calc]] တစ်ခါ ဆင်းတိုင်း အနည်းဆုံး ၅၁၂ လမ်းစီ ခွဲနိုင်တဲ့ အထပ်တွေကြောင့် အဖြေက အတော် လျော့သွားမယ်။
+      [[mark:reads]] အများဆုံး လေးရွက်။ ဒါဟာ စက်ပေါ်မှာ စောင့်ရမယ့် အချိန်ကို တိုင်းထားတာ မဟုတ်ဘူး။ တကယ်သုံးတဲ့အခါ page အရွယ်၊ key အရှည်၊ cache ထဲ ဘာရှိပြီးသားလဲ ဆိုတာပါ ကြည့်ရမယ်။
+    sources:
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, §§18.1–18.2 · B-tree height, disk access and splitting a child
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+      - title: Donald E. Knuth — The Art of Computer Programming, vol. 3, §6.2.4 · Multiway trees
+        url: https://www-cs-faculty.stanford.edu/~knuth/taocp.html
+    actions:
+      - id: leave-back
+        type: whiteboard.apply
+        at:
+          mark: back
+        open: false
+      - id: click-io1
+        type: preview.click
+        at:
+          mark: run
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: run-io-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-bin-30
+        type: expect.preview
+        at:
+          afterAction: click-io1
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: io-bin
+        textContains: 30 pages
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: binary
+        id: at-binary
+        type: preview.point
+        target:
+          by: testId
+          value: io-bin
+      - at:
+          mark: init
+        id: at-init
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: scale = 2
           occurrence: 1
       - id: type-io
         type: editor.type
-        at: { mark: l2-type }
+        at:
+          mark: type
         cadence: block
         target:
           file: algorithm.js
-          after: "export function bTreeMaxPages(n, t) {\n"
+          after: |2
+              let scale = 2;
           occurrence: 1
-        text: "  return 1 + Math.floor(Math.log((n + 1) / 2) / Math.log(t));\n"
+        text: |2
+            pages = 1;
+            while (scale * t <= n + 1) {
+              scale *= t;
+              pages += 1;
+            }
+      - id: check-edit-1
+        type: expect.file
+        at:
+          afterAction: type-io
+        path: algorithm.js
+        contains: |-
+          pages = 1;
+            while (scale * t <= n + 1) {
+              scale *= t;
+              pages += 1;
+            }
       - id: expect-reload
         type: expect.preview
-        at: { afterAction: type-io }
+        at:
+          afterAction: check-edit-1
         timeoutMs: 8000
-        target: { by: testId, value: lab-title }
-        textContains: "B-Tree Page Split"
-        retry: { maxAttempts: 3, delayMs: 500 }
-      - id: click-io2
-        type: preview.click
-        at: { mark: l2-io2 }
-        timeoutMs: 5000
-        target: { by: testId, value: run-io-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
-      - id: expect-bt-4
-        type: expect.preview
-        at: { afterAction: click-io2 }
-        timeoutMs: 5000
-        target: { by: testId, value: io-bt }
-        textContains: "4 pages"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - {
-          id: pt-io,
-          type: preview.point,
-          at: { mark: l2-res },
-          target: { by: testId, value: io-panel },
-        }
-
-  - id: bplus-database-engineering
-    chapter: Senior Engineer အမြင် — B+-Trees (PostgreSQL / InnoDB) နဲ့ LSM-Trees
-    narration: >-
-      [[mark:s3-open]] PostgreSQL၊ MySQL InnoDB နဲ့ SQLite တို့မှာ ရိုးရိုး B-Tree ထက်
-      B+-Tree ကို ဘာလို့ ရွေးကြသလဲ ကြည့်ကြမယ်။
-      [[mark:s3-leaf]] အပေါ်က B+-Tree ပုံကို ကြည့်ပါ။ Data row အားလုံးကို အောက်ဆုံး Leaf
-      Page တွေမှာပဲ ထားပြီး Leaf တစ်ပြားနဲ့တစ်ပြား Doubly-Linked List ချိတ်ထားပါတယ်။
-      SQL range query ဖြစ်တဲ့ BETWEEN 20 AND 80 ရှာတဲ့အခါ Leaf 1 ကို တစ်ခါ ရှာပြီးတာနဲ့
-      Tree အပေါ် ပြန်တက်စရာ မလိုဘဲ Leaf ချင်း တိုက်ရိုက် ဆက်တိုက် ဖတ်သွားနိုင်ပါတယ်။
-      [[mark:s3-fan]] ဒုတိယ — Internal node တွေထဲမှာ row payload မထည့်ဘဲ Routing Key နဲ့
-      Pointer ပဲ ထည့်လို့ 16KB InnoDB page တစ်ပြားမှာ Key ၁,၀၀၀ ကျော် ဆံ့ပြီး အပေါ် ၂ လွှာကို
-      RAM Buffer Pool ထဲ cache ထားနိုင်ပါတယ်။
-      [[mark:s3-lsm]] တတိယ — Read များတဲ့ PostgreSQL နဲ့ MySQL မှာ B+-Tree သုံးပြီး၊
-      Write အရမ်းများတဲ့ RocksDB နဲ့ Cassandra မှာတော့ Sequential Append နဲ့ External Merge Sort
-      သုံးတဲ့ LSM-Tree ကို ရွေးချယ်ကြပါတယ်။
-    sources:
-      - {
-          title: "Donald E. Knuth — TAOCP Vol. 3, §6.2.4 (B+-Trees & Multiway External Search)",
-          url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html",
-        }
-      - {
-          title: "Steven S. Skiena — The Algorithm Design Manual, 3rd ed. (External Memory & B-Trees)",
-          url: "https://www.algorist.com/",
-        }
-    actions:
-      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-bplus-databases }
-      - { id: pt-s3-leaf, type: slide.point, at: { mark: s3-leaf }, target: { x: 0.50, y: 0.44 } }
-      - { id: pt-s3-fan, type: slide.point, at: { mark: s3-fan }, target: { x: 0.50, y: 0.72 } }
-      - { id: pt-s3-lsm, type: slide.point, at: { mark: s3-lsm }, target: { x: 0.80, y: 0.72 } }
-
-  - id: recap-and-handover
-    chapter: အနှစ်ချုပ်နဲ့ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်း
-    narration: >-
-      [[mark:s4-open]] သင်ခန်းစာ ၁၁ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
-      [[mark:s4-12]] ပထမ — L1 Cache ၁ နာနိုစက္ကန့်နဲ့ NVMe SSD ၁၀၀,၀၀၀ နာနိုစက္ကန့် ကွာခြားလို့
-      External-Memory မှာ Page Transfer ကို လျှော့ရပါတယ်။ ဒုတိယ — Proactive Median Split ကြောင့်
-      B-Tree ဟာ Root မှာပဲ ကြီးထွားပြီး Leaf အားလုံး အမြင့် အမြဲ တူပါတယ်။
-      [[mark:s4-34]] တတိယ — CLRS Theorem 18.1 ဖြင့် ၁ ဘီလီယံ record ကို Page ၄ ပြားတည်းနဲ့
-      ရှာနိုင်ကြောင်း သက်သေပြခဲ့ပါတယ်။ စတုတ္ထ — B+-Tree ဟာ Leaf Linked-List နဲ့ High Fanout
-      ကြောင့် Database index တွေရဲ့ ကျောရိုး ဖြစ်ပါတယ်။
-      [[mark:s4-try]] အခု ဒီနေရာမှာ Pause လုပ်ပြီး algorithm.js ထိပ်က PAGE_DEGREE_T ကို ၅၁၂ ကနေ
-      ၁,၀၂၄ ပြောင်းပြီး Compute I/O နှိပ်စမ်းကြည့်ပါ။ [[mark:s4-next]] နောက်သင်ခန်းစာ ၁၂ —
-      Module 3 ရဲ့ နောက်ဆုံးသင်ခန်းစာမှာ Disjoint-Set Union၊ Path Compression နဲ့ Robert Tarjan
-      ရဲ့ Inverse Ackermann alpha of n သီအိုရီကို လေ့လာကြမယ် ခင်ဗျာ။
-    sources:
-      - {
-          title: "CLRS 4e Ch. 18 · Knuth TAOCP Vol. 3 §6.2.4 · Skiena",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-recap }
-      - { id: pt-s4-12, type: slide.point, at: { mark: s4-12 }, target: { x: 0.27, y: 0.42 } }
-      - { id: pt-s4-34, type: slide.point, at: { mark: s4-34 }, target: { x: 0.27, y: 0.70 } }
-      - { id: close-s4, type: slide.close, at: { mark: s4-try } }
-      - id: sel-try
-        type: editor.select
-        at: { mark: s4-try }
+        target:
+          by: testId
+          value: lab-title
+        textContains: B-Tree Page Split
+        retry:
+          maxAttempts: 3
+          delayMs: 500
+      - at:
+          mark: boundary
+        id: at-boundary
+        type: editor.point
         target:
           file: algorithm.js
-          text: "export const PAGE_DEGREE_T = 512;"
+          text: scale * t <= n + 1
           occurrence: 1
-      - id: expect-file-io
+      - id: click-io2
+        type: preview.click
+        at:
+          mark: calc
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: run-io-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-bt-4
+        type: expect.preview
+        at:
+          afterAction: click-io2
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: io-bt
+        textContains: 4 pages
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: reads
+        id: at-reads
+        type: preview.point
+        target:
+          by: testId
+          value: io-bt
+  - id: trial
+    chapter: သုံးထပ်ကနေ လေးထပ်အကူး
+    narration: |
+      [[mark:trial]] အစက နမူနာအသေးအတိုင်း t ကို ၂ ပြန်ယူမယ်။ လေးထပ်အတွက် အနည်းဆုံး တစ်၊ နှစ်၊ လေး၊ ရှစ် ဆိုပြီး လိုမယ်။
+      [[mark:open]] key ၁၄ ခုရှိရင် ဒီလေးထပ်ကို အနည်းဆုံး လိုအပ်သလောက် ဖြည့်လို့ ရပြီလား။
+      [[mark:show]] ခုနက လေးခု ပေါင်းထားတာနဲ့ ၁၄ ကို ယှဉ်ပြီး အဖြေတိုက်ကြည့်မယ်။
+      [[mark:result]] သုံးရွက်ပဲ။ လေးထပ် ဖြစ်နိုင်ဖို့ တစ်လုံး လိုသေးတယ်။
+      [[mark:change]] ဒီမှာ ခဏရပ်ပြီး ၁၄ ကို ၁၅ ပြောင်းကြည့်ပါ။ လေးထပ်အထိ ရှိနိုင်တယ်ဆိုတာနဲ့ လေးထပ် မဖြစ်မနေ ရှိရမယ်ဆိုတာ ဘာကွာလဲ။ page တွေ ပိုပြည့်အောင် ထည့်ကြည့်ရင် သဘောပေါက်လိမ့်မယ်။
+    sources:
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, §§18.1–18.2 · B-tree height, disk access and splitting a child
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    actions:
+      - id: open-trial
+        type: workspace.openFile
+        path: try.js
+        at:
+          mark: trial
+      - id: click-try-case
+        type: preview.click
+        at:
+          mark: open
+        target:
+          by: testId
+          value: try-case
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-input
+        type: expect.preview
+        at:
+          afterAction: click-try-case
+        target:
+          by: testId
+          value: try-input
+        textContains: "14"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: click-try-check
+        type: preview.click
+        at:
+          mark: show
+        target:
+          by: testId
+          value: try-check
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-result
+        type: expect.preview
+        at:
+          afterAction: click-try-check
+        target:
+          by: testId
+          value: try-result
+        textContains: 3 pages
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: check-input
         type: expect.file
-        at: { afterAction: sel-try }
-        path: algorithm.js
-        contains: "Math.log((n + 1) / 2) / Math.log(t)"
-
+        at:
+          afterAction: verify-try-result
+        path: try.js
+        contains: keys = 14
+      - at:
+          mark: result
+        id: at-result
+        type: preview.point
+        target:
+          by: testId
+          value: try-result
+      - at:
+          mark: change
+        id: at-change
+        type: editor.point
+        target:
+          file: try.js
+          text: 14;
+          occurrence: 1
 checks:
-  - { type: timing.p95Ms, max: 300 }
+  - type: timing.p95Ms
+    max: 300

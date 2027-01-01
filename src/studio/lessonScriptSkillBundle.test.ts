@@ -286,6 +286,9 @@ describe("lesson-script skill bundle contract (SKILL-01)", () => {
       expect(guide).toMatch(/estimat/i);
     }
     expect(inRepoSkill).toContain("--no-audio");
+    expect(inRepoSkill).toContain("scripts/studio-check-points.ts");
+    expect(canonicalReference).toContain("scripts/studio-check-points.ts");
+    expect(reference).not.toContain("scripts/studio-check-points.ts");
   });
 
   it("parses one minimal example per advertised lesson type", () => {
@@ -370,6 +373,23 @@ describe("lesson-script skill bundle contract (SKILL-01)", () => {
     const entry = new TextDecoder().decode(files["lesson-script/SKILL.md"]);
     expect(entry).toBe(bundle["SKILL.md"]);
     for (const path of links(entry)) expect(files[`lesson-script/${path}`]).toBeDefined();
+  });
+
+  it.each([
+    "algo-01-algorithms-loop-invariants",
+    "algo-13-greedy-stays-ahead-exchange",
+    "algo-16-dp-foundations-dag",
+  ])("keeps %s runnable on standalone import", (slug) => {
+    const file = slug + ".yaml";
+    const folder = resolve(ROOT, "src/studio/scripts");
+    const original = YAML.parse(readFileSync(resolve(folder, file), "utf8"));
+    const example = parseLessonScript(YAML.parse(bundle["examples/" + file]));
+    if (original.lesson.pdf) {
+      const name = "algorithm-design-festival.pdf";
+      original.lesson.pdf = { name, base64: readFileSync(resolve(folder, name), "base64") };
+    }
+    expect(example).toEqual(parseLessonScript(original));
+    expect(compileWithEstimatedNarration(example, estimateByTokens).warnings).toEqual([]);
   });
 
   it("guides attention from a slide to a workspace control, app state, code and back", () => {

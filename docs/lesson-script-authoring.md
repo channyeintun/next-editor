@@ -221,8 +221,14 @@ picker simply renders without the video.
             bun scripts/studio-render.ts <slug> --no-audio --runs=1
    → or press Test without audio on /studio. Inspect captions, actions and
      checks. To set the recording size in CSS pixels, append e.g.
-     --viewport=1240x562 to the render command. For an audio-free test
-     only, stop here.
+     --viewport=1240x562 to the render command.
+   Inspect  bun scripts/studio-check-points.ts <render-directory>
+   → pass the timestamped folder containing the .ne, manifest and report.
+     It seeks into each point, reading sweep and PDF highlight in the local
+     player with captions enabled, at 412×830 and 1280×810. Use --url=<site>
+     for a different local port. Review failures in studio-out/point-checks/.
+     Watch the movements and check the meaning yourself. For an audio-free
+     test only, stop here.
    Render   for the narrated lesson, leave the dev server running,
             open /studio?plan=<slug> in a real Chrome (reload it after an
             edit), press Start render,

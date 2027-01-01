@@ -1,26 +1,46 @@
-# Module 2 Companion Workbook — Randomization, Order Statistics, Heaps & Hashing
+# Module 2 · Order and lookup
 
-> **သက်ဆိုင်ရာ သင်ခန်းစာများ:** `algo-05-probability-randomized-quicksort` · `algo-06-linear-selection-medians` · `algo-07-heaps-priority-queues` · `algo-08-hashing-universal-perfect`
-> **အဓိက ကျမ်းကိုးစာအုပ်များ:** CLRS 4e (Ch. 5, 6, 7, 9, 11) · Motwani & Raghavan (_Randomized Algorithms_, Ch. 1) · Mitzenmacher & Upfal (_Probability and Computing_, Ch. 1–2, 5, 15) · Sedgewick & Wayne (_Algorithms_ 4e, §2.3–2.4) · Jeff Erickson (_Algorithms_, §1.8) · DPV (§2.4) · Knuth (_TAOCP_ Vol. 3 §5.2.3, §6.4)
-> **အကြံပြု လေ့လာချိန်:** ၃ – ၄ နာရီ
+[သင်ခန်းစာမြေပုံ](../algorithm-design-course.md) · [စမ်းမယ်](../algorithm-design-review.html#lab/06) · [မှတ်စု](../algorithm-design-review.html#notes/06) · [ပုစ္ဆာစာအုပ်](./README.md)
+
+## လေးခုမြောက်ကို ရှာမယ်
+
+ပြိုင်ပွဲပြီးချိန်တွေက `9 4 7 4 6 8 4` မိနစ်။ လူလေးယောက်ကို ဆု ပေးမယ်။ ၄ မိနစ်နဲ့ ပြီးသူတွေကို အုပ်စုတစ်စုအဖြစ် အရင်ထုတ်လိုက်ရင် ကျန်တဲ့သူတွေထဲက ဘယ်အဆင့်ကို ရှာဖို့ လိုသေးလဲ။
+
+<details>
+<summary>အရင် ခန့်မှန်းပြီးမှ ဖွင့်ပါ</summary>
+
+လေးမိနစ်နဲ့ ပြီးတဲ့သူ သုံးယောက်။ တစ်ယောက်ပဲ လိုတော့တယ်။ သူတို့ထက် နောက်ကျသူတွေထဲက အစောဆုံးသူ ၆ မိနစ်ကို ရှာရမယ်။ pivot နဲ့ တူတဲ့သူ အားလုံးကို ရေတွက်ခဲ့လို့ လေးခုမြောက်ကနေ ပထမတစ်ခုကို ရှာဖို့ ပြောင်းနိုင်တာ။
+
+</details>
+
+**တစ်ချက် ပြောင်းမယ်။** ၆ ကို ၄ ပြောင်းပါ။ ဘယ်ဘက်ကိုမှ ဆက်ရှာစရာ မလိုတော့တာ ဘယ်အချက်က ပြောပြလဲ။ လေးယောက်ကြားက အစဉ်ကိုပါ သိချင်ရင် အချိန်တစ်ခုတည်းနဲ့ လုံလောက်သလား။
+
+<details>
+<summary>ပြောင်းပြီးရင်</summary>
+
+အငယ်ဆုံးအချိန် ၄ မိနစ်ရသူ လေးယောက်တိတိ ဖြစ်ပြီ။ သူတို့အချင်းချင်း အစဉ်ခွဲဖို့ တခြား စည်းကမ်းတစ်ခု လိုတယ်။
+
+</details>
+
+**ကိုယ်တိုင် စမ်းဖို့** [05](../algorithm-design-review.html#05) · [06](../algorithm-design-review.html#06) · [07](../algorithm-design-review.html#07) · [08](../algorithm-design-review.html#08)
+
+## Proof & Complexity notes
+
+| Algorithm / Theorem         | အဓိက သင်္ချာအချက်                                                                                          | Worst vs Expected Bound                          |
+| :-------------------------- | :----------------------------------------------------------------------------------------------------- | :----------------------------------------------- |
+| **Randomized quicksort**    | Distinct ranks $i<j$, uniform pivot within each subarray. $\Pr[z_i\text{ compared to }z_j]=2/(j-i+1)$. | Expected $O(n\log n)$, worst $O(n^2)$            |
+| **3-way partition**         | Group smaller, equal, larger keys. Skip the equal block on both recursive calls.                       | All keys equal gives one $\Theta(n)$ pass.       |
+| **BFPRT Median-of-Medians** | $T(n) \le T(\lceil n/5 \rceil) + T(7n/10 + 6) + O(n)$ ($0.2 + 0.7 = 0.9 < 1$)                          | **Deterministic Worst-Case $O(n)$**              |
+| **Bottom-up heap**          | At most $\lfloor n/2^h\rfloor$ nodes can descend $h$ levels. Sum over $h\ge1$.                         | $\Theta(n)$ time                                 |
+| **Universal & FKS Hashing** | $\Pr_{h \in \mathcal{H}}[h(x)=h(y)] \le \frac{1}{m}$, Level-2 size $n_j^2$                             | Universal $O(1)$ exp · FKS **$O(1)$ worst-case** |
 
 ---
 
-## Pre-Flight Proof & Complexity Quick-Reference
+## Problem 1 · Randomized QuickSort Indicator-Variable Comparison Proof
 
-| Algorithm / Theorem         | အဓိက သင်္ချာအချက်                                                                                                                 | Worst vs Expected Bound                              |
-| :-------------------------- | :---------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------- |
-| **Randomized QuickSort**    | $\Pr[z_i \text{ vs } z_j] = \frac{2}{j-i+1} \implies \mathbb{E}[C] \le 2n \ln n$                                              | Expected $O(n \log n)$, Worst $O(n^2)$               |
-| **3-Way Partition (DNF)**   | `< pivot \| == pivot \| > pivot` (All-equal keys ကို $O(n)$!)                                                                   | Duplicates များလျှင် $\Theta(n)$                       |
-| **BFPRT Median-of-Medians** | $T(n) \le T(\lceil n/5 \rceil) + T(7n/10 + 6) + O(n)$ ($0.2 + 0.7 = 0.9 < 1$)                                                 | **Deterministic Worst-Case $O(n)$**                  |
-| **Floyd's `BUILD-HEAP`**    | $\sum_{h=0}^{\lfloor \log_2 n \rfloor} \lceil \frac{n}{2^{h+1}} \rceil \cdot h \le n \sum_{h=0}^\infty \frac{h}{2^{h+1}} = n$ | **Exact $O(n)$** (Insert loop $O(n \log n)$ ထက် မြန်!) |
-| **Universal & FKS Hashing** | $\Pr_{h \in \mathcal{H}}[h(x)=h(y)] \le \frac{1}{m}$, Level-2 size $n_j^2$                                                    | Universal $O(1)$ exp · FKS **$O(1)$ worst-case**     |
+ပြန်ကြည့်ဖို့ [05](../algorithm-design-review.html#notes/05)
 
----
-
-## Problem 1 (`★☆☆☆☆` — Randomized QuickSort Indicator-Variable Comparison Proof)
-
-**Reference:** _CLRS 4e_ §7.4.2 · _Motwani & Raghavan_ §1.1 · _Roughgarden_ Pt. 1 Ch. 5
+_CLRS 4e_ §7.4.2 · _Motwani & Raghavan_ §1.1 · _Roughgarden_ Pt. 1 Ch. 5
 
 Distinct keys $n$ ခုကို Sorted order ဖြင့် $z_1 < z_2 < \dots < z_n$ ဟု နာမည်ပေးထားပါစေ။ Randomized QuickSort တွင် —
 
@@ -29,21 +49,21 @@ Distinct keys $n$ ခုကို Sorted order ဖြင့် $z_1 < z_2 < \dot
 3. Linearity of Expectation ဖြင့် Expected total comparisons $\mathbb{E}[X] = 2(n+1)H_n - 4n \le 2n \ln n$ ကို အတိအကျ တွက်ထုတ်ပါ။
 
 <details>
-<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+<summary>အရိပ်အမြွက် ၁</summary>
 
 Sub-range $Z_{ij} = \{z_i, z_{i+1}, \dots, z_j\}$ ထဲမှ **ပထမဆုံး Pivot အဖြစ် အရွေးခံရသော** ဒြပ်စင် $p$ ကို ကြည့်ပါ။ $p$ သည် $z_i$ သို့မဟုတ် $z_j$ ဖြစ်လျှင် ဘာဖြစ်မည်နည်း။ ကြားထဲမှ $z_k$ ($i < k < j$) ဖြစ်လျှင် ဘာဖြစ်မည်နည်း။
 
 </details>
 
 <details>
-<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+<summary>အရိပ်အမြွက် ၂</summary>
 
 $Z_{ij}$ ထဲတွင် ဒြပ်စင် $j - i + 1$ ခု ရှိပြီး အားလုံး ပထမဆုံး Pivot ဖြစ်နိုင်ခြေ တူညီသည်။ $z_i$ နှင့် $z_j$ ယှဉ်ခံရခြင်း $\iff$ ပထမဆုံး Pivot သည် $z_i$ သို့မဟုတ် $z_j$ ဖြစ်ခြင်း ($\frac{2}{j-i+1}$)။ ထို့နောက် $k = j - i$ ပြောင်းပြီး ပေါင်းပါ။
 
 </details>
 
 <details>
-<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် သက်သေပြချက်</summary>
+<summary>ကိုယ်တိုင် စမ်းပြီးမှ အဖြေ ကြည့်ပါ</summary>
 
 1. **At most once:** Two elements are compared ONLY when one of them is chosen as the pivot. After partitioning, the pivot is excluded from all recursive subproblems, so the pair can never be compared again.
 2. **Exact Probability:** Consider the contiguous slice $Z_{ij} = \{z_i, z_{i+1}, \dots, z_j\}$ of size $j - i + 1$. Before any element of $Z_{ij}$ is chosen as a pivot, all elements of $Z_{ij}$ stay in the same subproblem. Let $p$ be the **first** element of $Z_{ij}$ ever chosen as a pivot:
@@ -59,9 +79,11 @@ $Z_{ij}$ ထဲတွင် ဒြပ်စင် $j - i + 1$ ခု ရှိ�
 
 ---
 
-## Problem 2 (`★★☆☆☆` — Dutch National Flag 3-Way QuickSort & Tail-Call Stack Guard)
+## Problem 2 · Dutch National Flag 3-Way QuickSort & Tail-Call Stack Guard
 
-**Reference:** _Sedgewick & Wayne_ §2.3 · _CLRS 4e_ Problem 7-2 & 7-4
+ပြန်ကြည့်ဖို့ [05](../algorithm-design-review.html#notes/05)
+
+_Sedgewick & Wayne_ §2.3 · _CLRS 4e_ Problem 7-2 & 7-4
 
 Standard 2-way Lomuto QuickSort သည် `new Array(10000).fill(7)` ကဲ့သို့ Duplicate များသော input တွင် Pivot ဘယ်/ညာ မညီတော့ဘဲ $\Theta(n^2)$ ကျဆင်းကာ Call Stack overflow ဖြစ်နိုင်သည်။
 
@@ -69,7 +91,7 @@ Standard 2-way Lomuto QuickSort သည် `new Array(10000).fill(7)` ကဲ့�
 2. **Tail-Call Elimination (CLRS Problem 7-4):** Subarray အသေးဘက်ကိုသာ Recurse လုပ်ပြီး အကြီးဘက်ကို `while` loop ဖြင့် ဆက်သွားစေခြင်းဖြင့် Worst-case Call Stack Depth သည် အမြဲ $O(\log n)$ အောက် ရှိကြောင်း သက်သေပြ၍ ကုဒ်ထဲ ထည့်သွင်းပါ။
 
 <details>
-<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+<summary>အရိပ်အမြွက် ၁</summary>
 
 3-way partition invariant (`[lo..hi]`):
 
@@ -81,14 +103,14 @@ Standard 2-way Lomuto QuickSort သည် `new Array(10000).fill(7)` ကဲ့�
 </details>
 
 <details>
-<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+<summary>အရိပ်အမြွက် ၂</summary>
 
 Partition ပြီးလျှင် ဘယ်ဘက် `[lo, lt - 1]` နှင့် ညာဘက် `[gt + 1, hi]` နှစ်ခုကို ယှဉ်ပါ — အရွယ်သေးသောဘက်ကို `quickSort3Way` ခေါ်ပြီး အကြီးဘက်အတွက် `lo = gt + 1` သို့မဟုတ် `hi = lt - 1` ပြောင်းကာ `while (lo < hi)` ဆက်ပတ်ပါ။ အသေးဘက်သည် အရွယ် $\le n/2$ အမြဲဖြစ်သဖြင့် Stack depth $\le \log_2 n$!
 
 </details>
 
 <details>
-<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် Reference Code</summary>
+<summary>ကိုယ်တိုင် စမ်းပြီးမှ အဖြေ ကြည့်ပါ</summary>
 
 ### Stack Depth Proof
 
@@ -159,37 +181,39 @@ console.assert(rMix.maxDepth <= Math.ceil(Math.log2(1000)) + 1, "Worst-case O(lo
 
 ---
 
-## Problem 3 (`★★★☆☆` — BFPRT Deterministic $O(n)$ Median-of-Medians & Why Group Size 3 Fails)
+## Problem 3 · Deterministic selection and the limits of the recurrence
 
-**Reference:** _CLRS 4e_ §9.3 & Ex. 9.3-1 · _Erickson_ §1.8 · _DPV_ §2.4
+ပြန်ကြည့်ဖို့ [06](../algorithm-design-review.html#notes/06)
+
+_CLRS 4e_ §9.3 & Ex. 9.3-1 · _Erickson_ §1.8 · _DPV_ §2.4
 
 1. BFPRT (Blum-Floyd-Pratt-Rivest-Tarjan) Algorithm တွင် Group Size 5 ကို သုံးလျှင် အနည်းဆုံး $\frac{3}{10}n - 6$ ခု ဖယ်ရှားနိုင်ပြီး $T(n) \le T(\lceil n/5 \rceil) + T(7n/10 + 6) + cn$ ဖြစ်ကာ $\frac{1}{5} + \frac{7}{10} = \frac{9}{10} < 1$ ကြောင့် $T(n) = O(n)$ ဖြစ်ကြောင်း Substitution Method ဖြင့် ပြပါ။
-2. **Why Group Size 3 Fails (CLRS Ex. 9.3-1):** Group Size 5 အစား 3 သုံးလိုက်လျှင် Recurrence မည်သို့ ပြောင်းသွားပြီး ဘာကြောင့် $O(n)$ မရတော့ကြောင်း သက်သေပြပါ။
+2. အုပ်စုတစ်စုကို သုံးခုစီ ပြောင်းလိုက်ရင် အရင် သက်သေထဲက ဘယ်အဆင့် မရတော့တာလဲ။ အထက်ကန့်သတ်ချက်တစ်ခုနဲ့ အောက်ကန့်သတ်ချက်တစ်ခုကို ခွဲပြပါ။
 3. Deterministic `bfprtSelect(arr, k)` (0-indexed $k$-th smallest) ကို ရေးသားပြီး စမ်းသပ်ပါ။
 
 <details>
-<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+<summary>အရိပ်အမြွက် ၁</summary>
 
 Group size 3 တွင် Group အရေအတွက် $\lceil n/3 \rceil$ ရှိပြီး median-of-medians ထက် ကြီး/ငယ် သေချာသော Group ထက်ဝက်တိုင်းမှ ၂ လုံးစီ ဖယ်နိုင်သည် $\implies$ ဖယ်နိုင်မှု $\approx 2 \cdot \frac{n}{6} = \frac{n}{3}$, ကျန်မှု $\frac{2}{3}n$။ ထိုအခါ $\frac{1}{3} + \frac{2}{3} = 1$!
 
 </details>
 
 <details>
-<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+<summary>အရိပ်အမြွက် ၂</summary>
 
-- Group size 3: $T(n) = T(n/3) + T(2n/3) + \Theta(n)$ — Level တိုင်းတွင် Work သည် $n$ ဖြစ်နေပြီး အမြင့် $\log_{3/2} n$ ရှိသဖြင့် $\Theta(n \log n)$ ဖြစ်သွားသည်! (Group size 5 သည် $\frac{1}{g} + \frac{3g-1}{4g} < 1 \iff g \ge 5$ ဖြစ်စေသော အငယ်ဆုံး မကိန်းဖြစ်သည်!)
+- သုံးခုစီခွဲရင် $n/3$ နဲ့ $2n/3$ ပေါင်းတာ $n$ ပဲ။ အပေါ်က $T(n)\le dn$ အစားထိုးနည်းမှာ $cn$ အတွက် ဘယ်လောက် နေရာကျန်လဲ။
 
 </details>
 
 <details>
-<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် Reference Code</summary>
+<summary>ကိုယ်တိုင် စမ်းပြီးမှ အဖြေ ကြည့်ပါ</summary>
 
 ### Proof for Group Size 5 vs Group Size 3
 
-- **Group Size 5:** At least half of the $\lceil n/5 \rceil$ groups have medians $\le x^_$, and each such full group has $3$ elements $\le x^_$. Excluding at most $2$ partial/pivot groups, at least $3(\lceil \frac{1}{2}\lceil n/5 \rceil \rceil - 2) \ge \frac{3n}{10} - 6$ elements are $\le x^_$ (and symmetrically $\ge x^_$). Thus the larger partition has size $\le \frac{7n}{10} + 6$. Guess $T(n) \le dn$:
+- **Group Size 5:** At least half of the $\lceil n/5 \rceil$ groups have medians $\le x^{\star}$, and each such full group has $3$ elements $\le x^{\star}$. Excluding at most $2$ partial/pivot groups, at least $3(\lceil \frac{1}{2}\lceil n/5 \rceil \rceil - 2) \ge \frac{3n}{10} - 6$ elements are $\le x^{\star}$ (and symmetrically $\ge x^{\star}$). Thus the larger partition has size $\le \frac{7n}{10} + 6$. Guess $T(n) \le dn$:
   $$T(n) \le d\left(\frac{n}{5} + 1\right) + d\left(\frac{7n}{10} + 6\right) + cn = \frac{9}{10}dn + 7d + cn = dn - \left(\frac{1}{10}dn - 7d - cn\right) \le dn$$
-  for $d = 20c$ and $n \ge 140$!
-- **Group Size 3 Failure:** Median-of-3 gives $2$ elements per half-group $\implies$ at least $\frac{n}{3}$ eliminated, leaving $\frac{2n}{3}$. The recurrence becomes $T(n) \approx T(n/3) + T(2n/3) + cn$. Since $\frac{1}{3} + \frac{2}{3} = 1$, every full tree level sums to $cn$, giving $T(n) = \Omega(n \log n)$! $\blacksquare$
+  for $d\ge 20c$ and $n\ge 140$, choosing $d$ large enough to cover the finitely many smaller inputs.
+- **Groups of three.** A single round gives only $T(n)\le T(\lceil n/3\rceil)+T(2n/3+O(1))+O(n)$. The two fractions add to one, so this substitution cannot absorb a further linear term. The comparison recurrence gives an $O(n\log n)$ upper bound. A lower bound on the algorithm would need to show that the costly recursive cases really occur together. This argument leaves that question open.
 
 ### Reference Implementation
 
@@ -228,35 +252,42 @@ for (const k of [0, 1, 31, 63, 100, 126]) {
 
 ---
 
-## Problem 4 (`★★★★☆` — Floyd's $O(n)$ Build-Heap Proof & $O(n \log k)$ $k$-Way Merge)
+## Problem 4 · Floyd's $O(n)$ Build-Heap Proof & $O(n \log k)$ $k$-Way Merge
 
-**Reference:** _CLRS 4e_ §6.3 & Ex. 6.5-9 · _Knuth TAOCP_ Vol. 3 §5.2.3
+ပြန်ကြည့်ဖို့ [07](../algorithm-design-review.html#notes/07)
 
-1. Node $n$ ခုပါ Binary Heap တွင် Height $h$ ရှိသော Node အရေအတွက်သည် $\lceil n / 2^{h+1} \rceil$ ထက် မကျော်ကြောင်း ပြပြီး၊ $\sum_{h=0}^{\infty} \frac{h}{2^h} = 2$ ကို အသုံးပြု၍ `BUILD-HEAP` သည် $O(n)$ ဖြစ်ကြောင်း သက်သေပြပါ။
+_CLRS 4e_ §6.3 & Ex. 6.5-9 · _Knuth TAOCP_ Vol. 3 §5.2.3
+
+1. Heap ကို ၁ ကနေ နံပါတ်တပ်ပါ။ အောက်ကို အနည်းဆုံး $h$ ဆင့် ဆင်းနိုင်တဲ့ node အရေအတွက်ကို ရေပြီး `BUILD-HEAP` က $O(n)$ အတွင်း ပြီးတာ သက်သေပြပါ။
 2. Sorted array $k$ ခု (စုစုပေါင်း element $n$ ခု) ကို Min-Heap ဖြင့် $O(n \log k)$ time, $O(k)$ auxiliary space ဖြင့် ပေါင်းစည်းပေးသော `mergeKSorted(arrays)` ကို ရေးပါ။ _(Database External Merge Sort နှင့် Log Aggregator များ၏ အသက်ဖြစ်သည်။)_
 
 <details>
-<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+<summary>အရိပ်အမြွက် ၁</summary>
 
-$\sum_{h=0}^{\infty} \frac{h}{2^h}$ တွက်ရန် $S = \frac{1}{2} + \frac{2}{4} + \frac{3}{8} + \dots$ ကို $S - \frac{1}{2}S$ နုတ်ကြည့်ပါ — Geometric series $\frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \dots = 1$ ထွက်လာသဖြင့် $S = 2$!
+နေရာ $i$ ကနေ ဘယ်ဘက်ကိုပဲ $h$ ဆင့် ဆင်းရင် $2^h i$ ကို ရောက်တယ်။ $n=9$ မှာ တစ်ဆင့်၊ နှစ်ဆင့်၊ သုံးဆင့်အထိ ဆင်းနိုင်တဲ့ နေရာတွေကို သီးခြား ရေပါ။
 
 </details>
 
 <details>
-<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+<summary>အရိပ်အမြွက် ၂</summary>
 
 `mergeKSorted` တွင် Array တစ်ခုစီ၏ ပထမ element `{ val, arrIdx, elemIdx }` $k$ ခုကို Heap ထဲ ထည့်ပြီး `buildMinHeap` ($O(k)$) လုပ်ပါ။ ထို့နောက် Min ကို extract လုပ်တိုင်း ထို array ၏ နောက် element ကို heap root နေရာ အစားထိုးပြီး `siftDown(0)` လုပ်ပါ (extract+insert ၂ ကြိမ်အစား ၁ ကြိမ်တည်း!)။
 
 </details>
 
 <details>
-<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် Reference Code</summary>
+<summary>ကိုယ်တိုင် စမ်းပြီးမှ အဖြေ ကြည့်ပါ</summary>
 
-### Exact $O(n)$ `BUILD-HEAP` Proof
+### Counting the work of `BUILD-HEAP`
 
-A node at height $h$ sits at the root of a subtree whose left and right subtrees below it pack at least $2^h$ nodes (excluding the rightmost partial path), so at most $\lceil n / 2^{h+1} \rceil$ nodes have height $h$. Sifting down a node of height $h$ takes $O(h)$ work:
-$$T(n) \le \sum_{h=0}^{\lfloor \log_2 n \rfloor} \left\lceil \frac{n}{2^{h+1}} \right\rceil \cdot c h \le c n \sum_{h=0}^{\infty} \frac{h}{2^{h+1}} = \frac{cn}{2} \sum_{h=0}^{\infty} \frac{h}{2^h}$$
-For $S = \sum_{h=1}^{\infty} \frac{h}{2^h}$, subtracting $\frac{1}{2}S = \sum_{h=1}^{\infty} \frac{h}{2^{h+1}}$ gives $\frac{1}{2}S = \sum_{h=1}^{\infty} \frac{1}{2^h} = 1 \implies S = 2$. Hence $T(n) \le cn = O(n)$! $\blacksquare$
+In a one-based complete binary heap, node $i$ has a descendant $h$ levels below it exactly when $2^h i\le n$. Count a node once for each level it could descend. For nine items the counts are 4, 2, 1. That gives at most seven downward moves. In general,
+
+$$
+\sum_{h=1}^{\lfloor\log_2 n\rfloor}\left\lfloor\frac{n}{2^h}\right\rfloor
+\le n\sum_{h=1}^{\infty}2^{-h}=n.
+$$
+
+The bottom-up pass also visits every internal node once, so total work is $\Theta(n)$. This counts descent levels. A single level can require multiple key comparisons.
 
 ### Reference Implementation (`k`-Way Merge in $O(n \log k)$)
 
@@ -312,17 +343,19 @@ console.assert(
 
 ---
 
-## Problem 5 (`★★★★★` — Senior Engineer Security: Universal Hashing Proof & FKS Perfect Hash Table)
+## Problem 5 · A two-level dictionary for a fixed set of ticket numbers
 
-**Reference:** _CLRS 4e_ §11.3.3 & §11.5 · _Mitzenmacher & Upfal_ Ch. 15
+ပြန်ကြည့်ဖို့ [08](../algorithm-design-review.html#notes/08)
 
-Fixed hash function $h(k) = k \bmod m$ သည် Attacker က $m$ ၏ ဆတိုးကိန်း $0, m, 2m, \dots$ များ ပို့လိုက်ရုံဖြင့် HashDoS $O(n)$ per lookup ဖြစ်သွားသည်။
+_CLRS 4e_ Ch. 11 · [MIT 6.046J L8, universal and perfect hashing](https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/5e4c05ec33ad4e733c1e6a247f21d1de_MIT6_046JS15_lec08.pdf)
+
+လက်မှတ်နံပါတ်တွေကို အံဆွဲ ၁၀၀ ထဲမှာ သိမ်းမယ်။ နံပါတ်တိုင်း ၀၀ နဲ့ ဆုံးရင် နောက်ဆုံးနှစ်လုံးနဲ့ အံဆွဲရွေးတာက အားလုံးကို တစ်အံတည်း ပို့မိမယ်။ သိမ်းမယ့် နံပါတ်တွေကို ကြိုသိထားရင် အံခွဲတွေ ဘယ်လို ချမလဲ။
 
 1. Prime $p > U$ နှင့် Random $(a, b) \in \{1,\dots,p-1\} \times \{0,\dots,p-1\}$ ရွေးသော Carter-Wegman family $h_{a,b}(x) = ((ax + b) \bmod p) \bmod m$ သည် **Universal** ($\Pr[h(x) = h(y)] \le 1/m$ for any $x \ne y$) ဖြစ်ကြောင်း သက်သေပြပါ။
-2. Static dictionary $S$ ($n$ keys) အတွက် **FKS Two-Level Perfect Hash Table** (`buildPerfectHash(keys)`) ကို ရေးသားပါ — Level-1 တွင် $\sum n_j^2 \le 4n$ ဖြစ်အောင် ရွေးပြီး Level-2 bucket $j$ တိုင်းတွင် Size $n_j^2$ ဖြင့် **Collision = 0 (Guaranteed $O(1)$ Worst-Case Lookup!)** ဖြစ်ကြောင်း စမ်းသပ်ပါ။
+2. Static dictionary $S$ ($n$ keys) အတွက် **FKS Two-Level Perfect Hash Table** (`buildFksPerfectHash(keys)`) ကို ရေးသားပါ — Level-1 တွင် $\sum n_j^2 \le 4n$ ဖြစ်အောင် ရွေးပြီး Level-2 bucket $j$ တိုင်းတွင် Size $n_j^2$ ဖြင့် **Collision = 0 (Guaranteed $O(1)$ Worst-Case Lookup!)** ဖြစ်ကြောင်း စမ်းသပ်ပါ။
 
 <details>
-<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+<summary>အရိပ်အမြွက် ၁</summary>
 
 1. $x \ne y \pmod p$ အတွက် $r = (ax + b) \bmod p$ နှင့် $s = (ay + b) \bmod p$ ကို ကြည့်ပါ — $(a, b)$ နှင့် distinct pair $(r, s)$ ကြား Bijection ရှိသည်! ($a = (r-s)(x-y)^{-1} \bmod p$, $b = (r - ax) \bmod p$)။
 2. FKS Level-1 တွင် $\mathbb{E}[\sum n_j^2] = n + 2 \sum_{x < y} \Pr[h(x)=h(y)] \le n + 2\binom{n}{2}\frac{1}{m} < 2n$ ($m = n$ တွင်)! Markov's Inequality အရ $\Pr[\sum n_j^2 \ge 4n] \le 1/2$ ဖြစ်သဖြင့် Expected $2$ trials တည်းနှင့် ရသည်!
@@ -330,26 +363,37 @@ Fixed hash function $h(k) = k \bmod m$ သည် Attacker က $m$ ၏ ဆတိ�
 </details>
 
 <details>
-<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+<summary>အရိပ်အမြွက် ၂</summary>
 
 Level-2 bucket $j$ ($n_j$ keys) အတွက် $m_j = n_j^2$ ထားလျှင် $\mathbb{E}[\text{collisions}] \le \binom{n_j}{2} \frac{1}{n_j^2} < \frac{1}{2}$ ဖြစ်သဖြင့် တစ်ကြိမ်စမ်းတိုင်း Zero-collision ရနိုင်ခြေ $> 50\%$ ရှိပြီး Expected $< 2$ trials ဖြင့် Collision-free table ရသည်!
 
 </details>
 
 <details>
-<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် Reference Code</summary>
+<summary>ကိုယ်တိုင် စမ်းပြီးမှ အဖြေ ကြည့်ပါ</summary>
 
 ### Carter-Wegman Universal Proof
 
 Fix distinct $x \ne y \in \{0, \dots, p-1\}$. Set $r = (ax + b) \bmod p$ and $s = (ay + b) \bmod p$. Since $a \in \{1, \dots, p-1\}$ and $x \not\equiv y \pmod p$, we have $r \ne s$. Conversely, for every ordered pair $(r, s)$ with $r \ne s$, the linear system over field $\mathbb{Z}_p$ has a unique solution $a = (r - s)(x - y)^{-1} \bmod p \ne 0$ and $b = (r - ax) \bmod p$. Hence $(r, s)$ is uniformly distributed over all $p(p-1)$ distinct pairs. For a fixed $r$, at most $\lceil p/m \rceil - 1 \le \frac{p-1}{m}$ distinct values of $s \ne r$ satisfy $s \equiv r \pmod m$. Therefore:
 $$\Pr_{a,b}[h_{a,b}(x) = h_{a,b}(y)] \le \frac{p \cdot \frac{p-1}{m}}{p(p-1)} = \frac{1}{m} \quad \blacksquare$$
 
-### Reference Implementation (FKS Two-Level $O(1)$ Worst-Case Perfect Hash)
+### A small reproducible dictionary
+
+The probability calculation above assumes independent uniform samples. The fixed generator below makes the exercise repeatable. It can run out of attempts. Feed it small sets of distinct integers from the stated universe. Once built, the dictionary needs at most two table probes, followed by checking the actual key.
 
 ```js
 function buildFksPerfectHash(keys) {
   const n = keys.length;
-  const p = 1000003; // Prime > universe
+  const p = 1000003;
+  const inRange = (x) => Number.isInteger(x) && 0 <= x && x < p;
+  if (!keys.every(inRange) || new Set(keys).size !== n) {
+    throw new RangeError("Expected distinct integers from 0 through 1000002");
+  }
+  if (n === 0) return { has: () => false, totalSpace: 0 };
+  let remaining = 100 * (n + 1);
+  function countTrial() {
+    if (--remaining < 0) throw new Error("No table found within the exercise budget");
+  }
   let seed = 2026;
   const nextRand = (lo, hi) => {
     seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff;
@@ -361,6 +405,7 @@ function buildFksPerfectHash(keys) {
   // Level 1: find h1 with sum(n_j^2) <= 4n
   let a1, b1, buckets;
   while (true) {
+    countTrial();
     a1 = nextRand(1, p - 1);
     b1 = nextRand(0, p - 1);
     buckets = Array.from({ length: n }, () => []);
@@ -375,6 +420,7 @@ function buildFksPerfectHash(keys) {
     if (bk.length === 1) return { a: 0, b: 0, m: 1, slots: [bk[0]] };
     const mj = bk.length * bk.length;
     while (true) {
+      countTrial();
       const aj = nextRand(1, p - 1);
       const bj = nextRand(0, p - 1);
       const slots = new Array(mj).fill(null);
@@ -393,6 +439,7 @@ function buildFksPerfectHash(keys) {
 
   const totalSpace = level2.reduce((s, t) => s + (t ? t.m : 0), 0);
   const has = (x) => {
+    if (!inRange(x)) return false;
     const t = level2[hashFn(a1, b1, n, x)];
     if (!t) return false;
     return t.slots[hashFn(t.a, t.b, t.m, x)] === x;
@@ -406,16 +453,20 @@ const fks = buildFksPerfectHash(advKeys);
 console.assert(fks.totalSpace <= 400, `Linear O(n) space: ${fks.totalSpace}`);
 for (const k of advKeys) console.assert(fks.has(k), `Missing key ${k}`);
 console.assert(!fks.has(101) && !fks.has(9999), "Non-members rejected in exact O(1)");
+console.assert(!fks.has(-1) && !fks.has(1.25) && !fks.has(1000003));
+console.assert(!buildFksPerfectHash([]).has(1));
 ```
 
 </details>
 
 ---
 
-## Module 2 Mastery Self-Audit
+## Module 2 · ကိုယ့်ကိုယ်ကို စစ်မယ်
 
 - [ ] Randomized QuickSort ၏ $\frac{2}{j-i+1}$ Indicator-variable သက်သေပြချက်ကို အလွတ်ရေးပြနိုင်ပြီ။
-- [ ] Duplicate-heavy data နှင့် Worst-case Stack overflow ကို 3-Way Partition + Tail-Call Elimination ဖြင့် ကာကွယ်တတ်ပြီ။
-- [ ] BFPRT တွင် Group Size 5 ဘာကြောင့် $O(n)$ ဖြစ်ပြီး Group Size 3 ဘာကြောင့် ကျရှုံးကြောင်း ရှင်းပြနိုင်ပြီ။
+- [ ] တန်ဖိုးတူတဲ့ အုပ်စုကို တစ်ခါတည်း ထုတ်ပြီး ပိုငယ်တဲ့ဘက်ပဲ ထပ်ခေါ်ရတဲ့ အကြောင်း ရှင်းပြနိုင်တယ်။
+- [ ] အုပ်စု ငါးခုစီနဲ့ ရတဲ့ linear bound ကို သုံးခုစီနဲ့ ဘာလို့ တိုက်ရိုက် သက်သေပြလို့ မရသလဲ ပြောနိုင်တယ်။
 - [ ] Floyd's `BUILD-HEAP` $O(n)$ proof နှင့် $k$-Way Merge Heap ကို ကိုယ်တိုင် ရေးတတ်ပြီ။
-- [ ] Universal Hashing နှင့် FKS Perfect Hashing ဘာကြောင့် HashDoS ကို အမြစ်ပြတ် ဖယ်ရှားနိုင်ကြောင်း သက်သေပြနိုင်ပြီ။
+- [ ] အံခွဲအရွယ် စုစုပေါင်းနဲ့ နံပါတ်တစ်ခု ရှာရတဲ့ ကုန်ကျစရိတ် ဘာကွာလဲ ပြနိုင်တယ်။
+
+[အပတ်စဉ် အစီအစဉ်](./README.md) · [စာအုပ်ပွဲ](./festival.md) · [မူရင်း ဖတ်စရာ](../algorithm-design-reference.md)

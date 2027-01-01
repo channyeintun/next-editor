@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="my">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Algorithm Analysis &amp; Design</title>
+    <style>
+      %%CSS%%
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="../index.html" id="home">← Algorithms</a><span id="title"></span
+      ><a id="edit">စမ်းမယ် ↗</a>
+    </header>
+    <main>
+      <div id="practice-head" hidden>
+        <span>ကိုယ်တိုင် ရွေးကြည့်မယ်</span>
+        <button id="restart">အစကနေ ဖတ်မယ် →</button>
+      </div>
+      <div class="chapter">
+        <label for="part">CHAPTER</label>
+        <select id="part"></select>
+        <span id="count"></span>
+      </div>
+      <div class="lesson">
+        <section aria-label="ပုံနဲ့ တွက်ပုံ"><div id="visual"></div></section>
+        <aside id="practice" hidden>
+          <h1 id="question"></h1>
+          <div id="options"></div>
+          <p id="instructions">ပုံထဲမှာဖြစ်ဖြစ်၊ ခလုတ်နဲ့ဖြစ်ဖြစ် ရွေးနိုင်တယ်။</p>
+          <p id="reason" role="status"></p>
+          <div id="practice-actions">
+            <button id="large">ပုံချဲ့မယ်</button>
+            <button id="explain">ရှင်းပြချက် ကြည့်မယ် →</button>
+          </div>
+        </aside>
+        <aside id="narrate">
+          <div id="label"></div>
+          <p id="line" aria-live="polite"></p>
+          <div class="foot">
+            <div class="buttons">
+              <button id="back" aria-label="အရင်တစ်ဆင့်">←</button>
+              <button id="next">နောက်တစ်ဆင့် →</button>
+            </div>
+            <input id="seek" aria-label="သင်ခန်းစာ အဆင့်" type="range" min="1" value="1" />
+            <div class="tip">
+              ← &nbsp; → &nbsp; တစ်ဆင့်ချင်း ရွှေ့နိုင်တယ်။<br />
+              <a class="challenge" href="#point-first">ပုံပေါ်မှာ ကိုယ်တိုင် ရွေးကြည့်မယ်</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <dialog id="zoom" aria-label="ပုံကြီး">
+      <button id="close">ပြန်သွားမယ် ×</button>
+      <div id="pan"></div>
+    </dialog>
+    <script id="steps" type="application/json">
+      %%STEPS%%
+    </script>
+    <script>
+      %%JS%%
+    </script>
+  </body>
+</html>

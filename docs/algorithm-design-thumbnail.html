@@ -386,317 +386,307 @@
       // One entry per lesson: [code, slug, module, title lines, real line].
       // Title lines joined by a space match the lesson YAML's title after its prefix.
       const LESSONS = [
-        // Module 0: Discrete Math Bridge (10 focused Feynman lessons: 00a–00j)
+        // Module 0
         [
           "00a",
           "algo-00a-logic-if-then",
           0,
-          ["If-Then Logic၊", "Contrapositive နဲ့", "Counterexamples"],
+          ["If → then —", "နေသာတဲ့နေ့ ထီးယူလာရင်", "ဆရာ ကတိပျက်သလား"],
           "P ⇒ Q  ·  ¬Q ⇒ ¬P  ·  !(A || B) === (!A && !B)",
         ],
         [
           "00b",
           "algo-00b-proof-by-contradiction",
           0,
-          ["Proof by Contradiction —", "ဆန့်ကျင်ဘက် ယူဆပြီး", "ဖမ်းနည်း"],
+          ["Contradiction —", "နည်းနည်းပဲ ကွာတော့ရင်", "အတိအကျ တူပြီလား"],
           "√2 = a / b  ·  a² = 2b²  ·  b² = 2k²",
         ],
         [
           "00c",
           "algo-00c-induction-dominoes",
           0,
-          ["Mathematical Induction —", "Domino အစဉ်နဲ့", "Recursion"],
+          ["Induction —", "လေးကျပ်စီ တိုးသွားရင်", "ဆယ့်သုံးကို ဘယ်က ရမလဲ"],
           "Base Case  ·  (n − 4) + 4  ·  makeCoins(n - 4)",
         ],
         [
           "00d",
           "algo-00d-sums-staircase-geometric",
           0,
-          ["ပုံနဲ့ ပေါင်းနည်း —", "လှေကား၊", "စတုရန်းဖြတ်တမ်းနဲ့ နှစ်ဆတိုး"],
+          ["Finite sums —", "လှေကားနှစ်စင်း ပူးလိုက်ရင်", "လေးထောင့်ကွက် ဘယ်နှကွက် ရမလဲ"],
           "n(n + 1) / 2  ·  2S − S  ·  S = (1 − rⁿ) / (1 − r)",
         ],
         [
           "00e",
           "algo-00e-logarithms-and-harmonic",
           0,
-          ["Logarithms", "(ထက်ဝက်ခွဲ အကြိမ်ရေ) နဲ့", "Harmonic ပဟေဠိ"],
+          ["Logs & harmonic sums —", "ကတ်ခြောက်ဆယ့်လေးကတ်ထဲက", "တစ်ကတ်ကို ခြောက်ခါ မေးရုံနဲ့ ရမလား"],
           "log₂(a × b)  ·  2 × ¼ ≥ 1/2  ·  log₂(171!)",
         ],
         [
           "00f",
           "algo-00f-counting-and-pigeonhole",
           0,
-          ["မရေဘဲ တွက်နည်း —", "Choice Tree၊", "လက်ဆွဲနှုတ်ဆက်နဲ့ Pigeonhole"],
+          ["Counting —", "လူခြောက်ယောက် လက်ဆွဲနှုတ်ဆက်ရင်", "သုံးဆယ်လား၊ ဆယ့်ငါးလား"],
           "C(n, 2) = n(n − 1) / 2  ·  3! = 6  ·  2ⁿ",
         ],
         [
           "00g",
           "algo-00g-probability-expectation",
           0,
-          ["Probability၊", "Base Rate နဲ့", "Expectation ဖြတ်လမ်း"],
+          ["Expectation —", "ပျမ်းမျှ တစ်ယောက်ဆိုတာ", "အခေါက်တိုင်း တစ်ယောက်ပဲလား"],
           "99 / 594 ≈ 17%  ·  E[X + Y] = E[X] + E[Y]",
         ],
         [
           "00h",
           "algo-00h-clock-math-modular",
           0,
-          ["နာရီဒိုင်ခွက် သင်္ချာ —", "Modular Arithmetic နဲ့", "Negative % Bug"],
+          ["Modulo —", "ညသန်းခေါင်ကနေ သုံးနာရီ", "နောက်ဆုတ်ရင် ဘယ်ရောက်မလဲ"],
           "15 mod 12 = 3  ·  ((a % m) + m) % m",
         ],
         [
           "00i",
           "algo-00i-vectors-dot-halfspaces",
           0,
-          ["မြားတွေနဲ့ နေရာခွဲခြင်း —", "Vectors၊ Dot Product နဲ့", "Half-Spaces"],
+          ["Dot product —", "စည်းပေါ် တိတိကျကျ", "ကျရင် လက်ခံမလား"],
           "a · b = a₁×b₁ + a₂×b₂  ·  3x + 2y ≤ 18",
         ],
         [
           "00j",
           "algo-00j-complex-rotations",
           0,
-          ["Complex Number i", "ဆိုတာ ဘာလဲ —", "90° လှည့်ပေးတဲ့ မြား"],
+          ["Complex rotation —", "ညာဘက်က မြားကို ဘာနဲ့ နှစ်ခါ", "မြှောက်ရင် ဘယ်ဘက် ရောက်မလဲ"],
           "i² = −1  ·  e^(iπ) = −1  ·  +90°",
         ],
         [
           "00k",
           "algo-00k-sets-and-binary-bitmasks",
           0,
-          ["Sets (အစုသင်္ကေတ) နဲ့", "Binary Bitmasks", "(မီးခလုတ် အစု)"],
+          ["Sets & bitmasks —", "မီးလုံး လေးလုံးနဲ့ ဘယ်မြို့", "ရောက်ပြီးလဲ မှတ်လို့ရလား"],
           "A ∩ B = {2, 3}  ·  0101 | 0110 = 0111",
         ],
         [
           "00l",
           "algo-00l-floors-ceilings-bounds-telescoping",
           0,
-          ["Floor/Ceiling၊", "Telescoping ပေါင်းနည်းနဲ့", "Bounding ညှပ်တွက်နည်း"],
+          ["Rounding & telescoping —", "ကြက်ဥ ဆယ့်လေးလုံး ထည့်ရင်", "နှစ်ကတ်လား၊ သုံးကတ်လား"],
           "⌊14 / 6⌋  ·  ⌈14 / 6⌉  ·  aₙ − a₀  ·  3n² + 10n ≤ 4n²",
         ],
         [
           "00m",
           "algo-00m-recurrence-unrolling",
           0,
-          ["Recurrence ဖြည်တွက်နည်း —", "ကိုယ့်ကိုယ်ကိုယ် ပြန်ခေါ်တဲ့", "ညီမျှခြင်းများ"],
+          ["Recurrences —", "စာရွက် ရှစ်ရွက်ကို ခွဲပေးလိုက်တာနဲ့", "အလုပ် တစ်ဝက်ပဲ ကျန်တော့လား"],
           "T(n) = 2T(n/2) + n  ·  T(n) = n (log₂ n + 1)",
         ],
         [
           "00n",
           "algo-00n-trees-graphs-handshaking",
           0,
-          ["Graphs နဲ့ Trees အခြေခံ —", "အစက်၊ မျဉ်း၊ Handshaking", "နဲ့ အမြင့်"],
+          ["Trees & graphs —", "လမ်းတစ်ကြောင်း ဖြုတ်တာနဲ့", "ဘာလို့ နှစ်ခု လျော့သွားလဲ"],
           "Σ deg(v) = 2 |E|  ·  |E| = |V| − 1  ·  h ≥ ⌈log₂ L⌉",
         ],
-        // Module 1: Foundations & Complexity
+        // Module 1
         [
           "01",
           "algo-01-algorithms-loop-invariants",
           1,
-          ["Algorithm ဆိုတာ ဘာလဲ —", "RAM Model၊ Insertion Sort", "နဲ့ Loop Invariant"],
+          ["Insertion Sort —", "နံပါတ်ပြား ခြောက်ပြားတူတူ", "ဘာလို့ အလုပ်ပိုရတာလဲ"],
           "n(n − 1) / 2  ·  A[0..j-1] sorted",
         ],
         [
           "02",
           "algo-02-asymptotic-analysis",
           1,
-          ["Asymptotic Analysis —", "Logarithm အခြေခံ၊ O, Ω, Θ", "နဲ့ Bentley တော်လှန်ရေး"],
+          ["Growth rates & Kadane —", "အရှုံးရှိတဲ့နေ့ကို", "ဖြတ်ပစ်သင့်သလား"],
           "0 ≤ f(n) ≤ c · g(n)  ·  O(n³) → O(n²) → O(n)",
         ],
         [
           "03",
           "algo-03-divide-conquer-recurrences",
           1,
-          ["Divide & Conquer —", "Geometric Series၊ Merge Sort၊", "Karatsuba နဲ့ Master Theorem"],
+          ["Divide & conquer —", "နှစ်ပိုင်းခွဲရင် အလုပ်", "တစ်ဝက်ပဲ ကျန်မလား"],
           "T(n) = a·T(n/b) + Θ(n^d)  ·  a^(log_b n) = n^(log_b a)",
         ],
         [
           "04",
           "algo-04-lower-bounds-decision-trees",
           1,
-          ["Lower Bounds —", "Binary Search Invariant နဲ့", "Ω(n log n) Decision-Tree Theorem"],
+          ["Binary search & lower bounds —", "မေးခွန်း နှစ်ခွန်းနဲ့ လူသုံးယောက်ကို", "အစဉ်လိုက် စီနိုင်မလား"],
           "2^h ≥ n!  ·  h ≥ log₂(n!)",
         ],
-        // Module 2: Randomization, Sorting & Hashing
+        // Module 2
         [
           "05",
           "algo-05-probability-randomized-quicksort",
           2,
-          ["Probability အခြေခံနဲ့", "Randomized QuickSort", "O(n log n) သက်သေပြချက်"],
+          ["Quicksort —", "စီပြီးသား အပုံက ဘယ်လို", "ဒုက္ခပေးနိုင်သလဲ"],
           "Pr[X_ij = 1] = 2 / (j − i + 1)  ·  E[Σ I_k] = Σ Pr[A_k]",
         ],
         [
           "06",
           "algo-06-linear-selection-medians",
           2,
-          ["Order Statistics —", "QuickSelect O(n) နဲ့", "Median-of-Medians (BFPRT)"],
+          ["Quickselect & median of medians —", "တစ်ယောက်စာ အဆင့်သိဖို့", "အားလုံးကို စီရမလား"],
           "T(n) ≤ T(⌈n/5⌉) + T(7n/10 + 6) + a·n",
         ],
         [
           "07",
           "algo-07-heaps-priority-queues",
           2,
-          ["Binary Heaps —", "Floyd ရဲ့ O(n) Build-Heap", "Proof နဲ့ Priority Queues"],
+          ["Binary heaps —", "အရေးအကြီးဆုံးအလုပ်", "တစ်ခုကိုပဲ အရင်ယူမယ်"],
           "A[parent(i)] ≥ A[i]  ·  Σ (h / 2ʰ) = 2",
         ],
         [
           "08",
           "algo-08-hashing-universal-perfect",
           2,
-          ["Hashing Theory —", "Universal Hashing၊", "FKS Perfect Hashing နဲ့ HashDoS"],
+          ["Hash tables —", "အံဆွဲရှစ်လုံး ရှိပါလျက်နဲ့", "တစ်လုံးတည်းမှာ စုပုံလာရင်"],
           "h_(a,b)(k) = ((a · k + b) mod p) mod m",
         ],
-        // Module 3: Amortized & Data Structures
+        // Module 3
         [
           "09",
           "algo-09-amortized-analysis",
           3,
-          ["Amortized Analysis —", "Aggregate၊ Accounting နဲ့", "Tarjan ရဲ့ Potential Method (Φ)"],
+          ["Amortized analysis —", "အခန်းတစ်ခန်း တိုးလိုက်တာနဲ့", "အကုန် ပြောင်းရွှေ့ရရင်"],
           "ĉᵢ = cᵢ + Φ(Dᵢ) − Φ(Dᵢ₋₁)  ·  Φ = 2n − cap",
         ],
         [
           "10",
           "algo-10-balanced-bst-red-black",
           3,
-          ["Balanced BST —", "Rotations၊ Red-Black Invariants", "နဲ့ 2-3 Tree Isomorphism"],
+          ["Balanced search trees —", "လှည့်လိုက်ရင် အလယ်က", "အုပ်စု ဘယ်သူ့ဆီ သွားမလဲ"],
           "RIGHT-ROTATE(y)  ·  h ≤ 2 log₂(n + 1)",
         ],
         [
           "11",
           "algo-11-btrees-cache-external",
           3,
-          ["Memory Hierarchy & B-Trees —", "Disk I/O Model နဲ့", "Database Index ဒီဇိုင်း"],
-          "h ≤ log_t((n+1)/2)  ·  log₅₁₂(10⁹) ≈ 3.3 → 4 Pages ONLY!",
+          ["B-trees & page reads —", "စာမျက်နှာ တစ်ရွက်ဖတ်တိုင်း", "လမ်းဘယ်နှလမ်း ခွဲနိုင်မလဲ"],
+          "h ≤ log_t((n+1)/2)  ·  t = 512  ·  ≤ 4 pages",
         ],
         [
           "12",
           "algo-12-union-find-ackermann",
           3,
-          ["Disjoint-Set Union —", "Path Compression၊ log* n နဲ့", "Inverse Ackermann α(n)"],
-          "p[x] = p[p[x]]  ·  α(n) ≤ 4",
+          ["Union–find —", "အသင်းတူမတူ တစ်ခါမေးပြီး", "နောက်တစ်ခါ ဘာလို့ ပိုမြန်သလဲ"],
+          "parent[x] = root  ·  O(α(n)) amortized",
         ],
-        // Module 4: Greedy & Optimality Proofs
+        // Module 4
         [
           "13",
           "algo-13-greedy-stays-ahead-exchange",
           4,
-          ["Greedy Proofs —", "Greedy Stays Ahead နဲ့", "Exchange Argument သက်သေပြနည်း"],
-          "EXCHANGE (i, j) → (j, i)  ·  Earliest Deadline First (EDD)",
+          ["Greedy scheduling —", "ခန်းမတစ်ခန်းမှာ ပွဲအများဆုံး", "ရအောင် ဘယ်ပွဲကို အရင်ယူမလဲ"],
+          "EXCHANGE (i, j) → (j, i)  ·  Earliest due date (EDD)",
         ],
         [
           "14",
           "algo-14-huffman-coding-entropy",
           4,
-          ["Huffman Coding —", "Prefix-Free Binary Trees၊", "Exchange Proof နဲ့ Entropy"],
+          ["Huffman coding —", "အများဆုံး သုံးတဲ့ စာလုံးအတွက်", "တစ်ချက်ပဲ ပို့ရရင်"],
           "B(T) = B(T') + f_x + f_y  ·  f(5) + e(9) → 14",
         ],
         [
           "15",
           "algo-15-matroids-caching-belady",
           4,
-          ["Optimal Caching (Belady) &", "Matroid Theory —", "Greedy ဘာလို့ အောင်မြင်လဲ"],
+          ["Caching & matroids —", "နောက်တစ်ခါ သုံးမယ့်အချိန်", "သိရင် ဘယ်စာအုပ် ပြန်သိမ်းမလဲ"],
           "Next req D: C is farthest (t=9) → evict C",
         ],
-        // Module 5: Dynamic Programming
+        // Module 5
         [
           "16",
           "algo-16-dp-foundations-dag",
           5,
-          ["Dynamic Programming အခြေခံ —", "Subproblem DAG၊ Memoization", "နဲ့ Tabulation"],
+          ["Weighted intervals —", "ပွဲနှစ်ပွဲ လက်ခံတာထက်", "တစ်ပွဲတည်းက ပိုရရင်"],
           "OPT(j) = max ( vⱼ + OPT(p(j)) , OPT(j − 1) )",
         ],
         [
           "17",
           "algo-17-sequence-dp-alignment",
           5,
-          ["Sequence DP —", "Edit Distance၊ LCS နဲ့", "Hirschberg ရဲ့ O(n) Space နည်းပညာ"],
-          "SNOWY → SUNNY  ·  O(m+n) Full Alignment",
+          ["Edit distance —", "စာလုံးနှစ်လုံး နေရာလွဲတာ", "တစ်ချက်တည်း ပြင်လို့ရလား"],
+          "SNOWY → SUNNY  ·  O(m+n) space",
         ],
         [
           "18",
           "algo-18-knapsack-interval-dp",
           5,
-          ["Knapsack (Pseudo-Polynomial", "Trap) နဲ့ Interval DP", "(Matrix Chain & RNA)"],
-          "for (w = W; w >= it.w; w--)  ·  O(nW) = O(n · 2ᵇ)",
+          ["Knapsack & matrix chains —", "ပစ္စည်းတစ်ခုပဲ ရှိတာကို", "နှစ်ခါ ထည့်မိရင်"],
+          "for (w = W; w >= it.w; w--)  ·  O(nW)",
         ],
         [
           "19",
           "algo-19-tree-bitmask-dp",
           5,
-          ["Tree DP & Bitmask Subset DP —", "Held-Karp TSP", "(O(n²2ⁿ) vs O(n!))"],
+          ["Tree & subset DP —", "တစ်နေရာတည်း ရောက်နေလို့", "အခြေအနေ တူပြီလား"],
           "C(S, j) = min_(i ∈ S \\ {j}) [ C(S \\ {j}, i) + d(i, j) ]",
         ],
-        // Module 6: Graph Theory & Shortest Paths
+        // Module 6
         [
           "20",
           "algo-20-graphs-bfs-dfs-scc",
           6,
-          ["Graph Theory အခြေခံ —", "BFS Layers၊ DFS Timestamps၊", "TopoSort နဲ့ SCC Metagraph"],
+          ["BFS, DFS & SCCs —", "သွားလို့ရရင် ပြန်လာလို့ရသလား"],
           "O(V + E)  ·  7 nodes → 3 SCCs",
         ],
         [
           "21",
           "algo-21-mst-cut-cycle-property",
           6,
-          ["Minimum Spanning Trees —", "Cut Property၊ Cycle Property၊", "Kruskal နဲ့ Prim"],
+          ["Minimum spanning trees —", "လမ်းခင်းခ သက်သာရင်", "နေ့တိုင်း သွားရတာလည်း နီးမလား"],
           "T' = (T ∪ {e*}) \\ {e'}  ·  O(E log V)",
         ],
         [
           "22",
           "algo-22-shortest-paths-dijkstra-bellman",
           6,
-          ["Shortest Paths —", "Relaxation၊ Dijkstra၊", "DAG-SP နဲ့ Bellman-Ford"],
+          ["Shortest paths —", "လမ်းခ ပြန်အမ်းပေးရင် အစောဆုံး", "ရောက်တာကို ယုံလို့ ရဦးမလား"],
           "δ(s, v) ≤ δ(s, u) + w(u, v)  ·  B→A = −3",
         ],
         [
           "23",
           "algo-23-all-pairs-floyd-astar",
           6,
-          ["All-Pairs Shortest Paths &", "Heuristics — Floyd-Warshall၊", "Johnson နဲ့ A* Search"],
+          ["A* & all-pairs paths —", "တစ်နေရာတည်း သွားချင်ရင်", "မြို့တိုင်းကို လိုက်ကြည့်ရမလား"],
           "f(v) = g(v) + h(v)  ·  ŵ(u, v) = w(u, v) + h(u) − h(v) ≥ 0",
         ],
-        // Module 7: Flows, Strings & Algebra
+        // Module 7
         [
           "24",
           "algo-24-max-flow-min-cut",
           7,
-          [
-            "Network Flows —",
-            "Residual Graphs၊",
-            "Max-Flow Min-Cut Theorem နဲ့",
-            "Real-World Reductions",
-          ],
+          ["Flow & matching —", "နှစ်ယောက်ရှိတာကို တစ်ယောက်ပဲ", "တာဝန်ချပေးလို့ ရနေတာ ဘာလို့လဲ"],
           "0 ≤ f(e) ≤ c(e)  ·  |f*| = c(A,B) = 23",
         ],
         [
           "25",
           "algo-25-string-matching-kmp-tries",
           7,
-          ["String Algorithms —", "Rabin-Karp၊ KMP Prefix", "Automaton (Θ(n+m)) နဲ့ Tries"],
-          "P = ABABACA  ·  481 → 108 ops",
+          ["KMP & tries —", "ငါးလုံး ကိုက်ပြီးမှ လွဲသွားရင်", "အစက ပြန်စရမလား"],
+          "P = ABABACA  ·  481 → 108 comparisons",
         ],
         [
           "26",
           "algo-26-number-theory-fft",
           7,
-          ["Number Theory, RSA &", "Fast Fourier Transform (FFT)", "in O(n log n)"],
+          ["Euclid & FFT —", "နှစ်ပုံထဲက တစ်ခုစီယူရင်", "သုံးကျပ်တိတိ ကျမယ့် အတွဲ ဘယ်နှတွဲလဲ"],
           "ω₈ᵏ = e^(2πik/8)  ·  gcd(a, b) = gcd(b, a mod b)",
         ],
-        // Module 8: NP-Completeness & LP Duality
+        // Module 8
         [
           "27",
           "algo-27-p-np-completeness-reductions",
           8,
-          ["Intractability & NP-Completeness —", "P၊ NP၊ Reductions (≤_P)", "နဲ့ Karp's Chain"],
+          ["Verification & reductions —", "အဖြေ ရှာပေးရတာနဲ့ သူများအဖြေ", "စစ်ပေးရတာ တူသလား"],
           "3-SAT ≤_P INDEPENDENT SET ≤_P VERTEX COVER",
         ],
         [
           "28",
           "algo-28-lp-duality-approximation-randomized",
           8,
-          [
-            "Coping with NP-Hardness —",
-            "Linear Programming Duality၊",
-            "Approximation Proofs &",
-            "Senior Playbook",
-          ],
+          ["Bounds & approximation —", "သုံးဆယ့်ခြောက် ရပြီဆိုတာနဲ့", "အများဆုံးလို့ ပြောလို့ ရပြီလား"],
           "Max z = 3x₁ + 5x₂  ·  z* = 36  ·  1.33× ≤ 2×",
         ],
       ].map(([code, slug, module, lines, real], index) => ({
@@ -2136,7 +2126,7 @@
             card(366, 46, 174, 72, {
               tone: "green",
               tint: 1,
-              label: "≥ 30% Cut",
+              label: "9 of 25",
               sub: "3n/10 − 6",
               mono: 1,
               fs: 14,
@@ -2395,14 +2385,14 @@
 
         // 11: Memory Latency Strata + B-Tree Median Page Split
         11: () => [
-          // Top: Hardware Latency Strata
-          region(28, 28, 512, 114, { tone: "violet", label: "HARDWARE LATENCY STRATA" }),
+          // Top: Cold read model
+          region(28, 28, 512, 114, { tone: "violet", label: "COLD PAGE READS" }),
           rect(44, 62, 68, 24, { tone: "green", tint: 0.28, rx: 6 }),
-          txt(124, 74, "L1 · 1 ns", { a: "start", fs: 12, mono: 1, tone: "green" }),
+          txt(124, 74, "1 node per page", { a: "start", fs: 12, mono: 1, tone: "green" }),
           rect(236, 62, 100, 24, { tone: "blue", tint: 0.24, rx: 6 }),
-          txt(348, 74, "Main RAM · 100 ns", { a: "start", fs: 12, mono: 1, tone: "blue" }),
+          txt(348, 74, "t = 512", { a: "start", fs: 12, mono: 1, tone: "blue" }),
           rect(44, 98, 310, 24, { tone: "red", tint: 0.24, rx: 6 }),
-          txt(366, 110, "NVMe SSD · 100,000 ns", { a: "start", fs: 12, mono: 1, tone: "red" }),
+          txt(366, 110, "Binary tree · 30 pages", { a: "start", fs: 12, mono: 1, tone: "red" }),
 
           // Bottom: B-Tree Full Page Split (Promote 20!)
           region(28, 158, 512, 168, {
@@ -2427,7 +2417,7 @@
           arrow(378, 280, 436, 280, { tone: "teal", dash: 1, both: 1, w: 1.8 }),
         ],
 
-        // 12: Skewed Chain → Path Compression Star Forest + Ackermann α(n) ≤ 4
+        // 12: Skewed Chain → Path Compression Star Forest + rank and compression
         12: () => [
           // Left: Skewed chain
           region(26, 34, 178, 286, { tone: "red", label: "NAIVE CHAIN O(n)", center: 1, free: 1 }),
@@ -2462,7 +2452,7 @@
           node(444, 206, 17, "6", { tone: "violet", tint: 1, fs: 13 }),
           node(502, 206, 17, "7", { tone: "violet", tint: 1, fs: 13 }),
 
-          chip(413, 264, "log* n ≤ 5  ·  α(n) ≤ 4", {
+          chip(413, 264, "7 hops → 1 hop", {
             a: "middle",
             tone: "green",
             mono: 1,
@@ -2481,7 +2471,7 @@
           }),
           // Red trap job blocking all
           rect(48, 68, 430, 32, { tone: "red", tint: 0.16, dash: 1, rx: 8 }),
-          txt(263, 84, "A [0, 12] (PICKED → BLOCKS ALL)", { fs: 12, mono: 1, tone: "red" }),
+          txt(263, 84, "A [0, 12)", { fs: 12, mono: 1, tone: "red" }),
           mark(506, 84, "cross", 12),
 
           // Optimal EFT green disjoint bars
@@ -2524,7 +2514,7 @@
             tone: "green",
             tint: 1,
             label: "Job j (Urgent)",
-            sub: "L_max=0",
+            sub: "Earlier finish",
             mono: 1,
             fs: 12.5,
             sfs: 11,
@@ -2603,7 +2593,7 @@
           card(42, 214, 134, 86, {
             tone: "gold",
             tint: 0.1,
-            label: "Shannon H(X)",
+            label: "Payload",
             sub: "224 vs 300 bits",
             mono: 1,
             fs: 12.5,
@@ -2780,7 +2770,7 @@
           txt(86, 210, "20 ($100)", { fs: 11.5, mono: 1, tone: "teal", free: 1 }),
           rect(134, 192, 128, 36, { tone: "green", tint: 0.26, rx: 6 }),
           txt(198, 210, "30 ($120)", { fs: 11.5, mono: 1, tone: "green", free: 1 }),
-          chip(152, 266, "50 / 50 kg OPTIMAL!", { a: "middle", tone: "green", mono: 1, fs: 11.5 }),
+          chip(152, 266, "50 / 50 kg", { a: "middle", tone: "green", mono: 1, fs: 11.5 }),
 
           // Right: Matrix-Chain Diagonal Fill Grid
           region(296, 34, 248, 286, { tone: "gold", label: "DIAGONAL INTERVAL DP", center: 1 }),
@@ -2822,7 +2812,7 @@
           node(114, 242, 15, "6", { tone: "green", tint: 1, fs: 11.5 }),
           node(170, 242, 15, "8", { tone: "green", tint: 1, fs: 11.5 }),
           node(222, 242, 15, "5", { tone: "green", tint: 1, fs: 11.5 }),
-          txt(142, 288, "OPT = 36!", { fs: 13, mono: 1, tone: "gold" }),
+          txt(142, 288, "= 36", { fs: 13, mono: 1, tone: "gold" }),
 
           // Right: Bitmask Held-Karp TSP
           region(276, 34, 268, 286, {
@@ -3267,7 +3257,7 @@
               tone: "red",
               tint: 0.1,
               label: "Naive: O(n·m)",
-              sub: "481 ops",
+              sub: "481 comparisons",
               mono: 1,
               fs: 13,
               sfs: 11,
@@ -3279,7 +3269,7 @@
               tone: "green",
               tint: 1,
               label: "KMP: Θ(n+m)",
-              sub: "108 ops",
+              sub: "108 comparisons",
               mono: 1,
               fs: 13,
               sfs: 11,
@@ -3371,7 +3361,7 @@
               fs: 11,
               free: 1,
             }),
-            txt(416, 294, "RSA · NTT · FFT", { fs: 12, mono: 1, tone: "gold", free: 1 }),
+            txt(416, 294, "GCD · FFT", { fs: 12, mono: 1, tone: "gold", free: 1 }),
           ];
         },
 
@@ -3379,12 +3369,10 @@
         27: () => [
           // Left: Complexity Landscape
           region(24, 34, 212, 286, { tone: "red", label: "P vs NP", center: 1 }),
-          `<ellipse cx="130" cy="186" rx="84" ry="102" fill="${TONE.violet}" fill-opacity="0.1" stroke="${TONE.violet}" stroke-width="2.2"/>`,
-          txt(130, 174, "NP", { fs: 14, fw: 700, mono: 1, tone: "violet" }),
-          `<ellipse cx="130" cy="116" rx="60" ry="30" fill="${TONE.red}" fill-opacity="0.22" stroke="${TONE.red}" stroke-width="2.2"/>`,
-          txt(130, 116, "NP-Complete", { fs: 12, fw: 700, mono: 1, tone: "red" }),
-          `<ellipse cx="130" cy="236" rx="52" ry="36" fill="${TONE.green}" fill-opacity="0.2" stroke="${TONE.green}" stroke-width="2.2"/>`,
-          txt(130, 236, "P", { fs: 16, fw: 700, mono: 1, tone: "green" }),
+          txt(130, 114, "P ⊆ NP", { fs: 19, fw: 700, mono: 1, tone: "green" }),
+          txt(130, 176, "P = NP?", { fs: 20, fw: 700, mono: 1, tone: "violet" }),
+          txt(130, 236, "3-SAT", { fs: 14, fw: 700, mono: 1, tone: "gold" }),
+          txt(130, 261, "NP-Complete", { fs: 14, fw: 700, mono: 1, tone: "red" }),
 
           // Right: 3-SAT Clause-Gadget Triangles with Conflict Edge
           region(252, 34, 292, 286, { tone: "gold", label: "3-SAT → INDEPENDENT SET", center: 1 }),
@@ -3526,7 +3514,7 @@
       const partOf = (lesson) => PARTS[lesson.module];
       const accentOf = (lesson) => TONE[partOf(lesson).tone];
 
-      // 32 stops across 9 modules.
+      // 42 stops across 9 modules.
       const STOP_STEP = 23;
       const PART_GAP = 16;
       const stopX = LESSONS.map((lesson, i) => 40 + i * STOP_STEP + lesson.module * PART_GAP);

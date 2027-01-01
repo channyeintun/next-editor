@@ -1,0 +1,4799 @@
+<!doctype html>
+<html lang="my">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="Algorithm Analysis &amp; Design · မြန်မာလို လေ့ကျင့်ခန်း၊ ကိုယ်တိုင် စမ်းကြည့်နိုင်တဲ့ ဥပမာနဲ့ တွက်ပုံများ"
+    />
+    <title>Algorithm Analysis &amp; Design · ကိုယ်တိုင် လေ့ကျင့်မယ်</title>
+    <style>
+      :root {
+        --bg: #f7f7f1;
+        --ink: #172f2d;
+        --dim: #506563;
+        --line: #d6dfd7;
+        --paper: #fffefa;
+        --green: #0b6152;
+        --green-dark: #06483d;
+        --mist: #e1f0e8;
+        --hot: #984721;
+        --honey: #ffda87;
+        --soft: #fdf3db;
+        --mono:
+          "Noto Sans Myanmar Variable", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        --ui:
+          "Noto Sans Myanmar Variable", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          "Noto Sans Myanmar", "Myanmar Sangam MN", Pyidaungsu, sans-serif;
+        --head: 74px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        color: var(--ink);
+        background: var(--bg);
+        font: 16px/1.95 var(--ui);
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      a,
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+        touch-action: manipulation;
+      }
+      a {
+        color: var(--green);
+        text-underline-offset: 4px;
+      }
+      svg {
+        display: block;
+        flex-shrink: 0;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.85;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        width: 20px;
+        height: 20px;
+      }
+      button,
+      summary {
+        cursor: pointer;
+      }
+      button {
+        border: 0;
+        border-radius: 9px;
+        background: none;
+        padding: 0;
+        text-align: left;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        line-height: 1.8;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      button,
+      a {
+        transition:
+          background-color 0.15s,
+          color 0.15s,
+          border-color 0.15s;
+      }
+      :focus-visible {
+        outline: 3px solid #bd5f29;
+        outline-offset: 3px;
+      }
+      [hidden],
+      #menu,
+      #close,
+      #sheets {
+        display: none;
+      }
+      .skip {
+        position: fixed;
+        left: 15px;
+        top: -100px;
+        padding: 10px 18px;
+        background: white;
+        border-radius: 7px;
+        z-index: 30;
+      }
+      .skip:focus {
+        top: 12px;
+      }
+      .spread,
+      .mapHead,
+      .bar-inner,
+      .brand,
+      .tools,
+      .pairrow,
+      .actions,
+      .footrow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .mono,
+      .eyebrow,
+      .counter,
+      .chip,
+      .value,
+      .rowname,
+      .badge {
+        font-family: var(--mono);
+        font-variant-numeric: tabular-nums;
+      }
+      p,
+      h1,
+      h2,
+      h3,
+      figure {
+        margin: 0;
+      }
+      h2 {
+        font-size: 19px;
+      }
+      h3 {
+        font-size: 16px;
+      }
+      .bar {
+        height: var(--head);
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        z-index: 5;
+      }
+      .bar-inner,
+      .shell {
+        width: min(100% - 92px, 1200px);
+        margin-inline: auto;
+      }
+      .bar-inner {
+        height: 100%;
+        gap: 26px;
+      }
+      .brand {
+        color: var(--ink);
+        text-decoration: none;
+        justify-content: start;
+        gap: 10px;
+        margin-right: auto;
+      }
+      .brand svg {
+        width: 41px;
+        height: 41px;
+        stroke: none;
+      }
+      .brand span {
+        font-size: 20px;
+        line-height: 1.15;
+        font-weight: 720;
+        letter-spacing: -0.6px;
+      }
+      .brand small {
+        display: block;
+        font: 700 11px/1.6 var(--mono);
+        color: var(--green);
+        letter-spacing: 1.65px;
+      }
+      #tools {
+        height: 100%;
+        display: flex;
+        align-items: stretch;
+        gap: 28px;
+      }
+      #tools a {
+        display: grid;
+        place-items: center;
+        position: relative;
+        color: var(--dim);
+        font-size: 15px;
+        padding: 6px 4px 0;
+        font-weight: 640;
+        text-decoration: none;
+      }
+      #tools a[aria-current],
+      #tools a:hover {
+        color: var(--green);
+      }
+      #tools a[aria-current]::after {
+        position: absolute;
+        content: "";
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 3px;
+        background: var(--green);
+      }
+      .iconbutton {
+        min-width: 38px;
+        min-height: 38px;
+      }
+      #menu,
+      #close {
+        margin: 0 -7px;
+      }
+      #print {
+        padding: 5px 12px;
+        color: var(--ink);
+        font-size: 14px;
+        border: 1px solid #bccdc3;
+        background: #fcfdf9;
+      }
+      #print:hover,
+      .iconbutton:hover,
+      .plain:hover {
+        background: var(--mist);
+      }
+      .shell {
+        display: grid;
+        grid-template-columns: 268px minmax(0, 1fr);
+        gap: clamp(44px, 5vw, 82px);
+      }
+      aside {
+        position: sticky;
+        top: var(--head);
+        height: calc(100dvh - var(--head));
+        border-right: 1px solid var(--line);
+        padding: 32px 26px 32px 0;
+        overflow: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #c0cfc6 transparent;
+      }
+      .mapHead {
+        margin-bottom: 12px;
+      }
+      .mapHead h2 {
+        font-size: 17px;
+      }
+      .meter {
+        padding-bottom: 17px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 9px;
+      }
+      .meter .spread {
+        font-size: 13px;
+        color: var(--dim);
+        line-height: 1.8;
+      }
+      #done {
+        font-size: 13px;
+        color: var(--green-dark);
+      }
+      progress {
+        height: 6px;
+        border: none;
+        border-radius: 6px;
+        display: block;
+        overflow: hidden;
+        width: 100%;
+        margin: 7px 0 10px;
+        background: #dfe5dd;
+        accent-color: var(--green);
+      }
+      progress::-webkit-progress-bar {
+        background: #dfe5dd;
+      }
+      progress::-webkit-progress-value {
+        background: var(--green);
+        border-radius: 6px;
+      }
+      progress::-moz-progress-bar {
+        background: var(--green);
+      }
+      .plain,
+      .solid {
+        font-weight: 640;
+        font-size: 14px;
+        padding: 8px 14px;
+        min-height: 44px;
+        color: var(--green);
+      }
+      .scope {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 5px;
+        font-size: 13px;
+        color: var(--dim);
+        margin: 4px 0 9px;
+      }
+      .scope select {
+        border: 1px solid var(--line);
+        background: var(--paper);
+        color: var(--green-dark);
+        border-radius: 6px;
+        max-width: 56%;
+        padding: 4px 6px;
+        min-height: 36px;
+      }
+      #mix {
+        width: 100%;
+        background: var(--paper);
+        border: 1px solid #b8cfc4;
+        gap: 10px;
+      }
+      #mix:hover {
+        border-color: var(--green);
+        background: var(--mist);
+      }
+      #due {
+        font-size: 12px;
+        color: var(--dim);
+        margin-top: 9px;
+        line-height: 1.85;
+      }
+      #map details {
+        border-bottom: 1px solid var(--line);
+        padding: 4px 0;
+      }
+      summary {
+        list-style: none;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      #map summary {
+        line-height: 1.4;
+        font-size: 13px;
+        display: grid;
+        grid-template-columns: 22px 1fr 17px;
+        align-items: center;
+        gap: 5px;
+        min-height: 47px;
+        font-weight: 660;
+      }
+      #map summary:hover,
+      #map details[open] summary {
+        color: var(--green);
+      }
+      #map summary .mono {
+        color: #70827b;
+        font-size: 12px;
+        font-weight: 550;
+      }
+      #map summary svg {
+        width: 16px;
+        height: 16px;
+      }
+      #map details[open] summary svg {
+        transform: rotate(180deg);
+      }
+      #map details[open] {
+        padding-bottom: 12px;
+      }
+      #map a {
+        display: grid;
+        gap: 8px;
+        align-items: center;
+        grid-template-columns: 31px 1fr 13px;
+        padding: 9px 7px;
+        font-size: 13px;
+        text-decoration: none;
+        color: var(--dim);
+        line-height: 1.5;
+        border-radius: 7px;
+        min-height: 39px;
+      }
+      #map a[aria-current] {
+        background: var(--mist);
+        font-weight: 670;
+        color: var(--green-dark);
+      }
+      #map a:hover {
+        background: #e8eee6;
+      }
+      #map a.lablink {
+        min-height: 47px;
+        font-size: 14px;
+      }
+      #map a .mono {
+        font-size: 11px;
+      }
+      #map a .tick {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--green);
+      }
+      .minor,
+      footer {
+        font-size: 12px;
+        line-height: 1.9;
+        color: var(--dim);
+      }
+      #memory {
+        margin: 18px 0;
+      }
+      main {
+        min-width: 0;
+        padding: 31px 0 28px;
+        width: min(100%, 800px);
+      }
+      #context {
+        min-height: 38px;
+        margin-bottom: 22px;
+        gap: 8px;
+      }
+      .eyebrow {
+        font-size: 12px;
+        line-height: 1.6;
+        font-weight: 630;
+        color: var(--green);
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      #context .tools {
+        gap: 11px;
+        flex-shrink: 0;
+      }
+      .counter {
+        font-size: 13px;
+        color: var(--dim);
+        line-height: 1.2;
+      }
+      .arrow {
+        border: 1px solid var(--line);
+        min-width: 37px;
+        height: 37px;
+        border-radius: 50%;
+        background: var(--paper);
+        color: var(--green);
+      }
+      .arrow:hover:not(:disabled) {
+        background: var(--mist);
+        border-color: var(--green);
+      }
+      .arrow svg {
+        width: 17px;
+        height: 17px;
+      }
+      #question {
+        outline: none;
+      }
+      h1 {
+        font-size: clamp(24px, 2.1vw, 32px);
+        line-height: 1.67;
+        font-weight: 750;
+        letter-spacing: -0.35px;
+        margin: 5px 0 10px;
+        text-wrap: balance;
+      }
+      .topic {
+        color: var(--hot);
+        font: 700 13px/1.5 var(--mono);
+        letter-spacing: 0.3px;
+      }
+      .lead {
+        font-size: 18px;
+        line-height: 2;
+      }
+      .stage {
+        border: 1px solid #c2d7ce;
+        border-radius: 14px;
+        background-color: #eef5ed;
+        background-image: radial-gradient(#bbd2c656 0.8px, transparent 0.8px);
+        background-size: 15px 15px;
+        margin: 23px 0;
+        padding: 20px 26px;
+        display: grid;
+        gap: 10px;
+      }
+      .fact {
+        display: grid;
+        grid-template-columns: minmax(90px, 17%) 1fr;
+        align-items: center;
+        gap: 10px;
+      }
+      .rowname {
+        color: #2f6055;
+        font-size: 13px;
+        font-weight: 650;
+        line-height: 1.4;
+      }
+      .cellrow {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+      .value,
+      .word,
+      .number {
+        border-radius: 6px;
+        font: 620 20px/1.42 var(--mono);
+        color: #153c37;
+        display: inline-block;
+        min-width: 0;
+      }
+      .word {
+        padding: 4px 5px;
+      }
+      .value {
+        background: var(--paper);
+        min-width: 45px;
+        padding: 7px 10px;
+        text-align: center;
+        border: 1px solid #bdcec4;
+        border-bottom-width: 3px;
+      }
+      .stage.help .target,
+      .activeCell {
+        background: var(--honey);
+        color: #462916;
+        outline: 2px solid #af5528;
+        outline-offset: 0;
+        border-color: transparent;
+      }
+      .answers-heading {
+        margin: 15px 0 9px;
+      }
+      .answers-heading h2 {
+        font-size: 15px;
+        font-weight: 660;
+      }
+      #hint {
+        color: #795221;
+        background: #fbf0d2;
+        border: 1px solid #dbc29366;
+        font-size: 13px;
+        min-height: 36px;
+        padding: 4px 12px;
+      }
+      #hint svg {
+        width: 17px;
+        height: 17px;
+      }
+      #hint:hover {
+        background: var(--honey);
+      }
+      .options {
+        display: grid;
+        gap: 11px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .option {
+        border: 1px solid #bdcbc1;
+        background: var(--paper);
+        color: var(--ink);
+        border-radius: 11px;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 13px 16px;
+        min-height: 70px;
+        font-size: 17px;
+        font-weight: 640;
+        line-height: 1.9;
+      }
+      .option .choice {
+        min-width: 0;
+      }
+      .option .number {
+        font-size: 20px;
+      }
+      .chip {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        flex: none;
+        font-size: 13px;
+        text-align: center;
+        border-radius: 7px;
+        color: var(--dim);
+        background: #f0f2eb;
+        border: 1px solid var(--line);
+        width: 28px;
+        height: 29px;
+      }
+      .option:hover:not(:disabled) {
+        border-color: var(--green);
+        background: #f3fbf3;
+      }
+      .option.good,
+      .option.good:hover {
+        background: var(--mist);
+        color: var(--green-dark);
+        border: 2px solid var(--green);
+      }
+      .option.try,
+      .option.try:hover {
+        border-color: var(--hot);
+        color: #7d311d;
+        background: #fff4eb;
+      }
+      .good .chip {
+        color: white;
+        background: var(--green);
+      }
+      .try .chip {
+        color: white;
+        background: var(--hot);
+      }
+      .option:disabled {
+        opacity: 1;
+        cursor: default;
+      }
+      .hintText,
+      .explain,
+      .roundinfo {
+        padding: 14px 19px;
+        border-radius: 9px;
+        font-size: 15px;
+        line-height: 2;
+      }
+      .hintText {
+        color: #643614;
+        background: var(--soft);
+        margin-bottom: 12px;
+        border-left: 4px solid #d58d2a;
+      }
+      .explain {
+        margin-top: 16px;
+        background: var(--mist);
+        border-left: 4px solid var(--green);
+      }
+      .explain.try {
+        background: #fff1e3;
+        border-color: var(--hot);
+      }
+      .explain h3 {
+        margin-bottom: 4px;
+        color: var(--green-dark);
+      }
+      .explain.try h3 {
+        color: #853515;
+      }
+      #feedback:empty {
+        display: none;
+      }
+      #feedback .plain {
+        padding: 2px 12px 2px 0;
+      }
+      .solid {
+        text-decoration: none;
+        border-radius: 9px;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        color: #fff;
+        background: var(--green);
+        min-height: 47px;
+        border: 1px solid var(--green);
+        padding: 8px 20px;
+      }
+      .solid:hover {
+        background: var(--green-dark);
+      }
+      .follow {
+        margin: 18px 0;
+        padding: 18px 22px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--paper);
+      }
+      .follow h3 {
+        color: var(--green);
+      }
+      .follow summary {
+        color: var(--green);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        font-weight: 620;
+        font-size: 14px;
+        padding-top: 9px;
+      }
+      .follow details[open] p {
+        margin-top: 7px;
+      }
+      .actions {
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 17px 0;
+      }
+      .links {
+        margin-top: 24px;
+        padding-top: 17px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        align-items: center;
+        font-size: 13px;
+        color: var(--dim);
+      }
+      .links a,
+      .tags a {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--green);
+        text-decoration: none;
+        line-height: 1.35;
+        padding: 7px 0;
+      }
+      .links a:hover,
+      .tags a:hover {
+        text-decoration: underline;
+      }
+      .links b,
+      .tags b {
+        font: 600 12px var(--mono);
+        border: 1px solid #bed5c7;
+        border-radius: 5px;
+        padding: 4px;
+      }
+      footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 45px;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .roundinfo {
+        background: var(--mist);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 0 0 15px;
+      }
+      .roundinfo .plain {
+        margin-left: auto;
+        font-size: 13px;
+        padding: 0;
+      }
+      .notegrid {
+        display: grid;
+        gap: 16px;
+        margin: 18px 0;
+      }
+      .notegrid article {
+        background: var(--paper);
+        padding: 20px 22px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+      }
+      .notegrid h2 {
+        font-size: 18px;
+        margin: 8px 0;
+      }
+      .equation {
+        color: #134839;
+        background: #e6f2e9;
+        padding: 12px 16px;
+        border-radius: 7px;
+        font: 600 14px/1.6 var(--mono);
+        overflow-wrap: anywhere;
+      }
+      .notegrid .equation {
+        margin: 10px 0;
+      }
+      .notegrid p {
+        font-size: 15px;
+        line-height: 2;
+      }
+      .notegrid a {
+        font-weight: 620;
+        font-size: 14px;
+        margin-top: 12px;
+        display: inline-block;
+      }
+      #notes-search {
+        display: block;
+        width: 100%;
+        border-radius: 9px;
+        padding: 10px 15px;
+        border: 1px solid #adbbb0;
+        background: var(--paper);
+        margin: 15px 0;
+      }
+      dialog {
+        background: var(--paper);
+        border: 0;
+        border-radius: 17px;
+        color: var(--ink);
+        width: min(485px, 90vw);
+        padding: 25px;
+      }
+      dialog::backdrop {
+        background: #071f1b99;
+      }
+      dialog p {
+        font-size: 14px;
+        color: var(--dim);
+        margin-bottom: 15px;
+      }
+      .paperselect {
+        display: block;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        padding: 15px 17px;
+        width: 100%;
+        margin-top: 12px;
+      }
+      .paperselect:hover {
+        border-color: var(--green);
+      }
+      .paperselect strong {
+        display: block;
+        color: var(--green);
+      }
+      .paperselect span {
+        font-size: 14px;
+      }
+
+      .labbox {
+        padding: 22px 24px;
+        border-radius: 14px;
+        background: var(--paper);
+        border: 1px solid #c7d5cb;
+        margin-top: 20px;
+      }
+      .labbox .stage {
+        margin-block: 16px;
+      }
+      .labbar {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      .labbar button {
+        font-size: 14px;
+        min-height: 42px;
+        padding: 6px 13px;
+        border: 1px solid #abcdbe;
+        color: var(--green);
+        font-weight: 630;
+        background: #fafdf6;
+      }
+      .labbar button:hover:not(:disabled) {
+        background: var(--mist);
+        border-color: var(--green);
+      }
+      .labbar button[aria-pressed="true"],
+      .labbar button.major {
+        background: var(--green);
+        color: #fff;
+      }
+      .labbar button.major:hover:not(:disabled) {
+        background: var(--green-dark);
+      }
+      .labbar .minor {
+        margin-left: auto;
+      }
+      .labbox label {
+        font-size: 15px;
+      }
+      .labbox .labpair {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+      .labbox input[type="range"] {
+        flex: auto;
+        min-width: 90px;
+        max-width: 97%;
+        accent-color: var(--green);
+      }
+      .labbox output {
+        font: 650 20px/1.2 var(--mono);
+        color: var(--hot);
+        min-width: 40px;
+      }
+      .labbox .notice {
+        font-size: 15px;
+        line-height: 2;
+      }
+      .labbox .readout {
+        border-left: 4px solid var(--green);
+        padding: 9px 17px;
+        background: var(--mist);
+        border-radius: 7px;
+        font-size: 15px;
+        line-height: 2;
+        margin-top: 16px;
+      }
+      .labbox .stats {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        color: var(--green-dark);
+        margin-top: 13px;
+        font-weight: 640;
+      }
+      .labbox figure {
+        display: flex;
+        gap: 12px;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px 0;
+      }
+      .labbox svg.drawing {
+        width: 100%;
+        height: auto;
+        max-height: 271px;
+        margin: auto;
+        overflow: visible;
+        stroke: none;
+      }
+      .labbox svg.drawing text {
+        font: 600 22px var(--mono);
+        fill: var(--ink);
+      }
+      .labbox svg.drawing text.sm {
+        font-size: 17px;
+      }
+      .labbox .rail {
+        display: grid;
+        grid-template-columns: 70px 1fr;
+        align-items: center;
+        font-size: 15px;
+        gap: 10px;
+      }
+      .labbox .slots {
+        background: #e7ebe4;
+        display: grid;
+        border-radius: 5px;
+        grid-template-columns: repeat(8, 1fr);
+        height: 39px;
+        text-align: center;
+      }
+      .labbox .slots span {
+        border-radius: 5px;
+        background: #bccdc0;
+        color: #314d42;
+        align-self: stretch;
+        display: grid;
+        place-items: center;
+        font: 620 16px var(--mono);
+      }
+      .labbox .slots .picked {
+        background: #136654;
+        color: white;
+      }
+      .labbox .slots .new {
+        background: var(--honey);
+        color: var(--ink);
+      }
+      .labbox .slots .off {
+        background: #d6e3dd;
+        border-right: 2px solid var(--paper);
+      }
+      .labbox .slots .occupied {
+        border-right: 2px solid var(--paper);
+        background: #176759;
+        color: #fff;
+      }
+      .labbox .cellrow {
+        gap: 6px;
+      }
+      .labbox .value {
+        font-size: 18px;
+        min-width: 40px;
+        padding: 6px 9px;
+      }
+      .labbox .focus {
+        outline: 2px solid var(--hot);
+        background: var(--honey);
+      }
+      .labbox .flat {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .labbox .flat b {
+        color: var(--green);
+      }
+      .labbox .rail .mono {
+        color: #385950;
+      }
+      .done-list a {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+        gap: 8px;
+        font-size: 14px;
+        text-decoration: none;
+      }
+      .done-list span {
+        flex: none;
+      }
+      .done-list b {
+        font-weight: 640;
+      }
+      @media (max-width: 1050px) {
+        .bar-inner,
+        .shell {
+          width: calc(100% - 56px);
+        }
+        .shell {
+          grid-template-columns: 223px minmax(0, 1fr);
+          gap: 35px;
+        }
+        aside {
+          padding-right: 16px;
+        }
+        #map summary {
+          font-size: 12px;
+        }
+        .option {
+          padding: 11px;
+          gap: 9px;
+        }
+        .option .number {
+          font-size: 18px;
+        }
+        .lead {
+          font-size: 17px;
+        }
+        .fact {
+          grid-template-columns: 80px 1fr;
+        }
+      }
+      @media (max-width: 845px) {
+        :root {
+          --head: 66px;
+        }
+        .shell {
+          display: block;
+        }
+        #menu,
+        #close {
+          display: inline-flex;
+        }
+        aside {
+          display: none;
+          z-index: 12;
+          position: fixed;
+          top: 0;
+          left: 0;
+          padding: 22px;
+          background: var(--paper);
+          height: 100dvh;
+          width: min(330px, 90vw);
+          border: 0;
+          overscroll-behavior: contain;
+        }
+        aside.open {
+          display: block;
+        }
+        #scrim {
+          position: fixed;
+          inset: 0;
+          background: #0b2926a1;
+          z-index: 10;
+        }
+        body:has(aside.open) {
+          overflow: hidden;
+        }
+        #map summary {
+          font-size: 14px;
+        }
+        .bar-inner {
+          gap: 14px;
+        }
+        #tools {
+          gap: 18px;
+        }
+        .brand span {
+          font-size: 18px;
+        }
+        main {
+          margin: auto;
+          padding-top: 24px;
+        }
+        #context {
+          margin-bottom: 19px;
+        }
+        .brand svg {
+          width: 34px;
+          height: 34px;
+        }
+        #print span {
+          display: none;
+        }
+        #print {
+          padding: 4px;
+          border: 0;
+        }
+      }
+      @media (max-width: 620px) {
+        .bar-inner,
+        .shell {
+          width: calc(100% - 36px);
+        }
+        .bar-inner {
+          gap: 9px;
+        }
+        #tools {
+          gap: 11px;
+        }
+        #tools a {
+          padding: 5px 0 0;
+          font-size: 13px;
+        }
+        #print {
+          margin-right: 0;
+        }
+        .brand .long {
+          display: none;
+        }
+        .brand span {
+          font-size: 16px;
+        }
+        .brand small {
+          font-size: 10px;
+        }
+        .brand {
+          gap: 6px;
+        }
+        .brand svg {
+          width: 28px;
+          height: 28px;
+        }
+        .tools .counter {
+          font-size: 12px;
+        }
+        #context .tools {
+          gap: 7px;
+        }
+        #context .arrow {
+          height: 34px;
+          min-width: 34px;
+        }
+        .eyebrow {
+          font-size: 11px;
+          letter-spacing: 0.45px;
+        }
+        main {
+          padding: 17px 0 12px;
+        }
+        .lead {
+          font-size: 16px;
+          line-height: 1.95;
+        }
+        #context {
+          margin-bottom: 14px;
+        }
+        h1 {
+          font-size: 22px;
+          line-height: 1.75;
+        }
+        .topic {
+          font-size: 12px;
+        }
+        .stage {
+          padding: 14px;
+          margin-block: 15px;
+          gap: 10px;
+        }
+        .fact {
+          grid-template-columns: 65px minmax(0, 1fr);
+          gap: 6px;
+        }
+        .rowname {
+          font-size: 11px;
+        }
+        .value,
+        .labbox .value {
+          font-size: 16px;
+          min-width: 32px;
+          padding: 4px 6px;
+        }
+        .word {
+          font-size: 16px;
+          padding: 1px;
+        }
+        .cellrow {
+          gap: 5px;
+        }
+        .fact.wide {
+          display: block;
+        }
+        .fact.wide .rowname {
+          margin-bottom: 6px;
+          display: block;
+        }
+        .fact.wide .cellrow {
+          justify-content: flex-start;
+        }
+        .options {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        .option {
+          min-height: 53px;
+          font-size: 15px;
+          gap: 12px;
+          padding: 9px 13px;
+        }
+        .option .number {
+          font-size: 18px;
+        }
+        .answers-heading {
+          margin-top: 10px;
+        }
+        .answers-heading h2 {
+          font-size: 14px;
+        }
+        .actions {
+          gap: 5px;
+        }
+        .plain,
+        .solid {
+          font-size: 14px;
+          padding: 8px 10px;
+        }
+        .hintText,
+        .explain,
+        .follow,
+        .labbox {
+          font-size: 15px;
+          padding: 12px 14px;
+        }
+        .roundinfo {
+          font-size: 14px;
+          padding: 9px 12px;
+          gap: 8px;
+        }
+        .labbox .stage {
+          padding: 11px;
+        }
+        .labbox .stats,
+        .labbox .flat {
+          font-size: 14px;
+          gap: 10px;
+        }
+        .labbox .value {
+          font-size: 15px;
+          min-width: 26px;
+          padding: 4px;
+        }
+        .labbox .rail {
+          grid-template-columns: 54px 1fr;
+        }
+        .labbox .slots {
+          height: 30px;
+        }
+        .labbox .slots span {
+          font-size: 14px;
+        }
+        .labbox .readout {
+          padding: 10px 11px;
+        }
+        .labbar {
+          gap: 8px;
+        }
+        .labbar button {
+          font-size: 13px;
+          padding: 4px 11px;
+        }
+        .links {
+          margin-top: 17px;
+          gap: 3px 9px;
+        }
+        .links > span {
+          flex-basis: 100%;
+        }
+        footer {
+          display: grid;
+          gap: 2px;
+          margin-top: 30px;
+        }
+      }
+      @media (max-width: 415px) {
+        .brand span {
+          display: none;
+        }
+        .brand svg {
+          width: 33px;
+          height: 33px;
+        }
+        #tools {
+          gap: 20px;
+        }
+        .fact .cellrow {
+          gap: 4px;
+        }
+        .value {
+          font-size: 15px;
+          min-width: 29px;
+        }
+        .spread {
+          gap: 7px;
+        }
+      }
+      @media (max-width: 350px) {
+        #tools {
+          gap: 12px;
+        }
+        .eyebrow {
+          font-size: 10px;
+        }
+        .answers-heading h2 {
+          font-size: 13px;
+        }
+        .option {
+          padding: 9px;
+        }
+        .value {
+          font-size: 14px;
+          padding: 3px;
+        }
+        .brand svg {
+          width: 28px;
+          height: 28px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+
+      #fairJump {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px;
+        font-size: 14px;
+        font-weight: 630;
+        color: var(--green);
+        padding: 10px 0;
+        text-decoration: none;
+        border-bottom: 1px solid var(--line);
+      }
+      #fairJump[hidden] {
+        display: none;
+      }
+      #fairJump small {
+        color: var(--hot);
+        font: 650 11px/1.4 var(--mono);
+        letter-spacing: 1px;
+      }
+      #fairJump:hover,
+      #fairJump:focus {
+        text-decoration: underline;
+      }
+      #condition {
+        margin-block: 14px 10px;
+        line-height: 2;
+      }
+      .fairBox #scenario {
+        margin-top: 0;
+      }
+      #scenario button {
+        font-size: 14px;
+      }
+      #sketch {
+        margin: 22px 0;
+        padding: 13px 6px 12px;
+        border-block: 1px solid #d9e4dc;
+      }
+      .fairBox .fairTotal {
+        font-weight: 720;
+        color: var(--green-dark);
+        font-size: 18px;
+        white-space: pre-wrap;
+        margin-top: 18px;
+      }
+      .fairBox .actions {
+        margin-top: 9px;
+      }
+      #pick {
+        gap: 8px;
+      }
+      #pick button {
+        min-height: 43px;
+        font-size: 15px;
+        flex: 1 0 auto;
+      }
+      #pick button[aria-pressed="true"] {
+        box-shadow: inset 0 -4px 0 var(--honey);
+      }
+      .fairAxis,
+      .fairSlot {
+        font: 650 14px/1.3 var(--mono);
+        display: flex;
+        align-items: center;
+      }
+      .fairHall {
+        margin-inline: auto;
+        max-width: 580px;
+      }
+      .fairAxis {
+        justify-content: space-between;
+        margin: 5px 14px 12px;
+        font-size: 12px;
+        color: var(--dim);
+      }
+      .fairSlot {
+        gap: 6px;
+        margin: 6px 0;
+      }
+      .fairSlot b {
+        min-width: 28px;
+        text-align: center;
+      }
+      .fairSlot div {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        background: #f1f2ea;
+        border-radius: 6px;
+      }
+      .fairSlot span,
+      .fairCart span {
+        padding-block: 7px;
+        border-radius: 7px;
+        background: #d0e3d8;
+        color: #174d42;
+        text-align: center;
+      }
+      .fairCart {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+        gap: 3px;
+        text-align: center;
+        font: 650 16px/1.5 var(--mono);
+        margin: 12px 0;
+      }
+      #sketch .chosen {
+        background: var(--green);
+        color: #fff;
+      }
+      .fairCart .over {
+        color: #71270e;
+        background: #ffc293;
+      }
+      #verdict .explain {
+        margin: 14px 0 0;
+      }
+      #verdict .plain {
+        font-size: 14px;
+      }
+      @media (max-width: 520px) {
+        .fairBox .labbar {
+          gap: 7px;
+        }
+        #scenario button,
+        #pick button {
+          padding: 6px 10px;
+          font-size: 13px;
+        }
+        #scenario button {
+          min-height: 40px;
+        }
+        .fairBox .fairTotal {
+          font-size: 16px;
+        }
+        #sketch {
+          padding-inline: 0;
+        }
+        .fairSlot b {
+          min-width: 18px;
+        }
+        .fairAxis {
+          margin-inline: 11px;
+          font-size: 10px;
+        }
+      }
+      @media (max-width: 375px) {
+        #scenario button {
+          padding-inline: 6px;
+          font-size: 12px;
+        }
+        .fairBox .plain,
+        .fairBox .solid {
+          font-size: 13px;
+          padding-inline: 7px;
+        }
+      }
+
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      #sketch [data-pick] {
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      #sketch .aim .road {
+        stroke-width: 8;
+        stroke: #ad511e;
+      }
+      #sketch .aim circle {
+        stroke: #ae4e17;
+        stroke-width: 4;
+      }
+      #sketch .conflict .road {
+        stroke: #b33817;
+        stroke-width: 7;
+        stroke-dasharray: 8 7;
+      }
+      #sketch .conflict circle {
+        stroke: #b33817;
+        stroke-width: 5;
+      }
+      #pick .aim,
+      #sketch .fairSlot.aim span,
+      #sketch .fairCart .aim {
+        outline: 2px solid #bd6c25;
+        outline-offset: 2px;
+      }
+      #pick .conflict,
+      #sketch .fairSlot.conflict span,
+      #sketch .fairCart .conflict {
+        background: #ffe0bd;
+        color: #772811;
+        outline: 2px dashed #b33817;
+        outline-offset: 1px;
+      }
+
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      @media print {
+        html,
+        body {
+          margin: 0 !important;
+          padding: 0 !important;
+          background: white !important;
+          height: auto !important;
+          overflow: visible !important;
+          color: #172f2d;
+        }
+        * {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+          transition: none !important;
+        }
+        .screen,
+        .skip,
+        dialog {
+          display: none !important;
+        }
+        #sheets {
+          display: block;
+          font-family: "Arial", "Noto Sans Myanmar", "Myanmar Sangam MN", sans-serif;
+          font-size: 10.6pt;
+          line-height: 1.96;
+        }
+        .sheet {
+          width: 210mm;
+          height: 296.7mm;
+          position: relative;
+          box-sizing: border-box;
+          padding: 12mm 16mm;
+          break-after: page;
+          break-inside: avoid;
+          display: flex;
+          flex-direction: column;
+        }
+        .sheet:last-child {
+          break-after: auto;
+        }
+        .ptop,
+        .pbottom {
+          font: 600 8.3pt/1.3 var(--mono);
+          color: #40665e;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          letter-spacing: 0.6pt;
+          flex-shrink: 0;
+        }
+        .ptop {
+          border-bottom: 0.5mm solid var(--green);
+          padding-bottom: 3mm;
+        }
+        .pbottom {
+          border-top: 0.32mm solid #b8ccc2;
+          padding-top: 3mm;
+        }
+        .ptop b {
+          color: var(--green-dark);
+        }
+        .pbottom b {
+          color: var(--hot);
+        }
+        .paperbody {
+          flex: 1;
+          min-height: 0;
+        }
+        .paperbody h1 {
+          font-size: 24pt;
+          line-height: 1.7;
+          color: var(--green-dark);
+          margin: 0;
+          text-wrap: wrap;
+          letter-spacing: normal;
+        }
+        .paperbody h2 {
+          font-size: 13.6pt;
+          font-weight: 740;
+          line-height: 1.8;
+          color: #122f28;
+        }
+        .paperbody strong,
+        .paperbody b {
+          font-weight: 700;
+        }
+        .pcover .paperbody,
+        .pindex .paperbody {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          padding-block: 11mm;
+        }
+        .pcover .paperbody {
+          padding-block: 15mm 10mm;
+        }
+        .cover-title span {
+          display: block;
+          letter-spacing: -2.25pt;
+          line-height: 1.06;
+          font-size: 48pt;
+          font-weight: 740;
+          color: var(--green-dark);
+        }
+        .pcover h1 {
+          color: #a54119;
+          font-size: 23pt;
+          line-height: 1.7;
+          margin-top: 4mm;
+        }
+        .pcover p,
+        .pindex p {
+          font-size: 12.3pt;
+          line-height: 2;
+        }
+        .paperart {
+          height: auto;
+          width: 100%;
+          fill: none;
+          stroke: none;
+        }
+        .pfacts {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 6mm;
+        }
+        .pfacts div {
+          padding: 4mm 0;
+          border-top: 0.7mm solid var(--green);
+        }
+        .pfacts b {
+          font: 700 28pt/1.14 var(--mono);
+          display: block;
+          color: var(--green);
+        }
+        .pfacts span {
+          font-size: 11pt;
+          display: block;
+          margin-top: 3mm;
+        }
+        .byline {
+          color: var(--dim);
+          font-size: 11pt;
+        }
+        .ptoc {
+          margin: 4mm 0;
+        }
+        .prow {
+          display: grid;
+          grid-template-columns: 34mm 1fr 22mm 22mm;
+          gap: 2mm;
+          align-items: center;
+          height: 11.2mm;
+          padding: 0 2.5mm 0 3mm;
+          border-bottom: 0.32mm solid #d9e3dc;
+          line-height: 1.45;
+          font-size: 11pt;
+        }
+        .ptoc-small .prow {
+          grid-template-columns: 34mm 1fr 22mm;
+        }
+        .phead {
+          color: #fff;
+          background: var(--green);
+          font-weight: 660;
+        }
+        .phead span:nth-child(n + 3) {
+          text-align: center;
+        }
+        .prow b,
+        .pageNum {
+          font: 600 10pt var(--mono);
+        }
+        .pageNum {
+          text-align: center;
+          text-decoration: none;
+        }
+        .pindex ol {
+          padding: 0 0 0 7mm;
+          margin: 0;
+          font-size: 11pt;
+        }
+        .pindex li {
+          padding-left: 2mm;
+          margin-top: 2.5mm;
+        }
+        .pindex li::marker {
+          font-weight: 700;
+          color: var(--hot);
+        }
+        .pindex h2 {
+          font-size: 15pt;
+          color: var(--green-dark);
+        }
+        .work .paperbody,
+        .pocket .paperbody {
+          display: grid;
+          grid-template-rows: repeat(2, minmax(0, 1fr));
+        }
+        .pocket .paperbody {
+          grid-template-rows: repeat(3, minmax(0, 1fr));
+        }
+        .paperbody article {
+          display: flex;
+          flex-direction: column;
+          min-height: 0;
+          padding-block: 6mm;
+          gap: 1.8mm;
+          break-inside: avoid;
+        }
+        .paperbody article + article {
+          border-top: 0.45mm solid #94ada0;
+        }
+        .paperbody article > * {
+          flex-shrink: 0;
+        }
+        .paper-topic {
+          color: #16594c;
+          font: 700 10pt/1.35 var(--mono);
+          display: flex;
+          align-items: center;
+          gap: 3mm;
+        }
+        .paper-topic b {
+          background: var(--green-dark);
+          color: white;
+          border-radius: 1mm;
+          text-align: center;
+          min-width: 11mm;
+          padding: 1mm 1.6mm;
+        }
+        .paperbody .stage {
+          background: #eff4ec;
+          border: 1px solid #c4d4c9;
+          display: grid;
+          padding: 2mm 4mm;
+          gap: 1.1mm;
+          margin: 0;
+          border-radius: 2mm;
+        }
+        .paperbody .stage .rowname {
+          width: 24mm;
+          font-size: 8.7pt;
+          line-height: 1.3;
+          color: #395c51;
+          margin: 0;
+        }
+        .paperbody .stage .fact {
+          display: grid;
+          grid-template-columns: 24mm 1fr;
+          gap: 3mm;
+        }
+        .paperbody .stage .cellrow {
+          flex-wrap: nowrap;
+          gap: 2mm;
+        }
+        .paperbody .stage .value,
+        .paperbody .stage .word {
+          font-size: 10.2pt;
+          line-height: 1.32;
+        }
+        .paperbody .stage .value {
+          min-width: 9mm;
+          padding: 0.8mm 1.3mm;
+          border-radius: 1mm;
+          border-width: 0.25mm;
+        }
+        .paperbody .stage .word {
+          padding: 0.85mm 0;
+        }
+        .poptions {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 4mm;
+          padding-block: 0.9mm;
+        }
+        .poptions span,
+        .pres,
+        .mistake {
+          display: flex;
+          align-items: center;
+          gap: 2.6mm;
+          line-height: 1.9;
+        }
+        .poptions span {
+          font-weight: 650;
+          font-size: 10.3pt;
+        }
+        .poptions b,
+        .pres b,
+        .mistake b {
+          display: grid;
+          place-items: center;
+          flex-shrink: 0;
+          min-width: 7mm;
+          height: 7mm;
+          border-radius: 50%;
+          border: 0.3mm solid #789689;
+          font: 600 9.4pt var(--mono);
+          color: #215d4e;
+        }
+        .pextra {
+          border-left: 0.8mm solid #d57946;
+          padding: 1.6mm 3mm;
+          background: #fff5e7;
+          font-size: 10.1pt;
+          line-height: 1.9;
+        }
+        .pextra b {
+          display: inline;
+          color: #894021;
+          padding-right: 2mm;
+        }
+        .writing {
+          flex: auto !important;
+          min-height: 10mm;
+          position: relative;
+          margin-top: 0.8mm;
+          font-size: 8.7pt;
+          line-height: 1.6;
+          color: #55736b;
+        }
+        .writing::after {
+          position: absolute;
+          top: 4.5mm;
+          bottom: 0;
+          content: "";
+          left: 0;
+          right: 0;
+          background: linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent calc(100% - 0.32mm),
+            #cbd6cd calc(100% - 0.32mm),
+            #cbd6cd 100%
+          );
+          background-size: 100% 33.333%;
+        }
+        .work .psolution {
+          padding-block: 6.8mm;
+          gap: 2.8mm;
+        }
+        .psolution p {
+          font-size: 11pt;
+        }
+        .pres {
+          padding: 2mm 3mm;
+          background: #e5f2e8;
+          border-radius: 1.5mm;
+          color: #084f42;
+          line-height: 1.9;
+          font-size: 13pt;
+        }
+        .pres b {
+          color: white;
+          background: var(--green);
+          border: none;
+          width: 8mm;
+          height: 8mm;
+        }
+        .other {
+          display: grid;
+          gap: 2mm;
+        }
+        .mistake {
+          font-size: 10pt;
+          color: #344b44;
+          align-items: flex-start;
+        }
+        .mistake b {
+          color: var(--hot);
+          border-color: #e1bba8;
+          width: 6mm;
+          height: 6mm;
+        }
+        .pocket .pnote {
+          gap: 2mm;
+          padding: 5mm 0;
+        }
+        .pocket .equation {
+          font-size: 9.8pt;
+          line-height: 1.55;
+          padding: 2mm 3mm;
+        }
+        .pocket .pnote p {
+          font-size: 10.3pt;
+          line-height: 1.95;
+        }
+        .pnote h2 {
+          font-size: 13.2pt;
+        }
+        .plink {
+          margin-top: auto;
+          color: var(--dim);
+          font-size: 9pt;
+        }
+        .plink a {
+          padding: 0 1.6mm;
+          font: 600 9pt var(--mono);
+          text-decoration: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#question" id="skip">မေးခွန်းဆီ သွားမယ်</a>
+    <div class="screen">
+      <header class="bar">
+        <div class="bar-inner">
+          <button
+            id="menu"
+            class="iconbutton"
+            aria-expanded="false"
+            aria-label="သင်ခန်းစာ ရွေးမယ်"
+            aria-controls="drawer"
+            type="button"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18" /></svg>
+          </button>
+          <a class="brand" href="#01" aria-label="Algorithm Analysis and Design · ပထမ သင်ခန်းစာ">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M7 29 20 8 33 29H7" stroke-width="3" stroke="#0d5d51" />
+              <circle cx="7" cy="29" r="5" fill="#0d5d51" />
+              <circle cx="33" cy="29" r="5" fill="#0d5d51" />
+              <circle cx="20" cy="8" r="6" fill="#d56335" />
+            </svg>
+            <span lang="en"
+              >Algorithm<span class="long"> Analysis</span
+              ><small lang="en">&amp; DESIGN</small></span
+            >
+          </a>
+          <nav id="tools" aria-label="လေ့လာနည်း">
+            <a href="#01" data-view="practice">ဖြေမယ်</a>
+            <a href="#lab/01" data-view="lab">စမ်းမယ်</a>
+            <a href="#notes/01" data-view="notes">မှတ်စု</a>
+          </nav>
+          <button
+            id="print"
+            class="iconbutton"
+            type="button"
+            aria-label="စာရွက်နဲ့ ဖြေဖို့ ထုတ်မယ်"
+            title="စာရွက်နဲ့ ဖြေဖို့ ထုတ်မယ်"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 8V3h12v5M6 18H3V8h18v10h-3M6 14h12v7H6zM17 11h1" />
+            </svg>
+            <span>ထုတ်မယ်</span>
+          </button>
+        </div>
+      </header>
+      <div id="scrim" hidden></div>
+      <div class="shell">
+        <aside id="drawer" aria-label="သင်ခန်းစာ ရွေးမယ်">
+          <div class="mapHead">
+            <h2>သင်ခန်းစာများ</h2>
+            <button id="close" class="iconbutton" type="button" aria-label="စာရင်း ပိတ်မယ်">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+            </button>
+          </div>
+          <div class="meter">
+            <div class="spread"><span>ဖြေပြီးပြီ</span><b id="done" class="mono"></b></div>
+            <progress
+              id="completion"
+              max="42"
+              value="0"
+              aria-label="ဖြေပြီးတဲ့ သင်ခန်းစာ အရေအတွက်"
+            ></progress>
+            <label class="scope"
+              >ရောဖြေမယ့် အခန်း
+              <select id="through">
+                <option value="all">အကုန်လုံး</option>
+                <option value="0">သင်္ချာ 00</option>
+                <option value="1">01 အထိ</option>
+                <option value="2">02 အထိ</option>
+                <option value="3">03 အထိ</option>
+                <option value="4">04 အထိ</option>
+                <option value="5">05 အထိ</option>
+                <option value="6">06 အထိ</option>
+                <option value="7">07 အထိ</option>
+                <option value="8">08 အထိ</option>
+              </select>
+            </label>
+            <button id="mix" type="button" class="plain">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-1 4-3m4-7q2-2 4-2h3m-3-3 3 3-3 3"
+                />
+              </svg>
+              ၅ ပုဒ် ရောဖြေမယ်
+            </button>
+            <p id="due"></p>
+          </div>
+          <a id="fairJump" href="#fair/13"><span>စာအုပ်ပွဲ စီစဉ်မယ်</span><small>PROJECT →</small></a>
+          <nav id="map" aria-label="အခန်းစဉ်"></nav>
+          <p class="minor" id="memory"></p>
+        </aside>
+        <main id="lesson">
+          <div id="context" class="spread"></div>
+          <article id="question" tabindex="-1"></article>
+          <footer>
+            <span lang="en">NextEditor &nbsp; / &nbsp; Algorithm Analysis &amp; Design</span>
+            <span>အင်တာနက် မလိုပါ</span>
+          </footer>
+        </main>
+      </div>
+      <dialog id="printbox" aria-labelledby="printtitle">
+        <form method="dialog">
+          <div class="spread">
+            <h2 id="printtitle">ဘယ်စာအုပ် ထုတ်မလဲ</h2>
+            <button class="iconbutton" value="close" aria-label="ပိတ်မယ်">✕</button>
+          </div>
+          <p>စာမျက်နှာကို A4 ရွေးပါ။ အရွယ် 100% ထားပြီး browser ရဲ့ အပေါ်နဲ့ အောက် စာတန်းတွေ ပိတ်ပါ။</p>
+          <button class="paperselect" value="book">
+            <strong>လေ့ကျင့်ခန်းစာအုပ်</strong
+            ><span>မေးခွန်း ၄၂ ပုဒ်နဲ့ နောက်ဆက်တွဲ ၄၂ ပုဒ်။ နောက်ပိုင်းမှာ အဖြေနဲ့ တွက်ပုံ။</span>
+          </button>
+          <button class="paperselect" value="pocket">
+            <strong>ပြန်ကြည့်ဖို့ မှတ်စု</strong><span>သင်ခန်းစာတိုင်းအတွက် မှတ်ရလွယ်တဲ့ စကားတစ်ခွန်းနဲ့ နမူနာ။</span>
+          </button>
+        </form>
+      </dialog>
+      <noscript>မေးခွန်းတွေကို ဖွင့်ဖို့ JavaScript လိုပါတယ်။ စာရွက်နဲ့ ဖြေဖို့ PDF ကိုလည်း သုံးနိုင်ပါတယ်။</noscript>
+    </div>
+    <div id="sheets"></div>
+    <script type="application/json" id="course">
+      {
+        "modules": [
+          {
+            "title": "လိုတဲ့အခါ ပြန်ယူသုံးဖို့ သင်္ချာ",
+            "label": "Math",
+            "goal": "တစ်ခုကို ရွေးပါ။ ပုံတစ်ပုံဆွဲပြီး စည်းကမ်းတစ်ခုကို ကိုယ့်စကားနဲ့ ပြန်ရှင်းပြပါ။ ပြီးရင် ညာဘက်က သင်ခန်းစာဆီ ပြန်သွားပါ။"
+          },
+          {
+            "title": "အလုပ်ကို ဘယ်လိုရေမလဲ",
+            "label": "Cost & proof",
+            "goal": "အရေအတွက်တူတဲ့ input နှစ်ခုကို ဆွဲပါ။ စီပြီးတဲ့အပိုင်း ဘာကြောင့် စီလျက်သား ကျန်သလဲ၊ ဘာကို ရေတွက်သလဲ၊ အလုပ်အများဆုံး အခြေအနေက ဘာလဲ ပြပါ။"
+          },
+          {
+            "title": "အကုန်စီဖို့ တကယ်လိုသလား",
+            "label": "Order & lookup",
+            "goal": "အလယ်လူအတွက် partition၊ တစ်ယောက်ချင်း ခေါ်ဖို့ heap၊ နံပါတ်နဲ့ရှာဖို့ table။ တစ်ခုစီမှာ မှတ်ထားရတဲ့ အချက်နဲ့ မလုပ်ပေးနိုင်တာ တစ်ခုစီ ပြပါ။"
+          },
+          {
+            "title": "တစ်ခါ အကုန်အကျခံရင် နောက်ဘာသက်သာလဲ",
+            "label": "Data structures",
+            "goal": "ထည့်သွင်းမှု တစ်ကြိမ်ရဲ့ စရိတ်၊ အကြိမ်များစွာရဲ့ စုစုပေါင်းနဲ့ ဖတ်ရတဲ့ စာမျက်နှာရေကို ခွဲပြပါ။ ဘယ်အတိုင်းအတာကို လျှော့ချလိုက်တာလဲ။"
+          },
+          {
+            "title": "ဒီတစ်ခါ ရွေးလိုက်ရင် ပြန်ပြင်စရာ လိုမလား",
+            "label": "Greedy choices",
+            "goal": "ရွေးနည်း နှစ်နည်းရေးပါ။ တစ်နည်းကို ဥပမာနဲ့ ဖျက်ပါ။ နောက်တစ်နည်းမှာ အကောင်းဆုံး အစီအစဉ်ကို ဘယ်လိုလဲပေးလည်း ရလဒ်မနိမ့်ကြောင်း ပြပါ။"
+          },
+          {
+            "title": "ရွေးစရာ နှစ်ဖက်လုံးကို ဘယ်လိုမှတ်ထားမလဲ",
+            "label": "Dynamic programming",
+            "goal": "ဇယားကွက် တစ်ကွက်ရဲ့ အဓိပ္ပာယ်ကို စာတစ်ကြောင်းနဲ့ အရင်ရေးပါ။ အစတန်ဖိုး၊ ရွေးစရာ၊ ဘယ်ကွက်ကို အရင်ဖြည့်ရမလဲနဲ့ အဖြေကနေ ကိုယ်ရွေးခဲ့တာကို ဘယ်လိုပြန်ရမလဲ ပြပါ။"
+          },
+          {
+            "title": "လမ်းခင်းတာနဲ့ လမ်းလျှောက်တာ",
+            "label": "Graphs",
+            "goal": "ရွာသုံးရွာမှာ ကုန်ကျစရိတ် အနည်းဆုံး ကွန်ရက်နဲ့ အိမ်ကနေ အတိုဆုံးလမ်း သစ်ပင်ကို ဆွဲပါ။ လမ်းတစ်လမ်းရဲ့ တန်ဖိုး ပြောင်းလိုက်ရင် ဘာပြန်စစ်ရမလဲ။"
+          },
+          {
+            "title": "ပြီးခဲ့တဲ့ အလုပ်ကို ပြန်သုံးလို့ ရမလား",
+            "label": "Flow, strings & algebra",
+            "goal": "အရင်ပို့ထားတာကို ပြန်ဖယ်နိုင်တဲ့ ပမာဏ၊ ကိုက်ပြီးသား အစပိုင်း၊ အတွဲအရေအတွက်ကို သိမ်းထားတဲ့ coefficient တစ်ခုစီကို အဓိပ္ပာယ်ဖွင့်ပါ။"
+          },
+          {
+            "title": "ဘယ်လောက်ကောင်းကြောင်း သက်သေပြလို့ ရမလဲ",
+            "label": "Limits & guarantees",
+            "goal": "ရတဲ့အဖြေကို စစ်ပေးမယ့်နည်း၊ ဒီထက် လျှော့လို့ မရတဲ့ ပမာဏနဲ့ ကိုယ်ပေးနိုင်တဲ့ အာမခံချက်ကို သုံးကြောင်း ရေးပါ။"
+          }
+        ],
+        "cards": [
+          {
+            "id": "01",
+            "group": 1,
+            "topic": "Insertion sort",
+            "rule": "prefix sorted   +   same items, same counts",
+            "title": "တူတဲ့ကိန်းကိုပါ ရွှေ့မလား",
+            "question": "တစ်တန်းတည်း စီထားတဲ့ ကတ်တွေထဲ 3 လို့ ရေးထားတဲ့ ကတ်သစ် ထိုးထည့်မယ်။ ကတ်သစ်ထက် ကြီးတဲ့ကတ်ကိုပဲ ညာဘက် ရွှေ့မယ်။ ဘယ်နှကတ် ရွှေ့ရမလဲ။",
+            "givens": [
+              ["Cards", ["1", "!3", "!3", "!7"]],
+              ["New", ["3"]]
+            ],
+            "hint": "ညာအစွန်က စပါ။ တူတဲ့ကိန်း ရောက်ရင် လက်ကို ရပ်မလား။",
+            "choices": [
+              ["0", "ညာဘက်ဆုံးမှာ ရှိတာကို အရင်ကြည့်ပါ။ 7 ထက် 3 က ငယ်သေးတယ်။"],
+              [
+                "1",
+                "7 တစ်ကတ်ပဲ ရွှေ့ရတယ်။ 3 အဟောင်း နှစ်ကတ်ရဲ့ နောက်မှာ 3 အသစ် ဝင်တယ်။ တူတဲ့အထဲမှာ အရင်ရောက်တဲ့ ကတ်က အရင်ရှိနေဆဲပဲ။"
+              ],
+              ["3", "တူတဲ့ 3 နှစ်ကတ်ကိုပါ ရွှေ့လိုက်ရင် ကတ်အသစ်က သူတို့ရှေ့ ရောက်သွားမယ်။ စည်းကမ်းမှာ ကြီးမှ ရွှေ့ခိုင်းတာပါ။"]
+            ],
+            "key": 1,
+            "extra": "ကတ်အသစ်ကို 2 လို့ ပြောင်းလိုက်ရင် ဘယ်နှကတ် ရွှေ့ရမလဲ။",
+            "solution": "7, 3, 3 သုံးကတ်။ 1 မှာ ရပ်တယ်။ စီပြီးသား အစဉ်နဲ့ ကတ်တစ်မျိုးစီရဲ့ အရေအတွက် နှစ်ခုလုံး ပြန်စစ်ပါ။",
+            "memory": "အစဉ်ကျ၊ အပြားစုံ။",
+            "example": "၂ နဲ့ ၅ ကြားမှာ ၄ ကို ထည့်မယ်။ ၅ ကို ညာရွှေ့၊ ၂ မှာ ရပ်၊ ၄ ကို နေရာချပါ။ ၂၊ ၄၊ ၄ လို့ မှားရေးမိရင် စဉ်ထားပုံက မှန်ပေမယ့် မူလ ၅ တစ်လုံး ပျောက်သွားတယ်။",
+            "links": ["00a", "00c", "00d"]
+          },
+          {
+            "id": "02",
+            "group": 1,
+            "topic": "Growth & Kadane",
+            "rule": "end[i] = max(a[i], end[i − 1] + a[i])",
+            "title": "အရှုံးနေ့ တစ်ရက်ကို ကျော်လို့ ရမလား",
+            "question": "အနည်းဆုံး တစ်ရက် ပါရမယ်။ ရက်တွေ ဆက်တိုက် ဖြစ်ရမယ်။ အမြတ် အများဆုံးကို ရှာရင် ဘယ်လောက် ရမလဲ။",
+            "givens": [["Days", ["4", "!−2", "5", "−9", "6"]]],
+            "hint": "ဒုတိယနေ့အပြီး အရင်က အမြတ် ဘယ်လောက် လက်ထဲ ကျန်သေးလဲ။",
+            "choices": [
+              [
+                "7",
+                "အဲဒီနေ့မှာ ဆုံးတဲ့ အကောင်းဆုံး ပေါင်းလဒ်တွေက 4, 2, 7, −2, 6 ပါ။ တတိယနေ့မှာ 7 ရခဲ့တယ်။ နောက်ဆုံးနေ့မှာ အသစ်ပြန်စလို့ 6 ပဲ ရတယ်။"
+              ],
+              ["6", "တစ်ရက်ချင်း အကြီးဆုံးကိုပဲ ရွေးထားတယ်။ ပထမသုံးရက်စာကို တွဲပေါင်းကြည့်ပါ။"],
+              ["15", "အပေါင်းတွေချည်း ပေါင်းထားတာ။ ရက်ကြားထဲက အရှုံးနေ့တွေကို ချန်လို့ မရဘူး။"]
+            ],
+            "key": 0,
+            "extra": "ရက်အားလုံး အရှုံးပေါ်တယ်။ −4, −2, −7 ဆိုရင် ဘယ်နေ့ ရွေးမလဲ။",
+            "solution": "ဒုတိယနေ့ တစ်ရက်တည်း။ −2 ရမယ်။ သုညလို့ ဖြေမိရင် တစ်ရက်မှ မရွေးတဲ့အဖြေကို လက်ခံထားမိပြီ။",
+            "memory": "တစ်ရက်စာ အရှုံးနဲ့ သယ်လာတဲ့ စုစုပေါင်းကို ခွဲပါ။",
+            "example": "၄၊ −၂၊ ၅ မှာ −၂ ကို မကျော်ရဘူး။ ၂ သယ်လာလို့ ၇ ဖြစ်တယ်။ အနုတ်ချည်းပဲဆို အလွတ်ယူခွင့်ရှိမှ ၀ ပြန်ဖြေလို့ ရမယ်။",
+            "links": ["00e"]
+          },
+          {
+            "id": "03",
+            "group": 1,
+            "topic": "Divide & conquer",
+            "rule": "T(n) = 2T(n/2) + n     ⇒     Θ(n log n)",
+            "title": "အလယ်ကိန်း တစ်ခု ရှာမယ်",
+            "question": "23 နဲ့ 41 ကို ဆယ်ဂဏန်း၊ ခုဂဏန်း ခွဲမြှောက်မယ်။ အလယ်က 2 × 1 + 3 × 4 ကို နောက်ထပ် တစ်ကြိမ်ပဲ မြှောက်ပြီး ထုတ်ချင်တယ်။ ဘာကျန်မလဲ။",
+            "givens": [
+              ["High", ["2", "×", "4", "=", "8"]],
+              ["Low", ["3", "×", "1", "=", "3"]],
+              ["Together", ["!(2", "+", "3)", "×", "(4", "+", "1)"]]
+            ],
+            "hint": "နောက်ဆုံးကြောင်းကို ဖြန့်မြှောက်လိုက်ရင် ထိပ်နဲ့ အောက်က ပါပြီးသား နှစ်ခုက ဘယ်ဟာလဲ။",
+            "choices": [
+              [
+                "14",
+                "ပေါင်းပြီး မြှောက်လို့ 25 ရတယ်။ 8 နဲ့ 3 ကို ပြန်နုတ်တော့ 14။ 800 + 140 + 3 = 943 ဖြစ်လို့ တိုက်ရိုက် မြှောက်တာနဲ့ ကိုက်တယ်။"
+              ],
+              ["17", "ထိပ်က 8 ကိုပဲ ဖယ်ထားတယ်။ အောက်က 3 လည်း ပါပြီးသားပါ။"],
+              ["25", "ဖြန့်ရေးရင် လိုချင်တဲ့ နှစ်ခုပြင်ပမှာ နောက်ထပ် နှစ်ခု ပါနေသေးတယ်။"]
+            ],
+            "key": 0,
+            "extra": "23 အစား 24 ဆိုရင် အလယ်ကိန်း ဘယ်လောက် ဖြစ်မလဲ။",
+            "solution": "6 × 5 − 8 − 4 = 18 ဖြစ်တယ်။ 24 × 41 = 800 + 180 + 4 = 984 ပါ။",
+            "memory": "တစ်ပုံစာကိုပဲ မကြည့်နဲ့။ တစ်ထပ်လုံးစာ ပေါင်းပါ။",
+            "example": "12 × 34 မှာ 1 × 3 = 3 နဲ့ 2 × 4 = 8 ကို အရင်တွက်မယ်။ (1 + 2) × (3 + 4) − 3 − 8 = 10 က အလယ်ပိုင်း။ 300 + 100 + 8 = 408 ရတယ်။ မြှောက်တာ သုံးခါနဲ့ ပြီးပေမယ့် ပေါင်းနုတ်စရိတ် ကျန်တယ်။",
+            "links": ["00c", "00d", "00l", "00m"]
+          },
+          {
+            "id": "04",
+            "group": 1,
+            "topic": "Decision trees",
+            "rule": "distinct keys   ⇒   2^h ≥ n!   (comparison sort)",
+            "title": "ထပ်နေတဲ့ကတ် ပါလာတယ်",
+            "question": "နေရာလေးခုမှာ A, A, B, C ကို စီမယ်။ A နှစ်ကတ်ကို ခွဲမရဘူး။ ဖြစ်နိုင်တဲ့ အစဉ်တိုင်းကို ဟုတ်၊ မဟုတ် မေးခွန်းတွေနဲ့ ခွဲဖို့ အဆိုးဆုံးမှာ အနည်းဆုံး ဘယ်နှခါ မေးရမလဲ။",
+            "givens": [
+              ["Cards", ["!A", "!A", "B", "C"]],
+              ["Answers", ["2³", "=", "8", "2⁴", "=", "16", "2⁵", "=", "32"]]
+            ],
+            "hint": "A နှစ်ခု နေရာလဲတာကို နောက်တစ်မျိုးလို့ ရေသလား။",
+            "choices": [
+              ["3", "သုံးခါဆို ခွဲနိုင်တာ ၈ မျိုးပဲ။ B အတွက် လေးနေရာ၊ C အတွက် သုံးနေရာ ရှိနေတယ်။"],
+              [
+                "4",
+                "B ကို လေးနေရာထဲက တစ်နေရာ၊ C ကို ကျန်သုံးနေရာထဲက တစ်နေရာ ရွေးလို့ 12 မျိုး။ သုံးခါနဲ့ မလောက်ဘူး။ လေးခါဆို 16 မျိုးအထိ ခွဲနိုင်တယ်။"
+              ],
+              ["5", "လေးကတ်လုံး မတူမှ 24 မျိုး ရတယ်။ အခုတော့ A နှစ်ခု နေရာလဲလည်း အစဉ် မပြောင်းဘူး။"]
+            ],
+            "key": 1,
+            "extra": "A တစ်ခုကို D နဲ့ လဲလိုက်ရင် ဘယ်လောက် လိုမလဲ။",
+            "solution": "24 မျိုးဖြစ်လို့ အနည်းဆုံး ငါးခါ။ ကတ်နှစ်ကတ်ကိုပဲ နှိုင်းခွင့်ရှိရင် ဒီဘောင်နဲ့ ကိုက်တဲ့ နည်းလမ်း တကယ်ရှိကြောင်း သီးခြား ပြရမယ်။",
+            "memory": "ရှာတဲ့အခါ အဖြေကို မပယ်နဲ့။ စီတဲ့အခါ ဖြစ်နိုင်တဲ့ အစဉ်တွေကို ရေပါ။",
+            "example": "စည်းနှစ်ခုစလုံး ထည့်ရေတဲ့ binary search မှာ lo = hi ဆို တစ်ခု ကျန်တယ်။ မတွေ့ဘူးလို့ ပြောဖို့ lo > hi ဖြစ်ရမယ်။",
+            "links": ["00a", "00b", "00f"]
+          },
+          {
+            "id": "05",
+            "group": 2,
+            "topic": "Random pivots",
+            "rule": "uniform pivot, distinct ranks   →   P(i vs j) = 2 / (j − i + 1)",
+            "title": "ဒီနှစ်ကတ် တိုက်ရိုက် ယှဉ်မလား",
+            "question": "မတူတဲ့ ကတ်ခြောက်ကတ်ကို pivot ကျပန်းရွေးတဲ့ quicksort နဲ့ စီမယ်။ ရှိသမျှကတ်တိုင်း ရွေးခံရဖို့ အခွင့်အရေးတူတယ်။ 2 နဲ့ 5 ကို တိုက်ရိုက် ယှဉ်ရမယ့် ဖြစ်နိုင်ခြေ ဘယ်လောက်လဲ။",
+            "givens": [["Rank", ["1", "!2", "!3", "!4", "!5", "6"]]],
+            "hint": "1 ဒါမှမဟုတ် 6 ကို အရင်ယူရင် 2 နဲ့ 5 က တစ်အုပ်တည်းမှာ ဆက်ကျန်သေးလား။",
+            "choices": [
+              ["1/3", "ခြောက်ကတ်လုံးထဲက 2 ဒါမှမဟုတ် 5 ကို ပထမဆုံး ရွေးဖို့ပဲ တွက်ထားတယ်။ အပြင်က 1, 6 က သူတို့ကို မခွဲဘူး။"],
+              ["1", "3 ဒါမှမဟုတ် 4 ကို အရင်ရွေးရင် သူတို့နှစ်ယောက် တစ်ဖက်စီ ကွဲပြီး ပြန်မဆုံတော့ဘူး။"],
+              [
+                "1/2",
+                "2 ကနေ 5 အတွင်း ပထမဆုံး ရွေးခံရတဲ့ ကတ်က အဆုံးတစ်ဖက်ဖက် ဖြစ်မှ ယှဉ်ရတယ်။ လေးမျိုးမှာ နှစ်မျိုးဆို 2/4 ရတယ်။"
+              ]
+            ],
+            "key": 2,
+            "extra": "အစဉ်ထဲက 4 နဲ့ 5 ကို မေးရင်ကော။",
+            "solution": "ကြားမှာ ခွဲပေးနိုင်တဲ့ ကတ်မရှိဘူး။ 2/2 = 1 ။ တန်ဖိုးမတူ၊ pivot ကို ကျန်ကတ်တိုင်းနဲ့ တိုက်တဲ့ နည်းကို ပြောတာပါ။",
+            "memory": "နေရာကို ကျပန်းရွေးလို့ တန်ဖိုးချင်း တူတာ မပျောက်ဘူး။",
+            "example": "စီပြီးသား ကတ် လေးချပ်ကို အမြဲ နောက်ဆုံးက ခွဲရင် 3 + 2 + 1 = 6 ခါ နှိုင်းရတယ်။ ကျပန်း ခွဲလည်း ဒီအစဉ် ထွက်နိုင်သေးတယ်။ မျှော်မှန်းတန်ဖိုးနဲ့ အဆိုးဆုံး အခြေအနေ နှစ်ခုကို ခွဲရေးပါ။",
+            "links": ["00e", "00g"]
+          },
+          {
+            "id": "06",
+            "group": 2,
+            "topic": "Quickselect",
+            "rule": "k > |L| + |E|   →   k' = k − |L| − |E|   (1-based)",
+            "title": "အလယ်မှာ တူတဲ့ကိန်း သုံးခု",
+            "question": "pivot တန်ဖိုး 5 နဲ့ သုံးပုံ ခွဲပြီးပြီ။ အသေးဆုံးကို ပထမလို့ ရေမယ်။ ခြောက်ခုမြောက် ကိန်းကို လိုချင်ရင် နောက်တစ်ဆင့် ဘာမေးမလဲ။",
+            "givens": [
+              ["Smaller", ["2", "1"]],
+              ["Equal", ["!5", "!5", "!5"]],
+              ["Larger", ["9", "7", "8"]]
+            ],
+            "hint": "ညာဘက် အုပ်စုရဲ့ ပထမကိန်းက မူလစာရင်းမှာ ဘယ်နှခုမြောက် ဖြစ်မလဲ။",
+            "choices": [
+              ["5 ကို ပြန်ပေး", "5 တွေက တတိယကနေ ပဉ္စမအထိပဲ။ လိုချင်တဲ့ နေရာကို အဲဒီအကွာအဝေးနဲ့ တိုက်ပါ။"],
+              ["ညာဘက် စတုတ္ထ", "ဘယ်ဘက် နှစ်ခုကိုပဲ နုတ်ထားတယ်။ pivot နဲ့ တူတဲ့ သုံးခုကိုပါ ကျော်ရမယ်။"],
+              [
+                "ညာဘက် ပထမ",
+                "ပထမ နှစ်နေရာကို အငယ်တွေ၊ နောက် သုံးနေရာကို 5 တွေ ယူတယ်။ 6 − 2 − 3 = 1 မို့ ညာဘက်ရဲ့ အငယ်ဆုံး 7 ပါ။"
+              ]
+            ],
+            "key": 2,
+            "extra": "ပဉ္စမမြောက် ကိန်းကို လိုရင် ဘယ်ဘက် ဆက်ခေါ်ရမလဲ။",
+            "solution": "ဆက်ခေါ်စရာ မလိုဘူး။ ပဉ္စမနေရာက 5 တွေထဲမှာပဲ ရှိတယ်။",
+            "memory": "အဆင့် တစ်နေရာပဲ လိုရင် တစ်ဖက်ပဲ လိုက်ပါ။",
+            "example": "၂၊ ၄၊ ၄၊ ၆၊ ၉ မှာ ၄ ကနေ ခွဲပါ။ ငယ်တာ တစ်ခု၊ တူတာ နှစ်ခု။ လေးခုမြောက် ရှာရင် ညာဘက်ထဲမှာ ၄ − ၁ − ၂ = ၁၊ ပထမတစ်ခုကို ရှာရတော့မယ်။",
+            "links": ["00l", "00m"]
+          },
+          {
+            "id": "07",
+            "group": 2,
+            "topic": "Heap",
+            "rule": "parent(i) = floor((i − 1) / 2)    for i > 0, 0-based",
+            "title": "အောက်က နှစ်ယောက်ထဲ ဘယ်သူ တက်မလဲ",
+            "question": "တန်ဖိုးအကြီးဆုံးကို အရင်ထုတ်တဲ့ heap မှာ 12 ကို ထုတ်လိုက်တယ်။ နောက်ဆုံးက 3 ကို အမြစ်မှာ တင်တယ်။ စည်းကမ်းပြန်ညှိဖို့ ဘယ်သူနဲ့ အရင် လဲမလဲ။",
+            "givens": [
+              ["Before", ["12", "8", "10", "4", "3"]],
+              ["After", ["!3", "!8", "!10", "4"]]
+            ],
+            "hint": "လဲပြီးရင် မရွေးတဲ့ သားထက်ပါ အမြစ်က ကြီးရမယ်။",
+            "choices": [
+              ["10", "သားနှစ်ယောက်ထဲက အကြီးနဲ့ လဲရတယ်။ [10, 8, 3, 4] ရတယ်။ 3 ဆင်းသွားတဲ့နေရာမှာ သားမရှိတော့ဘူး။"],
+              ["8", "8 အပေါ်ရောက်သွားရင် အောက်မှာ သူ့ထက်ကြီးတဲ့ 10 ရှိနေသေးမယ်။"],
+              ["4", "4 က 8 ရဲ့အောက်မှာ။ အရင် အမြစ်နဲ့ တိုက်ရိုက် ဆက်တဲ့သူတွေကို ကြည့်ပါ။"]
+            ],
+            "key": 0,
+            "extra": "[10, 8, 3, 4] ထဲကို 11 ထပ်ထည့်ရင် ဘယ်သူတွေကို ကျော်တက်မလဲ။",
+            "solution": "နောက်ဆုံးနေရာက စပြီး 8၊ ပြီးမှ 10 ကို ကျော်တယ်။ [11, 10, 3, 4, 8] မှာ အမြစ် အကြီးဆုံး ဖြစ်နေပြီ။",
+            "memory": "အားလုံး စီစရာ မလိုဘူး။ အလှည့်ကျသူကို ထိပ်တင်ပါ။",
+            "example": "၇၊ ၅၊ ၆၊ ၄၊ ၂၊ ၁၊ ၃ မှာ ၅ က ၆ ထက် ငယ်တာ ပြဿနာ မရှိဘူး။ မိဘနဲ့ သားသမီးကိုသာ ယှဉ်ပါ။",
+            "links": ["00d", "00n"]
+          },
+          {
+            "id": "08",
+            "group": 2,
+            "topic": "Hash tables",
+            "rule": "h(k) = k mod 5     →     7, 12, 17 all enter box 2",
+            "title": "တစ်အံတည်း ဝင်တာတွေ",
+            "question": "နံပါတ်ကို 5 နဲ့ စားတဲ့ အကြွင်းအတိုင်း အံဆွဲထဲမှာ နောက်က ဆက်ထည့်တယ်။ 17 ကို ရှာမယ်။ အဲဒီအံဆွဲရဲ့ ရှေ့ဆုံးကနေ စရင် ကတ် ဘယ်နှကတ်နဲ့ တိုက်ရမလဲ။",
+            "givens": [
+              ["Keys", ["!7", "9", "!12", "!17", "14"]],
+              ["Boxes", ["0", "1", "2", "3", "4"]]
+            ],
+            "hint": "17 နဲ့ အကြွင်းတူတဲ့ ကတ်တွေကို အရင် စုပါ။",
+            "choices": [
+              ["1", "အံ နံပါတ်ကို ချက်ချင်း တွက်လို့ရတယ်။ အထဲမှာ တခြားကတ် ရှိမရှိ ကြည့်ပါဦး။"],
+              ["5", "အံတိုင်း လိုက်ဖွင့်စရာ မလိုဘူး။ အကြွင်း 4 ရတဲ့ 9 နဲ့ 14 ကို ချန်နိုင်တယ်။"],
+              ["3", "7, 12, 17 သုံးကတ်စလုံး အကြွင်း 2 ရတယ်။ အံ 2 ထဲမှာ 17 ကို တွေ့တဲ့အထိ သုံးကတ် တိုက်ရမယ်။"]
+            ],
+            "key": 2,
+            "extra": "22 ကို ရှာရင် ဘယ်နှကတ် စစ်ပြီး ဘယ်လို ပြန်ဖြေမလဲ။",
+            "solution": "အကြွင်း 2 ပဲ။ သုံးကတ်စလုံး တိုက်ပြီးမှ မရှိကြောင်း ပြန်ဖြေနိုင်တယ်။",
+            "memory": "လိပ်စာတွက်ပြီးမှ အဲဒီတန်းထဲက ကတ်တွေကို စစ်ရတယ်။",
+            "example": "အံငါးအံထဲ ရောက်လာတဲ့ ၇၊ ၁၂၊ ၁၇ အားလုံးက အကြွင်း ၂။ အံ ၂ ကို ဖွင့်လိုက်တာနဲ့ လိုချင်တဲ့ လက်မှတ် ဟုတ်မဟုတ် မသိသေးဘူး။ မူလနံပါတ်ပါ စစ်ပါ။",
+            "links": ["00f", "00g", "00h"]
+          },
+          {
+            "id": "09",
+            "group": 3,
+            "topic": "Amortization",
+            "rule": "1 + 2 + 4 + … + n/2 = n − 1    (n = 2^k, k ≥ 1)",
+            "title": "တစ်ခါတည်း အများကြီး ကူးရတဲ့နေ့",
+            "question": "နေရာ တစ်ကွက်ပါတဲ့ စာရင်းအလွတ်နဲ့ စမယ်။ ပြည့်မှ နောက်တစ်ခုထည့်ဖို့ နေရာကို နှစ်ဆချဲ့ပြီး အဟောင်းအားလုံး ကူးရတယ်။ ကိုးခု ထည့်အပြီး ကူးတာချည်း ဘယ်နှခါလဲ။",
+            "givens": [
+              ["Capacity", ["1", "2", "4", "!8", "16"]],
+              ["Push", ["1", "2", "3", "4", "5", "6", "7", "8", "!9"]]
+            ],
+            "hint": "နေရာ 8 ကွက် ပြည့်တဲ့အချိန်နဲ့ ကိုးခုမြောက် ထည့်တဲ့အချိန်ကို ခွဲကြည့်ပါ။",
+            "choices": [
+              ["15", "ဒုတိယ၊ တတိယ၊ ပဉ္စမ၊ နဝမ အကြိမ်တွေမှာ 1, 2, 4, 8 ခုစီ ကူးရတယ်။ 1 + 2 + 4 + 8 = 15 ပါ။"],
+              ["8", "နောက်ဆုံး ချဲ့တုန်းက ကူးတာပဲ ရေထားတယ်။ အစကတည်းက ကူးခဲ့တာတွေ ထည့်ပါဦး။"],
+              ["24", "အသစ် ရေးရတဲ့ ကိုးခါကိုပါ ရောရေထားတယ်။ ဒီမှာ အဟောင်း ကူးတဲ့ စရိတ်ပဲ မေးတယ်။"]
+            ],
+            "key": 0,
+            "extra": "ဆယ်ခုမြောက်ပါ ထည့်ရင် ကူးတာနဲ့ အသစ်ရေးတာ စုစုပေါင်း ဘယ်လောက်လဲ။",
+            "solution": "အသစ် ဆယ်ခါ၊ ကူးတာ ဆယ့်ငါးခါ။ 25 ပါ။ နေရာ 16 ကွက် ရှိလို့ ဆယ်ခုမြောက်မှာ မချဲ့ရဘူး။",
+            "memory": "တကယ့်စရိတ်နဲ့ ကြိုပေးထားတဲ့ စရိတ်ကို ခွဲပါ။",
+            "example": "အဟောင်း ရှစ်ခု ပြည့်နေရင် ကိုးခုမြောက် အသစ်ထည့်ဖို့ တစ်ခုရေး၊ ရှစ်ခုကူး၊ ၉ မှတ် ကုန်မယ်။ အစကနေ ရေတွက်ရင် အသစ်ရေးတာ ၉၊ ကူးတာ ၁ + ၂ + ၄ + ၈။ စုစုပေါင်း ၂၄။",
+            "links": ["00d", "00l"]
+          },
+          {
+            "id": "10",
+            "group": 3,
+            "topic": "Red–black tree",
+            "rule": "inorder(left)   →   key   →   inorder(right)",
+            "title": "အလယ်က လူကို အပေါ်တင်မယ်",
+            "question": "ကိန်းကြီးရင် ညာဘက်ကို ဆင်းတယ်။ 4 ရဲ့ ညာမှာ 9၊ 9 ရဲ့ ညာမှာ 15 ရှိတယ်။ 4 ကို ဗဟိုထားပြီး ဘယ်လှည့် တစ်ကြိမ် လုပ်မယ်။ အမြစ်အသစ်က ဘယ်သူလဲ။",
+            "givens": [["Right", ["4", "→", "!9", "→", "15"]]],
+            "hint": "4 ရဲ့ ညာသားကို အပေါ် ခေါ်ပြီး 4 ကို သူ့ရဲ့ ဘယ်သားအဖြစ် ချပါ။",
+            "choices": [
+              ["4", "အမြစ်ကို ဒီအတိုင်း ထားရင် ညာဘက် ဆက်ရှည်နေဦးမယ်။ ဘယ်အဆင့်မှာ လှည့်မလဲ ကြည့်ပါ။"],
+              [
+                "9",
+                "9 က အပေါ်တက်တယ်။ ဘယ်မှာ 4၊ ညာမှာ 15 ကျန်တယ်။ ဘယ်၊ အမြစ်၊ ညာ ဆိုပြီး ဖတ်တဲ့ အစဉ်က 4, 9, 15 အတိုင်းပဲ။"
+              ],
+              ["15", "အကြီးဆုံးကို တင်မယ့် နည်းနဲ့ ရောသွားတယ်။ ညာဘက်ကို တစ်ဆင့်ပဲ ကြည့်ပါ။"]
+            ],
+            "key": 1,
+            "extra": "အစက 9 ရဲ့ ဘယ်မှာ 7 ပါ ရှိနေရင် လှည့်ပြီး ဘယ်သူ့ဆီ သွားမလဲ။",
+            "solution": "4 ရဲ့ ညာသားအဖြစ် ရောက်မယ်။ 4 \u003c 7 \u003c 9 အစဉ်ကို မပြောင်းဘဲ ထိန်းနိုင်တယ်။",
+            "memory": "လမ်းကြောင်းက ပြောင်းနိုင်တယ်။ အငယ်အကြီး အစဉ် မပျက်ရဘူး။",
+            "example": "အမြစ် ၅ ရဲ့ ဘယ်မှာ ၂၊ ၂ ရဲ့ ညာမှာ ၄ ရှိတယ်။ ညာလှည့်ပြီး ၂ ကို အမြစ်တင်ပါ။ ၄ က ၅ ရဲ့ ဘယ်ဘက်ကို ပြောင်းတယ်။ နှစ်ပုံလုံး ဘယ်၊ အမြစ်၊ ညာ အစဉ်နဲ့ ဖတ်ရင် ၂၊ ၄၊ ၅။",
+            "links": ["00e", "00n"]
+          },
+          {
+            "id": "11",
+            "group": 3,
+            "topic": "B-tree",
+            "rule": "B-tree   /   n ≥ 2 × t^h − 1    (height in edges)",
+            "title": "စာမျက်နှာ ဘယ်နှခု ဖတ်ရမလဲ",
+            "question": "အမြစ် စာမျက်နှာမှာ 20 နဲ့ 50 ရှိတယ်။ အလယ်သားရဲ့ စာမျက်နှာမှာ 30 နဲ့ 40 ရှိတယ်။ 40 ကို ရှာမယ်။ ကိန်းကို တွေ့တဲ့နေရာမှာ ရပ်တယ်။ ကြိုဖတ်ထားတာ မရှိရင် စာမျက်နှာ ဘယ်နှခု လိုလဲ။",
+            "givens": [
+              ["Root", ["20", "50"]],
+              ["Middle", ["!30", "!40"]]
+            ],
+            "hint": "စာမျက်နှာတစ်ခု ဖတ်ပြီးရင် အဲဒီပေါ်က ကိန်းအားလုံးကို ကြည့်နိုင်တယ်။",
+            "choices": [
+              ["1", "40 က အမြစ်မှာ မရှိဘူး။ ဘယ်သားဆီ သွားရမလဲ အရင် ဆုံးဖြတ်ရမယ်။"],
+              ["4", "ကိန်းတစ်ခုချင်း ကြည့်တာနဲ့ စာမျက်နှာ ယူဖတ်တာကို ခွဲပါ။ ကိန်းနှစ်ခု တစ်မျက်နှာတည်းမှာ ပါတယ်။"],
+              ["2", "အမြစ်ကို တစ်ကြိမ်ဖတ်ပြီး 20 နဲ့ 50 ကြားက သားဆီ သွားတယ်။ ဒုတိယ စာမျက်နှာပေါ်မှာ 40 တွေ့လို့ ရပ်တယ်။"]
+            ],
+            "key": 2,
+            "extra": "အမြစ်ကို memory ထဲ သိမ်းထားပြီးသားဆို အသစ် ထပ်ဖတ်ရတာ ဘယ်နှမျက်နှာလဲ။",
+            "solution": "အလယ်သားရဲ့ တစ်မျက်နှာတည်း။ ဖတ်ရတဲ့ ကိန်းနဲ့ သိမ်းဆည်းရာကနေ ထပ်ယူရတဲ့ စာမျက်နှာရေ မတူဘူး။",
+            "memory": "အမြင့်ဆုံးကို ကန့်ဖို့ အလွတ်ဆုံး ဖြစ်နိုင်တဲ့ page တွေကို တွက်ပါ။",
+            "example": "အမြစ်မှာ ၁၀၊ ၂၀၊ ၃၀ နဲ့ ပြည့်သွားလို့ ၂၀ ကို အပေါ်တင်ပြီး ၁၀ နဲ့ ၃၀ ကို ခွဲထားတယ်။ အမြင့် တစ်ဆင့် ရှိပြီ။ အမြစ်ကို ကြိုမဖတ်ထားရင် ၃၀ ကို ရှာဖို့ စာမျက်နှာ နှစ်ခု ဖတ်ရမယ်။",
+            "links": []
+          },
+          {
+            "id": "12",
+            "group": 3,
+            "topic": "Union–find",
+            "rule": "same group   ⇔   find(a) = find(b)",
+            "title": "နောက်တစ်ခါ ပိုတိုမယ့်လမ်း",
+            "question": "7 ကနေ 4၊ 4 ကနေ 2၊ 2 ကနေ 0 ကို ညွှန်တယ်။ 0 က အမြစ်။ 7 ရဲ့ အမြစ်ကို ရှာရင်း လမ်းပေါ်က အကုန်ကို အမြစ်ဆီ တိုက်ရိုက် ချိတ်မယ်။ နောက်တစ်ခါ 4 ကနေ အမြစ်ထိ ဘယ်နှဆင့်လဲ။",
+            "givens": [["Parents", ["7", "→", "!4", "→", "2", "→", "0"]]],
+            "hint": "ပထမခေါက်မှာ 4 ကို ဖြတ်ခဲ့သလား။ လမ်းတိုပေးတာက အစကိန်း တစ်ခုတည်းအတွက်လား။",
+            "choices": [
+              ["0", "4 က အမြစ် ဖြစ်သွားတာလား။ သူ့မိဘပဲ ပြောင်းသွားတာလား။"],
+              ["1", "ရှာတဲ့လမ်းပေါ်က 7, 4, 2 တို့ရဲ့ မိဘကို 0 လို့ ပြန်ပေးတယ်။ 4 → 0 တစ်ဆင့်ပဲ လိုတော့မယ်။ အဖွဲ့ မပြောင်းဘူး။"],
+              ["2", "ဒါက မူလ 4 → 2 → 0 လမ်း။ ပထမခေါက်ရဲ့ အကျိုးကို ထည့်တွက်ပါ။"]
+            ],
+            "key": 1,
+            "extra": "6 → 5 → 2 လမ်းလည်း ရှိတယ်။ 7 ကိုပဲ စစ်ပြီးတဲ့အခါ 6 ရဲ့ ပထမဆုံး မိဘက ဘယ်သူလဲ။",
+            "solution": "5 ပဲ။ 7 ရဲ့လမ်းပေါ်မှာ 6 နဲ့ 5 မပါခဲ့ဘူး။ အဖွဲ့တူတိုင်း အကုန် တစ်ပြိုင်တည်း တိုမသွားဘူး။",
+            "memory": "ကိုယ်စားလှယ်က တူတယ်။ သွားတဲ့လမ်းပဲ တိုသွားတယ်။",
+            "example": "၇ ကနေ ၆၊ ၅ စီ နောက်ဆုတ်သွားရင် ၀ ကို ရောက်ဖို့ ခုနစ်ဆင့်။ လမ်းတစ်လျှောက်က နေရာတိုင်းကို ၀ ဆီ တိုက်ရိုက် ညွှန်းပေးလိုက်ပါ။ နောက်တစ်ခါ ၇ ကနေ တစ်ဆင့်ပဲ။ အဖွဲ့ မပြောင်းဘူး။",
+            "links": ["00n"]
+          },
+          {
+            "id": "13",
+            "group": 4,
+            "topic": "Intervals & lateness",
+            "rule": "sort by finish   →   take if start ≥ last.finish",
+            "title": "အခန်းကို နောက်တစ်ဖွဲ့ လွှဲပေးမယ်",
+            "question": "တစ်ဖွဲ့ ဆင်းတဲ့ အချိန်မှာ နောက်တစ်ဖွဲ့ တက်လို့ရတယ်။ ခန်းမ တစ်ခန်းတည်းရှိတယ်။ ပွဲအရေအတွက် အများဆုံး လက်ခံချင်ရင် ဘယ်အတွဲကို ယူမလဲ။",
+            "givens": [
+              ["A", ["0", "→", "7"]],
+              ["B + C", ["!1", "→", "3", "/", "!3", "→", "5"]],
+              ["D", ["!5", "→", "8"]]
+            ],
+            "hint": "အစောဆုံး ပြီးမယ့် ပွဲကို ရွေးပြီး လွတ်တဲ့အချိန်ကို နောက်ပွဲရဲ့ အစနဲ့ တိုက်ပါ။",
+            "choices": [
+              [
+                "B, C, D",
+                "B က 3 မှာ ပြီးတယ်။ C က 3 မှာ စပြီး 5 မှာ ပြီးတယ်။ D က 5 မှာ စလို့ သုံးပွဲ ဆံ့တယ်။ A ကို ယူရင် ကျန်သုံးပွဲနဲ့ တိုက်နေမယ်။"
+              ],
+              ["A, D", "A က 7 အထိ သုံးနေချိန်မှာ D က 5 မှာ စနှင့်ပြီ။"],
+              ["B, D", "3 မှာ လွတ်သွားတဲ့ အခန်းကို 5 မတိုင်ခင် C အတွက် သုံးလို့ ရတယ်။"]
+            ],
+            "key": 0,
+            "extra": "တစ်ပွဲနဲ့ တစ်ပွဲကြား အခန်းရှင်းဖို့ တစ်နာရီ လိုရင် အများဆုံး ဘယ်နှပွဲလဲ။",
+            "solution": "B နဲ့ D နှစ်ပွဲ။ ဆက်တိုက် အချိန်ချင်းထိနေတဲ့ B, C ဒါမှမဟုတ် C, D တို့ တွဲလို့ မရတော့ဘူး။",
+            "memory": "ပွဲရေကို ကြည့်ရင် ပြီးချိန်။ အကုန် အပ်ရင် ချိန်းချိန်။",
+            "example": "ပထမပွဲက ၉ နာရီကနေ ၁၀ နာရီ။ ဒုတိယပွဲက ၁၀ နာရီကနေ ၁၁ နာရီ။ ပထမပွဲပြီးတာနဲ့ နောက်ပွဲ စခွင့်ရရင် နှစ်ပွဲလုံး ရတယ်။ အခန်းရှင်းချိန် နည်းနည်း လိုလာတာနဲ့ ဒုတိယပွဲ လွတ်သွားမယ်။",
+            "links": ["00c"]
+          },
+          {
+            "id": "14",
+            "group": 4,
+            "topic": "Huffman",
+            "rule": "payload bits = Σ frequency × code length",
+            "title": "စာလုံးများတာကို တိုအောင် ရေးမယ်",
+            "question": "စာလုံး သုံးမျိုးအတွက် binary Huffman code ဆောက်မယ်။ ဇယားပို့တဲ့ စရိတ် မပါဘူး။ စာကိုယ်အတွက် ဘယ်နှ bit ကုန်မလဲ။",
+            "givens": [
+              ["A", ["6"]],
+              ["B", ["!3"]],
+              ["C", ["!2"]]
+            ],
+            "hint": "အနည်းဆုံး နှစ်ခုကို အရင် ပေါင်းပါ။ အဆင့်တိုင်းမှာ ပေါင်းလို့ရတဲ့ ကိန်းတွေကို မှတ်ပါ။",
+            "choices": [
+              ["11", "စာလုံးအရေအတွက် 11 ပါ။ စာလုံး သုံးမျိုးအတွက် တစ်လုံး တစ် bit စီနဲ့ ခွဲလို့ ရမလား။"],
+              ["22", "ဒါက တစ်လုံး နှစ် bit အသေထားတဲ့ စရိတ်။ အများဆုံးပါတဲ့ စာလုံးကို ပိုတိုအောင် လုပ်လို့ရတယ်။"],
+              [
+                "16",
+                "2 နဲ့ 3 ပေါင်းတော့ 5။ 5 နဲ့ 6 ပေါင်းတော့ 11။ အဆင့်နှစ်ခုစာ 5 + 11 = 16။ A တစ် bit၊ B နဲ့ C နှစ် bit စီ။"
+              ]
+            ],
+            "key": 2,
+            "extra": "A ကို 0၊ B ကို 10 လို့ ပေးထားရင် C ကို ဘာပေးမလဲ။",
+            "solution": "11 ပေးလို့ ရတယ်။ ဘယ်ကုဒ်ကမှ တခြားကုဒ်ရဲ့ အစပိုင်း ဖြစ်မနေဘူး။",
+            "memory": "တစ်ဆင့် တက်တိုင်း အောက်က စာလုံးတိုင်း တစ်ချက်စီ ထပ်ပို့ရတယ်။",
+            "example": "A လေးလုံး၊ B နှစ်လုံး၊ C နဲ့ D တစ်လုံးစီ ပို့မယ်။ ကုဒ် အလျားတွေက ၁၊ ၂၊ ၃၊ ၃။ စာသားအတွက် 4 × 1 + 2 × 2 + 1 × 3 + 1 × 3 = 14 bits။ ကုဒ်ဇယားပို့ခ သီးခြား တွက်ရမယ်။",
+            "links": ["00m"]
+          },
+          {
+            "id": "15",
+            "group": 4,
+            "topic": "Caching & matroids",
+            "rule": "optimal offline eviction   →   farthest next use",
+            "title": "နောက်တစ်ခါ ဘယ်သူ ပိုစောလာမလဲ",
+            "question": "နေရာ နှစ်ကွက်ပဲ ရှိတယ်။ A နဲ့ B ကို ထည့်ပြီးပြီ။ C ရောက်လို့ တစ်ခု ဖယ်ရမယ်။ အနာဂတ် တောင်းမယ့် အစဉ်ကို သိထားရင် ဘယ်သူ့ကို ဖယ်မလဲ။",
+            "givens": [
+              ["Now", ["A", "B", "!C"]],
+              ["Later", ["!A", "C", "!B"]]
+            ],
+            "hint": "ပြီးခဲ့တဲ့ အစဉ်ကို ခဏဖုံးထားပါ။ A နဲ့ B တို့ နောက်တစ်ခါ ဘယ်သူ စောပြီး ပြန်လာမလဲ။",
+            "choices": [
+              ["A", "အဟောင်းဆုံးကို ဖယ်တာပါ။ အခု အနာဂတ်ကို သိတယ်။ C ပြီးတာနဲ့ A ပြန်လိုတော့မယ်။"],
+              ["B", "A ကို နောက်တစ်ကြိမ် ချက်ချင်းလိုတယ်။ B က နောက်ဆုံးမှ လိုမယ်။ B ကို ဖယ်ရင် A နဲ့ C ဆက်တိုက် ရှိနေမယ်။"],
+              ["နှစ်ခုလုံး", "C အတွက် တစ်နေရာပဲ လိုတယ်။ နှစ်ခုလုံး ဖယ်ရင် နောက်တစ်ကြိမ် ထပ်ယူရလိမ့်မယ်။"]
+            ],
+            "key": 1,
+            "extra": "အလွတ်က စပြီး A B C A C B အကုန် တောင်းရင် အနည်းဆုံး ဘယ်နှခါ အသစ်ယူရမလဲ။",
+            "solution": "လေးခါ။ ပထမ သုံးမျိုးကို တစ်ခါစီ ယူရတယ်။ နောက်ဆုံး သုံးမျိုးထဲမှာလည်း အနည်းဆုံး တစ်မျိုး ပြန်ယူရမယ်။ B ကို ဖယ်တဲ့နည်းနဲ့ လေးခါ တကယ်ရတယ်။",
+            "memory": "မနေ့က သုံးခဲ့တာနဲ့ မနက်ဖြန် လိုမှာ တခြားစီ။",
+            "example": "A နဲ့ B ရှိနေတဲ့ နှစ်နေရာစာ cache ထဲ C ထည့်မယ်။ နောက်တောင်းမယ့် စာရင်းက A၊ C၊ B ဆိုရင် အရင်ဆုံး B ကို ထုတ်ပါ။ စာရင်းကို ကြိုသိမှ အဲဒီအတိုင်း ရွေးလို့ရတယ်။",
+            "links": ["00k"]
+          },
+          {
+            "id": "16",
+            "group": 5,
+            "topic": "Weighted intervals",
+            "rule": "best[j] = max(best[j−1], fee[j] + best[p(j)])",
+            "title": "ဝင်ငွေဘက်ကို ပြောင်းမေးတယ်",
+            "question": "အခန်းတစ်ခန်း၊ အချိန်ထိလို့ ရတယ်။ အရင်က ပွဲအများဆုံး လက်ခံချင်ခဲ့တယ်။ အခု ဝင်ငွေ အများဆုံး လိုချင်ရင် ဘယ်ပွဲတွေကို ရွေးမလဲ။",
+            "givens": [
+              ["A", ["0", "→", "3", "/", "4"]],
+              ["B", ["3", "→", "6", "/", "5"]],
+              ["C", ["!1", "→", "6", "/", "!11"]]
+            ],
+            "hint": "C ကို လက်ခံတဲ့ အဖြေနဲ့ မလက်ခံဘဲ ရနိုင်တဲ့ အကောင်းဆုံး အဖြေကို နှိုင်းပါ။",
+            "choices": [
+              ["C", "C ကိုယူရင် တခြားနှစ်ပွဲလုံးနဲ့ တိုက်တယ်။ ဝင်ငွေ 11 ရတယ်။ မယူရင် အများဆုံး 4 + 5 = 9 ပဲ ရမယ်။"],
+              ["A + B", "အချိန် ဆံ့တယ်။ ရတာက 9 ပဲ။ နှစ်ပွဲယူတာ တစ်ပွဲထက် တကယ် ပိုရလား။"],
+              ["A + C", "A ပြီးချိန် 3 မှာ C စ နေပြီ။ ဝင်ငွေ မပေါင်းခင် အချိန်တိုက်မတိုက် စစ်ပါ။"]
+            ],
+            "key": 0,
+            "extra": "B က 8 ပေးရင် ဘယ်အဖြေ ပြောင်းသွားသလဲ။",
+            "solution": "A နဲ့ B တွဲပြီး 12 ရတယ်။ အချိန် မပြောင်းဘူး။ အများဆုံးရတဲ့ ရွေးချယ်မှု ပြောင်းတယ်။",
+            "memory": "ငွေကို ကြည့်ရင် လက်ခံတဲ့အခါနဲ့ ကျော်တဲ့အခါ နှစ်ဖက်လုံး ယှဉ်ပါ။",
+            "example": "ခန်းမကို တစ်နာရီစီ သုံးပွဲ ငှားရင် တစ်ပွဲ ၃ ကျပ်။ သုံးနာရီလုံး ငှားရင် ၁၁ ကျပ်။ ပွဲကြီးကို ကျော်ရင် ၉၊ ယူရင် ၁၁။ ၁၀ နာရီကနေ ၁၂ နာရီအထိ ၉ ကျပ်ပေးမယ့်သူ ထပ်ပေါ်ရင် ၉ နာရီပွဲနဲ့ တွဲပြီး ၁၂ ကျပ် ရမယ်။",
+            "links": []
+          },
+          {
+            "id": "17",
+            "group": 5,
+            "topic": "Edit distance",
+            "rule": "edit distance   →   min(insert, delete, match or replace)",
+            "title": "အနီးဆုံး တစ်လုံးကနေ စဉ်းစားပါ",
+            "question": "စာလုံးတစ်လုံး ထည့်၊ ဖျက်၊ အစားထိုး တစ်ခါကို တစ်မှတ်စီ။ နေရာချင်းလဲတဲ့ ခလုတ် မရှိဘူး။ BOOK ကို BACK ဖြစ်အောင် အနည်းဆုံး ဘယ်နှမှတ် ကုန်မလဲ။",
+            "givens": [
+              ["From", ["B", "!O", "!O", "K"]],
+              ["To", ["B", "!A", "!C", "K"]]
+            ],
+            "hint": "လိုချင်တဲ့ စာလုံးထဲမှာ O ဘယ်နှလုံး ကျန်ရမလဲ။",
+            "choices": [
+              ["1", "အလယ်မှာ မတူတဲ့ အပိုင်းတစ်ပိုင်းပဲ။ ဒါပေမဲ့ တစ်ခါမှာ စာလုံးတစ်လုံးပဲ ပြင်ခွင့် ရှိတယ်။"],
+              ["4", "O နှစ်လုံးဖျက်ပြီး A, C ပြန်ထည့်လို့ ရတယ်။ အစားထိုးခွင့်ကိုလည်း သုံးကြည့်ပါ။"],
+              [
+                "2",
+                "O နှစ်လုံးလုံး ပျောက်ရမယ်။ တစ်ခါနဲ့ တစ်လုံးပဲ ဖယ်နိုင်တယ်။ O တစ်လုံးကို A၊ နောက်တစ်လုံးကို C လဲရင် နှစ်ခါနဲ့ ပြီးတယ်။"
+              ]
+            ],
+            "key": 2,
+            "extra": "အစားထိုးခွင့် မရှိတော့ဘူး။ ထည့်၊ ဖျက် နှစ်မျိုးတည်းဆိုရင်ကော။",
+            "solution": "ပျောက်ရမယ့် O နှစ်လုံးနဲ့ အသစ်လိုတဲ့ A, C နှစ်လုံး။ စုစုပေါင်း လေးခါ။",
+            "memory": "အရေအတွက်ကို သိမ်းမှာလား။ ပြင်ဆင်တဲ့ လမ်းကြောင်းပါ ပြမှာလား။",
+            "example": "CAT ကို CART ပြောင်းရင် R တစ်လုံးပဲ ထည့်ရမယ်။ နောက်ဆုံး T နှစ်လုံး တူနေတော့ အဲဒီအဆင့်က အခမဲ့။ CA ကနေ CAR ပြောင်းရတဲ့ စရိတ်ပဲ ပြန်ကြည့်ပါ။",
+            "links": []
+          },
+          {
+            "id": "18",
+            "group": 5,
+            "topic": "Knapsack & matrix chain",
+            "rule": "0/1 knapsack   →   for w = W down to weight[i]",
+            "title": "ဒီပစ္စည်းကို နှစ်ခါ ယူမိနေသလား",
+            "question": "လွယ်အိတ်က 6 ကီလို ဆံ့တယ်။ ပစ္စည်းနှစ်မျိုး တစ်ခုစီပဲ ရှိတယ်။ မဖြစ်မနေ အပြည့်ထည့်စရာ မလိုဘူး။ အများဆုံး ဘယ်နှမှတ် ရနိုင်မလဲ။",
+            "givens": [
+              ["A", ["!3", "kg", "/", "5"]],
+              ["B", ["4", "kg", "/", "7"]],
+              ["Limit", ["6", "kg"]]
+            ],
+            "hint": "အိတ်က 3 ကီလိုတန် နှစ်ခု ဆံ့တယ်။ တကယ် နှစ်ခု ရှိသလား။",
+            "choices": [
+              [
+                "7",
+                "နှစ်ခုလုံး ထည့်ရင် 7 ကီလို ဖြစ်မယ်။ တစ်ခုပဲ ရွေးနိုင်လို့ B က အကောင်းဆုံး။ 10 ရနေတယ်ဆိုရင် A ကို နှစ်ကြိမ် သုံးမိပြီ။"
+              ],
+              ["10", "A ကို နှစ်ခါ ရေထားလား။ ဇယားတစ်ကြောင်းတည်း ပြင်ရင် အလေးချိန် အကြီးက စဆင်းပါ။"],
+              ["12", "နှစ်ခုလုံး ပေါင်းရင် ရမှတ် 12 ဟုတ်တယ်။ အလေးချိန်က နေရာ ကန့်သတ်ချက် ကျော်နေတယ်။"]
+            ],
+            "key": 0,
+            "extra": "အိတ်က 7 ကီလို ဆံ့သွားရင်ကော။",
+            "solution": "A နဲ့ B တစ်ခုစီ ယူပြီး 12 ရတယ်။ ပစ္စည်းအားလုံးရဲ့ အမှတ်ပေါင်းလည်း 12 ဖြစ်လို့ ဒီထက် မပိုနိုင်ဘူး။",
+            "memory": "ဇယားတစ်ကွက်က ဘယ်အချိန်က အဖြေကို ဖတ်ရမလဲ အရင် စဉ်းစားပါ။",
+            "example": "နှစ်ကီလို၊ ငါးမှတ်တန် ပုံးတစ်ပုံးပဲ ရှိတယ်။ နှစ်ကီလို အကွက်ကို အရင်ဖြည့်ပြီး အဲဒီအဖြေနဲ့ လေးကီလို အကွက် ဆက်ဖြည့်လိုက်ရင် ၁၀ မှတ်လို့ မှားရမယ်။ လေးကနေ နှစ်ဆီ နောက်ပြန်ဖြည့်ပါ။",
+            "links": []
+          },
+          {
+            "id": "19",
+            "group": 5,
+            "topic": "Tree & subset DP",
+            "rule": "take(v) = value(v) + Σ skip(child)",
+            "title": "ဘေးချင်း ကပ်လို့ မရဘူး",
+            "question": "A, B, C, D လေးဆိုင် တန်းစီထားတယ်။ ဘေးချင်းကပ်တဲ့ ဆိုင်တွေကိုပဲ လမ်းနဲ့ ဆက်ထားတယ်။ လမ်းတစ်ကြောင်းနဲ့ ဆက်ထားတဲ့ ဆိုင်နှစ်ဆိုင်ကို အတူ မရွေးရဘူး။ အမှတ် အများဆုံး ဘယ်လောက်လဲ။",
+            "givens": [
+              ["Shops", ["A", "B", "C", "D"]],
+              ["Points", ["!5", "8", "!6", "2"]]
+            ],
+            "hint": "B ကို ယူရင် ဘယ်ဆိုင်တွေ ဆုံးရှုံးမလဲ။ B ကို မယူရင် ဘယ်နှဆိုင် တွဲလို့ ရမလဲ။",
+            "choices": [
+              ["10", "B နဲ့ D က တွဲလို့ရတယ်။ B မပါရင် A နဲ့ C ကို တွဲရနိုင်တယ်။ နှိုင်းပါ။"],
+              [
+                "11",
+                "B ပါရင် အများဆုံး B + D = 10။ B မပါရင် A ကို ယူပြီး C နဲ့ D ထဲက တစ်ခုရွေးပါ။ A + C = 11 ရတယ်။"
+              ],
+              ["14", "B နဲ့ C အမှတ်ပေါင်း 14 ဖြစ်တယ်။ အဲဒီနှစ်ဆိုင်ကြား လမ်းတစ်ကြောင်း ရှိတယ်။"]
+            ],
+            "key": 1,
+            "extra": "D က 7 ပေးရင် ဘယ်အတွဲ အကောင်းဆုံးလဲ။",
+            "solution": "B + D = 15 ဖြစ်တယ်။ B မပါတဲ့ဘက်မှာ A + D = 12 ပဲ ရတယ်။",
+            "memory": "ရှေ့ဆက်ရမယ့် ရွေးချယ်မှု တူမှသာ အဖြေတွေကို ပေါင်းသိမ်းလို့ ရတယ်။",
+            "example": "အမြစ်မှာ ၉ မှတ်၊ သားနှစ်ယောက်မှာ ၄ နဲ့ ၆ မှတ်။ မိဘနဲ့ သား တွဲမယူရဘူး။ အမြစ်ကို ယူရင် ၉ မှတ်၊ ကျော်ရင် သားနှစ်ယောက်ပေါင်း ၁၀ မှတ်။ မိဘကို ကျော်တိုင်း သားကို ယူရမယ်လို့တော့ မသတ်မှတ်ပါနဲ့။",
+            "links": ["00c", "00f", "00k", "00m"]
+          },
+          {
+            "id": "20",
+            "group": 6,
+            "topic": "BFS, DFS & SCC",
+            "rule": "same SCC   ⇔   A reaches B and B reaches A",
+            "title": "ဟိုဘက်က ပြန်လာလို့ ရသေးလား",
+            "question": "မြားအတိုင်းပဲ သွားခွင့်ရှိတယ်။ တစ်ယောက်နဲ့ တစ်ယောက် အသွားအပြန် ရောက်နိုင်သူတွေကို အကြီးဆုံး အစုတွေ ခွဲရင် ဘယ်နှစုလဲ။",
+            "givens": [
+              ["Roads", ["A", "↔", "B", "!B", "→", "C", "C", "↔", "D"]],
+              ["New", ["!D", "→", "A"]]
+            ],
+            "hint": "လမ်းသစ် ထည့်ပြီးရင် C ကနေ B ဆီ ဘယ်လို ပြန်လာမလဲ။",
+            "choices": [
+              ["2", "လမ်းသစ် မထည့်ခင်မှာ နှစ်စုပါ။ D ကနေ A ကို ပြန်လာလို့ ရပြီနော်။"],
+              ["1", "A → B → C → D → A ပတ်လမ်း ရပြီ။ ဘယ်မြို့က စစ တခြားမြို့တိုင်း ရောက်ပြီး ပြန်လာနိုင်တယ်။"],
+              ["3", "မြို့နှစ်မြို့ချင်း တိုက်ရိုက်ဆက်မှ ရတယ်လို့ ယူထားမိလား။ ကြားမှာ တခြားမြို့ ဖြတ်လို့ ရတယ်။"]
+            ],
+            "key": 1,
+            "extra": "လမ်းသစ်ရဲ့ မြားကို A → D လို့ ပြောင်းရင်ကော။",
+            "solution": "နှစ်စု ဖြစ်မယ်။ A, B ကနေ C, D ဘက်ကို သွားနိုင်ပေမဲ့ အဲဒီဘက်က ပြန်လာစရာ မရှိတော့ဘူး။",
+            "memory": "အနည်းဆုံး အဆင့်ရေကို တန်းစီပြီး ရှာတယ်။ အပြန်လမ်းကို မြားပြောင်းပြန်လှည့်ပြီး စစ်တယ်။",
+            "example": "A → B → C → A ဆိုရင် သုံးနေရာလုံး အသွားအပြန် ရတယ်။ C ကနေ D ဆီ မြား တစ်ချောင်းဆွဲပါ။ D ကနေ ပြန်ထွက်လို့ မရသေးတော့ D က တခြားအဖွဲ့မှာပဲ။",
+            "links": ["00n"]
+          },
+          {
+            "id": "21",
+            "group": 6,
+            "topic": "Minimum spanning tree",
+            "rule": "cut leaves chosen edges intact → take a lightest crossing",
+            "title": "တစ်ရွာချင်း ခရီး စျေးသက်သာသလား",
+            "question": "သုံးရွာလုံး ချိတ်ဖို့ ဖောက်တဲ့ လမ်း စရိတ်ပေါင်း အနည်းဆုံး ဖြစ်ရမယ်။ အသွားအပြန်ရတယ်။ ခင်းပြီးသား လမ်းတွေပေါ်မှာပဲ A ကနေ C သွားရင် ကိန်းတွေ ပေါင်းလို့ ဘယ်လောက်လဲ။",
+            "givens": [
+              ["A ↔ B", ["!4"]],
+              ["B ↔ C", ["!5"]],
+              ["A ↔ C", ["7"]]
+            ],
+            "hint": "ကိုယ်ခင်းမယ့် နှစ်လမ်းကို အရင် ဝိုင်းပါ။ ခရီး စမယ်ဆိုမှ ကျန်လမ်းကို ဖုံးပါ။",
+            "choices": [
+              ["7", "A နဲ့ C ကြားက တိုက်ရိုက်လမ်းကို ခရီးတိုဖို့ သုံးချင်တယ်။ စရိတ်အနည်းဆုံး ကွန်ရက်မှာ သူ ပါသလား။"],
+              ["16", "သုံးလမ်းလုံး ပေါင်းထားတာပါ။ ပတ်လမ်းထဲက အမြင့်ဆုံးကို ဖယ်လည်း ရွာတိုင်း ဆက်နေတယ်။"],
+              [
+                "9",
+                "အားလုံး ဆက်ဖို့ လမ်းနှစ်ကြောင်း လိုတယ်။ စျေးအနည်းဆုံး 4 နဲ့ 5 ယူရင် တကယ် ဆက်တယ်။ A → B → C ဆိုတော့ 9 ပဲ ကုန်တယ်။"
+              ]
+            ],
+            "key": 2,
+            "extra": "A နဲ့ C ကြားက စရိတ် 3 ဖြစ်သွားရင် ဖောက်မယ့် လမ်းခစုစုပေါင်းနဲ့ A ကနေ C ခရီး ဘယ်လောက်စီလဲ။",
+            "solution": "3 နဲ့ 4 ကို ရွေးလို့ ဆောက်စရိတ် 7။ အခုတော့ A ကနေ C တိုက်ရိုက် သွားလို့ 3 ပဲ ကုန်မယ်။",
+            "memory": "လမ်းရေ မှန်၊ စရိတ်မှန်ပေမယ့် မြို့ကျန်နေသေးနိုင်တယ်။",
+            "example": "G ကနေ A ကို ၂၊ A ကနေ B ကို ၂၊ G ကနေ B ကို ၃။ သုံးနေရာ ဆက်ဖို့ ဈေးအနည်းဆုံး နှစ်လမ်းပေါင်း ၄။ G ကနေ B ကို သွားရုံဆို ၃ တည်းနဲ့ သွားလို့ရတယ်။",
+            "links": ["00b"]
+          },
+          {
+            "id": "22",
+            "group": 6,
+            "topic": "Shortest paths",
+            "rule": "d[v] = min(d[v], d[u] + w(u,v))",
+            "title": "ပြီးပြီထင်တဲ့ ခရီး",
+            "question": "တစ်လမ်းမောင်းပါ။ S ကနေ A ဆီ အစက 3 နဲ့ ရောက်တယ်။ B ကနေ ပြန်လှည့်ရင် လျှော့စျေး ပါလာတယ်။ S ကနေ T ဆီ အနည်းဆုံး ဘယ်လောက် ကုန်မလဲ။",
+            "givens": [
+              ["From S", ["S", "→", "A", "3", "S", "→", "B", "6"]],
+              ["Offer", ["!B", "→", "A", "−5"]],
+              ["Last", ["A", "→", "T", "2"]]
+            ],
+            "hint": "A ကို ပြန်မကြည့်တော့ဘူးလို့ ပိတ်မထားပါနဲ့။ B ကို ဖြတ်တဲ့ လမ်းမှာ A အထိ ဘယ်လောက် ကျန်သလဲ။",
+            "choices": [
+              ["3", "S → B → A ဆိုရင် 6 − 5 = 1။ T ထိ နောက် 2 ပေါင်းရင် 3။ တိုက်ရိုက် A ကို ဝင်တဲ့လမ်းက 5 ကုန်မယ်။"],
+              ["5", "ဒါက S → A → T လမ်း။ ကြိုပိတ်လိုက်ရင် နောက်မှ ပိုသက်သာတဲ့ အခွင့်အရေးကို လွတ်မယ်။"],
+              ["1", "B ဖြတ်ပြီး A အထိပဲ ရောက်သေးတယ်။ T ရောက်ဖို့ နောက်တစ်လမ်း ကျန်တယ်။"]
+            ],
+            "key": 0,
+            "extra": "B → A စရိတ်ကို 1 လို့ ပြောင်းရင်ကော။",
+            "solution": "S → A → T က 5 နဲ့ အကောင်းဆုံး။ B ဖြတ်ရင် 9 ဖြစ်သွားပြီ။",
+            "memory": "ပြန်အမ်းငွေ ပါရင် ပိတ်ထားပြီးသား နေရာကို ထပ်ကြည့်ဖို့ လိုနိုင်တယ်။",
+            "example": "S ကနေ A ကို ၄၊ S ကနေ B ကို ၅၊ B ကနေ A ဆို ၃ ပြန်အမ်းမယ်။ B က လှည့်သွားရင် ၂ ပဲ ကုန်မယ်။ A ကို ၄ နဲ့ စာရင်း အပြီးပိတ်ထားရင် ဒီလမ်း လွတ်သွားနိုင်တယ်။",
+            "links": []
+          },
+          {
+            "id": "23",
+            "group": 6,
+            "topic": "Floyd–Warshall & A*",
+            "rule": "D[i,j] = min(D[i,j], D[i,k] + D[k,j])",
+            "title": "ကြားမြို့ တစ်မြို့ ထပ်သုံးမယ်",
+            "question": "A ကနေ C သွားခ အခု သိထားတာ 13။ အလယ်မှာ B ကိုပါ ထည့်သုံးခွင့် ရတယ်။ Floyd–Warshall ဇယားမှာ A ကနေ C ကို ဘာပြင်ရေးမလဲ။",
+            "givens": [
+              ["A → C", ["13"]],
+              ["A → B", ["!8"]],
+              ["B → C", ["!2"]]
+            ],
+            "hint": "B ကို တွေ့ရုံနဲ့ လမ်းပြောင်းစရာ မလိုဘူး။ လမ်းဟောင်းနဲ့ လမ်းသစ်ရဲ့ ပေါင်းလဒ်ကို နှိုင်းပါ။",
+            "choices": [
+              ["8", "B အထိ စရိတ်ပဲ ရှိသေးတယ်။ B ကနေ C ဆီ ဆက်ဖို့ လိုသေးတယ်။"],
+              ["13", "လမ်းဟောင်းက ဆက်အသုံးပြုလို့ရတယ်။ ဒါပေမဲ့ B ဖြတ်တဲ့လမ်းနဲ့ နှိုင်းပြီး အနည်းဆုံးကို ယူရမယ်။"],
+              ["10", "min(13, 8 + 2) = 10။ B သုံးတာနဲ့ မသုံးတာ နှစ်မျိုးစလုံးကို ထည့်တွက်ပြီးပြီ။"]
+            ],
+            "key": 2,
+            "extra": "B → C လမ်းမရှိ၊ အဲဒီခရီး အကွာအဝေးက ∞ ဖြစ်နေမယ်ဆိုရင်ကော။",
+            "solution": "13 ပဲ ဆက်ထားမယ်။ ကြားမြို့ဆီ ရောက်လည်း ကျန်လမ်း မရှိရင် ခရီး မပြီးဘူး။",
+            "memory": "လမ်းဘယ်လောက် တိုလဲနဲ့ ရှာရင်း ဘယ်လောက် ကြည့်ခဲ့ရလဲ သီးခြား။",
+            "example": "A → C က ၈ မိနစ်။ A → B က ၃ မိနစ်။ B → C က ၂ မိနစ်။ B ကို ကြားထဲ ဝင်ခွင့်ပေးတဲ့အလှည့်မှာ ၈ နဲ့ ၃ + ၂ ကို နှိုင်းပြီး A → C ကို ၅ လို့ ပြင်မှတ်ပါ။",
+            "links": ["00l"]
+          },
+          {
+            "id": "24",
+            "group": 7,
+            "topic": "Flow & matching",
+            "rule": "flow value ≤ capacity of any source–sink cut",
+            "title": "ခုံတစ်ခုံ ဘာလို့ လွတ်နေတာလဲ",
+            "question": "တစ်ယောက် တစ်တာဝန်ပဲ ယူနိုင်တယ်။ A ကို X မှာ၊ B ကို Y မှာ ချထားတယ်။ C က X တစ်ခုပဲ လုပ်တတ်တယ်။ တာဝန်ဟောင်းကို လဲခွင့်ပေးရင် အများဆုံး ဘယ်နှနေရာ ဖြည့်နိုင်လဲ။",
+            "givens": [
+              ["A", ["X", "!Y"]],
+              ["B", ["Y", "!Z"]],
+              ["C", ["!X"]]
+            ],
+            "hint": "C ကို X ပေးကြည့်ပါ။ A ကို နေရာပြောင်းလိုက်ရင် B သွားနိုင်တဲ့ နေရာလွတ် ဘယ်မှာလဲ။",
+            "choices": [
+              ["2", "အရင် တာဝန်ပေးပြီးသားတွေ လှုပ်လို့ မရဘူးလို့ ယူထားသလား။ အရင်ဆုံး လွတ်နေတဲ့ Z ကို ဘယ်သူ ယူနိုင်လဲ။"],
+              ["4", "လူ သုံးယောက်ပဲ ရှိတယ်။ တစ်ယောက် နှစ်နေရာ မယူရဘူး။"],
+              ["3", "B ကို Z၊ A ကို Y၊ C ကို X ပေးပါ။ သုံးယောက်လုံး အလုပ်ရပြီ။ လူ သုံးယောက်ပဲ ရှိလို့ သုံးခုထက် ပိုမရနိုင်ဘူး။"]
+            ],
+            "key": 2,
+            "extra": "B က Z ကို မလုပ်တတ်တော့ရင် အများဆုံး ဘယ်နှနေရာလဲ။",
+            "solution": "X နဲ့ Y ပဲ ဖြည့်နိုင်လို့ နှစ်ခု။ တာဝန်တွေ ဘယ်လို လဲပေးပေး Z အတွက် လူမရှိတော့ဘူး။",
+            "memory": "အရင်က ချပေးထားတဲ့ တာဝန်တစ်ခုကို ပြန်ယူပြီး တခြားသူဆီ ပေးလို့ရတယ်။",
+            "example": "မိုးက စားပွဲနှစ်နေရာလုံး လုပ်တတ်တယ်။ လင်းက ဝင်ပေါက်ပဲ။ မိုးကို ဝင်ပေါက်ကနေ ဒုတိယစားပွဲဆီ ပြောင်းပေးလိုက်ရင် လင်းအတွက် နေရာပေါ်မယ်။ စားပွဲ နှစ်လုံးတည်းမို့ ဒီထက်ပိုခန့်လို့ မရဘူး။",
+            "links": ["00n"]
+          },
+          {
+            "id": "25",
+            "group": 7,
+            "topic": "String matching",
+            "rule": "KMP mismatch with q > 0   →   q = pi[q − 1]",
+            "title": "မှန်ပြီးသား အစ ဘယ်နှလုံး ကျန်လဲ",
+            "question": "ABCABD ကို ရှာတယ်။ ABCAB အထိ မှန်ပြီး D နေရာမှာ C ရောက်လာတယ်။ ဒီ C ကို ပြန်မစစ်ခင် သိမ်းထားလို့ရတဲ့ အစ အရှည်ဆုံး ဘယ်နှလုံးလဲ။",
+            "givens": [
+              ["Pattern", ["A", "B", "C", "A", "B", "D"]],
+              ["Read", ["!A", "!B", "C", "!A", "!B"]],
+              ["Next", ["C"]]
+            ],
+            "hint": "ABCAB ရဲ့ အဆုံးက AB ကို အစမှာလည်း တွေ့လား။ သုံးလုံး၊ လေးလုံးထိ တိုးလို့ ရသေးလား။",
+            "choices": [
+              ["0", "အဆုံးက AB ကို အစက AB နဲ့ ယှဉ်ကြည့်ပါ။ သုညပြန်ချရင် အဲဒီအချက် ပျောက်မယ်။"],
+              [
+                "2",
+                "ABCAB ရဲ့ အပြည့်မပါဘဲ အစနဲ့ အဆုံး တူတာထဲက အရှည်ဆုံးက AB ပါ။ နောက် C ကို မစစ်ရသေးလို့ လောလောဆယ် နှစ်လုံးပဲ။"
+              ],
+              ["3", "C ကို ထည့်စစ်ပြီးမှ သုံးလုံး ရမယ်။ အခုတော့ ငါးလုံးထဲကပဲ ရွေးပါ။"]
+            ],
+            "key": 1,
+            "extra": "နောက်က C ကို စစ်ပြီးရင် ဘယ်နှလုံး မှန်နေပြီလဲ။",
+            "solution": "AB နောက်မှာ C တစ်လုံး ဆက်ကိုက်လို့ ABC သုံးလုံး။ ဖတ်နေတဲ့ စာထဲမှာ နောက်ပြန် မဆုတ်ရဘူး။",
+            "memory": "မှန်ခဲ့တဲ့ အပိုင်းရဲ့ နောက်ဆုံးမှာ ကိုယ်လိုချင်တဲ့ အစ ဘယ်လောက် ကျန်သေးလဲ။",
+            "example": "ABABA ထဲ ABA ကို ရှာမယ်။ ပထမ သုံးလုံး ကိုက်သွားရင် နောက်ဆုံး A ကို နောက်တစ်ခေါက်ရဲ့ ပထမ A အဖြစ် ဆက်ယူပါ။ အစနေရာ ၀ နဲ့ ၂ ဆိုပြီး နှစ်ခါ တွေ့မယ်။",
+            "links": []
+          },
+          {
+            "id": "26",
+            "group": 7,
+            "topic": "Euclid & FFT",
+            "rule": "pairs with total s   →   c[s] = Σ a[i] × b[s − i]",
+            "title": "စုစုပေါင်း နှစ်ကျပ် ကျတဲ့ အတွဲ",
+            "question": "အပေါ်တန်းက တစ်ခု၊ အောက်တန်းက တစ်ခု ယူမယ်။ ကိန်းတွေက အဲဒီစျေးနဲ့ ရွေးစရာ ဘယ်နှမျိုး ရှိလဲဆိုတာ ပြတယ်။ နှစ်ကျပ်တိတိ ကျတာ ဘယ်နှတွဲလဲ။",
+            "givens": [
+              ["Price", ["0", "1", "2"]],
+              ["Bags", ["!2", "1", "3"]],
+              ["Cards", ["1", "2", "!4"]]
+            ],
+            "hint": "အိတ် အလကား နှစ်မျိုးနဲ့ နှစ်ကျပ်တန် ကတ် လေးမျိုး တွဲရင် ရှစ်တွဲ ရတယ်။ နောက်ထပ် စျေးနှစ်မျိုး တွဲနိုင်သေးတယ်။",
+            "choices": [
+              ["13", "0 + 2 အတွက် 2 × 4၊ 1 + 1 အတွက် 1 × 2၊ 2 + 0 အတွက် 3 × 1။ အားလုံး 8 + 2 + 3 = 13။"],
+              ["16", "တန်ဖိုးတူတဲ့ တိုင်ချင်းစီ မြှောက်ထားတယ်။ ပေါင်းစျေး နှစ် ဖြစ်ဖို့ တိုင်တွေကို ပြောင်းပြန် တွဲရမယ်။"],
+              ["8", "အိတ် အလကားရတဲ့ အတွဲတွေကိုပဲ ရေထားတယ်။ အိတ် တစ်ကျပ်နဲ့ နှစ်ကျပ်တန်လည်း စစ်ပါ။"]
+            ],
+            "key": 0,
+            "extra": "တစ်ကျပ်တန် အိတ် နောက်တစ်မျိုး တိုးလာရင် အဖြေ ဘယ်လောက် တိုးမလဲ။",
+            "solution": "တစ်ကျပ်တန် ကတ် နှစ်မျိုးနဲ့ပဲ အသစ် တွဲနိုင်တယ်။ နှစ်တွဲ တိုးလို့ 15 ဖြစ်မယ်။",
+            "memory": "တူညီတဲ့ အထုပ်တွေ ခွဲဖို့ အကြွင်းကို ယူပါ။ စျေးပေါင်း တူတဲ့ အတွဲတွေ ရေဖို့ အဲဒီစျေးရဲ့ ကိန်းကို စုပါ။",
+            "example": "စာအုပ်က တစ်ကျပ်တန် နှစ်အုပ်၊ နှစ်ကျပ်တန် တစ်အုပ်။ ကတ်က တစ်ကျပ်တန် သုံးကတ်၊ နှစ်ကျပ်တန် လေးကတ်။ သုံးကျပ်ဖြစ်အောင် တွဲရင် 2 × 4 + 1 × 3 = 11 တွဲ။",
+            "links": ["00h", "00j"]
+          },
+          {
+            "id": "27",
+            "group": 8,
+            "topic": "Verification & reductions",
+            "rule": "independent set S   ⇔   vertex cover V ∖ S",
+            "title": "မရွေးတဲ့ဘက်မှာ လမ်းတိုင်းကို ဖုံးမိသလား",
+            "question": "ရွေးထားတဲ့ မြို့နှစ်မြို့ကြား တိုက်ရိုက် လမ်းမရှိရဘူး။ ဒီလူက A နဲ့ D ကို ရွေးထားတယ်။ ကျန်တဲ့ B နဲ့ C က လမ်းတိုင်းကို မထိဘူးဆိုတာ ဘယ်လမ်းနဲ့ ပြနိုင်လဲ။",
+            "givens": [
+              ["Links", ["A–B", "B–C", "C–D", "!A–D"]],
+              ["Pick", ["A", "D"]],
+              ["Rest", ["B", "C"]]
+            ],
+            "hint": "ရွေးထားတဲ့ နှစ်နေရာစလုံးကို အစွန်းအဖြစ် သုံးထားတဲ့ လမ်းကို ရှာပါ။",
+            "choices": [
+              ["A–B", "B က ကျန်တဲ့အစုထဲ ပါတယ်။ ဒီလမ်းမှာ B ဘက်က စောင့်လို့ ရသေးတယ်။"],
+              [
+                "A–D",
+                "A နဲ့ D နှစ်ခုလုံး ရွေးထားတယ်။ ဒါကြောင့် အချင်းချင်း ဆက်မနေဖို့ စည်း ပျက်တယ်။ ဒီတစ်လမ်းပဲ B နဲ့ C နှစ်ခုစလုံး မထိတဲ့လမ်းလည်း ဖြစ်တယ်။"
+              ],
+              ["B–C", "ကျန်တဲ့သူ နှစ်ယောက်စလုံး ဒီလမ်းကို ထိတယ်။ မထိတာကို ရှာရမယ်။"]
+            ],
+            "key": 1,
+            "extra": "A နဲ့ C ကို ပြောင်းရွေးရင် ရသလား။ ကျန်တဲ့အစုက ဘယ်သူတွေလဲ။",
+            "solution": "A–C လမ်း မရှိလို့ ရတယ်။ ကျန်တဲ့ B နဲ့ D ထဲက အနည်းဆုံး တစ်နေရာကို လမ်းတိုင်း ထိနေတယ်။",
+            "memory": "A ကို ဖြေချင်လို့ B အဖြေရှာစက် ငှားမယ်ဆိုရင် A ကနေ B ဆီ ပြောင်းပေးရတယ်။",
+            "example": "A–B–C မှာ A နဲ့ C ကို ရွေးရင် အချင်းချင်း ဆက်မထားဘူး။ ချန်ထားတဲ့ B က လမ်းနှစ်လမ်းလုံးကို ထိတယ်။ ဖုံးမိတဲ့ လမ်းတစ်လမ်းစီမှာ အစွန်းတစ်ဖက်က B ဖြစ်တယ်။",
+            "links": ["00a", "00k"]
+          },
+          {
+            "id": "28",
+            "group": 8,
+            "topic": "Bounds & approximation",
+            "rule": "maximal matching M   →   2|M| ≤ 2 × OPT   (unit cost)",
+            "title": "လမ်းတွေ တစ်ဆုံတည်းမှာ ဆုံတယ်",
+            "question": "အလယ်က H ကို အပြင်သုံးမြို့နဲ့ ဆက်ထားတယ်။ လမ်းနှစ်ဖက်လုံးမှာ လူမရှိသေးရင် နှစ်ဖက်လုံး လူချမယ်။ ရှိပြီးသားဆို ကျော်မယ်။ အနည်းဆုံးလိုတဲ့ လူရေရဲ့ ဘယ်နှဆ သုံးမလဲ။",
+            "givens": [
+              ["Roads", ["!H–A", "H–B", "H–C"]],
+              ["Cost", ["1", "per", "person"]]
+            ],
+            "hint": "ပထမလမ်းအပြီး ကျန်လမ်းတွေမှာ ဘယ်အဆုံးက လူရှိပြီးသားလဲ။ တစ်ယောက်တည်းနဲ့ရော ရသလား။",
+            "choices": [
+              ["1×", "H တစ်ယောက်တည်းနဲ့ ရတာ ဟုတ်တယ်။ ပေးထားတဲ့ နည်းက ပထမဆုံး ဘယ်နှယောက် ခေါ်သလဲ။"],
+              ["3×", "လမ်းသုံးကြောင်းတိုင်း လူသစ် ခေါ်စရာ မလိုဘူး။ အလယ်မှာ လူရှိနေတာ ပြန်ကြည့်ပါ။"],
+              [
+                "2×",
+                "ပထမလမ်းမှာ H နဲ့ A နှစ်ယောက် ခေါ်တယ်။ ကျန်လမ်းတွေ H က ထိပြီးသား။ H တစ်ယောက်တည်းနဲ့ ရနိုင်ပြီး အနည်းဆုံး တစ်ယောက် လိုတဲ့အတွက် အချိုး 2/1 ဖြစ်တယ်။"
+              ]
+            ],
+            "key": 2,
+            "extra": "A ရဲ့ စရိတ် 10၊ တခြားသူ 1 စီဆို အဲဒီလမ်းအစဉ်နဲ့ စရိတ် အချိုး ဘယ်လောက်လဲ။",
+            "solution": "H နဲ့ A အတွက် 11 ကုန်ပြီး H တစ်ယောက်အတွက် 1 ပဲ ကုန်တယ်။ အချိုး 11 ဆ။ တစ်ယောက်စီ စရိတ်တူမှ အစက နှစ်ဆဘောင်ကို သုံးနိုင်တယ်။",
+            "memory": "ရနိုင်တာနဲ့ မကျော်နိုင်တာ တူရင် အဖြေ အတိအကျ သိပြီ။ ကွာနေသေးရင် ဘယ်လောက် ကွာနိုင်လဲ ပြပါ။",
+            "example": "A–B–C–D မှာ AB နဲ့ CD ထိပ်ချင်း မထပ်လို့ အနည်းဆုံး နှစ်ယောက် လိုမယ်။ B နဲ့ C က လုံလောက်တယ်။ AB နဲ့ CD ရဲ့ အစွန်းတွေ အကုန်ယူရင် လေးယောက်။ ဒီတစ်ခါ နှစ်ဆတိတိ ကုန်တယ်။",
+            "links": ["00i"]
+          },
+          {
+            "id": "00a",
+            "group": 0,
+            "topic": "If → then",
+            "rule": "P ⇒ Q   ⇔   ¬Q ⇒ ¬P",
+            "title": "တံခါးဝက ကတိ",
+            "question": "“ကတ်ပြရင် တံခါး ဖွင့်ပေးမယ်” လို့ ပြောထားတယ်။ အောက်က သုံးယောက်မှာ ဘယ်သူ့ကို ကတိ ဖျက်မိလဲ။",
+            "givens": [
+              ["A", ["No", "card", "/", "Open"]],
+              ["B", ["!Card", "/", "!Closed"]],
+              ["C", ["No", "card", "/", "Closed"]]
+            ],
+            "hint": "ကတ်ပြတဲ့သူကို အရင်ရှာပါ။ ကျန်သူတွေအတွက် ဘာကတိ ပေးထားလဲ။",
+            "choices": [
+              ["A", "ကတ်မပြရင် ပိတ်ထားရမယ်လို့ ဒီကတိက မပြောထားဘူး။"],
+              ["B", "ကတ်ပြပြီးပြီ။ တံခါး မဖွင့်ပေးဘူး။ အရှေ့ကအချက် မှန်လျက်နဲ့ အနောက်က မဖြစ်တာ ဒီတစ်တန်းပဲ။"],
+              ["C", "ကတ် မပြထားဘူး။ ဒီအခါ ဘယ်လိုလုပ်မယ်လို့ သတ်မှတ်ထားတာ မရှိဘူး။"]
+            ],
+            "key": 1,
+            "extra": "“တံခါး ဖွင့်ပေးရင် ကတ်ပြထားတယ်” လို့ ပြောင်းပြောရင် ဘယ်သူက ချိုးဖောက်သလဲ။",
+            "solution": "A ပါ။ ဖွင့်ပေးထားပေမဲ့ ကတ်မပြထားဘူး။ မူလကတိနဲ့ ပြောင်းပြန်ကတိ ကွာတယ်။",
+            "memory": "ကတိပျက်ဖို့ အရှေ့က မှန်ပြီး အနောက်က မှားရမယ်။",
+            "example": "မိုးရွာရင် ထီးယူမယ်လို့ ကတိပေးထားတယ်။ ထီးကျန်ခဲ့ပေမယ့် မိုးမရွာဘူးဆိုရင် ကတိ မပျက်ဘူး။ ထီးပါလာတာနဲ့ မိုးရွာခဲ့တာတော့ မသေချာဘူး။ နေပူလို့လည်း ယူလာနိုင်တယ်။",
+            "links": ["01", "04", "27"]
+          },
+          {
+            "id": "00b",
+            "group": 0,
+            "topic": "Contradiction",
+            "rule": "suppose P   →   contradiction   →   ¬P",
+            "title": "တစ်ယောက်တည်း နောက်ဆုံးကျန်မလား",
+            "question": "ကတ် 17 ကတ်ကို တစ်တွဲ နှစ်ကတ်စီ ဘာမှမကျန်အောင် စီနိုင်တယ်တဲ့။ ရတယ်လို့ ခဏ ယူကြည့်ပါ။ အတွဲရေ k က ကိန်းပြည့် ဖြစ်ရမယ်။ ဘယ်ကိန်းနှစ်ခု တူရမလဲ။",
+            "givens": [
+              ["Cards", ["!17"]],
+              ["Per pair", ["!2"]]
+            ],
+            "hint": "အတွဲရေကနေ ကတ်အားလုံး ဘယ်နှကတ်လဲဆိုတာကို ပြန်တွက်ပါ။",
+            "choices": [
+              ["k + 2 = 17", "တစ်တွဲမှာ နှစ်ကတ်ပါ။ အတွဲတိုင်းအတွက် နှစ်ကတ်စီ ထည့်ရမယ်။"],
+              ["2k + 1 = 17", "တစ်ကတ် ကျန်တယ်ဆိုတဲ့ ကိစ္စ။ စစချင်း ကျန်ခွင့်မရှိဘူးလို့ ယူထားတယ်။"],
+              ["2k = 17", "ဘယ်ဘက်က စုံကိန်း၊ ညာဘက်က မ ကိန်း။ တူလို့ မရဘူး။ အကျန်မရှိ တွဲနိုင်တယ်ဆိုတဲ့ ယူဆချက်ကို ပယ်ရမယ်။"]
+            ],
+            "key": 2,
+            "extra": "18 ကတ်ဆို ဒီသက်သေ ဘယ်မှာ ဆက်မရတော့သလဲ။",
+            "solution": "2k = 18 ကို k = 9 နဲ့ ဖြည့်လို့ရတယ်။ ငြိတဲ့ အချက် မရှိတော့ဘူး။ ကိုးတွဲ တကယ် စီပြနိုင်တယ်။",
+            "memory": "အကြိမ်ငါးဆယ် စမ်းတာနဲ့ ကိန်းတိုင်းအတွက် သက်သေပြတာ ခွဲပါ။",
+            "example": "√2 ကို အရိုးရှင်းဆုံး အပိုင်းကိန်း a/b လို့ ခဏ ယူပါ။ a² = 2b² ကြောင့် a က စုံကိန်း။ a = 2k ထည့်တော့ b² = 2k²၊ b လည်း စုံကိန်း။ ဒါဆို နှစ်နဲ့ ထပ်စားလို့ ရနေသေးတယ်။ အစက အရိုးရှင်းဆုံး ဆိုတာနဲ့ ဆန့်ကျင်သွားပြီ။",
+            "links": ["04", "21"]
+          },
+          {
+            "id": "00c",
+            "group": 0,
+            "topic": "Induction",
+            "rule": "n ≥ 16   →   n − 4 ≥ 12   →   add one 4",
+            "title": "သုံးလှမ်းစီ တက်တဲ့ လှေကား",
+            "question": "8 ကနေ စပြီး ကိန်းပြည့်တိုင်းကို ရောက်ချင်တယ်။ တစ်ခါ ရောက်ပြီးသားနေရာကနေ 3 ပေါင်းတဲ့နည်းပဲ သုံးခွင့်ပေးတယ်။ ဘယ်အစုကို အရင် ရောက်ကြောင်းပြမှ လောက်မလဲ။",
+            "givens": [
+              ["Row A", ["8", "11", "14"]],
+              ["Row B", ["!9", "12", "15"]],
+              ["Row C", ["!10", "13", "16"]]
+            ],
+            "hint": "3 ပေါင်းသွားတိုင်း မပြောင်းတဲ့ အကြွင်း ဘာလဲ။",
+            "choices": [
+              ["8, 9, 10", "သုံးနဲ့ စားရင် အကြွင်း 2, 0, 1 အကုန် ပါတယ်။ 11 ကစပြီး သုံးနုတ်ရင် 8 အောက် မကျဘူး။"],
+              ["8 တစ်ခု", "8 ကနေ 11 ကို ရောက်မယ်။ 9 နဲ့ 10 ဆီ ဘယ်လို သွားမလဲ။"],
+              ["8, 11, 14", "သုံးခု ပါပေမဲ့ အကြွင်းချင်း တူတယ်။ တစ်တန်းတည်းကိုပဲ စပေးထားမိတယ်။"]
+            ],
+            "key": 0,
+            "extra": "17 ကနေ နောက်ပြန် သုံးစီ နုတ်ရင် ဘယ်အတန်း ရောက်မလဲ။",
+            "solution": "17 → 14 → 11 → 8 ။ အတန်း A မှာ စတယ်။ နောက်ပြန် တစ်ခါစီ သေးသွားလို့ အဆုံးသတ်ရမယ်။",
+            "memory": "လေးလှမ်းစီ ခုန်ရင် အစ လေးနေရာ စစ်ပါ။",
+            "example": "၄ ကျပ်တန်နဲ့ ၅ ကျပ်တန် သုံးမယ်။ 12, 13, 14, 15 ကို 4+4+4, 4+4+5, 4+5+5, 5+5+5 နဲ့ ပေးလို့ရတယ်။ 16 ကစပြီး လေးနုတ်လိုက်ရင် ပေးလို့ရပြီးသား ပမာဏ ပြန်ရမယ်။",
+            "links": ["01", "03", "13", "19"]
+          },
+          {
+            "id": "00d",
+            "group": 0,
+            "topic": "Finite sums",
+            "rule": "1 + 2 + … + n = n(n + 1) / 2",
+            "title": "အစမှာ တစ်လုံး ထည့်ရေပြီးပြီလား",
+            "question": "တစ်တန်းပြီး တစ်တန်း ထိုင်ခုံ နှစ်ဆစီ တိုးတယ်။ ပထမတန်းက တစ်လုံး။ ငါးတန်းစာ ပေါင်းရင် ဘယ်နှလုံးလဲ။",
+            "givens": [["Rows", ["1", "2", "4", "8", "!16"]]],
+            "hint": "ပေါင်းလဒ်ကို နှစ်ဆလုပ်ထားပြီး မူလကို ပြန်နုတ်ရင် အလယ် ဘာတွေ ကျန်မလဲ။",
+            "choices": [
+              ["31", "နှစ်ဆလုပ်ရင် 2, 4, 8, 16, 32။ မူလကို နုတ်တော့ 32 − 1 = 31။ လက်နဲ့ ပေါင်းလည်း တိုက်လို့ ရတယ်။"],
+              ["16", "ဒါက နောက်ဆုံးတန်း တစ်တန်းစာ။ အရင် လေးတန်းလည်း ရေပါ။"],
+              ["32", "နှစ်ဆလုပ်တုန်းက ရတဲ့ နောက်ဆုံးကိန်း။ မူလ အစက 1 ကို နုတ်ရဦးမယ်။"]
+            ],
+            "key": 0,
+            "extra": "ပထမတန်းမှာ တစ်လုံးအစား သုံးလုံးနဲ့ စပြီး နှစ်ဆစီ တိုးရင်ကော။",
+            "solution": "အတန်းတိုင်း မူလရဲ့ သုံးဆ ဖြစ်သွားတယ်။ အားလုံး 31 × 3 = 93 လုံးပါ။",
+            "memory": "ပြောင်းပြန်ကူးပြီး တစ်ဝက်ယူပါ။ အချိုးတူရင် တစ်နေရာ ရွှေ့ပြီး နုတ်ပါ။",
+            "example": "လှေကားထစ် ခြောက်ထစ်ကို နောက်တစ်စင်းနဲ့ ပြောင်းပြန် ဆက်လိုက်ပါ။ ၆ တန်း၊ တစ်တန်း ၇ ကွက် ရတယ်။ တစ်စင်းအတွက် ၄၂ ရဲ့ တစ်ဝက်၊ ၂၁ ကွက်။",
+            "links": ["01", "03", "07", "09"]
+          },
+          {
+            "id": "00e",
+            "group": 0,
+            "topic": "Logs & harmonic sums",
+            "rule": "2^k = n   ⇔   log₂ n = k",
+            "title": "ထက်ဝက်စီ ခွဲတဲ့ မေးခွန်း",
+            "question": "တံခါး 33 ချပ်ထဲက တစ်ချပ်ကို ရှာမယ်။ ဘယ်အစုထဲမှာ ပါသလဲဆိုတာ ဟုတ်၊ မဟုတ် မေးခွင့်ရှိတယ်။ အမြဲ ရှာနိုင်ဖို့ မေးခွန်း အနည်းဆုံး ဘယ်နှခု ပြင်ထားမလဲ။",
+            "givens": [["Answers", ["2⁴", "=", "16", "!2⁵", "=", "32", "2⁶", "=", "64"]]],
+            "hint": "32 မျိုး ခွဲနိုင်ပြီဆိုရင် တံခါး တစ်ချပ်စီအတွက် အဖြေတစ်မျိုးစီ လောက်သလား။",
+            "choices": [
+              [
+                "6",
+                "32 \u003c 33 ≤ 64 ပါ။ ခြောက်ခါ လိုနိုင်တယ်။ အုပ်စုနှစ်ခုကို တတ်နိုင်သလောက် ညီအောင် ခွဲရင် 33 → 17 → 9 → 5 → 3 → 2 → 1။"
+              ],
+              ["5", "နောက်ဆုံး တစ်ချပ် ကျန်နေမယ်။ ဟုတ်၊ မဟုတ် ငါးခုနဲ့ အများဆုံး 32 မျိုးပဲ ခွဲနိုင်တယ်။"],
+              ["33", "တစ်ချပ်ချင်း မေးစရာ မလိုဘူး။ တံခါးရဲ့ ရှေ့တစ်ဝက်ထဲ ပါလားလို့ မေးလို့ရတယ်။"]
+            ],
+            "key": 0,
+            "extra": "တံခါး 31 ချပ်ဆို ငါးခါနဲ့ ရသလား။",
+            "solution": "ရတယ်။ လေးခါနဲ့တော့ အများဆုံး 16 မျိုး။ ငါးခါမှာ 32 မျိုးအထိ ခွဲနိုင်တယ်။",
+            "memory": "နှစ်ဆယူတဲ့ အကြိမ်ရေကို နောက်ပြန်ရေရင် ထက်ဝက်ချတဲ့ အကြိမ်ရေ ရတယ်။",
+            "example": "၆၄ ခုကို ထက်ဝက်စီ လျှော့မယ်။ 64 → 32 → 16 → 8 → 4 → 2 → 1။ ကိန်း ခုနစ်လုံး ရေးထားပေမယ့် မြားက ခြောက်ချောင်း။ စာရင်းအရွယ် ၁၂၈ ဖြစ်ရင် မြား တစ်ချောင်းပဲ ပိုလိုတယ်။",
+            "links": ["02", "05", "10"]
+          },
+          {
+            "id": "00f",
+            "group": 0,
+            "topic": "Counting",
+            "rule": "unordered pairs = n(n − 1) / 2",
+            "title": "တစ်အံထဲ သုံးခုတော့ ရှိမယ်",
+            "question": "အံဆွဲ သုံးလုံးထဲ ကတ်တွေ ခွဲထည့်မယ်။ တစ်လုံးလုံးမှာ အနည်းဆုံး သုံးကတ် ရှိဖို့ နေရာ ဘယ်လို ခွဲခွဲ သေချာစေချင်တယ်။ အနည်းဆုံး ကတ် ဘယ်နှကတ် လိုမလဲ။",
+            "givens": [
+              ["Boxes", ["A", "B", "C"]],
+              ["Try", ["!2", "!2", "!2"]]
+            ],
+            "hint": "သုံးခုစီ မဖြစ်အောင် အများဆုံး ဘယ်လောက်အထိ ထည့်နိုင်သလဲ။",
+            "choices": [
+              ["6", "တစ်အံ နှစ်ကတ်စီ ခွဲထားရင် တစ်အံမှ သုံးကတ် မဖြစ်သေးဘူး။"],
+              ["7", "အများဆုံး နှစ်ကတ်စီဆို 6 ပဲ ဆံ့မယ်။ နောက်တစ်ကတ် ဘယ်ကို ထည့်ထည့် သုံးကတ် ပြည့်တဲ့ အံတစ်ခု ပေါ်မယ်။"],
+              ["9", "ကိုးကတ်ဆို သေချာတယ်။ ဒါပေမဲ့ အနည်းဆုံးကို မေးတာ။ အံတိုင်း သုံးကတ် ပြည့်စရာ မလိုဘူး။"]
+            ],
+            "key": 1,
+            "extra": "အံဆွဲ လေးလုံးရှိရင်ကော။",
+            "solution": "4 × 2 + 1 = 9 ကတ်။ ရှစ်ကတ်ဆို တစ်အံ နှစ်ကတ်စီ ခွဲထားနိုင်တယ်။",
+            "memory": "အတွဲရွေးတာလား၊ အစဉ်စီတာလား၊ ပါမပါ မေးတာလား အရင်ခွဲပါ။",
+            "example": "လူ လေးယောက် လက်ဆွဲနှုတ်ဆက်မယ်။ တစ်ယောက်စီမှာ ရွေးစရာ သုံးယောက်။ ၄ နဲ့ ၃ မြှောက်ရင် လက်တစ်စုံကို နှစ်ခါ ရေမိတယ်။ တစ်ဝက်ယူတော့ ခြောက်တွဲပဲ ရှိတယ်။",
+            "links": ["04", "08", "19"]
+          },
+          {
+            "id": "00g",
+            "group": 0,
+            "topic": "Expectation",
+            "rule": "E[X + Y] = E[X] + E[Y]",
+            "title": "ကျပန်း ပြန်ဝေမယ့် ဖိတ်စာ",
+            "question": "သူငယ်ချင်း ငါးယောက်ရဲ့ နာမည်နဲ့ ဖိတ်စာ ငါးစောင် ရှိတယ်။ ကျပန်း တစ်ယောက် တစ်စောင်စီ ဝေမယ်။ ပထမနှစ်ယောက်ထဲမှာ ကိုယ့်အမည်နဲ့ စာရသူ အရေအတွက်ရဲ့ မျှော်မှန်းချက် ဘယ်လောက်လဲ။",
+            "givens": [["Guests", ["!A", "!B", "C", "D", "E"]]],
+            "hint": "ပထမနှစ်ယောက်အတွက်ပဲ တွက်မယ်။ တစ်ယောက်စီအတွက် ကိုယ့်စာ ရနိုင်ခြေ ဘယ်လောက်လဲ။",
+            "choices": [
+              [
+                "2/5",
+                "ပထမလူအတွက် 1/5၊ ဒုတိယလူအတွက် 1/5။ နှစ်ခု ပေါင်းလို့ 2/5 ရတယ်။ နှစ်ယောက်ရဲ့ အဖြေ ဆက်စပ်နေလည်း ပေါင်းလို့ ရတယ်။"
+              ],
+              ["1", "ငါးယောက်လုံးကို ရေတွက်ရင် မှန်တယ်။ အခု ရေခိုင်းတာ ဘယ်သူတွေလဲ။"],
+              ["1/20", "နှစ်ယောက်လုံး ကိုယ့်စာကိုယ် ရမယ့် ဖြစ်နိုင်ခြေကို တွက်ထားတယ်။ အရေအတွက်ရဲ့ မျှော်မှန်းချက်ကို မေးနေတယ်။"]
+            ],
+            "key": 0,
+            "extra": "လူငါးယောက်ထဲက နောက်ဆုံး သုံးယောက်ကိုပဲ ရေရင်ကော။",
+            "solution": "တစ်ယောက်စီ 1/5 ပဲ။ သုံးယောက်အတွက် 3/5 ရမယ်။ အစက 2/5 နဲ့ ပေါင်းလိုက်ရင် အားလုံးစာ 1 ရတယ်။",
+            "memory": "တစ်ကြိမ် ရတဲ့အဖြေ၊ အကြိမ်ရေ ကန့်သတ်ပြီး ယူထားတဲ့ ပျမ်းမျှနဲ့ မျှော်မှန်းချက်ကို ခွဲပါ။",
+            "example": "လူသုံးယောက်ရဲ့ ဦးထုပ်သုံးလုံးကို ကျပန်း ပြန်ပေးမယ်။ တစ်ယောက်စီ ကိုယ့်ဦးထုပ်ကိုယ် ပြန်ရနိုင်ခြေ 1/3။ ပြန်ရသူရဲ့ မျှော်မှန်း အရေအတွက်က 1/3 + 1/3 + 1/3 = 1။ တစ်ကြိမ်မှာ သုံးယောက်လုံး ပြန်ရလည်း ဖြစ်တယ်။",
+            "links": ["05", "08"]
+          },
+          {
+            "id": "00h",
+            "group": 0,
+            "topic": "Modulo",
+            "rule": "((a % m) + m) % m    for integers, m > 0",
+            "title": "နေရာ ခုနစ်ခုမှာ နောက်ဆုတ်မယ်",
+            "question": "သုညကနေ ခြောက်အထိ နေရာ ခုနစ်ခုကို စက်ဝိုင်းပုံ ဆက်ထားတယ်။ အမှတ် 2 ကနေ ဆယ်လှမ်း နောက်ဆုတ်မယ်။ ဘယ်နံပါတ်မှာ ရပ်မလဲ။",
+            "givens": [
+              ["Ring", ["0", "1", "!2", "3", "4", "5", "6"]],
+              ["Move", ["2", "−", "10"]]
+            ],
+            "hint": "နောက်ဆုတ်မယ့် ဆယ်လှမ်းထဲမှာ တစ်ပတ်စာ ပါနေတယ်။ တစ်ပတ် ပြည့်ပြီး ဘယ်နှလှမ်း ကျန်လဲ။",
+            "choices": [
+              ["−1", "ဒါက အနုတ်ရှစ်ကို ခုနစ်နဲ့ စားတဲ့ JavaScript အကြွင်း။ နေရာ နံပါတ်က သုညအောက် မကျရဘူး။"],
+              ["5", "ရှေ့ကို ဆယ်လှမ်း သွားမိသလား။ နောက်ကို 2, 1, 0 လို့ ဆင်းရမှာနော်။"],
+              ["6", "တစ်ပတ် ဖယ်လိုက်ရင် နောက် သုံးလှမ်းပဲ။ 2 → 1 → 0 → 6။ −8 ကို 7 နှစ်ခါ ပေါင်းလည်း 6 ရတယ်။"]
+            ],
+            "key": 2,
+            "extra": "အခု ရောက်တဲ့ နေရာကနေ ဆယ်လှမ်း ရှေ့တိုးရင်ကော။",
+            "solution": "6 + 10 = 16 ကို 7 နဲ့ အကြွင်းယူရင် 2။ မူလနေရာ ပြန်ရောက်တယ်။",
+            "memory": "တစ်ပတ်ပြည့်တိုင်း နေရာ တူတယ်။ နောက်ပြန်လည်း အပြည့်ပတ်လို့ ရတယ်။",
+            "example": "နာရီ ၁၂ မှာ သုညလို့ စရေပါ။ သုံးနာရီ နောက်ဆုတ်ရင် ၉ ကို ရောက်တယ်။ JavaScript မှာ −3 ကို 12 နဲ့ စားတဲ့ အကြွင်းက −3။ 12 ပေါင်းပြီး အကြွင်း ထပ်ယူတော့ 9 ရတယ်။",
+            "links": ["08", "26"]
+          },
+          {
+            "id": "00i",
+            "group": 0,
+            "topic": "Dot product",
+            "rule": "(a,b) · (x,y) = ax + by",
+            "title": "ကုန်ကျစရိတ် တူတဲ့ အပြောင်းအလဲ",
+            "question": "တစ်အုပ် 4 ကျပ်တန် စာအုပ်နဲ့ တစ်ချောင်း 3 ကျပ်တန် ခဲတံတွေ ဝယ်မယ်။ နှစ်မျိုးလုံး ဆယ်ခုစီ မှာထားတယ်။ စုစုပေါင်း မပြောင်းအောင် ဘယ်လို လဲယူမလဲ။",
+            "givens": [
+              ["Price", ["!4", "!3"]],
+              ["Order", ["10", "10"]]
+            ],
+            "hint": "တစ်မျိုးစီရဲ့ စျေးနဲ့ အရေအတွက် အပြောင်းအလဲကို မြှောက်ပါ။ နှစ်ခု ပေါင်းရင် သုည ရမလား။",
+            "choices": [
+              ["+4, −3", "16 ကျပ် တိုးပြီး 9 ကျပ်ပဲ လျော့တယ်။ အရေအတွက်အတွက် သုံးတဲ့ ကိန်းကို ပြန်ကြည့်ပါ။"],
+              [
+                "+3, −4",
+                "စာအုပ် သုံးအုပ်က 12 ကျပ်။ ခဲတံ လေးချောင်း လျှော့လို့ 12 ကျပ် သက်သာတယ်။ 4 × 3 + 3 × (−4) = 0။"
+              ],
+              ["+1, −1", "ပစ္စည်းရေ တူတယ်။ ဒါပေမဲ့ တစ်ခုနဲ့ တစ်ခု စျေး မတူဘူး။"]
+            ],
+            "key": 1,
+            "extra": "စာအုပ် သုံးအုပ် ထပ်ယူပြီး ခဲတံ ငါးချောင်း လျှော့ရင်ကော။",
+            "solution": "12 − 15 = −3။ သုံးကျပ် သက်သာပြီး စုစုပေါင်း 67 ကျပ်ပဲ ကျမယ်။",
+            "memory": "နှုန်းနဲ့ အချိန်ကို ကိုယ့်အတွဲနဲ့ကိုယ် မြှောက်ပြီးမှ ပေါင်းပါ။",
+            "example": "Dot product အတွက် a · b = a₁×b₁ + a₂×b₂ ပါ။ ဥပမာ 3 × 2 + 2 × 6 = 18 ရတယ်။ စက်တစ်လုံးကို နှစ်နာရီတိုး၊ တစ်လုံးကို သုံးနာရီလျှော့ရင် 3 × 2 + 2 × (−3) = 0 မို့ စက္ကူသုံးစွဲမှု မပြောင်းဘူး။",
+            "links": ["28"]
+          },
+          {
+            "id": "00j",
+            "group": 0,
+            "topic": "Complex rotation",
+            "rule": "× i   →   (x,y) becomes (−y,x)",
+            "title": "မြားတစ်စင်းကို လှည့်မယ်",
+            "question": "ညာဘက် 2၊ အပေါ်ကို 1 ရောက်နေတဲ့ မြားကို အလယ်ကနေ နာရီလက်တံ ပြောင်းပြန် 90° လှည့်မယ်။ မြားထိပ် ဘယ်ရောက်လဲ။",
+            "givens": [
+              ["Start", ["(2,", "1)"]],
+              ["Turn", ["!90°", "↺"]]
+            ],
+            "hint": "လမ်းကြောင်း နှစ်ခုပဲ ခွဲကြည့်ပါ။ ညာဘက်က အပေါ်ကို ရောက်ရင် အပေါ်က ဘယ်ကို သွားမလဲ။",
+            "choices": [
+              ["(1, −2)", "နာရီလက်တံ သွားတဲ့ဘက် လှည့်မိတယ်။ အပေါ်ဘက် တစ်ယူနစ်က လှည့်ပြီး ဘယ်ဘက် ရောက်ရမယ်။"],
+              ["(−2, −1)", "ဒါက တစ်ပတ်ရဲ့ တစ်ဝက် လှည့်ထားတာ။ တစ်ကြိမ်မှာ လေးပုံတစ်ပုံပဲ လှည့်မယ်။"],
+              ["(−1, 2)", "ညာကို နှစ်က အပေါ်ကို နှစ် ဖြစ်တယ်။ အပေါ်ကို တစ်က ဘယ်ကို တစ် ဖြစ်သွားမယ်။ (2 + i)i = −1 + 2i။"]
+            ],
+            "key": 2,
+            "extra": "နောက်တစ်ခါ ထပ်လှည့်ရင် မြားထိပ် ဘယ်ရောက်မလဲ။",
+            "solution": "(−2, −1) ပါ။ မူလရဲ့ မျက်နှာချင်းဆိုင်။ နှစ်ကြိမ်ကို ပေါင်းရင် 180°။",
+            "memory": "ညာဘက်ကို လက်ညှိုးထိုးပြီး နာရီပြန် တစ်ပတ်ရဲ့ လေးပုံတစ်ပုံ လှည့်ပါ။",
+            "example": "(3, 2) ကနေ ဘယ်ဘက်ကို ၉၀ ဒီဂရီ လှည့်ကြည့်ပါ။ (−2, 3) ကို ရောက်တယ်။ နောက်တစ်ခါ ထပ်လှည့်ရင် (−3, −2) ဖြစ်မယ်။ i နဲ့ နှစ်ခါ မြှောက်တာဟာ −1 နဲ့ တစ်ခါ မြှောက်တာပဲ။",
+            "links": ["26"]
+          },
+          {
+            "id": "00k",
+            "group": 0,
+            "topic": "Sets & bitmasks",
+            "rule": "0101 OR 0110 = 0111     /     0101 AND 0110 = 0100",
+            "title": "တူတဲ့ မီးလုံးတွေ ထုတ်ကြည့်မယ်",
+            "question": "ညာအစွန်က မြို့ 0။ မီးလင်းရင် အဲဒီမြို့ ရောက်ဖူးတယ်။ လူနှစ်ယောက်စလုံး ရောက်တဲ့မြို့တွေရဲ့ မီးတန်း ဘယ်ဟာလဲ။",
+            "givens": [
+              ["A", ["!1", "0", "!1", "1"]],
+              ["B", ["!1", "1", "!1", "0"]]
+            ],
+            "hint": "တိုင်တစ်ခုမှာ အပေါ်ရော အောက်ရော 1 ဖြစ်တဲ့ နေရာကိုပဲ ဖွင့်ထားပါ။",
+            "choices": [
+              ["1111", "တစ်ယောက်ယောက် ရောက်တာကို ရေထားတယ်။ နှစ်ယောက်လုံး ရောက်တာကိုပဲ ယူပါ။"],
+              ["0101", "ရောက်တဲ့သူ တစ်ယောက်တည်းရှိတဲ့ နေရာတွေ ရွေးထားတယ်။ ဘယ်တိုင်မှာ နှစ်ယောက်စလုံး ပါလဲ။"],
+              ["1010", "ဘယ်အစွန်နဲ့ ညာက ဒုတိယတိုင်။ မြို့ 3 နဲ့ 1 မှာ နှစ်ယောက်လုံး ရောက်တယ်။ 1011 AND 1110 = 1010။"]
+            ],
+            "key": 2,
+            "extra": "နှစ်ယောက်ထဲက တစ်ယောက်တည်း ရောက်ဖူးတဲ့ မြို့တွေကို ထုတ်ရင်ကော။",
+            "solution": "0101 ဖြစ်တယ်။ မြို့ 0 နဲ့ 2 မှာ တစ်ယောက်စီ ရောက်တယ်။ XOR နဲ့ အဖြေရတယ်။",
+            "memory": "မီးလုံးတစ်လုံးက မြို့တစ်မြို့ကို ကိုယ်စားပြုတယ်။ သွားတဲ့ အစဉ်ကိုတော့ မမှတ်ဘူး။",
+            "example": "ညာဘက်ကစပြီး နေရာ 0, 1, 2, 3 လို့ တပ်ပါ။ 0101 က 0 နဲ့ 2။ 0110 က 1 နဲ့ 2။ ပေါင်းယူရင် 0, 1, 2။ နှစ်ဖက်လုံးမှာ ပါတာကိုပဲ ယူရင် 2 တစ်ခုပဲ ကျန်မယ်။",
+            "links": ["15", "19", "27"]
+          },
+          {
+            "id": "00l",
+            "group": 0,
+            "topic": "Rounding & telescoping",
+            "rule": "Σ (a[i] − a[i−1]) = a[n] − a[0]    for i = 1 … n",
+            "title": "ပြန်ထုတ်ထားတဲ့ ငွေ ပါရင်",
+            "question": "ငွေလက်ကျန်ကို မနက်တိုင်း မှတ်တယ်။ ပထမနေ့ကနေ နောက်ဆုံးနေ့ထိ အသားတင် အပြောင်းအလဲ ဘယ်လောက်လဲ။",
+            "givens": [["Balance", ["!30", "55", "40", "58", "!24"]]],
+            "hint": "ပထမ လက်ကျန်နဲ့ နောက်ဆုံး လက်ကျန် ယှဉ်ပြီး ပိုလာသလား၊ လျော့သွားသလား အရင်ဖြေပါ။",
+            "choices": [
+              ["+6", "အစထဲက အဆုံးကို နုတ်မိတယ်။ လက်ထဲ အရင်ကထက် တကယ် ပိုလာတာလား။"],
+              ["−6", "25 − 15 + 18 − 34 = −6။ တစ်ရက်စီရဲ့ အဆုံးက နောက်တစ်ရက်ရဲ့ အစဖြစ်လို့ 24 − 30 ပဲ ကျန်တာ။"],
+              ["+43", "တိုးတဲ့ နှစ်ရက်ကိုပဲ ပေါင်းထားတယ်။ ထုတ်သွားတာကိုပါ ထည့်တွက်ရမယ်။"]
+            ],
+            "key": 1,
+            "extra": "နောက်ဆုံးက 24 ကို 31 ပြောင်းမှတ်ရင် အသားတင် ဘယ်လောက်လဲ။",
+            "solution": "တစ်ကျပ် တိုးတယ်။ ကြားကိန်းတွေ ပြန်ပေါင်းစရာ မလိုဘူး။ 31 − 30 = 1 ပါ။",
+            "memory": "အပြည့်ရတာလား၊ အကုန်ထည့်ဖို့ လိုတာလား။ အသားတင် အပြောင်းအလဲလား၊ အဝင် အထွက် တစ်ခုချင်းလား။",
+            "example": "နေ့ကုန် လက်ကျန် 20, 32, 27, 44 ရှိတယ်။ အပြောင်းအလဲတွေက +12, −5, +17။ ပေါင်းတော့ +24။ အလယ်နေ့တွေ တစ်ကြိမ်ပေါင်း တစ်ကြိမ်နုတ်နဲ့ ကျေသွားလို့ 44 − 20 နဲ့လည်း ရတယ်။",
+            "links": ["03", "06", "09", "23"]
+          },
+          {
+            "id": "00m",
+            "group": 0,
+            "topic": "Recurrences",
+            "rule": "T(1) = 1,   T(n) = 2T(n/2) + n   (n = 2^k)",
+            "title": "အောက်ဆုံးမှာ စရိတ် မယူရင်",
+            "question": "နှစ်ဖက်လုံး ဆက်ခွဲပြီး ပြန်ပေါင်းတဲ့ စရိတ်က အရွယ်နဲ့ တူတယ်။ ဒီတစ်ခါ တစ်ရွက်ပဲ ကျန်ရင် အလုပ် မလိုတော့ဘူး။ လေးရွက်အတွက် စုစုပေါင်း ဘယ်လောက်လဲ။",
+            "givens": [
+              ["Rule", ["T(n)", "=", "2T(n/2)", "+", "n"]],
+              ["Base", ["!T(1)", "=", "0"]]
+            ],
+            "hint": "လေးရွက်ကနေ တစ်ရွက်အထိ အထပ် သုံးထပ် ဆွဲပါ။ နောက်ဆုံးအထပ်မှာ အလုပ် ဘယ်နှခုစီလဲ။",
+            "choices": [
+              ["8", "T(2) = 2 × 0 + 2 = 2။ T(4) = 2 × 2 + 4 = 8။ အောက်ဆုံးမှာ စရိတ် မယူဘူး။"],
+              ["12", "အောက်ဆုံးမှာ တစ်ရွက်ကို တစ်ခုစီ ရေထားတယ်။ ပေးထားတဲ့ အစကို ပြန်ကြည့်ပါ။"],
+              ["4", "အပေါ်ဆုံး ပြန်ပေါင်းတဲ့ အလုပ်ပဲ ရေထားတယ်။ နှစ်ရွက်စီ နှစ်ပုံလည်း ရှိသေးတယ်။"]
+            ],
+            "key": 0,
+            "extra": "ရှစ်ရွက်အတွက် အဖြေကို လေးရွက်အဖြေနဲ့ တွက်ပါ။",
+            "solution": "T(8) = 2 × 8 + 8 = 24။ သုည မဟုတ်တဲ့ အထပ် သုံးထပ်ရှိတယ်။",
+            "memory": "ထပ်ခွဲတဲ့ အကြိမ်ရေနဲ့ တကယ် အလုပ်လုပ်ရတဲ့ အထပ်ရေ တစ်ခု ကွာတယ်။",
+            "example": "8 → 4 → 2 → 1။ ခွဲတာ သုံးခါ၊ အလုပ်ရှိတာ လေးထပ်။ T(1) = 1 ဆို အထပ်တိုင်း ရှစ်စီနဲ့ ၃၂။ အောက်ဆုံးမှာ အခမဲ့ဆို သုံးထပ်စာ ၂၄ ပဲ ကျန်တော့မယ်။",
+            "links": ["03", "06", "14", "19"]
+          },
+          {
+            "id": "00n",
+            "group": 0,
+            "topic": "Trees & graphs",
+            "rule": "Σ deg(v) = 2|E|    (undirected graph)",
+            "title": "လမ်းရေ တစ်ခု လျော့တာနဲ့ လုံလောက်ပြီလား",
+            "question": "မြို့ လေးမြို့နဲ့ လမ်း သုံးလမ်း ရှိတယ်။ D ကို ဘယ်လမ်းမှ မဆက်ထားဘူး။ ဒီပုံကို tree လို့ ခေါ်လို့ ရသလား။",
+            "givens": [
+              ["Links", ["A–B", "B–C", "C–A"]],
+              ["Alone", ["!D"]]
+            ],
+            "hint": "D ကနေ A ကို ရောက်ဖို့ လမ်း ရှိလား။ A ကနေ စပြီး တစ်ပတ်လည်း ပတ်ကြည့်ပါ။",
+            "choices": [
+              ["ရတယ်", "လမ်းအရေအတွက်က မြို့ထက် တစ်ခု နည်းတာ မှန်တယ်။ ဆက်ရမယ့်အချက် ပြည့်သလား။"],
+              ["မရဘူး", "D က သီးခြား။ A, B, C ကြား ပတ်လမ်းလည်း ရှိတယ်။ မျဉ်းအရေအတွက် ကိုက်ပေမဲ့ ပုံတစ်ခုလုံး မဆက်ဘူး။"],
+              ["အချက်အလက် မလောက်ဘူး", "လမ်းအားလုံး စာရင်း ပေးထားတယ်။ မြို့တစ်မြို့ သီးခြား ဖြစ်ကြောင်း သိတာနဲ့ ဖြေလို့ရပြီ။"]
+            ],
+            "key": 1,
+            "extra": "လမ်းတစ်ကြောင်းကို နေရာပြောင်းပြီး tree ဖြစ်အောင် လုပ်ပါ။",
+            "solution": "C–A ကို ဖယ်ပြီး C–D တပ်ပါ။ A–B–C–D ဖြစ်လို့ အားလုံး ဆက်တယ်၊ ပတ်လမ်းလည်း မရှိဘူး။",
+            "memory": "မြို့ကနေ ရေရင် လမ်းတစ်ကြောင်းဟာ အစွန်းနှစ်ဖက်မှာ တစ်ခါစီ ပါတယ်။",
+            "example": "A–B၊ B–C နဲ့ C–A ကို ဆက်ပါ။ သုံးနေရာလုံးမှာ လမ်းနှစ်လမ်းစီ ရှိတယ်။ အစွန်း စုစုပေါင်း ၆။ B–C ကို ဖြုတ်ရင် B မှာ တစ်ခု၊ C မှာ တစ်ခု လျော့ပြီး အစွန်း ၄ ခုပဲ ကျန်မယ်။",
+            "links": ["07", "10", "12", "20", "24"]
+          }
+        ]
+      }
+    </script>
+    <script>
+      "use strict";
+      const { modules, cards } = JSON.parse(document.getElementById("course").textContent);
+      const get = (id) => document.getElementById(id);
+      const esc = (value) =>
+        String(value)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      // The book fair. Each tiny instance has at most 32 subsets, so we can
+      // check every valid plan, including alternative optima and changed rules.
+      const fairTasks = {
+        13: [
+          "Hall",
+          "တစ်ပွဲပြီးရင် တစ်ပွဲ စမယ်",
+          "ခန်းမတစ်ခန်းမှာ ပွဲအများဆုံး လက်ခံပါ။",
+          "ပြီးပြီးချင်း နောက်တစ်ပွဲ ဝင်လို့ရတယ်။",
+          "ပွဲကြားမှာ ခန်းမရှင်းဖို့ ၁၅ မိနစ် လိုလာတယ်။",
+          "သုံးနာရီအတွင်း ပွဲတစ်ပွဲ အနည်းဆုံး တစ်နာရီ ကြာတယ်။ ဒါကြောင့် သုံးပွဲအထိပဲ ရမယ်။",
+          "ပွဲသုံးပွဲဆို ပွဲချိန်ချည်း သုံးနာရီ ပြည့်ပြီ။ ရှင်းချိန် မကျန်ဘူး။ ပွဲနှစ်ပွဲတော့ ခြားပြီး ထည့်လို့ရတယ်။",
+        ],
+        16: [
+          "Fees",
+          "ခန်းမငှားခနဲ့ စာအုပ်ဝယ်မယ်",
+          "ဒီနေ့ ပွဲကြေး စုစုပေါင်း အများဆုံး ရချင်တယ်။ တစ်ပွဲပြီးတာနဲ့ နောက်တစ်ပွဲ စလို့ရတယ်။",
+          "မူလ ပွဲလေးပွဲထဲက ရွေးပါ။",
+          "၁၀ နာရီကနေ နေ့လယ် ၁၂ နာရီအထိ ၉ ကျပ်နဲ့ ငှားမယ့် E ထပ်လာတယ်။",
+          "D က တစ်ပွဲတည်း ၁၁ ကျပ်။ D ကို ချန်ခဲ့ရင် အများဆုံး ၉ ကျပ်ပဲ ရနိုင်တယ်။",
+          "E မပါရင် အများဆုံး ၁၁ ကျပ်။ E နဲ့ တွဲယူလို့ရတာ A တစ်ခုပဲ ရှိတယ်။ နှစ်ပွဲပေါင်း ၁၂ ကျပ်။",
+        ],
+        18: [
+          "Cart",
+          "လှည်းတစ်ခေါက်စာ ရွေးပါ",
+          "ပုံးတစ်ပုံးကို တစ်ခါပဲ ယူခွင့်ရှိတယ်။ ဖောက်ခွဲလို့ မရဘူး။ အမှတ် အများဆုံး ရချင်တယ်။",
+          "လှည်းက ၇ ကီလို ဆံ့တယ်။",
+          "တစ်ကီလို လျှော့သယ်ရမယ်။ ၆ ကီလိုပဲ ဆံ့တော့တယ်။",
+          "သုံးပုံးလုံး တင်လို့ မရဘူး။ အမှတ်အများဆုံး နှစ်ပုံးက ၁၈ မှတ်နဲ့ အတိအကျ ဆံ့တယ်။",
+          "အမှတ်အများဆုံး နှစ်ပုံး တွဲယူလို့ မရတော့ဘူး။ ကျန်တဲ့ အတွဲတွေက ၁၄ မှတ်နဲ့ ၁၆ မှတ်။ တစ်ပုံးတည်းဆို အများဆုံး ၁၀ မှတ်။",
+        ],
+        21: [
+          "Lights",
+          "လမ်းမီး ထွန်းမယ်",
+          "ဝင်ပေါက် G ကနေ ဆိုင်သုံးဆိုင်လုံး ရောက်အောင် မီးထွန်းပါ။ တစ်ယူနစ် တစ်ကျပ်။ အနည်းဆုံးပဲ ကုန်ချင်တယ်။",
+          "လမ်းတိုင်း မီးထွန်းလို့ရတယ်။",
+          "B နဲ့ C ကြား လမ်းပြင်နေလို့ မီးထွန်းလို့ မရတော့ဘူး။",
+          "လေးနေရာ ဆက်ဖို့ အနည်းဆုံး သုံးလမ်း လိုမယ်။ အတိုဆုံး တစ်လမ်းက နှစ်ကျပ်ဆိုတော့ ခြောက်ကျပ်အောက် မရနိုင်ဘူး။",
+          "C ကို ဆက်ဖို့ အနည်းဆုံး လေးကျပ်။ နောက်ထပ် အနည်းဆုံး လမ်းနှစ်လမ်း စုစုပေါင်း လေးကျပ်။ ဒါကြောင့် ရှစ်ကျပ် လိုတယ်။",
+        ],
+        22: [
+          "Delivery",
+          "စာအုပ် လိုက်ပို့မယ်",
+          "G ကနေ C အထိ အမြန်ဆုံး ပို့ချင်တယ်။ လမ်းတစ်ယူနစ် တစ်မိနစ်။ နှစ်ဖက်လုံး သွားလို့ရတယ်။",
+          "နေ့ခင်းမှာ လမ်းငါးလမ်းလုံး ဖွင့်ထားတယ်။",
+          "G ကနေ C ကို တိုက်ရိုက် သွားတဲ့ လမ်း ပိတ်သွားတယ်။",
+          "တိုက်ရိုက်ဆို ငါးမိနစ်။ တခြားလမ်းဆို A ကို နှစ်မိနစ် လမ်းလျှောက်ပြီး အနည်းဆုံး လေးမိနစ် ထပ်သွားရမယ်။",
+          "ပထမ နှစ်မိနစ်က A ကို သွားရမယ်။ C အထိ တိုက်ရိုက်သွားလည်း လေးမိနစ်၊ B က ပတ်သွားလည်း လေးမိနစ်။ နှစ်လမ်းစလုံး မှန်တယ်။",
+        ],
+        24: [
+          "Volunteers",
+          "လင်းကို ဘယ်မှာ ထားမလဲ",
+          "တစ်ယောက်ကို တစ်နေရာ။ တစ်နေရာမှာ တစ်ယောက်။ စားပွဲ အများဆုံး ဖြည့်နိုင်ဖို့ အတွဲဟောင်းတွေကို ဖြုတ်ပြီး ပြန်ခွဲပါ။",
+          "မျဉ်းပါရင် အဲဒီအလုပ် လုပ်တတ်တယ်။ မျဉ်းအပြည့်က လက်ရှိ အတွဲ။",
+          "ဝေက စုံစမ်းရေး စားပွဲမှာ မလုပ်နိုင်တော့ဘူး။",
+          "လင်းကို ဝင်ပေါက်၊ မိုးကို အရောင်း၊ ဝေကို စုံစမ်းရေးမှာ ထားရင် သုံးနေရာလုံး ပြည့်ပြီ။",
+          "စုံစမ်းရေးဆီ ဝင်လာတဲ့ မျဉ်း မရှိတော့ဘူး။ ထိုင်နိုင်တဲ့ စားပွဲ နှစ်ခုပဲ ကျန်တယ်။ လူနှစ်ယောက် ရွေးပုံ တစ်မျိုးထက် ပိုရတယ်။",
+        ],
+        28: [
+          "Guards",
+          "လမ်းတိုင်းကို စောင့်မယ်",
+          "လမ်းတိုင်းရဲ့ ထိပ်နှစ်ဖက်ထဲက အနည်းဆုံး တစ်ဖက်မှာ လူ ရှိရမယ်။ လူ အနည်းဆုံးပဲ သုံးပါ။",
+          "နေရာ လေးခုလုံးမှာ လူထားလို့ရတယ်။",
+          "A မှာ လူရပ်ဖို့ နေရာ မရှိတော့ဘူး။ လမ်းငါးလမ်းလုံးကို စောင့်ဖို့ လိုသေးတယ်။",
+          "အပေါ်လမ်းနဲ့ အောက်လမ်း ထိပ်မတူလို့ လူနှစ်ယောက်တော့ လိုတယ်။ A နဲ့ C က ကျန်တဲ့ လမ်းတွေကိုပါ စောင့်မိတယ်။",
+          "A ဆီ ရောက်တဲ့ လမ်းသုံးလမ်းကို တစ်ဖက်စီက စောင့်ရမယ်။ G၊ B၊ C သုံးနေရာလုံး လိုတယ်။",
+        ],
+      };
+      const fairIds = Object.keys(fairTasks);
+      const fairStops = ["G", "A", "B", "C"];
+      const fairLinks = { GA: 2, AB: 2, BC: 2, GC: 5, AC: 4 };
+      function fairModel(id, changed) {
+        const fee = id === "16",
+          lights = id === "21",
+          watch = id === "28";
+        const sum = (rows, f) => rows.reduce((v, row) => v + f(row), 0);
+        const picked = (options, keys) => options.filter((o) => keys.includes(o[0]));
+        const pack = (options, score, draw, tweak, maximize = true, initial = []) => {
+          const states = options.reduce(
+            (sets, [key]) => sets.concat(sets.map((keys) => [...keys, key])),
+            [[]],
+          );
+          const scores = states
+            .map(score)
+            .filter((s) => !s.error)
+            .map((s) => s.value);
+          return {
+            options,
+            score,
+            draw,
+            tweak,
+            initial,
+            best: (maximize ? Math.max : Math.min)(...scores),
+          };
+        };
+        if (id === "13" || fee) {
+          const slots = [
+            ["A", 9, 10, 3],
+            ["B", 10, 11, 3],
+            ["C", 11, 12, 3],
+            ["D", 9, 12, 11],
+          ];
+          if (fee && changed) slots.push(["E", 10, 12, 9]);
+          const gap = !fee && changed ? 0.25 : 0;
+          const score = (keys) => {
+            const talks = picked(slots, keys);
+            const value = fee ? sum(talks, (row) => row[3]) : talks.length;
+            let error = "",
+              focus = [];
+            for (const [a, sa, fa] of talks)
+              for (const [b, sb, fb] of talks) {
+                if (a === b || fa + gap <= sb || fb + gap <= sa) continue;
+                focus = [a, b];
+                error =
+                  a +
+                  " နဲ့ " +
+                  b +
+                  (fa === sb || fb === sa ? " ကြားမှာ ၁၅ မိနစ် မကျန်ဘူး။" : " အချိန် ထပ်နေတယ်။");
+              }
+            return { value, focus, tally: value + (fee ? " ကျပ်" : " ပွဲ"), error };
+          };
+          return pack(
+            slots.map(([name, s, f, m]) => [
+              name,
+              name + " · " + s + "–" + f + (fee ? "  /  " + m + " ကျပ်" : ""),
+            ]),
+            score,
+            (keys) => fairHall(slots, keys, fee),
+            fee
+              ? "ရငွေ ပိုများစေမယ့် အတွဲ ရှိသေးလား။ အရှည်ဆုံးပွဲ လက်ခံတာနဲ့ အချိန်ပိုင်း ခွဲငှားတာ ယှဉ်ပါ။"
+              : "အစောဆုံး ပြီးမယ့်ပွဲကို အရင်ထည့်ပြီး ကျန်တဲ့အချိန်ထဲ ဘာ ဆံ့သေးလဲ ကြည့်ပါ။",
+          );
+        }
+        if (id === "18") {
+          const crates = [
+            ["P", 2, 6],
+            ["Q", 3, 8],
+            ["R", 4, 10],
+          ];
+          const limit = changed ? 6 : 7;
+          return pack(
+            crates.map(([key, kg, pts]) => [key, key + "  ·  " + kg + " kg  /  " + pts + " မှတ်"]),
+            (keys) => {
+              const load = picked(crates, keys);
+              const kg = sum(load, (c) => c[1]),
+                value = sum(load, (c) => c[2]);
+              return {
+                value,
+                focus: kg > limit ? keys : [],
+                tally: kg + " / " + limit + " kg    ·    " + value + " မှတ်",
+                error: kg > limit ? kg - limit + " ကီလို ပိုနေတယ်။ ဘယ်ပုံးကို ပြန်ချမလဲ။" : "",
+              };
+            },
+            (keys) => fairCart(crates, keys, limit),
+            "လှည်းပေါ်က ပုံးတစ်ပုံး ချန်ခဲ့ရင် ပိုတန်ဖိုးရှိတဲ့ အတွဲ တင်လို့ ရသေးလား။",
+          );
+        }
+        if (id === "24") {
+          const pairs = [
+            ["LG", "Lin", "Gate"],
+            ["MG", "Moe", "Gate"],
+            ["MS", "Moe", "Sales"],
+            ["WS", "Wai", "Sales"],
+            ["WI", "Wai", "Info"],
+          ];
+          if (changed) pairs.pop();
+          const score = (keys) => {
+            const people = new Set(),
+              desks = new Set();
+            let error = "",
+              focus = [];
+            const chosen = picked(pairs, keys);
+            for (const [, name, desk] of chosen) {
+              if (people.has(name)) {
+                focus = chosen.filter((row) => row[1] === name).map((row) => row[0]);
+                error = name + " ကို တစ်ချိန်တည်း နှစ်နေရာ ချထားမိတယ်။";
+              } else if (desks.has(desk)) {
+                focus = chosen.filter((row) => row[2] === desk).map((row) => row[0]);
+                error = desk + " မှာ နှစ်ယောက် ထပ်နေတယ်။";
+              }
+              people.add(name);
+              desks.add(desk);
+            }
+            return { value: keys.length, focus, tally: desks.size + " / 3 နေရာ", error };
+          };
+          return pack(
+            pairs.map(([key, l, r]) => [key, l + " → " + r]),
+            score,
+            (keys) => fairDesks(pairs, keys),
+            changed
+              ? "ဘယ်ကိုမှ မချိတ်ထားတဲ့ စားပွဲကို ချန်ခဲ့ပါ။ ကျန်တာတွေမှာ တစ်ယောက်စီ တာဝန်ပေးလို့ ရသေးလား။"
+              : "စုံစမ်းရေး စားပွဲကို ဘယ်သူ တာဝန်ယူနိုင်လဲ။ အဲဒီလူရဲ့ အလုပ်ကို ဘယ်သူ ယူပေးနိုင်လဲ။",
+            true,
+            ["MG", "WS"],
+          );
+        }
+        const closed = changed ? (lights ? "BC" : watch ? "" : "GC") : "";
+        const edges = Object.keys(fairLinks).filter((e) => e !== closed);
+        const opts = watch ? fairStops.filter((k) => !(changed && k === "A")) : edges;
+        const score = (keys) => {
+          if (watch) {
+            const absent = edges.filter(([a, b]) => !keys.includes(a) && !keys.includes(b));
+            return {
+              value: keys.length,
+              focus: absent,
+              tally: keys.length + " ယောက်    ·    " + (edges.length - absent.length) + " / 5 လမ်း",
+              error: absent.length ? absent.join("၊ ") + " မှာ အစွန်းနှစ်ဖက်လုံး လူမရှိသေးဘူး။" : "",
+            };
+          }
+          const cost = sum(keys, (k) => fairLinks[k]);
+          const reached = new Set(["G"]);
+          for (let i = 0; i < fairStops.length; i++)
+            for (const [a, b] of keys) {
+              if (reached.has(a) || reached.has(b)) {
+                reached.add(a);
+                reached.add(b);
+              }
+            }
+          const disconnected = fairStops.filter((k) => !reached.has(k));
+          const degree = (k) => keys.filter((e) => e.includes(k)).length;
+          let error = "";
+          if (lights && disconnected.length)
+            error = disconnected.join("၊ ") + " ဆီကို ဝင်ပေါက်ကနေ ရောက်မယ့်လမ်း မရှိသေးဘူး။";
+          if (!lights) {
+            if (!reached.has("C")) error = "ဝင်ပေါက်ကနေ C ကို သွားလို့ မရသေးဘူး။";
+            else if (degree("G") !== 1 || degree("C") !== 1 || degree("A") % 2 || degree("B") % 2)
+              error = "လမ်းခွဲတွေ ထပ်ရွေးထားမိတယ်။ G ကနေ C အထိ သွားမယ့် ခရီးတစ်ကြောင်းပဲ ထားပါ။";
+          }
+          return {
+            value: cost,
+            focus: lights ? disconnected : !reached.has("C") ? ["C"] : keys,
+            tally: lights ? cost + " ကျပ်    ·    " + reached.size + " / 4 နေရာ" : cost + " မိနစ်",
+            error,
+          };
+        };
+        const hint = watch
+          ? "လမ်းများများ ဆုံတဲ့ နေရာကို ရွေးရင် တစ်ယောက်တည်းနဲ့ ဘယ်နှလမ်း စောင့်မိမလဲ။"
+          : lights
+            ? "လမ်းတစ်လမ်း ဖြုတ်ကြည့်ပါ။ ကွဲသွားတဲ့ အဖွဲ့နှစ်ဖွဲ့ကို ဒီထက် သက်သာတဲ့ လမ်းနဲ့ ပြန်ဆက်နိုင်လား။"
+            : "အခြား လမ်းက သွားရင် အချိန် ပိုတိုနိုင်သေးတယ်။ ခရီးတစ်ကြောင်းစီ စုစုပေါင်း တွက်ကြည့်ပါ။";
+        return pack(
+          opts.map((k) => [k, watch ? k : k[0] + "–" + k[1] + " · " + fairLinks[k]]),
+          score,
+          (keys) => fairGraph(edges, keys, watch, watch && changed),
+          hint,
+          false,
+        );
+      }
+
+      function fairHall(slots, keys, fee) {
+        const axis = [9, 10, 11, 12].map((n) => `<span>${n}:00</span>`).join("");
+        const rows = slots
+          .map(
+            ([name, s, f, m]) =>
+              `<div class="fairSlot" data-pick="${name}"><b>${name}</b><div><span class="${keys.includes(name) ? "chosen" : ""}" style="grid-column:${s - 8} / ${f - 8}">${f - s} h</span></div><b>${fee ? m : ""}</b></div>`,
+          )
+          .join("");
+        return `<div class="fairHall"><div class="fairAxis">${axis}</div>${rows}</div>`;
+      }
+      function fairCart(crates, keys, limit) {
+        const cells = crates.flatMap(([name, kg]) =>
+          keys.includes(name) ? Array(kg).fill(name) : [],
+        );
+        return `<div class="fairCart">${Array.from({ length: Math.max(cells.length, limit) }, (_, i) => `<span ${cells[i] ? 'data-pick="' + cells[i] + '"' : ""} class="${i >= limit ? "over" : cells[i] ? "chosen" : ""}">${cells[i] || "·"}</span>`).join("")}</div><div class="minor">တစ်ကွက် တစ်ကီလို</div>`;
+      }
+      function fairDrawing(body, height = 212) {
+        return `<svg aria-hidden="true" class="drawing" viewBox="0 0 480 ${height}">${body}</svg>`;
+      }
+      function fairRoad(x, y, u, v, on, key, clickable = true) {
+        const pick = clickable ? 'data-pick="' + key + '"' : "";
+        return `<g ${pick} data-link="${key}"><path stroke="transparent" stroke-width="30" d="M${x} ${y} L${u} ${v}"/><path class="road" stroke="${on ? "#0b6152" : "#819891"}" stroke-width="${on ? 7 : 3}" ${on ? "" : 'stroke-dasharray="7 8"'} d="M${x} ${y} L${u} ${v}"/></g>`;
+      }
+      function fairText(x, y, label, white = false) {
+        return `<text text-anchor="middle" x="${x}" y="${y + 7}" style="fill:${white ? "white" : "#17382f"}">${label}</text>`;
+      }
+      function fairGraph(edges, keys, watch, ban) {
+        const sites = { G: [56, 36], A: [424, 36], B: [424, 176], C: [56, 176] };
+        const paths = edges.map((edge) => {
+          const [a, b] = edge;
+          return fairRoad(
+            ...sites[a],
+            ...sites[b],
+            watch ? keys.includes(a) || keys.includes(b) : keys.includes(edge),
+            edge,
+            !watch,
+          );
+        });
+        const labels = edges.map((edge) => {
+          const [a, b] = edge,
+            [x1, y1] = sites[a],
+            [x2, y2] = sites[b],
+            x = (x1 + x2) / 2,
+            y = (y1 + y2) / 2;
+          return `<g ${watch ? "" : 'data-pick="' + edge + '"'} data-link="${edge}"><circle cx="${x}" cy="${y}" r="17" fill="#fffefa"/>${fairText(x, y, fairLinks[edge])}</g>`;
+        });
+        const nodes = fairStops.map((k) => {
+          const [x, y] = sites[k];
+          const chosen = watch && keys.includes(k),
+            disabled = ban && k === "A";
+          const color = chosen
+            ? "#0b6152"
+            : disabled
+              ? "#dedbd5"
+              : k === "G"
+                ? "#f5d6bc"
+                : "#d0e6da";
+          return (
+            `<g ${watch && !disabled ? 'data-pick="' + k + '"' : ""} data-site="${k}"><circle cx="${x}" cy="${y}" r="29" fill="${color}" stroke="${chosen ? "#114b3f" : "#91a89c"}"/>` +
+            fairText(x, y, k, chosen) +
+            (disabled
+              ? `<path stroke="#a3461c" stroke-width="3" d="M${x - 19} ${y + 19}l38 -38"/>`
+              : "") +
+            "</g>"
+          );
+        });
+        return fairDrawing([...paths, ...labels, ...nodes].join(""));
+      }
+      function fairDesks(pairs, keys) {
+        const y = { Lin: 36, Moe: 106, Wai: 176, Gate: 36, Sales: 106, Info: 176 };
+        const links = pairs.map(([k, p, d]) => fairRoad(120, y[p], 360, y[d], keys.includes(k), k));
+        const rows = Object.entries(y).map(([k, cy], i) => {
+          const x = i < 3 ? 4 : 355;
+          return (
+            `<rect x="${x}" y="${cy - 24}" width="121" height="48" rx="10" fill="${i < 3 ? "#d0e6da" : "#e2ebf6"}"/>` +
+            fairText(x + 60, cy, k)
+          );
+        });
+        return fairDrawing(links.concat(rows).join(""));
+      }
+      function renderFair(id) {
+        const [name, title, goal, base, variation, proof, why] = fairTasks[id];
+        let changed = false,
+          model = fairModel(id, false),
+          keys = [...model.initial];
+        const { next } = sequence();
+        pane.innerHTML = `<div class="topic" lang="en">BOOK FAIR &nbsp; / &nbsp; ${name}</div>
+    <h1>${title}</h1><p class="lead">${goal}</p>
+    <div class="labbox fairBox">
+      <div class="labbar" id="scenario"><button type="button" id="normal">မူလအတိုင်း</button><button type="button" id="modified">တစ်ချက် ပြောင်းမယ်</button></div>
+      <p id="condition"></p>
+      <div id="sketch" aria-hidden="true"></div>
+      ${id === "28" ? '<p class="sr">လမ်းငါးလမ်းမှာ GA၊ AB၊ BC၊ GC နဲ့ AC။</p>' : ""}
+      <div class="labbar" id="pick" role="group" aria-label="ရွေးမယ်၊ ထပ်နှိပ်ပြီး ပြန်ဖြုတ်မယ်"></div>
+      <div class="fairTotal" id="tally" aria-live="polite"></div>
+      <div class="actions"><button class="solid" id="verifyPlan">စစ်ကြည့်မယ် ${icon("go")}</button><button class="plain" id="startOver">${icon("try")}အစက ပြန်စမယ်</button></div>
+      <div id="verdict" role="status" aria-live="polite"></div>
+    </div>
+    <div class="links"><span>ပြန်စမ်းဖို့</span>${linksto([id])}${next ? `<a href="#fair/${next}">နောက်တစ်ဆင့် ${icon("go")}</a>` : '<a href="#fair/13">ပထမဆုံး အဆင့်ကို ပြန်သွားမယ်</a>'}</div>`;
+        const buttons = get("pick");
+        function paint() {
+          get("sketch").innerHTML = model.draw(keys);
+          for (const b of buttons.children) {
+            b.classList.remove("conflict");
+            b.setAttribute("aria-pressed", String(keys.includes(b.dataset.key)));
+          }
+          get("tally").textContent = model.score(keys).tally;
+          get("verdict").replaceChildren();
+        }
+        function setup(useChange, reset = false) {
+          changed = useChange;
+          model = fairModel(id, changed);
+          keys = reset
+            ? [...model.initial]
+            : keys.filter((k) => model.options.some((row) => row[0] === k));
+          get("normal").setAttribute("aria-pressed", String(!changed));
+          get("modified").setAttribute("aria-pressed", String(changed));
+          get("condition").textContent = changed ? variation : base;
+          buttons.innerHTML = model.options
+            .map(([key, label]) => `<button type="button" data-key="${key}">${label}</button>`)
+            .join("");
+          paint();
+        }
+        get("normal").onclick = () => setup(false);
+        get("modified").onclick = () => setup(true);
+        get("startOver").onclick = () => setup(changed, true);
+        const sketch = get("sketch");
+        function pointAt(key) {
+          for (const el of sketch.querySelectorAll("[data-pick]"))
+            el.classList.toggle("aim", el.dataset.pick === key);
+          for (const b of buttons.children) b.classList.toggle("aim", b.dataset.key === key);
+        }
+        const locate = (e) =>
+          e.target.closest("[data-pick]")?.dataset.pick ||
+          e.target.closest("[data-key]")?.dataset.key;
+        for (const group of [buttons, sketch]) {
+          group.onpointerover = (e) => {
+            if (e.pointerType !== "touch") pointAt(locate(e));
+          };
+          group.onpointerleave = () => pointAt();
+          group.onfocusin = (e) => pointAt(locate(e));
+          group.onfocusout = () => pointAt();
+        }
+        buttons.onclick = sketch.onclick = (e) => {
+          const key = locate(e);
+          if (!key) return;
+          keys = keys.includes(key) ? keys.filter((k) => k !== key) : [...keys, key];
+          paint();
+          pointAt(key);
+        };
+        get("verifyPlan").onclick = () => {
+          const { value, error, focus } = model.score(keys);
+          if (error && focus?.length) {
+            const matches = sketch.querySelectorAll("[data-pick],[data-link],[data-site]");
+            for (const e of [...matches, ...buttons.children]) {
+              const { pick, link, site, key } = e.dataset;
+              e.classList.toggle("conflict", focus.includes(pick || link || site || key));
+            }
+          }
+          const ok = !error && value === model.best;
+          const note = error || (!ok ? model.tweak : changed ? why : proof);
+          const feedback = get("verdict");
+          feedback.innerHTML = `<div class="explain ${ok ? "" : "try"}"><h3>${ok ? "အကောင်းဆုံး အဖြေ ရပြီ။" : error ? "ဒီစည်းကမ်းနဲ့ မကိုက်သေးဘူး။" : "ရတယ်။ ဒီထက် ကောင်းအောင် ပြင်လို့ရသေးတယ်။"}</h3>${note}</div>`;
+          if (ok)
+            feedback.innerHTML += `<div class="actions">${!changed ? ' <button class="plain" id="vary">တစ်ချက် ပြောင်းပြီး ထပ်စမ်းမယ် ' + icon("go") + "</button>" : next ? '<a href="#fair/' + next + '">နောက်တစ်ဆင့်ကို သွားမယ်</a>' : "<p>အဖြေ ဘာကြောင့် ပြောင်းသွားလဲ။ နောက်လူကို ပုံဆွဲပြီး ရှင်းပြပါ။" + "</p>"}</div>`;
+          if (get("vary"))
+            get("vary").onclick = () => {
+              setup(true);
+              get("modified").focus();
+              get("scenario").scrollIntoView({ block: "center" });
+            };
+          if (feedback.getBoundingClientRect().bottom > innerHeight - 10)
+            feedback.scrollIntoView({ block: "nearest" });
+        };
+        setup(false, true);
+      }
+
+      // One experiment per module. Every control changes a quantity shown on the page.
+      const experiments = [
+        [
+          "00h",
+          "နောက်ဆုတ်ရင် ဘယ်နေရာ ရပ်မလဲ",
+          "ဒီစက်ဝိုင်းမှာ သုညက စမယ်။ လက်တံကို ရှေ့နဲ့ နောက် ရွှေ့ကြည့်ပါ။ ခုနစ်လှမ်း နောက်တစ်ပတ် သွားရင် ဘာတူသလဲ။",
+          clockLab,
+        ],
+        [
+          "01",
+          "အရွှေ့ ဘယ်နှခါ လိုမလဲ",
+          "ကတ်အသစ်တစ်ကတ်ကို အစီအစဉ်ကျနေတဲ့ အထဲ ထည့်မယ်။ ခလုတ် မနှိပ်ခင် နောက်တစ်ကတ် ညာဘက် ရွှေ့ရဦးမလား မှန်းကြည့်ပါ။",
+          sortLab,
+        ],
+        [
+          "06",
+          "အငယ်ဆုံးက ရေရင် လေးခုမြောက်",
+          "ကတ်တစ်ကတ်ကို pivot အဖြစ် ရွေးပါ။ အရွယ်တူတာတွေ စုပြီး ဘယ်ဘက်ကိုပဲ ဆက်ကြည့်ရမလဲ ဆုံးဖြတ်ပါ။",
+          rankLab,
+        ],
+        [
+          "09",
+          "နေရာ ပြည့်တဲ့ အခိုက်အတန့်",
+          "အသစ် တစ်ခုရေးတိုင်း တစ်မှတ်။ နေရာ မဆံ့လို့ အဟောင်းတစ်ခု ကူးတိုင်း နောက်တစ်မှတ်။ ကိုးခုမြောက်မှာ ဘယ်လောက် ကုန်မလဲ။",
+          capacityLab,
+        ],
+        [
+          "13",
+          "ခန်းမ တစ်ခန်း၊ မေးခွန်း နှစ်ခု",
+          "ပွဲ အများဆုံးနဲ့ ဝင်ငွေ အများဆုံးကို ယှဉ်ပါ။ ခန်းမခ ဘယ်လောက်မှာ စရမယ့် ပွဲ ပြောင်းမလဲ။",
+          scheduleLab,
+        ],
+        [
+          "18",
+          "တစ်ခုစီပဲ ယူခွင့် ရှိမယ်",
+          "စာလုံးပါတဲ့ ခလုတ်ကို နှိပ်ပြီး အိတ်ထဲ ပစ္စည်း ထည့်ကြည့်ပါ။ နေရာလွတ် ကျန်နေတာနဲ့ အကောင်းဆုံး မဖြစ်နိုင်တော့ဘူးလို့ ပြောလို့ ရသလား။",
+          bagLab,
+        ],
+        [
+          "21",
+          "လမ်းခင်းခနဲ့ ခရီးတို",
+          "A နဲ့ C ကြား တိုက်ရိုက် သွားခကို ပြောင်းပါ။ သုံးမြို့လုံး ဆက်ဖို့ လမ်းရွေးတာနဲ့ A ကနေ C ခရီးကိုပဲ တိုစေတာ အမြဲ တူသလား။",
+          roadsLab,
+        ],
+        [
+          "24",
+          "တာဝန်တစ်ခု ပြန်လွှဲမယ်",
+          "လူ နှစ်ယောက်၊ စားပွဲ နှစ်လုံး။ A က X မှာ ထိုင်ပြီးပြီ။ B ကို ထပ်ခန့်ချင်ရင် ဘယ်အလုပ် ရွှေ့ပေးရမလဲ။",
+          flowLab,
+        ],
+        [
+          "28",
+          "လမ်းကြောင်း အစဉ်က အရေးကြီးလား",
+          "လမ်းနှစ်ဖက်စလုံး အလွတ်ဖြစ်မှ လူနှစ်ယောက် ခေါ်တယ်။ လမ်းတွေကို ကြည့်တဲ့ အစဉ်တစ်ခုပဲ ပြောင်းမယ်။",
+          coverLab,
+        ],
+      ];
+      function renderLab(group) {
+        const [id, title, prompt, setup] = experiments[group];
+        pane.innerHTML = `<div class="topic" lang="en">LAB ${String(group).padStart(2, "0")} &nbsp;·&nbsp; ${esc(courseById.get(id).topic)}</div>
+    <h1>${esc(title)}</h1><p class="lead">${esc(prompt)}</p>
+    <div class="labbox"><div id="controls"></div><div id="plot"></div><div aria-live="polite" class="readout" id="readout"></div></div>
+    <div class="actions"><a class="solid" href="${hash(id)}">${id} ကို ဖြေမယ်</a><a href="${hash(item.id, "notes")}">ဒီအခန်းရဲ့ မှတ်စု</a></div>
+    <div class="links"><span>အတူ လေ့ကျင့်ဖို့</span>${linksto(cards.filter((c) => c.group === group && c.id !== id).map((c) => c.id))}</div>`;
+        setup();
+      }
+      function controls(names, act) {
+        const div = get("controls");
+        div.innerHTML =
+          '<div class="labbar">' +
+          names
+            .map((label, i) => `<button data-op="${i}" type="button">${esc(label)}</button>`)
+            .join("") +
+          "</div>";
+        div.onclick = (e) => {
+          const button = e.target.closest("button[data-op]");
+          if (button) act(Number(button.dataset.op));
+        };
+        return [...div.querySelectorAll("button")];
+      }
+      function slider(label, min, max, start, draw) {
+        get("controls").innerHTML =
+          `<div class="labpair"><label for="knob">${esc(label)}</label><input type="range" min="${min}" max="${max}" value="${start}" id="knob"><output for="knob" id="reading"></output></div>`;
+        function update() {
+          const n = get("knob").valueAsNumber;
+          get("reading").value = n;
+          draw(n);
+        }
+        get("knob").oninput = update;
+        update();
+      }
+      function display(html, words) {
+        get("plot").innerHTML = html;
+        get("readout").textContent = words;
+      }
+      function drawing(label, html, width = 520, height = 235) {
+        return `<svg role="img" class="drawing" aria-label="${esc(label)}" viewBox="0 0 ${width} ${height}">${html}</svg>`;
+      }
+      const mark = (x, y, label, active = false, r = 20) =>
+        `<circle cx="${x}" cy="${y}" r="${r}" fill="${active ? "#ffda87" : "#f2f7ee"}" stroke="${active ? "#a95e2a" : "#598879"}" stroke-width="2"/><text x="${x}" y="${y + 7}" text-anchor="middle">${esc(label)}</text>`;
+      const route = (x, y, x2, y2, on = false, dash = false) =>
+        `<path d="M ${x} ${y} L ${x2} ${y2}" stroke="${on ? "#087262" : "#bbc9c1"}" stroke-width="${on ? 6 : 3}" ${dash ? 'stroke-dasharray="8 8"' : ""}/>`;
+      const row = (label, values, hot = [], wide = false) =>
+        `<div class="fact ${wide ? "wide" : ""}"><span class="rowname">${esc(label)}</span><div class="cellrow">${values.map((x, i) => `<span class="value ${hot.includes(i) ? "focus" : ""}">${esc(x)}</span>`).join("")}</div></div>`;
+      function clockLab() {
+        slider("ခြေလှမ်း", -14, 14, -3, (n) => {
+          const m = ((n % 7) + 7) % 7;
+          const positions = Array.from({ length: 7 }, (_, i) => [
+            150 + 91 * Math.sin((i * 2 * Math.PI) / 7),
+            119 - 91 * Math.cos((i * 2 * Math.PI) / 7),
+          ]);
+          const svg =
+            route(150, 119, ...positions[m], true) +
+            positions.map(([x, y], i) => mark(x, y, i, m === i, 19)).join("") +
+            `<text x="310" y="81">${n} % 7</text><text x="310" y="115">= ${n % 7}</text><text x="310" y="174" style="fill:#076052">Index = ${m}</text>`;
+          display(
+            drawing("နံပါတ် " + m + " မှာ ရပ်တယ်", svg),
+            "ခြေလှမ်း " +
+              n +
+              "။ နေရာ " +
+              m +
+              " မှာ ရပ်တယ်။ " +
+              (n % 7 < 0 ? "အကြွင်းက အနုတ် ဖြစ်နေတာကြောင့် 7 ပေါင်းရတယ်။" : "ဒီတစ်ခါ အကြွင်းကို တိုက်ရိုက် ယူလို့ ရတယ်။"),
+          );
+        });
+      }
+      function sortLab() {
+        const input = [1, 3, 3, 7];
+        let key = 3,
+          hole = 4,
+          done = false,
+          shifts = 0,
+          checks = 0;
+        const buttons = controls(["တစ်ချက် စစ်မယ်", "3 ထည့်မယ်", "2 ထည့်မယ်", "8 ထည့်မယ်"], (i) => {
+          if (i) {
+            key = [0, 3, 2, 8][i];
+            hole = 4;
+            shifts = checks = 0;
+            done = false;
+          } else if (!done) {
+            if (hole > 0) checks++;
+            if (hole > 0 && input[hole - 1] > key) {
+              hole--;
+              shifts++;
+            } else done = true;
+          }
+          draw();
+        });
+        function draw() {
+          const arr = input.slice();
+          arr.splice(hole, 0, done ? key : "_");
+          buttons[0].disabled = done;
+          buttons[0].className = "major";
+          buttons
+            .slice(1)
+            .forEach((b, i) => b.setAttribute("aria-pressed", String([3, 2, 8][i] === key)));
+          const text = done
+            ? "ပြီးပြီ။ အသစ်ထည့်တဲ့ " + key + " က နေရာ " + (hole + 1) + " မှာ။ တူတဲ့ကတ်ဟောင်းတွေကို မကျော်ဘူး။"
+            : "လက်ထဲမှာ " +
+              key +
+              " ကိုင်ထားတယ်။ နေရာလွတ်ရဲ့ ဘယ်ဘက်က " +
+              input[hole - 1] +
+              " က ပိုကြီးသလား။ ကြီးမှ ရွှေ့ပါ။";
+          display(
+            `<div class="stage">${row("Cards", arr, [done ? hole : hole - 1], true)}${row("New", [key])}</div><div class="actions"><span>နှိုင်းတာ <b>${checks}</b> ခါ</span><span>ရွှေ့တာ <b>${shifts}</b> ခါ</span></div>`,
+            text,
+          );
+        }
+        draw();
+      }
+      function rankLab() {
+        const list = [7, 4, 1, 4, 9, 2, 6];
+        const buttons = controls(
+          [...new Set(list)].map((x) => "pivot " + x),
+          (idx) => draw(idx),
+        );
+        function draw(idx) {
+          const p = [...new Set(list)][idx];
+          const l = list.filter((x) => x < p),
+            r = list.filter((x) => x > p),
+            eq = list.filter((x) => x === p);
+          buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === idx)));
+          const pick = 4 <= l.length ? 0 : 4 <= l.length + eq.length ? 1 : 2;
+          const content = [l, eq, r]
+            .map((set, i) =>
+              row(
+                ["< " + p, "= " + p, "> " + p][i],
+                set.length ? set : ["∅"],
+                pick === i ? set.map((_, j) => j) : [],
+                true,
+              ),
+            )
+            .join("");
+          const reply = [
+            "ငယ်တဲ့ဘက်ထဲမှာပဲ လေးခုမြောက်ကို ဆက်ရှာပါ။",
+            "တူတဲ့အစုထဲ ကျနေပြီ။ အဖြေက " + p + " ပါ။ ဆက်ရှာစရာ မလိုတော့ဘူး။",
+            "ကြီးတဲ့ဘက်မှာ " + (4 - l.length - eq.length) + " ခုမြောက်ကို ဆက်ရှာပါ။ အရှေ့က နှစ်အုပ်လုံး နုတ်ရတယ်။",
+          ];
+          display(
+            '<div class="stage">' +
+              row("Cards", list, [], true) +
+              content +
+              "</div>အရွယ်တူတဲ့ အုပ်စုက နေရာ " +
+              (l.length + 1) +
+              " ကနေ " +
+              (l.length + eq.length) +
+              " အထိ။",
+            reply[pick],
+          );
+        }
+        draw(1);
+      }
+      function capacityLab() {
+        slider("အခုထိ ထည့်တာ", 1, 16, 8, (n) => {
+          let cap = 1,
+            copies = 0,
+            last = 0;
+          const costs = [];
+          for (let i = 1; i <= n; i++) {
+            last = 0;
+            if (i > cap) {
+              last = cap;
+              copies += cap;
+              cap *= 2;
+            }
+            costs.push(last + 1);
+          }
+          const blocks = Array.from(
+            { length: cap },
+            (_, i) =>
+              `<span class="${i === n - 1 ? "new" : i < n ? "occupied" : "off"}">${i < n ? i + 1 : ""}</span>`,
+          );
+          const slots =
+            '<div class="slots">' +
+            blocks.slice(0, 8).join("") +
+            "</div>" +
+            (cap > 8 ? '<div class="slots">' + blocks.slice(8).join("") + "</div>" : "");
+          display(
+            `<figure>${slots}<p>စာရင်းအရွယ် <b>${n}</b> &nbsp;·&nbsp; ဆံ့တာ <b>${cap}</b></p></figure><div class="stage">${row("Work", costs, [n - 1], true)}</div>`,
+            "ဒီတစ်ခါ " +
+              last +
+              " ခု ကူးပြီး အသစ် တစ်ခု ရေးရတယ်။ အစကနေဆို ကူးတာ " +
+              copies +
+              " ခါနဲ့ အသစ်ရေးတာ " +
+              n +
+              " ခါ။ စုစုပေါင်း " +
+              (n + copies) +
+              " မှတ်။",
+          );
+        });
+      }
+
+      function scheduleLab() {
+        slider("ပွဲ C ဝင်ငွေ", 0, 16, 11, (n) => {
+          const line = (name, start, end, value, best) =>
+            `<div class="rail"><b class="mono">${name}</b><div class="slots" style="grid-template-columns:repeat(6,1fr)"><span style="grid-column:${start + 1}/${end + 1}" class="${best ? "picked" : ""}">${value}</span></div></div>`;
+          const graph = `<figure><div class="rail"><span></span><div class="spread mono">${[0, 1, 2, 3, 4, 5, 6].map((x) => "<small>" + x + "</small>").join("")}</div></div>${line("A", 0, 3, 4, n <= 9)}${line("B", 3, 6, 5, n <= 9)}${line("C", 1, 6, n, n >= 9)}</figure>`;
+          display(
+            graph + "<p>ပွဲ အများဆုံးဆို <b>A + B</b> နှစ်ပွဲ။ ဝင်ငွေ 4 + 5 = 9။</p>",
+            n === 9
+              ? "ဝင်ငွေ 9 စီ တူပြီ။ ရွေးစရာ နှစ်မျိုးရှိတယ်။ လူများများ တက်ခွင့်ရဖို့ နောက်ထပ် ဘယ်အချက်လိုမလဲ။"
+              : n > 9
+                ? "ဝင်ငွေဘက်မှာ C တစ်ပွဲတည်းနဲ့ " + n + " ရတယ်။ ပွဲအများဆုံး ရွေးတဲ့နည်းထက် " + (n - 9) + " ပိုရတယ်။"
+                : "အခု ဝင်ငွေဘက်မှာလည်း A နဲ့ B တွဲတာ အနိုင်ရတယ်။ C ကို တစ်ဆင့် တိုးကြည့်ပါ။",
+          );
+        });
+      }
+      function bagLab() {
+        const products = [
+          [3, 5],
+          [4, 7],
+          [5, 9],
+        ];
+        let limit = 7,
+          mask = 0;
+        const buttons = controls(
+          ["A · 3 kg", "B · 4 kg", "C · 5 kg", "6 / 7 / 8 kg", "ပြန်စမယ်"],
+          (i) => {
+            if (i === 4) {
+              mask = 0;
+              limit = 7;
+            } else if (i === 3) limit = limit === 8 ? 6 : limit + 1;
+            else mask ^= 1 << i;
+            draw();
+          },
+        );
+        const sum = (m, j) =>
+          products.reduce((tot, prod, i) => tot + ((1 << i) & m ? prod[j] : 0), 0);
+        const names = (m) => ["A", "B", "C"].filter((_, i) => (1 << i) & m).join(" + ") || "∅";
+        function draw() {
+          buttons
+            .slice(0, 3)
+            .forEach((b, i) => b.setAttribute("aria-pressed", String(!!((1 << i) & mask))));
+          const w = sum(mask, 0),
+            value = sum(mask, 1);
+          const candidates = Array.from({ length: 8 }, (_, i) => i).filter(
+            (i) => sum(i, 0) <= limit,
+          );
+          const best = candidates.reduce((b, k) => (sum(k, 1) > sum(b, 1) ? k : b), 0);
+          const html = `<div class="stage">${row("Item", ["A", "B", "C"])}${row("kg", [3, 4, 5])}${row("Points", [5, 7, 9])}</div>
+      <div class="stats"><span>${names(mask)}</span><span>${w} / ${limit} kg</span><span>${value} မှတ်</span></div>`;
+          display(
+            html,
+            w > limit
+              ? "အလေးချိန် " + (w - limit) + " ကီလို ကျော်နေတယ်။ ရွေးပြီးသား ပစ္စည်းကို ထပ်နှိပ်ရင် ပြန်ထုတ်လို့ ရတယ်။"
+              : value === sum(best, 1)
+                ? "ရပြီ။ ဆံ့တဲ့ အစု " +
+                  candidates.length +
+                  " မျိုးလုံးထဲမှာ " +
+                  names(best) +
+                  " က အများဆုံး " +
+                  value +
+                  " မှတ် ရတယ်။ အိတ်အရွယ် ပြောင်းကြည့်ပါ။"
+                : "ဆံ့တယ်။ နောက်ထပ် " +
+                  (sum(best, 1) - value) +
+                  " မှတ်အထိ ပိုရနိုင်သေးတယ်။ စာလုံးတွေကို နှိပ်ပြီး အဖွဲ့ ပြောင်းကြည့်ပါ။",
+          );
+        }
+        draw();
+      }
+      function roadsLab() {
+        slider("A ကနေ C", 1, 12, 7, (n) => {
+          const edges = [
+            ["AB", 4, 59, 185, 256, 42],
+            ["BC", 5, 256, 42, 453, 185],
+            ["AC", n, 59, 185, 453, 185],
+          ];
+          const plan = [...edges].sort((a, b) => a[1] - b[1]).slice(0, 2);
+          const cost = plan[0][1] + plan[1][1];
+          const svg =
+            edges.map((e) => route(...e.slice(2), plan.includes(e), !plan.includes(e))).join("") +
+            mark(59, 185, "A") +
+            mark(256, 42, "B") +
+            mark(453, 185, "C") +
+            `<text x="118" y="96">4</text><text x="375" y="96">5</text><text x="246" y="220">${n}</text>`;
+          const path = n < 9 ? "A → C" : n === 9 ? "A → C / A → B → C" : "A → B → C";
+          const caption = "ဆက်ဖို့ " + plan.map((e) => e[0]).join(" + ") + " = " + cost;
+          display(
+            `<figure>${drawing(caption, svg)}<figcaption>အစိမ်းရောင်က သုံးမြို့လုံး ${caption}။</figcaption></figure>`,
+            "မူလ လမ်းသုံးလမ်းထဲက ခရီးအတိုဆုံး " +
+              path +
+              " = " +
+              Math.min(9, n) +
+              "။ " +
+              (n === 5
+                ? "စရိတ် 5 တန် လမ်းနှစ်ခုရှိလို့ ဘယ်တစ်ခု ယူယူ ဆောက်စရိတ် တူမယ်။"
+                : n > 5 && n < 9
+                  ? "အတိုဆုံး ခရီးအတွက် သုံးတာကို ဆောက်စရိတ် အနည်းဆုံး ရွေးတဲ့အခါ ချန်ထားတယ်။"
+                  : "စရိတ် 7 မှာ ဘယ်လို ဖြစ်သလဲ စမ်းကြည့်ပါ။"),
+          );
+        });
+      }
+      function flowLab() {
+        let state = 0;
+        const buttons = controls(["တစ်ဆင့် ဆက်မယ်", "နောက်ဆုတ်မယ်", "ပြန်စမယ်"], (i) => {
+          state = i === 0 ? Math.min(3, state + 1) : i === 1 ? Math.max(0, state - 1) : 0;
+          draw();
+        });
+        const explanations = [
+          "A ကို X မှာ ချပြီးပြီ။ B က X မှာပဲ လုပ်တတ်တယ်။ တာဝန်တစ်ခုပဲ ပြည့်သေးတယ်။",
+          "အရင် A နဲ့ X ကို ခဏ ဖြုတ်ပါ။ B အတွက် X လွတ်သွားပြီ။",
+          "A က Y မှာလည်း လုပ်တတ်တယ်။ အဲဒီဘက် ပို့လိုက်တော့ X ကျန်တယ်။",
+          "B ကို X ပေးလိုက်တယ်။ အစိမ်း လမ်းနှစ်ကြောင်းဟာ ကြားမှာ ဖြတ်ပေမဲ့ လူရော တာဝန်ပါ ထပ်မနေဘူး။ နှစ်နေရာ ပြည့်ပြီ။",
+        ];
+        function draw() {
+          buttons[0].disabled = state === 3;
+          buttons[1].disabled = state === 0;
+          buttons[0].className = "major";
+          const lines =
+            route(100, 41, 420, 41, state === 0, state !== 0) +
+            route(100, 41, 420, 193, state >= 2, state < 2) +
+            route(100, 193, 420, 41, state === 3, state !== 3);
+          const dots =
+            mark(100, 41, "A", state > 0) +
+            mark(100, 193, "B", state === 3) +
+            mark(420, 41, "X", state === 1) +
+            mark(420, 193, "Y", state === 2);
+          const label = ["A → X", "∅", "A → Y", "A → Y, B → X"][state];
+          display(
+            `<figure>${drawing(label, lines + dots)}<figcaption class="flat"><b class="mono">${label}</b><span>တာဝန်ရသူ ${[1, 0, 1, 2][state]} ယောက်</span></figcaption></figure>`,
+            explanations[state],
+          );
+        }
+        draw();
+      }
+      function coverLab() {
+        let center = true,
+          k = 0;
+        const buttons = controls(["တစ်လမ်း စစ်မယ်", "အလယ်က စမယ်", "ဘေးက စမယ်", "ပြန်စမယ်"], (i) => {
+          if (i === 0) k = Math.min(3, k + 1);
+          else {
+            if (i !== 3) center = i === 1;
+            k = 0;
+          }
+          draw();
+        });
+        function draw() {
+          const order = center ? [1, 0, 2] : [0, 2, 1];
+          const picked = new Set();
+          const steps = [];
+          for (const e of order.slice(0, k)) {
+            const skip = picked.has(e) || picked.has(e + 1);
+            if (!skip) {
+              picked.add(e);
+              picked.add(e + 1);
+            }
+            steps.push(skip);
+          }
+          const lines = [0, 1, 2]
+            .map((i) =>
+              route(
+                50 + 140 * i,
+                62,
+                190 + 140 * i,
+                62,
+                picked.has(i) || picked.has(i + 1),
+                !picked.has(i) && !picked.has(i + 1),
+              ),
+            )
+            .join("");
+          const dots = [0, 1, 2, 3]
+            .map((i) => mark(50 + 140 * i, 62, i, picked.has(i), 26))
+            .join("");
+          const labels = order.map((e) => e + "–" + (e + 1));
+          const head = k
+            ? labels[k - 1] +
+              (steps.at(-1) ? " ကို စောင့်ထားပြီးသားမို့ ကျော်လိုက်တယ်။ " : " အတွက် လူနှစ်ယောက် ထည့်တယ်။ ")
+            : "";
+          const text =
+            k < 3
+              ? "နောက်လမ်း " + labels[k] + " မှာ အဆုံး နှစ်ဖက်စလုံး လွတ်သေးလား။"
+              : "အနည်းဆုံး လိုတာ နှစ်ယောက်။ ကိုယ်ရွေးတာ " +
+                picked.size +
+                " ယောက်မို့ " +
+                picked.size / 2 +
+                " ဆ သုံးထားတယ်။ အစဉ်ပြောင်းပြီး ပြန်စမ်းပါ။";
+          buttons[0].disabled = k === 3;
+          buttons[0].className = "major";
+          buttons[1].setAttribute("aria-pressed", String(center));
+          buttons[2].setAttribute("aria-pressed", String(!center));
+          display(
+            `<figure>${drawing("ရွေးထားတဲ့ မြို့ " + [...picked].join(", "), lines + dots, 520, 124)}${row("Order", labels, k === 3 ? [] : [k], true)}<figcaption>ရွေးထားတာ <b>${picked.size}</b> ယောက်။ စစ်ပြီးတဲ့လမ်း <b>${k} / 3</b>။</figcaption></figure>`,
+            head + text,
+          );
+        }
+        draw();
+      }
+
+      // The printed books are another view of the same lesson data.
+      let screenTitle;
+      function preparePaper(mode) {
+        const pocket = mode === "pocket";
+        const pages = [];
+        screenTitle ??= document.title;
+        document.title =
+          "Algorithm Analysis & Design · " +
+          (pocket ? "Study notes" : "Practice book") +
+          " · မြန်မာ";
+        const label = pocket ? "STUDY NOTES" : "PRACTICE BOOK";
+        const title = pocket ? "လက်တစ်ကမ်း မှတ်စု" : "လက်တွေ့ လေ့ကျင့်ခန်း";
+        const subtitle = pocket
+          ? "ပြန်သတိရဖို့ စကားတစ်ခွန်း၊ ချက်ချင်း စစ်လို့ရတဲ့ ဥပမာတစ်ခု။"
+          : "မေးခွန်းတိုင်းမှာ အရင် ခန့်မှန်းပါ။ နောက်တစ်ချက်ကို ပြောင်းပြီး ကိုယ့်အကြောင်းပြချက် ခိုင်သေးလား စစ်ကြည့်ပါ။";
+        function sheet(section, contents, style = "") {
+          const page = pages.length + 1;
+          const top = `<div class="ptop"><span>NEXTEDITOR &nbsp; / &nbsp; ALGORITHMS</span><b>${section}</b></div>`;
+          const end = `<div class="pbottom"><span>ALGORITHM ANALYSIS &amp; DESIGN</span><b>${label} &nbsp; / &nbsp; ${String(page).padStart(2, "0")}</b></div>`;
+          pages.push(
+            `<section class="sheet ${style}" id="page-${page}">${top}<div class="paperbody">${contents}</div>${end}</section>`,
+          );
+        }
+        const path = (coords, stroke, dotted = false) =>
+          `<path d="${coords}" stroke="${stroke}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none" ${dotted ? 'stroke-dasharray="8 10"' : ""}/>`;
+        const node = (x, y, label, color) =>
+          `<circle cx="${x}" cy="${y}" r="26" fill="${color}" stroke="none"/><text x="${x}" y="${y + 8}" text-anchor="middle" font-weight="600" font-size="22" fill="#ffffff">${label}</text>`;
+        const art = `<svg viewBox="0 0 620 260" aria-hidden="true" class="paperart">
+    <defs><pattern id="dots" x="12" y="19" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#c0cec3"/></pattern></defs>
+    <rect width="620" height="260" fill="url(#dots)" rx="10"/>
+    ${path("M65 138 L232 57 L403 166 L553 89 M232 57 L221 211 L65 138 M221 211 L403 166", "#85ac9b", true)}
+    ${path(pocket ? "M65 138 L232 57 L403 166 L553 89" : "M65 138 L221 211 L403 166 L553 89", "#0b6152")}
+    ${node(65, 138, "A", "#0b6152")}${node(232, 57, "B", pocket ? "#bc5029" : "#57746a")}${node(221, 211, "C", pocket ? "#57746a" : "#bc5029")}${node(403, 166, "D", "#0b6152")}${node(553, 89, "E", "#0b6152")}
+  </svg>`;
+        const facts = pocket
+          ? [
+              ["28", "အဓိက သင်ခန်းစာ"],
+              ["14", "လိုမှဖတ်ဖို့ သင်္ချာ"],
+              ["42", "ပြန်စမ်းဖို့ ဥပမာ"],
+            ]
+          : [
+              ["42", "အရင် ဖြေကြည့်ပါ"],
+              ["42", "တစ်ချက် ပြောင်းပါ"],
+              ["42", "အဖြေနဲ့ တိုက်ပါ"],
+            ];
+        sheet(
+          label,
+          `<div class="cover-title"><span lang="en">Algorithm Analysis<br>&amp; Design</span><h1>${title}</h1></div>
+     <p>${subtitle}</p>
+     ${art}<div class="pfacts">${facts.map(([n, text]) => `<div><b>${n}</b><span>${text}</span></div>`).join("")}</div>
+     <div class="byline">${pocket ? "သင်ခန်းစာကို ပြန်ကြည့်ဖို့ နံပါတ်နဲ့ ရှာပါ။" : "အမည် ____________________________________    ရက်စွဲ ______________"}</div>`,
+          "pcover",
+        );
+        const n = pocket ? 3 : 2;
+        const toc = [1, 2, 3, 4, 5, 6, 7, 8, 0]
+          .map((i) => {
+            const g = cards.filter((c) => c.group === i);
+            const page = Math.floor(cards.indexOf(g[0]) / n) + 3;
+            const link = (p) =>
+              `<a href="#page-${p}" class="pageNum">${String(p).padStart(2, "0")}</a>`;
+            return `<div class="prow"><b>${g[0].id} - ${g.at(-1).id}</b><span>${esc(modules[i].label)}</span>${link(page)}${pocket ? "" : link(page + 21)}</div>`;
+          })
+          .join("");
+        const steps = pocket
+          ? [
+              "ဥပမာကို ဖုံးထားပြီး မှတ်စု စာကြောင်းကို ကိုယ့်စကားနဲ့ ပြန်ပြောပါ။",
+              "ဥပမာကို ကိုယ်တိုင် တွက်ပြီးမှ နှိုင်းပါ။ ဘယ်စည်းကမ်း လိုအပ်သလဲ ရှာပါ။",
+              "သက်ဆိုင်တဲ့ နံပါတ်ကို သွားပြီး အကြောင်းအရာ နှစ်ခုကြား ဘာတူလဲ ပြောပါ။",
+            ]
+          : [
+              "အရင်ဆုံး ကိုယ့်အဖြေကို ဝိုင်းပါ။ တွက်ပုံ၊ ပုံကြမ်း ဒါမှမဟုတ် အကြောင်းပြချက်ကို အောက်က နေရာလွတ်မှာ ရေးပါ။",
+              "အဖြေ မဖွင့်ခင် အောက်က အခြေအနေအသစ်နဲ့ ထပ်တွက်ပါ။ ဘာ ပြောင်းသွားပြီး ဘာ ကျန်ခဲ့သလဲ ပြောပြပါ။",
+              "စာမျက်နှာ 24 က စပြီး အဖြေနဲ့ တိုက်ပါ။ မကိုက်ရင် ကိုယ်စလွဲတဲ့ အဆင့်ကို ဝိုင်းပါ။ နောက်နေ့ စာအုပ်မကြည့်ဘဲ တစ်ခေါက် ပြန်လုပ်ပါ။",
+            ];
+        sheet(
+          "START HERE",
+          `<h1>ဘယ်က စမလဲ</h1>
+    <p>အဓိကအခန်းတွေကို 01 က စပါ။ သင်္ချာ လိုရင် 00a ကနေ 00n အထိ လိုတဲ့အပိုင်းကို ရွေးကြည့်ပါ။</p>
+    <div class="ptoc ${pocket ? "ptoc-small" : ""}"><div class="prow phead"><span>နံပါတ်</span><span>အခန်း</span><span>${pocket ? "မှတ်စု" : "ပုစ္ဆာ"}</span>${pocket ? "" : "<span>အဖြေ</span>"}</div>${toc}</div>
+    <h2>တစ်ပုဒ်ကို သုံးဆင့်နဲ့ စမ်းပါ</h2>
+    <ol>${steps.map((t) => "<li>" + esc(t) + "</li>").join("")}</ol>`,
+          "pindex",
+        );
+        const lead = (c) => `<div class="paper-topic"><b>${c.id}</b>${esc(c.topic)}</div>`;
+        const head = (c) => lead(c) + "<h2>" + esc(c.title) + "</h2>";
+        function question(c) {
+          const choices = c.choices
+            .map(([name], i) => `<span><b>${String.fromCharCode(i + 65)}</b>${esc(name)}</span>`)
+            .join("");
+          return `<article class="pquestion">${head(c)}<p>${esc(c.question)}</p>${stage(c)}
+      <div class="poptions">${choices}</div>
+      <div class="pextra"><b>တစ်ချက် ပြောင်းမယ်</b> ${esc(c.extra)}</div>
+      <div class="writing"><span>တွက်ပုံနဲ့ အကြောင်းပြချက်</span></div></article>`;
+        }
+        function solution(c) {
+          const answer = c.choices[c.key];
+          const wrong = c.choices
+            .map(([_, feedback], i) =>
+              i === c.key
+                ? ""
+                : `<div class="mistake"><b>${String.fromCharCode(i + 65)}</b><span>${esc(feedback)}</span></div>`,
+            )
+            .join("");
+          return `<article class="psolution">${lead(c)}
+      <h2>${esc(c.title)}</h2><div class="pres"><b>${String.fromCharCode(c.key + 65)}</b><strong>${esc(answer[0])}</strong></div>
+      <p>${esc(answer[1])}</p><div class="other">${wrong}</div>
+      <div class="pextra"><b>ပြောင်းလိုက်ရင်</b> ${esc(c.solution)}</div></article>`;
+        }
+        function memory(c) {
+          const related = c.links
+            .map((id) => {
+              const page = 3 + Math.floor(cards.indexOf(courseById.get(id)) / 3);
+              return `<a href="#page-${page}">${id}</a>`;
+            })
+            .join("  ");
+          return `<article class="pnote">${lead(c)}<h2>${esc(c.memory)}</h2><div class="equation">${esc(c.rule)}</div><p>${esc(c.example)}</p>
+      <div class="plink">${related ? "<span>" + (c.group ? "သင်္ချာ" : "ပြန်သုံးမယ်") + "</span> " + related : ""} </div></article>`;
+        }
+        function chunked(label, size, fn, css) {
+          for (let i = 0; i < cards.length; i += size) {
+            const rows = cards.slice(i, i + size);
+            sheet(
+              label + "   /   " + rows[0].id + " - " + rows.at(-1).id,
+              rows.map(fn).join(""),
+              css,
+            );
+          }
+        }
+        if (pocket) chunked("NOTES", 3, memory, "pocket");
+        else {
+          chunked("QUESTIONS", 2, question, "work");
+          chunked("SOLUTIONS", 2, solution, "work");
+        }
+        get("sheets").innerHTML = pages.join("");
+      }
+
+      // The numbered fragments are stable bookmarks from the course guide.
+      const courseById = new Map(cards.map((item) => [item.id, item]));
+      const storageKey = "nexteditor.algorithm-analysis.v1";
+      const views = ["practice", "lab", "notes", "fair"];
+      const icon = (name) => {
+        const paths = {
+          prev: "M14 5l-7 7 7 7",
+          next: "M10 5l7 7-7 7",
+          down: "M6 9l6 6 6-6",
+          try: "M6 7a8 8 0 1 1-2 9M6 2v6H1",
+          clue: "M9 18h6M10 21h4M9 15a7 7 0 1 1 6 0M12 15v-5m-2 0h4",
+          go: "M4 12h16m-6-6 6 6-6 6",
+          tick: "M5 13l4 4L20 6",
+        };
+        return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + paths[name] + '"/></svg>';
+      };
+      const hash = (id, view = "practice") => "#" + (view === "practice" ? "" : view + "/") + id;
+      const pane = get("question");
+      const day = () => {
+        const now = new Date();
+        return Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+      };
+      let saved = {},
+        persistent = false;
+      let view,
+        item,
+        round = null,
+        tried = false,
+        usedHint = false,
+        answered = false;
+      try {
+        const data = JSON.parse(localStorage.getItem(storageKey) || "{}");
+        for (const { id } of cards) {
+          const entry = data?.[id];
+          if (
+            entry &&
+            Number.isInteger(entry.due) &&
+            Number.isInteger(entry.day) &&
+            [0, 1, 2, 3].includes(entry.level) &&
+            typeof entry.done === "boolean"
+          )
+            saved[id] = entry;
+        }
+        persistent = true;
+      } catch {
+        /* Private windows and file URLs can disable storage. */
+      }
+      function save() {
+        if (persistent) {
+          try {
+            localStorage.setItem(storageKey, JSON.stringify(saved));
+          } catch {
+            persistent = false;
+          }
+        }
+        repaintProgress();
+      }
+      function dueNow(card) {
+        const status = saved[card.id];
+        return !!status && status.due <= day();
+      }
+      function repaintProgress() {
+        const count = cards.filter((c) => saved[c.id]?.done).length;
+        get("done").textContent = count + " / " + cards.length;
+        get("completion").value = count;
+        const scope = studyScope();
+        const dueInScope = scope.filter(dueNow).length;
+        get("due").textContent = dueInScope
+          ? "ဒီနေ့ ပြန်စမ်းဖို့ " + dueInScope + " ပုဒ် ရှိတယ်။"
+          : "ကိုယ်ရွေးတဲ့ အခန်းအထိ လိုတဲ့ သင်္ချာပါ ရောမယ်။";
+        get("memory").textContent = persistent
+          ? "ဒီ browser မှာပဲ ဖြေပြီးတာကို မှတ်ထားပါတယ်။"
+          : "ဒီတစ်ခါ ဖွင့်ထားစဉ်မှာပဲ မှတ်ထားနိုင်ပါတယ်။";
+        for (const link of get("map").querySelectorAll("[data-id]")) {
+          const status = saved[link.dataset.id];
+          const mark = link.querySelector(".tick");
+          mark.textContent = status?.done ? "✓" : "";
+          mark.setAttribute("aria-label", status?.done ? "ဖြေပြီးပြီ" : "");
+        }
+      }
+      function remember(ok) {
+        const id = item.id,
+          prev = saved[id],
+          today = day();
+        if (!ok) {
+          saved[id] = { done: prev?.done || false, level: 0, day: today, due: today };
+        } else {
+          // Repeating an answer in the same sitting never lengthens the interval.
+          const level =
+            tried || usedHint || round?.help?.[item.id]
+              ? 0
+              : prev?.done
+                ? Math.min(3, prev.level + (today >= prev.due && today > prev.day ? 1 : 0))
+                : 0;
+          const due =
+            prev?.done && prev.due > today && !tried && !usedHint && !round?.help?.[item.id]
+              ? prev.due
+              : today + [1, 3, 7, 14][level];
+          saved[id] = { done: true, level, day: today, due };
+        }
+        save();
+      }
+      // All views of a round share its first attempts, even after going back.
+      const sessions = new Map();
+      function updateRound() {
+        sessions.set(round.key, round);
+        try {
+          history.replaceState({ round }, "", location.hash);
+        } catch {}
+      }
+      function withHelp() {
+        if (inRound() && !answered) {
+          round.help[item.id] = true;
+          updateRound();
+        }
+      }
+      function renderMap() {
+        const order = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+        get("fairJump").hidden = !!inRound();
+        if (inRound()) {
+          get("drawer").querySelector("h2").textContent = round.retry ? "ပြန်ဖြေမယ်" : "ရောဖြေမယ်";
+          const { ids } = sequence();
+          get("map").innerHTML = ids
+            .map((id, i) => {
+              const done = Object.hasOwn(round.retry?.done || round.hits, id);
+              return `<a data-round="true" href="${hash(id)}" ${id === item.id ? 'aria-current="page"' : ""}><span class="mono">0${i + 1}</span><span>${done ? esc(courseById.get(id).topic) : "မေးခွန်း " + (i + 1)}</span><span class="tick">${done ? "✓" : ""}</span></a>`;
+            })
+            .join("");
+          repaintProgress();
+          return;
+        }
+        get("fairJump").href =
+          view === "fair" ? "#" + item.id : "#fair/" + (fairIds.includes(item.id) ? item.id : "13");
+        get("fairJump").querySelector("span").textContent =
+          view === "fair" ? "သင်ခန်းစာ ပြန်ကြည့်မယ်" : "စာအုပ်ပွဲ စီစဉ်မယ်";
+        get("fairJump").querySelector("small").textContent =
+          view === "fair" ? "LESSON →" : "PROJECT →";
+        if (view === "fair") {
+          get("drawer").querySelector("h2").textContent = "စာအုပ်ပွဲ";
+          get("map").innerHTML = fairIds
+            .map(
+              (id) =>
+                `<a class="lablink" lang="en" href="${hash(id, "fair")}" ${id === item.id ? 'aria-current="page"' : ""}><span class="mono">${id}</span>${fairTasks[id][0]}</a>`,
+            )
+            .join("");
+          repaintProgress();
+          return;
+        }
+        get("drawer").querySelector("h2").textContent =
+          view === "lab" ? "လက်တွေ့ စမ်းမယ်" : "သင်ခန်းစာများ";
+        if (view === "lab") {
+          get("map").innerHTML = order
+            .map((group) => {
+              const [id] = experiments[group];
+              return `<a class="lablink" lang="en" href="${hash(id, "lab")}" ${group === item.group ? 'aria-current="page"' : ""}><span class="mono">0${group}</span>${esc(courseById.get(id).topic)}</a>`;
+            })
+            .join("");
+          repaintProgress();
+          return;
+        }
+        const openGroups = new Set(
+          [...get("map").querySelectorAll("details[open]")].map((x) => Number(x.dataset.group)),
+        );
+        openGroups.add(item.group);
+        get("map").innerHTML = order
+          .map((group) => {
+            const links = cards
+              .filter((c) => c.group === group)
+              .map(
+                (c) =>
+                  `<a data-id="${c.id}" lang="en" href="${hash(c.id, view)}" ${c.id === item.id ? 'aria-current="page"' : ""}><span class="mono">${c.id.toUpperCase()}</span><span>${esc(c.topic)}</span><span class="tick"></span></a>`,
+              )
+              .join("");
+            return `<details data-group="${group}" ${openGroups.has(group) ? "open" : ""}><summary lang="en"><span class="mono">${group ? "0" + group : "00"}</span>${esc(group ? modules[group].label : "Math primers")}${icon("down")}</summary>${links}</details>`;
+          })
+          .join("");
+        repaintProgress();
+      }
+      function linksto(ids, kind = "practice") {
+        return ids
+          .map(
+            (id) =>
+              `<a href="${hash(id, kind)}"><b>${id.toUpperCase()}</b>${esc(courseById.get(id).topic)}</a>`,
+          )
+          .join("");
+      }
+      function lessonLinks() {
+        const project = fairIds.includes(item.id)
+          ? `<div class="links"><span>စာအုပ်ပွဲ</span><a href="#fair/${item.id}"><b>${fairTasks[item.id][0]}</b>ကိုယ်တိုင် စီစဉ်ကြည့်မယ် ${icon("go")}</a></div>`
+          : "";
+        return (
+          project +
+          (item.links.length
+            ? `<div class="links"><span>${item.group ? "သင်္ချာ ပြန်ကြည့်ဖို့" : "ပြန်သုံးမယ့် သင်ခန်းစာ"}</span>${linksto(item.links)}</div>`
+            : "")
+        );
+      }
+      const inRound = () => round?.ids.includes(item.id) && view === "practice";
+      function sequence() {
+        const ids =
+          view === "fair"
+            ? fairIds
+            : view === "lab"
+              ? [...experiments.slice(1), experiments[0]].map((ex) => ex[0])
+              : inRound()
+                ? round.retry?.ids || round.ids
+                : cards.filter((c) => !!c.group === !!item.group).map((c) => c.id);
+        const k = ids.indexOf(view === "lab" ? experiments[item.group][0] : item.id);
+        return { ids, k, next: ids[k + 1], prev: ids[k - 1] };
+      }
+      function move(id, mode = "practice", session = null, replace = false) {
+        closeDrawer();
+        if (!courseById.has(id)) return;
+        const url = hash(id, mode);
+        const state = { round: session };
+        try {
+          history[replace ? "replaceState" : "pushState"](state, "", url);
+        } catch {
+          location.hash = url;
+        }
+        renderPage();
+      }
+      function topBar() {
+        const { ids, k, prev, next } = sequence();
+        const button = (dir, id, label) =>
+          `<button type="button" data-jump="${id || ""}" class="arrow" aria-label="${label}" ${!id ? "disabled" : ""}>${icon(dir)}</button>`;
+        const title = modules[item.group];
+        const context = inRound()
+          ? round.retry
+            ? "RETRY"
+            : "MIXED PRACTICE"
+          : view === "fair"
+            ? "PROJECT &nbsp;/&nbsp; BOOK FAIR"
+            : `${item.group ? "0" + item.group : "00"} &nbsp;/&nbsp; ${esc(title.label)}`;
+        get("context").innerHTML = `<span lang="en" class="eyebrow">${context}</span>
+    <div class="tools">${button("prev", prev, "အရှေ့က သင်ခန်းစာ")}<span class="counter">${k + 1} / ${ids.length}</span>${button("next", next, "နောက် သင်ခန်းစာ")}</div>`;
+        for (const a of get("tools").querySelectorAll("[data-view]")) {
+          a.href = hash(item.id, a.dataset.view);
+          if (a.dataset.view === view) a.setAttribute("aria-current", "page");
+          else a.removeAttribute("aria-current");
+        }
+      }
+      function stage(card) {
+        return `<div class="stage" lang="en" aria-label="Givens">${card.givens
+          .map(([label, row]) => {
+            const cells = row.every((w) => /^[!0-9A-Za-z−]*[0-9A-Za-z]$/.test(w) && w.length <= 4);
+            return `<div class="fact ${row.length >= 7 ? "wide" : ""}"><span class="rowname">${esc(label)}</span><div class="cellrow">${row
+              .map((w) => {
+                const focus = w[0] === "!";
+                return `<span class="${cells ? "value" : "word"}${focus ? " target" : ""}">${esc(focus ? w.slice(1) : w)}</span>`;
+              })
+              .join(" ")}</div></div>`;
+          })
+          .join("")}</div>`;
+      }
+      function renderChallenge() {
+        tried = usedHint = answered = false;
+        const { k, ids } = sequence();
+        const intro = inRound()
+          ? `<div class="roundinfo"><span>${round.retry ? "ပြန်ဖြေမယ်" : "နည်းလမ်း ကိုယ်တိုင် ရွေးမယ်"}</span><button class="plain" id="exit">အခန်းစဉ် ပြန်သွားမယ်</button></div>`
+          : "";
+        const optionIds = [0, 1, 2];
+        if (inRound()) {
+          for (let i = 2; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [optionIds[i], optionIds[j]] = [optionIds[j], optionIds[i]];
+          }
+        }
+        const options = optionIds
+          .map((i, place) => {
+            const text = item.choices[i][0];
+            return `<button class="option" type="button" data-choice="${i}"><span class="chip">${String.fromCharCode(65 + place)}</span><span class="choice ${/[က-၏]/.test(text) ? "" : "number"}">${esc(text)}</span></button>`;
+          })
+          .join("");
+        const heading = inRound()
+          ? `QUESTION ${k + 1} / ${ids.length}`
+          : `${item.id.toUpperCase()} &nbsp;·&nbsp; ${esc(item.topic)}`;
+        pane.innerHTML =
+          intro +
+          `<div class="topic" lang="en">${heading}</div>
+    <h1>${esc(item.title)}</h1>
+    <p class="lead">${esc(item.question)}</p>
+    ${stage(item)}
+    <div class="spread answers-heading"><h2>တစ်ခု ရွေးပါ</h2><button id="hint" class="plain" aria-expanded="false" aria-controls="clue">${icon("clue")}အရိပ်အမြွက်</button></div>
+    <div id="clue" class="hintText" hidden>${esc(item.hint)}</div>
+    <div class="options" role="group" aria-label="ရွေးချယ်စရာ အဖြေများ">${options}</div>
+    <div id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+    <section id="follow"></section>
+    <div id="related">${inRound() ? "" : lessonLinks()}</div>`;
+      }
+      function clue() {
+        const show = get("clue").hidden;
+        get("clue").hidden = !show;
+        get("hint").setAttribute("aria-expanded", String(show));
+        pane.querySelector(".stage").classList.toggle("help", show);
+        if (show) {
+          usedHint = true;
+          withHelp();
+        }
+      }
+      function choose(i) {
+        if (answered || !item.choices[i]) return;
+        const correct = i === item.key;
+        for (const button of pane.querySelectorAll("[data-choice]")) {
+          const selected = Number(button.dataset.choice) === i;
+          button.classList.toggle("good", selected && correct);
+          button.classList.toggle("try", selected && !correct);
+          if (correct) button.disabled = true;
+          button.setAttribute("aria-pressed", String(selected));
+        }
+        const label = correct ? "မှန်တယ်။ တွက်ပုံကို တိုက်ကြည့်ပါ။" : "ဒီနေရာကို ပြန်ကြည့်ပါ။";
+        get("feedback").innerHTML =
+          `<div class="explain ${correct ? "" : "try"}"><h3>${label}</h3>${esc(item.choices[i][1])}</div>`;
+        remember(correct);
+        const first = correct && !tried && !usedHint && !round?.help?.[item.id];
+        if (!correct) {
+          tried = true;
+          withHelp();
+        }
+        if (correct) {
+          answered = true;
+          const { next } = sequence();
+          if (inRound()) {
+            if (!Object.hasOwn(round.hits, item.id)) round.hits[item.id] = first;
+            if (round.retry) round.retry.done[item.id] = true;
+            pane.querySelector(".topic").textContent = item.id + " · " + item.topic;
+            get("related").innerHTML = lessonLinks();
+            updateRound();
+            renderMap();
+          }
+          const again =
+            inRound() &&
+            sequence().ids.find((id) => !Object.hasOwn(round.retry?.done || round.hits, id));
+          const action = inRound()
+            ? again
+              ? "နောက်တစ်ပုဒ်"
+              : "ရလဒ် ကြည့်မယ်"
+            : next
+              ? "နောက်တစ်ပုဒ်"
+              : item.group
+                ? "၅ ပုဒ် ရောဖြေမယ်"
+                : "ပထမ သင်ခန်းစာဆီ";
+          get("follow").innerHTML =
+            `<div class="follow"><h3>တစ်ချက် ပြောင်းမယ်</h3><p>${esc(item.extra)}</p><details><summary>ကိုယ်တိုင်တွက်ပြီးမှ အဖြေ ကြည့်ပါ</summary><p>${esc(item.solution)}</p></details></div>
+      <div class="actions"><button class="solid" id="forward">${action}${icon("go")}</button><button class="plain" id="redo">${icon("try")}ထပ်ဖြေမယ်</button><a href="${hash(item.id, "notes")}" class="minor">မှတ်စု ဖတ်မယ်</a></div>`;
+          get("forward").onclick = () => {
+            if (inRound()) {
+              if (again) move(again, "practice", round);
+              else results();
+            } else if (next) move(next);
+            else if (item.group) mix();
+            else move("01");
+          };
+        }
+        const feedback = get("feedback");
+        if (feedback.getBoundingClientRect().bottom > innerHeight - 10)
+          feedback.scrollIntoView({ block: "nearest" });
+      }
+      function studyScope() {
+        const through = get("through").value;
+        return cards.filter(
+          (c) =>
+            through === "all" ||
+            (through === "0"
+              ? c.group === 0
+              : c.group
+                ? c.group <= Number(through)
+                : c.links.some((id) => courseById.get(id).group <= Number(through))),
+        );
+      }
+      function mix() {
+        // Shuffle ties, then prefer items due, followed by unseen and later items.
+        const rank = (c) => (dueNow(c) ? 0 : !saved[c.id]?.done ? 1 : 2);
+        const through = get("through").value;
+        const scope = studyScope();
+        const ranked = scope
+          .map((c) => ({ c, tie: Math.random() }))
+          .sort((a, b) => rank(a.c) - rank(b.c) || a.tie - b.tie);
+        const ids = [],
+          groups = new Set();
+        for (const { c } of ranked) {
+          if (!groups.has(c.group) || dueNow(c)) {
+            ids.push(c.id);
+            groups.add(c.group);
+          }
+          if (ids.length === 5) break;
+        }
+        // With only one or two modules selected there may be fewer than five groups.
+        for (const { c } of ranked) {
+          if (ids.length === 5) break;
+          if (!ids.includes(c.id)) ids.push(c.id);
+        }
+        const session = { ids, hits: {}, help: {}, key: Date.now(), through };
+        sessions.set(session.key, session);
+        move(ids[0], "practice", session);
+      }
+      function results() {
+        const n = round.ids.filter((id) => round.hits[id]).length;
+        const missed = round.ids.filter((id) => !round.hits[id]);
+        const redo =
+          missed.length && !round.retry
+            ? `<button class="solid" id="repeatMissed">${missed.length} ပုဒ် ပြန်စမ်းမယ်</button>`
+            : "";
+        const list = round.ids
+          .map(
+            (id) =>
+              `<a href="${hash(id)}"><b>${esc(id)} · ${esc(courseById.get(id).topic)}</b><span>${round.hits[id] ? "တစ်ကြိမ်တည်း မှန်တယ်" : round.retry?.done[id] ? "ပြန်ဖြေပြီးပြီ" : "ပြန်လေ့ကျင့်ပါ"}</span></a>`,
+          )
+          .join("");
+        pane.innerHTML = `<div class="topic" lang="en">MIXED PRACTICE</div><h1>၅ ပုဒ် ဖြေပြီးပြီ</h1><p class="lead">အကူအညီ မယူဘဲ ပထမအကြိမ်မှာ ${n} ပုဒ် မှန်တယ်။</p><div class="done-list">${list}</div>
+      <div class="actions">${redo}<button class="${redo ? "plain" : "solid"}" id="another">၅ ပုဒ် ထပ်ဖြေမယ်</button><button class="plain" id="exit">အခန်းစဉ် ပြန်သွားမယ်</button></div>`;
+        if (redo)
+          get("repeatMissed").onclick = () => {
+            const again = { ...round, key: Date.now(), retry: { ids: missed, done: {} } };
+            sessions.set(again.key, again);
+            move(missed[0], "practice", again);
+          };
+        pane.focus({ preventScroll: true });
+        scrollTo(0, 0);
+      }
+      function renderNotes() {
+        pane.innerHTML = `<div class="topic" lang="en">STUDY NOTES</div><h1>မှတ်စုတို</h1>
+    <input type="search" id="notes-search" aria-label="မှတ်စု ရှာမယ်" placeholder="နံပါတ်၊ ခေါင်းစဉ် ဒါမှမဟုတ် စာလုံးနဲ့ ရှာပါ">
+    <div id="found" class="minor" role="status"></div><div class="notegrid" id="notes"></div>`;
+        function update() {
+          const s = get("notes-search").value.trim().toLowerCase();
+          const list = cards.filter((c) =>
+            s
+              ? [c.id, c.memory, c.topic, c.title, c.example, c.rule]
+                  .join(" ")
+                  .toLowerCase()
+                  .includes(s)
+              : c.group === item.group,
+          );
+          if (!s) list.sort((a, b) => Number(b.id === item.id) - Number(a.id === item.id));
+          get("found").textContent =
+            (s ? "" : modules[item.group].label + " · ") + list.length + " ပုဒ်";
+          get("notes").innerHTML =
+            list
+              .map(
+                (c) =>
+                  `<article><div lang="en" class="topic">${c.id} · ${esc(c.topic)}</div><h2>${esc(c.memory)}</h2><div class="equation">${esc(c.rule)}</div><p>${esc(c.example)}</p><div class="actions"><a href="${hash(c.id)}">လေ့ကျင့်မယ်</a><a href="${hash(c.id, "lab")}">ဒီအခန်းကို စမ်းမယ်</a></div></article>`,
+              )
+              .join("") || "<p>ရှာမတွေ့သေးဘူး။ စာလုံးနည်းနည်းပဲ ရိုက်ကြည့်ပါ။</p>";
+        }
+        get("notes-search").oninput = update;
+        update();
+      }
+
+      function closeDrawer() {
+        get("drawer").classList.remove("open");
+        get("menu").setAttribute("aria-expanded", "false");
+        get("scrim").hidden = true;
+        document.querySelector(".bar").inert = false;
+        get("lesson").inert = false;
+      }
+      function openDrawer() {
+        get("drawer").classList.add("open");
+        get("menu").setAttribute("aria-expanded", "true");
+        get("scrim").hidden = false;
+        get("lesson").inert = true;
+        document.querySelector(".bar").inert = true;
+        get("close").focus();
+        get("map").querySelector("[aria-current]")?.scrollIntoView({ block: "nearest" });
+      }
+      get("menu").onclick = openDrawer;
+      get("close").onclick = get("scrim").onclick = () => {
+        closeDrawer();
+        get("menu").focus();
+      };
+      matchMedia("(max-width:845px)").addEventListener("change", closeDrawer);
+      function renderPage(initial = false) {
+        const parts = location.hash.slice(1).split("/");
+        view = parts.length === 2 && views.includes(parts[0]) ? parts[0] : "practice";
+        item = courseById.get(parts.at(-1)?.toLowerCase()) || cards[0];
+        if (view === "fair" && !fairIds.includes(item.id)) item = courseById.get("13");
+        const state = history.state?.round;
+        const current = sessions.get(state?.key) || state;
+        round =
+          current?.ids?.length === 5 &&
+          Array.isArray(current.ids) &&
+          current.ids.every((x) => courseById.has(x)) &&
+          current.hits &&
+          current.help &&
+          (current.retry?.ids || current.ids).includes(item.id)
+            ? current
+            : null;
+        closeDrawer();
+        renderMap();
+        topBar();
+        if (view === "practice") renderChallenge();
+        if (view === "lab") renderLab(item.group);
+        if (view === "notes") renderNotes();
+        if (view === "fair") renderFair(item.id);
+        document.title = inRound()
+          ? "Mixed practice | Algorithm Analysis & Design"
+          : view === "fair"
+            ? "Book fair · " + fairTasks[item.id][0] + " | Algorithm Analysis & Design"
+            : item.id.toUpperCase() + " · " + item.topic + " | Algorithm Analysis & Design";
+        if (!initial) pane.focus({ preventScroll: true });
+        scrollTo(0, 0);
+        const here = get("map").querySelector("[aria-current]");
+        if (here && !matchMedia("(max-width:845px)").matches)
+          here.scrollIntoView({ block: "nearest" });
+      }
+      get("mix").onclick = mix;
+      get("through").onchange = repaintProgress;
+      get("skip").onclick = (e) => {
+        e.preventDefault();
+        pane.focus();
+      };
+      get("context").onclick = (e) => {
+        const button = e.target.closest("[data-jump]");
+        if (button?.dataset.jump) move(button.dataset.jump, view, round);
+      };
+      document.addEventListener("click", (e) => {
+        if (
+          e.defaultPrevented ||
+          e.button !== 0 ||
+          e.metaKey ||
+          e.ctrlKey ||
+          e.shiftKey ||
+          e.altKey
+        )
+          return;
+        const link = e.target.closest('a[href^="#"]');
+        if (link) {
+          const [section, slug] = link.hash.slice(1).split("/");
+          if (!courseById.has(slug || section)) return;
+          e.preventDefault();
+          if (link.closest("#tools") && section !== "practice") withHelp();
+          const keep = link.closest("#tools") || link.dataset.round ? round : null;
+          move(slug || section, slug ? section : "practice", keep);
+          return;
+        }
+        const target = e.target.closest("button");
+        if (!target || !pane.contains(target)) return;
+        if (target.hasAttribute("data-choice")) choose(Number(target.dataset.choice));
+        if (target.id === "hint") clue();
+        if (target.id === "redo") {
+          renderChallenge();
+          pane.focus({ preventScroll: true });
+          scrollTo(0, 0);
+        }
+        if (target.id === "another") mix();
+        if (target.id === "exit") move(item.id);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && get("drawer").classList.contains("open")) {
+          get("close").click();
+          return;
+        }
+        if (
+          e.ctrlKey ||
+          e.altKey ||
+          e.metaKey ||
+          e.repeat ||
+          e.target.matches("input,textarea,select") ||
+          get("printbox").open ||
+          get("drawer").classList.contains("open")
+        )
+          return;
+        if (view === "practice" && /^[123]$/.test(e.key))
+          pane.querySelectorAll("[data-choice]")[Number(e.key) - 1]?.click();
+      });
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      window.addEventListener("popstate", () => renderPage());
+      get("print").onclick = () => get("printbox").showModal();
+      get("printbox").onclose = () => {
+        const mode = get("printbox").returnValue;
+        get("printbox").returnValue = "";
+        if (mode === "book" || mode === "pocket") {
+          preparePaper(mode);
+          window.print();
+        }
+      };
+      window.addEventListener("beforeprint", () => {
+        if (!get("sheets").childElementCount) preparePaper("book");
+      });
+      window.addEventListener("afterprint", () => {
+        get("sheets").replaceChildren();
+        if (screenTitle) document.title = screenTitle;
+        screenTitle = undefined;
+      });
+      renderPage(true);
+    </script>
+  </body>
+</html>

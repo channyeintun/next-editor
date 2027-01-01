@@ -1,24 +1,11 @@
-# Algorithm Analysis & Design (Burmese) — Lesson 10:
-# Balanced Search Trees — Kinematic BST Rotations, Red-Black 5 Invariants, h <= 2 log2(n+1) Proof & 2-3 Tree Isomorphism
-#
-# Primary Book Sources:
-#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), Ch. 12 (Binary Search Trees) & Ch. 13 (Red-Black Trees, Lemma 13.1)
-#   - Robert Sedgewick & Kevin Wayne, Algorithms, 4th ed., Ch. 3.3 (Balanced Search Trees — 2-3 Trees & LLRB)
-#   - Leonidas J. Guibas & Robert Sedgewick, "A Dichromatic Framework for Balanced Trees" (FOCS, 1978)
-#
-# Validate with:
-#   bun scripts/studio-director.ts src/studio/scripts/algo-10-balanced-bst-red-black.yaml
-#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-10-balanced-bst-red-black.yaml
-#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-10-balanced-bst-red-black.yaml
 schemaVersion: 1
-
 lesson:
   slug: algo-10-balanced-bst-red-black
-  title: "Algorithm Design 10: Balanced BST — Rotations၊ Red-Black Invariants နဲ့ 2-3 Tree Isomorphism"
+  title: "Algorithm Design 10: Balanced search trees — လှည့်လိုက်ရင် အလယ်က အုပ်စု ဘယ်သူ့ဆီ သွားမလဲ"
   locale: my-MM
   workspace:
     lessonType: javascript
-    name: Algorithm Design 10 — Red-Black Trees
+    name: 10 · Balanced search trees
     entryFilePath: algorithm.js
     files:
       package.json: |
@@ -45,8 +32,19 @@ lesson:
           </head>
           <body>
             <main class="canvas-shell">
+              <details id="try-it">
+                <summary data-testid="try-case"><span>10 &nbsp; / &nbsp; Try it</span><span>Back to lab</span></summary>
+                <h2 lang="my">key ခုနစ်ခုကနေ ရှစ်ခု ဖြစ်လာရင် အမြင့်နဲ့ အနက်ရောင် အရေအတွက် နှစ်ခုလုံး တိုးမလား။</h2>
+                <p>try.js</p>
+                <pre data-testid="try-input"></pre>
+                <button type="button" data-testid="try-check">Check prediction</button>
+                <div hidden>
+                  <p>Levels / black nodes per path</p>
+                  <output data-testid="try-result" aria-live="polite"></output>
+                  <p lang="my">try.js မှာ 7 ကို 8 ပြောင်းပါ။ နှစ်ခုထဲက ဘယ်တစ်ခု မပြောင်းဘဲ နေသလဲ။</p>
+                </div>
+              </details>
               <header class="masthead">
-                <span class="kicker">CLRS Ch. 12–13 · Sedgewick &amp; Wayne Ch. 3.3 · Guibas–Sedgewick (1978)</span>
                 <h1 data-testid="lab-title">Kinematic Rotation &amp; Red-Black Balance Lab</h1>
               </header>
 
@@ -173,6 +171,44 @@ lesson:
         .coral { color: #e87a6a; }
         .sage { color: #5fd3a7; }
         .caption { margin: 0; font-size: 11px; color: #9ea8b9; }
+
+        #try-it summary {
+          color: #88e8d1;
+          cursor: pointer;
+          width: fit-content;
+          font: 700 14px/2 system-ui, sans-serif;
+        }
+        #try-it[open] { padding: 6px 4px; text-align: left; color: #e6eff7; }
+        #try-it[open] ~ *, #try-it[open] summary span:first-child,
+        #try-it:not([open]) summary span:last-child { display: none; }
+        #try-it h2, #try-it p {
+          font: 500 16px/1.85 "Noto Sans Myanmar", system-ui, sans-serif;
+          margin: 20px 0 6px;
+          text-transform: none;
+          letter-spacing: normal;
+        }
+        #try-it h2 { font-size: 19px; font-weight: 700; }
+        #try-it pre, #try-it output {
+          display: block;
+          margin: 2px 0 20px;
+          padding: 14px 12px;
+          border-radius: 10px;
+          background: #172b40;
+          color: #ffcf86;
+          font: 600 18px/1.5 Menlo, monospace;
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+        }
+        #try-it output { color: #88e8d1; font-size: 22px; }
+        #try-it button {
+          cursor: pointer;
+          background: #88e8d1;
+          color: #102732;
+          border: none;
+          font: 700 16px/1.3 system-ui, sans-serif;
+          border-radius: 8px;
+          padding: 12px 16px;
+        }
       algorithm.js: |
         // CLRS Ch. 13 & Sedgewick & Wayne Ch. 3.3 — Left-Leaning Red-Black Tree (2-3 Isomorphism)
 
@@ -185,7 +221,11 @@ lesson:
 
         export function blackHeight(node) {
           if (!node) return 0;
-          return (node.red ? 0 : 1) + blackHeight(node.left);
+          const left = blackHeight(node.left);
+          const right = blackHeight(node.right);
+          if (left === null || right === null || left !== right) return null;
+          if (isRed(node.right) || (node.red && isRed(node.left))) return null;
+          return (node.red ? 0 : 1) + left;
         }
 
         // Unbalanced BST insert: degrades to O(n) linked list on sorted keys!
@@ -243,6 +283,7 @@ lesson:
           return root;
         }
       main.js: |
+        import { size as trialInput, check as evaluateTrial } from "./try.js";
         import {
           TREE_N,
           blackHeight,
@@ -287,7 +328,7 @@ lesson:
             svg += `<line x1="130" y1="78" x2="68" y2="104" stroke="#6eb5ff" stroke-width="2"/>`;
             svg += `<line x1="130" y1="78" x2="190" y2="104" stroke="#e4b363" stroke-width="2.4" stroke-dasharray="5 3"/>`;
             svg += tri(68, 104, "α", "#6eb5ff");
-            svg += tri(190, 104, "β", "#e4b363");
+            svg += '<g data-testid="middle-subtree">' + tri(190, 104, "β", "#e4b363") + '</g>';
             svg += tri(312, 104, "γ", "#b89cf7");
             svg += node(250, 34, "y", "#182133", "#dfd8cc");
             svg += node(130, 78, "x", "#7c2d2d", "#e87a6a");
@@ -299,7 +340,7 @@ lesson:
             svg += `<line x1="250" y1="78" x2="190" y2="104" stroke="#e4b363" stroke-width="2.4" stroke-dasharray="5 3"/>`;
             svg += `<line x1="250" y1="78" x2="312" y2="104" stroke="#6eb5ff" stroke-width="2"/>`;
             svg += tri(68, 104, "α", "#6eb5ff");
-            svg += tri(190, 104, "β", "#e4b363");
+            svg += '<g data-testid="middle-subtree">' + tri(190, 104, "β", "#e4b363") + '</g>';
             svg += tri(312, 104, "γ", "#b89cf7");
             svg += node(130, 34, "x", "#182133", "#dfd8cc");
             svg += node(250, 78, "y", "#7c2d2d", "#e87a6a");
@@ -310,9 +351,9 @@ lesson:
 
         function renderDuel(bstH, rbH, bh) {
           // Left: skinny diagonal chain silhouette for Naive BST; Right: compact balanced pyramid for RB!
-          const balanced = rbH <= 10;
+          const balanced = bh !== null;
           duelSvg.innerHTML = `
-            <text x="16" y="18" font-size="10.5" font-weight="700" fill="#e87a6a">Naive BST (Degenerate Stick)</text>
+            <text x="16" y="18" font-size="10.5" font-weight="700" fill="#e87a6a">Plain BST</text>
             <line x1="24" y1="28" x2="148" y2="96" stroke="#e87a6a" stroke-width="3" stroke-dasharray="4 3"/>
             <circle cx="24" cy="28" r="4" fill="#e87a6a"/><circle cx="65" cy="51" r="4" fill="#e87a6a"/>
             <circle cx="106" cy="73" r="4" fill="#e87a6a"/><circle cx="148" cy="96" r="4" fill="#e87a6a"/>
@@ -320,7 +361,7 @@ lesson:
 
             <line x1="190" y1="12" x2="190" y2="100" stroke="rgba(242,237,228,0.12)"/>
 
-            <text x="206" y="18" font-size="10.5" font-weight="700" fill="${balanced ? "#5fd3a7" : "#e4b363"}">Red-Black Tree (2-3 Balanced)</text>
+            <text x="206" y="18" font-size="10.5" font-weight="700" fill="${balanced ? "#5fd3a7" : "#e4b363"}">Red-black insertion</text>
             ${
               balanced
                 ? `<polygon points="285,30 220,88 350,88" fill="rgba(95,211,167,0.18)" stroke="#5fd3a7" stroke-width="2"/>
@@ -349,688 +390,287 @@ lesson:
           const rbH = treeHeight(rb);
           const bh = blackHeight(rb);
           bstHEl.textContent = `height ${bstH}`;
-          rbHEl.textContent = `height ${rbH} (bh=${bh})`;
+          rbHEl.textContent = `height ${rbH} (bh=${bh ?? "invalid"})`;
           renderDuel(bstH, rbH, bh);
-          if (rbH <= 10) {
-            noteEl.textContent = `LLRB kept sorted [1..${TREE_N}] at exact height ${rbH} (bh=${bh}) vs Naive ${bstH}!`;
+          if (bh !== null && !rb.red) {
+            noteEl.textContent = `Equal black height ${bh} on every path. Heights count nodes here.`;
           } else {
-            noteEl.textContent = `Without the 3 LLRB rotation rules, sorted keys collapsed to height ${rbH}!`;
+            noteEl.textContent = `Check red links and black heights before trusting the height.`;
           }
         });
 
         renderRotation();
         duelSvg.innerHTML = `<text x="190" y="58" text-anchor="middle" font-size="11" fill="#8b95a7">Click "Insert 1..31" to compare Naive BST vs Red-Black height</text>`;
+
+        // Remember the open exercise when Vite reloads an edit to try.js.
+        const trial = document.querySelector("#try-it");
+        const outcome = trial.querySelector("output");
+        trial.querySelector("pre").textContent = "size = " + JSON.stringify(trialInput);
+        function revealTrial() {
+          outcome.textContent = String(evaluateTrial());
+          outcome.parentElement.hidden = false;
+          location.hash = "checked";
+        }
+        trial.querySelector("button").addEventListener("click", revealTrial);
+        trial.addEventListener("toggle", () => {
+          if (!trial.open) {
+            outcome.parentElement.hidden = true;
+            location.hash = "";
+          }
+        });
+        if (location.hash === "#checked") {
+          trial.open = true;
+          revealTrial();
+        }
       study-notes.md: |
-        # Lesson 10: Balanced BST — Rotations၊ Red-Black Invariants နဲ့ 2-3 Tree Isomorphism
+        # 10 · Balanced search trees
 
-        ## ကိုးကားစာအုပ်များ (Canonical Books)
-        1. **CLRS (4th ed.)** — *Introduction to Algorithms*, Ch. 12 (BST) & Ch. 13 (Red-Black Trees, Lemma 13.1)
-        2. **Robert Sedgewick & Kevin Wayne** — *Algorithms*, 4th ed., Ch. 3.3 (2-3 Trees & Left-Leaning Red-Black Trees)
-        3. **Leonidas J. Guibas & Robert Sedgewick** — "A Dichromatic Framework for Balanced Trees" (FOCS, 1978)
+        လှည့်လိုက်ရင် အလယ်က အုပ်စု ဘယ်သူ့ဆီ သွားမလဲ။
 
-        ## ၁။ O(1) Tree Rotation Invariant & Pointer Rewiring
-        - `rotateRight(y)` / `rotateLeft(x)` သည် Pointer ၃ ခုသာ ပြောင်း (`x = y.left; y.left = x.right; x.right = y`) ၍ `α < x < β < y < γ` In-Order အစဉ်ကို လုံးဝ မပြောင်းလဲဘဲ Tree အမြင့်ကို ညှိပေးသည်။
-        - Concrete Check (`y=20, x=10, α=[5], β=[14,17], γ=[25,30]`): Rotate Right ပြီးနောက် `β` ဟာ `10.right` မှ `20.left` ပြောင်းပြီး In-Order `[5,10,14,17,20,25,30]` မပြောင်းလဲ!
+        **လမ်းကြောင်းက ပြောင်းနိုင်တယ်။ အငယ်အကြီး အစဉ် မပျက်ရဘူး။**
 
-        ## ၂။ CLRS Red-Black 5 Invariants & Lemma 13.1 Proof
-        - 1) Red or Black, 2) Root = Black, 3) NIL leaves = Black, 4) Red node မှာ Red child မရှိရ (No 2 reds in a row), 5) Path တိုင်း Black-Height `bh(x)` အတိအကျ တူညီရမည်။
-        - **Structural Induction Proof:** Subtree `x` တွင် အနည်းဆုံး `2^(bh(x)) − 1` internal nodes ရှိသည်။
-        - Red မထပ်ရသဖြင့် `bh(root) ≥ h / 2` ⇒ `n ≥ 2^(h/2) − 1` ⇒ **`h ≤ 2 log₂(n + 1) = O(log n)`** Q.E.D.!
+        ## ကိုယ်တိုင် စမ်းကြည့်ပါ
 
-        ## ၃။ Sedgewick 2-3 Tree Isomorphism (LLRB 3 Rules & Sorted Trace)
-        1. Right child Red, Left child Black → `rotateLeft(h)`
-        2. Left child Red AND Left-Left Red → `rotateRight(h)`
-        3. Both children Red → `flipColors(h)` (4-node split!)
-        - Sorted `[1..5]` Trace: `1(B)` → `+2` rotateLeft → `+3` flipColors (height 2, `bh=2`) → `+4` rotateLeft → `+5` flipColors + rotateLeft! On `[1..2^k−1]`, LLRB produces a perfect all-black tree of height `k` (`n=31 → h=5`, `n=1023 → h=10`)!
+        key ခုနစ်ခုကနေ ရှစ်ခု ဖြစ်လာရင် အမြင့်နဲ့ အနက်ရောင် အရေအတွက် နှစ်ခုလုံး တိုးမလား။
 
-        ## ၄။ ကိုယ်တိုင် စမ်းသပ်ရန် (Pause & Try)
-        - `algorithm.js` ထဲက `TREE_N = 31` ကို `1023` ပြောင်းပြီး Insert နှိပ်ကြည့်ပါ — Naive BST height `1023` ဖြစ်ချိန် Red-Black height ဟာ `10` တိတိ ဖြစ်နေတာ စစ်ဆေးပါ!
+        1. အဖြေ မဖွင့်ခင် ကိုယ်ထင်တာနဲ့ ဘာကြောင့်လဲ ဆိုတာကို ရေးထားပါ။
+        2. Preview ထဲက **Try it** ကို ဖွင့်ပြီး **Check prediction** နဲ့ တိုက်ကြည့်ပါ။
+        3. try.js မှာ 7 ကို 8 ပြောင်းပါ။ နှစ်ခုထဲက ဘယ်တစ်ခု မပြောင်းဘဲ နေသလဲ။
+        4. အဖြေ နှစ်ခု ကွာခြားတာကို ရှင်းပြတဲ့ စာကြောင်းကို algorithm.js ထဲမှာ ရှာပါ။
 
+        ## နမူနာကို ပြန်တွက်ကြည့်မယ်
+
+        BEFORE: ROOT = y၊ x ရဲ့ ညာမှာ β ရှိတယ်။ RIGHT-ROTATE(y) အပြီး AFTER: ROOT = x ဖြစ်ပြီး β က y ရဲ့ ဘယ်ဘက် ရောက်မယ်။
+
+        ### Why a tall path cannot hide
+
+        - Black → b on every path
+        - Red → no red next to red
+        - Height → h ≤ 2b
+        - Nodes → n ≥ 2ᵇ − 1
+        - Bound → h ≤ 2 log₂(n + 1)
+
+        ## ပုံထဲက စည်းကမ်း
+
+        x < β < y ကို ထိန်းဖို့ β အပုံကို တစ်ကြိမ်တည်း လွှဲတယ်။ ဒါဟာ O(1) β hand-off ပါ။ အနက်ရောင် b လုံးစီ တူပြီး အနီချင်း မဆက်ရင် အရှည်ဆုံးလမ်း h ≤ 2 log₂(n + 1)။
+
+        ## နောက်တစ်ဆင့်
+
+        တန်ဖိုးတစ်ခု ထပ်ထည့်ရုံနဲ့ အမြင့်တိုးနိုင်ပေမဲ့ black height တိုးဖို့ မလိုပါဘူး။ သုံး၊ လေး၊ ခုနစ်၊ ရှစ် လုံးစီ ထည့်ပြီး လမ်းတိုင်းကို စစ်ပါ။
+
+        ## ဖတ်စရာ
+
+        - [Sedgewick & Wayne — Algorithms, 4e, §3.3 · Rotations, color flips and left-leaning red–black trees](https://algs4.cs.princeton.edu/lectures/keynote/33BalancedSearchTrees-2x2.pdf)
+        - [Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, chs. 12–13 · Search paths and red–black height](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/)
+      try.js: |
+        import { blackHeight, buildRedBlackTree, treeHeight } from "./algorithm.js";
+
+        export const size = 7;
+
+        export function check() {
+          const keys = Array.from({ length: size }, (_, i) => i + 1);
+          const root = buildRedBlackTree(keys);
+          return treeHeight(root) + " / " + blackHeight(root);
+        }
   slides:
-    - id: s1-bst-rotation-kinematics
+    - id: keys
       contentType: html
-      name: "BST Degeneration နှင့် O(1) Kinematic Rotation (In-Order Projection)"
+      name: Where is customer 30?
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg10a" cx="25%" cy="15%" r="78%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="100%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="grid10a" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 35px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 25px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
-            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
-            .math{font:700 22px ui-monospace,monospace;fill:#e4b363}
-            .tag{font:700 17px system-ui,sans-serif;letter-spacing:2px;fill:#e4b363}
-            .cite{font:600 16px system-ui,sans-serif;fill:#8c96a8}
-          </style>
-          <rect width="1600" height="900" fill="url(#bg10a)"/>
-          <rect width="1600" height="900" fill="url(#grid10a)"/>
-
-          <text x="90" y="76" class="tag">MODULE 3 · LESSON 10 · CLRS CH. 12 &amp; 13.2 (TREE ROTATIONS)</text>
-          <text x="90" y="136" class="title">Kinematic Tree Rotation: Subtree β ကို လက်လွှဲပေးပြီး In-Order ကို ဘယ်လို ထိန်းသလဲ</text>
-          <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <!-- Left Tree (y on top) -->
-          <g transform="translate(130, 210)">
-            <text x="230" y="18" text-anchor="middle" class="h2" fill="#6eb5ff">Before: Root = y</text>
-            <line x1="310" y1="85" x2="170" y2="175" stroke="#e87a6a" stroke-width="4"/>
-            <line x1="310" y1="85" x2="410" y2="235" stroke="#b89cf7" stroke-width="3"/>
-            <line x1="170" y1="175" x2="70" y2="235" stroke="#6eb5ff" stroke-width="3"/>
-            <line x1="170" y1="175" x2="245" y2="235" stroke="#e4b363" stroke-width="3.5" stroke-dasharray="7 4"/>
-            <!-- Subtree triangles -->
-            <polygon points="70,235 28,315 112,315" fill="rgba(110,181,255,0.16)" stroke="#6eb5ff" stroke-width="2.5"/>
-            <text x="70" y="294" text-anchor="middle" font-size="28" font-weight="700" fill="#6eb5ff">α</text>
-            <polygon points="245,235 203,315 287,315" fill="rgba(228,179,99,0.22)" stroke="#e4b363" stroke-width="2.5"/>
-            <text x="245" y="294" text-anchor="middle" font-size="28" font-weight="700" fill="#e4b363">β</text>
-            <polygon points="410,235 368,315 452,315" fill="rgba(184,156,247,0.16)" stroke="#b89cf7" stroke-width="2.5"/>
-            <text x="410" y="294" text-anchor="middle" font-size="28" font-weight="700" fill="#b89cf7">γ</text>
-            <!-- Nodes -->
-            <circle cx="310" cy="85" r="32" fill="#182133" stroke="#f2ede4" stroke-width="3"/>
-            <text x="310" y="95" text-anchor="middle" font-size="28" font-weight="800" fill="#f6f1e7">y</text>
-            <circle cx="170" cy="175" r="32" fill="#6b2424" stroke="#e87a6a" stroke-width="3"/>
-            <text x="170" y="185" text-anchor="middle" font-size="28" font-weight="800" fill="#f6f1e7">x</text>
-            <!-- Projection number line -->
-            <line x1="20" y1="368" x2="470" y2="368" stroke="rgba(242,237,228,0.35)" stroke-width="2"/>
-            <text x="70" y="402" text-anchor="middle" class="math" fill="#5fd3a7">α</text>
-            <text x="170" y="402" text-anchor="middle" class="math" fill="#5fd3a7">x</text>
-            <text x="245" y="402" text-anchor="middle" class="math" fill="#e4b363">β</text>
-            <text x="310" y="402" text-anchor="middle" class="math" fill="#5fd3a7">y</text>
-            <text x="410" y="402" text-anchor="middle" class="math" fill="#5fd3a7">γ</text>
-          </g>
-
-          <!-- Center Curved Double Rotation Arrows -->
-          <g transform="translate(680, 340)">
-            <path d="M 20 20 Q 120 -25 220 20" fill="none" stroke="#5fd3a7" stroke-width="4"/>
-            <polygon points="212,8 232,24 208,28" fill="#5fd3a7"/>
-            <text x="120" y="-12" text-anchor="middle" class="math" fill="#5fd3a7">RIGHT-ROTATE(y)</text>
-
-            <path d="M 220 85 Q 120 130 20 85" fill="none" stroke="#6eb5ff" stroke-width="4"/>
-            <polygon points="28,97 8,81 32,77" fill="#6eb5ff"/>
-            <text x="120" y="138" text-anchor="middle" class="math" fill="#6eb5ff">LEFT-ROTATE(x)</text>
-            <text x="120" y="178" text-anchor="middle" class="body" fill="#e4b363">Pointer ၃ ခုသာ ပြောင်း — O(1)!</text>
-          </g>
-
-          <!-- Right Tree (x on top) -->
-          <g transform="translate(990, 210)">
-            <text x="230" y="18" text-anchor="middle" class="h2" fill="#5fd3a7">After: Root = x</text>
-            <line x1="170" y1="85" x2="310" y2="175" stroke="#e87a6a" stroke-width="4"/>
-            <line x1="170" y1="85" x2="70" y2="235" stroke="#6eb5ff" stroke-width="3"/>
-            <line x1="310" y1="175" x2="245" y2="235" stroke="#e4b363" stroke-width="3.5" stroke-dasharray="7 4"/>
-            <line x1="310" y1="175" x2="410" y2="235" stroke="#b89cf7" stroke-width="3"/>
-            <!-- Subtree triangles -->
-            <polygon points="70,235 28,315 112,315" fill="rgba(110,181,255,0.16)" stroke="#6eb5ff" stroke-width="2.5"/>
-            <text x="70" y="294" text-anchor="middle" font-size="28" font-weight="700" fill="#6eb5ff">α</text>
-            <polygon points="245,235 203,315 287,315" fill="rgba(228,179,99,0.22)" stroke="#e4b363" stroke-width="2.5"/>
-            <text x="245" y="294" text-anchor="middle" font-size="28" font-weight="700" fill="#e4b363">β</text>
-            <polygon points="410,235 368,315 452,315" fill="rgba(184,156,247,0.16)" stroke="#b89cf7" stroke-width="2.5"/>
-            <text x="410" y="294" text-anchor="middle" font-size="28" font-weight="700" fill="#b89cf7">γ</text>
-            <!-- Nodes -->
-            <circle cx="170" cy="85" r="32" fill="#182133" stroke="#f2ede4" stroke-width="3"/>
-            <text x="170" y="95" text-anchor="middle" font-size="28" font-weight="800" fill="#f6f1e7">x</text>
-            <circle cx="310" cy="175" r="32" fill="#6b2424" stroke="#e87a6a" stroke-width="3"/>
-            <text x="310" y="185" text-anchor="middle" font-size="28" font-weight="800" fill="#f6f1e7">y</text>
-            <!-- Projection number line (IDENTICAL!) -->
-            <line x1="20" y1="368" x2="470" y2="368" stroke="rgba(242,237,228,0.35)" stroke-width="2"/>
-            <text x="70" y="402" text-anchor="middle" class="math" fill="#5fd3a7">α</text>
-            <text x="170" y="402" text-anchor="middle" class="math" fill="#5fd3a7">x</text>
-            <text x="245" y="402" text-anchor="middle" class="math" fill="#e4b363">β</text>
-            <text x="310" y="402" text-anchor="middle" class="math" fill="#5fd3a7">y</text>
-            <text x="410" y="402" text-anchor="middle" class="math" fill="#5fd3a7">γ</text>
-          </g>
-
-          <line x1="90" y1="670" x2="1510" y2="670" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
-          <text x="800" y="720" text-anchor="middle" class="h2" fill="#e4b363">BST Invariant:  α &lt; x &lt; β &lt; y &lt; γ  — အလယ်က β ဟာ x ရဲ့ ညာဘက်မှ y ရဲ့ ဘယ်ဘက်သို့သာ ပြောင်း!</text>
-          <text x="800" y="762" text-anchor="middle" class="body">Naive BST မှာ Sorted Input ဝင်ရင် Linked-List O(n) ဖြစ်သွားတာကို Rotation + Color Rules ဖြင့် O(log n) ပြန်ညှိတယ်</text>
-
-          <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
-          <text x="90" y="842" class="cite">Books: CLRS 4th ed., Ch. 12 &amp; Ch. 13.2 (Rotations, Fig. 13.2) · Sedgewick &amp; Wayne, Algorithms 4e Ch. 3.3</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Where is customer 30?</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">BALANCED SEARCH TREES</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    10    +    01</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Where is customer 30?</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Arrival</text>
+          <rect x="766.5" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="839" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">10</text>
+          <rect x="923.5" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="996" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">20</text>
+          <rect x="1080.5" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1153" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">30</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Plain BST</text>
+          <text x="996" y="559.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">10 → 20 → 30</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">New root</text>
+          <rect x="766.5" y="665.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="839" y="732.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">10</text>
+          <rect x="923.5" y="665.5" width="145" height="96" rx="14" fill="#ff9e95" stroke="#ff9e95" stroke-width="2"/><text x="996" y="732.31" fill="#0c1521" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">20</text>
+          <rect x="1080.5" y="665.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1153" y="732.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">30</text>
         </svg>
-
-    - id: s1b-rotation-pointer-trace
+    - id: between
       contentType: html
-      name: "RotateRight Pointer ၃ ခု တစ်ကြောင်းချင်း Rewiring Trace & CLRS Red-Black 5 Invariants"
+      name: Give 15 a new parent
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="a10-bg1" cx="18%" cy="6%" r="85%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="68%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="a10-grid1" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.038)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 32px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 21.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .body{font:500 18px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
-            .tag{font:700 15.5px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.5px}
-            .cite{font:600 16px system-ui,sans-serif;fill:#94a3b8}
-          </style>
-          <rect width="1600" height="900" fill="url(#a10-bg1)"/>
-          <rect width="1600" height="900" fill="url(#a10-grid1)"/>
-          <text x="90" y="76" class="tag" fill="#e4b363">POINTER REWIRING &amp; INVARIANTS · CLRS CH. 13.1–13.2 · SEDGEWICK CH. 3.3</text>
-          <text x="90" y="132" class="title">RotateRight Pointer ၃ ခု လက်တွက် Rewiring + CLRS Red-Black စည်းမျဉ်း ၅ ချက် ဘာကြောင့်လဲ</text>
-
-          <!-- Left Plate: Concrete Pointer Trace -->
-          <rect x="90" y="185" width="705" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.36)" stroke-width="1.8"/>
-          <text x="128" y="236" class="tag" fill="#6eb5ff">1. CONCRETE TRACE: rotateRight(y=20) · x=10, β=[14,17]</text>
-
-          <rect x="128" y="264" width="629" height="316" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)" stroke-width="1.5"/>
-          <text x="148" y="304" class="math" fill="#94a3b8">Before: 20.left=10, 10.right=[14,17], 20.right=[25,30]</text>
-          <line x1="148" y1="320" x2="736" y2="320" stroke="rgba(242,237,228,0.14)"/>
-          <text x="148" y="356" class="math" fill="#6eb5ff">① const x = y.left;      // x = node(10)</text>
-          <text x="148" y="398" class="math" fill="#e4b363">② y.left = x.right;      // 20.left = [14,17] (β hand-off!)</text>
-          <text x="148" y="440" class="math" fill="#5fd3a7">③ x.right = y;           // 10.right = node(20)</text>
-          <text x="148" y="482" class="math" fill="#b89cf7">④ x.red = y.red; y.red = true; // preserve parent color!</text>
-          <text x="148" y="524" class="math" fill="#f6f1e7">⑤ return x;              // new subtree root = 10</text>
-          <text x="148" y="562" class="body" fill="#5fd3a7">In-Order Check: [5] &lt; 10 &lt; [14,17] &lt; 20 &lt; [25,30] — 100% Same!</text>
-
-          <rect x="128" y="602" width="629" height="146" rx="14" fill="rgba(228,179,99,0.08)" stroke="rgba(228,179,99,0.34)" stroke-width="1.5"/>
-          <text x="148" y="640" class="h2" fill="#e4b363">ဘာလို့ β = [14, 17] ဟာ 20.left မှာ တရားဝင်တာလဲ?</text>
-          <text x="148" y="682" class="body" style="font-size:17.5px">မူလက β ဟာ x (10) ရဲ့ ညာဘက်ဖြစ်ပြီး y (20) ရဲ့ ဘယ်ဘက်အောက်မှာ ရှိလို့</text>
-          <text x="148" y="722" class="math" style="font-size:17px" fill="#5fd3a7">10 &lt; every key in β &lt; 20  ⇒  20.left မှာ အတိအကျ မှန်!</text>
-
-          <!-- Right Plate: Why the 5 CLRS Red-Black Invariants Exist -->
-          <rect x="825" y="185" width="685" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(232,122,106,0.36)" stroke-width="1.8"/>
-          <text x="863" y="236" class="tag" fill="#e87a6a">2. CLRS CH. 13.1 — THE 5 RED-BLACK INVARIANTS EXPLAINED</text>
-
-          <rect x="863" y="264" width="609" height="92" rx="12" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
-          <text x="891" y="296" class="h2" fill="#f6f1e7">1. Node တိုင်း Red သို့မဟုတ် Black · 2. Root = Black</text>
-          <text x="891" y="334" class="body">Root Split ဖြစ်ပြီး အနက်ပြောင်းလိုက်မှ bh(tree) တစ်ပြိုင်နက် +1 တိုး!</text>
-
-          <rect x="863" y="368" width="609" height="92" rx="12" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
-          <text x="891" y="400" class="h2" fill="#6eb5ff">3. NIL Sentinel Leaf တိုင်း = Black</text>
-          <text x="891" y="438" class="body">Induction Base Case bh(NIL) = 0 ကို သပ်သပ်ရပ်ရပ် ဖြစ်စေ!</text>
-
-          <rect x="863" y="472" width="609" height="126" rx="12" fill="rgba(232,122,106,0.09)" stroke="rgba(232,122,106,0.36)"/>
-          <text x="891" y="506" class="h2" fill="#e87a6a">4. Red Node မှာ Red Child မရှိရ (No Red-Red!)</text>
-          <text x="891" y="544" class="body">အရှည်ဆုံးလမ်း (B-R-B-R-…) ဟာ အတိုဆုံးလမ်း (B-B-…) ထက်</text>
-          <text x="891" y="578" class="math" style="font-size:17.5px" fill="#e4b363">အများဆုံး 2× ပဲ ရှည်နိုင် (bh ≥ h / 2)!</text>
-
-          <rect x="863" y="610" width="609" height="138" rx="12" fill="rgba(95,211,167,0.09)" stroke="rgba(95,211,167,0.36)"/>
-          <text x="891" y="646" class="h2" fill="#5fd3a7">5. Path တိုင်း Black-Height bh(x) အတိအကျ တူရမယ်</text>
-          <text x="891" y="684" class="body">2-3 Tree ရဲ့ အရွက်တိုင်း အမြင့်တူတဲ့ Perfect Balance ကို</text>
-          <text x="891" y="720" class="body">Binary Tree ပေါ် တိုက်ရိုက် ဘာသာပြန်ထားတဲ့ အဓိက စည်းမျဉ်း!</text>
-
-          <rect x="90" y="808" width="1420" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
-          <text x="116" y="842" class="cite">Books: CLRS 4e Ch. 13.1 (5 Red-Black Properties) &amp; Ch. 13.2 (LEFT-ROTATE / RIGHT-ROTATE)</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Give 15 a new parent</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">BALANCED SEARCH TREES</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    10    +    02</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Give 15 a new parent</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">In order</text>
+          <rect x="609.5" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="682" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">5</text>
+          <rect x="766.5" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="839" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">10</text>
+          <rect x="923.5" y="321.5" width="145" height="96" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/><text x="996" y="388.31" fill="#0c1521" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">15</text>
+          <rect x="1080.5" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1153" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">20</text>
+          <rect x="1237.5" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1310" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">25</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Before</text>
+          <text x="996" y="559.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">10 &lt; 15 &lt; 20</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">After</text>
+          <text x="996" y="731.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">10 &lt; 15 &lt; 20</text>
         </svg>
-
-    - id: s2-23-rb-isomorphism
+    - id: red
       contentType: html
-      name: "Sedgewick 2-3 Tree ↔ Red-Black Isomorphism နှင့် CLRS Lemma 13.1 (h ≤ 2 log₂(n+1))"
+      name: Repair only the path we used
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg10b" cx="75%" cy="15%" r="80%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="100%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="grid10b" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 35px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 25px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
-            .body{font:500 19.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
-            .math{font:700 22px ui-monospace,monospace;fill:#e4b363}
-            .tag{font:700 17px system-ui,sans-serif;letter-spacing:2px;fill:#e87a6a}
-            .cite{font:600 16px system-ui,sans-serif;fill:#8c96a8}
-          </style>
-          <rect width="1600" height="900" fill="url(#bg10b)"/>
-          <rect width="1600" height="900" fill="url(#grid10b)"/>
-
-          <text x="90" y="76" class="tag">SEDGEWICK &amp; WAYNE CH. 3.3 (2-3 ISOMORPHISM) · CLRS LEMMA 13.1</text>
-          <text x="90" y="136" class="title">Red-Black Tree ရဲ့ လျှို့ဝှက်ချက်: Red Edge ဆိုတာ 2-3 Tree ရဲ့ အတွင်းကော်ကြိုး (Glue)!</text>
-          <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <!-- Left: 2-3 Node <-> Red-Black Visual Isomorphism -->
-          <text x="90" y="216" class="h2" fill="#e4b363">၁။ 2-3 Tree 3-Node ⟷ Left-Leaning Red-Black Pair</text>
-
-          <!-- 3-node [a | b] -->
-          <g transform="translate(110, 260)">
-            <rect x="30" y="20" width="190" height="66" rx="14" fill="#182133" stroke="#e4b363" stroke-width="2.5"/>
-            <line x1="125" y1="20" x2="125" y2="86" stroke="#e4b363" stroke-width="2"/>
-            <text x="78" y="63" text-anchor="middle" font-size="28" font-weight="800" fill="#f6f1e7">a</text>
-            <text x="172" y="63" text-anchor="middle" font-size="28" font-weight="800" fill="#f6f1e7">b</text>
-            <line x1="55" y1="86" x2="25" y2="155" stroke="#6eb5ff" stroke-width="2.5"/>
-            <line x1="125" y1="86" x2="125" y2="155" stroke="#6eb5ff" stroke-width="2.5"/>
-            <line x1="195" y1="86" x2="225" y2="155" stroke="#6eb5ff" stroke-width="2.5"/>
-            <text x="25" y="180" text-anchor="middle" class="body" fill="#6eb5ff">&lt; a</text>
-            <text x="125" y="180" text-anchor="middle" class="body" fill="#6eb5ff">a..b</text>
-            <text x="225" y="180" text-anchor="middle" class="body" fill="#6eb5ff">&gt; b</text>
-          </g>
-
-          <!-- Isomorphism Arrow -->
-          <text x="415" y="325" text-anchor="middle" font-size="38" font-weight="800" fill="#5fd3a7">⟺</text>
-          <text x="415" y="362" text-anchor="middle" class="body" fill="#5fd3a7">1-to-1 Map</text>
-
-          <!-- Equivalent Red-Black slanted pair -->
-          <g transform="translate(470, 250)">
-            <line x1="175" y1="45" x2="95" y2="115" stroke="#e87a6a" stroke-width="5"/>
-            <line x1="175" y1="45" x2="245" y2="170" stroke="#6eb5ff" stroke-width="2.5"/>
-            <line x1="95" y1="115" x2="40" y2="170" stroke="#6eb5ff" stroke-width="2.5"/>
-            <line x1="95" y1="115" x2="145" y2="170" stroke="#6eb5ff" stroke-width="2.5"/>
-            <circle cx="175" cy="45" r="28" fill="#182133" stroke="#f2ede4" stroke-width="3"/>
-            <text x="175" y="54" text-anchor="middle" font-size="25" font-weight="800" fill="#f6f1e7">b</text>
-            <circle cx="95" cy="115" r="28" fill="#7c2d2d" stroke="#e87a6a" stroke-width="3"/>
-            <text x="95" y="124" text-anchor="middle" font-size="25" font-weight="800" fill="#f6f1e7">a</text>
-            <text x="40" y="196" text-anchor="middle" class="body" fill="#6eb5ff">&lt; a</text>
-            <text x="145" y="196" text-anchor="middle" class="body" fill="#6eb5ff">a..b</text>
-            <text x="245" y="196" text-anchor="middle" class="body" fill="#6eb5ff">&gt; b</text>
-          </g>
-
-          <text x="90" y="510" class="body">• 2-3 Tree မှာ အရွက်တိုင်း အမြင့် အတိအကျ တူ (Perfect Black Balance)!</text>
-          <text x="90" y="550" class="body">• Red link ကို ဖိချလိုက်ရင် 3-node [a|b] ပြန်ဖြစ်လာတာမို့</text>
-          <text x="110" y="586" class="body" fill="#e87a6a">  Red link ၂ ခု ဆက်တိုက် မရှိရ + Path တိုင်း Black-Height တူညီရ!</text>
-          <text x="90" y="646" class="h2" fill="#5fd3a7">Sedgewick LLRB 3-Line Fixup:</text>
-          <text x="90" y="692" class="body">1. Right Red, Left Black → rotateLeft   2. Left-Left Red → rotateRight</text>
-          <text x="90" y="732" class="body">3. Both Children Red → flipColors (4-node split pushing middle key up!)</text>
-
-          <!-- Right: CLRS Lemma 13.1 Induction Proof -->
-          <line x1="825" y1="196" x2="825" y2="765" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-          <text x="865" y="216" class="h2" fill="#6eb5ff">၂။ CLRS Lemma 13.1: h ≤ 2 log₂(n + 1) သက်သေပြချက်</text>
-
-          <text x="865" y="274" class="body" fill="#e4b363">Claim (Structural Induction on height of x):</text>
-          <text x="865" y="314" class="body">Node x အောက် Subtree တွင် အနည်းဆုံး 2^(bh(x)) − 1 nodes ရှိသည်</text>
-
-          <text x="865" y="376" class="body">• Base Case (NIL leaf, height 0): bh = 0 ⇒ 2⁰ − 1 = 0 ✓</text>
-          <text x="865" y="424" class="body">• Inductive Step: Child တစ်ခုချင်းစီရဲ့ black-height ≥ bh(x) − 1:</text>
-          <text x="885" y="472" class="math" fill="#6eb5ff">size(x) ≥ 1 + (2^(bh−1) − 1) + (2^(bh−1) − 1)</text>
-          <text x="885" y="514" class="math" fill="#5fd3a7">        = 2 · 2^(bh−1) − 1 = 2^(bh(x)) − 1  ✓</text>
-
-          <line x1="865" y1="552" x2="1490" y2="552" stroke="rgba(242,237,228,0.14)"/>
-          <text x="865" y="600" class="body">Red ၂ ခု ဆက်တိုက် မရှိရလို့ Root မှ Leaf လမ်းမှာ အနည်းဆုံး တစ်ဝက် Black:</text>
-          <text x="865" y="648" class="math" fill="#e4b363">bh(root) ≥ h / 2  ⇒  n ≥ 2^(h/2) − 1</text>
-          <text x="865" y="698" class="math" fill="#5fd3a7">⇒  h ≤ 2 · log₂(n + 1) = O(log n)   Q.E.D.!</text>
-          <text x="865" y="746" class="body" fill="#8c96a8">(n = 1,000,000,000 ⇒ Worst-case depth ≤ 60 steps!)</text>
-
-          <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
-          <text x="90" y="842" class="cite">Books: CLRS 4th ed., Ch. 13.1 (Lemma 13.1) · Sedgewick &amp; Wayne Ch. 3.3 · Guibas &amp; Sedgewick (FOCS 1978)</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Repair only the path we used</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">BALANCED SEARCH TREES</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    10    +    03</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Repair only the path we used</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Right red</text>
+          <text x="996" y="387.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">rotate left</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Two left reds</text>
+          <text x="996" y="559.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">rotate right</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="150" y="725.98" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="39" font-weight="600" text-anchor="start">Two red children</text>
+          <text x="996" y="731.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">split the colours</text>
         </svg>
-
-    - id: s2b-llrb-insert-trace
-      contentType: html
-      name: "Sorted Keys 1→2→3→4→5 ကို LLRB စည်းမျဉ်း ၃ ကြောင်းဖြင့် လက်တွက် Insert Trace"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="a10-bg2" cx="18%" cy="6%" r="85%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="68%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="a10-grid2" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.038)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 33px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 23px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .body{font:500 18.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 16.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
-            .tag{font:700 16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.6px}
-            .cite{font:600 16px system-ui,sans-serif;fill:#94a3b8}
-          </style>
-          <rect width="1600" height="900" fill="url(#a10-bg2)"/>
-          <rect width="1600" height="900" fill="url(#a10-grid2)"/>
-          <text x="90" y="76" class="tag" fill="#e4b363">HAND TRACE ON SORTED KEYS · SEDGEWICK &amp; WAYNE CH. 3.3 (LLRB)</text>
-          <text x="90" y="132" class="title">Sorted [1, 2, 3, 4, 5] ကို LLRB 3 Rules ဖြင့် လက်တွက် Insert — ဘာလို့ n=31 မှာ h=5 ဖြစ်သလဲ</text>
-
-          <!-- Left Plate: Step-by-step trace 1 -> 5 -->
-          <rect x="90" y="185" width="740" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.36)" stroke-width="1.8"/>
-          <text x="128" y="236" class="tag" fill="#5fd3a7">1. STEP-BY-STEP LLRB TRACE (INSERT 1, 2, 3, 4, 5)</text>
-
-          <rect x="126" y="264" width="668" height="482" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)" stroke-width="1.5"/>
-          <text x="148" y="306" class="math" fill="#6eb5ff">+1: Root = 1(B)                    [h = 1, bh = 1]</text>
-          <line x1="146" y1="326" x2="774" y2="326" stroke="rgba(242,237,228,0.1)"/>
-
-          <text x="148" y="362" class="math" fill="#e4b363">+2: 1(B) → right 2(R) ⇒ Rule 1: rotateLeft(1)</text>
-          <text x="148" y="396" class="body">    Root = 2(B), left = 1(R) — 2-3 Tree 3-Node [1 | 2]!</text>
-          <line x1="146" y1="416" x2="774" y2="416" stroke="rgba(242,237,228,0.1)"/>
-
-          <text x="148" y="452" class="math" fill="#5fd3a7">+3: 2(B) has 1(R) &amp; 3(R) ⇒ Rule 3: flipColors(2)</text>
-          <text x="148" y="486" class="body">    Root = 2(B), left = 1(B), right = 3(B) [4-node split! h=2, bh=2]</text>
-          <line x1="146" y1="506" x2="774" y2="506" stroke="rgba(242,237,228,0.1)"/>
-
-          <text x="148" y="542" class="math" fill="#e4b363">+4: 3(B) → right 4(R) ⇒ Rule 1: rotateLeft(3)</text>
-          <text x="148" y="576" class="body">    2(B) right child becomes 4(B) with left 3(R) [3-node [3|4]]</text>
-          <line x1="146" y1="596" x2="774" y2="596" stroke="rgba(242,237,228,0.1)"/>
-
-          <text x="148" y="632" class="math" fill="#b89cf7">+5: 4(B) has 3(R)&amp;5(R) ⇒ Rule 3 flipColors(4) → 4(R) up!</text>
-          <text x="148" y="668" class="math" fill="#5fd3a7">    2(B) → right 4(R) ⇒ Rule 1 rotateLeft(2) → Root = 4(B)!</text>
-          <text x="148" y="712" class="body" fill="#e4b363">Naive BST မှာ 5 လုံး မျဉ်းတန်း (h=5) ဖြစ်ချိန် LLRB မှာ h=3 ပဲ!</text>
-
-          <!-- Right Plate: Exact Power-of-2 Scaling Table -->
-          <rect x="855" y="185" width="655" height="590" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.36)" stroke-width="1.8"/>
-          <text x="891" y="236" class="tag" fill="#e4b363">2. SORTED [1..2ᵏ−1] → PERFECT ALL-BLACK TREE!</text>
-
-          <rect x="891" y="264" width="584" height="270" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)" stroke-width="1.5"/>
-          <text x="912" y="302" class="math" fill="#94a3b8">Sorted n</text><text x="1194" y="302" text-anchor="end" class="math" fill="#94a3b8">Naive BST</text><text x="1282" y="302" text-anchor="end" class="math" fill="#94a3b8">LLRB h</text><text x="1340" y="302" text-anchor="end" class="math" fill="#94a3b8">bh</text><text x="1454" y="302" text-anchor="end" class="math" fill="#94a3b8">Speedup</text>
-          <line x1="911" y1="316" x2="1455" y2="316" stroke="rgba(242,237,228,0.15)"/>
-          <text x="912" y="352" class="math" fill="#cbd5e1">n = 7 (2³−1)</text><text x="1194" y="352" text-anchor="end" class="math" fill="#cbd5e1">7</text><text x="1282" y="352" text-anchor="end" class="math" fill="#cbd5e1">3</text><text x="1340" y="352" text-anchor="end" class="math" fill="#cbd5e1">3</text><text x="1454" y="352" text-anchor="end" class="math" fill="#cbd5e1">2.3×</text>
-          <text x="912" y="392" class="math" fill="#5fd3a7">n = 31 (2⁵−1)</text><text x="1194" y="392" text-anchor="end" class="math" fill="#5fd3a7">31</text><text x="1282" y="392" text-anchor="end" class="math" fill="#5fd3a7">5</text><text x="1340" y="392" text-anchor="end" class="math" fill="#5fd3a7">5</text><text x="1454" y="392" text-anchor="end" class="math" fill="#5fd3a7">6.2×</text>
-          <text x="912" y="432" class="math" fill="#e4b363">n = 1,023 (2¹⁰−1)</text><text x="1194" y="432" text-anchor="end" class="math" fill="#e4b363">1,023</text><text x="1282" y="432" text-anchor="end" class="math" fill="#e4b363">10</text><text x="1340" y="432" text-anchor="end" class="math" fill="#e4b363">10</text><text x="1454" y="432" text-anchor="end" class="math" fill="#e4b363">102.3×</text>
-          <text x="912" y="472" class="math" fill="#b89cf7">n = 10⁶</text><text x="1194" y="472" text-anchor="end" class="math" fill="#b89cf7">1,000,000</text><text x="1282" y="472" text-anchor="end" class="math" fill="#b89cf7">≤40</text><text x="1340" y="472" text-anchor="end" class="math" fill="#b89cf7">≤20</text><text x="1454" y="472" text-anchor="end" class="math" fill="#b89cf7">25,000×</text>
-          <text x="912" y="512" class="body" fill="#94a3b8">n = 31 (Live Lab) မှာ height = 5, bh = 5 တိတိ ထွက်မယ်!</text>
-
-          <rect x="891" y="556" width="584" height="190" rx="14" fill="rgba(110,181,255,0.08)" stroke="rgba(110,181,255,0.35)" stroke-width="1.5"/>
-          <text x="915" y="596" class="h2" fill="#6eb5ff">Rule Order Matters (3 Lines in Exact Order!):</text>
-          <text x="915" y="638" class="body">① rotateLeft (right-leaning red ကို ဘယ်လှည့်)</text>
-          <text x="915" y="676" class="body">② rotateRight (left-left double red ကို ညာလှည့်)</text>
-          <text x="915" y="714" class="body">③ flipColors (4-node ဖြစ်သွားမှ ခွဲပြီး အပေါ်တွန်းတင်!)</text>
-
-          <rect x="90" y="808" width="1420" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
-          <text x="116" y="842" class="cite">Books: Robert Sedgewick &amp; Kevin Wayne, Algorithms 4e Ch. 3.3 (LLRB Insert Trace) · CLRS Ch. 13.3</text>
-        </svg>
-
-    - id: s3-senior-rb-systems
-      contentType: html
-      name: "Senior Engineer အမြင် — Linux CFS Scheduler၊ C++ std::map နဲ့ Hash vs BST Trade-off"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg10c" cx="50%" cy="15%" r="80%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="100%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="grid10c" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 35px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 22px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
-            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
-            .tag{font:700 17px system-ui,sans-serif;letter-spacing:2px;fill:#6eb5ff}
-            .cite{font:600 16px system-ui,sans-serif;fill:#8c96a8}
-          </style>
-          <rect width="1600" height="900" fill="url(#bg10c)"/>
-          <rect width="1600" height="900" fill="url(#grid10c)"/>
-
-          <text x="90" y="76" class="tag">SENIOR ENGINEER PRODUCTION · CLRS CH. 13 · LINUX KERNEL &amp; STDLIB DESIGN</text>
-          <text x="90" y="136" class="title">Hash Table O(1) ရှိနေရက်နဲ့ Red-Black Tree ကို Linux နဲ့ C++ မှာ ဘာလို့ သုံးနေကြသလဲ</text>
-          <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <text x="90" y="232" class="tag" fill="#5fd3a7">01 · ORDERED RANGE QUERIES</text>
-          <text x="90" y="280" class="h2">Hash Table လုံးဝ မလုပ်နိုင်တဲ့ အလုပ်များ</text>
-          <text x="90" y="334" class="body">• “100 မှ 500 ကြား record အားလုံး”</text>
-          <text x="90" y="376" class="body">• Predecessor / Successor / Floor / Ceil</text>
-          <text x="90" y="418" class="body">• Min / Max + Sorted Iteration O(n)</text>
-          <text x="90" y="486" class="body" fill="#5fd3a7">Linux Kernel CFS CPU Scheduler:</text>
-          <text x="90" y="528" class="body">Virtual runtime အနည်းဆုံး process ကို</text>
-          <text x="90" y="570" class="body">Red-Black Tree ရဲ့ ဘယ်ဘက်အစွန်ဆုံး</text>
-          <text x="90" y="612" class="body">node ကနေ O(1) cache ဖြင့် ရွေးပေး!</text>
-
-          <line x1="560" y1="205" x2="560" y2="755" stroke="rgba(242,237,228,0.12)" stroke-width="1.5"/>
-
-          <text x="600" y="232" class="tag" fill="#e4b363">02 · RED-BLACK VS AVL TREES</text>
-          <text x="600" y="280" class="h2">Read-Heavy vs Write-Heavy Trade-off</text>
-          <text x="600" y="334" class="body">• AVL Tree: h ≤ 1.44 log₂(n) — ပိုတိကျ</text>
-          <text x="600" y="376" class="body">  Read များရင် AVL က အနည်းငယ် ပိုမြန်</text>
-          <text x="600" y="438" class="body" fill="#e4b363">• Red-Black Tree: h ≤ 2.00 log₂(n)</text>
-          <text x="600" y="480" class="body">  Insert မှာ အများဆုံး Rotation 2 ကြိမ်၊</text>
-          <text x="600" y="522" class="body">  Delete မှာ အများဆုံး Rotation 3 ကြိမ်!</text>
-          <text x="600" y="584" class="body">→ Write များတဲ့ C++ std::map, Java</text>
-          <text x="600" y="626" class="body">  TreeMap, Linux epoll မှာ RB-Tree ရွေး!</text>
-
-          <line x1="1065" y1="205" x2="1065" y2="755" stroke="rgba(242,237,228,0.12)" stroke-width="1.5"/>
-
-          <text x="1105" y="232" class="tag" fill="#e87a6a">03 · WHY DATABASES DON'T USE RB</text>
-          <text x="1105" y="280" class="h2">Pointer-Chasing &amp; Disk Pages</text>
-          <text x="1105" y="334" class="body">RB-Tree ဟာ RAM ထဲမှာ အလွန်ကောင်း</text>
-          <text x="1105" y="376" class="body">ပေမဲ့ Node တိုင်း ၁ Key သာ ပါပြီး</text>
-          <text x="1105" y="418" class="body">Heap ပေါ်မှာ ပြန့်ကျဲနေတယ်!</text>
-          <text x="1105" y="486" class="body" fill="#e87a6a">SSD / Disk ပေါ် ရောက်တဲ့အခါ:</text>
-          <text x="1105" y="528" class="body">30 pointer hops = 30 Disk I/O seeks!</text>
-          <text x="1105" y="584" class="body" fill="#5fd3a7">Next Lesson 11 (B-Trees):</text>
-          <text x="1105" y="626" class="body">Page ၁ ခုထဲ Key 512 ခု ထည့်ပြီး</text>
-          <text x="1105" y="668" class="body">Disk Seek 30 မှ 3 ကြိမ်သို့ ချုံ့မယ်!</text>
-
-          <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
-          <text x="90" y="842" class="cite">Books: CLRS 4e Ch. 13 · Sedgewick &amp; Wayne Ch. 3.3 · Linux Kernel rbtree &amp; Java TreeMap</text>
-        </svg>
-
-    - id: s4-recap
-      contentType: html
-      name: "Lesson 10 အနှစ်ချုပ်နဲ့ စာအုပ်ကိုးကားစာရင်း"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg10d" cx="20%" cy="20%" r="80%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="100%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="grid10d" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 25px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
-            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
-            .tag{font:700 17px system-ui,sans-serif;letter-spacing:2px;fill:#5fd3a7}
-            .cite{font:600 16px system-ui,sans-serif;fill:#8c96a8}
-          </style>
-          <rect width="1600" height="900" fill="url(#bg10d)"/>
-          <rect width="1600" height="900" fill="url(#grid10d)"/>
-
-          <text x="90" y="76" class="tag">LESSON 10 RECAP · BALANCED BST &amp; RED-BLACK TREES</text>
-          <text x="90" y="136" class="title">ဒီသင်ခန်းစာက ယူသွားရမယ့် အနှစ်ချုပ် ၄ ချက်</text>
-          <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <text x="90" y="232" class="h2" fill="#6eb5ff">၁။ O(1) Kinematic Rotation</text>
-          <text x="90" y="272" class="body">Subtree β လက်လွှဲပေးပြီး In-Order (α &lt; x &lt; β &lt; y &lt; γ) ကို လုံးဝ မထိခိုက်</text>
-          <line x1="90" y1="305" x2="770" y2="305" stroke="rgba(242,237,228,0.1)"/>
-
-          <text x="90" y="362" class="h2" fill="#e87a6a">၂။ Sedgewick 2-3 Tree Isomorphism</text>
-          <text x="90" y="402" class="body">Red edge သည် 3-node ကော်ကြိုး — 3-line LLRB fixup ဖြင့် အလိုအလျောက် ညှိ</text>
-          <line x1="90" y1="435" x2="770" y2="435" stroke="rgba(242,237,228,0.1)"/>
-
-          <text x="90" y="492" class="h2" fill="#5fd3a7">၃။ CLRS Lemma 13.1: h ≤ 2 log₂(n + 1)</text>
-          <text x="90" y="532" class="body">Sorted [1..31] မှာ Naive BST height 31 မှ Red-Black height 5 သို့ ချုံ့</text>
-          <line x1="90" y1="565" x2="770" y2="565" stroke="rgba(242,237,228,0.1)"/>
-
-          <text x="90" y="622" class="h2" fill="#e4b363">၄။ Production Trade-offs</text>
-          <text x="90" y="662" class="body">Ordered range queries &amp; O(1) rotations → Linux CFS, std::map, Java TreeMap</text>
-
-          <line x1="825" y1="196" x2="825" y2="765" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <text x="870" y="232" class="tag" fill="#e4b363">CANONICAL BOOK REFERENCES</text>
-          <text x="870" y="296" class="h2">• CLRS (4th ed.)</text>
-          <text x="894" y="332" class="body">Ch. 12 (BST) &amp; Ch. 13 (Red-Black Trees, Lemma 13.1)</text>
-          <text x="870" y="400" class="h2">• Robert Sedgewick &amp; Kevin Wayne</text>
-          <text x="894" y="436" class="body">Algorithms (4e), Ch. 3.3 (2-3 Trees &amp; LLRB)</text>
-          <text x="870" y="504" class="h2">• Guibas &amp; Sedgewick (1978)</text>
-          <text x="894" y="540" class="body">"A Dichromatic Framework for Balanced Trees"</text>
-          <line x1="870" y1="600" x2="1480" y2="600" stroke="rgba(242,237,228,0.14)"/>
-          <text x="870" y="646" class="h2" fill="#6eb5ff">Next Lesson 11 → Memory Hierarchy,</text>
-          <text x="870" y="698" class="h2" fill="#6eb5ff">B-Trees &amp; Disk I/O Model</text>
-
-          <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
-          <text x="90" y="842" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 10 Complete — Try TREE_N = 1023 in algorithm.js!</text>
-        </svg>
-
   whiteboardAssets:
-    # Board 1 — LLRB 3 Rebalance Rules Flow (strictly inside 250..1100, 150..650)
-    - {
-        id: r-title,
-        kind: text,
-        x: 265,
-        y: 162,
-        width: 820,
-        height: 46,
-        text: "Sedgewick LLRB: 3-Line Balance Rules",
-        fontSize: 36,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: r-s1,
-        kind: rectangle,
-        x: 265,
-        y: 235,
-        width: 255,
-        height: 145,
-        rounded: true,
-        strokeColor: "#e03131",
-      }
-    - {
-        id: r-s1-t,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 258,
-        width: 255,
-        height: 36,
-        text: "1. Right Red",
-        fontSize: 28,
-        strokeColor: "#e03131",
-      }
-    - {
-        id: r-s1-f,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 318,
-        width: 255,
-        height: 36,
-        text: "rotateLeft(h)",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: r-a1,
-        kind: freedraw,
-        stroke: arrow-right,
-        x: 526,
-        y: 290,
-        width: 38,
-        height: 32,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: r-s2,
-        kind: rectangle,
-        x: 570,
-        y: 235,
-        width: 255,
-        height: 145,
-        rounded: true,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: r-s2-t,
-        kind: text,
-        align: center,
-        x: 570,
-        y: 258,
-        width: 255,
-        height: 36,
-        text: "2. Left-Left",
-        fontSize: 28,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: r-s2-f,
-        kind: text,
-        align: center,
-        x: 570,
-        y: 318,
-        width: 255,
-        height: 36,
-        text: "rotateRight(h)",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: r-a2,
-        kind: freedraw,
-        stroke: arrow-right,
-        x: 831,
-        y: 290,
-        width: 38,
-        height: 32,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: r-s3,
-        kind: rectangle,
-        x: 875,
-        y: 235,
-        width: 215,
-        height: 145,
-        rounded: true,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: r-s3-t,
-        kind: text,
-        align: center,
-        x: 875,
-        y: 258,
-        width: 215,
-        height: 36,
-        text: "3. Both Red",
-        fontSize: 28,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: r-s3-f,
-        kind: text,
-        align: center,
-        x: 875,
-        y: 318,
-        width: 215,
-        height: 36,
-        text: "flipColors(h)",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: r-bot,
-        kind: rectangle,
-        x: 265,
-        y: 440,
-        width: 825,
-        height: 120,
-        rounded: true,
-        strokeColor: "#6741d9",
-      }
-    - {
-        id: r-bot-t,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 482,
-        width: 825,
-        height: 40,
-        text: "Result: Exact 2-3 Tree => h <= 2 log2(n+1)!",
-        fontSize: 30,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: r-chk,
-        kind: freedraw,
-        stroke: check,
-        x: 1020,
-        y: 480,
-        width: 44,
-        height: 44,
-        strokeColor: "#2f9e44",
-      }
-
+    - id: limit-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: Why a tall path cannot hide
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: limit-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: b on every path
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: limit-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: Black
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: limit-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: limit-step2
+      kind: text
+      x: 490
+      y: 319
+      width: 580
+      height: 50
+      text: no red next to red
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: limit-step2-1
+      kind: text
+      x: 285
+      y: 319
+      width: 204
+      height: 50
+      text: Red
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: limit-step3
+      kind: text
+      x: 490
+      y: 393
+      width: 580
+      height: 50
+      text: h ≤ 2b
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: limit-step3-1
+      kind: text
+      x: 285
+      y: 393
+      width: 204
+      height: 50
+      text: Height
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: limit-step4
+      kind: text
+      x: 490
+      y: 467
+      width: 580
+      height: 50
+      text: n ≥ 2ᵇ − 1
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: limit-step4-1
+      kind: text
+      x: 285
+      y: 467
+      width: 204
+      height: 50
+      text: Nodes
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: limit-step5
+      kind: text
+      x: 490
+      y: 541
+      width: 580
+      height: 50
+      text: h ≤ 2 log₂(n + 1)
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: limit-step5-1
+      kind: text
+      x: 285
+      y: 541
+      width: 204
+      height: 50
+      text: Bound
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: limit-step5-2
+      kind: rectangle
+      x: 265
+      y: 529
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
 build:
   voiceProfile: pocket-alba-v1
   seed: 9610
-
 runtime:
   kind: webcontainer
   adapterVersion: 1
@@ -1039,403 +679,596 @@ runtime:
   runCommand: pnpm dev
   expectedPort: 5173
   environment: {}
-
 scenes:
-  - id: bst-rotations-kinematics
-    chapter: Kinematic BST Rotation — Subtree β လက်လွှဲခြင်းနဲ့ In-Order မပြောင်းလဲခြင်း
-    narration: >-
-      [[mark:s1-start]] မင်္ဂလာပါ ခင်ဗျာ။ Algorithm Analysis and Design သင်ခန်းစာ ၁၀ ကနေ
-      ကြိုဆိုပါတယ်။ Binary Search Tree ဟာ မျှတနေရင် ရှာဖွေမှု O of log n မြန်ပေမဲ့
-      စီပြီးသား ၁၊ ၂၊ ၃ ကနေ n အထိ ထည့်လိုက်တာနဲ့ မျဉ်းတန်းကြီး Linked-List ဖြစ်သွားပြီး
-      O of n နှေးသွားပါတယ်။ [[mark:s1-books]] ဒီနေ့မှာ CLRS အခန်း ၁၂ နဲ့ ၁၃၊ Sedgewick and Wayne
-      အခန်း ၃ ဒသမ ၃ နဲ့ Guibas and Sedgewick ရဲ့ ၁၉၇၈ စာတမ်းတို့အပေါ် အခြေခံပြီး Tree Rotations
-      နဲ့ Red-Black Tree ကို ရှင်းရှင်းလင်းလင်း သက်သေပြ လေ့လာကြမယ်။
-      [[mark:s1-rot]] ပုံကို ကြည့်ပါ — CLRS Figure 13.2 ရဲ့ Right-Rotate နဲ့ Left-Rotate ပါ။
-      y အပေါ်မှာ ရှိပြီး x ဘယ်ဘက်အောက်မှာ ရှိတဲ့ Tree ကို ညာဘက် လှည့်ချလိုက်တဲ့အခါ x က
-      Root တက်လာပြီး y က ညာဘက် ဆင်းသွားပါတယ်။ အလယ်က ရွှေရောင် Subtree beta တစ်ခုတည်းသာ
-      x ရဲ့ ညာဘက်ကနေ y ရဲ့ ဘယ်ဘက်ဆီ လက်လွှဲပြောင်းသွားတာပါ။
-      [[mark:s1-proj]] အောက်ဆုံးက အစိမ်းရောင် Number Line ကို ကြည့်ပါ။ လှည့်မပြောင်းခင်ရော
-      ပြောင်းပြီးနောက်ပါ alpha၊ x၊ beta၊ y၊ gamma ဆိုတဲ့ In-Order အစဉ်ဟာ တစ်လုံးမှ မရွေ့ဘဲ
-      Pointer ၃ ခုတည်း O of 1 နဲ့ Tree အမြင့်ကို ညှိပေးနိုင်ပါတယ်။
+  - id: queue
+    chapter: နာမည်စာရင်းမှာ အစဉ်လိုက်ဝင်လာသူတွေ
+    narration: |
+      [[mark:desk]] ဆိုင်က အသင်းဝင်အသစ်တွေ ဝင်လာတိုင်း နံပါတ် တစ်ဆယ်စီ တိုးပေးတယ်။ နံပါတ်အသစ်ရတဲ့သူတိုင်းကို ရှာရ ပိုကြာလာတယ်ဆိုရင် စာရင်းကို ဘယ်လို သိမ်းထားလို့ ဖြစ်မလဲ။
+      [[mark:list]] တစ်ဆယ်၊ နှစ်ဆယ်၊ သုံးဆယ်။
+      [[mark:fall]] Binary search tree မှာ ငယ်ရင် ဘယ်၊ ကြီးရင် ညာဆင်းတယ်။ အသစ်တိုင်း ပိုကြီးနေလို့ ညာချည်း ဆင်းရတယ်။ ဒီပုံစံနဲ့ အယောက်တစ်ထောင်ဆို နောက်ဆုံးလူဆီ ရောက်ဖို့ ဘယ်နှယောက်ကို ဖြတ်သွားရမလဲ။
+      [[mark:choose]] အလယ်က ၂၀ ကို root မှာ တင်ပေးလိုက်ရင် ၁၀ ရော ၃၀ ရော တစ်ဆင့်တည်းနဲ့ ရောက်မယ်။ ရှာတဲ့ စည်းကမ်း မပျက်ဘဲ ဘယ်လို လှည့်ပေးမလဲ။
     sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 12 (BST) & Ch. 13.2 (Rotations, Figure 13.2)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-      - {
-          title: "Robert Sedgewick & Kevin Wayne — Algorithms, 4th ed., Ch. 3.3 (Balanced Search Trees)",
-          url: "https://algs4.cs.princeton.edu/33balanced/",
-        }
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, chs. 12–13 · Search paths and red–black height
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
     actions:
-      - {
-          id: show-s1,
-          type: slide.show,
-          at: { mark: s1-start, offsetMs: -400 },
-          slideId: s1-bst-rotation-kinematics,
-        }
+      - at:
+          mark: desk
+        id: at-desk
+        type: slide.show
+        slideId: keys
       - id: start-runtime
         type: runtime.start
-        at: { mark: s1-books }
+        at:
+          mark: list
         timeoutMs: 45000
-        retry: { maxAttempts: 2, delayMs: 500 }
-      - { id: pt-s1-rot, type: slide.point, at: { mark: s1-rot }, target: { x: 0.50, y: 0.44 } }
-      - { id: pt-s1-proj, type: slide.point, at: { mark: s1-proj }, target: { x: 0.50, y: 0.72 } }
-
-  - id: rotation-pointers-and-five-invariants
-    chapter: RotateRight Pointer ၃ ခု လက်တွက် Trace နဲ့ CLRS Red-Black စည်းမျဉ်း ၅ ချက်
-    narration: >-
-      [[mark:s1b-open]] Rotation ကို ပုံနဲ့ မြင်ရုံတင် မကဘဲ Pointer တစ်ကြောင်းချင်း ဘယ်လို
-      ပြောင်းလဲသွားလဲ ဂဏန်းအစစ်တွေနဲ့ လက်တွက် trace လိုက်ကြည့်မယ်။
-      [[mark:s1b-ptr]] y ၂၀၊ x ၁၀၊ အလယ် Subtree beta ၁၄ နဲ့ ၁၇ ထားပြီး rotateRight ခေါ်ကြည့်ပါ။
-      အဆင့် ၁ — x ကို y dot left ၁၀ ယူပါ။ အဆင့် ၂ — y dot left ကို x dot right — ၁၄ နဲ့ ၁၇
-      လက်လွှဲပေးပါ။ အဆင့် ၃ — x dot right ကို y ၂၀ ချိတ်ပါ။ အဆင့် ၄ — x ကို y ရဲ့ မူလအရောင်
-      ပေးပြီး y ကို Red ပြောင်းပါ။ ၁၄ နဲ့ ၁၇ ဟာ ၁၀ ထက်ကြီးပြီး ၂၀ ထက်ငယ်လို့ ၂၀ ရဲ့ ဘယ်ဘက်မှာ
-      BST စည်းမျဉ်း ၁၀၀ ရာခိုင်နှုန်း မှန်နေပါတယ်။
-      [[mark:s1b-inv1]] ညာဘက်မှာ CLRS အခန်း ၁၃ ဒသမ ၁ ရဲ့ Red-Black စည်းမျဉ်း ၅ ချက် ဘာလို့
-      တစ်ခုချင်း လိုအပ်တာလဲ ကြည့်ပါ။ စည်းမျဉ်း ၁ ကနေ ၃ — Node တိုင်း Red သို့မဟုတ် Black၊
-      Root ဟာ Black၊ NIL leaf ဟာ Black ဖြစ်ခြင်းက Base Case bh ၀ နဲ့ Root split ကို ရှင်းစေပါတယ်။
-      [[mark:s1b-inv2]] အဓိက စည်းမျဉ်း ၄ နဲ့ ၅ ကတော့ Red ၂ ခု ဆက်တိုက် မရှိရဘူး၊ ပြီးတော့
-      Root ကနေ NIL leaf လမ်းတိုင်း Black-Height bh တူညီရမယ်ဆိုတာပါ။ အဲဒီ ၂ ချက် ပေါင်းလိုက်တာနဲ့
-      အရှည်ဆုံးလမ်းဟာ အတိုဆုံးလမ်းရဲ့ ၂ ဆထက် ဘယ်တော့မှ မကျော်တော့ပါဘူး။
+        retry:
+          maxAttempts: 2
+          delayMs: 500
+      - at:
+          mark: list
+        id: at-list
+        readUntil: fall
+        type: slide.point
+        target:
+          x: 0.47906
+          y: 0.35722
+          width: 0.28687
+          height: 0.10667
+      - at:
+          mark: fall
+        id: at-fall
+        type: slide.point
+        target:
+          x: 0.49108
+          y: 0.55811
+          width: 0.26284
+          height: 0.08711
+      - at:
+          mark: choose
+        id: at-choose
+        type: slide.point
+        target:
+          x: 0.57719
+          y: 0.73944
+          width: 0.09062
+          height: 0.10667
+  - id: rotation
+    chapter: အလယ်က ၁၅ ကို မပျောက်စေနဲ့
+    narration: |
+      [[mark:middle]] အလှည့်တစ်ခါ လုပ်တိုင်း မှားလွယ်တာက အစွန်နှစ်ဖက် မဟုတ်ဘူး။ ဒီကြားက အုပ်စုပါ။
+      [[mark:beta]] ၁၅ က ၁၀ ထက် ကြီးပြီး ၂၀ ထက် ငယ်တယ်။ အခု ထိပ်မှာ ၂၀၊ သူ့ဘယ်ဘက်မှာ ၁၀ ရှိတယ်။ ၁၅ က ၁၀ ရဲ့ ဘယ်ဘက်မှာလဲ၊ ညာဘက်မှာလဲ။
+      [[mark:swap]] ၁၀ ရဲ့ ညာဘက်မှာပါ။ အခု ၁၀ ကို ထိပ်တင်ပြီး ၂၀ ကို သူ့ညာဘက် ချပေးလိုက်မယ်။ ၁၅ ကို ဘယ်နေရာ ပို့ပေးမှ အစဉ်မှန်ဦးမလဲ။
+      [[mark:lab]] Preview ထဲမှာ ၁၀ နေရာကို x လို့ မှတ်ပါ။ ၂၀ က y။ သူတို့ကြားက ၁၅ လိုမျိုး တန်ဖိုးတွေ အကုန်လုံးကို အဝါရောင် တြိဂံလေးနဲ့ စုပြထားတယ်။
+      [[mark:before]] ဒီ beta အုပ်စုက အခု x ရဲ့ ညာဘက်မှာ။ ညာကို လှည့်တဲ့အခါ သူ့ဆီ ဆွဲထားတဲ့ အဝါရောင်မျဉ်း ဘယ်ကနေ စ ထွက်လာမလဲ။
+      [[mark:turn]] x ကို အပေါ်တင်လိုက်တယ်။ အခု y က သူ့ညာကလေး ဖြစ်သွားပြီ။
+      [[mark:after]] beta အုပ်စုက y ရဲ့ ဘယ်ဘက်ကို ပြောင်းသွားတယ်။ ဒါမှ x ထက် ကြီးပြီး y ထက် ငယ်တယ်ဆိုတာ ဆက်မှန်မယ်။
+      [[mark:order]] ဘယ်ဘက်အရင်၊ ပြီးမှ မိဘ၊ ပြီးမှ ညာဘက်ကို ဖတ်တဲ့ in order အစဉ်က မပြောင်းဘူး။ ဘယ်သူ့အောက် ဘယ်သူ ရှိတယ်ဆိုတဲ့ ပုံစံပဲ ပြောင်းတာ။
+      [[mark:undo]] ဘယ်ကို တစ်ခါ ပြန်လှည့်တော့ y ပြန်တက်တယ်။ beta လည်း x ရဲ့ ညာဘက်ကို ပြန်ရောက်သွားတယ်။
+      [[mark:move]] ညာလှည့်တဲ့ code ထဲက ဒီတစ်ကြောင်းမှာ beta ကို မိဘဟောင်းရဲ့ ဘယ်ဘက် ချပေးထားတယ်။
+      [[mark:parent]] ပြီးမှ x ရဲ့ ညာဘက်ကို မိဘဟောင်း ချိတ်ပေးတယ်။ အုပ်စုထဲ အလုံးတစ်ထောင် ရှိလည်း တစ်လုံးချင်း လိုက်ပြင်ရသေးလား။ ဆက်ထားတဲ့ လင့်ခ် အနည်းငယ်ပဲ ပြင်ရတာပါ။
     sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 13.1 (Properties of Red-Black Trees) & Ch. 13.2 (Rotations)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
+      - title: Sedgewick & Wayne — Algorithms, 4e, §3.3 · Rotations, color flips and left-leaning red–black trees
+        url: https://algs4.cs.princeton.edu/lectures/keynote/33BalancedSearchTrees-2x2.pdf
     actions:
-      - {
-          id: show-s1b,
-          type: slide.show,
-          at: { mark: s1b-open },
-          slideId: s1b-rotation-pointer-trace,
-        }
-      - { id: pt-s1b-ptr, type: slide.point, at: { mark: s1b-ptr }, target: { x: 0.27, y: 0.50 } }
-      - { id: pt-s1b-i1, type: slide.point, at: { mark: s1b-inv1 }, target: { x: 0.72, y: 0.40 } }
-      - { id: pt-s1b-i2, type: slide.point, at: { mark: s1b-inv2 }, target: { x: 0.72, y: 0.68 } }
-
-  - id: isomorphism-and-height-proof
-    chapter: Sedgewick 2-3 Tree Isomorphism နဲ့ CLRS Lemma 13.1 (h ≤ 2 log₂(n+1))
-    narration: >-
-      [[mark:s2-open]] ကျောင်းသားအများစုဟာ Red-Black Tree ရဲ့ အနီအနက် စည်းမျဉ်း ၅ ချက်ကို
-      အလွတ်ကျက်ပြီး စိတ်ရှုပ်တတ်ကြပါတယ်။ Sedgewick and Wayne အခန်း ၃ ဒသမ ၃ နဲ့ Guibas and Sedgewick
-      ၁၉၇၈ စာတမ်းက ဖော်ထုတ်ပေးတဲ့ လျှို့ဝှက်ချက်ကို မြင်လိုက်ရင် တစ်သက်လုံး မမေ့တော့ပါဘူး။
-      [[mark:s2-iso]] ဘယ်ဘက်ပုံကို ကြည့်ပါ။ 2-3 Tree မှာ Node တစ်ခုထဲ Key ၂ လုံး a နဲ့ b တွဲထည့်ထားတဲ့
-      3-Node ဟာ အရွက်တိုင်း အမြင့် အတိအကျ တူအောင် ထိန်းပေးပါတယ်။ အဲဒီ 3-Node ကို Binary Tree အဖြစ်
-      ပြောင်းရေးချင်တဲ့အခါ b ကို အပေါ်တင်၊ a ကို ဘယ်ဘက်ချပြီး သူတို့ ၂ ယောက်ဟာ တကယ်တော့
-      တစ်အိမ်တည်းသား ဖြစ်ကြောင်း အနီရောင် ကော်ကြိုး Red Edge နဲ့ ဆက်ပြထားတာပါပဲ။
-      [[mark:s2-lemma]] အခု ညာဘက်က CLRS Lemma 13.1 ရဲ့ Structural Induction သက်သေပြချက်ကို ကြည့်ပါ။
-      Black-Height bh of x ရှိတဲ့ Subtree တိုင်းမှာ အနည်းဆုံး internal node 2 power bh minus 1 ခု
-      ရှိကြောင်း Induction နဲ့ ချက်ချင်း သက်သေပြနိုင်ပါတယ်။ [[mark:s2-lemma2]] Red ၂ ခု ဆက်တိုက် မရှိရလို့
-      Root ကနေ Leaf လမ်းတိုင်းမှာ အနည်းဆုံး တစ်ဝက်ဟာ အနက် node တွေ ဖြစ်ရပါမယ်။
-      ဒါကြောင့် bh greater than or equal h over 2 ဖြစ်ပြီး n greater than or equal 2 power h over 2
-      minus 1 — ဆိုလိုတာက အမြင့် h ဟာ 2 log base 2 of n plus 1 ထက် ဘယ်တော့မှ မကျော်ကြောင်း
-      Q.E.D. သက်သေပြပြီး ဖြစ်သွားပါပြီ။
-      [[mark:wb1-open]] Sedgewick ရဲ့ Left-Leaning Red-Black Tree မှာ ဒီ 2-3 Tree balance ကို
-      ထိန်းဖို့ ကုဒ် ၃ ကြောင်းပဲ လိုပါတယ်။ Whiteboard မှာ ကြည့်ကြမယ်။
-      [[mark:wb1-s1]] စည်းမျဉ်း ၁ — ညာဘက် child Red ဖြစ်ပြီး ဘယ်ဘက် Black ဖြစ်နေရင် Left-Leaning
-      ဖြစ်အောင် rotateLeft လှည့်ပါ။ [[mark:wb1-s2]] စည်းမျဉ်း ၂ — ဘယ်ဘက် child ရော သူ့ဘယ်ဘက်
-      မြေးပါ ၂ ခုဆက်တိုက် Red ဖြစ်နေရင် rotateRight လှည့်ပါ။ [[mark:wb1-s3]] စည်းမျဉ်း ၃ —
-      ဘယ်ညာ child ၂ ခုလုံး Red ဖြစ်သွားရင် 4-node ကို ခွဲထုတ်တဲ့ flipColors လုပ်ပြီး အလယ် key ကို
-      အပေါ် တွန်းတင်လိုက်ပါ။ [[mark:wb1-bot]] ဒီ ၃ ကြောင်းတည်းနဲ့ ဘယ် Sorted Input ဝင်ဝင်
-      2-3 Tree လို အတိအကျ မျှတနေမှာ ဖြစ်ပါတယ်။
-    sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 13.1 (Lemma 13.1: Red-Black Tree Height Proof)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-      - {
-          title: "Robert Sedgewick & Kevin Wayne — Algorithms, 4th ed., Ch. 3.3 (Left-Leaning Red-Black Trees)",
-          url: "https://algs4.cs.princeton.edu/33balanced/",
-        }
-      - {
-          title: "Leonidas J. Guibas & Robert Sedgewick — A Dichromatic Framework for Balanced Trees (FOCS, 1978)",
-          url: "https://dl.acm.org/doi/10.1109/SFCS.1978.3",
-        }
-    actions:
-      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-23-rb-isomorphism }
-      - { id: pt-s2-iso, type: slide.point, at: { mark: s2-iso }, target: { x: 0.27, y: 0.44 } }
-      - { id: pt-s2-lem, type: slide.point, at: { mark: s2-lemma }, target: { x: 0.73, y: 0.56 } }
-      - { id: close-s2, type: slide.close, at: { mark: wb1-open } }
-      - {
-          id: wb1-open,
-          type: whiteboard.apply,
-          at: { mark: wb1-open },
-          open: true,
-          upsertIds: [r-title],
-          drawMs: 700,
-        }
-      - {
-          id: wb1-s1,
-          type: whiteboard.apply,
-          at: { mark: wb1-s1 },
-          upsertIds: [r-s1, r-s1-t, r-s1-f],
-          drawMs: 1000,
-        }
-      - {
-          id: wb1-s2,
-          type: whiteboard.apply,
-          at: { mark: wb1-s2 },
-          upsertIds: [r-a1, r-s2, r-s2-t, r-s2-f],
-          drawMs: 1200,
-        }
-      - {
-          id: wb1-s3,
-          type: whiteboard.apply,
-          at: { mark: wb1-s3 },
-          upsertIds: [r-a2, r-s3, r-s3-t, r-s3-f],
-          drawMs: 1200,
-        }
-      - {
-          id: wb1-bot,
-          type: whiteboard.apply,
-          at: { mark: wb1-bot },
-          upsertIds: [r-bot, r-bot-t, r-chk],
-          drawMs: 1000,
-        }
-
-  - id: llrb-sorted-insert-trace
-    chapter: Sorted 1→5 ကို LLRB စည်းမျဉ်း ၃ ကြောင်းနဲ့ လက်တွက် Insert Trace
-    narration: >-
-      [[mark:s2b-open]] LLRB စည်းမျဉ်း ၃ ကြောင်းက Sorted Input ကို ဘယ်လို အလိုအလျောက်
-      ပိရမစ်ဖြစ်အောင် ခေါက်သိမ်းပေးသလဲ ၁ ကနေ ၅ အထိ လက်တွက် trace လိုက်ကြည့်မယ်။
-      [[mark:s2b-13]] ၁ ထည့်တော့ Root ၁ အနက်ပါ။ ၂ ထည့်တော့ ၁ ရဲ့ ညာဘက်မှာ ၂ အနီကျလို့ စည်းမျဉ်း ၁
-      rotateLeft လှည့်ပြီး Root ၂ အနက်၊ ဘယ်ဘက် ၁ အနီ — 3-node ဖြစ်သွားပါတယ်။ ၃ ထည့်တော့
-      ၂ ရဲ့ သား ၁ နဲ့ ၃ နှစ်ခုလုံး အနီဖြစ်သွားလို့ စည်းမျဉ်း ၃ flipColors နဲ့ 4-node ခွဲချလိုက်ကာ
-      Root ၂ အနက်၊ ဘယ် ၁ အနက်၊ ညာ ၃ အနက် — height ၂ ဖြစ်သွားပါတယ်။
-      [[mark:s2b-45]] ၄ ထည့်တော့ ၃ မှာ rotateLeft၊ ၅ ထည့်တော့ ၄ မှာ flipColors လုပ်ပြီး ၄ အနီ
-      အပေါ်တက်လာလို့ ၂ မှာ rotateLeft ထပ်လှည့်ကာ Root ၄ အနက် ဖြစ်သွားပါတယ်။
-      [[mark:s2b-tbl]] ညာဘက်ဇယားကို ကြည့်ပါ။ Sorted ၁ ကနေ 2 power k minus 1 အထိ ထည့်တိုင်း
-      LLRB ဟာ အမြင့် k တိတိ ရှိတဲ့ All-Black Perfect Tree ဖြစ်ပေါ်စေလို့ n ၃၁ မှာ Naive ၃၁ နဲ့
-      ယှဉ်ရင် height ၅၊ n ၁,၀၂၃ မှာ height ၁၀ — အဆ ၁၀၀ ပိုနိမ့်ပါတယ်။ စည်းမျဉ်း ၃ ကြောင်းကို
-      rotateLeft၊ rotateRight၊ flipColors အစဉ်အတိုင်း ရေးဖို့လည်း အရေးကြီးပါတယ်။
-      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး Kinematic Rotation SVG ကို
-      ကိုယ်တိုင် ဘယ်လှည့်ညာလှည့် ကြည့်ကာ၊ algorithm.js ထဲမှာ LLRB စည်းမျဉ်း ၃ ကြောင်း ထည့်ရေးပြီး
-      Sorted ၁ ကနေ ၃၁ ပေါ်မှာ Naive BST အမြင့် ၃၁ နဲ့ Red-Black အမြင့် ၅ ကို မျက်မြင် ယှဉ်ကြည့်ကြမယ်။
-    sources:
-      - {
-          title: "Robert Sedgewick & Kevin Wayne — Algorithms, 4th ed., Ch. 3.3 (LLRB Insert Trace)",
-          url: "https://algs4.cs.princeton.edu/33balanced/",
-        }
-    actions:
-      - { id: wb1-close, type: whiteboard.apply, at: { mark: s2b-open }, open: false }
-      - { id: show-s2b, type: slide.show, at: { mark: s2b-open }, slideId: s2b-llrb-insert-trace }
-      - { id: pt-s2b-13, type: slide.point, at: { mark: s2b-13 }, target: { x: 0.28, y: 0.44 } }
-      - { id: pt-s2b-45, type: slide.point, at: { mark: s2b-45 }, target: { x: 0.28, y: 0.72 } }
-      - { id: pt-s2b-tb, type: slide.point, at: { mark: s2b-tbl }, target: { x: 0.72, y: 0.50 } }
-      - { id: close-s2b, type: slide.close, at: { mark: open-lab } }
+      - at:
+          mark: middle
+        id: at-middle
+        type: slide.show
+        slideId: between
+      - at:
+          mark: beta
+        id: at-beta
+        type: slide.point
+        target:
+          x: 0.57719
+          y: 0.35722
+          width: 0.09062
+          height: 0.10667
+      - at:
+          mark: swap
+        id: at-swap
+        type: slide.point
+        target:
+          x: 0.49108
+          y: 0.55811
+          width: 0.26284
+          height: 0.08711
+      - id: leave-lab
+        type: slide.close
+        at:
+          mark: lab
       - id: wait-ready
         type: runtime.waitForReady
-        at: { mark: open-lab }
+        at:
+          mark: lab
         timeoutMs: 30000
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: open-preview
         type: preview.open
-        at: { afterAction: wait-ready }
+        at:
+          afterAction: wait-ready
         timeoutMs: 10000
         mode: docked
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: expect-lab-title
         type: expect.preview
-        at: { afterAction: open-preview }
+        at:
+          afterAction: open-preview
         timeoutMs: 5000
-        target: { by: testId, value: lab-title }
-        textContains: "Kinematic Rotation"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: lab-title
+        textContains: Kinematic Rotation
+        retry:
+          maxAttempts: 3
+          delayMs: 250
       - id: collapse-dock
         type: runtime.collapseDock
-        at: { afterAction: expect-lab-title }
-
-  - id: live-rotation-exploration
-    chapter: လက်တွေ့ Lab အပိုင်း ၁ — Kinematic Rotation SVG နဲ့ Naive BST ပြိုကျမှု စမ်းသပ်မယ်
-    narration: >-
-      [[mark:l1-open]] ညာဘက် Live Lab အပေါ် SVG မှာ y Root ဖြစ်နေပြီး ရွှေရောင် beta ဟာ x ရဲ့
-      ညာဘက်မှာ တွဲနေတာကို ကြည့်ပါ။ အောက်ဆုံး အစိမ်းရောင် မျဉ်းပေါ်မှာ alpha၊ x၊ beta၊ y၊ gamma
-      အစဉ်လိုက် တန်းစီနေပါတယ်။
-      [[mark:l1-rotr]] Rotate Right နှိပ်လိုက်မယ်။ x က Root တက်သွားပြီး beta ဟာ y ရဲ့ ဘယ်ဘက်ဆီ
-      ချက်ချင်း ကူးသွားပေမဲ့ အောက်က အစိမ်းရောင် In-Order line alpha x beta y gamma က
-      တစ်မီလီမီတာမှ မရွေ့ပါဘူး။
-      [[mark:l1-rotl]] Rotate Left ပြန်နှိပ်လိုက်ရင်လည်း မူလ Root y ပုံစံ အတိအကျ ပြန်ဖြစ်သွားပါတယ်။
-      Rotation နှစ်ခုဟာ တစ်ခုနဲ့တစ်ခု ပြောင်းပြန် inverse တွေပါ။
-      [[mark:l1-run1]] အခု အောက်အကွက်မှာ Insert 1 to 31 နှိပ်ကြည့်မယ်။ LLRB fixup စည်းမျဉ်း
-      မထည့်ရသေးလို့ နှစ်ခုလုံး height ၃၁ — တုတ်ချောင်းကြီးလို ပြိုကျနေတာ တွေ့ရပါတယ်။
-    sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 12 & 13.2 (BST Degeneration & Rotation Invariance)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
-      - {
-          id: pt-rot,
-          type: preview.point,
-          at: { mark: l1-open },
-          target: { by: testId, value: rot-panel },
-        }
+        at:
+          afterAction: expect-lab-title
+      - at:
+          mark: before
+        id: at-before
+        type: preview.point
+        target:
+          by: testId
+          value: middle-subtree
       - id: click-rotr
         type: preview.click
-        at: { mark: l1-rotr }
+        at:
+          mark: turn
         timeoutMs: 5000
-        target: { by: testId, value: rot-right-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: rot-right-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-rotr
         type: expect.preview
-        at: { afterAction: click-rotr }
+        at:
+          afterAction: click-rotr
         timeoutMs: 5000
-        target: { by: testId, value: rot-state }
-        textContains: "Root = x"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: rot-state
+        textContains: Root = x
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: after
+        id: at-after
+        type: preview.point
+        target:
+          by: testId
+          value: middle-subtree
+      - at:
+          mark: order
+        id: at-order
+        type: preview.point
+        target:
+          by: testId
+          value: inorder-badge
       - id: click-rotl
         type: preview.click
-        at: { mark: l1-rotl }
+        at:
+          mark: undo
         timeoutMs: 5000
-        target: { by: testId, value: rot-left-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: rot-left-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-rotl
         type: expect.preview
-        at: { afterAction: click-rotl }
+        at:
+          afterAction: click-rotl
         timeoutMs: 5000
-        target: { by: testId, value: rot-state }
-        textContains: "Root = y"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - id: click-t1
-        type: preview.click
-        at: { mark: l1-run1 }
-        timeoutMs: 5000
-        target: { by: testId, value: run-trees-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
-      - id: expect-bst-31
-        type: expect.preview
-        at: { afterAction: click-t1 }
-        timeoutMs: 5000
-        target: { by: testId, value: bst-height }
-        textContains: "height 31"
-        retry: { maxAttempts: 3, delayMs: 250 }
-
-  - id: live-llrb-fixup-code
-    chapter: လက်တွေ့ Lab အပိုင်း ၂ — LLRB စည်းမျဉ်း ၃ ကြောင်း ထည့်ရေးပြီး Height 31 → 5 ပြောင်းမယ်
-    narration: >-
-      [[mark:l2-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက putRedBlack ဖန်ရှင်ကို ကြည့်ပါ။ အပေါ်မှာ
-      rotateLeft၊ rotateRight နဲ့ flipColors ဖန်ရှင်တွေ အသင့် ရေးထားပြီးသားပါ။ လက်ရှိ
-      putRedBlack က ရိုးရိုး BST insert ပဲ လုပ်နေလို့ height ၃၁ ဖြစ်နေတာပါ။
-      [[mark:l2-type]] ခုနက လက်တွက် trace လိုက်ပြခဲ့တဲ့ Sedgewick LLRB စည်းမျဉ်း ၃ ကြောင်း —
-      rotateLeft၊ rotateRight နဲ့ flipColors ကို အစဉ်အတိုင်း အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
-      [[mark:l2-run2]] Vite reload ဖြစ်သွားပြီဆိုတော့ Insert 1 to 31 ကို ပြန်နှိပ်ကြည့်မယ်။
-      [[mark:l2-res]] ကြည့်လိုက်ပါ။ Naive BST က height ၃၁ တုတ်ချောင်းကြီး ဖြစ်နေချိန်မှာ
-      ကျွန်တော်တို့ရဲ့ ၃ ကြောင်းတည်း Red-Black Tree က ခုနက ဇယားအတိုင်း height ၅၊ black-height ၅
-      ရှိတဲ့ အပြည့်အဝ မျှတတဲ့ ပိရမစ်ကြီး ဖြစ်သွားပါပြီ။
-    sources:
-      - {
-          title: "Robert Sedgewick & Kevin Wayne — Algorithms, 4th ed., Ch. 3.3 (LLRB Implementation)",
-          url: "https://algs4.cs.princeton.edu/33balanced/",
-        }
-    actions:
-      - id: sel-rb
-        type: editor.select
-        at: { mark: l2-sel }
+        target:
+          by: testId
+          value: rot-state
+        textContains: Root = y
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: move
+        id: at-move
+        type: editor.point
         target:
           file: algorithm.js
-          text: "export function putRedBlack(h, key) {"
+          text: h.left = x.right
+          occurrence: 1
+      - at:
+          mark: parent
+        id: at-parent
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: x.right = h;
+          occurrence: 1
+  - id: colour
+    chapter: အရောင်တွေက ဘာကို ထိန်းပေးတာလဲ
+    narration: |
+      [[mark:proof]] အလှည့် ဘယ်နှခါ လုပ်ရမလဲ မှန်းမနေဖို့ လမ်းတစ်လမ်းချင်းမှာ အရောင်နဲ့ စည်းကမ်းထားမယ်။ ဒီမှာ အမြင့်ကို လမ်းပေါ်က node အရေအတွက်နဲ့ ရေမယ်။
+      [[mark:black]] root ကို အနက်ထားတယ်။ root ကနေ အောက်ဆုံး အလွတ်နေရာအထိ ဘယ်လမ်းလိုက်လိုက် အနက်ရောင် node အရေအတွက် တူရမယ်။ အလွတ်ကို ချန်ပြီး ရေထားတာကို b လို့ မှတ်မယ်။
+      [[mark:red]] အနီနဲ့ အနီ ဆက်နေခွင့် မရှိဘူး။ အနက်တစ်လုံးအောက်မှာ အနီတစ်လုံး ဝင်နိုင်တယ်။ နောက်တစ်လုံး အနီ ထပ်ဝင်လို့ မရတော့ဘူး။
+      [[mark:twice]] ဒါဆို အရှည်ဆုံးလမ်းမှာ အနက်တွေကြား အနီ အပြည့်ဝင်ရင်တောင် b ရဲ့ နှစ်ဆပဲ ရှိနိုင်တော့တယ်။
+      [[mark:least]] အနီတွေ ဖယ်စဉ်းစားရင်တောင် လမ်းတိုင်းမှာ အနက် b လုံး ပြည့်ဖို့ တစ်၊ နှစ်၊ လေးနဲ့ အထပ်တိုင်း နှစ်ဆစီ လိုမယ်။ အနည်းဆုံး ၂ ကို b ထပ်တင်ပြီး ၁ နုတ်ထားသလောက် ရှိရမယ်။
+      [[mark:log]] ဒါကြောင့် b က n အပေါင်း ၁ ရဲ့ log base ၂ ထက် မကြီးနိုင်ဘူး။ နှစ်ဆယူရင်လည်း အမြင့်က log n နှုန်းထဲမှာပဲ။
+      [[mark:return]] အနက်ရောင် အရေအတွက်ကို လမ်းတိုင်း လိုက်စစ်ဖို့ အရေးကြီးတယ်။ ဘယ်စွန်းလမ်း တစ်ခုပဲ ရေကြည့်ရုံနဲ့ ကျန်တာ မှန်မမှန် သိနိုင်ပါ့မလား။
+    sources:
+      - title: Sedgewick & Wayne — Algorithms, 4e, §3.3 · Rotations, color flips and left-leaning red–black trees
+        url: https://algs4.cs.princeton.edu/lectures/keynote/33BalancedSearchTrees-2x2.pdf
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, chs. 12–13 · Search paths and red–black height
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    actions:
+      - at:
+          mark: proof
+        id: at-proof
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - limit-title
+        drawMs: 670
+      - at:
+          mark: black
+        id: at-black
+        type: whiteboard.apply
+        upsertIds:
+          - limit-step1
+          - limit-step1-1
+          - limit-step1-2
+        drawMs: 1275
+      - at:
+          mark: red
+        id: at-red
+        type: whiteboard.apply
+        upsertIds:
+          - limit-step2
+          - limit-step2-1
+        drawMs: 850
+      - at:
+          mark: twice
+        id: at-twice
+        type: whiteboard.apply
+        upsertIds:
+          - limit-step3
+          - limit-step3-1
+        drawMs: 850
+      - at:
+          mark: least
+        id: at-least
+        type: whiteboard.apply
+        upsertIds:
+          - limit-step4
+          - limit-step4-1
+        drawMs: 850
+      - at:
+          mark: log
+        id: at-log
+        type: whiteboard.apply
+        upsertIds:
+          - limit-step5
+          - limit-step5-1
+          - limit-step5-2
+        drawMs: 1275
+      - at:
+          mark: return
+        id: at-return
+        type: whiteboard.point
+        target:
+          assetId: limit-step1
+  - id: repair
+    chapter: ဘယ်ဘက်ကို ယိမ်းထားမယ်
+    narration: |
+      [[mark:rules]] အခု သုံးမယ့် left leaning red black tree မှာ အနီလင့်ခ် တစ်ဖက်တည်း ရှိရင် ဘယ်ဘက်မှာပဲ ထားမယ်။ တန်ဖိုးအသစ်ကို အနီနဲ့ အရင် ထည့်တယ်။ ဒါမှ လမ်းတစ်လမ်းတည်း အနက်ပိုမသွားမှာ။
+      [[mark:right]] ညာဘက် တစ်ဖက်တည်း နီနေရင် ဘယ်ကို လှည့်ပြီး အနီကို ဘယ်ဘက် ပို့ပေးမယ်။
+      [[mark:left]] ဘယ်ဘက် အနီနှစ်ဆင့် ဆက်နေရင် အလယ်ကတစ်လုံး တက်လာအောင် ညာကို လှည့်မယ်။
+      [[mark:split]] ကလေးနှစ်ယောက်စလုံး နီနေရင် သူတို့ကို အနက်ပြောင်း၊ မိဘကို အနီပို့မယ်။ အောက်ကနေ ပြန်တက်လာရင်း လုပ်တာမို့ အပေါ်မှာ ထပ်ပြင်စရာရှိရင်လည်း ဆက်ပြင်နိုင်တယ်။
+    sources:
+      - title: Sedgewick & Wayne — Algorithms, 4e, §3.3 · Rotations, color flips and left-leaning red–black trees
+        url: https://algs4.cs.princeton.edu/lectures/keynote/33BalancedSearchTrees-2x2.pdf
+    actions:
+      - id: leave-rules
+        type: whiteboard.apply
+        at:
+          mark: rules
+        open: false
+      - at:
+          mark: rules
+        id: at-rules
+        type: slide.show
+        slideId: red
+      - at:
+          mark: right
+        id: at-right
+        type: slide.point
+        target:
+          x: 0.50162
+          y: 0.367
+          width: 0.24177
+          height: 0.08711
+      - at:
+          mark: left
+        id: at-left
+        type: slide.point
+        target:
+          x: 0.49108
+          y: 0.55811
+          width: 0.26284
+          height: 0.08711
+      - at:
+          mark: split
+        id: at-split
+        type: slide.point
+        target:
+          x: 0.43841
+          y: 0.74922
+          width: 0.36819
+          height: 0.08711
+  - id: run
+    chapter: အမြင့်ရှိသလောက် တကယ် ရှာရသလား
+    narration: |
+      [[mark:back]] အဖွဲ့ဝင် ၃၁ ယောက် စီထားပြီးသား အတိုင်း ထည့်မယ်။ ထည့်ရုံပဲ ထည့်တဲ့ tree ရဲ့ အမြင့်ကို အရင် ခန့်မှန်းကြည့်ပါ။
+      [[mark:plain]] ၁ ကနေ ၃၁ အထိ တစ်ခုပြီးတစ်ခု ထည့်လိုက်တယ်။ အရောင် ထိန်းတဲ့အဆင့် မပါသေးဘူး။
+      [[mark:long]] ၃၁ ထပ်။ အရှည် တစ်ချောင်းတည်း ဖြစ်သွားတယ်။ ဒီလို စာရင်းမှာ နောက်ဆုံးလူ ရှာရင် တစ်ယောက်မှ ကျော်မသွားနိုင်ဘူး။
+      [[mark:where]] ထည့်မယ့်နေရာအထိ အရင် ဆင်းသွားပြီးမှ ပြန်တက်လာတဲ့ လမ်းပေါ်မှာ စည်းကမ်း သုံးချက်ကို အစဉ်လိုက် စစ်မယ်။
+      [[mark:write]] နေရာတိုင်း ပြန်ရှာနေဖို့ မလိုဘူး။ အသစ်ထည့်ခဲ့တဲ့ လမ်းပေါ်က အုပ်စုတွေမှာပဲ ပြင်စရာ ပေါ်လာတာ။
+      [[mark:a]] ညာဘက် တစ်ဖက်တည်း နီတာကို အရင်ပြင်တယ်။
+      [[mark:b]] ဘယ်အနီ နှစ်ဆင့်ဆက်ရင် အလယ်လုံး တက်လာအောင် လှည့်တယ်။
+      [[mark:c]] နှစ်ဖက်စလုံး နီရင် အရောင်ကို အပေါ်တစ်ဆင့် ပို့တယ်။ စစ်ဆေးချက် သုံးခုကို တစ်ခုပြီးတစ်ခု ဆက်စစ်ဖို့ လိုတာ အရင်တစ်ခု ပြင်ပြီးမှ နောက်တစ်မျိုး ပေါ်လာနိုင်လို့ပါ။
+      [[mark:paint]] နောက်ဆုံး root ကို အနက်ရောင် ပြန်ထားတယ်။ လမ်းအားလုံး root ကနေ ဖြတ်တော့ အနက်တိုးရင်လည်း အားလုံး အတူတူပဲ တိုးတယ်။
+      [[mark:run]] အရင် ၃၁ ယောက်ကိုပဲ ပြန်ထည့်လိုက်မယ်။ ဒီတစ်ခါ လမ်းတိုင်းရဲ့ အနက်ရောင် အရေအတွက်ကိုလည်း တိုက်စစ်ထားတယ်။
+      [[mark:height]] အမြင့် ၅၊ အနက်ရောင်လည်း လမ်းတိုင်းမှာ ၅။ ဒီအပုံက အပြည့် ဖြစ်သွားလို့ နှစ်ခု တူနေတာ။ အမြဲတူဖို့ လိုတာလား။
+    sources:
+      - title: Sedgewick & Wayne — Algorithms, 4e, §3.3 · Rotations, color flips and left-leaning red–black trees
+        url: https://algs4.cs.princeton.edu/lectures/keynote/33BalancedSearchTrees-2x2.pdf
+    actions:
+      - id: leave-back
+        type: slide.close
+        at:
+          mark: back
+      - id: click-t1
+        type: preview.click
+        at:
+          mark: plain
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: run-trees-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-bst-31
+        type: expect.preview
+        at:
+          afterAction: click-t1
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: bst-height
+        textContains: height 31
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: long
+        id: at-long
+        type: preview.point
+        target:
+          by: testId
+          value: bst-height
+      - at:
+          mark: where
+        id: at-where
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: putRedBlack
           occurrence: 1
       - id: type-rb
         type: editor.type
-        at: { mark: l2-type }
+        at:
+          mark: write
         cadence: block
         target:
           file: algorithm.js
-          after: "  else if (key > h.key) h.right = putRedBlack(h.right, key);\n"
+          after: |2
+              else if (key > h.key) h.right = putRedBlack(h.right, key);
           occurrence: 1
-        text: "  if (isRed(h.right) && !isRed(h.left)) h = rotateLeft(h);\n  if (isRed(h.left) && isRed(h.left.left)) h = rotateRight(h);\n  if (isRed(h.left) && isRed(h.right)) flipColors(h);\n"
+        text: |2
+            if (isRed(h.right) && !isRed(h.left)) h = rotateLeft(h);
+            if (isRed(h.left) && isRed(h.left.left)) h = rotateRight(h);
+            if (isRed(h.left) && isRed(h.right)) flipColors(h);
+      - id: check-edit-1
+        type: expect.file
+        at:
+          afterAction: type-rb
+        path: algorithm.js
+        contains: |-
+          if (isRed(h.right) && !isRed(h.left)) h = rotateLeft(h);
+            if (isRed(h.left) && isRed(h.left.left)) h = rotateRight(h);
+            if (isRed(h.left) && isRed(h.right)) flipColors(h);
       - id: expect-reload
         type: expect.preview
-        at: { afterAction: type-rb }
+        at:
+          afterAction: check-edit-1
         timeoutMs: 8000
-        target: { by: testId, value: lab-title }
-        textContains: "Kinematic Rotation"
-        retry: { maxAttempts: 3, delayMs: 500 }
-      - id: click-t2
-        type: preview.click
-        at: { mark: l2-run2 }
-        timeoutMs: 5000
-        target: { by: testId, value: run-trees-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
-      - id: expect-rb-5
-        type: expect.preview
-        at: { afterAction: click-t2 }
-        timeoutMs: 5000
-        target: { by: testId, value: rb-height }
-        textContains: "height 5"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - {
-          id: pt-duel,
-          type: preview.point,
-          at: { mark: l2-res },
-          target: { by: testId, value: height-panel },
-        }
-
-  - id: senior-rb-systems
-    chapter: Senior Engineer အမြင် — Linux CFS၊ AVL vs RB နဲ့ Database မှာ ဘာလို့ မသုံးသလဲ
-    narration: >-
-      [[mark:s3-open]] Hash Table O of 1 ရှိနေရက်နဲ့ Linux kernel နဲ့ C++ standard library
-      တွေမှာ Red-Black Tree ကို ဘာလို့ သုံးနေကြသလဲ ၃ ချက် ကြည့်ကြမယ်။
-      [[mark:s3-ord]] ပထမ — Ordered Range Queries ပါ။ Hash Table ဟာ ၁၀၀ ကနေ ၅၀၀ ကြား record တွေ
-      ရှာတာ၊ Floor နဲ့ Ceiling ရှာတာ လုံးဝ မလုပ်နိုင်ပါဘူး။ Linux CFS CPU Scheduler ဟာ
-      virtual runtime အနည်းဆုံး process ကို Red-Black Tree ရဲ့ ဘယ်ဘက်အစွန်ဆုံး node ကနေ
-      အမြဲ O of 1 cache နဲ့ ရွေးပေးပါတယ်။
-      [[mark:s3-avl]] ဒုတိယ — AVL Tree vs Red-Black Tree trade-off ပါ။ AVL ဟာ height 1.44 log n
-      ပိုတိကျပေမဲ့ write တိုင်း rotation များနိုင်ပြီး၊ Red-Black Tree က Insert မှာ rotation
-      အများဆုံး ၂ ကြိမ်၊ Delete မှာ အများဆုံး ၃ ကြိမ်ပဲ လုပ်ရလို့ write များတဲ့ C++ std map နဲ့
-      Java TreeMap မှာ Red-Black ကို ရွေးကြပါတယ်။
-      [[mark:s3-disk]] တတိယ — ဒါပေမဲ့ PostgreSQL နဲ့ MySQL လို Database disk index တွေမှာတော့
-      Red-Black Tree မသုံးကြပါဘူး။ Node တစ်ခုမှာ Key တစ်လုံးတည်း ပါလို့ SSD ပေါ်မှာ pointer
-      ၃၀ ခါ ခုန်ဖတ်ရင် နှေးလွန်းပါတယ်။ အဲဒီပြဿနာကို နောက်သင်ခန်းစာ ၁၁ — B-Trees နဲ့
-      ဖြေရှင်းသွားမှာ ဖြစ်ပါတယ်။
-    sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 13 (Red-Black Trees vs AVL & Applications)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-senior-rb-systems }
-      - { id: pt-s3-1, type: slide.point, at: { mark: s3-ord }, target: { x: 0.19, y: 0.50 } }
-      - { id: pt-s3-2, type: slide.point, at: { mark: s3-avl }, target: { x: 0.50, y: 0.50 } }
-      - { id: pt-s3-3, type: slide.point, at: { mark: s3-disk }, target: { x: 0.80, y: 0.50 } }
-
-  - id: recap-and-handover
-    chapter: အနှစ်ချုပ်နဲ့ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်း
-    narration: >-
-      [[mark:s4-open]] သင်ခန်းစာ ၁၀ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
-      [[mark:s4-12]] ပထမ — O of 1 Kinematic Rotation ဟာ Subtree beta ကို လက်လွှဲပေးပြီး
-      In-Order အစဉ်ကို လုံးဝ မထိခိုက်ပါဘူး။ ဒုတိယ — Sedgewick ရဲ့ 2-3 Tree Isomorphism က
-      Red edge ကို 3-node ကော်ကြိုးအဖြစ် ရှင်းပြပြီး LLRB ၃ ကြောင်းနဲ့ အလိုအလျောက် ညှိပေးပါတယ်။
-      [[mark:s4-34]] တတိယ — CLRS Lemma 13.1 Induction ဖြင့် အမြင့် h less than or equal 2 log n plus 1
-      ဖြစ်ကြောင်း သက်သေပြခဲ့ပါတယ်။ စတုတ္ထ — Range queries နဲ့ O of 1 rotations ကြောင့် Linux CFS
-      နဲ့ C++ std map မှာ သုံးကြပါတယ်။
-      [[mark:s4-try]] အခု ဒီနေရာမှာ Pause လုပ်ပြီး algorithm.js ထိပ်က TREE_N ကို ၃၁ ကနေ ၁,၀၂၃
-      ပြောင်းပြီး Insert နှိပ်ကြည့်ပါ။ Naive BST အမြင့် ၁,၀၂၃ ဖြစ်ချိန် Red-Black Tree ဟာ
-      အမြင့် ၁၀ တိတိ ဖြစ်နေတာကို ကိုယ်တိုင် တွေ့ရပါလိမ့်မယ်။ [[mark:s4-next]] နောက်သင်ခန်းစာ ၁၁
-      မှာတော့ CPU Memory Hierarchy၊ Disk I/O Model နဲ့ Database B-Trees ကို လေ့လာကြမယ် ခင်ဗျာ။
-    sources:
-      - {
-          title: "CLRS 4e Ch. 12–13 · Sedgewick & Wayne Ch. 3.3 · Guibas & Sedgewick (1978)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-recap }
-      - { id: pt-s4-12, type: slide.point, at: { mark: s4-12 }, target: { x: 0.27, y: 0.42 } }
-      - { id: pt-s4-34, type: slide.point, at: { mark: s4-34 }, target: { x: 0.27, y: 0.70 } }
-      - { id: close-s4, type: slide.close, at: { mark: s4-try } }
-      - id: sel-try
-        type: editor.select
-        at: { mark: s4-try }
+        target:
+          by: testId
+          value: lab-title
+        textContains: Kinematic Rotation
+        retry:
+          maxAttempts: 3
+          delayMs: 500
+      - at:
+          mark: a
+        id: at-a
+        type: editor.point
         target:
           file: algorithm.js
-          text: "export const TREE_N = 31;"
+          text: h = rotateLeft(h)
           occurrence: 1
-      - id: expect-file-llrb
+      - at:
+          mark: b
+        id: at-b
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: h = rotateRight(h)
+          occurrence: 1
+      - at:
+          mark: c
+        id: at-c
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: flipColors(h);
+          occurrence: 1
+      - at:
+          mark: paint
+        id: at-paint
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: root.red = false;
+          occurrence: 1
+      - id: click-t2
+        type: preview.click
+        at:
+          mark: run
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: run-trees-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-rb-5
+        type: expect.preview
+        at:
+          afterAction: click-t2
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: rb-height
+        textContains: height 5
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: verify-run-tree-note
+        type: expect.preview
+        at:
+          afterAction: expect-rb-5
+        target:
+          by: testId
+          value: tree-note
+        textContains: Equal
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: height
+        id: at-height
+        type: preview.point
+        target:
+          by: testId
+          value: rb-height
+  - id: trial
+    chapter: တစ်ယောက် ထပ်ရောက်လာတဲ့အခါ
+    narration: |
+      [[mark:trial]] ဒီတစ်ခါ ခုနစ်ယောက်နဲ့ စမ်းရအောင်။ တစ်ယောက်၊ နှစ်ယောက်၊ လေးယောက်နဲ့ သုံးထပ် ပြည့်မယ်။
+      [[mark:open]] ၁ ကနေ ၇ အထိ အစဉ်လိုက် ထည့်တာ။ အမြင့်နဲ့ အနက်ရောင် အရေအတွက် ဘယ်လောက် ရမလဲ။
+      [[mark:show]] ဘယ်ဘက်မှာ အရှည်ဆုံးလမ်းရဲ့ node အရေအတွက်၊ ညာဘက်မှာ အနက်ရောင်ချည်း ရေထားတယ်။
+      [[mark:answer]] သုံးထပ်စလုံး အနက်ရောင်။ တစ်ယောက် ထပ်ရောက်လာရင် လမ်းပိုရှည်ဖို့ လိုပြီး အနက်တစ်ထပ်ပါ ထပ်လိုပါ့မလား။
+      [[mark:change]] ဒီမှာ ခဏရပ်ပြီး ၇ ကို ၈ ပြင်ကြည့်။ အနီတစ်လုံး ဝင်လာလို့ လမ်းအရှည် ခြားနိုင်ပေမဲ့ လမ်းတိုင်းရဲ့ ဘယ်အရေအတွက်ကတော့ တူနေရဦးမလဲ။
+    sources:
+      - title: Sedgewick & Wayne — Algorithms, 4e, §3.3 · Rotations, color flips and left-leaning red–black trees
+        url: https://algs4.cs.princeton.edu/lectures/keynote/33BalancedSearchTrees-2x2.pdf
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, chs. 12–13 · Search paths and red–black height
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    actions:
+      - id: open-trial
+        type: workspace.openFile
+        path: try.js
+        at:
+          mark: trial
+      - id: click-try-case
+        type: preview.click
+        at:
+          mark: open
+        target:
+          by: testId
+          value: try-case
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-input
+        type: expect.preview
+        at:
+          afterAction: click-try-case
+        target:
+          by: testId
+          value: try-input
+        textContains: "7"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: click-try-check
+        type: preview.click
+        at:
+          mark: show
+        target:
+          by: testId
+          value: try-check
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-result
+        type: expect.preview
+        at:
+          afterAction: click-try-check
+        target:
+          by: testId
+          value: try-result
+        textContains: 3 / 3
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: check-input
         type: expect.file
-        at: { afterAction: sel-try }
-        path: algorithm.js
-        contains: "if (isRed(h.left) && isRed(h.right)) flipColors(h);"
-
+        at:
+          afterAction: verify-try-result
+        path: try.js
+        contains: size = 7
+      - at:
+          mark: answer
+        id: at-answer
+        type: preview.point
+        target:
+          by: testId
+          value: try-result
+      - at:
+          mark: change
+        id: at-change
+        type: editor.point
+        target:
+          file: try.js
+          text: 7;
+          occurrence: 1
 checks:
-  - { type: timing.p95Ms, max: 300 }
+  - type: timing.p95Ms
+    max: 300

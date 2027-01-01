@@ -1,44 +1,51 @@
-# Algorithm Analysis & Design (Burmese Masterclass) — Companion Proof & Coding Workbooks
+# Algorithm Analysis & Design · ကိုယ်တိုင် တွက်ကြည့်မယ်
 
-> **Master Syllabus:** [algorithm-design-course.md](../algorithm-design-course.md) (42 narrated lessons across Modules 0–8: 14 focused Module 0 math lessons + 28 core algorithm masterclasses)
-> **Workbook Suite:** **9 Workbooks · 45 Graded Problems** (5 per module: `★` Warm-Up $\to$ `★★` Formal Proof $\to$ `★★★` Coding & Invariants $\to$ `★★★★` CS Honors Challenge $\to$ `★★★★★` Senior Production Engineering)
+[သင်ခန်းစာမြေပုံ](../algorithm-design-course.md) · [လေ့ကျင့်ခန်း](../algorithm-design-review.html#01) · [စမ်းမယ်](../algorithm-design-review.html#lab/01) · [ပြန်ဖတ်ဖို့ မှတ်စု](../algorithm-design-pocket.pdf) · [စာအုပ်ပွဲ](./festival.md)
 
----
+**ပထမ စမ်းကြည့်ဖို့။** ကတ်ပေါ်မှာ ၅၊ ၂၊ ၄ ရေးပါ။ စီပြီးတဲ့အခါ တစ်ယောက်က ၂၊ ၄၊ ၄ ပြန်ပေးလာတယ်။ အငယ်ကနေ အကြီး စီထားတာ မှန်တယ်။ ဘာလို့ လက်မခံသင့်သေးလဲ။ [ပထမ စမ်းသပ်ချက်](./module-01.md) က ဒီလိုမေးခွန်းနဲ့ စတယ်။
 
-## ဘယ်လို လေ့ကျင့်မလဲ — The 3-Pass Mastery Protocol (6-YOE Engineer Edition)
+## တစ်ပုဒ်ကို ဘယ်လို စမလဲ
 
-ဗီဒီယို သင်ခန်းစာများ ကြည့်ရုံဖြင့် သင်္ချာသက်သေပြချက်နှင့် Algorithm Design ကို ကျွမ်းကျင်မလာပါ။ Module တစ်ခုစီ၏ Studio သင်ခန်းစာများ ပြီးဆုံးတိုင်း သက်ဆိုင်ရာ Workbook ကို အောက်ပါ စည်းမျဉ်းဖြင့် ဖြေဆိုပါ —
+- အရင်ဆုံး လက်နဲ့ တွက်ပါ။ ပုံဆွဲပါ။ ဘယ်နေရာမှာ အဖြေ ပြောင်းမယ်လို့ ထင်သလဲ ဝိုင်းပါ။ ဥပမာ ကတ်အရောင်တူသွားတဲ့ နေရာ၊ အိတ် ပြည့်သွားတဲ့ အကွက်၊ လမ်းနှစ်လမ်း ဆုံတဲ့ နေရာ။
+- အခက်တွေ့ရင် **အရိပ်အမြွက် ၁** ကို ဖွင့်ပါ။ ကိုယ့်ဥပမာမှာ တစ်ဆင့် ဆက်လုပ်ပါ။ မရသေးရင် ဒုတိယ အရိပ်အမြွက်ကို ကြည့်ပါ။ အဖြေ ဖွင့်တဲ့အခါ ကိုယ်စလွဲတဲ့ အဆင့်ကို ရှာပါ။
+- JS ပါတဲ့ ပုစ္ဆာတွေမှာ ကိုယ်တိုင် အရင်ရေးပါ။ နမူနာတစ်ခုစီကို သီးခြား `practice.js` အဖြစ် သိမ်းပြီး `node practice.js` ဒါမှမဟုတ် `bun practice.js` နဲ့ စမ်းနိုင်တယ်။ `console.assert` က မှန်နေရင် စာမထုတ်ဘူး။ ကိုယ့်နမူနာ ထပ်ထည့်ပါ။ စမ်းသပ်ချက်အောင်တာနဲ့ အမြဲမှန်မယ်လို့ မဆုံးဖြတ်ခင် ဘာကြောင့် မှန်တာလဲ ပြပါ။
+- နောက်တစ်ခါ စတဲ့အခါ မနေ့က နည်းလမ်းနာမည်ကို ဖုံးထားပါ။ ကိုယ်ဘာသာ ပြန်ရွေးကြည့်ပါ။ လေ့ကျင့်ခန်း စာမျက်နှာမှာ ရောက်ထားတဲ့ အခန်းကိုရွေးပြီး **၅ ပုဒ် ရောဖြေမယ်** နှိပ်ပါ။
 
-1. **Pen & Paper First (၂၀ မိနစ် စည်းမျဉ်း):** ပုစ္ဆာတစ်ပုဒ်ချင်းစီကို Hint မဖွင့်ဘဲ စာရွက်ပေါ်တွင် ဂဏန်းချတွက်ခြင်း၊ Counterexample ရှာခြင်း၊ Invariant ရေးခြင်း အနည်းဆုံး ၂၀ မိနစ် ကြိုးစားပါ။
-2. **Graduated Scaffolding:** ပိတ်မိမှ `💡 Hint 1` ကို ဖွင့်ပါ — `🧭 Hint 2` မဖွင့်ခင် ၁၀ မိနစ် ထပ်စဉ်းစားပါ။
-3. **Run & Break the Code:** ကုဒ်ပုစ္ဆာတိုင်းကို `bun` သို့မဟုတ် `node` ဖြင့် ကိုယ်တိုင် ရေးစမ်းပြီး Edge case များ (empty input, all-equal keys, negative weights, disconnected graphs, overflow) ကို ဖျက်ကြည့်ပြီးမှ `✅ Full Solution` နှင့် တိုက်ဆိုင်စစ်ဆေးပါ။
+## ကိုးခန်း၊ ပုစ္ဆာရှည် ၄၅ ပုဒ်
 
----
+တစ်ခန်းစီမှာ အဖွင့်ပုစ္ဆာ တစ်ပုဒ်၊ တစ်ချက် ပြောင်းပြီး ထပ်စမ်းဖို့ ဥပမာတစ်ခုနဲ့ ပုစ္ဆာရှည် ငါးပုဒ်စီ ပါတယ်။ ပထမတစ်ခေါက်မှာ လက်တွေ့ ဥပမာနဲ့ ပုစ္ဆာ တစ်ပုဒ်စီကနေ စပါ။ နောက်တစ်ခေါက်မှ သက်သေပြတာနဲ့ ကုဒ်ကို အသေးစိတ် လုပ်နိုင်တယ်။
 
-## Complete 9-Workbook Index (45 Graded Problems)
+| အခန်း                                             | စဖို့ နမူနာ                                                     | နောက်တစ်ဆင့်                                                                   |
+| ------------------------------------------------ | ----------------------------------------------------------- | -------------------------------------------------------------------------- |
+| [01–04 · အလုပ်နဲ့ အဖြေ](./module-01.md)              | [ကတ်တစ်ချပ် ထည့်မယ်](../algorithm-design-review.html#lab/01)      | Loop invariant၊ growth၊ binary search၊ recurrence နဲ့ comparison lower bound |
+| [05–08 · ရွေးမယ်၊ ရှာမယ်](./module-02.md)            | [pivot ရွေးမယ်](../algorithm-design-review.html#lab/06)       | Quicksort၊ selection၊ heap တည်ဆောက်ချိန်နဲ့ static dictionary                    |
+| [09–12 · စနစ်တကျ သိမ်းမယ်](./module-03.md)           | [နေရာကုန်အောင် ဖြည့်မယ်](../algorithm-design-review.html#lab/09)  | ချဲ့ချိန်၊ ချုံ့ချိန်၊ queue၊ red-black tree၊ B-tree နဲ့ union–find                   |
+| [13–15 · ရွေးပြီး ပြန်ပြင်ရမလား](./module-04.md)     | [ခန်းမငှားခ ပြောင်းမယ်](../algorithm-design-review.html#lab/13) | Counterexample၊ exchange၊ Huffman၊ caching နဲ့ matroid                       |
+| [16–19 · အဖြေငယ်တွေ ပြန်သုံးမယ်](./module-05.md)       | [ပုံးတစ်ပုံး ထပ်ထည့်မယ်](../algorithm-design-review.html#lab/18)     | ပွဲရငွေ၊ edit distance၊ LIS၊ 0/1 knapsack၊ matrix chain၊ tree နဲ့ subset DP     |
+| [20–23 · ခရီးလမ်း](./module-06.md)                 | [လမ်းခ ပြောင်းမယ်](../algorithm-design-review.html#lab/21)     | DFS၊ SCC၊ 2-SAT၊ MST၊ shortest paths နဲ့ A-star                              |
+| [24–26 · အတွဲ၊ စာသား၊ အရေအတွက်](./module-07.md)      | [အတွဲ ပြန်ခွဲမယ်](../algorithm-design-review.html#lab/24)         | Flow၊ matching၊ KMP၊ trie၊ Euclid နဲ့ FFT                                    |
+| [27–28 · ဘယ်လောက်အထိ ကောင်းသလဲ](./module-08.md)       | [လမ်းအစဉ် လဲမယ်](../algorithm-design-review.html#lab/28)        | စစ်ဆေးချက်၊ reductions၊ LP bounds၊ approximation နဲ့ parameterized search      |
+| [00a–00n · လိုတဲ့အချိန် ပြန်ကြည့်ဖို့ သင်္ချာ](./module-00.md) | [လက်တံ နောက်ပြန်လှည့်မယ်](../algorithm-design-review.html#lab/00h)  | Logic၊ induction၊ summation၊ expectation၊ modulo နဲ့ vectors                 |
 
-| Module | Workbook                       | Linked Studio Lessons   | Core Proof & Coding Drills (5 Problems Each)                                                                                                                                                                                                           | Est. Time |
-| :----: | :----------------------------- | :---------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------: |
-| **M0** | [module-00.md](./module-00.md) | `algo-00a` – `algo-00n` | Contrapositive & Quantifiers · Strong Induction (3 & 7 Stamps) · Telescoping/Perturbation/Harmonic · Dependent Linearity of Expectation · Safe Modulo / Half-Spaces / Complex Rotation · Sets/Bitmasks / Bounds / Recurrences / Graphs & Trees         |  4–5 hrs  |
-| **M1** | [module-01.md](./module-01.md) | `algo-01` – `algo-04`   | Selection Sort Loop Invariant · Explicit $(c_1,c_2,n_0)$ & $\log_2(n!)$ · Overflow-Safe Binary Search & Kadane · Master Theorem Gap $n/\log n$ · Adversary MinMax & LSD Radix Sort                                                                     |  3–4 hrs  |
-| **M2** | [module-02.md](./module-02.md) | `algo-05` – `algo-08`   | QuickSort $\frac{2}{j-i+1}$ Proof · 3-Way DNF QuickSort + $O(\log n)$ Stack · BFPRT Group-5 vs Group-3 · Floyd $O(n)$ Build-Heap & $k$-Way Merge · Universal Hashing Proof & FKS Perfect Hash                                                          |  3–4 hrs  |
-| **M3** | [module-03.md](./module-03.md) | `algo-09` – `algo-12`   | Dynamic Table Hysteresis (Shrink $1/2$ vs $1/4$) · Two-Stack Queue Potential Proof · RB Black-Height & LLRB Tree · B-Tree Disk I/O & `splitChild` · Union-Find Size-Rank Lemma & Engine                                                                |  3–4 hrs  |
-| **M4** | [module-04.md](./module-04.md) | `algo-13` – `algo-15`   | Breaking 3 Plausible Greedy Rules · Stays-Ahead & EDD Exchange Proofs · Huffman Greedy-Choice & Codec · Belady vs $k$-Competitive LRU · Matroid Axioms & DSU Deadline Scheduler                                                                        |  3–4 hrs  |
-| **M5** | [module-05.md](./module-05.md) | `algo-16` – `algo-19`   | Longest Simple Path Optimal-Substructure Failure · Weighted Interval Scheduling · $O(\min(m,n))$ Edit Distance & $O(n\log n)$ LIS · 0/1 Knapsack Pseudo-Poly & Matrix Chain · Tree MWIS & Held-Karp TSP                                                |  4–5 hrs  |
-| **M6** | [module-06.md](./module-06.md) | `algo-20` – `algo-23`   | DFS Back-Edge $\iff$ Cycle & DAG Post-Order · Kosaraju Lemma & $O(V+E)$ 2-SAT · Cut Property, MST $\ne$ SPT & $k$-Clustering · `+K` Shift Trap & Bellman-Ford FX Arbitrage · Johnson Reweighting & Consistent A*                                       |  4–5 hrs  |
-| **M7** | [module-07.md](./module-07.md) | `algo-24` – `algo-26`   | Max-Flow Min-Cut Weak/Strong Duality · Max Bipartite Matching Reduction · KMP $\Phi=q$ Potential Proof & Prefix Trie · Lamé GCD Bound & BigInt RSA Engine · Cooley-Tukey FFT BigInt Multiplier                                                         |  4–5 hrs  |
-| **M8** | [module-08.md](./module-08.md) | `algo-27` – `algo-28`   | Diagnosing 4 Complexity Fallacies · $\text{VC} \le_P \text{Set Cover}$ Reduction & Certifier · LP Strong Duality & Complementary Slackness · Greedy VC Failure, $H_n$ Set Cover & 2-Approx TSP · Derandomized $7/8$ MAX-3-SAT & Exact FPT Vertex Cover |  4–5 hrs  |
+## ၁၂ ပတ် အစီအစဉ်
 
----
+ပထမ ၁၁ ပတ်မှာ အခန်းတိုင်းရဲ့ နောက်ဆုံး `try.js` တန်ဖိုးကို ကိုယ်တိုင် ပြောင်းကြည့်ပါ။ ဇယားရဲ့ နောက်ဆုံးကော်လံက ကိုယ်ဘာနားလည်ထားလဲ သူငယ်ချင်းတစ်ယောက်ကို ပြလို့ရမယ့် အလုပ်ပါ။ သင်္ချာမှာ အခက်တွေ့မှ သက်ဆိုင်တဲ့ လင့်ခ်က ဝင်ကြည့်ပါ။
 
-## Suggested 12-Week Study Roadmap (Working Senior Engineer Pace — ~5–6 hrs/week)
+| ပတ်  | သင်ခန်းစာ                | သင်္ချာ လိုရင်                                                                              | တစ်ပတ်ပြီးရင် ပြနိုင်ရမယ့် အလုပ်                                                                                                                         |
+| --- | ---------------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| ၁   | 01၊ 02                 | [00c](../algorithm-design-review.html#00c)၊ [00d](../algorithm-design-review.html#00d) | အရွယ်တူ input နှစ်ခုမှာ စစ်ရတဲ့ အကြိမ် ဘာလို့ မတူတာလဲ ရေတွက်ပါ။ အနုတ်တွေချည်း ပါတဲ့ စာရင်းတစ်ခုနဲ့လည်း စမ်းပါ။                                                                |
+| ၂   | 03၊ 04                 | [00f](../algorithm-design-review.html#00f)၊ [00m](../algorithm-design-review.html#00m) | အလွှာတစ်ခုစီက အလုပ်နဲ့ စုစုပေါင်း အလုပ်ကို ခွဲရေးပါ။ ကတ်သုံးချပ်ရဲ့ အစဉ် ခြောက်မျိုးအတွက် ဆုံးဖြတ်ပုံ ဆွဲပါ။                                                                       |
+| ၃   | 05၊ 06                 | [00e](../algorithm-design-review.html#00e)၊ [00g](../algorithm-design-review.html#00g) | တန်ဖိုးတူတဲ့ ကတ်တွေ ပါလာတဲ့အခါ တစ်ဘက်တည်းကို ဘာကြောင့် ဆက်ရှာရလဲ ပြပါ။                                                                                            |
+| ၄   | 07၊ 08၊ 09             | [00h](../algorithm-design-review.html#00h)၊ [00l](../algorithm-design-review.html#00l) | ရှာဖို့၊ ထည့်ဖို့၊ ပြန်ချဲ့ဖို့ ကုန်တဲ့စရိတ်တွေ ခွဲပြီး လက်မှတ်စာရင်းတစ်ခုအတွက် သင့်တဲ့နည်း ရွေးပါ။                                                                                  |
+| ၅   | 10၊ 11၊ 12             | [00n](../algorithm-design-review.html#00n)                                             | လှည့်ပြောင်းပြီး အစဉ် မပျက်တဲ့ သစ်ပင်ပုံနဲ့ နောက်တစ်ခါ ပြန်ရှာရင် လမ်းတိုသွားတဲ့ အဖွဲ့ပုံကို ဆွဲပါ။                                                                              |
+| ၆   | 13၊ 14၊ 15             | [00b](../algorithm-design-review.html#00b)                                             | လွဲတဲ့ greedy စည်းကမ်းတစ်ခုကို ဥပမာနဲ့ ပြပြီး အခြား စည်းကမ်းတစ်ခုကို အစားထိုးသက်သေ ပြပါ။ [ခန်းမ](../algorithm-design-review.html#fair/13) ကို စီစဉ်ပါ။                   |
+| ၇   | 16၊ 17                 | [00c](../algorithm-design-review.html#00c)                                             | [ပွဲကြေး](../algorithm-design-review.html#fair/16) ထည့်လိုက်ရင် ပွဲရွေးပုံ ပြောင်းသလား။ ဇယားထဲက တစ်ကွက်ရဲ့ အဓိပ္ပာယ်နဲ့ အဖြေ ပြန်လိုက်ပုံကို ရေးပါ။                            |
+| ၈   | 18၊ 19၊ 20             | [00k](../algorithm-design-review.html#00k)                                             | [လှည်း](../algorithm-design-review.html#fair/18) ထဲ တစ်ပုံး နှစ်ခါ မရောက်အောင် လုပ်ပါ။ သွားပြီးတဲ့ နေရာစာရင်း မတူရင် ရှေ့ခရီး ဘာကွာမလဲ ပုံဆွဲပါ။                          |
+| ၉   | 21၊ 22၊ 23             | [00n](../algorithm-design-review.html#00n)                                             | [မီးထွန်းမယ့် လမ်း](../algorithm-design-review.html#fair/21) နဲ့ [စာအုပ်ပို့မယ့် လမ်း](../algorithm-design-review.html#fair/22) နှစ်ပုံကို ထပ်ဆွဲပြီး ဘာကြောင့် ကွာလဲ ပြပါ။ |
+| ၁၀  | 24၊ 25၊ 26             | [00h](../algorithm-design-review.html#00h)၊ [00j](../algorithm-design-review.html#00j) | [တာဝန် ပြန်ခွဲမယ်](../algorithm-design-review.html#fair/24)။ ထပ်နေတဲ့ စာသား ရှာပါ။ အထုပ် ခွဲပုံနဲ့ ပေါင်းဈေးတူ အတွဲ ရေတွက်ပုံကို ခွဲပြပါ။                                  |
+| ၁၁  | 27၊ 28                 | [00a](../algorithm-design-review.html#00a)၊ [00i](../algorithm-design-review.html#00i) | အဖြေ စစ်ပေးတဲ့ ကုဒ် ရေးပြီး [လမ်းစောင့်](../algorithm-design-review.html#fair/28) အနည်းဆုံး ဘယ်နှယောက် လိုမလဲ သက်သေပြပါ။                                         |
+| ၁၂  | [စာအုပ်ပွဲ](./festival.md) | ကိုယ်လိုတဲ့ မှတ်စု                                                                               | အဖြေ ခုနစ်ခု၊ အခြေအနေ ပြောင်းလိုက်တဲ့အခါ ခုနစ်ခု၊ ကုဒ် နှစ်ခုနဲ့ တစ်ယောက်ကို သင်ပြတဲ့ နမူနာ တစ်ခု တင်ပြပါ။                                                                  |
 
-- **Weeks 1–2:** Module 0 (`algo-00a`–`00n`) + [Workbook 0](./module-00.md) — Rebuild discrete math & proof fluency step by step from scratch.
-- **Weeks 3–4:** Module 1 (`algo-01`–`04`) + [Workbook 1](./module-01.md) — Master invariants, recurrences, and lower bounds.
-- **Week 5:** Module 2 (`algo-05`–`08`) + [Workbook 2](./module-02.md) — Randomization, linear selection, heaps, and HashDoS defense.
-- **Week 6:** Module 3 (`algo-09`–`12`) + [Workbook 3](./module-03.md) — Potential analysis, RB-trees, B-trees, and Union-Find.
-- **Week 7:** Module 4 (`algo-13`–`15`) + [Workbook 4](./module-04.md) — Greedy counterexamples, exchange proofs, and matroids.
-- **Weeks 8–9:** Module 5 (`algo-16`–`19`) + [Workbook 5](./module-05.md) — DAG DP, sequences, intervals, trees, and bitmasks.
-- **Week 10:** Module 6 (`algo-20`–`23`) + [Workbook 6](./module-06.md) — SCC/2-SAT, MST clustering, Bellman-Ford arbitrage, Johnson & A*.
-- **Week 11:** Module 7 (`algo-24`–`26`) + [Workbook 7](./module-07.md) — Max-flow reductions, KMP/Tries, RSA, and FFT.
-- **Week 12:** Module 8 (`algo-27`–`28`) + [Workbook 8](./module-08.md) — NP-completeness reductions, LP duality, and provable approximations.
+## မမှတ်မိတဲ့အခါ
+
+[မေးခွန်း ၄၂ ပုဒ်နဲ့ နောက်ဆက်တွဲ ၄၂ ပုဒ်](../algorithm-design-practice.pdf) ထဲက ကိုယ့်အခန်းကို ဖွင့်ပါ။ မှတ်စုမကြည့်ဘဲ တစ်ခေါက် ထပ်စမ်းပါ။ အဖြေနဲ့ ကိုက်ပေမယ့် ဘာလို့လဲ မရှင်းပြနိုင်သေးရင် ပိုသေးတဲ့ ဥပမာတစ်ခုနဲ့ ပြန်စပါ။ [မှတ်စု စာမျက်နှာ](../algorithm-design-review.html#notes/01) မှာ လိုတဲ့ စကားလုံးကို ရှာနိုင်တယ်။

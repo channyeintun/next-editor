@@ -1,27 +1,11 @@
-# Algorithm Analysis & Design (Burmese) — Module 0 · Lesson 00c:
-# Mathematical Induction — Dominoes, Strong Induction (4 & 5 Stamps) & Recursion
-#
-# Pedagogy: Progressive 3-frame Domino SVG (1 piece revealed at a time!) ->
-# Pen-drawn 4 & 5 kyat coin puzzle (discovering WHY jump k-4 needs 4 base cases!) ->
-# Live Coin Builder Lab + real recursive code.
-#
-# Primary Book Sources:
-#   - Lehman, Leighton & Meyer, Mathematics for Computer Science (MIT 6.042J), Ch. 5 (§5.1–5.2)
-#   - Kenneth H. Rosen, Discrete Mathematics and Its Applications (8th ed.), §5.1–5.2
-#
-# Validate with:
-#   bun scripts/studio-director.ts src/studio/scripts/algo-00c-induction-dominoes.yaml
-#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-00c-induction-dominoes.yaml
-#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-00c-induction-dominoes.yaml
 schemaVersion: 1
-
 lesson:
   slug: algo-00c-induction-dominoes
-  title: "Module 0 · Lesson 00c: Mathematical Induction — Domino အစဉ်နဲ့ Recursion"
+  title: "Module 0 · Lesson 00c: Induction — လေးကျပ်စီ တိုးသွားရင် ဆယ့်သုံးကို ဘယ်က ရမလဲ"
   locale: my-MM
   workspace:
     lessonType: javascript
-    name: Module 0 (00c) — 4 & 5 Coin Induction Lab
+    name: 00c · Induction
     entryFilePath: algorithm.js
     files:
       package.json: |
@@ -48,6 +32,18 @@ lesson:
           </head>
           <body>
             <main class="shell">
+              <details id="try-it">
+                <summary data-testid="try-case"><span>00C &nbsp; / &nbsp; Try it</span><span>Back to lab</span></summary>
+                <h2 lang="my">လေးကျပ်တန်နဲ့ ငါးကျပ်တန် သုံးပြီး ၂၃ ကျပ်ကို ဘယ်လို ပေးမလဲ။</h2>
+                <p>try.js</p>
+                <pre data-testid="try-input"></pre>
+                <button type="button" data-testid="try-check">Check prediction</button>
+                <div hidden>
+                  <p>Fours / fives</p>
+                  <output data-testid="try-result" aria-live="polite"></output>
+                  <p lang="my">try.js ထဲက 23 ကို 27 ပြောင်းပါ။ အရင်ရခဲ့တဲ့ အတွဲမှာ ဘယ်နံပါတ်က တစ်ခု တိုးသလဲ။</p>
+                </div>
+              </details>
               <header class="head">
                 <h1 data-testid="lab-title">4 &amp; 5 Coin Induction Lab</h1>
                 <p class="sub">၄ ကျပ်တန် + ၅ ကျပ်တန်နဲ့ n ≥ 12 တိုင်း ပေါင်းကြည့်မယ်</p>
@@ -161,14 +157,53 @@ lesson:
         .stat strong { color: #5fd3a7; }
         .stat.bad strong { color: #f48b7c; }
         .note { margin: 0; font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+
+        #try-it summary {
+          color: #88e8d1;
+          cursor: pointer;
+          width: fit-content;
+          font: 700 14px/2 system-ui, sans-serif;
+        }
+        #try-it[open] { padding: 6px 4px; text-align: left; color: #e6eff7; }
+        #try-it[open] ~ *, #try-it[open] summary span:first-child,
+        #try-it:not([open]) summary span:last-child { display: none; }
+        #try-it h2, #try-it p {
+          font: 500 16px/1.85 "Noto Sans Myanmar", system-ui, sans-serif;
+          margin: 20px 0 6px;
+          text-transform: none;
+          letter-spacing: normal;
+        }
+        #try-it h2 { font-size: 19px; font-weight: 700; }
+        #try-it pre, #try-it output {
+          display: block;
+          margin: 2px 0 20px;
+          padding: 14px 12px;
+          border-radius: 10px;
+          background: #172b40;
+          color: #ffcf86;
+          font: 600 18px/1.5 Menlo, monospace;
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+        }
+        #try-it output { color: #88e8d1; font-size: 22px; }
+        #try-it button {
+          cursor: pointer;
+          background: #88e8d1;
+          color: #102732;
+          border: none;
+          font: 700 16px/1.3 system-ui, sans-serif;
+          border-radius: 8px;
+          padding: 12px 16px;
+        }
       algorithm.js: |
-        // Lesson 00c: Strong Induction = Recursion (4-kyat & 5-kyat coins for n >= 12)
+        // Lesson 00c: Strong induction and a recursive construction (4-kyat & 5-kyat coins for n >= 12)
         export const RANGE_END = 50;
 
         // Returns [countOf4, countOf5] so that 4*a + 5*b === n
         export function makeCoins(n) {
           if (n === 12) return [3, 0];
-          return null;
+          let pair = null;
+          return pair;
         }
 
         export function verifyRange(end = RANGE_END) {
@@ -183,6 +218,7 @@ lesson:
           return { passed, total, sample23: makeCoins(23) };
         }
       main.js: |
+        import { amount as trialInput, check as evaluateTrial } from "./try.js";
         import { RANGE_END, verifyRange } from "./algorithm.js";
 
         const jumpBadge = document.querySelector('[data-testid="jump-badge"]');
@@ -215,7 +251,7 @@ lesson:
             : "23: <strong>null</strong>";
           verifyNote.textContent = ok
             ? "Domino ၃၉ ချပ်လုံး အောင်ပြီ — Base 12..15 + makeCoins(n - 4) က အားလုံး ဖမ်းနိုင်တယ်!"
-            : "Base 12 တစ်ခုတည်း ထားလို့ 13..50 အကုန် ပျက်နေတယ် — Base 4 ခုနဲ့ n-4 recursion ထည့်ပါ။";
+            : "မအောင်သေးတဲ့ ကိန်းကို ရှာပါ။ 12, 13, 14, 15 ကို အရင် စစ်ကြည့်ပါ။";
         }
 
         document.querySelector('[data-testid="btn-add4"]').addEventListener("click", () => {
@@ -229,373 +265,359 @@ lesson:
         document.querySelector('[data-testid="btn-verify"]').addEventListener("click", runVerify);
 
         renderJump();
+
+        // Remember the open exercise when Vite reloads an edit to try.js.
+        const trial = document.querySelector("#try-it");
+        const outcome = trial.querySelector("output");
+        trial.querySelector("pre").textContent = "amount = " + JSON.stringify(trialInput);
+        function revealTrial() {
+          outcome.textContent = String(evaluateTrial());
+          outcome.parentElement.hidden = false;
+          location.hash = "checked";
+        }
+        trial.querySelector("button").addEventListener("click", revealTrial);
+        trial.addEventListener("toggle", () => {
+          if (!trial.open) {
+            outcome.parentElement.hidden = true;
+            location.hash = "";
+          }
+        });
+        if (location.hash === "#checked") {
+          trial.open = true;
+          revealTrial();
+        }
       study-notes.md: |
-        # Lesson 00c Notes — Mathematical Induction & Strong Induction
+        # 00c · Induction
 
-        - **Weak Induction (Domino Rule):**
-          1. Base case: push Domino #1.
-          2. Step: prove Domino $k$ always knocks over Domino $k+1$.
-        - **Strong Induction ($n = 4a + 5b$ for $n \ge 12$):**
-          - Jump goes back by 4 ($n \to n - 4$), so we need **4 base cases**: $12, 13, 14, 15$.
-          - For any $n \ge 16$, take the answer for $n - 4$ and add one 4-kyat coin!
-        - **Recursion = Strong Induction:** `if (base)` = Base Cases; `makeCoins(n - 4)` = Inductive Hypothesis!
+        လေးကျပ်စီ တိုးသွားရင် ဆယ့်သုံးကို ဘယ်က ရမလဲ။
 
+        **လေးလှမ်းစီ ခုန်ရင် အစ လေးနေရာ စစ်ပါ။**
+
+        ## ကိုယ်တိုင် စမ်းကြည့်ပါ
+
+        လေးကျပ်တန်နဲ့ ငါးကျပ်တန် သုံးပြီး ၂၃ ကျပ်ကို ဘယ်လို ပေးမလဲ။
+
+        1. အဖြေ မဖွင့်ခင် ကိုယ်ထင်တာနဲ့ ဘာကြောင့်လဲ ဆိုတာကို ရေးထားပါ။
+        2. Preview ထဲက **Try it** ကို ဖွင့်ပြီး **Check prediction** နဲ့ တိုက်ကြည့်ပါ။
+        3. try.js ထဲက 23 ကို 27 ပြောင်းပါ။ အရင်ရခဲ့တဲ့ အတွဲမှာ ဘယ်နံပါတ်က တစ်ခု တိုးသလဲ။
+        4. အဖြေ နှစ်ခု ကွာခြားတာကို ရှင်းပြတဲ့ စာကြောင်းကို algorithm.js ထဲမှာ ရှာပါ။
+
+        ## နမူနာကို ပြန်တွက်ကြည့်မယ်
+
+        Base Case  ·  (n − 4) + 4  ·  makeCoins(n - 4) ။ 12, 13, 14, 15 အတွက် အရေအတွက် အတွဲတွေက (3,0), (2,1), (1,2), (0,3)။ 16 အတွက် 12 ဆီ ပြန်သွားပါ။
+
+        ### Pay the first four amounts
+
+        - 12 → 4 + 4 + 4
+        - 13 → 4 + 4 + 5
+        - 14 → 4 + 5 + 5
+        - 15 → 5 + 5 + 5
+
+        ### Build the next amount
+
+        - Goal → n ≥ 16
+        - Smaller → 12 ≤ n − 4 < n
+        - Have → n − 4 = 4a + 5b
+        - Add 4 → n = 4(a + 1) + 5b
+
+        ## ပုံထဲက စည်းကမ်း
+
+        Strong induction မှာ n ≥ 16 ဆိုရင် 12 ကနေ n − 1 အထိ ရပြီးသားလို့ ယူတယ်။ အဲဒီထဲက n − 4 ကိုပဲ လိုတယ်။ ကုဒ်က ပမာဏ 12 နဲ့အထက် ကိန်းပြည့်တွေအတွက် ရေးထားတာ။ သက်သေပြချက်က အရွယ်ကန့်သတ်မထားဘူး။ ကုဒ်မှာတော့ ပြန်ခေါ်လို့ရတဲ့ အထပ်ရေ ကန့်သတ်ချက် ရှိတယ်။
+
+        ## နောက်တစ်ဆင့်
+
+        15 ကို စပေးမထားရင် 16 ကနေ 30 အတွင်း ဘယ်ကိန်းတွေကို မဖြေနိုင်တော့ဘူးလဲ။ တစ်တန်းတည်း ဆွဲပြပါ။
+
+        ## ဖတ်စရာ
+
+        - [Lehman, Leighton & Meyer — Mathematics for Computer Science, §§5.1–5.2 · Ordinary and strong induction](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/)
+        - [Kenneth H. Rosen — Discrete Mathematics and Its Applications, §5.2 · Strong induction](https://www.mheducation.com/highered/product/discrete-mathematics-and-its-applications-rosen.html)
+      try.js: |
+        import { makeCoins } from "./algorithm.js";
+
+        export const amount = 23;
+
+        export function check() {
+          return makeCoins(amount).join(" / ");
+        }
   slides:
-    # Progressive 3-frame Domino visual: starts with ONLY step 1, adds step 2, then full chain!
-    - id: dom-1
+    - id: fee
       contentType: html
-      name: "Domino Rule — Step 1: Push the First Domino"
+      name: Exact change only
       content: |
-        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
-          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
-            <rect width="1280" height="720" fill="#0b101b"/>
-            <text x="640" y="110" text-anchor="middle" fill="#f3efe6" font-size="38" font-weight="800">Domino အချပ် တစ်သန်းလုံး လဲဖို့ ဘာလိုလဲ?</text>
-
-            <!-- Floor line -->
-            <line x1="160" y1="500" x2="1120" y2="500" stroke="rgba(255,255,255,0.22)" stroke-width="3"/>
-
-            <!-- Domino 1 (tilting!) -->
-            <g transform="translate(270, 500) rotate(20)">
-              <rect x="-26" y="-170" width="52" height="170" rx="10" fill="rgba(246,196,83,0.25)" stroke="#f6c453" stroke-width="4"/>
-              <text x="0" y="-76" text-anchor="middle" fill="#f6c453" font-size="30" font-weight="800" font-family="ui-monospace,monospace">1</text>
-            </g>
-            <!-- Push arrow -->
-            <path d="M 165 360 L 235 360" stroke="#f6c453" stroke-width="6" stroke-linecap="round"/>
-            <polygon points="242,360 222,348 222,372" fill="#f6c453"/>
-
-            <!-- Standing silent dominoes (dimmed) -->
-            <g opacity="0.26">
-              <rect x="370" y="330" width="52" height="170" rx="10" fill="#131b2c" stroke="#9fb0c8" stroke-width="3"/>
-              <text x="396" y="425" text-anchor="middle" fill="#9fb0c8" font-size="28" font-weight="700" font-family="ui-monospace,monospace">2</text>
-              <rect x="490" y="330" width="52" height="170" rx="10" fill="#131b2c" stroke="#9fb0c8" stroke-width="3"/>
-              <text x="516" y="425" text-anchor="middle" fill="#9fb0c8" font-size="28" font-weight="700" font-family="ui-monospace,monospace">3</text>
-              <text x="630" y="425" text-anchor="middle" fill="#9fb0c8" font-size="34" font-family="ui-monospace,monospace">...</text>
-              <rect x="710" y="330" width="52" height="170" rx="10" fill="#131b2c" stroke="#9fb0c8" stroke-width="3"/>
-              <text x="736" y="425" text-anchor="middle" fill="#9fb0c8" font-size="28" font-weight="700" font-family="ui-monospace,monospace">k</text>
-              <rect x="830" y="330" width="66" height="170" rx="10" fill="#131b2c" stroke="#9fb0c8" stroke-width="3"/>
-              <text x="863" y="425" text-anchor="middle" fill="#9fb0c8" font-size="24" font-weight="700" font-family="ui-monospace,monospace">k+1</text>
-            </g>
-
-            <!-- Only Step 1 label -->
-            <rect x="180" y="556" width="380" height="78" rx="14" fill="rgba(246,196,83,0.14)" stroke="#f6c453" stroke-width="2.5"/>
-            <text x="370" y="604" text-anchor="middle" fill="#f6c453" font-size="26" font-weight="800">၁။ ပထမတစ်ချပ်ကို တွန်းလှဲ (Base Case)</text>
-          </svg>
-        </div>
-
-    - id: dom-2
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Exact change only</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">INDUCTION</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    00C    +    01</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Exact change only</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">4 kyat</text>
+          <rect x="766.5" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="839" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">4</text>
+          <rect x="923.5" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="996" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">4</text>
+          <rect x="1080.5" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1153" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">4</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">5 kyat</text>
+          <rect x="766.5" y="493.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="839" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">5</text>
+          <rect x="923.5" y="493.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="996" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">5</text>
+          <rect x="1080.5" y="493.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1153" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">5</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Claim</text>
+          <text x="996" y="731.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">Any amount from 12?</text>
+        </svg>
+    - id: paths
       contentType: html
-      name: "Domino Rule — Step 2: Any Domino k Knocks Over k+1"
+      name: Four starting points
       content: |
-        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
-          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
-            <rect width="1280" height="720" fill="#0b101b"/>
-            <text x="640" y="110" text-anchor="middle" fill="#f3efe6" font-size="38" font-weight="800">Domino အချပ် တစ်သန်းလုံး လဲဖို့ ဘာလိုလဲ?</text>
-            <line x1="160" y1="500" x2="1120" y2="500" stroke="rgba(255,255,255,0.22)" stroke-width="3"/>
-
-            <!-- Domino 1 kept visible -->
-            <g transform="translate(270, 500) rotate(20)" opacity="0.6">
-              <rect x="-26" y="-170" width="52" height="170" rx="10" fill="rgba(246,196,83,0.22)" stroke="#f6c453" stroke-width="3"/>
-              <text x="0" y="-76" text-anchor="middle" fill="#f6c453" font-size="30" font-weight="800" font-family="ui-monospace,monospace">1</text>
-            </g>
-            <g opacity="0.28">
-              <rect x="370" y="330" width="52" height="170" rx="10" fill="#131b2c" stroke="#9fb0c8" stroke-width="3"/>
-              <text x="396" y="425" text-anchor="middle" fill="#9fb0c8" font-size="28" font-family="ui-monospace,monospace">2</text>
-              <rect x="490" y="330" width="52" height="170" rx="10" fill="#131b2c" stroke="#9fb0c8" stroke-width="3"/>
-              <text x="516" y="425" text-anchor="middle" fill="#9fb0c8" font-size="28" font-family="ui-monospace,monospace">3</text>
-              <text x="630" y="425" text-anchor="middle" fill="#9fb0c8" font-size="34" font-family="ui-monospace,monospace">...</text>
-            </g>
-
-            <!-- Highlighted k -> k+1 -->
-            <g transform="translate(740, 500) rotate(22)">
-              <rect x="-26" y="-170" width="52" height="170" rx="10" fill="rgba(95,211,167,0.24)" stroke="#5fd3a7" stroke-width="4"/>
-              <text x="0" y="-76" text-anchor="middle" fill="#5fd3a7" font-size="30" font-weight="800" font-family="ui-monospace,monospace">k</text>
-            </g>
-            <path d="M 768 355 Q 815 315 848 355" fill="none" stroke="#5fd3a7" stroke-width="5" stroke-linecap="round"/>
-            <polygon points="854,361 835,356 847,342" fill="#5fd3a7"/>
-            <g transform="translate(876, 500) rotate(12)">
-              <rect x="-33" y="-170" width="66" height="170" rx="10" fill="rgba(110,181,255,0.24)" stroke="#6eb5ff" stroke-width="4"/>
-              <text x="0" y="-76" text-anchor="middle" fill="#6eb5ff" font-size="26" font-weight="800" font-family="ui-monospace,monospace">k+1</text>
-            </g>
-
-            <!-- Step 1 dimmed + Step 2 bright -->
-            <rect x="140" y="556" width="380" height="78" rx="14" fill="rgba(246,196,83,0.08)" stroke="#f6c453" stroke-width="2" opacity="0.6"/>
-            <text x="330" y="604" text-anchor="middle" fill="#f6c453" font-size="24" font-weight="700" opacity="0.7">၁။ ပထမချပ် လဲ (Base Case)</text>
-
-            <rect x="560" y="556" width="580" height="78" rx="14" fill="rgba(95,211,167,0.16)" stroke="#5fd3a7" stroke-width="2.5"/>
-            <text x="850" y="604" text-anchor="middle" fill="#5fd3a7" font-size="26" font-weight="800">၂။ k လဲရင် k+1 ပါ လဲမယ် (Inductive Step)</text>
-          </svg>
-        </div>
-
-    - id: dom-3
-      contentType: html
-      name: "Domino Rule — Chain Reaction to Infinity"
-      content: |
-        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
-          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
-            <rect width="1280" height="720" fill="#0b101b"/>
-            <text x="640" y="110" text-anchor="middle" fill="#5fd3a7" font-size="38" font-weight="800">၂ ချက် ပြည့်တာနဲ့ အကုန်လုံး အလိုလို လဲသွားပြီ!</text>
-            <line x1="160" y1="500" x2="1120" y2="500" stroke="rgba(255,255,255,0.22)" stroke-width="3"/>
-
-            <!-- All dominoes falling cleanly -->
-            <g transform="translate(270, 500) rotate(24)">
-              <rect x="-26" y="-170" width="52" height="170" rx="10" fill="rgba(246,196,83,0.28)" stroke="#f6c453" stroke-width="3.5"/>
-              <text x="0" y="-76" text-anchor="middle" fill="#f6c453" font-size="30" font-weight="800" font-family="ui-monospace,monospace">1</text>
-            </g>
-            <g transform="translate(390, 500) rotate(24)">
-              <rect x="-26" y="-170" width="52" height="170" rx="10" fill="rgba(95,211,167,0.24)" stroke="#5fd3a7" stroke-width="3.5"/>
-              <text x="0" y="-76" text-anchor="middle" fill="#5fd3a7" font-size="30" font-weight="800" font-family="ui-monospace,monospace">2</text>
-            </g>
-            <g transform="translate(510, 500) rotate(24)">
-              <rect x="-26" y="-170" width="52" height="170" rx="10" fill="rgba(95,211,167,0.24)" stroke="#5fd3a7" stroke-width="3.5"/>
-              <text x="0" y="-76" text-anchor="middle" fill="#5fd3a7" font-size="30" font-weight="800" font-family="ui-monospace,monospace">3</text>
-            </g>
-            <text x="635" y="425" text-anchor="middle" fill="#5fd3a7" font-size="36" font-weight="800" font-family="ui-monospace,monospace">→ ··· →</text>
-            <g transform="translate(765, 500) rotate(24)">
-              <rect x="-26" y="-170" width="52" height="170" rx="10" fill="rgba(95,211,167,0.24)" stroke="#5fd3a7" stroke-width="3.5"/>
-              <text x="0" y="-76" text-anchor="middle" fill="#5fd3a7" font-size="30" font-weight="800" font-family="ui-monospace,monospace">k</text>
-            </g>
-            <g transform="translate(895, 500) rotate(24)">
-              <rect x="-33" y="-170" width="66" height="170" rx="10" fill="rgba(110,181,255,0.28)" stroke="#6eb5ff" stroke-width="3.5"/>
-              <text x="0" y="-76" text-anchor="middle" fill="#6eb5ff" font-size="26" font-weight="800" font-family="ui-monospace,monospace">k+1</text>
-            </g>
-            <text x="1030" y="425" text-anchor="middle" fill="#f6c453" font-size="44" font-weight="800" font-family="ui-monospace,monospace">→ ∞</text>
-
-            <rect x="240" y="556" width="800" height="78" rx="14" fill="rgba(95,211,167,0.14)" stroke="#5fd3a7" stroke-width="2.5"/>
-            <text x="640" y="604" text-anchor="middle" fill="#f3efe6" font-size="28" font-weight="800">Mathematical Induction = Base Case + k ⇒ k+1</text>
-          </svg>
-        </div>
-
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Four starting points</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">INDUCTION</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    00C    +    02</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Four starting points</text>
+          <text x="481" y="327" fill="#adbcfa" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="middle">Start</text>
+          <text x="747" y="327" fill="#adbcfa" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="middle">+4</text>
+          <text x="1013" y="327" fill="#adbcfa" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="middle">+4</text>
+          <text x="1279" y="327" fill="#adbcfa" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="middle">+4</text>
+          <text x="308" y="422.5" fill="#ffcb72" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="end">A</text>
+          <rect x="354" y="364" width="254" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="481" y="423.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">12</text>
+          <rect x="620" y="364" width="254" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="747" y="423.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">16</text>
+          <rect x="886" y="364" width="254" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1013" y="423.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">20</text>
+          <rect x="1152" y="364" width="254" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1279" y="423.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">24</text>
+          <text x="308" y="517.5" fill="#ffcb72" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="end">B</text>
+          <rect x="354" y="459" width="254" height="83" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="481" y="518.86" fill="#0b1523" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">13</text>
+          <rect x="620" y="459" width="254" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="747" y="518.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">17</text>
+          <rect x="886" y="459" width="254" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1013" y="518.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">21</text>
+          <rect x="1152" y="459" width="254" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1279" y="518.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">25</text>
+          <text x="308" y="612.5" fill="#ffcb72" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="end">C</text>
+          <rect x="354" y="554" width="254" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="481" y="613.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">14</text>
+          <rect x="620" y="554" width="254" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="747" y="613.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">18</text>
+          <rect x="886" y="554" width="254" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1013" y="613.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">22</text>
+          <rect x="1152" y="554" width="254" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1279" y="613.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">26</text>
+          <text x="308" y="707.5" fill="#ffcb72" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="end">D</text>
+          <rect x="354" y="649" width="254" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="481" y="708.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">15</text>
+          <rect x="620" y="649" width="254" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="747" y="708.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">19</text>
+          <rect x="886" y="649" width="254" height="83" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="1013" y="708.86" fill="#0b1523" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">23</text>
+          <rect x="1152" y="649" width="254" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1279" y="708.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">27</text>
+          <text x="800" y="814" fill="#adbcfa" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">Subtract 4 to follow one row back to the start.</text>
+        </svg>
   whiteboardAssets:
-    # ---- Board 1: 4-Kyat & 5-Kyat Stamp Puzzle (Strong Induction!) ----
-    - {
-        id: c-title,
-        kind: text,
-        x: 265,
-        y: 158,
-        width: 810,
-        height: 48,
-        text: "ပဟေဠိ:  ၄ ကျပ် + ၅ ကျပ်  (n ≥ 12)",
-        fontSize: 36,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: c-b12,
-        kind: rectangle,
-        x: 265,
-        y: 238,
-        width: 190,
-        height: 112,
-        rounded: true,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: c-t12,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 254,
-        width: 190,
-        height: 36,
-        text: "12",
-        fontSize: 32,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: c-s12,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 300,
-        width: 190,
-        height: 36,
-        text: "4+4+4",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: c-b13,
-        kind: rectangle,
-        x: 472,
-        y: 238,
-        width: 190,
-        height: 112,
-        rounded: true,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: c-t13,
-        kind: text,
-        align: center,
-        x: 472,
-        y: 254,
-        width: 190,
-        height: 36,
-        text: "13",
-        fontSize: 32,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: c-s13,
-        kind: text,
-        align: center,
-        x: 472,
-        y: 300,
-        width: 190,
-        height: 36,
-        text: "4+4+5",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: c-b14,
-        kind: rectangle,
-        x: 679,
-        y: 238,
-        width: 190,
-        height: 112,
-        rounded: true,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: c-t14,
-        kind: text,
-        align: center,
-        x: 679,
-        y: 254,
-        width: 190,
-        height: 36,
-        text: "14",
-        fontSize: 32,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: c-s14,
-        kind: text,
-        align: center,
-        x: 679,
-        y: 300,
-        width: 190,
-        height: 36,
-        text: "4+5+5",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: c-b15,
-        kind: rectangle,
-        x: 886,
-        y: 238,
-        width: 190,
-        height: 112,
-        rounded: true,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: c-t15,
-        kind: text,
-        align: center,
-        x: 886,
-        y: 254,
-        width: 190,
-        height: 36,
-        text: "15",
-        fontSize: 32,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: c-s15,
-        kind: text,
-        align: center,
-        x: 886,
-        y: 300,
-        width: 190,
-        height: 36,
-        text: "5+5+5",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: c-arr16,
-        kind: freedraw,
-        stroke: arrow-down,
-        x: 336,
-        y: 358,
-        width: 48,
-        height: 68,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: c-plus4,
-        kind: text,
-        x: 392,
-        y: 374,
-        width: 110,
-        height: 36,
-        text: "+4",
-        fontSize: 30,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: c-b16,
-        kind: rectangle,
-        x: 265,
-        y: 432,
-        width: 240,
-        height: 92,
-        rounded: true,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: c-t16,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 458,
-        width: 240,
-        height: 38,
-        text: "16 = 12 + 4",
-        fontSize: 30,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: c-bgen,
-        kind: rectangle,
-        x: 540,
-        y: 432,
-        width: 536,
-        height: 92,
-        rounded: true,
-        strokeColor: "#6741d9",
-      }
-    - {
-        id: c-tgen,
-        kind: text,
-        align: center,
-        x: 540,
-        y: 458,
-        width: 536,
-        height: 38,
-        text: "ဘယ် n ≥ 16 မဆို:  (n − 4) + 4",
-        fontSize: 30,
-        strokeColor: "#6741d9",
-      }
-    - {
-        id: c-foot,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 556,
-        width: 810,
-        height: 40,
-        text: "Strong Induction = Recursive Function ပါပဲ!",
-        fontSize: 30,
-        strokeColor: "#2f9e44",
-      }
-
+    - id: start-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: Pay the first four amounts
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: start-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: 4 + 4 + 4
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: start-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: "12"
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: start-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: start-step2
+      kind: text
+      x: 490
+      y: 335
+      width: 580
+      height: 50
+      text: 4 + 4 + 5
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: start-step2-1
+      kind: text
+      x: 285
+      y: 335
+      width: 204
+      height: 50
+      text: "13"
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: start-step3
+      kind: text
+      x: 490
+      y: 425
+      width: 580
+      height: 50
+      text: 4 + 5 + 5
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: start-step3-1
+      kind: text
+      x: 285
+      y: 425
+      width: 204
+      height: 50
+      text: "14"
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: start-step4
+      kind: text
+      x: 490
+      y: 515
+      width: 580
+      height: 50
+      text: 5 + 5 + 5
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: start-step4-1
+      kind: text
+      x: 285
+      y: 515
+      width: 204
+      height: 50
+      text: "15"
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: start-step4-2
+      kind: rectangle
+      x: 265
+      y: 503
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
+    - id: jump-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: Build the next amount
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: jump-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: n ≥ 16
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: jump-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: Goal
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: jump-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: jump-step2
+      kind: text
+      x: 490
+      y: 335
+      width: 580
+      height: 50
+      text: 12 ≤ n − 4 < n
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: jump-step2-1
+      kind: text
+      x: 285
+      y: 335
+      width: 204
+      height: 50
+      text: Smaller
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: jump-step3
+      kind: text
+      x: 490
+      y: 425
+      width: 580
+      height: 50
+      text: n − 4 = 4a + 5b
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: jump-step3-1
+      kind: text
+      x: 285
+      y: 425
+      width: 204
+      height: 50
+      text: Have
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: jump-step4
+      kind: text
+      x: 490
+      y: 515
+      width: 580
+      height: 50
+      text: n = 4(a + 1) + 5b
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: jump-step4-1
+      kind: text
+      x: 285
+      y: 515
+      width: 204
+      height: 50
+      text: Add 4
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: jump-step4-2
+      kind: rectangle
+      x: 265
+      y: 503
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
 build:
   voiceProfile: pocket-alba-v1
   seed: 9599
-
 runtime:
   kind: webcontainer
   adapterVersion: 1
@@ -604,311 +626,580 @@ runtime:
   runCommand: pnpm dev
   expectedPort: 5173
   environment: {}
-
 scenes:
-  - id: domino-intuition
-    chapter: "Domino အစဉ် — အဆုံးမရှိ လဲမယ်ဆိုတာ ၂ ချက်တည်းနဲ့ အာမခံနည်း"
-    narration: >-
-      [[mark:d1-open]] ဒီနေ့ သင်မယ့် အင်္ဂလိပ်စကားလုံး Induction ဆိုတာ ဘာကို ဆိုလိုတာလဲ အရင် ရှင်းပြမယ်။
-      Induction ဆိုတာ အစတစ်ခုကနေ နောက်တစ်ခု၊ နောက်တစ်ခု ဆင့်ပွားပြီး ကူးစက်ဖြစ်ပေါ်စေတာကို ခေါ်တာပါ။
-      ဥပမာ — တစ်တုံးလဲရင် ဘေးတုံးကို တိုက်ချသွားတဲ့ ဒိုမီနို အချပ် တစ်သန်းကို တန်းစီထားတယ် ဆိုပါစို့။
-      အချပ် တစ်သန်းလုံး လဲမယ်ဆိုတာ တစ်ချပ်ချင်း လိုက်မကြည့်ဘဲ ဘယ်နှချက် စစ်ရုံနဲ့ သေချာနိုင်မလဲ။
-      [[mark:d1-pt]] ပထမ တစ်ချက်က ရှင်းတယ်နော် — နံပါတ် ၁ အချပ်ကို တကယ် တွန်းလှဲပေးရမယ်။
-      Base ဆိုတာ အခြေခံ အစမှတ်၊ Case ဆိုတာ အခြေအနေ — ဒီ ပထမဆုံး စတွန်းတဲ့ အဆင့်ကို Base Case လို့ ခေါ်ပါတယ်။
-      [[mark:d2-open]] ဒါပေမဲ့ နံပါတ် ၁ ကို တွန်းရုံနဲ့ လုံလောက်ပြီလား။ မလုံလောက်သေးဘူးနော် —
-      အကွာအဝေး ဝေးနေရင် ရပ်သွားနိုင်တယ်။
-      [[mark:d2-pt]] ဒါကြောင့် ဒုတိယ အချက်က — ဘယ်အချပ် k ပဲ လဲလဲ၊ သူ့နောက်က k plus 1 ကို
-      သေချာပေါက် ထိပြီး လဲစေရမယ်။ Inductive ဆိုတာ ဆင့်ပွားကူးစက်တဲ့၊ Step ဆိုတာ အဆင့် — ဒီကူးစက်အဆင့်ကို Inductive Step လို့ ခေါ်ပါတယ်။
-      [[mark:d3-open]] ကဲ၊ အဲဒီ ၂ ချက် ပြည့်သွားပြီ ဆိုပါစို့။ ၁ က ၂ ကို လှဲမယ်၊ ၂ က ၃ ကို လှဲမယ်။
-      [[mark:d3-pt]] တစ်သန်းမကဘူး၊ အနန္တအထိ တစ်ချပ်မကျန် အလိုလို လဲသွားပါပြီ။
-      သင်္ချာမှာ ဒီလို အစမှတ်နဲ့ ဆင့်ပွားအဆင့် ၂ ချက်နဲ့ သက်သေပြတာကို Mathematical Induction လို့ ခေါ်ပါတယ်။
+  - id: jump
+    chapter: လေးကျပ်ပဲ ထပ်ပေးလို့ မပြီးဘူး
+    narration: |
+      [[mark:hello]] ဂိမ်းတစ်ခု ကစားရအောင်။ ဆရာ့ဆိုင်မှာ လေးကျပ်တန်နဲ့ ငါးကျပ်တန် နှစ်မျိုးပဲ သုံးလို့ ရတယ်။ အကြွေလည်း ပြန်မအမ်းဘူး။ ဆယ့်နှစ်ကျပ်ဖိုး ဝယ်ရင် ဘယ်လိုပေးမလဲ။
+      [[mark:a]] လေး၊ လေး၊ လေး။
+      [[mark:b]] ငါးကျပ်တန် သုံးချပ် ပေးရင်တော့ ဆယ့်ငါးကျပ်။
+      [[mark:ask]] ဆယ့်နှစ်က စပြီး ကိုယ်ကြိုက်တဲ့ ကျပ်ပြည့်ပမာဏ ပေးလို့ ရတယ်လို့ ဆရာ ပြောတယ်။ သက်သေပြပေးပါလား။
+      [[mark:lab]] ဆယ့်နှစ် ပေးတတ်ပြီဆိုတော့ လေးကျပ်တန် တစ်ချပ်စီ ထပ်ထည့်သွားရင် ပြီးရောပေါ့။ ဟုတ်လား။ ဒါကို အရင် စမ်းကြည့်ကြမယ်။
+      [[mark:sixteen]] တစ်ချပ် ထပ်ထည့်တယ်။ ဆယ့်ခြောက်။
+      [[mark:twenty]] နောက်တစ်ချပ်။ နှစ်ဆယ်။
+      [[mark:gap]] တစ်ချပ် ထပ်ထည့်ရင် နှစ်ဆယ့်လေး။ ဒါနဲ့ ဆယ့်သုံးကို ဘယ်တော့ ရောက်မှာလဲ။ ခြေလှမ်းက လေးဆိုတော့ ကျော်သွားပြီ။
+      [[mark:one]] အခု ဆယ့်နှစ်ကိုပဲ ဖြေတတ်သေးတဲ့ ပရိုဂရမ်ကို ငါးဆယ်ထိ မေးကြည့်မယ်။
+      [[mark:howmany]] သုံးဆယ့်ကိုးခုထဲက တစ်ခုပဲ ရတယ်။ လေးကျပ် ထပ်ပေါင်းတဲ့ နည်းကိုတော့ ဆက်သုံးချင်တယ်။ ဘာ ထပ်ဖြည့်ရမလဲ။
     sources:
-      - {
-          title: "Lehman, Leighton & Meyer — Mathematics for Computer Science (MIT 6.042J), §5.1",
-          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
-        }
-      - {
-          title: "Kenneth H. Rosen — Discrete Mathematics, §5.1 (Mathematical Induction)",
-          url: "https://www.mheducation.com/highered/product/discrete-mathematics-applications-rosen/M9781259676512.html",
-        }
+      - title: Lehman, Leighton & Meyer — Mathematics for Computer Science, §§5.1–5.2 · Ordinary and strong induction
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
     actions:
+      - at:
+          mark: hello
+        id: at-hello
+        type: slide.show
+        slideId: fee
       - id: start-runtime
         type: runtime.start
-        at: { mark: d1-open }
+        at:
+          mark: a
         timeoutMs: 45000
-        retry: { maxAttempts: 2, delayMs: 500 }
-      - { id: show-d1, type: slide.show, at: { mark: d1-open }, slideId: dom-1 }
-      - { id: pt-d1, type: slide.point, at: { mark: d1-pt }, target: { x: 0.29, y: 0.87 } }
-      - { id: show-d2, type: slide.show, at: { mark: d2-open }, slideId: dom-2 }
-      - { id: pt-d2, type: slide.point, at: { mark: d2-pt }, target: { x: 0.66, y: 0.87 } }
-      - { id: show-d3, type: slide.show, at: { mark: d3-open }, slideId: dom-3 }
-      - { id: pt-d3, type: slide.point, at: { mark: d3-pt }, target: { x: 0.50, y: 0.87 } }
-
-  - id: strong-induction-coins
-    chapter: "Strong Induction — ၄ ကျပ်နဲ့ ၅ ကျပ် အကြွေစေ့ ပဟေဠိ"
-    narration: >-
-      [[mark:c-open]] အခု တစ်ဆင့်ပဲ နောက်ပြန်ကြည့်လို့ မရတဲ့ ပဟေဠိလေး တစ်ခု ကြည့်ရအောင်။
-      ကိုယ့်လက်ထဲမှာ ၄ ကျပ်တန်နဲ့ ၅ ကျပ်တန် အကြွေစေ့ ၂ မျိုးပဲ ရှိတယ်။ ၁၂ ကျပ်နဲ့အထက် ဘယ်ဈေးမဆို
-      အတိအကျ ပေးလို့ ရတယ်တဲ့ — ဟုတ်ရဲ့လား။
-      [[mark:c-12]] အရင်ဆုံး ၁၂ ကျပ်က စကြည့်မယ် — ၄ ကျပ်တန် ၃ စေ့ ပေါင်းရင် ၁၂ ရပြီ။
-      [[mark:c-13]] ၁၃ ကျပ်ကရော — ၄ ကျပ် ၂ စေ့နဲ့ ၅ ကျပ် ၁ စေ့ ပေါင်းရင် ၁၃ ရပြီ။
-      [[mark:c-14]] ၁၄ ကျပ်ကျတော့ ၄ ကျပ် ၁ စေ့နဲ့ ၅ ကျပ် ၂ စေ့။
-      [[mark:c-15]] ၁၅ ကျပ်ကျတော့ ၅ ကျပ်တန် ၃ စေ့ အတိအကျ ရပြီ။
-      [[mark:c-ask]] အခု ခဏ ရပ်ထားပြီး စဉ်းစားကြည့်ပါ — ၁၆ ကျပ် ပေးချင်ရင် အစကနေ ပြန်တွက်စရာ လိုလား။
-      [[mark:c-16]] မလိုဘူးနော် — ၁၂ ရထားပြီးသားထဲကို ၄ ကျပ်တန် တစ်စေ့ ထပ်ထည့်လိုက်တာနဲ့ ၁၆ ရသွားပြီ။
-      [[mark:c-gen]] အဲဒီလိုပဲ — ၁၇ လိုချင်ရင် ၁၃ ထဲ ၄ ထည့်၊ ၁၈ လိုချင်ရင် ၁၄ ထဲ ၄ ထည့်။
-      ၁၆ နဲ့အထက် ဘယ်ဂဏန်း n မဆို၊ သူ့ထက် ၄ လျော့တဲ့ n minus 4 ထဲ ၄ ကျပ်တန် တစ်စေ့ ထပ်ပေါင်းရုံပဲ။
-      [[mark:c-why4]] ဒီ အပေါ်က အကွက် ၄ ခုကို ပြန်ကြည့်ပါ — ၄ ဆင့် နောက်ပြန်ခုန်တာမို့ အစ ဒိုမီနို ၄ ချပ်
-      လိုတာပါ။ Strong ဆိုတာ အားကောင်းတဲ့ — ချက်ချင်း ရှေ့တစ်ဆင့်တည်း မဟုတ်ဘဲ၊ ရှေ့မှာ ပြီးခဲ့သမျှ
-      ဘယ်အဖြေကိုမဆို ခုန်ပြန်သုံးလို့ ရလို့ Strong Induction လို့ ခေါ်ပါတယ်။
-      [[mark:c-rec]] ပရိုဂရမ်မာတွေအတွက် အံ့ဩစရာ တစ်ခု ပြောပြမယ် — Recursion ဆိုတာ ကိုယ့်ကိုယ်ကိုယ် ပြန်ခေါ်သုံးတာကို ခေါ်တာပါ။
-      function တစ်ခုက သူ့ကိုယ်သူ ပြန်ခေါ်တဲ့ Recursive function ရေးတိုင်း Base Case စစ်ပြီး ငယ်တဲ့အဖြေကို ပြန်ခေါ်တာဟာ ဒီ Strong Induction နဲ့ တစ်ထပ်တည်း တူပါတယ်။
-      [[mark:open-lab]] ကဲ — အခု ညာဘက်က လက်တွေ့ စမ်းသပ်ခန်း Coin Induction Lab ကို ဖွင့်ပြီး၊ ၄ ကျပ်တန် ထပ်ပေါင်း ခုန်ကြည့်မယ်၊
-      ပြီးရင် ၁၂ ကနေ ၅၀ အထိ အားလုံး မှန်အောင် ကိုယ့်ကိုယ်ကိုယ် ပြန်ခေါ်တဲ့ Recursive function လေး ကိုယ်တိုင် ရေးကြည့်ကြမယ်။
-    sources:
-      - {
-          title: "MIT 6.042J — §5.2 (Strong Induction: 4¢ and 5¢ Stamps)",
-          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
-        }
-    actions:
-      - { id: close-d3, type: slide.close, at: { mark: c-open } }
-      - {
-          id: draw-c-title,
-          type: whiteboard.apply,
-          at: { afterAction: close-d3 },
-          open: true,
-          upsertIds: [c-title],
-          drawMs: 800,
-        }
-      - {
-          id: draw-c-12,
-          type: whiteboard.apply,
-          at: { mark: c-12 },
-          upsertIds: [c-b12, c-t12, c-s12],
-          drawMs: 1100,
-        }
-      - {
-          id: draw-c-13,
-          type: whiteboard.apply,
-          at: { mark: c-13 },
-          upsertIds: [c-b13, c-t13, c-s13],
-          drawMs: 1100,
-        }
-      - {
-          id: draw-c-14,
-          type: whiteboard.apply,
-          at: { mark: c-14 },
-          upsertIds: [c-b14, c-t14, c-s14],
-          drawMs: 1100,
-        }
-      - {
-          id: draw-c-15,
-          type: whiteboard.apply,
-          at: { mark: c-15 },
-          upsertIds: [c-b15, c-t15, c-s15],
-          drawMs: 1100,
-        }
-      - {
-          id: draw-c-16,
-          type: whiteboard.apply,
-          at: { mark: c-16 },
-          upsertIds: [c-arr16, c-plus4, c-b16, c-t16],
-          drawMs: 1400,
-        }
-      - {
-          id: draw-c-gen,
-          type: whiteboard.apply,
-          at: { mark: c-gen },
-          upsertIds: [c-bgen, c-tgen],
-          drawMs: 1000,
-        }
-      - { id: pt-c-base, type: whiteboard.point, at: { mark: c-why4 }, target: { assetId: c-b13 } }
-      - {
-          id: draw-c-rec,
-          type: whiteboard.apply,
-          at: { mark: c-rec },
-          upsertIds: [c-foot],
-          drawMs: 1000,
-        }
-      - { id: close-wb, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+        retry:
+          maxAttempts: 2
+          delayMs: 500
+      - at:
+          mark: a
+        id: at-a
+        readUntil: b
+        type: slide.point
+        target:
+          x: 0.47906
+          y: 0.35722
+          width: 0.28687
+          height: 0.10667
+      - at:
+          mark: b
+        id: at-b
+        type: slide.point
+        target:
+          x: 0.47906
+          y: 0.54833
+          width: 0.28687
+          height: 0.10667
+      - at:
+          mark: ask
+        id: at-ask
+        type: slide.point
+        target:
+          x: 0.41734
+          y: 0.74922
+          width: 0.41033
+          height: 0.08711
+      - id: leave-lab
+        type: slide.close
+        at:
+          mark: lab
       - id: wait-ready
         type: runtime.waitForReady
-        at: { mark: open-lab }
+        at:
+          mark: lab
         timeoutMs: 30000
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: open-preview
         type: preview.open
-        at: { afterAction: wait-ready }
+        at:
+          afterAction: wait-ready
         timeoutMs: 10000
         mode: docked
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: expect-lab
         type: expect.preview
-        at: { afterAction: open-preview }
+        at:
+          afterAction: open-preview
         timeoutMs: 5000
-        target: { by: testId, value: lab-title }
-        textContains: "Coin Induction Lab"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: lab-title
+        textContains: Coin Induction Lab
+        retry:
+          maxAttempts: 3
+          delayMs: 250
       - id: collapse-dock
         type: runtime.collapseDock
-        at: { afterAction: expect-lab }
-
-  - id: live-coin-recursion
-    chapter: "လက်တွေ့ Lab — Strong Induction ကို Recursive Code ပြောင်းရေးခြင်း"
-    narration: >-
-      ညာဘက် အပေါ်အကွက်မှာ ၁၂ ကျပ်ကနေ စထားပါတယ်။
-      [[mark:l-j1]] Plus 4 ခလုတ်ကို တစ်ချက် နှိပ်ကြည့်မယ် — ၁၆ ကျပ် ချက်ချင်း ရသွားပြီ။
-      [[mark:l-j2]] တစ်ချက် ထပ်နှိပ်မယ် — ၂၀ ကျပ် ထပ်ရပြန်ပြီ။ ၄ ကျပ်တန် ထပ်ပေါင်းရုံပဲနော်။
-      [[mark:l-v1]] အခု အောက်က Verify — အားလုံး မှန်မမှန် စစ်တဲ့ ခလုတ်ကို နှိပ်ကြည့်ရအောင်။
-      [[mark:l-fail]] Passed — အောင်မြင်တဲ့ အရေအတွက်ကို ကြည့်ပါ — ၃၉ ခုထဲမှာ ၁ ခုတည်းပဲ အောင်သေးတယ်။
-      အစမှတ် Base ၁၂ တစ်ခုတည်းပဲ ရေးထားလို့ ၂၃ လည်း အဖြေမရှိ ဗလာ null ဖြစ်နေတယ်။
-      [[mark:l-sel]] ဘယ်ဘက် algorithm ဖိုင်ထဲက makeCoins ဖန်ရှင်ကို ကြည့်လိုက်ပါ။
-      [[mark:l-type]] ခုနက Whiteboard ပေါ်မှာ ဆွဲခဲ့တဲ့အတိုင်း Base Case ၁၃၊ ၁၄၊ ၁၅ သုံးခုနဲ့၊
-      n ၁၆ နဲ့အထက်အတွက် makeCoins ကို n minus 4 ပြန်ခေါ်ပြီး ၄ ကျပ်တန် ၁ စေ့ ပေါင်းပေးတဲ့ code လေး ထည့်လိုက်မယ်။
-      [[mark:l-rec-sel]] ဒီ တစ်ကြောင်းကို ကြည့်ပါ — makeCoins ကို n minus 4 နဲ့ ပြန်ခေါ်တာက
-      Strong Induction ရဲ့ ခုန်ချက် အတိအကျ ဖြစ်ပါတယ်။
-      [[mark:l-v2]] ကဲ၊ Verify 12 to 50 ပြန်နှိပ်ကြည့်ရအောင်။
-      [[mark:l-ok]] Passed မှာ ၃၉ ခုထဲ ၃၉ ခုလုံး ၁၀၀ ရာခိုင်နှုန်း အောင်သွားပြီ။
-      [[mark:l-23]] ၂၃ ကျပ်က ၄ ကျပ် ၂ စေ့နဲ့ ၅ ကျပ် ၃ စေ့ ဆိုပြီး အတိအကျ ထွက်လာပါပြီ။
-    sources:
-      - {
-          title: "MIT 6.042J — §5.2 (Strong Induction & Recursion)",
-          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
-        }
-    actions:
+        at:
+          afterAction: expect-lab
       - id: click-add4-1
         type: preview.click
-        at: { mark: l-j1 }
+        at:
+          mark: sixteen
         timeoutMs: 5000
-        target: { by: testId, value: btn-add4 }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: btn-add4
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-16
         type: expect.preview
-        at: { afterAction: click-add4-1 }
+        at:
+          afterAction: click-add4-1
         timeoutMs: 5000
-        target: { by: testId, value: jump-badge }
-        textContains: "n = 16"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: jump-badge
+        textContains: n = 16
+        retry:
+          maxAttempts: 3
+          delayMs: 250
       - id: click-add4-2
         type: preview.click
-        at: { mark: l-j2 }
+        at:
+          mark: twenty
         timeoutMs: 5000
-        target: { by: testId, value: btn-add4 }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: btn-add4
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-20
         type: expect.preview
-        at: { afterAction: click-add4-2 }
+        at:
+          afterAction: click-add4-2
         timeoutMs: 5000
-        target: { by: testId, value: jump-badge }
-        textContains: "n = 20"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: jump-badge
+        textContains: n = 20
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: gap
+        id: at-gap
+        type: preview.point
+        target:
+          by: testId
+          value: coin-display
       - id: click-v1
         type: preview.click
-        at: { mark: l-v1 }
+        at:
+          mark: one
         timeoutMs: 5000
-        target: { by: testId, value: btn-verify }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: btn-verify
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-1of39
         type: expect.preview
-        at: { afterAction: click-v1 }
+        at:
+          afterAction: click-v1
         timeoutMs: 5000
-        target: { by: testId, value: stat-passed }
-        textContains: "1 / 39"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - {
-          id: pt-fail,
-          type: preview.point,
-          at: { mark: l-fail },
-          target: { by: testId, value: stat-passed },
-        }
-      - id: sel-fn
-        type: editor.select
-        at: { mark: l-sel }
+        target:
+          by: testId
+          value: stat-passed
+        textContains: 1 / 39
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: howmany
+        id: at-howmany
+        type: preview.point
+        target:
+          by: testId
+          value: stat-passed
+  - id: starts
+    chapter: တစ်လမ်းတည်းနဲ့ မရတော့ လေးလမ်း ဖွင့်မယ်
+    narration: |
+      [[mark:start]] ဆယ့်နှစ်၊ ဆယ့်သုံး၊ ဆယ့်လေး၊ ဆယ့်ငါးကို သီးခြားစီ စပြမယ်။
+      [[mark:twelve]] လေးကျပ်တန် သုံးချပ်ကို အရင်ထားမယ်။
+      [[mark:thirteen]] တစ်ချပ်ကို ငါးကျပ်တန်နဲ့ လဲလိုက်တယ်။ တစ်ကျပ် တိုးပြီ။
+      [[mark:fourteen]] နောက်တစ်ချပ် လဲမယ်။ ဆယ့်လေး။
+      [[mark:fifteen]] အကုန်လဲပြီးတော့ ဆယ့်ငါး။ ဒီလေးခုက base case တွေပါ။
+      [[mark:paths]] အခုမှ တစ်တန်းချင်းစီကို လေးကျပ် ထပ်ပေါင်းသွားကြည့်ပါ။
+      [[mark:first]] ဆယ့်နှစ်၊ ဆယ့်ခြောက်၊ နှစ်ဆယ်၊ နှစ်ဆယ့်လေး။
+      [[mark:second]] ခုနက ကျော်သွားတဲ့ ဆယ့်သုံးကို ဒီမှာ စထားတယ်။ ဆယ့်ခုနစ်၊ နှစ်ဆယ့်တစ်လည်း ရောက်တော့မယ်။
+      [[mark:target]] နှစ်ဆယ့်သုံးကို ဘယ်က ရလာလဲ။ နောက်ပြန် လိုက်ကြည့်ပါ။
+      [[mark:past]] ဆယ့်ကိုးက လာတယ်။
+      [[mark:bottom]] ဆယ့်ကိုးက ဆယ့်ငါးက လာတယ်။ ဒီမှာ ရပ်နိုင်ပြီ။ ငါးကျပ်တန် သုံးချပ် ပေးတတ်ပြီးသားပဲ။
+    sources:
+      - title: Kenneth H. Rosen — Discrete Mathematics and Its Applications, §5.2 · Strong induction
+        url: https://www.mheducation.com/highered/product/discrete-mathematics-and-its-applications-rosen.html
+    actions:
+      - at:
+          mark: start
+        id: at-start
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - start-title
+        drawMs: 670
+      - at:
+          mark: twelve
+        id: at-twelve
+        type: whiteboard.apply
+        upsertIds:
+          - start-step1
+          - start-step1-1
+          - start-step1-2
+        drawMs: 1275
+      - at:
+          mark: thirteen
+        id: at-thirteen
+        type: whiteboard.apply
+        upsertIds:
+          - start-step2
+          - start-step2-1
+        drawMs: 850
+      - at:
+          mark: fourteen
+        id: at-fourteen
+        type: whiteboard.apply
+        upsertIds:
+          - start-step3
+          - start-step3-1
+        drawMs: 850
+      - at:
+          mark: fifteen
+        id: at-fifteen
+        type: whiteboard.apply
+        upsertIds:
+          - start-step4
+          - start-step4-1
+          - start-step4-2
+        drawMs: 1275
+      - id: leave-paths
+        type: whiteboard.apply
+        at:
+          mark: paths
+        open: false
+      - at:
+          mark: paths
+        id: at-paths
+        type: slide.show
+        slideId: paths
+      - at:
+          mark: first
+        id: at-first
+        readUntil: second
+        type: slide.point
+        target:
+          x: 0.22125
+          y: 0.40444
+          width: 0.6575
+          height: 0.09222
+      - at:
+          mark: second
+        id: at-second
+        type: slide.point
+        target:
+          x: 0.22125
+          y: 0.51
+          width: 0.15875
+          height: 0.09222
+      - at:
+          mark: target
+        id: at-target
+        type: slide.point
+        target:
+          x: 0.55375
+          y: 0.72111
+          width: 0.15875
+          height: 0.09222
+      - at:
+          mark: past
+        id: at-past
+        type: slide.point
+        target:
+          x: 0.3875
+          y: 0.72111
+          width: 0.15875
+          height: 0.09222
+      - at:
+          mark: bottom
+        id: at-bottom
+        type: slide.point
+        target:
+          x: 0.22125
+          y: 0.72111
+          width: 0.15875
+          height: 0.09222
+  - id: proof
+    chapter: နောက်ပြန် ဘာလို့ အမြဲဆင်းလို့ ရလဲ
+    narration: |
+      [[mark:jump]] ပုံမှာ မပါတဲ့ ကိန်းကြီးတွေအတွက်ရော။ အသေးတွေ ရတယ်လို့ ယူပြီး နောက်တစ်ခုကို ဆောက်တာ induction ပါ။
+      [[mark:goal]] ကိုယ်ပေးရမယ့်ငွေ ဆယ့်ခြောက်ကျပ်နဲ့ အထက် ဖြစ်ပါစေ။
+      [[mark:smaller]] လေး နုတ်လိုက်တယ်။ ဆယ့်နှစ်အောက် မကျဘူး။ ကိုယ်စဉ်းစားနေတဲ့ ကိန်းထက်လည်း ငယ်တယ်။
+      [[mark:have]] ဆယ့်နှစ်ကနေ သူ့အောက်က ကိန်းတွေအကုန် ပေးတတ်တယ်လို့ ယူထားလို့ ဒီငွေလည်း ပေးတတ်တယ်။ အရင်ကိန်းတွေကို ဒီလို သုံးခွင့်ယူတာ strong induction ပါ။
+      [[mark:add]] ရပြီးသား ငွေထဲ လေးကျပ်တန် တစ်ချပ် ထပ်ထည့်ရုံပဲ။ ဒါနဲ့ ဘယ်လောက်ကြီးကြီး ရပြီ။
+    sources:
+      - title: Lehman, Leighton & Meyer — Mathematics for Computer Science, §§5.1–5.2 · Ordinary and strong induction
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: leave-jump
+        type: slide.close
+        at:
+          mark: jump
+      - at:
+          mark: jump
+        id: at-jump
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - jump-title
+        drawMs: 670
+      - at:
+          mark: goal
+        id: at-goal
+        type: whiteboard.apply
+        upsertIds:
+          - jump-step1
+          - jump-step1-1
+          - jump-step1-2
+        drawMs: 1275
+      - at:
+          mark: smaller
+        id: at-smaller
+        type: whiteboard.apply
+        upsertIds:
+          - jump-step2
+          - jump-step2-1
+        drawMs: 850
+      - at:
+          mark: have
+        id: at-have
+        type: whiteboard.apply
+        upsertIds:
+          - jump-step3
+          - jump-step3-1
+        drawMs: 850
+      - at:
+          mark: add
+        id: at-add
+        type: whiteboard.apply
+        upsertIds:
+          - jump-step4
+          - jump-step4-1
+          - jump-step4-2
+        drawMs: 1275
+  - id: build
+    chapter: ပြန်ခေါ်ပြီး အဖြေ ဆောက်မယ်
+    narration: |
+      [[mark:back]] တကယ် ပေးရမယ့် အရွက်ရေကိုပါ ထုတ်ချင်တယ်။
+      [[mark:count]] ပထမ ကိန်းက လေးကျပ်တန် ဘယ်နှချပ်။ ဒုတိယက ငါးကျပ်တန် ဘယ်နှချပ်။ ငွေတန်ဖိုးနဲ့ ပြန်မြှောက်ပြီး စစ်ထားတယ်။
+      [[mark:base]] အခု ဆယ့်နှစ်ကိုပဲ သိသေးတယ်။
+      [[mark:fill]] ကျန်တဲ့ အစ သုံးခုနဲ့ အရင်ကိန်း ပြန်မေးတဲ့အပိုင်း ဖြည့်မယ်။
+      [[mark:stop]] ဆယ့်ငါးမှာ ချက်ချင်း ပြန်ဖြေတယ်။
+      [[mark:read]] makeCoins၊ အန်ထဲက လေး နုတ်။
+      [[mark:prev]] ပမာဏ ဆယ့်ခြောက်နဲ့ အထက်ဆို လေး နုတ်ပြီး ကိုယ့်ကိုယ်ကိုယ် ပြန်ခေါ်တယ်။ တစ်ခါခေါ်တိုင်း လေးစီ ငယ်သွားတော့ အစ လေးခုထဲက တစ်ခုဆီ ရောက်ရမယ်။
+      [[mark:plus]] အဖြေ ပြန်တက်လာရင် လေးကျပ်တန် တစ်ချပ် တိုးတယ်။
+      [[mark:check]] ဆယ့်နှစ်ကနေ ငါးဆယ်ထိ ပြန်စစ်ပါ။
+      [[mark:pass]] သုံးဆယ့်ကိုးခုလုံး မှန်ပြီ။ ဒါက ကုဒ်အတွက် စစ်ချက်ပါ။ ဘယ်ကိန်းအထိပဲ သွားသွား ပေးလို့ရမယ်ဆိုတာကိုတော့ ခုနက သက်သေပြခဲ့တယ်။
+      [[mark:your]] နှစ်ဆယ့်သုံးကို ဆယ့်ငါးက စပြီး ဆောက်ကြည့်ပါ။
+      [[mark:open]] လေးကျပ်တန် ဘယ်နှချပ် ထပ်လိုသလဲ။
+      [[mark:see]] တိုက်ကြည့်မယ်။
+      [[mark:answer]] လေးကျပ်တန် နှစ်ချပ်၊ ငါးကျပ်တန် သုံးချပ်။
+      [[mark:edit]] နှစ်ဆယ့်ခုနစ်လို့ ပြောင်းကြည့်ပါ။ အစကနေ ပြန်မတွက်ပါနဲ့ဦး။ စောစောက အဖြေမှာ ဘယ်တစ်လုံးကို တစ်တိုးရမလဲ ပြောပြီးမှ ကြည့်ပါ။
+    sources:
+      - title: Lehman, Leighton & Meyer — Mathematics for Computer Science, §§5.1–5.2 · Ordinary and strong induction
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: leave-back
+        type: whiteboard.apply
+        at:
+          mark: back
+        open: false
+      - at:
+          mark: count
+        id: at-count
+        type: editor.point
         target:
           file: algorithm.js
-          text: "if (n === 12) return [3, 0];"
+          text: 4 * pair[0] + 5 * pair[1]
+          occurrence: 1
+      - at:
+          mark: base
+        id: at-base
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: n === 12
           occurrence: 1
       - id: type-rec
         type: editor.type
-        at: { mark: l-type }
-        cadence: line-by-line
+        at:
+          mark: fill
+        cadence: block
         target:
           file: algorithm.js
-          after: "  if (n === 12) return [3, 0];\n"
+          after: |2
+              let pair = null;
           occurrence: 1
-        text: |
+        text: |2
+            if (n === 13) return [2, 1];
+            if (n === 14) return [1, 2];
+            if (n === 15) return [0, 3];
+            if (!Number.isInteger(n) || n < 16) return null;
+            const prev = makeCoins(n - 4);
+            pair = [prev[0] + 1, prev[1]];
+      - id: check-edit-1
+        type: expect.file
+        at:
+          afterAction: type-rec
+        path: algorithm.js
+        contains: |-
           if (n === 13) return [2, 1];
-          if (n === 14) return [1, 2];
-          if (n === 15) return [0, 3];
-          if (n < 12) return null;
-          const prev = makeCoins(n - 4);
-          return [prev[0] + 1, prev[1]];
+            if (n === 14) return [1, 2];
+            if (n === 15) return [0, 3];
+            if (!Number.isInteger(n) || n < 16) return null;
+            const prev = makeCoins(n - 4);
+            pair = [prev[0] + 1, prev[1]];
       - id: expect-reload
         type: expect.preview
-        at: { afterAction: type-rec }
+        at:
+          afterAction: check-edit-1
         timeoutMs: 8000
-        target: { by: testId, value: lab-title }
-        textContains: "Coin Induction Lab"
-        retry: { maxAttempts: 3, delayMs: 500 }
-      - id: sel-rec
-        type: editor.select
-        at: { mark: l-rec-sel }
+        target:
+          by: testId
+          value: lab-title
+        textContains: Coin Induction Lab
+        retry:
+          maxAttempts: 3
+          delayMs: 500
+      - at:
+          mark: stop
+        id: at-stop
+        type: editor.point
         target:
           file: algorithm.js
-          text: "const prev = makeCoins(n - 4);"
+          text: n === 15
+          occurrence: 1
+      - at:
+          mark: read
+        id: at-read
+        readUntil: prev
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: makeCoins(n - 4)
+          occurrence: 1
+      - at:
+          mark: prev
+        id: at-prev
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: makeCoins(n - 4)
+          occurrence: 1
+      - at:
+          mark: plus
+        id: at-plus
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: prev[0] + 1
           occurrence: 1
       - id: click-v2
         type: preview.click
-        at: { mark: l-v2 }
+        at:
+          mark: check
         timeoutMs: 5000
-        target: { by: testId, value: btn-verify }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: btn-verify
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-39of39
         type: expect.preview
-        at: { afterAction: click-v2 }
+        at:
+          afterAction: click-v2
         timeoutMs: 5000
-        target: { by: testId, value: stat-passed }
-        textContains: "39 / 39"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - {
-          id: pt-ok,
-          type: preview.point,
-          at: { mark: l-ok },
-          target: { by: testId, value: stat-passed },
-        }
-      - {
-          id: pt-23,
-          type: preview.point,
-          at: { mark: l-23 },
-          target: { by: testId, value: stat-sample23 },
-        }
-
-  - id: try-and-wrap
-    chapter: "ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်ရရင်"
-    narration: >-
-      [[mark:w-try]] အခု ဗီဒီယိုကို ခဏ ရပ်ထားပြီး၊ Base Case ၁၅ တစ်ကြောင်းကို ရှေ့က မျဉ်းစောင်းနှစ်ချောင်း ထည့်ပြီး တမင် ပိတ်ကြည့်ပါ။
-      Verify ပြန်နှိပ်လိုက်ရင် ၁၅၊ ၁၉၊ ၂၃ လမ်းကြောင်း တစ်ခုလုံး ပြုတ်ကျသွားတာ ကိုယ်တိုင် မြင်ရပါလိမ့်မယ်။
-      [[mark:w-wrap]] ဒါဆို ပြန်ချုပ်ရရင်၊ Induction ဆိုတာ အစ ဒိုမီနိုကို တွန်းပြီး၊ ရှေ့က အဖြေကနေ
-      နောက်တစ်ခု ဘယ်လို ဆင့်ပွားဆောက်မလဲ ပြတာပါပဲ — ကိုယ့်ကိုယ်ကိုယ် ပြန်ခေါ်တဲ့ Recursive function တိုင်းက code နဲ့ ရေးထားတဲ့ Induction ဖြစ်ပါတယ်။
-      နောက် သင်ခန်းစာမှာတော့ ဖော်မြူလာ မကျက်ဘဲ ပုံနဲ့ ပေါင်းတွက်နည်းတွေကို ဆက်ကြည့်ကြမယ်။
-    sources:
-      - {
-          title: "MIT 6.042J Ch. 5 · Rosen Ch. 5",
-          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
-        }
-    actions:
-      - id: sel-try
-        type: editor.select
-        at: { mark: w-try }
         target:
-          file: algorithm.js
-          text: "if (n === 15) return [0, 3];"
-          occurrence: 1
-      - id: expect-file-rec
+          by: testId
+          value: stat-passed
+        textContains: 39 / 39
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: pass
+        id: at-pass
+        type: preview.point
+        target:
+          by: testId
+          value: stat-passed
+      - id: open-trial
+        type: workspace.openFile
+        path: try.js
+        at:
+          mark: your
+      - id: click-try-case
+        type: preview.click
+        at:
+          mark: open
+        target:
+          by: testId
+          value: try-case
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-input
+        type: expect.preview
+        at:
+          afterAction: click-try-case
+        target:
+          by: testId
+          value: try-input
+        textContains: "23"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: click-try-check
+        type: preview.click
+        at:
+          mark: see
+        target:
+          by: testId
+          value: try-check
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-result
+        type: expect.preview
+        at:
+          afterAction: click-try-check
+        target:
+          by: testId
+          value: try-result
+        textContains: 2 / 3
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: check-input
         type: expect.file
-        at: { afterAction: sel-try }
-        path: algorithm.js
-        contains: "const prev = makeCoins(n - 4);"
-
+        at:
+          afterAction: verify-try-result
+        path: try.js
+        contains: amount = 23
+      - at:
+          mark: answer
+        id: at-answer
+        type: preview.point
+        target:
+          by: testId
+          value: try-result
+      - at:
+          mark: edit
+        id: at-edit
+        type: editor.point
+        target:
+          file: try.js
+          text: 23;
+          occurrence: 1
 checks:
-  - { type: timing.p95Ms, max: 300 }
+  - type: timing.p95Ms
+    max: 300

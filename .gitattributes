@@ -20,5 +20,8 @@ path/to/generated/files/*  linguist-generated=true
 *.tsx text eol=lf
 *.json text eol=lf
 
+# A PDF's cross-reference table uses byte offsets, even in an ASCII-only file.
+*.pdf binary
+
 # Ignore Nearley grammar/recording extension from GitHub language stats
 *.ne linguist-vendored=true

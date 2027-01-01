@@ -1,25 +1,45 @@
-# Module 8 Companion Workbook — NP-Completeness, LP Duality & Approximation
+# Module 8 · Limits and guarantees
 
-> **သက်ဆိုင်ရာ သင်ခန်းစာများ:** `algo-27-p-np-completeness-reductions` · `algo-28-lp-duality-approximation-randomized`
-> **အဓိက ကျမ်းကိုးစာအုပ်များ:** Kleinberg & Tardos (_Algorithm Design_, Ch. 8, 10, 11–13) · CLRS 4e (Ch. 29, 34, 35) · DPV (_Algorithms_, Ch. 7, 8, 9) · Michael Sipser (_Theory of Computation_, Ch. 7) · Garey & Johnson (_Computers and Intractability_) · Vijay Vazirani (_Approximation Algorithms_, Ch. 1–3, 14) · Williamson & Shmoys (_Design of Approximation Algorithms_, Ch. 1–3) · Tim Roughgarden (_Algorithms Illuminated_, Pt. 4)
-> **အကြံပြု လေ့လာချိန်:** ၄ – ၅ နာရီ
+[သင်ခန်းစာမြေပုံ](../algorithm-design-course.md) · [စမ်းမယ်](../algorithm-design-review.html#lab/28) · [မှတ်စု](../algorithm-design-review.html#notes/28) · [ပုစ္ဆာစာအုပ်](./README.md)
+
+## တစ်ယောက်နဲ့ ရနိုင်သလား
+
+နေရာ လေးခုကို `A — B — C — D` လို့ ဆက်ထားတယ်။ လမ်းတိုင်း ထိပ်တစ်ဖက်မှာ အနည်းဆုံး တစ်ယောက် ရှိရမယ်။ B နဲ့ C မှာ လူတစ်ယောက်စီ ထားရင် လုံလောက်တယ်။ အနည်းဆုံး လိုအပ်တဲ့ လူဦးရေက နှစ်ယောက်ပဲလို့ ဘာလို့ ပြောနိုင်လဲ။
+
+<details>
+<summary>အရင် ခန့်မှန်းပြီးမှ ဖွင့်ပါ</summary>
+
+အပြင်ဘက်က AB နဲ့ CD နှစ်လမ်း ထိပ်ချင်း မထပ်ဘူး။ တစ်ယောက်တည်းနဲ့ နှစ်လမ်းလုံးကို စောင့်မရဘူး။ ဒါက အနည်းဆုံး နှစ်ယောက် လိုတယ်ဆိုတဲ့ သက်သေ။ B နဲ့ C က လုံလောက်တယ်ဆိုတဲ့ သက်သေ။ သက်သေနှစ်ခု ပမာဏ တူသွားလို့ အဖြေ အတိအကျ ရတာ။
+
+</details>
+
+**တစ်ချက် ပြောင်းမယ်။** A နဲ့ D ကို ထပ်ဆက်ပါ။ အရင်အဖြေက စည်းကမ်းနဲ့ ကိုက်သေးလား။ အနည်းဆုံး လိုတဲ့ လူဦးရေ ပြောင်းသလား။ အဲဒီနှစ်ခွန်းကို ခွဲဖြေပါ။
+
+<details>
+<summary>ပြောင်းပြီးရင်</summary>
+
+B နဲ့ C က လမ်းသစ်ကို မစောင့်မိဘူး။ A နဲ့ C ဆို လေးလမ်းလုံး စောင့်မိတယ်။ AB နဲ့ CD ကြောင့် အနည်းဆုံး နှစ်ယောက် လိုတာ မပြောင်းဘူး။
+
+</details>
+
+**ကိုယ်တိုင် စမ်းဖို့** [27](../algorithm-design-review.html#27) · [28](../algorithm-design-review.html#28)
+
+## Intractability & Coping Toolkit
+
+| နည်းလမ်း                                 | သင်္ချာအာမခံချက် / စည်းမျဉ်း                                                                                                  | Production အသုံးချရာ                                            |
+| :------------------------------------- | :---------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------ |
+| **NP-completeness**                    | Show that a yes-certificate is checkable in polynomial time. Reduce a known NP-complete decision problem to the target. | The reduction must preserve both yes and no instances.        |
+| **LP duality**                         | Feasible primal and dual objectives bound each other. Equality certifies optimality.                                    | When both optima exist, strong duality gives equality.        |
+| **Lower-Bound Approx**                 | OPT မသိဘဲ $\text{ALG} \le \rho \cdot \text{LB} \le \rho \cdot \text{OPT}$ သက်သေပြ                                          | 2-Approx VC, $H_n$ Set Cover, 1.5-Approx Metric TSP           |
+| **Randomization and parameterization** | For three distinct variables per clause the expected number satisfied is $7m/8$.                                        | Vertex cover with budget $k$ can branch on an uncovered edge. |
 
 ---
 
-## Pre-Flight Intractability & Coping Toolkit
+## Problem 1 · Complexity Class Discipline & Diagnosing Reduction Bugs
 
-| နည်းလမ်း                 | သင်္ချာအာမခံချက် / စည်းမျဉ်း                                                                             | Production အသုံးချရာ                                   |
-| :--------------------- | :------------------------------------------------------------------------------------------------- | :--------------------------------------------------- |
-| **NP-Complete Proof**  | (1) $X \in NP$ (Poly certifier) + (2) **Known NPC $A \le_P X$** ($\text{YES}_A \iff \text{YES}_X$) | Unsolvable exact spec ကို အချိန်မကုန်ခင် အတည်ပြု              |
-| **LP Strong Duality**  | $\max c^T x = \min b^T y$; Slack $> 0 \implies$ Shadow price $y_i^* = 0$                           | Resource pricing, Network routing, Relaxation bounds |
-| **Lower-Bound Approx** | OPT မသိဘဲ $\text{ALG} \le \rho \cdot \text{LB} \le \rho \cdot \text{OPT}$ သက်သေပြ                     | 2-Approx VC, $H_n$ Set Cover, 1.5-Approx Metric TSP  |
-| **Randomized & FPT**   | MAX-3-SAT $\ge \frac{7}{8}\text{OPT}$ · Vertex Cover $O(2^k (V+E))$                                | Large graphs with small $k$, CDCL SAT / CP-SAT       |
+ပြန်ကြည့်ဖို့ [27](../algorithm-design-review.html#notes/27)
 
----
-
-## Problem 1 (`★☆☆☆☆` — Complexity Class Discipline & Diagnosing Reduction Bugs)
-
-**Reference:** _Kleinberg & Tardos_ §8.1 & §8.4 · _CLRS 4e_ §34.1–34.3 · _Sipser_ Ch. 7
+_Kleinberg & Tardos_ §8.1 & §8.4 · _CLRS 4e_ §34.1–34.3 · _Sipser_ Ch. 7
 
 အောက်ပါ Engineer များ၏ မှတ်ချက် ၄ ခုတွင် တစ်ခုစီ၌ မှားယွင်းသော ယုတ္တိဗေဒအချက် (Fallacy) ကို ထောက်ပြပြီး မှန်ကန်အောင် ပြင်ဆင်ပါ —
 
@@ -29,7 +49,7 @@
 4. _"3-SAT $\le_P$ Independent Set မှာ Conflict edges တွေ မထည့်ဘဲ တြိဂံ $k$ ခုပဲ ဆွဲရင်လည်း Satisfying assignment တိုင်းက Independent Set $k$ ခု ပေးတာမို့ Reduction မှန်ပါတယ်။"_
 
 <details>
-<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+<summary>အရိပ်အမြွက် ၁</summary>
 
 1. $X \le_P \text{3-SAT}$ သည် "$X$ သည် 3-SAT ထက် ပိုမခက်ဘူး ($X \in NP$)" ဟုသာ ပြသည်။
 2. Input size သည် $W$ ၏ တန်ဖိုးမဟုတ် — $W$ ၏ bit အရေအတွက် $\log_2 W$ ဖြစ်သည်!
@@ -39,14 +59,14 @@
 </details>
 
 <details>
-<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+<summary>အရိပ်အမြွက် ၂</summary>
 
 Reduction ၄ ချက်လုံးသည် CLRS Ch. 34 နှင့် KT Ch. 8 ၏ စာမေးပွဲ/အင်တာဗျူး အမှားအများဆုံး ထောင်ချောက် ၄ ခု ဖြစ်သည်။
 
 </details>
 
 <details>
-<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်</summary>
+<summary>ကိုယ်တိုင် စမ်းပြီးမှ အဖြေ ကြည့်ပါ</summary>
 
 1. **Wrong Reduction Direction:** $X \le_P \text{3-SAT}$ only proves $X \in NP$ (even Sorting reduces to 3-SAT!). To prove NP-Hardness, you must reduce a **known NP-Complete problem TO $X$**: $\text{3-SAT} \le_P X$.
 2. **Pseudo-Polynomial Confusion:** $O(nW) = O(n \cdot 2^{\log_2 W})$ is exponential in the bit-length of $W$, so 0/1 Knapsack is Weakly NP-Complete and NOT known to be in $P$.
@@ -57,15 +77,17 @@ Reduction ၄ ချက်လုံးသည် CLRS Ch. 34 နှင့် KT C
 
 ---
 
-## Problem 2 (`★★☆☆☆` — Completing Karp's Chain: $\text{Vertex Cover} \le_P \text{Set Cover}$ & Certifier)
+## Problem 2 · Completing Karp's Chain: $\text{Vertex Cover} \le_P \text{Set Cover}$ & Certifier
 
-**Reference:** _Kleinberg & Tardos_ §8.1–8.2 · _CLRS 4e_ §34.5 · _Karp (1972)_
+ပြန်ကြည့်ဖို့ [27](../algorithm-design-review.html#notes/27)
+
+_Kleinberg & Tardos_ §8.1–8.2 · _CLRS 4e_ §34.5 · _Karp (1972)_
 
 1. **$\text{Vertex Cover} \le_P \text{Set Cover}$ Reduction Proof:** Graph $G = (V, E)$ နှင့် Budget $k$ ပေးထားသော Vertex Cover instance ကို Set Cover instance $(U, \mathcal{S}, k)$ (Universe $U$, Subsets $\mathcal{S}$, budget $k$) အဖြစ် Polynomial time ဖြင့် ပြောင်းပြီး နှစ်ဖက်လုံး ($\text{YES}_{\text{VC}} \iff \text{YES}_{\text{SC}}$) သက်သေပြပါ။
 2. **Executable Reduction + Certifier:** Graph မှ Set Cover instance ထုတ်ပေးသော `reduceVCtoSetCover(V, edges)` နှင့် $O(|U| \cdot k)$ Set Cover Polynomial Verifier `verifySetCover(U, subsets, chosenIndices, k)` ကို ရေးသားစမ်းသပ်ပါ။
 
 <details>
-<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+<summary>အရိပ်အမြွက် ၁</summary>
 
 - Universe $U = E$ (ဖုံးအုပ်ရမည့် အရာများမှာ Edge များဖြစ်သည်!)
 - Vertex $v \in V$ တစ်ခုစီအတွက် Subset $S_v = \{e \in E : e \text{ is incident to } v\}$ တည်ဆောက်ပါ!
@@ -73,14 +95,14 @@ Reduction ၄ ချက်လုံးသည် CLRS Ch. 34 နှင့် KT C
 </details>
 
 <details>
-<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+<summary>အရိပ်အမြွက် ၂</summary>
 
 Vertex subset $C \subseteq V$ ($|C| \le k$) သည် Edge တိုင်းကို ထိနေခြင်း $\iff \bigcup_{v \in C} S_v = E = U$! တည်ဆောက်ချိန် $O(V + E)$ (Polynomial!) ဖြစ်ပြီး Set Cover $\in NP$ လည်း ရှင်းလင်းသဖြင့် Set Cover သည် NP-Complete ဖြစ်သည်!
 
 </details>
 
 <details>
-<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် Reference Code</summary>
+<summary>ကိုယ်တိုင် စမ်းပြီးမှ အဖြေ ကြည့်ပါ</summary>
 
 ### Formal Proof: $\text{Vertex Cover} \le_P \text{Set Cover}$ (KT §8.1)
 
@@ -133,15 +155,17 @@ console.assert(!verifySetCover(U, subsets, [1, 5], 2), "Size 2 cannot cover edge
 
 ---
 
-## Problem 3 (`★★★☆☆` — LP Strong Duality, Complementary Slackness & LP Formulation of Max-Flow)
+## Problem 3 · LP Strong Duality, Complementary Slackness & LP Formulation of Max-Flow
 
-**Reference:** _DPV_ Ch. 7 (§7.1–7.4) · _CLRS 4e_ Ch. 29
+ပြန်ကြည့်ဖို့ [28](../algorithm-design-review.html#notes/28)
+
+_DPV_ Ch. 7 (§7.1–7.4) · _CLRS 4e_ Ch. 29
 
 1. **General LP Weak Duality Proof:** Primal $\max c^T x$ s.t. $Ax \le b, x \ge 0$ နှင့် Dual $\min b^T y$ s.t. $A^T y \ge c, y \ge 0$ အတွက် မည်သည့် Feasible pair $(x, y)$ မဆို $c^T x \le b^T y$ ဖြစ်ကြောင်း စာကြောင်း ၁ ကြောင်းတည်းဖြင့် သက်သေပြပါ။
-2. **LP Certificate Verifier:** General Matrix LP Primal/Dual Verifier `verifyLPPrimalDual(A, b, c, x, y)` ကို ရေးပြီး (က) Primal feasibility, (ခ) Dual feasibility, (ဂ) Strong Duality $|c^T x - b^T y| < 10^{-9}$, နှင့် (ဃ) Complementary Slackness $y_i (b_i - (Ax)_i) = 0$ အားလုံးကို Lab LP ($z^* = 36$) နှင့် 4-Node Diamond Max-Flow LP ($|f^*| = 20$) နှစ်ခုလုံးပေါ်တွင် အတည်ပြုပါ!
+2. **LP Certificate Verifier:** General Matrix LP Primal/Dual Verifier `verifyLPPrimalDual(A, b, c, x, y)` ကို ရေးပြီး (က) Primal feasibility, (ခ) Dual feasibility, (ဂ) Strong Duality $|c^T x - b^T y| < 10^{-9}$, နှင့် (ဃ) Complementary Slackness $y_i (b_i - (Ax)_i) = 0$ အားလုံးကို Lab LP ($z^{\star} = 36$) နှင့် 4-Node Diamond Max-Flow LP ($|f^{\star}| = 20$) နှစ်ခုလုံးပေါ်တွင် အတည်ပြုပါ!
 
 <details>
-<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+<summary>အရိပ်အမြွက် ၁</summary>
 
 Weak Duality ၁ ကြောင်းတည်း သက်သေပြချက်:
 $$c^T x \le (A^T y)^T x = y^T A x \le y^T b = b^T y$$
@@ -150,14 +174,14 @@ _(ဘာကြောင့် မညီမျှခြင်း ၂ ခုလု
 </details>
 
 <details>
-<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+<summary>အရိပ်အမြွက် ၂</summary>
 
 Complementary Slackness: Primal $c^T x = b^T y$ ဖြစ်ခြင်း $\iff$ နှစ်ဖက်လုံးရှိ ညီမျှခြင်းမဟုတ်သော Inequality များတွင် တွဲဖက် Variable သည် $0$ ဖြစ်ခြင်း: $y_i (b_i - (Ax)_i) = 0$ နှင့် $x_j ((A^T y)_j - c_j) = 0$!
 
 </details>
 
 <details>
-<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် Reference Code</summary>
+<summary>ကိုယ်တိုင် စမ်းပြီးမှ အဖြေ ကြည့်ပါ</summary>
 
 ### One-Line LP Weak Duality Proof (DPV §7.4)
 
@@ -231,34 +255,37 @@ console.assert(
 
 ---
 
-## Problem 4 (`★★★★☆` — Provable Approximations: Why Greedy Max-Degree Fails VC, Greedy $H_n$ Set Cover & 2-Approx Metric TSP)
+## Problem 4 · Provable Approximations: Why Greedy Max-Degree Fails VC, Greedy $H_n$ Set Cover & 2-Approx Metric TSP
 
-**Reference:** _CLRS 4e_ §35.1–35.3 · _Vazirani_ Ch. 1–3 · _Williamson & Shmoys_ Ch. 1–2
+ပြန်ကြည့်ဖို့ [28](../algorithm-design-review.html#notes/28)
 
-1. **Why Greedy Highest-Degree Fails Vertex Cover ($\Omega(\log n)$):** Bipartite graph တစ်ခုတွင် ဘယ်ဘက် $L$ ($k$ vertices) နှင့် ညာဘက် $R$ ကို $R_j$ ($j = 2 \dots k$) ၌ Degree $j$ ရှိသော Vertex $\lfloor k / j \rfloor$ ခုစီ ချိတ်ဆက်ထားလျှင် OPT သည် $L$ (size $k$) ဖြစ်သော်လည်း Greedy Highest-Degree သည် $R_k, R_{k-1}, \dots, R_2$ ကို ရွေးမိ၍ Size $\approx k \cdot H_k = \Theta(k \ln k)$ ဖြစ်သွားကြောင်း ရှင်းပြပါ။ _(Maximal Matching 2-Approx ကမူ ဘယ်တော့မှ $2 \cdot \text{OPT}$ မကျော်!)_
+_CLRS 4e_ §35.1–35.3 · _Vazirani_ Ch. 1–3 · _Williamson & Shmoys_ Ch. 1–2
+
+1. **Highest-degree rule.** For $k\ge2$, put $k$ vertices on the left. For each $j=2,\ldots,k$ make a right layer of $\lfloor k/j\rfloor$ vertices. In that layer give each right vertex a separate block of $j$ left neighbors. Use no other edges. Show why repeatedly picking a highest remaining degree can use $\Omega(\log k)$ times the optimum.
 2. **Greedy $H_n$-Approx Set Cover & MST 2-Approx Metric TSP:** နှစ်ခုလုံးကို ရေးသားပြီး Approximation ratio $\le H_{|U|}$ နှင့် $\le 2 \cdot \text{OPT}$ ဖြစ်ကြောင်း Test Assertions ဖြင့် စမ်းသပ်ပါ!
 
 <details>
-<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+<summary>အရိပ်အမြွက် ၁</summary>
 
-- Greedy Set Cover: အဆင့်တိုင်းတွင် **မဖုံးရသေးသော Element အများဆုံး ဖုံးနိုင်သည့်** Subset ကို ရွေးပါ။ OPT တွင် $k^_$ sets ရှိလျှင် ကျန်နေသော $r$ elements ထဲမှ အနည်းဆုံး $r / k^_$ ခုကို ဖုံးနိုင်သော Set တစ်ခု အမြဲရှိနေသည် (Pigeonhole Principle!) $\implies$ ကျန် element $r_t \le n (1 - 1/k^_)^t < n e^{-t/k^_} \implies t \le k^* (\ln n + 1)$!
+- At stage $j$, all layers above $j$ have been removed. How many layers remain on the right? A vertex on the left can have at most one neighbor per surviving layer.
 - Metric TSP 2-Approx: MST တည်ဆောက် ($w(\text{MST}) \le \text{OPT}$ — tour ထဲမှ edge 1 ကြောင်း ဖြုတ်လိုက်လျှင် Spanning Tree ဖြစ်သောကြောင့်!) $\to$ DFS Preorder walk ယူပြီး ထပ်ရောက်သော မြို့များကို Shortcut ကျော်ပါ (Triangle Inequality အရ ပိုမရှည်သွား $\implies \text{tour} \le 2 \cdot w(\text{MST}) \le 2 \cdot \text{OPT}$!)။
 
 </details>
 
 <details>
-<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+<summary>အရိပ်အမြွက် ၂</summary>
 
 MST 2-Approx TSP တွင် Complete Metric graph ၏ Prim/Kruskal MST ကို တည်ဆောက်ပြီး Root `0` မှ DFS Preorder list `[0, ..., last, 0]` ထုတ်ယူလိုက်ရုံဖြင့် Shortcut လုပ်ပြီးသား Hamiltonian Cycle ရသည်!
 
 </details>
 
 <details>
-<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် Reference Code</summary>
+<summary>ကိုယ်တိုင် စမ်းပြီးမှ အဖြေ ကြည့်ပါ</summary>
 
 ### Proof Highlights
 
-- **Greedy Set Cover ($\le H_n \cdot \text{OPT}$):** Suppose OPT uses $k^_$ sets. When $r$ elements remain uncovered, the $k^_$ optimal sets cover all $r$ of them, so by averaging at least one set covers $\ge r / k^_$ uncovered elements. Charging $1 / (\text{newly covered count})$ to each element when first covered ensures the $j$-th-from-last element is charged at most $k^_ / j$. Summing over $j = 1 \dots n$ gives $|\text{ALG}| \le k^* \sum_{j=1}^n \frac{1}{j} = H_n \cdot \text{OPT}$. $\blacksquare$
+- **Highest degree.** At stage $j$ each left vertex has degree at most $j-1$. Every remaining vertex in layer $j$ still has degree $j$. Greedy therefore removes that whole layer before moving down. It picks $\sum_{j=2}^k\lfloor k/j\rfloor$ vertices. Since $\lfloor k/j\rfloor\ge k/(2j)$, this is at least $k(H_k-1)/2$. All $k$ left vertices form a cover, so dividing by $k$ already gives a logarithmic lower bound on the ratio. The total number of vertices lies between $k$ and $k^2$, so the bound is logarithmic in that number as well.
+- **Greedy Set Cover ($\le H_n \cdot \text{OPT}$):** Suppose OPT uses $k^{\star}$ sets. When $r$ elements remain uncovered, the $k^{\star}$ optimal sets cover all $r$ of them, so by averaging at least one set covers $\ge r / k^{\star}$ uncovered elements. Charging $1 / (\text{newly covered count})$ to each element when first covered ensures the $j$-th-from-last element is charged at most $k^{\star} / j$. Summing over $j = 1 \dots n$ gives $|\text{ALG}| \le k^{\star} \sum_{j=1}^n \frac{1}{j} = H_n \cdot \text{OPT}$. $\blacksquare$
 - **Metric TSP 2-Approx:** Deleting any single edge from an optimal TSP tour produces a spanning tree, so $w(\text{MST}) \le \text{OPT}$. Doubling MST edges gives an Eulerian tour of length $2 \cdot w(\text{MST})$. Taking DFS preorder shortcuts skips repeated vertices; by the Triangle Inequality $d(u, w) \le d(u, v) + d(v, w)$, shortcutting never increases cost $\implies w(\text{ALG}) \le 2 \cdot w(\text{MST}) \le 2 \cdot \text{OPT}$. $\blacksquare$
 
 ### Reference Implementation (Greedy Set Cover + MST 2-Approx Metric TSP)
@@ -356,15 +383,17 @@ console.assert(
 
 ---
 
-## Problem 5 (`★★★★★` — Senior Coping Toolkit: Derandomized $7/8$ MAX-3-SAT & Exact $O(2^k (V+E))$ FPT Vertex Cover)
+## Problem 5 · Derandomized $7/8$ MAX-3-SAT & Exact $O(2^k (V+E))$ FPT Vertex Cover
 
-**Reference:** _Kleinberg & Tardos_ §10.1 & §13.4 · _Roughgarden_ Pt. 4 · _Vazirani_
+ပြန်ကြည့်ဖို့ [28](../algorithm-design-review.html#notes/28)
 
-1. **Derandomized $7/8$-Approx MAX-3-SAT (Method of Conditional Expectations):** Variable တိုင်းကို အကြွေစေ့ပစ်လျှင် $\mathbb{E}[\text{satisfied}] = \frac{7}{8}m$ ရသည်။ Variable $x_1, \dots, x_n$ ကို တစ်ခုချင်းစီ `True` ပေးလျှင် ရမည့် Conditional Expectation နှင့် `False` ပေးလျှင် ရမည့် Conditional Expectation ကို ယှဉ်ပြီး **ပိုကြီးသောဘက်ကို Deterministic ရွေးချယ်သွားခြင်း** ဖြင့် **100% Deterministic** အဖြစ် အနည်းဆုံး $\lceil \frac{7}{8} m \rceil$ clauses အမြဲ မှန်အောင် ရေးသားစမ်းသပ်ပါ!
+_Kleinberg & Tardos_ §10.1 & §13.4 · _Roughgarden_ Pt. 4 · _Vazirani_
+
+1. Use exactly three distinct variables in each clause, with either sign. By fixing one variable at a time, find an assignment satisfying at least $\lceil 7m/8\rceil$ out of $m$ clauses. Explain why a repeated variable invalidates the initial probability argument.
 2. **Exact Fixed-Parameter Tractable (FPT) Vertex Cover ($O(2^k (V + E))$):** မဖုံးရသေးသော Edge $(u, v)$ တစ်ကြောင်း တွေ့တိုင်း Vertex Cover သည် $u$ သို့မဟုတ် $v$ အနည်းဆုံးတစ်ခု မဖြစ်မနေ ယူရမည်ဖြစ်၍ ၂ လမ်းခွဲ Branch လုပ်ကာ Depth $k$ တွင် ရပ်သော `fptVertexCover(edges, k)` ကို ရေးပြီး Exact OPT size 3 ကို ရှာဖွေအတည်ပြုပါ!
 
 <details>
-<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+<summary>အရိပ်အမြွက် ၁</summary>
 
 1. Conditional Expectation: Clause $C$ ထဲတွင် `True` ဖြစ်ပြီးသား Literal ပါလျှင် $\Pr[C \text{ sat}] = 1$။ မပါသေးဘဲ Unassigned literal $u$ ခု ကျန်နေလျှင် $\Pr[C \text{ sat}] = 1 - 2^{-u}$ ($u = 0$ ဆိုလျှင် $0$)။ Law of Total Expectation အရ $\mathbb{E}[W] = \frac{1}{2}\mathbb{E}[W \mid x_i = T] + \frac{1}{2}\mathbb{E}[W \mid x_i = F]$ ဖြစ်၍ နှစ်ခုထဲမှ အကြီးဆုံးသည် အမြဲ $\ge \mathbb{E}[W]$!
 2. FPT Vertex Cover: မဖုံးရသေးသော Edge `(u, v)` မရှိတော့လျှင် **SUCCESS** (`[]`)။ `k === 0` ဖြစ်ပြီး Edge ကျန်နေသေးလျှင် **FAIL** (`null`)။ မဟုတ်လျှင် Branch 1: `u` ကို ယူပြီး `u` မပါသော Edge များပေါ် `k - 1` ဖြင့် ရှာ၊ မရမှ Branch 2: `v` ကို ယူပြီး `v` မပါသော Edge များပေါ် `k - 1` ဖြင့် ရှာ!
@@ -372,25 +401,35 @@ console.assert(
 </details>
 
 <details>
-<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+<summary>အရိပ်အမြွက် ၂</summary>
 
 Branching Tree တွင် Node တိုင်း ကလေးအများဆုံး 2 ခုနှင့် အမြင့်အများဆုံး $k$ ရှိသဖြင့် Recursive calls $\le 2^{k+1}$! $n = 100{,}000$ ဖြစ်သော်လည်း $k \le 15$ ဆိုလျှင် မီလီစက္ကန့်ပိုင်းအတွင်း **Exact Optimal** ဖြေရှင်းနိုင်သည်!
 
 </details>
 
 <details>
-<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် Reference Code</summary>
+<summary>ကိုယ်တိုင် စမ်းပြီးမှ အဖြေ ကြည့်ပါ</summary>
 
 ### Proof of Method of Conditional Expectations (KT §13.4)
 
-Initially $\mathbb{E}[W] = \frac{7}{8}m$ (for clauses with 3 distinct literals). At step $i$, given fixed $x_1, \dots, x_{i-1}$:
-$$\mathbb{E}[W \mid x_1,\dots,x_{i-1}] = \frac{1}{2}\mathbb{E}[W \mid x_i = T] + \frac{1}{2}\mathbb{E}[W \mid x_i = F] \le \max\big(\mathbb{E}[W \mid x_i = T],\; \mathbb{E}[W \mid x_i = F]\big)$$
+Each clause is false in exactly one of eight equally likely assignments to its three distinct variables. Initially $\mathbb{E}[W]=7m/8$ by linearity of expectation. Clauses can share variables. At step $i$ write $F$ for the assignments already fixed.
+$$\mathbb{E}[W\mid F]=\tfrac12\mathbb{E}[W\mid F,x_i=T]+\tfrac12\mathbb{E}[W\mid F,x_i=F].$$
 Thus picking whichever branch gives higher conditional expectation maintains the invariant $\mathbb{E}[W \mid x_1,\dots,x_i] \ge \frac{7}{8}m$ at every step, terminating in a **deterministic assignment** satisfying at least $\lceil \frac{7}{8}m \rceil$ clauses! $\blacksquare$
 
 ### Reference Implementation (Derandomized $7/8$ MAX-3-SAT + Exact FPT Vertex Cover)
 
 ```js
 function derandMax3SAT(numVars, clauses) {
+  if (
+    clauses.some(
+      (c) =>
+        c.length !== 3 ||
+        new Set(c.map(Math.abs)).size !== 3 ||
+        !c.every((v) => Number.isInteger(v) && Math.abs(v) >= 1 && Math.abs(v) <= numVars),
+    )
+  ) {
+    throw new RangeError("Supply three distinct variables per clause");
+  }
   const val = new Array(numVars + 1).fill(null); // 1-indexed: true | false | null
   const expectedSat = () => {
     let total = 0;
@@ -468,10 +507,12 @@ console.assert(optVC !== null && optVC.length === 3, `FPT found exact OPT VC: ${
 
 ---
 
-## Module 8 Mastery Self-Audit
+## Module 8 · ကိုယ့်ကိုယ်ကို စစ်မယ်
 
 - [ ] NP-Complete သက်သေပြချက်တွင် Direction ($A \le_P X$) နှင့် Two-way equivalence ($\iff$) ကို အမှားမရှိ ရေးတတ်ပြီ။
 - [ ] $\text{3-SAT} \le_P \text{IS} \le_P \text{VC} \le_P \text{Set Cover}$ Reduction chain တစ်ခုလုံးကို အလွတ်သက်သေပြနိုင်ပြီ။
 - [ ] LP Weak/Strong Duality နှင့် Complementary Slackness Shadow Prices ကို တွက်ချက်ရှင်းပြနိုင်ပြီ။
 - [ ] Lower-Bound Approximation Proof (2-Approx VC, $H_n$ Set Cover, 2-Approx Metric TSP) များကို သက်သေပြနိုင်ပြီ။
 - [ ] Production NP-Hard ပြဿနာများကို FPT Branching, Derandomization နှင့် Solver Modeling ဖြင့် လက်တွေ့ ဖြေရှင်းတတ်ပြီ။
+
+[အပတ်စဉ် အစီအစဉ်](./README.md) · [စာအုပ်ပွဲ](./festival.md) · [မူရင်း ဖတ်စရာ](../algorithm-design-reference.md)

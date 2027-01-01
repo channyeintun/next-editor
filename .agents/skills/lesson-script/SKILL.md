@@ -15,6 +15,10 @@ closest runnable example and trace its movements in Studio.
   from a PDF worksheet to Python and the console.
 - [Which quotes?](examples/which-quotes.yaml) compares two whiteboard labels,
   points to the quotation marks in code and follows the printed words.
+- [Six tickets](../../../src/studio/scripts/algo-01-algorithms-loop-invariants.yaml)
+  leaves the learner at the exact value to change. [Hall times](../../../src/studio/scripts/algo-13-greedy-stays-ahead-exchange.yaml)
+  and [hall fees](../../../src/studio/scripts/algo-16-dp-foundations-dag.yaml)
+  use the same PDF twice. The second question changes where to look.
 - [Rust borrowing](../../../src/studio/scripts/rust-borrow.yaml) is a longer
   lesson with slides, typing and fixtures.
 
@@ -39,10 +43,23 @@ things belong together**. Keep this plan out of the spoken lesson.
 4. **Give them the next move.** Leave the relevant clue in view. Invite a
    prediction or one small change, and leave room to try it. Watch for a
    derived click that starts moving before they have time to answer.
+5. **Let them point first.** On the next example, show the picture without
+   a cue. Ask “Where would you point? What does that tell you?” Allow time
+   to choose. Point to the evidence, explain the tempting alternative,
+   then change one fact and see if they can find the new clue unaided.
 
 Use these gestures only when they help the learner find or compare something.
 If typing, drawing or a visible change already leads the eye, let it work.
 Hold still when the learner needs to interpret or predict.
+
+For Burmese, read the sentence once without its timing marks. In maths,
+write `မ ကိန်း` or `မ ဂဏန်း` for an odd number. Separate the pronoun in
+`သူ မပါရင်`. Read the complete phrase before changing spacing. A substring
+inside another word such as `ဒဿမ` has a different meaning. When naming
+binary digits individually, separate the spoken digits while pointing at
+the compact value on screen. Keep the spoken units intact when moving a
+mark. A silent pass can check the landing. Listen to the voiced pass to
+check the word.
 
 **Follow a phrase while reading it aloud.** Let a short highlight grow across
 the words, pause at the end, then start fresh on the next clause. As you
@@ -119,12 +136,17 @@ point starts at the mark. An explicit nonzero `offsetMs`, a scene anchor or
 
 ## Write and verify
 
-- Use conversational narration and include sources in every scene. An action
-  has one anchor, either `scene`, `mark` or `afterAction`. Only the first two
-  accept `offsetMs`. The Director derives control clicks.
+- Use conversational narration and include sources in every scene. Check the
+  linked edition and section against the point being taught. When an example
+  changes, update the learner's reading notes and remove unrelated sources.
+- An action has one anchor, either `scene`, `mark` or `afterAction`. Only the
+  first two accept `offsetMs`. The Director derives control clicks.
 - Open the file before typing. `editor.type` inserts after exact text. Use
   double-quoted YAML for tabs and newlines. Check the resulting files and
   fixture output, including trailing newlines. Use the runtime matrix in the guide.
+  If Preview reloads on an unfinished edit, try `cadence: block` for the
+  smallest complete change. Check both the file and its visible effect before
+  pointing at the new result.
 - For a hand-drawn board allow at least 300 ms per asset, align labels in
   their shapes and leave `maximized` out of `whiteboard.apply`.
 - Include `checks: [{ type: timing.p95Ms, max: 300 }]` (500 for Google decks).
@@ -145,13 +167,25 @@ point starts at the mark. An explicit nonzero `offsetMs`, a scene anchor or
   speech timing and performs the actions with captions, without synthesizing
   speech or recording the microphone, camera or screen. Keep fixture mode
   when possible. Live actions can still contact their services.
+- In the repository, keep the dev server running and pass the timestamped
+  render folder to `bun scripts/studio-check-points.ts <render-directory>`.
+  The local player seeks into each hold, reading sweep and PDF highlight
+  at phone and desktop sizes. Inspect any screenshots in
+  `studio-out/point-checks/`. A visible pointer can still teach the wrong
+  thing. Check that it singles out the detail that changes the answer.
 - Watch once muted. Pause before revealing the result. Can you name what
   you expect to happen, which detail tells you why and what to change to
   test that idea? Check `pointing.arrival` for late cues or incomplete sweeps.
-  Pause on the named word, seek backwards and resize. On a phone-sized
+  Jump straight from a slide into the first Preview example or PDF phrase.
+  Check again after it loads. Pause on the named word, seek backwards
+  and resize. On a phone-sized
   player, follow the entire trip between surfaces. Verify that the subject
   stays visible under captions and retains the right value on pause. Try the learner's edit
   in the paused player. The teaching cue should give way as you take over.
+  Check the result in the live workspace. If a tab, route or expanded panel
+  resets on takeover, name the control that brings the example back. In
+  Six tickets, reopen **Try it** and press **Check prediction**. Changing
+  the last 5 to 4 should preserve the order and fail the ticket count test.
   For a visual test alone, stop here and report that speech timing is estimated.
 - For the narrated lesson, watch **Start render** in Chrome. Check each
   landing against the actual speech. Report the slug, changes, checks, and

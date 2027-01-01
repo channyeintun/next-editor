@@ -1,27 +1,11 @@
-# Algorithm Analysis & Design (Burmese) — Module 0 · Lesson 00h:
-# Clock Math (Modular Arithmetic mod N) & JavaScript's Negative % Bug
-#
-# Pedagogy: Progressive 3-frame 12-Hour Clock SVG (10+5=3, 0-3=9, JS -3%12 bug) ->
-# Pen-drawn step-by-step shrinking trick for 7^5 mod 13 (no overflow!) ->
-# Interactive 12-Hour Clock & SafeMod Lab.
-#
-# Primary Book Sources:
-#   - Lehman, Leighton & Meyer, Mathematics for Computer Science (MIT 6.042J), Ch. 8–9
-#   - Dasgupta, Papadimitriou & Vazirani (DPV), §1.2 (Modular Arithmetic)
-#
-# Validate with:
-#   bun scripts/studio-director.ts src/studio/scripts/algo-00h-clock-math-modular.yaml
-#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-00h-clock-math-modular.yaml
-#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-00h-clock-math-modular.yaml
 schemaVersion: 1
-
 lesson:
   slug: algo-00h-clock-math-modular
-  title: "Module 0 · Lesson 00h: နာရီဒိုင်ခွက် သင်္ချာ — Modular Arithmetic နဲ့ Negative % Bug"
+  title: "Module 0 · Lesson 00h: Modulo — ညသန်းခေါင်ကနေ သုံးနာရီ နောက်ဆုတ်ရင် ဘယ်ရောက်မလဲ"
   locale: my-MM
   workspace:
     lessonType: javascript
-    name: Module 0 (00h) — 12-Hour Clock & SafeMod Lab
+    name: 00h · Modulo
     entryFilePath: algorithm.js
     files:
       package.json: |
@@ -48,9 +32,21 @@ lesson:
           </head>
           <body>
             <main class="shell">
+              <details id="try-it">
+                <summary data-testid="try-case"><span>00H &nbsp; / &nbsp; Try it</span><span>Back to lab</span></summary>
+                <h2 lang="my">နေရာ ၅ ခုပါတဲ့ စက်ဝိုင်းမှာ နေရာ 0 ကနေ တစ်လှမ်း နောက်ဆုတ်မယ်။ ဘယ်အကွက်ကို ရောက်မလဲ။</h2>
+                <p>try.js</p>
+                <pre data-testid="try-input"></pre>
+                <button type="button" data-testid="try-check">Check prediction</button>
+                <div hidden>
+                  <p>Move / remainder / position</p>
+                  <output data-testid="try-result" aria-live="polite"></output>
+                  <p lang="my">try.js မှာ −1 အစား −6 လို့ ရေးပါ။ အဖြေ နံပါတ် တကယ် ပြောင်းသလား။ အကွက်အရေအတွက်ကို 5 ကနေ 7 ပါ ပြောင်းကြည့်ပါ။</p>
+                </div>
+              </details>
               <header class="head">
                 <h1 data-testid="lab-title">12-Hour Clock &amp; SafeMod Lab</h1>
-                <p class="sub">နာရီလက်တံ ရှေ့တိုး နောက်ဆုတ်ပြီး JS Negative % Bug ကို ဖမ်းမယ်</p>
+                <p class="sub">နာရီလက်တံ ရှေ့တိုး နောက်ဆုတ်ပြီး JS အကြွင်းနဲ့ နာရီပေါ်က နေရာကို နှိုင်းမယ်</p>
               </header>
 
               <section class="card" data-testid="clock-card">
@@ -153,24 +149,64 @@ lesson:
         .btn.gold { background: #f6c453; color: #0b101b; }
         .btn.quiet { background: rgba(110, 181, 255, 0.12); color: #93c5fd; border-color: rgba(110, 181, 255, 0.3); }
         .note { margin: 0; font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+
+        #try-it summary {
+          color: #88e8d1;
+          cursor: pointer;
+          width: fit-content;
+          font: 700 14px/2 system-ui, sans-serif;
+        }
+        #try-it[open] { padding: 6px 4px; text-align: left; color: #e6eff7; }
+        #try-it[open] ~ *, #try-it[open] summary span:first-child,
+        #try-it:not([open]) summary span:last-child { display: none; }
+        #try-it h2, #try-it p {
+          font: 500 16px/1.85 "Noto Sans Myanmar", system-ui, sans-serif;
+          margin: 20px 0 6px;
+          text-transform: none;
+          letter-spacing: normal;
+        }
+        #try-it h2 { font-size: 19px; font-weight: 700; }
+        #try-it pre, #try-it output {
+          display: block;
+          margin: 2px 0 20px;
+          padding: 14px 12px;
+          border-radius: 10px;
+          background: #172b40;
+          color: #ffcf86;
+          font: 600 18px/1.5 Menlo, monospace;
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+        }
+        #try-it output { color: #88e8d1; font-size: 22px; }
+        #try-it button {
+          cursor: pointer;
+          background: #88e8d1;
+          color: #102732;
+          border: none;
+          font: 700 16px/1.3 system-ui, sans-serif;
+          border-radius: 8px;
+          padding: 12px 16px;
+        }
       algorithm.js: |
-        // Lesson 00h: Clock Math & Fixing JavaScript's Negative % Bug
+        // Lesson 00h: Clock positions and JavaScript remainders
         export const CLOCK_MOD = 12;
 
-        // Buggy JS % returns -3 for (-3) % 12. Fix with ((a % m) + m) % m!
+        // Clock positions are 0 to m - 1 for positive integer m.
         export function safeMod(a, m = CLOCK_MOD) {
-          return a % m;
+          let position = a % m;
+          return position;
         }
 
-        // Compute (base ** exp) % m without ever blowing up to huge numbers
+        // Compute (base ** exp) % m using small integer examples and a nonnegative exponent
         export function stepModPow(base, exp, m) {
-          let cur = 1;
+          let cur = safeMod(1, m);
           for (let i = 0; i < exp; i += 1) {
             cur = safeMod(cur * base, m);
           }
           return cur;
         }
       main.js: |
+        import { offset as trialInput, check as evaluateTrial } from "./try.js";
         import { CLOCK_MOD, safeMod, stepModPow } from "./algorithm.js";
 
         const badge = document.querySelector('[data-testid="clock-badge"]');
@@ -193,7 +229,7 @@ lesson:
           safeOut.innerHTML = `safeMod: <strong>${safe}</strong>`;
           clockNote.textContent =
             safe < 0
-              ? `အနုတ် ${safe} ထွက်ပြီး Ring Buffer arr[${safe}] ပျက်သွားပြီ — safeMod ကို ပြင်ပါ!`
+              ? `${safe} ဟာ 0…11 ထဲ မပါဘူး။ နာရီပေါ်က နေရာကို ဘယ်လိုပြန်ရှာမလဲ။`
               : `နာရီဒိုင်ခွက်ပေါ်မှာ ${safe} နာရီ နေရာ ကွက်တိ ရောက်သွားပြီ!`;
         }
 
@@ -221,196 +257,357 @@ lesson:
         document.querySelector('[data-testid="btn-pow"]').addEventListener("click", runTests);
 
         renderClock();
+
+        // Remember the open exercise when Vite reloads an edit to try.js.
+        const trial = document.querySelector("#try-it");
+        const outcome = trial.querySelector("output");
+        trial.querySelector("pre").textContent = "offset = " + JSON.stringify(trialInput);
+        function revealTrial() {
+          outcome.textContent = String(evaluateTrial());
+          outcome.parentElement.hidden = false;
+          location.hash = "checked";
+        }
+        trial.querySelector("button").addEventListener("click", revealTrial);
+        trial.addEventListener("toggle", () => {
+          if (!trial.open) {
+            outcome.parentElement.hidden = true;
+            location.hash = "";
+          }
+        });
+        if (location.hash === "#checked") {
+          trial.open = true;
+          revealTrial();
+        }
       study-notes.md: |
-        # Lesson 00h Notes — Clock Math (Modular Arithmetic)
+        # 00h · Modulo
 
-        - **Clock Wrap-Around:** $10 + 5 = 15 \equiv 3 \pmod{12}$.
-        - **Shrink Every Step:** $(a \times b) \bmod N = ((a \bmod N) \times (b \bmod N)) \bmod N$ — keeps numbers small so they never overflow!
-        - **JavaScript Negative `%` Bug:** `(-3) % 12 === -3` crashes circular buffers (`arr[-3]`).
-        - **Safe Fix:** `((a % m) + m) % m` always lands cleanly in `0 .. m-1` (`safeMod(-3, 12) === 9`).
+        ညသန်းခေါင်ကနေ သုံးနာရီ နောက်ဆုတ်ရင် ဘယ်ရောက်မလဲ။
 
+        **တစ်ပတ်ပြည့်တိုင်း နေရာ တူတယ်။ နောက်ပြန်လည်း အပြည့်ပတ်လို့ ရတယ်။**
+
+        ## ကိုယ်တိုင် စမ်းကြည့်ပါ
+
+        နေရာ ၅ ခုပါတဲ့ စက်ဝိုင်းမှာ နေရာ 0 ကနေ တစ်လှမ်း နောက်ဆုတ်မယ်။ ဘယ်အကွက်ကို ရောက်မလဲ။
+
+        1. အဖြေ မဖွင့်ခင် ကိုယ်ထင်တာနဲ့ ဘာကြောင့်လဲ ဆိုတာကို ရေးထားပါ။
+        2. Preview ထဲက **Try it** ကို ဖွင့်ပြီး **Check prediction** နဲ့ တိုက်ကြည့်ပါ။
+        3. try.js မှာ −1 အစား −6 လို့ ရေးပါ။ အဖြေ နံပါတ် တကယ် ပြောင်းသလား။ အကွက်အရေအတွက်ကို 5 ကနေ 7 ပါ ပြောင်းကြည့်ပါ။
+        4. အဖြေ နှစ်ခု ကွာခြားတာကို ရှင်းပြတဲ့ စာကြောင်းကို algorithm.js ထဲမှာ ရှာပါ။
+
+        ## နမူနာကို ပြန်တွက်ကြည့်မယ်
+
+        15 mod 12 = 3  ·  ((a % m) + m) % m ။ ကိန်းပြည့် m > 0 နဲ့ ကိန်းပြည့် a အတွက် ရလဒ်က 0…m−1 ထဲ ရှိတယ်။ JavaScript အကြွင်းက −3 ဖြစ်နေရင်တောင် safeMod(−3, 12) = 9 ရမယ်။
+
+        ### For a positive size m
+
+        - Start → r = a % m
+        - Range → −m < r < m
+        - Add → 0 < r + m < 2m
+        - Wrap → (r + m) % m
+
+        ### Keep the remainder each time
+
+        - 1 → 7
+        - 2 → 7 × 7 = 49 → 10
+        - 3 → 10 × 7 = 70 → 5
+        - 4 → 5 × 7 = 35 → 9
+        - 5 → 9 × 7 = 63 → 11
+
+        ## ပုံထဲက စည်းကမ်း
+
+        တစ်ခါ မြှောက်တိုင်း အကြွင်းပဲ ယူထားလို့ ရတယ်။ မူလကိန်း a = qm + r မှာ b နဲ့ မြှောက်ရင် ab = qbm + rb ပါ။ ရှေ့ကအစုဟာ အပြည့်ပတ်တာတွေချည်းပဲ။ 7⁵ mod 13 = 11 ရမရ 7 → 10 → 5 → 9 → 11 ကို စစ်ပါ။ အကြားရလဒ်တွေ အတိအကျ သိမ်းလို့ရတဲ့ ကိန်းငယ်တွေနဲ့ သုံးပါ။
+
+        ## နောက်တစ်ဆင့်
+
+        အကွက် ၇ ခုရှိတဲ့အခါ အနုတ်ခြောက်နဲ့ အပေါင်းတစ် ဘာလို့ တစ်နေရာတည်း ကျသလဲ။ အနုတ်တစ်ကိုပါ နှိုင်းကြည့်ပါ။
+
+        ## ဖတ်စရာ
+
+        - [Lehman, Leighton & Meyer — Mathematics for Computer Science, §§8.6–8.7 · Modular and remainder arithmetic](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/)
+        - [MDN — JavaScript remainder](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Remainder)
+        - [Dasgupta, Papadimitriou & Vazirani — Algorithms, §1.2 · Modular arithmetic](https://people.eecs.berkeley.edu/~vazirani/algorithms/chap1.pdf)
+      try.js: |
+        import { safeMod } from "./algorithm.js";
+
+        export const offset = -1;
+
+        export function check() {
+          const slots = 5;
+          return [offset, offset % slots, safeMod(offset, slots)].join(" / ");
+        }
   slides:
-    # Progressive 3-frame 12-Hour Clock SVG
-    - id: clk-1
+    - id: forward
       contentType: html
-      name: "Clock Math — Step 1: 10 + 5 Wraps Around to 3"
+      name: Five hours after ten
       content: |
-        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
-          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
-            <rect width="1280" height="720" fill="#0b101b"/>
-            <text x="640" y="88" text-anchor="middle" fill="#f3efe6" font-size="38" font-weight="800">၁၀ နာရီ + ၅ နာရီ = ၁၅ မဟုတ် — ၃ နာရီ!</text>
-
-            <g transform="translate(640, 386)">
-              <circle cx="0" cy="0" r="210" fill="#131b2c" stroke="rgba(255,255,255,0.28)" stroke-width="3"/>
-              <!-- Arc from 10 (-60 deg from top -> -150 deg) clockwise to 3 (0 deg) -->
-              <path d="M -147 -85 A 170 170 0 0 1 170 0" fill="none" stroke="#6eb5ff" stroke-width="7" stroke-linecap="round"/>
-              <polygon points="170,10 158,-12 182,-12" fill="#6eb5ff"/>
-              <text x="20" y="-116" text-anchor="middle" fill="#6eb5ff" font-size="26" font-weight="800" font-family="ui-monospace,monospace">+5 hours</text>
-
-              <!-- Clock nodes -->
-              <circle cx="0" cy="-210" r="24" fill="#131b2c" stroke="#9fb0c8" stroke-width="2.5"/>
-              <text x="0" y="-202" text-anchor="middle" fill="#f3efe6" font-size="24" font-weight="800" font-family="ui-monospace,monospace">0</text>
-              <circle cx="-182" cy="-105" r="26" fill="rgba(246,196,83,0.22)" stroke="#f6c453" stroke-width="3.5"/>
-              <text x="-182" y="-97" text-anchor="middle" fill="#f6c453" font-size="24" font-weight="800" font-family="ui-monospace,monospace">10</text>
-              <circle cx="210" cy="0" r="28" fill="rgba(95,211,167,0.24)" stroke="#5fd3a7" stroke-width="4"/>
-              <text x="210" y="9" text-anchor="middle" fill="#5fd3a7" font-size="26" font-weight="800" font-family="ui-monospace,monospace">3</text>
-              <circle cx="0" cy="210" r="22" fill="#131b2c" stroke="#64748b" stroke-width="2"/>
-              <text x="0" y="218" text-anchor="middle" fill="#9fb0c8" font-size="22" font-family="ui-monospace,monospace">6</text>
-              <circle cx="-210" cy="0" r="22" fill="#131b2c" stroke="#64748b" stroke-width="2"/>
-              <text x="-210" y="8" text-anchor="middle" fill="#9fb0c8" font-size="22" font-family="ui-monospace,monospace">9</text>
-
-              <text x="0" y="14" text-anchor="middle" fill="#f3efe6" font-size="30" font-weight="800" font-family="ui-monospace,monospace">15 mod 12 = 3</text>
-            </g>
-
-            <text x="640" y="668" text-anchor="middle" fill="#5fd3a7" font-size="26" font-weight="700">၁၂ ပြည့်တိုင်း ၀ ပြန်စ — အကြွင်းကိုပဲ ယူတာကို Modulo (mod) လို့ ခေါ်တယ်</text>
-          </svg>
-        </div>
-
-    - id: clk-2
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Five hours after ten</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">MODULO</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    00H    +    01</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Five hours after ten</text>
+          <circle cx="472" cy="556" r="270" stroke="#3a546c" stroke-width="4" fill="#122232"/>
+          <text x="472" y="341" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="650" text-anchor="middle">0</text>
+          <text x="587" y="372" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="650" text-anchor="middle">1</text>
+          <text x="671" y="456" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="650" text-anchor="middle">2</text>
+          <text x="702" y="571" fill="#ffcb72" font-family="Menlo,monospace" font-size="46" font-weight="650" text-anchor="middle">3</text>
+          <text x="671" y="686" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="650" text-anchor="middle">4</text>
+          <text x="587" y="770" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="650" text-anchor="middle">5</text>
+          <text x="472" y="801" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="650" text-anchor="middle">6</text>
+          <text x="357" y="770" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="650" text-anchor="middle">7</text>
+          <text x="273" y="686" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="650" text-anchor="middle">8</text>
+          <text x="242" y="571" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="650" text-anchor="middle">9</text>
+          <text x="273" y="456" fill="#ffcb72" font-family="Menlo,monospace" font-size="46" font-weight="650" text-anchor="middle">10</text>
+          <text x="357" y="372" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="650" text-anchor="middle">11</text>
+          <path d="M472 556 L323 470" stroke="#889aad" stroke-width="6" stroke-dasharray="9 10" fill="none"/><path d="M323 470 A172 172 0 0 1 644 556" stroke="#ff9e95" stroke-width="10" fill="none"/><path d="M472 556 L644 556" stroke="#ffcb72" stroke-width="9" stroke-linecap="round"/><circle cx="472" cy="556" r="15" fill="#ffcb72"/><circle cx="644" cy="556" r="14" fill="#ff9e95"/>
+          <text x="877" y="400" fill="#eef4f5" font-family="Menlo,monospace" font-size="60" font-weight="600" text-anchor="start">10 + 5 = 15</text>
+          <text x="877" y="545" fill="#eef4f5" font-family="Menlo,monospace" font-size="60" font-weight="600" text-anchor="start">15 − 12 = 3</text>
+          <text x="877" y="690" fill="#ff9e95" font-family="Menlo,monospace" font-size="60" font-weight="600" text-anchor="start">15 mod 12 = 3</text>
+        </svg>
+    - id: backward
       contentType: html
-      name: "Clock Math — Step 2: Walking Backward −3 Lands on 9"
+      name: Midnight, three hours earlier
       content: |
-        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
-          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
-            <rect width="1280" height="720" fill="#0b101b"/>
-            <text x="640" y="88" text-anchor="middle" fill="#f6c453" font-size="38" font-weight="800">၀ နာရီကနေ ၃ နာရီ နောက်ပြန်သွားရင် ဘယ်ရောက်မလဲ?</text>
-
-            <g transform="translate(640, 386)">
-              <circle cx="0" cy="0" r="210" fill="#131b2c" stroke="rgba(255,255,255,0.28)" stroke-width="3"/>
-              <!-- Backward arc from 0 (top) to 9 (left) -->
-              <path d="M 0 -170 A 170 170 0 0 0 -170 0" fill="none" stroke="#5fd3a7" stroke-width="7" stroke-dasharray="12 7"/>
-              <polygon points="-170,12 -182,-10 -158,-10" fill="#5fd3a7"/>
-              <text x="-112" y="-110" text-anchor="middle" fill="#5fd3a7" font-size="26" font-weight="800" font-family="ui-monospace,monospace">−3 hours</text>
-
-              <circle cx="0" cy="-210" r="26" fill="rgba(246,196,83,0.22)" stroke="#f6c453" stroke-width="3.5"/>
-              <text x="0" y="-202" text-anchor="middle" fill="#f6c453" font-size="24" font-weight="800" font-family="ui-monospace,monospace">0</text>
-              <circle cx="210" cy="0" r="22" fill="#131b2c" stroke="#64748b" stroke-width="2"/>
-              <text x="210" y="8" text-anchor="middle" fill="#9fb0c8" font-size="22" font-family="ui-monospace,monospace">3</text>
-              <circle cx="0" cy="210" r="22" fill="#131b2c" stroke="#64748b" stroke-width="2"/>
-              <text x="0" y="218" text-anchor="middle" fill="#9fb0c8" font-size="22" font-family="ui-monospace,monospace">6</text>
-              <circle cx="-210" cy="0" r="30" fill="rgba(95,211,167,0.24)" stroke="#5fd3a7" stroke-width="4.5"/>
-              <text x="-210" y="10" text-anchor="middle" fill="#5fd3a7" font-size="28" font-weight="800" font-family="ui-monospace,monospace">9</text>
-
-              <text x="0" y="14" text-anchor="middle" fill="#5fd3a7" font-size="30" font-weight="800" font-family="ui-monospace,monospace">−3 ≡ 9  (mod 12)</text>
-            </g>
-
-            <text x="640" y="668" text-anchor="middle" fill="#cbd5e1" font-size="26" font-weight="700">နာရီဒိုင်ခွက်ပေါ်မှာ −3 ဆိုတာ 9 နာရီနဲ့ အတူတူပဲ — ဒါပေမဲ့ JavaScript က ဘာပြန်ပေးလဲ?</text>
-          </svg>
-        </div>
-
-    - id: clk-3
-      contentType: html
-      name: "Clock Math — Step 3: JavaScript Negative % Trap & Safe Fix"
-      content: |
-        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
-          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
-            <rect width="1280" height="720" fill="#0b101b"/>
-            <text x="640" y="106" text-anchor="middle" fill="#f48b7c" font-size="38" font-weight="800">JavaScript / C++ ရဲ့ နာမည်ကြီး Negative % Bug!</text>
-
-            <rect x="190" y="180" width="900" height="148" rx="20" fill="rgba(232,122,106,0.14)" stroke="#f48b7c" stroke-width="3"/>
-            <text x="640" y="246" text-anchor="middle" fill="#f48b7c" font-size="40" font-weight="800" font-family="ui-monospace,monospace">(-3) % 12   ===   -3   ✗</text>
-            <text x="640" y="298" text-anchor="middle" fill="#cbd5e1" font-size="24">Array index arr[-3] ဖြစ်ပြီး Circular Buffer ပျက်သွားတတ်တယ်!</text>
-
-            <rect x="190" y="388" width="900" height="162" rx="20" fill="rgba(95,211,167,0.14)" stroke="#5fd3a7" stroke-width="3"/>
-            <text x="640" y="458" text-anchor="middle" fill="#5fd3a7" font-size="40" font-weight="800" font-family="ui-monospace,monospace">((a % m) + m) % m   →   9   ✓</text>
-            <text x="640" y="514" text-anchor="middle" fill="#f3efe6" font-size="24">တစ်ပတ် (+m) ပြန်ပေါင်းပြီး ထပ် % m ချလိုက်ရင် အမြဲ 0..m−1 ထဲ ကွက်တိ!</text>
-          </svg>
-        </div>
-
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Midnight, three hours earlier</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">MODULO</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    00H    +    02</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Midnight, three hours earlier</text>
+          <circle cx="472" cy="556" r="270" stroke="#3a546c" stroke-width="4" fill="#122232"/>
+          <text x="472" y="341" fill="#ffcb72" font-family="Menlo,monospace" font-size="46" font-weight="650" text-anchor="middle">0</text>
+          <text x="587" y="372" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="650" text-anchor="middle">1</text>
+          <text x="671" y="456" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="650" text-anchor="middle">2</text>
+          <text x="702" y="571" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="650" text-anchor="middle">3</text>
+          <text x="671" y="686" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="650" text-anchor="middle">4</text>
+          <text x="587" y="770" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="650" text-anchor="middle">5</text>
+          <text x="472" y="801" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="650" text-anchor="middle">6</text>
+          <text x="357" y="770" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="650" text-anchor="middle">7</text>
+          <text x="273" y="686" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="650" text-anchor="middle">8</text>
+          <text x="242" y="571" fill="#ffcb72" font-family="Menlo,monospace" font-size="46" font-weight="650" text-anchor="middle">9</text>
+          <text x="273" y="456" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="650" text-anchor="middle">10</text>
+          <text x="357" y="372" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="650" text-anchor="middle">11</text>
+          <path d="M472 556 L472 384" stroke="#889aad" stroke-width="6" stroke-dasharray="9 10" fill="none"/><path d="M472 384 A172 172 0 0 0 300 556" stroke="#ff9e95" stroke-width="10" fill="none"/><path d="M472 556 L300 556" stroke="#ffcb72" stroke-width="9" stroke-linecap="round"/><circle cx="472" cy="556" r="15" fill="#ffcb72"/><circle cx="300" cy="556" r="14" fill="#ff9e95"/>
+          <text x="877" y="400" fill="#eef4f5" font-family="Menlo,monospace" font-size="60" font-weight="600" text-anchor="start">0 − 3 = −3</text>
+          <text x="877" y="545" fill="#eef4f5" font-family="Menlo,monospace" font-size="60" font-weight="600" text-anchor="start">−3 + 12 = 9</text>
+          <text x="877" y="690" fill="#ff9e95" font-family="Menlo,monospace" font-size="60" font-weight="600" text-anchor="start">−3 mod 12 = 9</text>
+        </svg>
   whiteboardAssets:
-    # ---- Board 1: Shrink Every Step! 7^5 mod 13 Without Overflow ----
-    - {
-        id: p-title,
-        kind: text,
-        x: 265,
-        y: 158,
-        width: 810,
-        height: 48,
-        text: "7⁵ mod 13 — 16,807 အထိ မတက်ဘဲ တွက်နည်း",
-        fontSize: 36,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: p-s1,
-        kind: text,
-        x: 280,
-        y: 236,
-        width: 760,
-        height: 40,
-        text: "Step 1:   7 × 7 = 49   →   49 mod 13 = 10",
-        fontSize: 30,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: p-s2,
-        kind: text,
-        x: 280,
-        y: 298,
-        width: 760,
-        height: 40,
-        text: "Step 2:  10 × 7 = 70   →   70 mod 13 = 5",
-        fontSize: 30,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: p-s3,
-        kind: text,
-        x: 280,
-        y: 360,
-        width: 760,
-        height: 40,
-        text: "Step 3:   5 × 7 = 35   →   35 mod 13 = 9",
-        fontSize: 30,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: p-s4,
-        kind: text,
-        x: 280,
-        y: 422,
-        width: 720,
-        height: 40,
-        text: "Step 4:   9 × 7 = 63   →   63 mod 13 = 11",
-        fontSize: 30,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: p-chk,
-        kind: freedraw,
-        stroke: check,
-        x: 1005,
-        y: 416,
-        width: 48,
-        height: 48,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: p-box,
-        kind: rectangle,
-        x: 260,
-        y: 492,
-        width: 830,
-        height: 98,
-        rounded: true,
-        strokeColor: "#6741d9",
-      }
-    - {
-        id: p-rule,
-        kind: text,
-        align: center,
-        x: 260,
-        y: 520,
-        width: 830,
-        height: 42,
-        text: "အဆင့်တိုင်း % N ချရ — Overflow မဖြစ်!",
-        fontSize: 30,
-        strokeColor: "#6741d9",
-      }
-
+    - id: position-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: For a positive size m
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: position-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: r = a % m
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: position-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: Start
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: position-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: position-step2
+      kind: text
+      x: 490
+      y: 335
+      width: 580
+      height: 50
+      text: −m < r < m
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: position-step2-1
+      kind: text
+      x: 285
+      y: 335
+      width: 204
+      height: 50
+      text: Range
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: position-step3
+      kind: text
+      x: 490
+      y: 425
+      width: 580
+      height: 50
+      text: 0 < r + m < 2m
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: position-step3-1
+      kind: text
+      x: 285
+      y: 425
+      width: 204
+      height: 50
+      text: Add
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: position-step4
+      kind: text
+      x: 490
+      y: 515
+      width: 580
+      height: 50
+      text: (r + m) % m
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: position-step4-1
+      kind: text
+      x: 285
+      y: 515
+      width: 204
+      height: 50
+      text: Wrap
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: position-step4-2
+      kind: rectangle
+      x: 265
+      y: 503
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
+    - id: times-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: Keep the remainder each time
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: times-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: "7"
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: times-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: "1"
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: times-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: times-step2
+      kind: text
+      x: 490
+      y: 319
+      width: 580
+      height: 50
+      text: 7 × 7 = 49 → 10
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: times-step2-1
+      kind: text
+      x: 285
+      y: 319
+      width: 204
+      height: 50
+      text: "2"
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: times-step3
+      kind: text
+      x: 490
+      y: 393
+      width: 580
+      height: 50
+      text: 10 × 7 = 70 → 5
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: times-step3-1
+      kind: text
+      x: 285
+      y: 393
+      width: 204
+      height: 50
+      text: "3"
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: times-step4
+      kind: text
+      x: 490
+      y: 467
+      width: 580
+      height: 50
+      text: 5 × 7 = 35 → 9
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: times-step4-1
+      kind: text
+      x: 285
+      y: 467
+      width: 204
+      height: 50
+      text: "4"
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: times-step5
+      kind: text
+      x: 490
+      y: 541
+      width: 580
+      height: 50
+      text: 9 × 7 = 63 → 11
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: times-step5-1
+      kind: text
+      x: 285
+      y: 541
+      width: 204
+      height: 50
+      text: "5"
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: times-step5-2
+      kind: rectangle
+      x: 265
+      y: 529
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
 build:
   voiceProfile: pocket-alba-v1
   seed: 9634
-
 runtime:
   kind: webcontainer
   adapterVersion: 1
@@ -419,253 +616,569 @@ runtime:
   runCommand: pnpm dev
   expectedPort: 5173
   environment: {}
-
 scenes:
-  - id: clock-wrap
-    chapter: "နာရီဒိုင်ခွက် သင်္ချာ — ရှေ့တိုး နောက်ဆုတ်နဲ့ Negative % Bug"
-    narration: >-
-      [[mark:c1-open]] အခု ၁၀ နာရီ ထိုးနေပြီ ဆိုပါစို့။ နောက် ၅ နာရီ ကြာရင် ၁၅ နာရီလို့ မပြောဘဲ
-      ၃ နာရီလို့ပဲ ပြောကြတယ်နော်။
-      [[mark:c1-pt]] ၁၂ ပြည့်တိုင်း ၀ ကနေ ပြန်ပတ်ပြီး၊ စားလို့ ကျန်တဲ့ အကြွင်းကိုပဲ ယူတဲ့ ဒီနာရီသင်္ချာစနစ်ကို
-      အင်္ဂလိပ်လို Modular Arithmetic — အတိုကောက် mod လို့ ခေါ်ပါတယ်။ 15 mod 12 က အကြွင်း ၃ ပါ။
-      [[mark:c2-open]] အခု ပြောင်းပြန် စဉ်းစားကြည့်ပါ — ၀ နာရီကနေ ၃ နာရီ နောက်ပြန်ဆုတ်ရင်
-      နာရီလက်တံက ဘယ်နံပါတ်ပေါ် ရောက်သွားမလဲ။
-      [[mark:c2-pt]] ၉ နာရီပေါ် ရောက်သွားတယ်နော် — နာရီဒိုင်ခွက်ပေါ်မှာ အနုတ် minus 3 က ၉ နဲ့ အတူတူပဲ။
-      [[mark:c3-open]] ဒါပေမဲ့ ပရိုဂရမ်မာတွေ အမြဲ ခံရတတ်တဲ့ ထောင်ချောက်တစ်ခု ရှိတယ်။
-      [[mark:c3-bug]] JavaScript ထဲမှာ အနုတ် minus 3 mod 12 ရိုက်လိုက်ရင် ၉ မထွက်ဘဲ minus 3 ထွက်လာပါတယ်။
-      နာရီလို ဝိုင်းပတ်သိမ်းတဲ့ Circular Buffer အခန်းစဉ်တွေမှာ အခန်းနံပါတ် index က minus 3 ဖြစ်ပြီး ပရိုဂရမ် အမှား Bug တက်တတ်တာ ဒီကြောင့်ပါ။
-      [[mark:c3-fix]] ဖြေရှင်းနည်းက တစ်ကြောင်းတည်း — a mod m ထဲကို m တစ်ပတ် ပြန်ပေါင်းပြီး ထပ် mod m ချလိုက်ရင်
-      အမြဲ ၀ ကနေ m minus 1 ကြားထဲ ကွက်တိ ရောက်သွားပါတယ်။
+  - id: clock
+    chapter: အချိန်နဲ့ နာရီလက်တံ ရောက်နေတဲ့ နေရာ
+    narration: |
+      [[mark:hello]] မနက် ဆယ်နာရီမှာ ကားစီးလာတာ ငါးနာရီ ကြာသွားပြီ။ လက်တံ ဘယ်နေရာမှာ ရှိနေမလဲ။ နာရီရဲ့ ထိပ်ဆုံးကို ဒီနေ့တော့ သုညလို့ ရေးထားတယ်နော်။
+      [[mark:ten]] ဒီက စတယ်။
+      [[mark:zero]] နှစ်နာရီ ဖြတ်ပြီးတာနဲ့ ထိပ်ကို ပြန်ရောက်တယ်။
+      [[mark:three]] နောက် သုံးနာရီ သွားတော့ သုံးနာရီ။
+      [[mark:fifteen]] ဆယ်နဲ့ ငါး ပေါင်းရင် ဆယ့်ငါး။
+      [[mark:subtract]] လက်တံ နေရာကို မေးတဲ့အခါ တစ်ပတ်စာ ဆယ့်နှစ်ကို ဖယ်ရတယ်။
+      [[mark:mod]] အပြည့် ပတ်တာတွေ ဖယ်ပြီး ကျန်တဲ့ နေရာဟာ modulo ရဲ့ သဘောပါ။
+      [[mark:backward]] ညသန်းခေါင်ထက် သုံးနာရီ စောပြီး ကားဆိုက်တယ်ဆိုရင်ကော။
+      [[mark:top]] သုညက စမယ်။
+      [[mark:eleven]] နောက်တစ်လှမ်းက ဆယ့်တစ်။
+      [[mark:nine]] သုံးလှမ်း နောက်ဆုတ်ရင် ကိုး။ နာရီပေါ်မှာ အနုတ်သုံး ရေးထားတဲ့ နေရာ ရှိလား။ မရှိဘူး။
     sources:
-      - {
-          title: "Lehman, Leighton & Meyer — Mathematics for Computer Science (MIT 6.042J), Ch. 8",
-          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
-        }
+      - title: Lehman, Leighton & Meyer — Mathematics for Computer Science, §§8.6–8.7 · Modular and remainder arithmetic
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
     actions:
+      - at:
+          mark: hello
+        id: at-hello
+        type: slide.show
+        slideId: forward
       - id: start-runtime
         type: runtime.start
-        at: { mark: c1-open }
+        at:
+          mark: ten
         timeoutMs: 45000
-        retry: { maxAttempts: 2, delayMs: 500 }
-      - { id: show-c1, type: slide.show, at: { mark: c1-open }, slideId: clk-1 }
-      - { id: pt-c1, type: slide.point, at: { mark: c1-pt }, target: { x: 0.66, y: 0.56 } }
-      - { id: show-c2, type: slide.show, at: { mark: c2-open }, slideId: clk-2 }
-      - { id: pt-c2, type: slide.point, at: { mark: c2-pt }, target: { x: 0.34, y: 0.56 } }
-      - { id: show-c3, type: slide.show, at: { mark: c3-open }, slideId: clk-3 }
-      - { id: pt-c3-bug, type: slide.point, at: { mark: c3-bug }, target: { x: 0.50, y: 0.42 } }
-      - { id: pt-c3-fix, type: slide.point, at: { mark: c3-fix }, target: { x: 0.50, y: 0.72 } }
-
-  - id: shrink-every-step
-    chapter: "အဆင့်တိုင်း ချုံ့တွက်နည်း — 7⁵ mod 13 ကို Overflow မဖြစ်ဘဲ ရှာခြင်း"
-    narration: >-
-      [[mark:p-open]] နာရီသင်္ချာရဲ့ နောက်ထပ် အသုံးဝင်ဆုံး အချက်ကတော့ — ဂဏန်းကြီးတွေကို မြှောက်နေတုန်း
-      အဆင့်တိုင်းမှာ mod ချပြီး ချုံ့ထားလို့ ရတာပါ။ 7 ပါဝါ 5 mod 13 ကို 16,807 အထိ မတက်ဘဲ တွက်ကြည့်ရအောင်။
-      [[mark:p-s1]] ပထမ — ၇ ခုနစ်လီ ၄၉။ ၁၃ နဲ့ စားလိုက်တော့ အကြွင်း ၁၀ ပဲ ကျန်တယ်။ ၄၉ ကို မေ့ပြီး ၁၀ ပဲ ယူမယ်။
-      [[mark:p-s2]] ဒုတိယ — ၁၀ ကို ၇ နဲ့ မြှောက်တော့ ၇၀။ ၁၃ နဲ့ စားလိုက်တော့ အကြွင်း ၅ ပဲ ကျန်ပြန်ပြီ။
-      [[mark:p-s3]] တတိယ — ၅ ခုနစ်လီ ၃၅။ ၁၃ နဲ့ စားတော့ အကြွင်း ၉။
-      [[mark:p-s4]] နောက်ဆုံး — ၉ ခုနစ်လီ ၆၃။ ၁၃ နဲ့ စားလိုက်တော့ အဖြေ ၁၁ ကွက်တိ ထွက်လာပြီ။
-      [[mark:p-rule]] ဂဏန်းက တစ်ခါမှ ၇၀ ထက်တောင် မကြီးသွားဘူးနော်။ ဒေတာနံပါတ်ထုတ်တဲ့ Hashing နဲ့
-      လျှို့ဝှက်ကုဒ် ဖွက်တဲ့ RSA Cryptography တွေမှာ ဂဏန်းကြီးတွေ လျှံမကျ — Overflow မဖြစ်အောင် ဒီနည်းကို အမြဲ သုံးပါတယ်။
-      [[mark:open-lab]] ကဲ — အခု ညာဘက်က လက်တွေ့ စမ်းသပ်ခန်း 12-Hour Clock Lab ကို ဖွင့်ပြီး minus 3 ကို ကိုယ်တိုင် နှိပ်စမ်းကာ
-      အနုတ်မဖြစ်အောင် စိတ်ချရတဲ့ safeMod code လေး ပြင်ကြည့်ကြရအောင်။
+        retry:
+          maxAttempts: 2
+          delayMs: 500
+      - at:
+          mark: ten
+        id: at-ten
+        type: slide.point
+        target:
+          x: 0.14938
+          y: 0.45889
+          width: 0.0425
+          height: 0.06222
+      - at:
+          mark: zero
+        id: at-zero
+        type: slide.point
+        target:
+          x: 0.27375
+          y: 0.33111
+          width: 0.0425
+          height: 0.06222
+      - at:
+          mark: three
+        id: at-three
+        type: slide.point
+        target:
+          x: 0.4175
+          y: 0.58667
+          width: 0.0425
+          height: 0.06222
+      - at:
+          mark: fifteen
+        id: at-fifteen
+        readUntil: subtract
+        type: slide.point
+        target:
+          x: 0.54375
+          y: 0.38111
+          width: 0.37062
+          height: 0.09
+      - at:
+          mark: subtract
+        id: at-subtract
+        type: slide.point
+        target:
+          x: 0.54375
+          y: 0.54222
+          width: 0.37062
+          height: 0.09
+      - at:
+          mark: mod
+        id: at-mod
+        type: slide.point
+        target:
+          x: 0.54375
+          y: 0.70333
+          width: 0.37062
+          height: 0.09
+      - at:
+          mark: backward
+        id: at-backward
+        type: slide.show
+        slideId: backward
+      - at:
+          mark: top
+        id: at-top
+        type: slide.point
+        target:
+          x: 0.27375
+          y: 0.33111
+          width: 0.0425
+          height: 0.06222
+      - at:
+          mark: eleven
+        id: at-eleven
+        type: slide.point
+        target:
+          x: 0.20187
+          y: 0.36556
+          width: 0.0425
+          height: 0.06222
+      - at:
+          mark: nine
+        id: at-nine
+        type: slide.point
+        target:
+          x: 0.13
+          y: 0.58667
+          width: 0.0425
+          height: 0.06222
+  - id: js
+    chapter: အကြွင်းက အနုတ် ဖြစ်နိုင်တယ်
+    narration: |
+      [[mark:lab]] ဒါကို JavaScript ထဲမှာ ရေးကြည့်မယ်။ ဘယ်ဘက်က ဘာသာစကားက ပြန်ပေးတဲ့ အကြွင်း။ ညာဘက်က နာရီအတွက် ကျွန်တော်တို့ သုံးချင်တဲ့ နေရာပါ။
+      [[mark:forward]] ဆယ်ကနေ ငါးနာရီ တိုးလိုက်တယ်။
+      [[mark:pos]] သုံး။ ဒီဘက်က အဆင်ပြေတယ်။
+      [[mark:neg]] ဒီတစ်ခါ အနုတ်သုံးကို တိုက်ရိုက် ထည့်မယ်။
+      [[mark:raw]] ဒီအကြွင်းက အနုတ်သုံး။ JavaScript မှာ ဘယ်ဘက်က ကိန်း အနုတ်ဆို အကြွင်းလည်း အနုတ် ဖြစ်နိုင်တယ်။
+      [[mark:bad]] ဒီနေရာမှာ ကိုးကို လိုချင်တာ။ တစ်ပတ်စာ ပေါင်းလိုက်ရင် ရမယ်။ ဒါပေမဲ့ မူလက သုံး ဖြစ်တဲ့ကိစ္စကျ ဆယ့်ငါး ပြန်ဖြစ်သွားမှာပေါ့။
     sources:
-      - {
-          title: "DPV — Algorithms, §1.2 (Addition and Multiplication mod N)",
-          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms/chap1.pdf",
-        }
+      - title: MDN — JavaScript remainder
+        url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Remainder
     actions:
-      - { id: close-c3, type: slide.close, at: { mark: p-open } }
-      - {
-          id: draw-p-title,
-          type: whiteboard.apply,
-          at: { afterAction: close-c3 },
-          open: true,
-          upsertIds: [p-title],
-          drawMs: 900,
-        }
-      - {
-          id: draw-p-s1,
-          type: whiteboard.apply,
-          at: { mark: p-s1 },
-          upsertIds: [p-s1],
-          drawMs: 900,
-        }
-      - {
-          id: draw-p-s2,
-          type: whiteboard.apply,
-          at: { mark: p-s2 },
-          upsertIds: [p-s2],
-          drawMs: 900,
-        }
-      - {
-          id: draw-p-s3,
-          type: whiteboard.apply,
-          at: { mark: p-s3 },
-          upsertIds: [p-s3],
-          drawMs: 900,
-        }
-      - {
-          id: draw-p-s4,
-          type: whiteboard.apply,
-          at: { mark: p-s4 },
-          upsertIds: [p-s4, p-chk],
-          drawMs: 1000,
-        }
-      - {
-          id: draw-p-rule,
-          type: whiteboard.apply,
-          at: { mark: p-rule },
-          upsertIds: [p-box, p-rule],
-          drawMs: 1100,
-        }
-      - { id: close-wb, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+      - id: leave-lab
+        type: slide.close
+        at:
+          mark: lab
       - id: wait-ready
         type: runtime.waitForReady
-        at: { mark: open-lab }
+        at:
+          mark: lab
         timeoutMs: 30000
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: open-preview
         type: preview.open
-        at: { afterAction: wait-ready }
+        at:
+          afterAction: wait-ready
         timeoutMs: 10000
         mode: docked
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: expect-lab
         type: expect.preview
-        at: { afterAction: open-preview }
+        at:
+          afterAction: open-preview
         timeoutMs: 5000
-        target: { by: testId, value: lab-title }
-        textContains: "Clock"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: lab-title
+        textContains: Clock
+        retry:
+          maxAttempts: 3
+          delayMs: 250
       - id: collapse-dock
         type: runtime.collapseDock
-        at: { afterAction: expect-lab }
-
-  - id: live-clock-lab
-    chapter: "လက်တွေ့ Lab — Negative % Bug ကို ဖမ်းပြီး safeMod ပြင်ခြင်း"
-    narration: >-
-      ညာဘက်မှာ ၁၀ နာရီကနေ စထားပါတယ်။
-      [[mark:l-p5]] Plus 5 Hours နှိပ်ကြည့်မယ် — ၁၅ ဖြစ်ပြီး ၃ နာရီ နေရာ ရောက်သွားပြီ။
-      [[mark:l-n3]] အခု Jump to minus 3 ကို နှိပ်ကြည့်ပါ။
-      [[mark:l-bug]] ကြည့်လိုက် — နှစ်ကွက်လုံးမှာ minus 3 ထွက်ပြီး အနီရောင် ဖြစ်သွားပြီ။
-      [[mark:l-sel]] ဘယ်ဘက် algorithm ဖိုင်ထဲက safeMod ကို ကြည့်ပါ — ရိုးရိုး a mod m ပဲ ရေးထားလို့ပါ။
-      [[mark:l-type]] a mod m ထဲ m ပေါင်းပြီး ထပ် mod m ချတဲ့ တစ်ကြောင်းကို ထည့်ရေးလိုက်မယ်။
-      [[mark:l-test]] ကဲ၊ အောက်က Test SafeMod ခလုတ်ကို နှိပ်ကြည့်ရအောင်။
-      [[mark:l-ok1]] safeMod minus 3 က ၉ ကွက်တိ ဖြစ်ပြီး အစိမ်းရောင် ပြောင်းသွားပြီ။
-      [[mark:l-ok2]] 7 ပါဝါ 5 mod 13 လည်း ခုနက လက်နဲ့ တွက်ခဲ့သလို ၁၁ ကွက်တိ ထွက်လာပါပြီ။
-    sources:
-      - {
-          title: "MIT 6.042J Ch. 8 · DPV §1.2",
-          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
-        }
-    actions:
+        at:
+          afterAction: expect-lab
       - id: click-p5
         type: preview.click
-        at: { mark: l-p5 }
+        at:
+          mark: forward
         timeoutMs: 5000
-        target: { by: testId, value: btn-plus5 }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: btn-plus5
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-3
         type: expect.preview
-        at: { afterAction: click-p5 }
+        at:
+          afterAction: click-p5
         timeoutMs: 5000
-        target: { by: testId, value: safe-mod }
+        target:
+          by: testId
+          value: safe-mod
         textContains: "3"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: pos
+        id: at-pos
+        type: preview.point
+        target:
+          by: testId
+          value: safe-mod
       - id: click-n3
         type: preview.click
-        at: { mark: l-n3 }
+        at:
+          mark: neg
         timeoutMs: 5000
-        target: { by: testId, value: btn-neg3 }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: btn-neg3
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-neg3
         type: expect.preview
-        at: { afterAction: click-n3 }
+        at:
+          afterAction: click-n3
         timeoutMs: 5000
-        target: { by: testId, value: safe-mod }
+        target:
+          by: testId
+          value: safe-mod
         textContains: "-3"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - {
-          id: pt-bug,
-          type: preview.point,
-          at: { mark: l-bug },
-          target: { by: testId, value: safe-mod },
-        }
-      - id: sel-mod
-        type: editor.select
-        at: { mark: l-sel }
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: raw
+        id: at-raw
+        type: preview.point
+        target:
+          by: testId
+          value: raw-mod
+      - at:
+          mark: bad
+        id: at-bad
+        type: preview.point
+        target:
+          by: testId
+          value: safe-mod
+  - id: fix
+    chapter: ပေါင်းပြီး တစ်ခါ ထပ်ပတ်မယ်
+    narration: |
+      [[mark:fix]] အကွက် အရေအတွက်ကို အမ်လို့ ခေါ်မယ်။ သုညထက် ကြီးတဲ့ ကိန်းပြည့်ပါ။
+      [[mark:first]] ပထမ အကြွင်းယူမယ်။ အရင် ဘယ်လောက် ဝေးဝေး သွားခဲ့သလဲ မလိုတော့ဘူး။
+      [[mark:range]] အကြွင်းရဲ့ အရွယ်ဟာ တစ်ပတ်စာထက် ငယ်တယ်။ အနုတ်ဘက်မှာလည်း အဲဒီအတိုင်းပဲ။
+      [[mark:add]] ဒါကြောင့် တစ်ပတ်စာ ပေါင်းလိုက်ရင် အနုတ် မကျန်တော့ဘူး။ အများဆုံးလည်း နှစ်ပတ် မပြည့်ဘူး။
+      [[mark:last]] နောက်တစ်ခါ အကြွင်း ပြန်ယူလိုက်တယ်။ မူလ သုံးဆို ဆယ့်ငါးကနေ သုံး ပြန်ရတယ်။ အနုတ်သုံးဆို ကိုး ဖြစ်ပြီး ကိုးပဲ ကျန်တယ်။
+      [[mark:back]] ဒါကို ကုဒ်တစ်ကြောင်း ထည့်ရေးလိုက်မယ်။
+      [[mark:see]] ဒီနေရာက ပထမဆုံး အကြွင်း။
+      [[mark:write]] တစ်ပတ်စာ ပေါင်းပြီး နောက်တစ်ကြိမ် အကြွင်း ယူတယ်။
+      [[mark:wrap]] ဘယ်လို ကိန်းပြည့်ဝင်လာလာ သုညကနေ ဆယ့်တစ်အတွင်း ရောက်မယ်။ အခု နောက်တစ်နေရာမှာ သုံးထားတာလည်း စစ်ကြည့်မယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer — Mathematics for Computer Science, §§8.6–8.7 · Modular and remainder arithmetic
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: MDN — JavaScript remainder
+        url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Remainder
+    actions:
+      - at:
+          mark: fix
+        id: at-fix
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - position-title
+        drawMs: 670
+      - at:
+          mark: first
+        id: at-first
+        type: whiteboard.apply
+        upsertIds:
+          - position-step1
+          - position-step1-1
+          - position-step1-2
+        drawMs: 1275
+      - at:
+          mark: range
+        id: at-range
+        type: whiteboard.apply
+        upsertIds:
+          - position-step2
+          - position-step2-1
+        drawMs: 850
+      - at:
+          mark: add
+        id: at-add
+        type: whiteboard.apply
+        upsertIds:
+          - position-step3
+          - position-step3-1
+        drawMs: 850
+      - at:
+          mark: last
+        id: at-last
+        type: whiteboard.apply
+        upsertIds:
+          - position-step4
+          - position-step4-1
+          - position-step4-2
+        drawMs: 1275
+      - id: leave-back
+        type: whiteboard.apply
+        at:
+          mark: back
+        open: false
+      - at:
+          mark: see
+        id: at-see
+        type: editor.point
         target:
           file: algorithm.js
-          text: "export function safeMod(a, m = CLOCK_MOD) {"
+          text: position = a % m
           occurrence: 1
       - id: type-mod
         type: editor.type
-        at: { mark: l-type }
-        cadence: line-by-line
+        at:
+          mark: write
+        cadence: block
         target:
           file: algorithm.js
-          after: "export function safeMod(a, m = CLOCK_MOD) {\n"
+          after: |2
+              let position = a % m;
           occurrence: 1
-        text: "  return ((a % m) + m) % m;\n"
+        text: |2
+            position = (position + m) % m;
+      - id: check-edit-1
+        type: expect.file
+        at:
+          afterAction: type-mod
+        path: algorithm.js
+        contains: position = (position + m) % m;
       - id: expect-reload
         type: expect.preview
-        at: { afterAction: type-mod }
+        at:
+          afterAction: check-edit-1
         timeoutMs: 8000
-        target: { by: testId, value: lab-title }
-        textContains: "Clock"
-        retry: { maxAttempts: 3, delayMs: 500 }
-      - id: click-test
-        type: preview.click
-        at: { mark: l-test }
-        timeoutMs: 5000
-        target: { by: testId, value: btn-pow }
-        retry: { maxAttempts: 1, delayMs: 0 }
-      - id: expect-9
-        type: expect.preview
-        at: { afterAction: click-test }
-        timeoutMs: 5000
-        target: { by: testId, value: stat-neg }
-        textContains: "9"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - {
-          id: pt-ok1,
-          type: preview.point,
-          at: { mark: l-ok1 },
-          target: { by: testId, value: stat-neg },
-        }
-      - {
-          id: pt-ok2,
-          type: preview.point,
-          at: { mark: l-ok2 },
-          target: { by: testId, value: stat-pow },
-        }
-
-  - id: try-and-wrap
-    chapter: "ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်ရရင်"
-    narration: >-
-      [[mark:w-try]] အခု ခဏ ရပ်ထားပြီး၊ CLOCK_MOD ကို ၁၂ ကနေ ၂၄ နာရီ နာရီဒိုင်ခွက် ပြောင်းစမ်းကြည့်ပါ။
-      minus 3 က ၂၁ နာရီ ဖြစ်သွားတာ ကိုယ်တိုင် မြင်ရပါလိမ့်မယ်။
-      [[mark:w-wrap]] ဒါဆို ပြန်ချုပ်ရရင်၊ Modulo ဆိုတာ နာရီဒိုင်ခွက်လို ပတ်လည် အကြွင်းယူတာပါ —
-      အဆင့်တိုင်း ချုံ့တွက်လို့ ရပြီး၊ code ထဲမှာ အနုတ် အမှား မဖြစ်အောင် safeMod ကို အမြဲ သုံးပါမယ်။
-      နောက် သင်ခန်းစာမှာတော့ မြားတွေနဲ့ နေရာခွဲခြင်း — Vectors နဲ့ Half-Spaces ကို ဆက်ကြည့်မယ်။
-    sources:
-      - {
-          title: "MIT 6.042J Ch. 8 · DPV §1.2",
-          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
-        }
-    actions:
-      - id: sel-try
-        type: editor.select
-        at: { mark: w-try }
+        target:
+          by: testId
+          value: lab-title
+        textContains: Clock
+        retry:
+          maxAttempts: 3
+          delayMs: 500
+      - at:
+          mark: wrap
+        id: at-wrap
+        type: editor.point
         target:
           file: algorithm.js
-          text: "export const CLOCK_MOD = 12;"
+          text: position = (position + m)
           occurrence: 1
-      - id: expect-file-mod
+  - id: multiply
+    chapter: တစ်ခါ မြှောက်တိုင်း တစ်ခါ ပတ်မယ်
+    narration: |
+      [[mark:each]] ခုနက တစ်ပတ် ဆယ့်နှစ်။ ဒီတစ်ခါ တစ်ပတ် ဆယ့်သုံး။ ခုနစ်ကို ငါးထပ်တင်ပြီး ဘယ်နေရာ ရောက်မလဲ ကြည့်မယ်။
+      [[mark:times]] တစ်ခါ မြှောက်တိုင်း အပြည့်ပတ်ပြီးသား အပိုင်းတွေကို ဖြုတ်ပစ်လို့ ရတယ်။ အပြည့်ပတ်တာကို ခုနစ်ဆ လုပ်လည်း အပြည့်ပတ်တာပဲမို့လို့ပါ။
+      [[mark:one]] တစ်ကနေ ခုနစ်နဲ့ မြှောက်ရင် ခုနစ်။
+      [[mark:two]] နောက်တစ်ခါ လေးဆယ့်ကိုး။ ဆယ့်သုံး သုံးခါ ဖယ်ရင် ဆယ် ကျန်တယ်။
+      [[mark:threeagain]] အဲဒီ ဆယ်ကိုပဲ ခုနစ်နဲ့ မြှောက်မယ်။ ခုနစ်ဆယ်ကို အကြွင်းယူရင် ငါး။
+      [[mark:four]] နောက်တစ်ခါ သုံးဆယ့်ငါး။ ကိုး ကျန်မယ်။
+      [[mark:five]] နောက်ဆုံး ခြောက်ဆယ့်သုံး။ ဆယ့်တစ် ကျန်တယ်။
+      [[mark:out]] ခန့်မှန်းထားတဲ့ အဖြေ နှစ်ခု ပြန်မှတ်ပါ။ ကိုးနဲ့ ဆယ့်တစ်။
+      [[mark:run]] နှစ်ခုလုံး စစ်မယ်။
+      [[mark:right]] နာရီက ကိုး။
+      [[mark:end]] မြှောက်ပြီး ပတ်တာက ဆယ့်တစ်။
+    sources:
+      - title: Dasgupta, Papadimitriou & Vazirani — Algorithms, §1.2 · Modular arithmetic
+        url: https://people.eecs.berkeley.edu/~vazirani/algorithms/chap1.pdf
+    actions:
+      - at:
+          mark: each
+        id: at-each
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: cur = safeMod(cur * base, m)
+          occurrence: 1
+      - at:
+          mark: times
+        id: at-times
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - times-title
+        drawMs: 670
+      - at:
+          mark: one
+        id: at-one
+        type: whiteboard.apply
+        upsertIds:
+          - times-step1
+          - times-step1-1
+          - times-step1-2
+        drawMs: 1275
+      - at:
+          mark: two
+        id: at-two
+        type: whiteboard.apply
+        upsertIds:
+          - times-step2
+          - times-step2-1
+        drawMs: 850
+      - at:
+          mark: threeagain
+        id: at-threeagain
+        type: whiteboard.apply
+        upsertIds:
+          - times-step3
+          - times-step3-1
+        drawMs: 850
+      - at:
+          mark: four
+        id: at-four
+        type: whiteboard.apply
+        upsertIds:
+          - times-step4
+          - times-step4-1
+        drawMs: 850
+      - at:
+          mark: five
+        id: at-five
+        type: whiteboard.apply
+        upsertIds:
+          - times-step5
+          - times-step5-1
+          - times-step5-2
+        drawMs: 1275
+      - id: leave-out
+        type: whiteboard.apply
+        at:
+          mark: out
+        open: false
+      - id: click-test
+        type: preview.click
+        at:
+          mark: run
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: btn-pow
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-9
+        type: expect.preview
+        at:
+          afterAction: click-test
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: stat-neg
+        textContains: "9"
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: verify-run-stat-pow
+        type: expect.preview
+        at:
+          afterAction: expect-9
+        target:
+          by: testId
+          value: stat-pow
+        textContains: "11"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: right
+        id: at-right
+        type: preview.point
+        target:
+          by: testId
+          value: stat-neg
+      - at:
+          mark: end
+        id: at-end
+        type: preview.point
+        target:
+          by: testId
+          value: stat-pow
+  - id: try
+    chapter: နေရာ ငါးခုမှာ နောက်ဆုတ်မယ်
+    narration: |
+      [[mark:try]] ကုဒ်ထဲမှာ အကွက် ငါးခုကို အစနဲ့ အဆုံး ဆက်ထားတယ်။ သုညက စမယ်။
+      [[mark:open]] တစ်လှမ်း နောက်ဆုတ်ရင် ဘယ်နံပါတ် ရောက်မလဲ။
+      [[mark:reveal]] အကြွင်းနဲ့ နေရာကို နှိုင်းကြည့်ပါ။
+      [[mark:result]] အကြွင်းက အနုတ်တစ်။ နေရာက လေး။
+      [[mark:edit]] အနုတ်တစ်ကို အနုတ်ခြောက် ပြောင်းပါ။ နောက်ထပ် ငါးလှမ်းက တစ်ပတ်တိတိပဲ။ အဖြေ တူနေဦးမလား။ ပြီးရင် အကွက်ကို ခုနစ်ခုလို့ ပြောင်းကြည့်ပြီး ဘာက ကွာသွားလဲ ကိုယ်တိုင် ပြောကြည့်ပါ။
+    sources:
+      - title: MDN — JavaScript remainder
+        url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Remainder
+    actions:
+      - id: open-trial
+        type: workspace.openFile
+        path: try.js
+        at:
+          mark: try
+      - id: click-try-case
+        type: preview.click
+        at:
+          mark: open
+        target:
+          by: testId
+          value: try-case
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-input
+        type: expect.preview
+        at:
+          afterAction: click-try-case
+        target:
+          by: testId
+          value: try-input
+        textContains: "-1"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: click-try-check
+        type: preview.click
+        at:
+          mark: reveal
+        target:
+          by: testId
+          value: try-check
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-result
+        type: expect.preview
+        at:
+          afterAction: click-try-check
+        target:
+          by: testId
+          value: try-result
+        textContains: -1 / -1 / 4
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: check-input
         type: expect.file
-        at: { afterAction: sel-try }
-        path: algorithm.js
-        contains: "return ((a % m) + m) % m;"
-
+        at:
+          afterAction: verify-try-result
+        path: try.js
+        contains: offset = -1
+      - at:
+          mark: result
+        id: at-result
+        type: preview.point
+        target:
+          by: testId
+          value: try-result
+      - at:
+          mark: edit
+        id: at-edit
+        type: editor.point
+        target:
+          file: try.js
+          text: 1;
+          occurrence: 1
 checks:
-  - { type: timing.p95Ms, max: 300 }
+  - type: timing.p95Ms
+    max: 300

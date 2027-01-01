@@ -1,28 +1,11 @@
-# Algorithm Analysis & Design (Burmese) — Module 0 · Lesson 00e:
-# Logarithms (How Many Halvings?) & The Harmonic Puzzle
-#
-# Pedagogy: 1-to-100 Guessing Game on whiteboard (earn log2 as "halving count") ->
-# Log turns multiplication into addition (saving 171! from Infinity crash) ->
-# Progressive 3-frame Harmonic Grouping SVG (Oresme's 1350 proof with zero calculus) ->
-# Interactive Halving & Log-Space Lab.
-#
-# Primary Book Sources:
-#   - Lehman, Leighton & Meyer, Mathematics for Computer Science (MIT 6.042J), Ch. 13 (§13.3, §13.6)
-#   - CLRS 4th ed., §3.3 & Appendix A
-#
-# Validate with:
-#   bun scripts/studio-director.ts src/studio/scripts/algo-00e-logarithms-and-harmonic.yaml
-#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-00e-logarithms-and-harmonic.yaml
-#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-00e-logarithms-and-harmonic.yaml
 schemaVersion: 1
-
 lesson:
   slug: algo-00e-logarithms-and-harmonic
-  title: "Module 0 · Lesson 00e: Logarithms (ထက်ဝက်ခွဲ အကြိမ်ရေ) နဲ့ Harmonic ပဟေဠိ"
+  title: "Module 0 · Lesson 00e: Logs & harmonic sums — ကတ်ခြောက်ဆယ့်လေးကတ်ထဲက တစ်ကတ်ကို ခြောက်ခါ မေးရုံနဲ့ ရမလား"
   locale: my-MM
   workspace:
     lessonType: javascript
-    name: Module 0 (00e) — Halving & Log-Space Lab
+    name: 00e · Logs & harmonic sums
     entryFilePath: algorithm.js
     files:
       package.json: |
@@ -49,6 +32,18 @@ lesson:
           </head>
           <body>
             <main class="shell">
+              <details id="try-it">
+                <summary data-testid="try-case"><span>00E &nbsp; / &nbsp; Try it</span><span>Back to lab</span></summary>
+                <h2 lang="my">ကတ် လေးကတ်ကို တန်းစီလို့ရတဲ့ အစီအစဉ် ၂၄ မျိုးထဲက တစ်မျိုးကို ဟုတ်၊ မဟုတ် ခွဲမယ်။ အဆိုးဆုံးအတွက် မေးခွန်း ဘယ်နှခု အနည်းဆုံး လိုမလဲ။</h2>
+                <p>try.js</p>
+                <pre data-testid="try-input"></pre>
+                <button type="button" data-testid="try-check">Check prediction</button>
+                <div hidden>
+                  <p>At least this many yes / no answers</p>
+                  <output data-testid="try-result" aria-live="polite"></output>
+                  <p lang="my">try.js မှာ 4 ကို 5 ပြောင်းပါ။ အစီအစဉ် 120 မျိုးကို အဖြေ ခြောက်ဆင့်နဲ့ လုံလောက်သလား။</p>
+                </div>
+              </details>
               <header class="head">
                 <h1 data-testid="lab-title">Halving &amp; Log-Space Lab</h1>
                 <p class="sub">ထက်ဝက်ခွဲ အကြိမ်ရေ (log₂) နဲ့ 171! Overflow ရှောင်နည်း</p>
@@ -174,8 +169,46 @@ lesson:
         .stat strong { color: #5fd3a7; }
         .stat.bad strong { color: #f48b7c; }
         .note { margin: 0; font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+
+        #try-it summary {
+          color: #88e8d1;
+          cursor: pointer;
+          width: fit-content;
+          font: 700 14px/2 system-ui, sans-serif;
+        }
+        #try-it[open] { padding: 6px 4px; text-align: left; color: #e6eff7; }
+        #try-it[open] ~ *, #try-it[open] summary span:first-child,
+        #try-it:not([open]) summary span:last-child { display: none; }
+        #try-it h2, #try-it p {
+          font: 500 16px/1.85 "Noto Sans Myanmar", system-ui, sans-serif;
+          margin: 20px 0 6px;
+          text-transform: none;
+          letter-spacing: normal;
+        }
+        #try-it h2 { font-size: 19px; font-weight: 700; }
+        #try-it pre, #try-it output {
+          display: block;
+          margin: 2px 0 20px;
+          padding: 14px 12px;
+          border-radius: 10px;
+          background: #172b40;
+          color: #ffcf86;
+          font: 600 18px/1.5 Menlo, monospace;
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+        }
+        #try-it output { color: #88e8d1; font-size: 22px; }
+        #try-it button {
+          cursor: pointer;
+          background: #88e8d1;
+          color: #102732;
+          border: none;
+          font: 700 16px/1.3 system-ui, sans-serif;
+          border-radius: 8px;
+          padding: 12px 16px;
+        }
       algorithm.js: |
-        // Lesson 00e: Why log turns crashing multiplications into safe additions
+        // Lesson 00e: Measure the size of a product with base-2 logarithms
         export const FACT_N = 171;
 
         export function directFactorial(n) {
@@ -186,9 +219,11 @@ lesson:
 
         // log2(1 * 2 * ... * n) = log2(2) + log2(3) + ... + log2(n)
         export function log2Factorial(n) {
-          return 0;
+          let bits = 0;
+          return bits;
         }
       main.js: |
+        import { cards as trialInput, check as evaluateTrial } from "./try.js";
         import { FACT_N, directFactorial, log2Factorial } from "./algorithm.js";
 
         const curVal = document.querySelector('[data-testid="cur-val"]');
@@ -211,12 +246,12 @@ lesson:
         function runFact() {
           const d = directFactorial(FACT_N);
           const bits = log2Factorial(FACT_N);
-          statDirect.innerHTML = `Direct ${FACT_N}!: <strong>${Number.isFinite(d) ? d.toExponential(1) : "Infinity (CRASH)"}</strong>`;
+          statDirect.innerHTML = `Direct ${FACT_N}!: <strong>${Number.isFinite(d) ? d.toExponential(1) : "Infinity (overflow)"}</strong>`;
           statLog.className = bits > 0 ? "stat" : "stat bad";
-          statLog.innerHTML = `Log₂(${FACT_N}!): <strong>${bits > 0 ? `${bits.toFixed(1)} bits` : "0 (STUB)"}</strong>`;
+          statLog.innerHTML = `Log₂(${FACT_N}!): <strong>${bits > 0 ? `${bits.toFixed(1)}` : "0 (STUB)"}</strong>`;
           factNote.textContent =
             bits > 0
-              ? `Direct ${FACT_N}! က Infinity ဖြစ်ပျက်သွားပေမဲ့ Log-Space က ${bits.toFixed(1)} bits ကို အေးဆေး တွက်နိုင်ပြီ!`
+              ? `log₂ ≈ ${bits.toFixed(1)} · ${FACT_N}! ကို binary နဲ့ ရေးရင် ${Math.floor(bits)+1} လုံး လိုတယ်။`
               : "Stub က 0 ပြန်နေတယ် — algorithm.js ထဲမှာ Math.log2(k) ပေါင်းတဲ့ loop ထည့်ပါ။";
         }
 
@@ -232,294 +267,369 @@ lesson:
         document.querySelector('[data-testid="btn-fact"]').addEventListener("click", runFact);
 
         renderHalve();
+
+        // Remember the open exercise when Vite reloads an edit to try.js.
+        const trial = document.querySelector("#try-it");
+        const outcome = trial.querySelector("output");
+        trial.querySelector("pre").textContent = "cards = " + JSON.stringify(trialInput);
+        function revealTrial() {
+          outcome.textContent = String(evaluateTrial());
+          outcome.parentElement.hidden = false;
+          location.hash = "checked";
+        }
+        trial.querySelector("button").addEventListener("click", revealTrial);
+        trial.addEventListener("toggle", () => {
+          if (!trial.open) {
+            outcome.parentElement.hidden = true;
+            location.hash = "";
+          }
+        });
+        if (location.hash === "#checked") {
+          trial.open = true;
+          revealTrial();
+        }
       study-notes.md: |
-        # Lesson 00e Notes — Logarithms & The Harmonic Puzzle
+        # 00e · Logs & harmonic sums
 
-        - **$\log_2(n)$ in plain words:** How many times you cut $n$ in half to reach $1$.
-          - $\log_2(64) = 6$, $\log_2(1{,}000) \approx 10$, $\log_2(1{,}000{,}000) \approx 20$.
-        - **Log-Space Superpower:** $\log_2(a \times b) = \log_2(a) + \log_2(b)$ — turns overflowing products like $171!$ into tiny sums.
-        - **Harmonic Grouping ($1 + \frac{1}{2} + \frac{1}{3} + \frac{1}{4} + \dots$):**
-          - Every doubling group adds at least $\frac{1}{2}$: $(\frac{1}{3}+\frac{1}{4}) \ge \frac{1}{2}$, $(\frac{1}{5}+\dots+\frac{1}{8}) \ge \frac{1}{2}$.
-          - Grows forever, but slowly — at $\log_2(n)$ speed!
+        ကတ်ခြောက်ဆယ့်လေးကတ်ထဲက တစ်ကတ်ကို ခြောက်ခါ မေးရုံနဲ့ ရမလား။
 
+        **နှစ်ဆယူတဲ့ အကြိမ်ရေကို နောက်ပြန်ရေရင် ထက်ဝက်ချတဲ့ အကြိမ်ရေ ရတယ်။**
+
+        ## ကိုယ်တိုင် စမ်းကြည့်ပါ
+
+        ကတ် လေးကတ်ကို တန်းစီလို့ရတဲ့ အစီအစဉ် ၂၄ မျိုးထဲက တစ်မျိုးကို ဟုတ်၊ မဟုတ် ခွဲမယ်။ အဆိုးဆုံးအတွက် မေးခွန်း ဘယ်နှခု အနည်းဆုံး လိုမလဲ။
+
+        1. အဖြေ မဖွင့်ခင် ကိုယ်ထင်တာနဲ့ ဘာကြောင့်လဲ ဆိုတာကို ရေးထားပါ။
+        2. Preview ထဲက **Try it** ကို ဖွင့်ပြီး **Check prediction** နဲ့ တိုက်ကြည့်ပါ။
+        3. try.js မှာ 4 ကို 5 ပြောင်းပါ။ အစီအစဉ် 120 မျိုးကို အဖြေ ခြောက်ဆင့်နဲ့ လုံလောက်သလား။
+        4. အဖြေ နှစ်ခု ကွာခြားတာကို ရှင်းပြတဲ့ စာကြောင်းကို algorithm.js ထဲမှာ ရှာပါ။
+
+        ## နမူနာကို ပြန်တွက်ကြည့်မယ်
+
+        64 → 32 → 16 → 8 → 4 → 2 → 1 ။ 2⁶ = 64 ။ a, b > 0 အတွက် log₂(a × b) = log₂(a) + log₂(b) ဖြစ်တယ်။ log₂(171!) ≈ 1026.8 မို့ 171! ကို binary နဲ့ တိတိကျကျ ဖော်ဖို့ 1027 လုံး လိုတယ်။ လော့ဂ်က အရွယ်ကိုပဲ ပြောပေးတယ်။
+
+        ### Multiply by adding
+
+        - Two → 4 × 8 = 32
+        - Powers → 2² × 2³ = 2⁵
+        - Logs → log₂(4 × 8) = 2 + 3
+        - Chain → log₂(n!) = Σ log₂(k)
+
+        ### At least half per group
+
+        - 2 → 1/2
+        - 3 … 4 → 2 × ¼ ≥ 1/2
+        - 5 … 8 → 4 × ⅛ ≥ 1/2
+        - 9 … 16 → 8 × 1/16 ≥ 1/2
+        - Range → 1/2 ≤ group ≤ 1
+
+        ## ပုံထဲက စည်းကမ်း
+
+        Harmonic sum ကို အောက်ကိန်း 2, 3…4, 5…8 စသဖြင့် အုပ်စုခွဲပါ။ 2 × ¼ ≥ 1/2 နဲ့ 4 × ⅛ ≥ 1/2 လို အုပ်စုအပြည့်တိုင်းက အနည်းဆုံး တစ်ဝက်၊ အများဆုံး တစ်။ n = 2ᵏ မှာ 1 + k/2 ≤ Hₙ ≤ 1 + k ။ ကြားကိန်းတွေကို ရှေ့နောက် နှစ်ထပ်ကိန်းတွေနဲ့ ညှပ်နိုင်လို့ Hₙ = Θ(log n) ပါ။
+
+        ## နောက်တစ်ဆင့်
+
+        ကတ် 65 ကတ်မှာ ဘယ်နှကတ်ရှင်းအောင် ခွဲလဲ စဉ်းစားပါ။ ၆ ကြိမ်နဲ့ ဘာလို့ မလုံလောက်တော့သလဲ။
+
+        ## ဖတ်စရာ
+
+        - [Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, §3.3 · Logarithms and factorials](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/)
+        - [Lehman, Leighton & Meyer — Mathematics for Computer Science, §§13.3–13.5 · Approximating sums, harmonic numbers and products](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/)
+      try.js: |
+        import { log2Factorial } from "./algorithm.js";
+
+        export const cards = 4;
+
+        export function check() {
+          return Math.ceil(log2Factorial(cards));
+        }
   slides:
-    # Progressive 3-frame Harmonic Grouping (Oresme 1350 — pure fractions, built group by group!)
-    - id: har-1
+    - id: cards
       contentType: html
-      name: "Harmonic Grouping — Step 1: 1/3 + 1/4 >= 1/2"
+      name: I am holding one card
       content: |
-        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
-          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
-            <rect width="1280" height="720" fill="#0b101b"/>
-            <text x="640" y="92" text-anchor="middle" fill="#f3efe6" font-size="36" font-weight="800">1 + 1/2 + 1/3 + 1/4 + ... ရပ်မလား၊ ဆက်တက်မလား?</text>
-
-            <line x1="160" y1="530" x2="1120" y2="530" stroke="rgba(255,255,255,0.25)" stroke-width="3"/>
-
-            <!-- Bar 1 -->
-            <rect x="200" y="210" width="76" height="320" rx="8" fill="#f6c453" fill-opacity="0.72" stroke="#fef3c7" stroke-width="2"/>
-            <text x="238" y="566" text-anchor="middle" fill="#f3efe6" font-size="22" font-family="ui-monospace,monospace">1</text>
-
-            <!-- Bar 1/2 -->
-            <rect x="310" y="370" width="76" height="160" rx="8" fill="#6eb5ff" fill-opacity="0.72" stroke="#bae6fd" stroke-width="2"/>
-            <text x="348" y="566" text-anchor="middle" fill="#f3efe6" font-size="22" font-family="ui-monospace,monospace">1/2</text>
-
-            <!-- Group [1/3, 1/4] with floor 1/4 = 80px -->
-            <rect x="440" y="423" width="76" height="107" rx="8" fill="#5fd3a7" fill-opacity="0.26" stroke="#5fd3a7" stroke-width="2.5"/>
-            <rect x="442" y="450" width="72" height="80" rx="4" fill="#5fd3a7" fill-opacity="0.72"/>
-            <rect x="530" y="450" width="76" height="80" rx="8" fill="#5fd3a7" fill-opacity="0.72" stroke="#5fd3a7" stroke-width="2.5"/>
-            <line x1="428" y1="450" x2="620" y2="450" stroke="#f3efe6" stroke-width="2.5" stroke-dasharray="7 5"/>
-            <text x="478" y="566" text-anchor="middle" fill="#f3efe6" font-size="22" font-family="ui-monospace,monospace">1/3</text>
-            <text x="568" y="566" text-anchor="middle" fill="#f3efe6" font-size="22" font-family="ui-monospace,monospace">1/4</text>
-
-            <rect x="434" y="330" width="184" height="52" rx="12" fill="rgba(95,211,167,0.16)" stroke="#5fd3a7" stroke-width="2.5"/>
-            <text x="526" y="365" text-anchor="middle" fill="#5fd3a7" font-size="24" font-weight="800" font-family="ui-monospace,monospace">2 × ¼ ≥ 1/2</text>
-
-            <text x="640" y="646" text-anchor="middle" fill="#5fd3a7" font-size="26" font-weight="700">1/3 နဲ့ 1/4 နှစ်လုံး တွဲလိုက်ရင် အနည်းဆုံး 1/2 ကျော်တယ်!</text>
-          </svg>
-        </div>
-
-    - id: har-2
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>I am holding one card</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">LOGS &amp; HARMONIC SUMS</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    00E    +    01</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">I am holding one card</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Possible</text>
+          <text x="996" y="387.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">1 … 64</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Ask</text>
+          <text x="996" y="559.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">Is it at most 32?</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Left</text>
+          <text x="996" y="731.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">1 … 32   or   33 … 64</text>
+        </svg>
+    - id: powers
       contentType: html
-      name: "Harmonic Grouping — Step 2: 1/5..1/8 >= 1/2"
+      name: Two ways to count
       content: |
-        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
-          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
-            <rect width="1280" height="720" fill="#0b101b"/>
-            <text x="640" y="92" text-anchor="middle" fill="#f3efe6" font-size="36" font-weight="800">နောက်တစ်အုပ်စု — 1/5 ကနေ 1/8 အထိ ၄ လုံး တွဲကြည့်မယ်</text>
-
-            <line x1="140" y1="530" x2="1140" y2="530" stroke="rgba(255,255,255,0.25)" stroke-width="3"/>
-
-            <!-- Prior bars slightly dimmed -->
-            <g opacity="0.55">
-              <rect x="170" y="210" width="66" height="320" rx="8" fill="#f6c453" fill-opacity="0.7"/>
-              <text x="203" y="566" text-anchor="middle" fill="#9fb0c8" font-size="20" font-family="ui-monospace,monospace">1</text>
-              <rect x="260" y="370" width="66" height="160" rx="8" fill="#6eb5ff" fill-opacity="0.7"/>
-              <text x="293" y="566" text-anchor="middle" fill="#9fb0c8" font-size="20" font-family="ui-monospace,monospace">1/2</text>
-              <rect x="360" y="423" width="66" height="107" rx="8" fill="#5fd3a7" fill-opacity="0.65"/>
-              <rect x="438" y="450" width="66" height="80" rx="8" fill="#5fd3a7" fill-opacity="0.65"/>
-              <text x="432" y="388" text-anchor="middle" fill="#5fd3a7" font-size="20" font-weight="800" font-family="ui-monospace,monospace">≥ 1/2</text>
-            </g>
-
-            <!-- Highlighted Group [1/5, 1/6, 1/7, 1/8] floor 1/8 = 40px -->
-            <rect x="560" y="466" width="76" height="64" rx="6" fill="#b89cf7" fill-opacity="0.28" stroke="#b89cf7" stroke-width="2.5"/>
-            <rect x="562" y="490" width="72" height="40" rx="4" fill="#b89cf7" fill-opacity="0.78"/>
-            <rect x="650" y="477" width="76" height="53" rx="6" fill="#b89cf7" fill-opacity="0.28" stroke="#b89cf7" stroke-width="2.5"/>
-            <rect x="652" y="490" width="72" height="40" rx="4" fill="#b89cf7" fill-opacity="0.78"/>
-            <rect x="740" y="484" width="76" height="46" rx="6" fill="#b89cf7" fill-opacity="0.28" stroke="#b89cf7" stroke-width="2.5"/>
-            <rect x="742" y="490" width="72" height="40" rx="4" fill="#b89cf7" fill-opacity="0.78"/>
-            <rect x="830" y="490" width="76" height="40" rx="6" fill="#b89cf7" fill-opacity="0.78" stroke="#b89cf7" stroke-width="2.5"/>
-            <line x1="548" y1="490" x2="920" y2="490" stroke="#f3efe6" stroke-width="2.5" stroke-dasharray="7 5"/>
-
-            <text x="598" y="566" text-anchor="middle" fill="#f3efe6" font-size="20" font-family="ui-monospace,monospace">1/5</text>
-            <text x="688" y="566" text-anchor="middle" fill="#f3efe6" font-size="20" font-family="ui-monospace,monospace">1/6</text>
-            <text x="778" y="566" text-anchor="middle" fill="#f3efe6" font-size="20" font-family="ui-monospace,monospace">1/7</text>
-            <text x="868" y="566" text-anchor="middle" fill="#f3efe6" font-size="20" font-family="ui-monospace,monospace">1/8</text>
-
-            <rect x="630" y="370" width="210" height="54" rx="12" fill="rgba(184,156,247,0.18)" stroke="#b89cf7" stroke-width="2.5"/>
-            <text x="735" y="406" text-anchor="middle" fill="#d4c2ff" font-size="24" font-weight="800" font-family="ui-monospace,monospace">4 × ⅛ ≥ 1/2</text>
-
-            <text x="640" y="646" text-anchor="middle" fill="#d4c2ff" font-size="26" font-weight="700">၄ လုံးလုံးက 1/8 ထက် ကြီးလို့ စုပေါင်းရင် 1/2 ကျော်ပြန်ပြီ!</text>
-          </svg>
-        </div>
-
-    - id: har-3
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Two ways to count</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">LOGS &amp; HARMONIC SUMS</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    00E    +    02</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Two ways to count</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Cut</text>
+          <text x="996" y="387.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">64 → 32 → 16 → 8</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Again</text>
+          <text x="996" y="559.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">8 → 4 → 2 → 1</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Reverse</text>
+          <text x="996" y="731.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">2⁶ = 64</text>
+        </svg>
+    - id: harmonic
       contentType: html
-      name: "Harmonic Grouping — Step 3: Grows Forever at log2(n) Speed"
+      name: Group the small pieces
       content: |
-        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
-          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
-            <rect width="1280" height="720" fill="#0b101b"/>
-            <text x="640" y="106" text-anchor="middle" fill="#f6c453" font-size="38" font-weight="800">၂ ဆ တိုးတိုင်း +1/2 ထပ်ပေါင်းနေတယ်!</text>
-
-            <rect x="180" y="186" width="920" height="142" rx="20" fill="rgba(246,196,83,0.12)" stroke="#f6c453" stroke-width="3"/>
-            <text x="640" y="254" text-anchor="middle" fill="#f3efe6" font-size="44" font-weight="800" font-family="ui-monospace,monospace">1  +  ½  +  ½  +  ½  +  ½  + ...  →  ∞</text>
-            <text x="640" y="302" text-anchor="middle" fill="#f6c453" font-size="23">ဘယ်တော့မှ မရပ်ဘူး — အနန္တအထိ ဆက်တက်သွားမယ်</text>
-
-            <rect x="180" y="392" width="920" height="156" rx="20" fill="rgba(95,211,167,0.12)" stroke="#5fd3a7" stroke-width="2.5"/>
-            <text x="640" y="454" text-anchor="middle" fill="#5fd3a7" font-size="34" font-weight="800" font-family="ui-monospace,monospace">H_n  ≈  log₂(n)   (အရမ်းနှေးတဲ့ တက်နှုန်း)</text>
-            <text x="640" y="508" text-anchor="middle" fill="#cbd5e1" font-size="24">၁,၀၀၀,၀၀၀,၀၀၀ အထိ ပေါင်းတာတောင် ၂၁ ကျော်ကျော်ပဲ ရှိသေးတယ်!</text>
-          </svg>
-        </div>
-
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Group the small pieces</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">LOGS &amp; HARMONIC SUMS</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    00E    +    03</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Group the small pieces</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">First</text>
+          <text x="996" y="387.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">1</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Next</text>
+          <text x="996" y="559.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">1/2</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Next two</text>
+          <text x="996" y="731.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">1/3 + 1/4</text>
+        </svg>
   whiteboardAssets:
-    # ---- Board 1: 1-to-100 Guessing Game -> Earning log2(n) ----
-    - {
-        id: g-title,
-        kind: text,
-        x: 265,
-        y: 158,
-        width: 810,
-        height: 48,
-        text: "ဂဏန်းခန့်မှန်းဂိမ်း:  1 မှ 100 ကြား",
-        fontSize: 36,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: g-c1,
-        kind: text,
-        x: 270,
-        y: 238,
-        width: 480,
-        height: 42,
-        text: "100  →  50  →  25  →  12",
-        fontSize: 32,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: g-c2,
-        kind: text,
-        x: 270,
-        y: 300,
-        width: 480,
-        height: 42,
-        text: "     →   6  →   3  →   1",
-        fontSize: 32,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: g-cnt-box,
-        kind: rectangle,
-        x: 775,
-        y: 236,
-        width: 280,
-        height: 110,
-        rounded: true,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: g-cnt-txt,
-        kind: text,
-        align: center,
-        x: 775,
-        y: 270,
-        width: 280,
-        height: 42,
-        text: "7 ကြိမ်တည်း!",
-        fontSize: 32,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: g-mil,
-        kind: text,
-        align: center,
-        x: 270,
-        y: 382,
-        width: 785,
-        height: 42,
-        text: "1,000,000 ကြားဆိုရင်တောင် → 20 ကြိမ်တည်း!",
-        fontSize: 30,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: g-log-box,
-        kind: rectangle,
-        x: 270,
-        y: 454,
-        width: 790,
-        height: 144,
-        rounded: true,
-        strokeColor: "#6741d9",
-      }
-    - {
-        id: g-log-t1,
-        kind: text,
-        align: center,
-        x: 270,
-        y: 476,
-        width: 790,
-        height: 40,
-        text: "log₂(n) = 1 ရောက်ဖို့ ထက်ဝက်ခွဲ အကြိမ်ရေ",
-        fontSize: 30,
-        strokeColor: "#6741d9",
-      }
-    - {
-        id: g-log-t2,
-        kind: text,
-        align: center,
-        x: 270,
-        y: 534,
-        width: 790,
-        height: 38,
-        text: "log₂(8)=3  ·  log₂(64)=6  ·  log₂(1024)=10",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-
-    # ---- Board 2: Log Turns Multiplication Into Addition ----
-    - {
-        id: m-title,
-        kind: text,
-        x: 265,
-        y: 162,
-        width: 820,
-        height: 48,
-        text: "Log စွမ်းအား — မြှောက်ခြင်း → ပေါင်းခြင်း",
-        fontSize: 36,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: m-ex1,
-        kind: text,
-        align: center,
-        x: 270,
-        y: 244,
-        width: 790,
-        height: 42,
-        text: "8 × 4 = 32     ⇒     3 cuts + 2 cuts = 5 cuts",
-        fontSize: 30,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: m-box,
-        kind: rectangle,
-        x: 275,
-        y: 318,
-        width: 780,
-        height: 92,
-        rounded: true,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: m-rule,
-        kind: text,
-        align: center,
-        x: 275,
-        y: 344,
-        width: 780,
-        height: 42,
-        text: "log₂(a × b)   =   log₂(a) + log₂(b)",
-        fontSize: 32,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: m-ovf,
-        kind: text,
-        align: center,
-        x: 270,
-        y: 446,
-        width: 790,
-        height: 40,
-        text: "171!  →  Infinity (CRASH!)",
-        fontSize: 30,
-        strokeColor: "#e03131",
-      }
-    - {
-        id: m-safe,
-        kind: text,
-        align: center,
-        x: 270,
-        y: 514,
-        width: 790,
-        height: 40,
-        text: "log₂(171!) = ∑ log₂(k) = 1026.8  (SAFE ✓)",
-        fontSize: 30,
-        strokeColor: "#6741d9",
-      }
-
+    - id: times-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: Multiply by adding
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: times-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: 4 × 8 = 32
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: times-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: Two
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: times-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: times-step2
+      kind: text
+      x: 490
+      y: 335
+      width: 580
+      height: 50
+      text: 2² × 2³ = 2⁵
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: times-step2-1
+      kind: text
+      x: 285
+      y: 335
+      width: 204
+      height: 50
+      text: Powers
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: times-step3
+      kind: text
+      x: 490
+      y: 425
+      width: 580
+      height: 50
+      text: log₂(4 × 8) = 2 + 3
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: times-step3-1
+      kind: text
+      x: 285
+      y: 425
+      width: 204
+      height: 50
+      text: Logs
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: times-step4
+      kind: text
+      x: 490
+      y: 515
+      width: 580
+      height: 50
+      text: log₂(n!) = Σ log₂(k)
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: times-step4-1
+      kind: text
+      x: 285
+      y: 515
+      width: 204
+      height: 50
+      text: Chain
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: times-step4-2
+      kind: rectangle
+      x: 265
+      y: 503
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
+    - id: group-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: At least half per group
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: group-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: 1/2
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: group-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: "2"
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: group-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: group-step2
+      kind: text
+      x: 490
+      y: 319
+      width: 580
+      height: 50
+      text: 2 × ¼ ≥ 1/2
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: group-step2-1
+      kind: text
+      x: 285
+      y: 319
+      width: 204
+      height: 50
+      text: 3 … 4
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: group-step3
+      kind: text
+      x: 490
+      y: 393
+      width: 580
+      height: 50
+      text: 4 × ⅛ ≥ 1/2
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: group-step3-1
+      kind: text
+      x: 285
+      y: 393
+      width: 204
+      height: 50
+      text: 5 … 8
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: group-step4
+      kind: text
+      x: 490
+      y: 467
+      width: 580
+      height: 50
+      text: 8 × 1/16 ≥ 1/2
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: group-step4-1
+      kind: text
+      x: 285
+      y: 467
+      width: 204
+      height: 50
+      text: 9 … 16
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: group-step5
+      kind: text
+      x: 490
+      y: 541
+      width: 580
+      height: 50
+      text: 1/2 ≤ group ≤ 1
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: group-step5-1
+      kind: text
+      x: 285
+      y: 541
+      width: 204
+      height: 50
+      text: Range
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: group-step5-2
+      kind: rectangle
+      x: 265
+      y: 529
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
 build:
   voiceProfile: pocket-alba-v1
   seed: 9631
-
 runtime:
   kind: webcontainer
   adapterVersion: 1
@@ -528,334 +638,594 @@ runtime:
   runCommand: pnpm dev
   expectedPort: 5173
   environment: {}
-
 scenes:
-  - id: guessing-game-log
-    chapter: "၁ မှ ၁၀၀ ခန့်မှန်းဂိမ်း — Logarithm ဆိုတာ ဘာလဲ"
-    narration: >-
-      [[mark:g-open]] ဂိမ်းလေး တစ်ခု ဆော့ကြည့်ရအောင်။ ၁ ကနေ ၁၀၀ ကြား ဂဏန်းတစ်လုံးကို ကိုယ် စိတ်ထဲ
-      မှတ်ထားမယ်။ ကြီးလား၊ ငယ်လား ဆိုတဲ့ မေးခွန်း ဘယ်နှခုနဲ့ အမြဲ ဖမ်းမိနိုင်မလဲ။
-      [[mark:g-c1]] ၁၊ ၂၊ ၃ လို့ တစ်လုံးချင်း မမေးဘဲ အမြဲ အလယ်တည့်တည့် ထက်ဝက် ဖြတ်မေးမယ်။
-      ၁၀၀ ကနေ ၅၀၊ ၅၀ ကနေ ၂၅၊ ၂၅ ကနေ ၁၂။
-      [[mark:g-c2]] ၁၂ ကနေ ၆၊ ၆ ကနေ ၃၊ ၃ ကနေ ၁ — ရောက်သွားပြီ။
-      [[mark:g-cnt]] ရေကြည့်လိုက် — မေးခွန်း ၇ ခုတည်းနဲ့ ဘယ်ဂဏန်းမဆို သေချာပေါက် ဖမ်းမိတယ်။
-      [[mark:g-mil]] ခဏ ရပ်ထားပြီး ခန့်မှန်းကြည့်ပါ — ၁ ကနေ တစ်သန်းကြား ဆိုရင် မေးခွန်း ဘယ်နှခု လိုမယ် ထင်လဲ။
-      [[mark:g-mil-ans]] တစ်သန်းကြီး ဖြစ်နေတာတောင် ထက်ဝက်ခွဲသွားရင် အကြိမ် ၂၀ တည်းနဲ့ ဖမ်းမိပါတယ်။
-      [[mark:g-log]] အဲဒီ ၁ ရောက်အောင် ဘယ်နှခါ ထက်ဝက်ခွဲရလဲ ဆိုတဲ့ အရေအတွက်ကိုပဲ သင်္ချာမှာ
-      Logarithm — အတိုကောက် log base 2 လို့ နာမည်ပေးထားတာပါ။ Base 2 ဆိုတာ ၂ နဲ့ ထက်ဝက်ခွဲနေလို့ပါ။ ၈ ကို ၃ ခါ ခွဲရလို့ log 8 က ၃၊ ၆၄ ဆို ၆၊ ၁၀၂၄ ဆို ၁၀ ဖြစ်ပါတယ်။
+  - id: cards
+    chapter: ခြောက်ခါ မေးမယ်
+    narration: |
+      [[mark:hello]] နံပါတ် တစ်ကနေ ခြောက်ဆယ့်လေးအထိ ကတ်တွေထဲက တစ်ကတ် ဆရာ ဖွက်ထားတယ်။ ဟုတ်တယ်၊ မဟုတ်ဘူးပဲ ဖြေမယ်။ ခြောက်ခါ မေးခွင့် ရရင် ရှာပေးနိုင်လား။
+      [[mark:ask]] သုံးဆယ့်နှစ်နဲ့ အောက်လား။
+      [[mark:left]] ဟုတ်တယ်ဆို ရှေ့တစ်ဝက်၊ မဟုတ်ဘူးဆို နောက်တစ်ဝက်။ ဘယ်လိုဖြေဖြေ သုံးဆယ့်နှစ်ကတ်ပဲ ဖြစ်နိုင်တော့တယ်။
+      [[mark:lab]] ကျန်တဲ့ အရေအတွက်ကိုပဲ မှတ်မယ်။ အခု ပထမကွက်မှာ ခြောက်ဆယ့်လေးလို့ မြင်ရတယ်။ မေးခွန်းတစ်ခုစီ မေးတိုင်း တစ်ဝက်တိတိ ဖယ်ထုတ်ကြမယ်။
+      [[mark:first]] တစ်ကြိမ်။ သုံးဆယ့်နှစ်။
+      [[mark:second]] နှစ်ကြိမ်။ ဆယ့်ခြောက်။
+      [[mark:third]] သုံးကြိမ်။ ရှစ်။
+      [[mark:eight]] ကျန်နေတဲ့ ရှစ်ကတ်ကို ဘယ်နှခါလောက် ထပ်ခွဲရမလဲ။ စိတ်ထဲက ရေကြည့်ပါ။
+      [[mark:power]] ခုနက ခွဲလာတဲ့ လမ်းကို ဒီမှာ ဆက်ရေးကြည့်မယ်။
+      [[mark:again]] ရှစ်၊ လေး၊ နှစ်၊ တစ်။
+      [[mark:six]] နောက် သုံးကြိမ်ပဲ။ ပြောင်းပြန် ကြည့်ရင် တစ်ကို နှစ်ဆစီ ခြောက်ခါ လုပ်မှ ခြောက်ဆယ့်လေး ရတယ်။ ဒီခြောက်ကိုပဲ အခြေ နှစ်နဲ့ လော့ဂ် ယူတဲ့ အဖြေလို့ ခေါ်တယ်။
     sources:
-      - {
-          title: "CLRS 4th ed. — §3.3 (Logarithms)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, §3.3 · Logarithms and factorials
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
     actions:
+      - at:
+          mark: hello
+        id: at-hello
+        type: slide.show
+        slideId: cards
       - id: start-runtime
         type: runtime.start
-        at: { mark: g-open }
+        at:
+          mark: ask
         timeoutMs: 45000
-        retry: { maxAttempts: 2, delayMs: 500 }
-      - {
-          id: draw-g-title,
-          type: whiteboard.apply,
-          at: { mark: g-open },
-          open: true,
-          upsertIds: [g-title],
-          drawMs: 800,
-        }
-      - {
-          id: draw-g-c1,
-          type: whiteboard.apply,
-          at: { mark: g-c1 },
-          upsertIds: [g-c1],
-          drawMs: 900,
-        }
-      - {
-          id: draw-g-c2,
-          type: whiteboard.apply,
-          at: { mark: g-c2 },
-          upsertIds: [g-c2],
-          drawMs: 900,
-        }
-      - {
-          id: draw-g-cnt,
-          type: whiteboard.apply,
-          at: { mark: g-cnt },
-          upsertIds: [g-cnt-box, g-cnt-txt],
-          drawMs: 900,
-        }
-      - {
-          id: draw-g-mil,
-          type: whiteboard.apply,
-          at: { mark: g-mil-ans },
-          upsertIds: [g-mil],
-          drawMs: 900,
-        }
-      - {
-          id: draw-g-log,
-          type: whiteboard.apply,
-          at: { mark: g-log },
-          upsertIds: [g-log-box, g-log-t1, g-log-t2],
-          drawMs: 1400,
-        }
-
-  - id: log-space-superpower
-    chapter: "Log ရဲ့ စွမ်းအား — မြှောက်ခြင်းကို ပေါင်းခြင်း ပြောင်းပေးခြင်း"
-    narration: >-
-      [[mark:m-open]] Log မှာ ပရိုဂရမ်မာတွေ အရမ်းကြိုက်တဲ့ စွမ်းအားတစ်ခု ရှိသေးတယ်။
-      [[mark:m-ex]] ၈ နဲ့ ၄ မြှောက်ရင် ၃၂ ရတယ်နော်။ ထက်ဝက်ခွဲ အကြိမ်ရေကို ကြည့်လိုက် —
-      ၈ က ၃ ခါ၊ ၄ က ၂ ခါ၊ ၃၂ က ၅ ခါ။ ၃ နဲ့ ၂ ပေါင်းတာ ၅ ကွက်တိ ဖြစ်နေတယ်။
-      [[mark:m-rule]] Log က မြှောက်ခြင်းကို ပေါင်းခြင်း ပြောင်းပေးပါတယ်။
-      [[mark:m-ovf]] ဒါ ဘာလို့ အရေးကြီးလဲ ဆိုတော့ — 171 factorial ဆိုတာ ၁ ကနေ ၁၇၁ အထိ ဂဏန်းအားလုံးကို ဆက်တိုက် မြှောက်တာပါ။
-      JavaScript ထဲမှာ ရိုးရိုးမြှောက်ရင် ကွန်ပျူတာ သိမ်းနိုင်တဲ့ ပမာဏထက် ကျော်လျှံ — Overflow ဖြစ်ပြီး Infinity — အနန္တ ဆိုပြီး ပျက်သွားတယ်။
-      [[mark:m-safe]] ဒါပေမဲ့ Log ပြောင်းပြီး ပေါင်းလိုက်ရင်တော့ 1026.8 bits — ကွန်ပျူတာ 0 နဲ့ 1 နေရာ ၁,၀၂၇ ကွက်စာ ဆိုပြီး အေးအေးဆေးဆေး တွက်လို့ ရသွားပါတယ်။
-    sources:
-      - {
-          title: "MIT 6.042J — §13.6 (Logarithms & Factorials)",
-          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
-        }
-    actions:
-      - {
-          id: draw-m-title,
-          type: whiteboard.apply,
-          at: { mark: m-open },
-          clear: true,
-          upsertIds: [m-title],
-          drawMs: 800,
-        }
-      - {
-          id: draw-m-ex,
-          type: whiteboard.apply,
-          at: { mark: m-ex },
-          upsertIds: [m-ex1],
-          drawMs: 900,
-        }
-      - {
-          id: draw-m-rule,
-          type: whiteboard.apply,
-          at: { mark: m-rule },
-          upsertIds: [m-box, m-rule],
-          drawMs: 1000,
-        }
-      - {
-          id: draw-m-ovf,
-          type: whiteboard.apply,
-          at: { mark: m-ovf },
-          upsertIds: [m-ovf],
-          drawMs: 800,
-        }
-      - {
-          id: draw-m-safe,
-          type: whiteboard.apply,
-          at: { mark: m-safe },
-          upsertIds: [m-safe],
-          drawMs: 900,
-        }
-
-  - id: harmonic-grouping
-    chapter: "Harmonic ပဟေဠိ — 1 + 1/2 + 1/3 + 1/4 ... ဘာလို့ မရပ်လဲ"
-    narration: >-
-      [[mark:h1-open]] အခု ပဟေဠိလေး တစ်ခု ကြည့်မယ်။ ပြီးခဲ့တဲ့ သင်ခန်းစာမှာ 1/2၊ 1/4၊ 1/8 ပေါင်းတာ
-      ၁ အောက်မှာ ရပ်နေတယ်နော်။ ဒါဆို ၁၊ 1/2၊ 1/3၊ 1/4၊ 1/5 — ဂဏန်းတိုင်းရဲ့ ပြောင်းပြန်ကို
-      ဆက်ပေါင်းသွားရင်ရော တစ်နေရာမှာ ရပ်မလား။ ဒီအစဉ်ကို ဂီတကြိုးတွေရဲ့ အသံလှိုင်း အချိုးတွေကနေ နာမည်ပေးထားလို့ Harmonic Series လို့ ခေါ်ပါတယ်။
-      [[mark:h1-pt]] အုပ်စုဖွဲ့ကြည့်ရအောင်။ 1/3 နဲ့ 1/4 နှစ်လုံးကို တွဲကြည့်ပါ —
-      1/3 က 1/4 ထက် ကြီးလို့ ဒီနှစ်လုံးပေါင်းက 1/4 နှစ်ခု — ဆိုလိုတာက 1/2 ထက် ကြီးနေတယ်။
-      [[mark:h2-open]] နောက်တစ်အုပ်စု — 1/5 ကနေ 1/8 အထိ ၄ လုံးကို တွဲကြည့်ပါ။
-      [[mark:h2-pt]] ၄ လုံးလုံးက 1/8 ထက် ကြီးလို့ စုပေါင်းလိုက်ရင် 1/2 ထက် ကြီးပြန်ရော။
-      [[mark:h3-open]] အဲဒီလိုပဲ 9 ကနေ 16 အထိ ၈ လုံးတွဲလည်း 1/2 ထက် ကြီးပြန်တယ်။
-      [[mark:h3-inf]] 1/2 တွေကို အဆုံးမရှိ ထပ်ပေါင်းနေရလို့ ဒီပေါင်းလဒ်က ဘယ်တော့မှ မရပ်ဘဲ အနန္တထိ တက်သွားပါတယ်။
-      [[mark:h3-log]] ဒါပေမဲ့ အုပ်စုတစ်ခု ထပ်ရဖို့ ဂဏန်းကို ၂ ဆ တိုးပေးရလို့၊ တက်နှုန်းက log base 2 လိုပဲ
-      အရမ်းနှေးပါတယ် — တစ်ဘီလီယံအထိ ပေါင်းတာတောင် ၂၁ ကျော်ကျော်ပဲ ရှိသေးတယ်။
-      [[mark:open-lab]] ကဲ — အခု ညာဘက်က လက်တွေ့ စမ်းသပ်ခန်း Halving — ထက်ဝက်ခွဲနဲ့ Log-Space Lab ကို ဖွင့်ပြီး ၆၄ ကို တစ်ချက်ချင်း
-      ထက်ဝက်ခွဲကြည့်မယ်၊ ပြီးရင် 171 factorial ကို ဂဏန်းမလျှံ Overflow မဖြစ်အောင် code ရေးကြည့်ကြမယ်။
-    sources:
-      - {
-          title: "MIT 6.042J — §13.3 (Harmonic Numbers & Power-of-2 Grouping)",
-          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
-        }
-    actions:
-      - { id: close-wb, type: whiteboard.apply, at: { mark: h1-open }, open: false }
-      - { id: show-h1, type: slide.show, at: { afterAction: close-wb }, slideId: har-1 }
-      - { id: pt-h1, type: slide.point, at: { mark: h1-pt }, target: { x: 0.41, y: 0.54 } }
-      - { id: show-h2, type: slide.show, at: { mark: h2-open }, slideId: har-2 }
-      - { id: pt-h2, type: slide.point, at: { mark: h2-pt }, target: { x: 0.57, y: 0.60 } }
-      - { id: show-h3, type: slide.show, at: { mark: h3-open }, slideId: har-3 }
-      - { id: pt-h3-inf, type: slide.point, at: { mark: h3-inf }, target: { x: 0.50, y: 0.44 } }
-      - { id: pt-h3-log, type: slide.point, at: { mark: h3-log }, target: { x: 0.50, y: 0.74 } }
-      - { id: close-h3, type: slide.close, at: { mark: open-lab } }
+        retry:
+          maxAttempts: 2
+          delayMs: 500
+      - at:
+          mark: ask
+        id: at-ask
+        readUntil: left
+        type: slide.point
+        target:
+          x: 0.43841
+          y: 0.55811
+          width: 0.36819
+          height: 0.08711
+      - at:
+          mark: left
+        id: at-left
+        type: slide.point
+        target:
+          x: 0.39627
+          y: 0.74922
+          width: 0.45247
+          height: 0.08711
+      - id: leave-lab
+        type: slide.close
+        at:
+          mark: lab
       - id: wait-ready
         type: runtime.waitForReady
-        at: { mark: open-lab }
+        at:
+          mark: lab
         timeoutMs: 30000
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: open-preview
         type: preview.open
-        at: { afterAction: wait-ready }
+        at:
+          afterAction: wait-ready
         timeoutMs: 10000
         mode: docked
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: expect-lab
         type: expect.preview
-        at: { afterAction: open-preview }
+        at:
+          afterAction: open-preview
         timeoutMs: 5000
-        target: { by: testId, value: lab-title }
-        textContains: "Halving"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: lab-title
+        textContains: Halving
+        retry:
+          maxAttempts: 3
+          delayMs: 250
       - id: collapse-dock
         type: runtime.collapseDock
-        at: { afterAction: expect-lab }
-
-  - id: live-halving-and-logspace
-    chapter: "လက်တွေ့ Lab — ၆၄ ကို ထက်ဝက်ခွဲခြင်းနဲ့ 171! Log-Space"
-    narration: >-
-      ညာဘက် အပေါ်အကွက်မှာ ၆၄ ကနေ စထားပါတယ်။
-      [[mark:l-h1]] ၂ နဲ့ စားတဲ့ ခလုတ်ကို နှိပ်ကြည့်မယ် — ၃၂ ဖြစ်သွားပြီ။
-      [[mark:l-h2]] ထပ်နှိပ်မယ် — ၁၆။
-      [[mark:l-h3]] ထပ်နှိပ်မယ် — ၈။ ၃ ခါ ခွဲလိုက်တာနဲ့ ၆၄ က ၈ ဖြစ်သွားပြီ။
-      [[mark:l-f1]] အခု အောက်က Run 171 factorial ခလုတ်ကို နှိပ်ကြည့်ရအောင်။
-      [[mark:l-crash]] တိုက်ရိုက်မြှောက်တဲ့ Direct 171 factorial ကို ကြည့်ပါ — Infinity — အနန္တ ဖြစ်ပြီး ပျက်သွားပါပြီ။
-      [[mark:l-sel]] ဘယ်ဘက် algorithm ဖိုင်ထဲက log2Factorial ကို ကြည့်ပါ။
-      [[mark:l-type]] ၂ ကနေ n အထိ မြှောက်မယ့်အစား Math log2 တွေကိုပဲ ထပ်ပေါင်းသွားတဲ့ စာကြောင်း ၃ ကြောင်း ထည့်လိုက်မယ်။
-      ပြီးရင် အဲဒီ bit ပေါင်းလဒ်ကို ပြန်ပေးလိုက်မယ်။
-      [[mark:l-f2]] ကဲ၊ Run 171 factorial ပြန်နှိပ်ကြည့်ရအောင်။
-      [[mark:l-ok]] ကြည့်လိုက်ပါ — တိုက်ရိုက်မြှောက်တာ ပျက်နေချိန်မှာ Log ပြောင်းပေါင်းတဲ့ Log-Space က 1026.8 bits ကို
-      အေးအေးဆေးဆေး တွက်ပေးလိုက်ပါပြီ။
-    sources:
-      - {
-          title: "MIT 6.042J — Ch. 13 (Logarithms & Asymptotics)",
-          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
-        }
-    actions:
+        at:
+          afterAction: expect-lab
       - id: click-h1
         type: preview.click
-        at: { mark: l-h1 }
+        at:
+          mark: first
         timeoutMs: 5000
-        target: { by: testId, value: btn-halve }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: btn-halve
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-32
         type: expect.preview
-        at: { afterAction: click-h1 }
+        at:
+          afterAction: click-h1
         timeoutMs: 5000
-        target: { by: testId, value: cur-val }
+        target:
+          by: testId
+          value: cur-val
         textContains: "32"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        retry:
+          maxAttempts: 3
+          delayMs: 250
       - id: click-h2
         type: preview.click
-        at: { mark: l-h2 }
+        at:
+          mark: second
         timeoutMs: 5000
-        target: { by: testId, value: btn-halve }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: btn-halve
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-16
         type: expect.preview
-        at: { afterAction: click-h2 }
+        at:
+          afterAction: click-h2
         timeoutMs: 5000
-        target: { by: testId, value: cur-val }
+        target:
+          by: testId
+          value: cur-val
         textContains: "16"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        retry:
+          maxAttempts: 3
+          delayMs: 250
       - id: click-h3
         type: preview.click
-        at: { mark: l-h3 }
+        at:
+          mark: third
         timeoutMs: 5000
-        target: { by: testId, value: btn-halve }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: btn-halve
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-8
         type: expect.preview
-        at: { afterAction: click-h3 }
+        at:
+          afterAction: click-h3
         timeoutMs: 5000
-        target: { by: testId, value: cur-val }
+        target:
+          by: testId
+          value: cur-val
         textContains: "8"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: eight
+        id: at-eight
+        type: preview.point
+        target:
+          by: testId
+          value: cur-val
+      - at:
+          mark: power
+        id: at-power
+        type: slide.show
+        slideId: powers
+      - at:
+          mark: again
+        id: at-again
+        readUntil: six
+        type: slide.point
+        target:
+          x: 0.48055
+          y: 0.55811
+          width: 0.28391
+          height: 0.08711
+      - at:
+          mark: six
+        id: at-six
+        type: slide.point
+        target:
+          x: 0.54375
+          y: 0.74922
+          width: 0.15749
+          height: 0.08711
+  - id: product
+    chapter: ကိန်းကြီး နှစ်ခု မြှောက်ရင် ထပ်ကိန်း ဘာလုပ်ရလဲ
+    narration: |
+      [[mark:times]] လော့ဂ်ရဲ့ နောက် အသုံးဝင်တာ တစ်ခုက မြှောက်ရမယ့်အလုပ်ကို ပေါင်းတဲ့အလုပ်အဖြစ် ပြောင်းပေးတာ။
+      [[mark:prod]] လေးနဲ့ ရှစ် မြှောက်ရင် သုံးဆယ့်နှစ်။
+      [[mark:double]] လေး ရဖို့ နှစ်ဆစီ နှစ်ခါ၊ ရှစ် ရဖို့ နောက် သုံးခါ။ နှစ်ခု မြှောက်ထားတဲ့ အဖြေအထိ ရောက်ဖို့ စုစုပေါင်း ငါးခါ။
+      [[mark:logs]] ဒါကြောင့် မြှောက်ပြီးမှ လော့ဂ်ယူတာနဲ့ တစ်ခုချင်း လော့ဂ်ယူပြီး ပေါင်းတာ အတူတူပဲ။ အပေါင်းကိန်းတွေကို ပြောနေတာနော်။
+      [[mark:fact]] ကတ်တွေကို တန်းစီရင် အစီအစဉ် ဘယ်နှမျိုး ရလဲ။ တစ်ကနေ ကတ်အရေအတွက်အထိ ဆက်မြှောက်တာကို factorial လို့ ခေါ်တယ်။ သူ့အရွယ် သိချင်ရင် လော့ဂ်တွေ ပေါင်းရုံပဲ။
+    sources:
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, §3.3 · Logarithms and factorials
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+      - title: Lehman, Leighton & Meyer — Mathematics for Computer Science, §§13.3–13.5 · Approximating sums, harmonic numbers and products
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: leave-times
+        type: slide.close
+        at:
+          mark: times
+      - at:
+          mark: times
+        id: at-times
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - times-title
+        drawMs: 670
+      - at:
+          mark: prod
+        id: at-prod
+        type: whiteboard.apply
+        upsertIds:
+          - times-step1
+          - times-step1-1
+          - times-step1-2
+        drawMs: 1275
+      - at:
+          mark: double
+        id: at-double
+        type: whiteboard.apply
+        upsertIds:
+          - times-step2
+          - times-step2-1
+        drawMs: 850
+      - at:
+          mark: logs
+        id: at-logs
+        type: whiteboard.apply
+        upsertIds:
+          - times-step3
+          - times-step3-1
+        drawMs: 850
+      - at:
+          mark: fact
+        id: at-fact
+        type: whiteboard.apply
+        upsertIds:
+          - times-step4
+          - times-step4-1
+          - times-step4-2
+        drawMs: 1275
+  - id: overflow
+    chapter: အရေအတွက်နဲ့ အရွယ် မတူဘူး
+    narration: |
+      [[mark:back]] ကတ် တစ်ရာ့ခုနစ်ဆယ့်တစ်ကတ်ကို စီမယ်။ ကိန်း ဘယ်လောက် ကြီးသွားမလဲ။
+      [[mark:bad]] အရင် တိုက်ရိုက် မြှောက်ကြည့်တယ်။
+      [[mark:too]] ဒီမှာ Infinity လို့ ပြတယ်။ အစီအစဉ်က အဆုံးမရှိ ဖြစ်သွားတာလား။ အသုံးပြုထားတဲ့ ကိန်းအမျိုးအစားက ဒီလောက်ကြီးတာကို ဆက်မသိမ်းနိုင်တော့တာပါ။
+      [[mark:direct]] ဒီတစ်ကြောင်းက တစ်ခါပတ်တိုင်း ကိန်းတစ်ခု ထပ်မြှောက်တယ်။
+      [[mark:init]] ဒီဘက်မှာတော့ သုညကနေ စမယ်။ တစ်ရဲ့ လော့ဂ်ဟာ သုည။ ဒါကြောင့် နှစ်က စပေါင်းလို့ ရတယ်။
+      [[mark:fill]] ကိန်းတစ်ခုစီ ရောက်တိုင်း သူ့လော့ဂ်ကို ပေါင်းလိုက်မယ်။
+      [[mark:log]] တစ်ခုချင်းက သိမ်းလို့ရတဲ့ ကိန်းငယ်လေးတွေ ဖြစ်သွားတယ်။
+      [[mark:run]] အခု ပြန်တွက်မယ်။
+      [[mark:how]] တစ်ထောင့်နှစ်ဆယ့်ခြောက် ဒသမ ရှစ်လောက် ရတယ်။ ဒါက လော့ဂ်ပါ။ အစီအစဉ် အရေအတွက် အတိအကျကို ပြန်ထုတ်ပေးတာ မဟုတ်ဘူး။
+      [[mark:size]] ဒီကိန်းကို သုညနဲ့ တစ်တွေပဲ သုံးပြီး အပြည့်ရေးဖို့ တစ်ထောင့်နှစ်ဆယ့်ခုနစ်လုံး လိုမယ်ဆိုတာ သိရတယ်။
+    sources:
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, §3.3 · Logarithms and factorials
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    actions:
+      - id: leave-back
+        type: whiteboard.apply
+        at:
+          mark: back
+        open: false
       - id: click-f1
         type: preview.click
-        at: { mark: l-f1 }
+        at:
+          mark: bad
         timeoutMs: 5000
-        target: { by: testId, value: btn-fact }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: btn-fact
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-inf
         type: expect.preview
-        at: { afterAction: click-f1 }
+        at:
+          afterAction: click-f1
         timeoutMs: 5000
-        target: { by: testId, value: stat-direct }
-        textContains: "Infinity"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - {
-          id: pt-crash,
-          type: preview.point,
-          at: { mark: l-crash },
-          target: { by: testId, value: stat-direct },
-        }
-      - id: sel-log
-        type: editor.select
-        at: { mark: l-sel }
+        target:
+          by: testId
+          value: stat-direct
+        textContains: Infinity
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: too
+        id: at-too
+        type: preview.point
+        target:
+          by: testId
+          value: stat-direct
+      - at:
+          mark: direct
+        id: at-direct
+        type: editor.point
         target:
           file: algorithm.js
-          text: "export function log2Factorial(n) {"
+          text: prod *= k
+          occurrence: 1
+      - at:
+          mark: init
+        id: at-init
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: bits = 0
           occurrence: 1
       - id: type-log
         type: editor.type
-        at: { mark: l-type }
-        cadence: line-by-line
+        at:
+          mark: fill
+        cadence: block
         target:
           file: algorithm.js
-          after: "export function log2Factorial(n) {\n"
+          after: |2
+              let bits = 0;
           occurrence: 1
-        text: |
-          let bits = 0;
-          for (let k = 2; k <= n; k += 1) bits += Math.log2(k);
-          return bits;
+        text: |2
+            for (let k = 2; k <= n; k += 1) bits += Math.log2(k);
+      - id: check-edit-1
+        type: expect.file
+        at:
+          afterAction: type-log
+        path: algorithm.js
+        contains: for (let k = 2; k <= n; k += 1) bits += Math.log2(k);
       - id: expect-reload
         type: expect.preview
-        at: { afterAction: type-log }
+        at:
+          afterAction: check-edit-1
         timeoutMs: 8000
-        target: { by: testId, value: lab-title }
-        textContains: "Halving"
-        retry: { maxAttempts: 3, delayMs: 500 }
-      - id: click-f2
-        type: preview.click
-        at: { mark: l-f2 }
-        timeoutMs: 5000
-        target: { by: testId, value: btn-fact }
-        retry: { maxAttempts: 1, delayMs: 0 }
-      - id: expect-1026
-        type: expect.preview
-        at: { afterAction: click-f2 }
-        timeoutMs: 5000
-        target: { by: testId, value: stat-log }
-        textContains: "1026.8"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - {
-          id: pt-ok,
-          type: preview.point,
-          at: { mark: l-ok },
-          target: { by: testId, value: stat-log },
-        }
-
-  - id: try-and-wrap
-    chapter: "ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်ရရင်"
-    narration: >-
-      [[mark:w-try]] အခု ခဏ ရပ်ထားပြီး၊ FACT_N ကို ၁၇၁ ကနေ ၁၀၀၀ ပြောင်းကြည့်ပါ။
-      Log-Space က 1000 factorial ရဲ့ bit အရေအတွက်ကို ချက်ချင်း တွက်ပြပါလိမ့်မယ်။
-      [[mark:w-wrap]] ဒါဆို ပြန်ချုပ်ရရင်၊ Logarithm — log base 2 ဆိုတာ ၁ ရောက်အောင် ထက်ဝက် ဘယ်နှခါ ခွဲရလဲ ဆိုတဲ့
-      အရေအတွက်ပါပဲ။ မြှောက်ခြင်းကို ပေါင်းခြင်း ပြောင်းပေးသလို၊ Harmonic 1 over k ပေါင်းလဒ်ကလည်း
-      ၂ ဆ တိုးတိုင်း 1/2 ကျော် တိုးနေလို့ log အမြန်နှုန်းနဲ့ အနန္တထိ တက်သွားပါတယ်။
-      နောက် သင်ခန်းစာမှာတော့ တစ်ခုချင်း မရေဘဲ ဖြစ်နိုင်ခြေတွေကို စမတ်ကျကျ ရေတွက်နည်းကို ဆက်ကြည့်မယ်။
-    sources:
-      - {
-          title: "MIT 6.042J Ch. 13 · CLRS §3.3 & Appendix A",
-          url: "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
-        }
-    actions:
-      - id: sel-try
-        type: editor.select
-        at: { mark: w-try }
+        target:
+          by: testId
+          value: lab-title
+        textContains: Halving
+        retry:
+          maxAttempts: 3
+          delayMs: 500
+      - at:
+          mark: log
+        id: at-log
+        type: editor.point
         target:
           file: algorithm.js
-          text: "export const FACT_N = 171;"
+          text: Math.log2(k)
           occurrence: 1
-      - id: expect-file-log
+      - id: click-f2
+        type: preview.click
+        at:
+          mark: run
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: btn-fact
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-1026
+        type: expect.preview
+        at:
+          afterAction: click-f2
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: stat-log
+        textContains: "1026.8"
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: verify-run-fact-note
+        type: expect.preview
+        at:
+          afterAction: expect-1026
+        target:
+          by: testId
+          value: fact-note
+        textContains: "1027"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: how
+        id: at-how
+        type: preview.point
+        target:
+          by: testId
+          value: stat-log
+      - at:
+          mark: size
+        id: at-size
+        type: preview.point
+        target:
+          by: testId
+          value: fact-note
+  - id: harmonic
+    chapter: အပိုင်းလေးတွေ ပေါင်းရင်လည်း လော့ဂ် ပေါ်လာတယ်
+    narration: |
+      [[mark:pieces]] နောက်ပိုင်း ကျွန်တော်တို့ ကျပန်း ရွေးတဲ့ ကုန်ကျစရိတ် တွက်တဲ့အခါ ဒီလို အပိုင်းကိန်းတွေကို ပေါင်းရမယ်။
+      [[mark:firsttwo]] တစ်ပြီးရင် နှစ်ပုံတစ်ပုံ။
+      [[mark:nexttwo]] သုံးပုံတစ်ပုံ၊ လေးပုံတစ်ပုံ။ သေးသေးလာပေမဲ့ ပေါင်းလဒ်က တစ်နေရာမှာ ရပ်နေမလား။
+      [[mark:group]] အောက်ကိန်း နှစ်ဆ ဖြစ်သွားတိုင်း တစ်အုပ်စု လုပ်ကြည့်မယ်။ အစက တစ်ကို သပ်သပ်ထားမယ်။
+      [[mark:piece]] ပထမအုပ်စုက တစ်ဝက်တိတိ။
+      [[mark:twice]] နောက်နှစ်လုံးမှာ အသေးဆုံးက လေးပုံတစ်ပုံ။ နှစ်လုံးလုံးကို လေးပုံတစ်ပုံလို့ လျှော့တွက်ရင်တောင် တစ်ဝက် ရတယ်။
+      [[mark:four]] နောက်လေးလုံးမှာ အားလုံး ရှစ်ပုံတစ်ပုံလို့ပဲ တွက်ရင်လည်း တစ်ဝက်ပဲ။
+      [[mark:eightmore]] နောက် ရှစ်လုံးရော။ အပိုင်းတွေ သေးသွားတယ်။ အလုံးရေက နှစ်ဆ ဖြစ်လာတယ်။ အနည်းဆုံး တစ်ဝက်ပဲ ရနေတယ်။
+      [[mark:bound]] အကြီးဆုံးနဲ့ အစားထိုးရင်တောင် တစ်အုပ်စုက တစ်ထက် မပိုဘူး။ အုပ်စု ဘယ်နှခုရှိလဲ။ နှစ်ဆစီ တိုးခဲ့တဲ့ အကြိမ်ရေပဲ။ ဒါကြောင့် harmonic sum က လော့ဂ်နှုန်းနဲ့ ကြီးလာတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer — Mathematics for Computer Science, §§13.3–13.5 · Approximating sums, harmonic numbers and products
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - at:
+          mark: pieces
+        id: at-pieces
+        type: slide.show
+        slideId: harmonic
+      - at:
+          mark: firsttwo
+        id: at-firsttwo
+        type: slide.point
+        target:
+          x: 0.5859
+          y: 0.55811
+          width: 0.07321
+          height: 0.08711
+      - at:
+          mark: nexttwo
+        id: at-nexttwo
+        type: slide.point
+        target:
+          x: 0.52269
+          y: 0.74922
+          width: 0.19963
+          height: 0.08711
+      - id: leave-group
+        type: slide.close
+        at:
+          mark: group
+      - at:
+          mark: group
+        id: at-group
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - group-title
+        drawMs: 670
+      - at:
+          mark: piece
+        id: at-piece
+        type: whiteboard.apply
+        upsertIds:
+          - group-step1
+          - group-step1-1
+          - group-step1-2
+        drawMs: 1275
+      - at:
+          mark: twice
+        id: at-twice
+        type: whiteboard.apply
+        upsertIds:
+          - group-step2
+          - group-step2-1
+        drawMs: 850
+      - at:
+          mark: four
+        id: at-four
+        type: whiteboard.apply
+        upsertIds:
+          - group-step3
+          - group-step3-1
+        drawMs: 850
+      - at:
+          mark: eightmore
+        id: at-eightmore
+        type: whiteboard.apply
+        upsertIds:
+          - group-step4
+          - group-step4-1
+        drawMs: 850
+      - at:
+          mark: bound
+        id: at-bound
+        type: whiteboard.apply
+        upsertIds:
+          - group-step5
+          - group-step5-1
+          - group-step5-2
+        drawMs: 1275
+  - id: try
+    chapter: အစီအစဉ်ကို မေးခွန်းနဲ့ ခွဲမယ်
+    narration: |
+      [[mark:try]] ဖွက်ထားတာ ကတ်တစ်ကတ်တည်း မဟုတ်တော့ဘူး။ ကတ်လေးကတ် စီထားတဲ့ အစီအစဉ်ကို ဖွက်ထားမယ်။
+      [[mark:open]] ဖြစ်နိုင်တာ နှစ်ဆယ့်လေးမျိုး။ ဟုတ်၊ မဟုတ် လေးခါ မေးရင် အဖြေပုံစံ ဘယ်နှမျိုး ထွက်နိုင်လဲ။
+      [[mark:show]] ဆယ့်ခြောက်မျိုးပဲ။ မလုံလောက်ဘူးနော်။
+      [[mark:answer]] အဆိုးဆုံးမှာ အနည်းဆုံး ငါးခါတော့ မေးရမယ်။
+      [[mark:edit]] ဒီမှာ ငါးကတ်လို့ ပြောင်းပါ။ အစီအစဉ် တစ်ရာ့နှစ်ဆယ် ဖြစ်သွားပြီ။ ခုနက ခြောက်ခါ မေးတဲ့နည်းက ဘာလို့ မလုံလောက်တော့သလဲ ပြန်ရှင်းပြပါ။
+    sources:
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, §3.3 · Logarithms and factorials
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    actions:
+      - id: leave-try
+        type: whiteboard.apply
+        at:
+          mark: try
+        open: false
+      - id: open-trial
+        type: workspace.openFile
+        path: try.js
+        at:
+          mark: try
+          offsetMs: 1250
+      - id: click-try-case
+        type: preview.click
+        at:
+          mark: open
+        target:
+          by: testId
+          value: try-case
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-input
+        type: expect.preview
+        at:
+          afterAction: click-try-case
+        target:
+          by: testId
+          value: try-input
+        textContains: "4"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: click-try-check
+        type: preview.click
+        at:
+          mark: show
+        target:
+          by: testId
+          value: try-check
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-result
+        type: expect.preview
+        at:
+          afterAction: click-try-check
+        target:
+          by: testId
+          value: try-result
+        textContains: "5"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: check-input
         type: expect.file
-        at: { afterAction: sel-try }
-        path: algorithm.js
-        contains: "bits += Math.log2(k);"
-
+        at:
+          afterAction: verify-try-result
+        path: try.js
+        contains: cards = 4
+      - at:
+          mark: answer
+        id: at-answer
+        type: preview.point
+        target:
+          by: testId
+          value: try-result
+      - at:
+          mark: edit
+        id: at-edit
+        type: editor.point
+        target:
+          file: try.js
+          text: 4;
+          occurrence: 1
 checks:
-  - { type: timing.p95Ms, max: 300 }
+  - type: timing.p95Ms
+    max: 300

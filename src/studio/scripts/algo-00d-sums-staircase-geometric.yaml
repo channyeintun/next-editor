@@ -1,27 +1,11 @@
-# Algorithm Analysis & Design (Burmese) — Module 0 · Lesson 00d:
-# Visual Sums — Staircase Pairing, 1x1 Shrinking Square & Shift-and-Subtract
-#
-# Pedagogy: Progressive 3-frame Staircase SVG -> Progressive 3-frame 1x1 Cake Slicer ->
-# Pen-drawn Shift & Subtract (literally striking out cancelled middle terms!) ->
-# Clean Interactive Slicer & O(1) Shortcut Lab.
-#
-# Primary Book Sources:
-#   - Graham, Knuth & Patashnik, Concrete Mathematics (2nd ed.), Ch. 2 (§2.1–2.3)
-#   - CLRS 4th ed., Appendix A (Summations)
-#
-# Validate with:
-#   bun scripts/studio-director.ts src/studio/scripts/algo-00d-sums-staircase-geometric.yaml
-#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-00d-sums-staircase-geometric.yaml
-#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-00d-sums-staircase-geometric.yaml
 schemaVersion: 1
-
 lesson:
   slug: algo-00d-sums-staircase-geometric
-  title: "Module 0 · Lesson 00d: ပုံနဲ့ ပေါင်းနည်း — လှေကား၊ စတုရန်းဖြတ်တမ်းနဲ့ နှစ်ဆတိုး"
+  title: "Module 0 · Lesson 00d: Finite sums — လှေကားနှစ်စင်း ပူးလိုက်ရင် လေးထောင့်ကွက် ဘယ်နှကွက် ရမလဲ"
   locale: my-MM
   workspace:
     lessonType: javascript
-    name: Module 0 (00d) — Visual Sums & Slicer Lab
+    name: 00d · Finite sums
     entryFilePath: algorithm.js
     files:
       package.json: |
@@ -48,6 +32,18 @@ lesson:
           </head>
           <body>
             <main class="shell">
+              <details id="try-it">
+                <summary data-testid="try-case"><span>00D &nbsp; / &nbsp; Try it</span><span>Back to lab</span></summary>
+                <h2 lang="my">တစ်လုံးကနေ စပြီး နှစ်ဆစီ တိုးမယ်။ 1, 2, 4, 8 စုစုပေါင်း ဘယ်လောက်လဲ။</h2>
+                <p>try.js</p>
+                <pre data-testid="try-input"></pre>
+                <button type="button" data-testid="try-check">Check prediction</button>
+                <div hidden>
+                  <p>Sum of four terms</p>
+                  <output data-testid="try-result" aria-live="polite"></output>
+                  <p lang="my">try.js မှာ ratio ကို 2 ကနေ 1 ပြောင်းပါ။ လေးလုံးလုံး တန်ဖိုးတူရင် ဘယ်နှလုံးစာ ရမလဲ။</p>
+                </div>
+              </details>
               <header class="head">
                 <h1 data-testid="lab-title">Visual Sums &amp; Slicer Lab</h1>
                 <p class="sub">1×1 စတုရန်းကို ထက်ဝက်ချင်း ဖြတ်ပြီး O(1) ဖြတ်လမ်း စစ်ကြည့်မယ်</p>
@@ -161,8 +157,46 @@ lesson:
         .btn.gold { background: #f6c453; color: #0b101b; }
         .btn.quiet { background: rgba(110, 181, 255, 0.12); color: #93c5fd; border-color: rgba(110, 181, 255, 0.3); }
         .note { margin: 0; font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+
+        #try-it summary {
+          color: #88e8d1;
+          cursor: pointer;
+          width: fit-content;
+          font: 700 14px/2 system-ui, sans-serif;
+        }
+        #try-it[open] { padding: 6px 4px; text-align: left; color: #e6eff7; }
+        #try-it[open] ~ *, #try-it[open] summary span:first-child,
+        #try-it:not([open]) summary span:last-child { display: none; }
+        #try-it h2, #try-it p {
+          font: 500 16px/1.85 "Noto Sans Myanmar", system-ui, sans-serif;
+          margin: 20px 0 6px;
+          text-transform: none;
+          letter-spacing: normal;
+        }
+        #try-it h2 { font-size: 19px; font-weight: 700; }
+        #try-it pre, #try-it output {
+          display: block;
+          margin: 2px 0 20px;
+          padding: 14px 12px;
+          border-radius: 10px;
+          background: #172b40;
+          color: #ffcf86;
+          font: 600 18px/1.5 Menlo, monospace;
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+        }
+        #try-it output { color: #88e8d1; font-size: 22px; }
+        #try-it button {
+          cursor: pointer;
+          background: #88e8d1;
+          color: #102732;
+          border: none;
+          font: 700 16px/1.3 system-ui, sans-serif;
+          border-radius: 8px;
+          padding: 12px 16px;
+        }
       algorithm.js: |
-        // Lesson 00d: Turning loops into O(1) visual shortcuts
+        // Lesson 00d: Sums with a closed formula
         export const STAIR_N = 100;
 
         // Loop version (slow): adds 1 + 2 + ... + n one by one
@@ -172,16 +206,19 @@ lesson:
           return total;
         }
 
-        // O(1) Staircase-to-Rectangle shortcut: n * (n + 1) / 2
+        // Rows of lengths 1 through n
         export function fastSumTo(n) {
-          return 0;
+          let total = 0;
+          return total;
         }
 
-        // O(1) Shift-and-Subtract shortcut for 1 + r + r^2 + ... + r^(terms-1)
+        // Sum of terms powers of r, starting at r^0
         export function fastGeoSum(r, terms) {
-          return 0;
+          let sum = 0;
+          return sum;
         }
       main.js: |
+        import { ratio as trialInput, check as evaluateTrial } from "./try.js";
         import { STAIR_N, fastGeoSum, fastSumTo, loopSumTo } from "./algorithm.js";
 
         const NS = "http://www.w3.org/2000/svg";
@@ -325,7 +362,7 @@ lesson:
           statGeo.innerHTML = `Geo(½,10): <strong>${gotGeo > 0 ? gotGeo.toFixed(4) : "0 (STUB)"}</strong>`;
           shortcutNote.textContent =
             okStair && okGeo
-              ? `Loop မပတ်ဘဲ ၁ ချက်တည်းနဲ့ 1..${STAIR_N} = ${gotStair} နဲ့ Geo = ${gotGeo.toFixed(4)} ကွက်တိ မှန်ပြီ!`
+              ? `1..${STAIR_N} = ${gotStair} · 1 ကနေ စပြီး ဆယ်လုံး ပေါင်းထားတာ ≈ ${gotGeo.toFixed(4)}`
               : "Stub က 0 ပြန်နေတယ် — algorithm.js ထဲမှာ fastSumTo နဲ့ fastGeoSum ကို ဖြည့်ပါ။";
         }
 
@@ -340,273 +377,473 @@ lesson:
         document.querySelector('[data-testid="btn-check"]').addEventListener("click", runCompare);
 
         renderSquare();
+
+        // Remember the open exercise when Vite reloads an edit to try.js.
+        const trial = document.querySelector("#try-it");
+        const outcome = trial.querySelector("output");
+        trial.querySelector("pre").textContent = "ratio = " + JSON.stringify(trialInput);
+        function revealTrial() {
+          outcome.textContent = String(evaluateTrial());
+          outcome.parentElement.hidden = false;
+          location.hash = "checked";
+        }
+        trial.querySelector("button").addEventListener("click", revealTrial);
+        trial.addEventListener("toggle", () => {
+          if (!trial.open) {
+            outcome.parentElement.hidden = true;
+            location.hash = "";
+          }
+        });
+        if (location.hash === "#checked") {
+          trial.open = true;
+          revealTrial();
+        }
       study-notes.md: |
-        # Lesson 00d Notes — Visual Sums (Staircase & Geometric Series)
+        # 00d · Finite sums
 
-        1. **Staircase + Upside-down Copy = Rectangle:**
-           $$1 + 2 + \dots + n = \sum_{k=1}^{n} k = \frac{n(n+1)}{2}$$
-        2. **Shrinking Square ($r = 1/2$):** $\frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \dots < 1$ forever.
-        3. **Shift & Subtract ($S - rS$):** Middle terms cancel, leaving only first and last:
-           $$1 + r + r^2 + \dots + r^{n-1} = \frac{1 - r^n}{1 - r}$$
+        လှေကားနှစ်စင်း ပူးလိုက်ရင် လေးထောင့်ကွက် ဘယ်နှကွက် ရမလဲ။
 
+        **ပြောင်းပြန်ကူးပြီး တစ်ဝက်ယူပါ။ အချိုးတူရင် တစ်နေရာ ရွှေ့ပြီး နုတ်ပါ။**
+
+        ## ကိုယ်တိုင် စမ်းကြည့်ပါ
+
+        တစ်လုံးကနေ စပြီး နှစ်ဆစီ တိုးမယ်။ 1, 2, 4, 8 စုစုပေါင်း ဘယ်လောက်လဲ။
+
+        1. အဖြေ မဖွင့်ခင် ကိုယ်ထင်တာနဲ့ ဘာကြောင့်လဲ ဆိုတာကို ရေးထားပါ။
+        2. Preview ထဲက **Try it** ကို ဖွင့်ပြီး **Check prediction** နဲ့ တိုက်ကြည့်ပါ။
+        3. try.js မှာ ratio ကို 2 ကနေ 1 ပြောင်းပါ။ လေးလုံးလုံး တန်ဖိုးတူရင် ဘယ်နှလုံးစာ ရမလဲ။
+        4. အဖြေ နှစ်ခု ကွာခြားတာကို ရှင်းပြတဲ့ စာကြောင်းကို algorithm.js ထဲမှာ ရှာပါ။
+
+        ## နမူနာကို ပြန်တွက်ကြည့်မယ်
+
+        Staircase နှစ်စင်းဆို 6 × 7 = 42 ။ တစ်စင်းစာ 21 ပါ။ 1/2 + 1/4 + 1/8 = 7/8 < 1 ။ ပထမ သုံးကြိမ်အပြီး ကျန်တဲ့ gap က 1/8 ။
+
+        ### Two equal staircases
+
+        - 6 rows → 1 + 2 + … + 6
+        - Copy → 6 + 5 + … + 1
+        - Both → 6 × 7 = 42
+        - One → 42 / 2 = 21
+        - n rows → n(n + 1) / 2
+
+        ### Start with 1
+
+        - Original → S = 1 + r + … + rⁿ⁻¹
+        - Shift → rS = r + … + rⁿ
+        - Subtract → (1 − r)S = 1 − rⁿ
+        - If r ≠ 1 → S = (1 − rⁿ) / (1 − r)
+        - If r = 1 → S = n
+
+        ## ပုံထဲက စည်းကမ်း
+
+        n(n + 1) / 2  ·  2S − S  ·  S = (1 − rⁿ) / (1 − r) ။ Shift & Subtract မှာ S = 1 + 2 + 4 + 8 ယူရင် 16 − 1 = 15 ။ ယေဘုယျ ပုံသေနည်းက 1 ကနေ စတဲ့ n လုံး၊ r ≠ 1 အတွက်။ r = 1 ဆို S = n တိုက်ရိုက် သုံးပါ။
+
+        ## နောက်တစ်ဆင့်
+
+        1/2 ကနေ စပြီး အချိုး 1/2 နဲ့ ဆယ်လုံး ပေါင်းရင် 1 ကနေ စတဲ့ ဆယ်လုံးရဲ့ ဘယ်နှဆလဲ။ ကျန်နေတဲ့ အလွတ်နေရာကိုပါ အပိုင်းကိန်းနဲ့ ဖြေပါ။
+
+        ## ဖတ်စရာ
+
+        - [Graham, Knuth & Patashnik — Concrete Mathematics, 2e, ch. 2 · Sums and the perturbation method](https://www-cs-faculty.stanford.edu/~knuth/gkp.html)
+        - [Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, appendix A · Arithmetic and geometric series](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/)
+        - [Lehman, Leighton & Meyer — Mathematics for Computer Science, §13.2 · Sums of powers](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/)
+      try.js: |
+        import { fastGeoSum } from "./algorithm.js";
+
+        export const ratio = 2;
+
+        export function check() {
+          return fastGeoSum(ratio, 4);
+        }
   slides:
-    # Progressive Staircase (3 clean frames — 1 piece revealed per beat!)
-    - id: st-1
+    - id: staircase
       contentType: html
-      name: "Staircase Sum — Step 1: Just the Gold Staircase 1..6"
+      name: How many seats?
       content: |
-        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
-          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
-            <rect width="1280" height="720" fill="#0b101b"/>
-            <text x="640" y="92" text-anchor="middle" fill="#f3efe6" font-size="38" font-weight="800">1 + 2 + 3 + 4 + 5 + 6 — ပုံနဲ့ ပေါင်းကြည့်မယ်</text>
-
-            <!-- Only the gold staircase of 6 rows -->
-            <g fill="#f6c453" stroke="#fef3c7" stroke-width="2">
-              <circle cx="380" cy="195" r="22"/>
-              <circle cx="380" cy="272" r="22"/><circle cx="468" cy="272" r="22"/>
-              <circle cx="380" cy="349" r="22"/><circle cx="468" cy="349" r="22"/><circle cx="556" cy="349" r="22"/>
-              <circle cx="380" cy="426" r="22"/><circle cx="468" cy="426" r="22"/><circle cx="556" cy="426" r="22"/><circle cx="644" cy="426" r="22"/>
-              <circle cx="380" cy="503" r="22"/><circle cx="468" cy="503" r="22"/><circle cx="556" cy="503" r="22"/><circle cx="644" cy="503" r="22"/><circle cx="732" cy="503" r="22"/>
-              <circle cx="380" cy="580" r="22"/><circle cx="468" cy="580" r="22"/><circle cx="556" cy="580" r="22"/><circle cx="644" cy="580" r="22"/><circle cx="732" cy="580" r="22"/><circle cx="820" cy="580" r="22"/>
-            </g>
-            <g fill="#9fb0c8" font-size="22" font-weight="800" font-family="ui-monospace,monospace" text-anchor="end">
-              <text x="338" y="203">1</text>
-              <text x="338" y="280">2</text>
-              <text x="338" y="357">3</text>
-              <text x="338" y="434">4</text>
-              <text x="338" y="511">5</text>
-              <text x="338" y="588">6</text>
-            </g>
-            <text x="640" y="668" text-anchor="middle" fill="#f6c453" font-size="26" font-weight="700">တစ်လုံးချင်း မပေါင်းဘဲ — ဇောက်ထိုးကော်ပီ တစ်ခု ကပ်လိုက်ရင် ဘာဖြစ်မလဲ?</text>
-          </svg>
-        </div>
-
-    - id: st-2
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>How many seats?</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">FINITE SUMS</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    00D    +    01</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">How many seats?</text>
+          <text x="412" y="327" fill="#ff9e95" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="middle">1</text>
+          <text x="646" y="327" fill="#ff9e95" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="middle">2</text>
+          <text x="880" y="327" fill="#ff9e95" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="middle">3</text>
+          <text x="1114" y="327" fill="#ff9e95" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="middle">4</text>
+          <text x="1348" y="327" fill="#ff9e95" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="middle">5</text>
+          <text x="255" y="422.5" fill="#ffcb72" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="end">A</text>
+          <rect x="301" y="364" width="222" height="83" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="412" y="423.86" fill="#0b1523" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">1</text>
+          <rect x="535" y="364" width="222" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="646" y="423.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">·</text>
+          <rect x="769" y="364" width="222" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="880" y="423.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">·</text>
+          <rect x="1003" y="364" width="222" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1114" y="423.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">·</text>
+          <rect x="1237" y="364" width="222" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1348" y="423.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">·</text>
+          <text x="255" y="517.5" fill="#ffcb72" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="end">B</text>
+          <rect x="301" y="459" width="222" height="83" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="412" y="518.86" fill="#0b1523" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">1</text>
+          <rect x="535" y="459" width="222" height="83" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="646" y="518.86" fill="#0b1523" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">1</text>
+          <rect x="769" y="459" width="222" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="880" y="518.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">·</text>
+          <rect x="1003" y="459" width="222" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1114" y="518.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">·</text>
+          <rect x="1237" y="459" width="222" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1348" y="518.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">·</text>
+          <text x="255" y="612.5" fill="#ffcb72" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="end">C</text>
+          <rect x="301" y="554" width="222" height="83" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="412" y="613.86" fill="#0b1523" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">1</text>
+          <rect x="535" y="554" width="222" height="83" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="646" y="613.86" fill="#0b1523" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">1</text>
+          <rect x="769" y="554" width="222" height="83" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="880" y="613.86" fill="#0b1523" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">1</text>
+          <rect x="1003" y="554" width="222" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1114" y="613.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">·</text>
+          <rect x="1237" y="554" width="222" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1348" y="613.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">·</text>
+          <text x="255" y="707.5" fill="#ffcb72" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="end">D</text>
+          <rect x="301" y="649" width="222" height="83" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="412" y="708.86" fill="#0b1523" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">1</text>
+          <rect x="535" y="649" width="222" height="83" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="646" y="708.86" fill="#0b1523" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">1</text>
+          <rect x="769" y="649" width="222" height="83" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="880" y="708.86" fill="#0b1523" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">1</text>
+          <rect x="1003" y="649" width="222" height="83" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="1114" y="708.86" fill="#0b1523" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">1</text>
+          <rect x="1237" y="649" width="222" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1348" y="708.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">·</text>
+          <text x="800" y="814" fill="#ff9e95" font-family="Menlo,monospace" font-size="45" font-weight="600" text-anchor="middle">Count the lit seats.</text>
+        </svg>
+    - id: folded
       contentType: html
-      name: "Staircase Sum — Step 2: Upside-Down Mirror Locks Into 6 x 7 Rectangle"
+      name: Add an upside-down copy
       content: |
-        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
-          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
-            <rect width="1280" height="720" fill="#0b101b"/>
-            <text x="640" y="92" text-anchor="middle" fill="#6eb5ff" font-size="38" font-weight="800">ဇောက်ထိုး ကော်ပီ ကပ်လိုက်တာနဲ့ 6 × 7 စတုရန်း ကွက်တိ!</text>
-
-            <rect x="338" y="158" width="612" height="460" rx="18" fill="rgba(110,181,255,0.05)" stroke="#6eb5ff" stroke-width="2.5" stroke-dasharray="9 6"/>
-            <text x="644" y="144" text-anchor="middle" fill="#6eb5ff" font-size="24" font-weight="800" font-family="ui-monospace,monospace">Width = 7  (n + 1)</text>
-            <text x="275" y="390" text-anchor="middle" fill="#f6c453" font-size="24" font-weight="800" font-family="ui-monospace,monospace">Height = 6</text>
-
-            <g fill="#f6c453" stroke="#fef3c7" stroke-width="2">
-              <circle cx="380" cy="195" r="22"/>
-              <circle cx="380" cy="272" r="22"/><circle cx="468" cy="272" r="22"/>
-              <circle cx="380" cy="349" r="22"/><circle cx="468" cy="349" r="22"/><circle cx="556" cy="349" r="22"/>
-              <circle cx="380" cy="426" r="22"/><circle cx="468" cy="426" r="22"/><circle cx="556" cy="426" r="22"/><circle cx="644" cy="426" r="22"/>
-              <circle cx="380" cy="503" r="22"/><circle cx="468" cy="503" r="22"/><circle cx="556" cy="503" r="22"/><circle cx="644" cy="503" r="22"/><circle cx="732" cy="503" r="22"/>
-              <circle cx="380" cy="580" r="22"/><circle cx="468" cy="580" r="22"/><circle cx="556" cy="580" r="22"/><circle cx="644" cy="580" r="22"/><circle cx="732" cy="580" r="22"/><circle cx="820" cy="580" r="22"/>
-            </g>
-            <g fill="#6eb5ff" fill-opacity="0.35" stroke="#6eb5ff" stroke-width="2.5">
-              <circle cx="468" cy="195" r="22"/><circle cx="556" cy="195" r="22"/><circle cx="644" cy="195" r="22"/><circle cx="732" cy="195" r="22"/><circle cx="820" cy="195" r="22"/><circle cx="908" cy="195" r="22"/>
-              <circle cx="556" cy="272" r="22"/><circle cx="644" cy="272" r="22"/><circle cx="732" cy="272" r="22"/><circle cx="820" cy="272" r="22"/><circle cx="908" cy="272" r="22"/>
-              <circle cx="644" cy="349" r="22"/><circle cx="732" cy="349" r="22"/><circle cx="820" cy="349" r="22"/><circle cx="908" cy="349" r="22"/>
-              <circle cx="732" cy="426" r="22"/><circle cx="820" cy="426" r="22"/><circle cx="908" cy="426" r="22"/>
-              <circle cx="820" cy="503" r="22"/><circle cx="908" cy="503" r="22"/>
-              <circle cx="908" cy="580" r="22"/>
-            </g>
-            <text x="640" y="672" text-anchor="middle" fill="#f3efe6" font-size="30" font-weight="800" font-family="ui-monospace,monospace">စုစုပေါင်း = 6 × 7 = 42 စက်</text>
-          </svg>
-        </div>
-
-    - id: st-3
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Add an upside-down copy</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">FINITE SUMS</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    00D    +    02</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Add an upside-down copy</text>
+          <text x="412" y="327" fill="#ff9e95" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="middle">1</text>
+          <text x="646" y="327" fill="#ff9e95" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="middle">2</text>
+          <text x="880" y="327" fill="#ff9e95" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="middle">3</text>
+          <text x="1114" y="327" fill="#ff9e95" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="middle">4</text>
+          <text x="1348" y="327" fill="#ff9e95" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="middle">5</text>
+          <text x="255" y="422.5" fill="#ffcb72" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="end">A</text>
+          <rect x="301" y="364" width="222" height="83" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="412" y="423.86" fill="#0b1523" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">A</text>
+          <rect x="535" y="364" width="222" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="646" y="423.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">B</text>
+          <rect x="769" y="364" width="222" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="880" y="423.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">B</text>
+          <rect x="1003" y="364" width="222" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1114" y="423.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">B</text>
+          <rect x="1237" y="364" width="222" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1348" y="423.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">B</text>
+          <text x="255" y="517.5" fill="#ffcb72" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="end">B</text>
+          <rect x="301" y="459" width="222" height="83" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="412" y="518.86" fill="#0b1523" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">A</text>
+          <rect x="535" y="459" width="222" height="83" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="646" y="518.86" fill="#0b1523" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">A</text>
+          <rect x="769" y="459" width="222" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="880" y="518.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">B</text>
+          <rect x="1003" y="459" width="222" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1114" y="518.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">B</text>
+          <rect x="1237" y="459" width="222" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1348" y="518.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">B</text>
+          <text x="255" y="612.5" fill="#ffcb72" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="end">C</text>
+          <rect x="301" y="554" width="222" height="83" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="412" y="613.86" fill="#0b1523" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">A</text>
+          <rect x="535" y="554" width="222" height="83" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="646" y="613.86" fill="#0b1523" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">A</text>
+          <rect x="769" y="554" width="222" height="83" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="880" y="613.86" fill="#0b1523" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">A</text>
+          <rect x="1003" y="554" width="222" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1114" y="613.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">B</text>
+          <rect x="1237" y="554" width="222" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1348" y="613.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">B</text>
+          <text x="255" y="707.5" fill="#ffcb72" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="end">D</text>
+          <rect x="301" y="649" width="222" height="83" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="412" y="708.86" fill="#0b1523" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">A</text>
+          <rect x="535" y="649" width="222" height="83" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="646" y="708.86" fill="#0b1523" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">A</text>
+          <rect x="769" y="649" width="222" height="83" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="880" y="708.86" fill="#0b1523" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">A</text>
+          <rect x="1003" y="649" width="222" height="83" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="1114" y="708.86" fill="#0b1523" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">A</text>
+          <rect x="1237" y="649" width="222" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1348" y="708.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">B</text>
+          <text x="800" y="814" fill="#ff9e95" font-family="Menlo,monospace" font-size="34" font-weight="600" text-anchor="middle">A = original      ·      B = the same staircase turned around</text>
+        </svg>
+    - id: shift
       contentType: html
-      name: "Staircase Sum — Step 3: Cut in Half & Earn Sigma Shorthand"
+      name: Line up two sums
       content: |
-        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
-          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
-            <rect width="1280" height="720" fill="#0b101b"/>
-            <text x="640" y="96" text-anchor="middle" fill="#5fd3a7" font-size="38" font-weight="800">ရွှေရောင် တစ်ခြမ်းပဲ ယူ — 42 ÷ 2 = 21</text>
-
-            <rect x="200" y="176" width="880" height="150" rx="20" fill="rgba(95,211,167,0.12)" stroke="#5fd3a7" stroke-width="3"/>
-            <text x="640" y="242" text-anchor="middle" fill="#5fd3a7" font-size="44" font-weight="800" font-family="ui-monospace,monospace">1 + 2 + ... + n  =  n(n + 1) / 2</text>
-            <text x="640" y="296" text-anchor="middle" fill="#cbd5e1" font-size="24">စတုရန်းကြီးရဲ့ တစ်ဝက် — ဘယ် n မဆို ၁ ချက်တည်း!</text>
-
-            <rect x="200" y="388" width="880" height="164" rx="20" fill="rgba(184,156,247,0.12)" stroke="#b89cf7" stroke-width="2.5"/>
-            <text x="640" y="446" text-anchor="middle" fill="#d4c2ff" font-size="24" font-weight="700">သင်္ချာ အတိုရေး (Sigma — ပေါင်းခိုင်းတဲ့ Loop သင်္ကေတ)</text>
-            <text x="640" y="514" text-anchor="middle" fill="#f3efe6" font-size="46" font-weight="800" font-family="ui-monospace,monospace">∑ (k = 1..n) k   =   n(n + 1) / 2</text>
-          </svg>
-        </div>
-
-    # Progressive 1x1 Cake Square Slicer (2 ultra-clean frames!)
-    - id: sq-1
-      contentType: html
-      name: "Shrinking Square — Step 1: First Half Cut"
-      content: |
-        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
-          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
-            <rect width="1280" height="720" fill="#0b101b"/>
-            <text x="640" y="90" text-anchor="middle" fill="#f3efe6" font-size="38" font-weight="800">1 × 1 မုန့်တစ်ချပ်ကို ထက်ဝက် ထက်ဝက် ဖြတ်သွားရင်?</text>
-
-            <rect x="430" y="150" width="420" height="420" rx="14" fill="#131b2c" stroke="rgba(255,255,255,0.3)" stroke-width="3"/>
-            <rect x="434" y="154" width="206" height="412" rx="10" fill="#6eb5ff" fill-opacity="0.3" stroke="#6eb5ff" stroke-width="3"/>
-            <text x="537" y="374" text-anchor="middle" fill="#f3efe6" font-size="48" font-weight="800" font-family="ui-monospace,monospace">1/2</text>
-
-            <rect x="646" y="154" width="200" height="412" rx="10" fill="rgba(246,196,83,0.07)" stroke="#f6c453" stroke-width="2.5" stroke-dasharray="10 6"/>
-            <text x="746" y="370" text-anchor="middle" fill="#f6c453" font-size="30" font-weight="700">ကျန်တစ်ဝက်</text>
-
-            <text x="640" y="640" text-anchor="middle" fill="#9fb0c8" font-size="26">ပထမ တစ်ချက် ဖြတ် — တစ်ဝက် ပြည့်ပြီး တစ်ဝက် ကျန်သေးတယ်</text>
-          </svg>
-        </div>
-
-    - id: sq-2
-      contentType: html
-      name: "Shrinking Square — Step 2: 1/2 + 1/4 + 1/8 + 1/16 Trapped Inside 1"
-      content: |
-        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
-          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
-            <rect width="1280" height="720" fill="#0b101b"/>
-            <text x="640" y="90" text-anchor="middle" fill="#5fd3a7" font-size="38" font-weight="800">ဘယ်လောက် ဖြတ်ဖြတ် 1 × 1 ဘောင်အပြင် မထွက်နိုင်!</text>
-
-            <rect x="430" y="150" width="420" height="420" rx="14" fill="#131b2c" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
-            <rect x="434" y="154" width="206" height="412" rx="8" fill="#6eb5ff" fill-opacity="0.28" stroke="#6eb5ff" stroke-width="2.5"/>
-            <text x="537" y="374" text-anchor="middle" fill="#f3efe6" font-size="44" font-weight="800" font-family="ui-monospace,monospace">1/2</text>
-
-            <rect x="644" y="154" width="202" height="204" rx="8" fill="#5fd3a7" fill-opacity="0.28" stroke="#5fd3a7" stroke-width="2.5"/>
-            <text x="745" y="268" text-anchor="middle" fill="#f3efe6" font-size="38" font-weight="800" font-family="ui-monospace,monospace">1/4</text>
-
-            <rect x="644" y="362" width="100" height="204" rx="6" fill="#f6c453" fill-opacity="0.3" stroke="#f6c453" stroke-width="2.5"/>
-            <text x="694" y="476" text-anchor="middle" fill="#f3efe6" font-size="28" font-weight="800" font-family="ui-monospace,monospace">1/8</text>
-
-            <rect x="748" y="362" width="98" height="100" rx="6" fill="#b89cf7" fill-opacity="0.32" stroke="#b89cf7" stroke-width="2.2"/>
-            <text x="797" y="422" text-anchor="middle" fill="#f3efe6" font-size="24" font-weight="800" font-family="ui-monospace,monospace">1/16</text>
-
-            <rect x="748" y="466" width="98" height="100" rx="6" fill="rgba(246,196,83,0.12)" stroke="#f6c453" stroke-width="2.5" stroke-dasharray="7 5"/>
-            <text x="797" y="525" text-anchor="middle" fill="#f6c453" font-size="22" font-weight="800" font-family="ui-monospace,monospace">gap</text>
-
-            <text x="640" y="646" text-anchor="middle" fill="#5fd3a7" font-size="32" font-weight="800" font-family="ui-monospace,monospace">1/2 + 1/4 + 1/8 + 1/16 + ...  &lt;  1</text>
-          </svg>
-        </div>
-
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Line up two sums</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">FINITE SUMS</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    00D    +    03</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Line up two sums</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">S</text>
+          <rect x="609.5" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="682" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">1</text>
+          <rect x="766.5" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="839" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">2</text>
+          <rect x="923.5" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="996" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">4</text>
+          <rect x="1080.5" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1153" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">8</text>
+          <rect x="1237.5" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1310" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">·</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">2S</text>
+          <rect x="609.5" y="493.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="682" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">·</text>
+          <rect x="766.5" y="493.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="839" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">2</text>
+          <rect x="923.5" y="493.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="996" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">4</text>
+          <rect x="1080.5" y="493.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1153" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">8</text>
+          <rect x="1237.5" y="493.5" width="145" height="96" rx="14" fill="#6ee3c8" stroke="#6ee3c8" stroke-width="2"/><text x="1310" y="560.31" fill="#0c1521" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">16</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">2S − S</text>
+          <text x="996" y="731.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">16 − 1 = 15</text>
+        </svg>
   whiteboardAssets:
-    # ---- Board 1: Shift & Subtract on 1 + 2 + 4 + 8 ----
-    - {
-        id: ss-title,
-        kind: text,
-        x: 265,
-        y: 158,
-        width: 820,
-        height: 48,
-        text: "Shift & Subtract — အလယ်ကျေ လှည့်ကွက်",
-        fontSize: 36,
-        strokeColor: "#6741d9",
-      }
-    - {
-        id: ss-r1,
-        kind: text,
-        x: 270,
-        y: 244,
-        width: 720,
-        height: 44,
-        text: "S   =   1  +  2  +  4  +  8",
-        fontSize: 32,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: ss-arr,
-        kind: freedraw,
-        stroke: arrow-right,
-        x: 375,
-        y: 294,
-        width: 96,
-        height: 30,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: ss-r2,
-        kind: text,
-        x: 270,
-        y: 332,
-        width: 820,
-        height: 44,
-        text: "2S  =         2  +  4  +  8  +  16",
-        fontSize: 32,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: ss-st1,
-        kind: freedraw,
-        stroke: strike,
-        x: 472,
-        y: 250,
-        width: 300,
-        height: 32,
-        strokeColor: "#e03131",
-      }
-    - {
-        id: ss-st2,
-        kind: freedraw,
-        stroke: strike,
-        x: 472,
-        y: 338,
-        width: 300,
-        height: 32,
-        strokeColor: "#e03131",
-      }
-    - {
-        id: ss-c1,
-        kind: freedraw,
-        stroke: circle,
-        x: 375,
-        y: 236,
-        width: 68,
-        height: 58,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: ss-c2,
-        kind: freedraw,
-        stroke: circle,
-        x: 825,
-        y: 322,
-        width: 92,
-        height: 58,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: ss-box,
-        kind: rectangle,
-        x: 275,
-        y: 432,
-        width: 790,
-        height: 92,
-        rounded: true,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: ss-ans,
-        kind: text,
-        align: center,
-        x: 275,
-        y: 458,
-        width: 790,
-        height: 42,
-        text: "2S − S  =  16 − 1  =  15",
-        fontSize: 32,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: ss-gen,
-        kind: text,
-        align: center,
-        x: 275,
-        y: 552,
-        width: 790,
-        height: 42,
-        text: "ဘယ် r မဆို:   S = (1 − rⁿ) / (1 − r)",
-        fontSize: 30,
-        strokeColor: "#6741d9",
-      }
-
+    - id: pair-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: Two equal staircases
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: pair-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: 1 + 2 + … + 6
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: pair-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: 6 rows
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: pair-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: pair-step2
+      kind: text
+      x: 490
+      y: 319
+      width: 580
+      height: 50
+      text: 6 + 5 + … + 1
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: pair-step2-1
+      kind: text
+      x: 285
+      y: 319
+      width: 204
+      height: 50
+      text: Copy
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: pair-step3
+      kind: text
+      x: 490
+      y: 393
+      width: 580
+      height: 50
+      text: 6 × 7 = 42
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: pair-step3-1
+      kind: text
+      x: 285
+      y: 393
+      width: 204
+      height: 50
+      text: Both
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: pair-step4
+      kind: text
+      x: 490
+      y: 467
+      width: 580
+      height: 50
+      text: 42 / 2 = 21
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: pair-step4-1
+      kind: text
+      x: 285
+      y: 467
+      width: 204
+      height: 50
+      text: One
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: pair-step5
+      kind: text
+      x: 490
+      y: 541
+      width: 580
+      height: 50
+      text: n(n + 1) / 2
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: pair-step5-1
+      kind: text
+      x: 285
+      y: 541
+      width: 204
+      height: 50
+      text: n rows
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: pair-step5-2
+      kind: rectangle
+      x: 265
+      y: 529
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
+    - id: general-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: Start with 1
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: general-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: S = 1 + r + … + rⁿ⁻¹
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: general-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: Original
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: general-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: general-step2
+      kind: text
+      x: 490
+      y: 319
+      width: 580
+      height: 50
+      text: rS = r + … + rⁿ
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: general-step2-1
+      kind: text
+      x: 285
+      y: 319
+      width: 204
+      height: 50
+      text: Shift
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: general-step3
+      kind: text
+      x: 490
+      y: 393
+      width: 580
+      height: 50
+      text: (1 − r)S = 1 − rⁿ
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: general-step3-1
+      kind: text
+      x: 285
+      y: 393
+      width: 204
+      height: 50
+      text: Subtract
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: general-step4
+      kind: text
+      x: 490
+      y: 467
+      width: 580
+      height: 50
+      text: S = (1 − rⁿ) / (1 − r)
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: general-step4-1
+      kind: text
+      x: 285
+      y: 467
+      width: 204
+      height: 50
+      text: If r ≠ 1
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: general-step5
+      kind: text
+      x: 490
+      y: 541
+      width: 580
+      height: 50
+      text: S = n
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: general-step5-1
+      kind: text
+      x: 285
+      y: 541
+      width: 204
+      height: 50
+      text: If r = 1
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: general-step5-2
+      kind: rectangle
+      x: 265
+      y: 529
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
 build:
   voiceProfile: pocket-alba-v1
   seed: 9600
-
 runtime:
   kind: webcontainer
   adapterVersion: 1
@@ -615,314 +852,666 @@ runtime:
   runCommand: pnpm dev
   expectedPort: 5173
   environment: {}
-
 scenes:
-  - id: staircase-visual
-    chapter: "လှေကား ပေါင်းနည်း — 1 + 2 + ... + n ကို စတုရန်း ဖွဲ့ကြည့်ခြင်း"
-    narration: >-
-      [[mark:st1-open]] ၁ ကနေ ၆ အထိ ပေါင်းခိုင်းရင် လူတိုင်း လက်ချိုးပြီး ပေါင်းတတ်ပါတယ်။
-      ဒါပေမဲ့ ၁ ကနေ ၁၀၀ အထိ၊ ဒါမှမဟုတ် တစ်သန်းအထိ ပေါင်းရမယ် ဆိုရင်ရော။
-      [[mark:st1-pt]] ဖော်မြူလာ အလွတ်မကျက်ဘဲ ပုံလေး တစ်ပုံနဲ့ ကြည့်ရအောင်။
-      ၁၊ ၂၊ ၃၊ ၄၊ ၅၊ ၆ ကို ရွှေရောင် လှေကားထစ်လေး စီလိုက်မယ်။
-      [[mark:st2-open]] အခု အဲဒီလှေကားနဲ့ တစ်ထပ်တည်းတူတဲ့ အပြာရောင် လှေကားတစ်ခုကို ဇောက်ထိုးလှန်ပြီး
-      အပေါ်ကနေ ကပ်လိုက်ပါ။
-      [[mark:st2-pt]] ကြည့်လိုက် — ၆ တန်း၊ ၇ တိုင် ရှိတဲ့ စတုရန်းကြီး ကွက်တိ ဖြစ်သွားပြီ။
-      စုစုပေါင်း အစက် ၆ ခုနစ်လီ ၄၂ စက် ရှိတယ်။
-      [[mark:st3-open]] ကိုယ်တို့ လိုချင်တာ ရွှေရောင် တစ်ခြမ်းတည်းပဲမို့ ထက်ဝက် ခွဲချလိုက်ရင် ၂၁ ရပြီ။
-      [[mark:st3-form]] ဘယ်ဂဏန်း n မဆို အတူတူပဲ — n နဲ့ n plus 1 မြှောက်ပြီး ၂ နဲ့ စားရုံပဲ။
-      [[mark:st3-sig]] သင်္ချာစာအုပ်တွေမှာ တွေ့ရတတ်တဲ့ ဒီ ဂရိအက္ခရာ Sigma သင်္ကေတကြီးကလည်း ကြောက်စရာ မဟုတ်ပါဘူး —
-      k ကို ၁ ကနေ n အထိ ထည့်ပြီး တစ်ခုချင်း အကုန်ပေါင်းပါ ဆိုတဲ့ အတိုရေးလေးပါပဲ။
+  - id: pair
+    chapter: လှေကားကို နောက်တစ်စင်း ကူးမယ်
+    narration: |
+      [[mark:hello]] စင်ရှေ့မှာ ထိုင်ခုံ ခင်းနေတယ်။ ပထမတန်း တစ်လုံး၊ ဒုတိယတန်း နှစ်လုံး။ တစ်တန်းတိုးတိုင်း တစ်လုံး ပိုလာတယ်။ စုစုပေါင်း ဘယ်နှလုံး လာပို့ရမလဲ။
+      [[mark:last]] လေးတန်းပဲ ရှိရင် လက်နဲ့ ရေလို့ရတယ်။ အတန်း တစ်ရာဆိုရင်ကော။
+      [[mark:pair]] ခဏလေး။ ထိုင်ခုံအားလုံးကို နောက်တစ်စုံ ကူးလိုက်မယ်။ ပြောင်းပြန်လှည့်ပြီး ဘေးက ကပ်လိုက်တယ်။
+      [[mark:top]] အပေါ်ဆုံးမှာ မူလ တစ်လုံး၊ အပို လေးလုံး။ ငါးလုံး။
+      [[mark:next]] ဒီတန်းက နှစ်လုံးနဲ့ သုံးလုံး။ ငါးလုံးပဲ။
+      [[mark:bottom]] အောက်ဆုံး လေးလုံးနဲ့ တစ်လုံး။ အတန်းတိုင်း တူသွားပြီ။ လေးတန်းကို တစ်တန်း ငါးလုံး။ နှစ်ဆယ်။ ကိုယ် တကယ် မှာရမှာ နှစ်ဆယ်လုံးလား။
+      [[mark:answer]] တစ်ဝက်ပဲ မှာရမှာ။ ဒီဘက်မှာ ထပ်ဖြည့်တာတွေက ကိုယ့်ဟာကိုယ် ကူးထားတာလေ။
     sources:
-      - {
-          title: "Graham, Knuth & Patashnik — Concrete Mathematics (2nd ed.), Ch. 2",
-          url: "https://www-cs-faculty.stanford.edu/~knuth/gkp.html",
-        }
-      - {
-          title: "CLRS 4th ed. — Appendix A (Summations)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, appendix A · Arithmetic and geometric series
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
     actions:
+      - at:
+          mark: hello
+        id: at-hello
+        type: slide.show
+        slideId: staircase
       - id: start-runtime
         type: runtime.start
-        at: { mark: st1-open }
+        at:
+          mark: last
         timeoutMs: 45000
-        retry: { maxAttempts: 2, delayMs: 500 }
-      - { id: show-st1, type: slide.show, at: { mark: st1-open }, slideId: st-1 }
-      - { id: pt-st1, type: slide.point, at: { mark: st1-pt }, target: { x: 0.42, y: 0.78 } }
-      - { id: show-st2, type: slide.show, at: { mark: st2-open }, slideId: st-2 }
-      - { id: pt-st2, type: slide.point, at: { mark: st2-pt }, target: { x: 0.50, y: 0.94 } }
-      - { id: show-st3, type: slide.show, at: { mark: st3-open }, slideId: st-3 }
-      - { id: pt-st3-f, type: slide.point, at: { mark: st3-form }, target: { x: 0.50, y: 0.42 } }
-      - { id: pt-st3-s, type: slide.point, at: { mark: st3-sig }, target: { x: 0.50, y: 0.76 } }
-
-  - id: shrinking-square
-    chapter: "ထက်ဝက်လျှော့ စတုရန်း — 1/2 + 1/4 + 1/8 ... ဘာလို့ ၁ ထက် မကျော်လဲ"
-    narration: >-
-      [[mark:sq1-open]] အခု ဒုတိယ ပုံကို ကြည့်ရအောင်။ စတုရန်းပုံ မုန့်တစ်ချပ်ကို ပထမ တစ်ခါ ထက်ဝက် ဖြတ်စားလိုက်မယ်။
-      [[mark:sq1-pt]] ညာဘက်မှာ တစ်ဝက် ကျန်နေသေးတယ်နော်။
-      [[mark:sq2-open]] ကျန်တဲ့အပိုင်းကို ထပ်ပြီး ထက်ဝက် ဖြတ်တော့ လေးပုံတစ်ပုံ ရတယ်။
-      ထပ်ဖြတ်တော့ ရှစ်ပုံတစ်ပုံ၊ ၁၆ ပုံ ၁ ပုံ။
-      [[mark:sq2-gap]] ခဏ ရပ်ထားပြီး စဉ်းစားကြည့်ပါ — ဒီလို အကြိမ် တစ်သန်း ဆက်ဖြတ်သွားရင်တောင်
-      ဒီ ၁ × ၁ မုန့်ဘောင်အပြင်ကို ထွက်သွားနိုင်မလား။
-      [[mark:sq2-ans]] လုံးဝ မထွက်နိုင်ဘူးနော် — အပိုင်းအားလုံး ပေါင်းလိုက်လည်း အမြဲ ၁ အောက်မှာပဲ ရှိနေပါတယ်။
+        retry:
+          maxAttempts: 2
+          delayMs: 500
+      - at:
+          mark: last
+        id: at-last
+        type: slide.point
+        target:
+          x: 0.18812
+          y: 0.72111
+          width: 0.72375
+          height: 0.09222
+      - at:
+          mark: pair
+        id: at-pair
+        type: slide.show
+        slideId: folded
+      - at:
+          mark: top
+        id: at-top
+        type: slide.point
+        target:
+          x: 0.18812
+          y: 0.40444
+          width: 0.72375
+          height: 0.09222
+      - at:
+          mark: next
+        id: at-next
+        type: slide.point
+        target:
+          x: 0.18812
+          y: 0.51
+          width: 0.72375
+          height: 0.09222
+      - at:
+          mark: bottom
+        id: at-bottom
+        type: slide.point
+        target:
+          x: 0.18812
+          y: 0.72111
+          width: 0.72375
+          height: 0.09222
+      - at:
+          mark: answer
+        id: at-answer
+        type: slide.point
+        target:
+          x: 0.77312
+          y: 0.72111
+          width: 0.13875
+          height: 0.09222
+  - id: rows
+    chapter: လက်နဲ့ ရေစရာ မလိုတော့ဘူး
+    narration: |
+      [[mark:formula]] ခြောက်တန်းဆိုလည်း လုပ်ကြည့်မယ်။
+      [[mark:six]] တစ်ကနေ ခြောက်ထိ ပေါင်းမယ့်အောက်မှာ ပြောင်းပြန် ပြန်ရေးမယ်။
+      [[mark:reverse]] နောက်တစ်ကြောင်းက ခြောက်ကနေ တစ်။
+      [[mark:double]] အပေါ်အောက် တစ်စုံတိုင်း ခုနစ် ရတယ်။ ခြောက်စုံရှိတော့ လေးဆယ့်နှစ်။
+      [[mark:half]] တစ်စင်းအတွက် နှစ်ဆယ့်တစ်။
+      [[mark:n]] အတန်း ဘယ်နှတန်းရှိလဲ။ အဲဒီကိန်းကို သူ့ထက် တစ်ကြီးတဲ့ကိန်းနဲ့ မြှောက်ပြီး နှစ်နဲ့ စားပါ။ အတန်း တစ်ရာအတွက် မှတ်ထားလိုက်ပါဦး။
     sources:
-      - {
-          title: "Concrete Mathematics — §2.3 (Geometric Sums)",
-          url: "https://www-cs-faculty.stanford.edu/~knuth/gkp.html",
-        }
+      - title: Graham, Knuth & Patashnik — Concrete Mathematics, 2e, ch. 2 · Sums and the perturbation method
+        url: https://www-cs-faculty.stanford.edu/~knuth/gkp.html
     actions:
-      - { id: show-sq1, type: slide.show, at: { mark: sq1-open }, slideId: sq-1 }
-      - { id: pt-sq1, type: slide.point, at: { mark: sq1-pt }, target: { x: 0.58, y: 0.58 } }
-      - { id: show-sq2, type: slide.show, at: { mark: sq2-open }, slideId: sq-2 }
-      - { id: pt-sq2-gap, type: slide.point, at: { mark: sq2-gap }, target: { x: 0.62, y: 0.78 } }
-      - { id: pt-sq2-ans, type: slide.point, at: { mark: sq2-ans }, target: { x: 0.50, y: 0.92 } }
-
-  - id: shift-and-subtract-board
-    chapter: "Shift & Subtract — 1 + 2 + 4 + 8 = 15 ဖြစ်ရတဲ့ လှည့်ကွက်"
-    narration: >-
-      [[mark:ss-open]] အခု ပြောင်းပြန် — နှစ်ဆ တိုးသွားတဲ့ ၁၊ ၂၊ ၄၊ ၈ ကို ပေါင်းကြည့်မယ်။
-      အားလုံးပေါင်း ၁၅ ဖြစ်နေတာ ၁၆ ထက် ၁ လျော့နေတာ တိုက်ဆိုင်မှု မဟုတ်ပါဘူး။
-      ဒီလှည့်ကွက်ကို အင်္ဂလိပ်လို Shift and Subtract လို့ ခေါ်ပါတယ် — Shift ဆိုတာ ဘေးကို တစ်နေရာ ရွှေ့တာ၊ Subtract ဆိုတာ နုတ်ချလိုက်တာပါ။
-      ပထမတန်းမှာ S ကို ၁၊ ၂၊ ၄၊ ၈ ပေါင်းလဒ်လို့ ရေးလိုက်မယ်။
-      [[mark:ss-shift]] ဒုတိယတန်းမှာ အားလုံးကို ၂ နဲ့ မြှောက်ပြီး ညာဘက် တစ်နေရာစီ ရွှေ့ရေးလိုက်မယ် — Shift လုပ်လိုက်တာပါ။
-      ၁ က ၂ ဖြစ်၊ ၂ က ၄ ဖြစ်၊ ၄ က ၈ ဖြစ်၊ ၈ က ၁၆ ဖြစ်သွားပြီ။
-      [[mark:ss-cancel]] အလယ်က ၂၊ ၄၊ ၈ တွေ နှစ်တန်းလုံးမှာ တည့်တည့် တူနေတာ တွေ့လား။
-      အောက်တန်းထဲက အပေါ်တန်းကို နုတ်ချ — Subtract လုပ်လိုက်တာနဲ့ အလယ်ကိန်းတွေ အကုန် တစ်ပြိုင်နက် ကျေပျက်သွားပါပြီ။
-      [[mark:ss-survive]] ကျန်ခဲ့တာ ဘာပဲလဲ — အစက ၁ နဲ့ အဆုံးက ၁၆ နှစ်လုံးတည်းပဲ။
-      ဒါကြောင့် 2 S ထဲက S နုတ်တော့ S ဟာ ၁၆ ထဲက ၁ နုတ် — ၁၅ ကွက်တိ ထွက်လာတာပါ။
-      [[mark:ss-gen]] ၂ ဆတိုးမှ မဟုတ်ဘူး — ဘယ်အချိုး r နဲ့မဆို တူညီတဲ့ အချိုးနဲ့ ဆက်တိုက် မြှောက်တိုးသွားတဲ့ အစဉ်ကို
-      Geometric Series — အချိုးတူ ပေါင်းစဉ် လို့ ခေါ်ပြီး၊ အမြဲ အလယ်အကုန်ကျေကာ အစ ၁ နဲ့ အဆုံး r ပါဝါ n နှစ်ခုပဲ ကျန်ပါတယ်။
-      [[mark:open-lab]] ကဲ — အခု ညာဘက်မှာ လက်တွေ့ စမ်းသပ်ခန်း Visual Sums Lab ကို ဖွင့်ပြီး စတုရန်းကို ကိုယ်တိုင်
-      တစ်ချက်ချင်း ဖြတ်ကြည့်မယ်၊ ပြီးရင် အကြိမ်များစွာ ပတ်မတွက်ရဘဲ တစ်ချက်တည်း ဖြေရှင်းတဲ့ ဖြတ်လမ်း code ၂ ကြောင်း ရေးကြည့်ကြမယ်။
+      - id: leave-formula
+        type: slide.close
+        at:
+          mark: formula
+      - at:
+          mark: formula
+        id: at-formula
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - pair-title
+        drawMs: 670
+      - at:
+          mark: six
+        id: at-six
+        type: whiteboard.apply
+        upsertIds:
+          - pair-step1
+          - pair-step1-1
+          - pair-step1-2
+        drawMs: 1275
+      - at:
+          mark: reverse
+        id: at-reverse
+        type: whiteboard.apply
+        upsertIds:
+          - pair-step2
+          - pair-step2-1
+        drawMs: 850
+      - at:
+          mark: double
+        id: at-double
+        type: whiteboard.apply
+        upsertIds:
+          - pair-step3
+          - pair-step3-1
+        drawMs: 850
+      - at:
+          mark: half
+        id: at-half
+        type: whiteboard.apply
+        upsertIds:
+          - pair-step4
+          - pair-step4-1
+        drawMs: 850
+      - at:
+          mark: n
+        id: at-n
+        type: whiteboard.apply
+        upsertIds:
+          - pair-step5
+          - pair-step5-1
+          - pair-step5-2
+        drawMs: 1275
+  - id: square
+    chapter: ကျန်တာကိုပဲ ထက်ဝက် ခွဲမယ်
+    narration: |
+      [[mark:lab]] အခု ထိုင်ခုံတွေလို တစ်ခုစီ တိုးမယ့်အစား တစ်ဝက်စီ သေးသွားတဲ့ အပိုင်းတွေ ပေါင်းမယ်။ စတုရန်းတစ်ခုရဲ့ တစ်ဝက်ကို အရောင် ခြယ်ပြီးပြီ။ အလွတ် ဘယ်လောက် ကျန်လဲ။
+      [[mark:gap]] တစ်ဝက်။ အခုမှ အဲဒီ အလွတ်ရဲ့ တစ်ဝက်ကို ထပ်ဖြည့်မယ်။
+      [[mark:two]] လေးပုံတစ်ပုံ ထပ်ရတယ်။
+      [[mark:sum]] အခု လေးပုံ သုံးပုံ ပြည့်ပြီ။
+      [[mark:three]] နောက်တစ်ခါ ထပ်ခွဲတယ်။ ရှစ်ပုံ ခုနစ်ပုံ ပြည့်တယ်။
+      [[mark:four]] လေးကြိမ်မြောက်ကျတော့ အလွတ် ဘယ်လောက် ကျန်မလဲ။
+      [[mark:rest]] ဆယ့်ခြောက်ပုံ တစ်ပုံ။ ဘယ်နှကြိမ် လုပ်ပြီးပြီလို့ ပြောပြော အဲဒီအကြိမ်မှာ ထောင့်လေး တစ်ခုတော့ ကျန်နေဦးမယ်။
     sources:
-      - {
-          title: "Concrete Mathematics — §2.3 (The Perturbation Method)",
-          url: "https://www-cs-faculty.stanford.edu/~knuth/gkp.html",
-        }
+      - title: Lehman, Leighton & Meyer — Mathematics for Computer Science, §13.2 · Sums of powers
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
     actions:
-      - { id: close-sq2, type: slide.close, at: { mark: ss-open } }
-      - {
-          id: draw-ss-1,
-          type: whiteboard.apply,
-          at: { afterAction: close-sq2 },
-          open: true,
-          upsertIds: [ss-title, ss-r1],
-          drawMs: 1200,
-        }
-      - {
-          id: draw-ss-2,
-          type: whiteboard.apply,
-          at: { mark: ss-shift },
-          upsertIds: [ss-arr, ss-r2],
-          drawMs: 1100,
-        }
-      - {
-          id: draw-ss-3,
-          type: whiteboard.apply,
-          at: { mark: ss-cancel },
-          upsertIds: [ss-st1, ss-st2],
-          drawMs: 1000,
-        }
-      - {
-          id: draw-ss-4,
-          type: whiteboard.apply,
-          at: { mark: ss-survive },
-          upsertIds: [ss-c1, ss-c2, ss-box, ss-ans],
-          drawMs: 1500,
-        }
-      - {
-          id: draw-ss-5,
-          type: whiteboard.apply,
-          at: { mark: ss-gen },
-          upsertIds: [ss-gen],
-          drawMs: 900,
-        }
-      - { id: close-wb, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+      - id: leave-lab
+        type: whiteboard.apply
+        at:
+          mark: lab
+        open: false
       - id: wait-ready
         type: runtime.waitForReady
-        at: { mark: open-lab }
+        at:
+          mark: lab
         timeoutMs: 30000
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: open-preview
         type: preview.open
-        at: { afterAction: wait-ready }
+        at:
+          afterAction: wait-ready
         timeoutMs: 10000
         mode: docked
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: expect-lab
         type: expect.preview
-        at: { afterAction: open-preview }
+        at:
+          afterAction: open-preview
         timeoutMs: 5000
-        target: { by: testId, value: lab-title }
-        textContains: "Visual Sums"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: lab-title
+        textContains: Visual Sums
+        retry:
+          maxAttempts: 3
+          delayMs: 250
       - id: collapse-dock
         type: runtime.collapseDock
-        at: { afterAction: expect-lab }
-
-  - id: live-slicer-and-code
-    chapter: "လက်တွေ့ Lab — စတုရန်း ဖြတ်ကြည့်ခြင်းနဲ့ ဖြတ်လမ်း Code ရေးခြင်း"
-    narration: >-
-      ညာဘက်မှာ ၁ × ၁ စတုရန်းကို တစ်ချက် ဖြတ်ထားပြီးသားမို့ 0.5000 ပြည့်နေပါတယ်။
-      [[mark:l-c1]] Plus 1 Slice — တစ်ချပ် ထပ်ဖြတ်တဲ့ ခလုတ် နှိပ်ကြည့်မယ် — 0.7500 ပြည့်သွားပြီး လေးပုံတစ်ပုံ ကျန်တယ်။
-      [[mark:l-c2]] တစ်ချက် ထပ်နှိပ်မယ် — 0.8750 ပြည့်ပြီး ရှစ်ပုံတစ်ပုံပဲ ကျန်တော့တယ်။
-      [[mark:l-c3]] နောက်တစ်ချက် ထပ်ဖြတ်လိုက်မယ်။
-      [[mark:l-gap]] ကြည့်လိုက်ပါ — 0.9375 ပြည့်ပြီး ကျန်တဲ့အကွက်က 0.0625 ပဲ ရှိတော့ပေမဲ့ ၁ ကို ဘယ်တော့မှ မကျော်ဘူး။
-      [[mark:l-chk1]] အခု အောက်က Compare O of 1 — ဂဏန်း ဘယ်လောက်ကြီးကြီး တစ်ဆင့်တည်း တွက်တဲ့ ဖြတ်လမ်း ယှဉ်စစ်ခလုတ်ကို နှိပ်ကြည့်မယ် — code မဖြည့်ရသေးလို့ ၀ ပဲ ထွက်နေသေးတယ်။
-      [[mark:l-sel1]] ဘယ်ဘက် algorithm ဖိုင်ထဲက fastSumTo ကို ကြည့်ပါ။
-      [[mark:l-type1]] လှေကား ၂ ခုပေါင်း စတုရန်းတစ်ဝက် n times n plus 1 divided by 2 ကို ထည့်ရေးလိုက်မယ်။
-      [[mark:l-type2]] ပြီးတော့ fastGeoSum ထဲမှာလည်း Shift and Subtract ရလဒ်လေး တစ်ကြောင်းပဲ ထည့်လိုက်မယ်။
-      [[mark:l-chk2]] ကဲ၊ Compare O of 1 ပြန်နှိပ်ကြည့်ရအောင်။
-      [[mark:l-ok1]] ၁ ကနေ ၁၀၀ အထိ ပေါင်းလဒ် ၅၀၅၀ ကို တစ်ခုချင်း ထပ်ပေါင်းနေစရာ မလိုဘဲ ချက်ချင်း ရသွားပြီ။
-      [[mark:l-ok2]] အချိုးတူ Geometric ၁၀ လုံးပေါင်းလည်း 1.9980 ကွက်တိ ထွက်လာပါပြီ။
-    sources:
-      - {
-          title: "Concrete Mathematics Ch. 2 · CLRS Appendix A",
-          url: "https://www-cs-faculty.stanford.edu/~knuth/gkp.html",
-        }
-    actions:
+        at:
+          afterAction: expect-lab
+      - at:
+          mark: gap
+        id: at-gap
+        type: preview.point
+        target:
+          by: testId
+          value: stat-gap
       - id: click-s1
         type: preview.click
-        at: { mark: l-c1 }
+        at:
+          mark: two
         timeoutMs: 5000
-        target: { by: testId, value: btn-slice }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: btn-slice
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-s2
         type: expect.preview
-        at: { afterAction: click-s1 }
+        at:
+          afterAction: click-s1
         timeoutMs: 5000
-        target: { by: testId, value: stat-filled }
+        target:
+          by: testId
+          value: stat-filled
         textContains: "0.7500"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: sum
+        id: at-sum
+        type: preview.point
+        target:
+          by: testId
+          value: stat-filled
       - id: click-s2
         type: preview.click
-        at: { mark: l-c2 }
+        at:
+          mark: three
         timeoutMs: 5000
-        target: { by: testId, value: btn-slice }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: btn-slice
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-s3
         type: expect.preview
-        at: { afterAction: click-s2 }
+        at:
+          afterAction: click-s2
         timeoutMs: 5000
-        target: { by: testId, value: stat-filled }
+        target:
+          by: testId
+          value: stat-filled
         textContains: "0.8750"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        retry:
+          maxAttempts: 3
+          delayMs: 250
       - id: click-s3
         type: preview.click
-        at: { mark: l-c3 }
+        at:
+          mark: four
         timeoutMs: 5000
-        target: { by: testId, value: btn-slice }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: btn-slice
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-s4
         type: expect.preview
-        at: { afterAction: click-s3 }
+        at:
+          afterAction: click-s3
         timeoutMs: 5000
-        target: { by: testId, value: stat-filled }
+        target:
+          by: testId
+          value: stat-filled
         textContains: "0.9375"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - {
-          id: pt-gap,
-          type: preview.point,
-          at: { mark: l-gap },
-          target: { by: testId, value: stat-gap },
-        }
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: rest
+        id: at-rest
+        type: preview.point
+        target:
+          by: testId
+          value: stat-gap
+  - id: shift
+    chapter: မြှောက်လိုက်ရင် တစ်နေရာ ရွေ့သွားတယ်
+    narration: |
+      [[mark:shift]] တစ်ဝက်ချင်း လျော့လျော့၊ နှစ်ဆချင်း တိုးတိုး သုံးလို့ရတဲ့ နည်းရှိတယ်။ အရင်ဆုံး ကိန်းပြည့်နဲ့ လုပ်မယ်။
+      [[mark:first]] တစ်၊ နှစ်၊ လေး၊ ရှစ်။
+      [[mark:second]] အပေါ်တစ်ကြောင်းလုံး နှစ်ဆ လုပ်လိုက်တယ်။ အောက်မှာ နှစ်၊ လေး၊ ရှစ်၊ ဆယ့်ခြောက်။
+      [[mark:middle]] တူတဲ့ ကိန်းတွေကို တည့်တည့် ရေးထားတယ်။ အောက်ကနေ အပေါ်ကို နုတ်ရင် အလယ်က နှစ်၊ လေး၊ ရှစ် သုံးခုလုံး ပျောက်သွားမယ်။
+      [[mark:left]] ဘယ်ဘက်မှာ နှစ်ဆထဲက တစ်ဆနုတ်တော့ တစ်ဆပဲ။ ညာဘက်မှာ ဆယ့်ခြောက်ထဲက တစ် နုတ်ရုံပဲ။ ဆယ့်ငါး ရပြီ။
+      [[mark:general]] အမြဲ နှစ်ဆလို့ မထားတော့ဘူး။ နောက်တစ်လုံး ရဖို့ ဘာနဲ့ မြှောက်ရသလဲ။ အဲဒီအချိုးကို အာလို့ ခေါ်မယ်။
+      [[mark:base]] တစ်ကနေ စတယ်။ လေးလုံးဆိုရင် နောက်ဆုံးက အာ သုံးထပ် ဖြစ်မယ်နော်။
+      [[mark:move]] အာနဲ့ တစ်ခါ ထပ်မြှောက်လိုက်ရင် တစ်နေရာ ရွေ့သွားမယ်။
+      [[mark:minus]] ဒီတစ်ခါ မူလထဲကနေ ရွှေ့ထားတာကို နုတ်မယ်။ အစက တစ်နဲ့ အဆုံးက ကိန်းပဲ ညာဘက်မှာ ကျန်တယ်။
+      [[mark:divide]] ဘယ်ဘက်မှာ ပေါင်းလဒ်ကို မြှောက်ထားတဲ့ ကိန်းနဲ့ ပြန်စားရင် ရပြီ။ ဘယ်အခါ စားလို့ မရဘူးလဲ။
+      [[mark:special]] အချိုး တစ် ဖြစ်ရင် သုညနဲ့ စားမိမယ်။ အဲဒီအခါ အားလုံး တစ်တွေချည်းပဲ။ အလုံးရေကို ပြန်ပေးရုံပေါ့။
+    sources:
+      - title: Graham, Knuth & Patashnik — Concrete Mathematics, 2e, ch. 2 · Sums and the perturbation method
+        url: https://www-cs-faculty.stanford.edu/~knuth/gkp.html
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, appendix A · Arithmetic and geometric series
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    actions:
+      - at:
+          mark: shift
+        id: at-shift
+        type: slide.show
+        slideId: shift
+      - at:
+          mark: first
+        id: at-first
+        readUntil: second
+        type: slide.point
+        target:
+          x: 0.38094
+          y: 0.35722
+          width: 0.48313
+          height: 0.10667
+      - at:
+          mark: second
+        id: at-second
+        type: slide.point
+        target:
+          x: 0.38094
+          y: 0.54833
+          width: 0.48313
+          height: 0.10667
+      - at:
+          mark: middle
+        id: at-middle
+        type: slide.point
+        target:
+          x: 0.57719
+          y: 0.54833
+          width: 0.09062
+          height: 0.10667
+      - at:
+          mark: left
+        id: at-left
+        type: slide.point
+        target:
+          x: 0.50162
+          y: 0.74922
+          width: 0.24177
+          height: 0.08711
+      - id: leave-general
+        type: slide.close
+        at:
+          mark: general
+      - at:
+          mark: general
+        id: at-general
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - general-title
+        drawMs: 670
+      - at:
+          mark: base
+        id: at-base
+        type: whiteboard.apply
+        upsertIds:
+          - general-step1
+          - general-step1-1
+          - general-step1-2
+        drawMs: 1275
+      - at:
+          mark: move
+        id: at-move
+        type: whiteboard.apply
+        upsertIds:
+          - general-step2
+          - general-step2-1
+        drawMs: 850
+      - at:
+          mark: minus
+        id: at-minus
+        type: whiteboard.apply
+        upsertIds:
+          - general-step3
+          - general-step3-1
+        drawMs: 850
+      - at:
+          mark: divide
+        id: at-divide
+        type: whiteboard.apply
+        upsertIds:
+          - general-step4
+          - general-step4-1
+        drawMs: 850
+      - at:
+          mark: special
+        id: at-special
+        type: whiteboard.apply
+        upsertIds:
+          - general-step5
+          - general-step5-1
+          - general-step5-2
+        drawMs: 1275
+  - id: code
+    chapter: လှေကားနဲ့ အချိုးကို ပြန်စစ်မယ်
+    narration: |
+      [[mark:back]] ရေးထားတဲ့ ပုံသေနည်း နှစ်ခုကို တကယ် စမ်းမယ်။
+      [[mark:bad]] အခု အဖြေ နှစ်ခုလုံး သုည ပြန်ပေးနေတယ်။
+      [[mark:slow]] ဒီမှာ ထိုင်ခုံတွေကို တစ်တန်းစီ တိုးပေါင်းထားတယ်။ တိုက်စစ်ဖို့ သိမ်းထားမယ်။
+      [[mark:stair]] လှေကားနှစ်စင်း ပူးတဲ့ ပုံသေနည်းကို ဖြည့်မယ်။
+      [[mark:count]] အတန်း တစ်ရာဆို တစ်ရာနဲ့ တစ်ရာ့တစ် မြှောက်ပြီး နှစ်နဲ့ စားမယ်။
+      [[mark:geo]] နောက်တစ်ခုမှာ အစက တစ်ပါ။ ပုံထဲက ပထမအရောင်လို တစ်ဝက်က စချင်ရင် ဒီအဖြေကို တစ်ဝက် ထပ်ယူရမယ်။
+      [[mark:put]] အချိုး တစ် ဖြစ်တဲ့အခါကို သီးခြား ရေးပြီးမှ ပုံသေနည်း ထည့်မယ်။
+      [[mark:exception]] ဒီနေရာက သုညနဲ့ စားမိတာ တားထားတယ်။
+      [[mark:run]] အခု နှစ်ခုလုံး ပြန်စစ်မယ်။
+      [[mark:seats]] ထိုင်ခုံ ငါးထောင်နဲ့ ငါးဆယ်။ တစ်တန်းစီ ပေါင်းတဲ့ အဖြေနဲ့ ကိုက်တယ်။
+      [[mark:fraction]] ဒီမှာတော့ တစ်ကနေ စပြီး တစ်ဝက်စီ လျော့တဲ့ ဆယ်လုံး ပေါင်းတယ်။ နှစ်နီးပါး ရတယ်။
+      [[mark:turn]] ကိုယ်တိုင် စမ်းဖို့ လေးလုံး ပြန်ယူမယ်။
+      [[mark:open]] အချိုး နှစ်။ အစက တစ်။ အဆုံးက ရှစ်။
+      [[mark:see]] ပေါင်းကြည့်ပါ။
+      [[mark:confirm]] ဆယ့်ငါး။ ခုနက တစ်နေရာ ရွှေ့ပြီး ရှာထားတဲ့ အဖြေပဲ။
+      [[mark:edit]] အချိုးကို တစ်လို့ ပြောင်းပါ။ ကိန်းလေးလုံး ဆွဲရေးကြည့်ပြီး ကိုယ့်ကုဒ်ထဲက ဘယ်နေရာမှာ အဖြေ ထွက်သွားသလဲ ပြန်ညွှန်ပြပါ။
+    sources:
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, appendix A · Arithmetic and geometric series
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    actions:
+      - id: leave-back
+        type: whiteboard.apply
+        at:
+          mark: back
+        open: false
       - id: click-chk1
         type: preview.click
-        at: { mark: l-chk1 }
+        at:
+          mark: bad
         timeoutMs: 5000
-        target: { by: testId, value: btn-check }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: btn-check
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-stub
         type: expect.preview
-        at: { afterAction: click-chk1 }
+        at:
+          afterAction: click-chk1
         timeoutMs: 5000
-        target: { by: testId, value: stat-stair }
-        textContains: "STUB"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - id: sel-fast
-        type: editor.select
-        at: { mark: l-sel1 }
+        target:
+          by: testId
+          value: stat-stair
+        textContains: STUB
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: slow
+        id: at-slow
+        type: editor.point
         target:
           file: algorithm.js
-          text: "export function fastSumTo(n) {"
+          text: total += k
           occurrence: 1
       - id: type-sum
         type: editor.type
-        at: { mark: l-type1 }
-        cadence: line-by-line
+        at:
+          mark: stair
+        cadence: block
         target:
           file: algorithm.js
-          after: "export function fastSumTo(n) {\n"
+          after: |2
+              let total = 0;
+          occurrence: 2
+        text: |2
+            total = (n * (n + 1)) / 2;
+      - id: check-edit-1
+        type: expect.file
+        at:
+          afterAction: type-sum
+        path: algorithm.js
+        contains: total = (n * (n + 1)) / 2;
+      - at:
+          mark: count
+        id: at-count
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: total = (n * (n + 1))
           occurrence: 1
-        text: "  return (n * (n + 1)) / 2;\n"
+      - at:
+          mark: geo
+        id: at-geo
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: fastGeoSum(r, terms)
+          occurrence: 1
       - id: type-geo
         type: editor.type
-        at: { mark: l-type2 }
-        cadence: line-by-line
+        at:
+          mark: put
+        cadence: block
         target:
           file: algorithm.js
-          after: "export function fastGeoSum(r, terms) {\n"
+          after: |2
+              let sum = 0;
           occurrence: 1
-        text: "  return (1 - r ** terms) / (1 - r);\n"
+        text: |2
+            if (r === 1) return terms;
+            sum = (1 - r ** terms) / (1 - r);
+      - id: check-edit-2
+        type: expect.file
+        at:
+          afterAction: type-geo
+        path: algorithm.js
+        contains: |-
+          if (r === 1) return terms;
+            sum = (1 - r ** terms) / (1 - r);
       - id: expect-reload
         type: expect.preview
-        at: { afterAction: type-geo }
+        at:
+          afterAction: check-edit-2
         timeoutMs: 8000
-        target: { by: testId, value: lab-title }
-        textContains: "Visual Sums"
-        retry: { maxAttempts: 3, delayMs: 500 }
-      - id: click-chk2
-        type: preview.click
-        at: { mark: l-chk2 }
-        timeoutMs: 5000
-        target: { by: testId, value: btn-check }
-        retry: { maxAttempts: 1, delayMs: 0 }
-      - id: expect-5050
-        type: expect.preview
-        at: { afterAction: click-chk2 }
-        timeoutMs: 5000
-        target: { by: testId, value: stat-stair }
-        textContains: "5050"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - {
-          id: pt-stair,
-          type: preview.point,
-          at: { mark: l-ok1 },
-          target: { by: testId, value: stat-stair },
-        }
-      - {
-          id: pt-geo,
-          type: preview.point,
-          at: { mark: l-ok2 },
-          target: { by: testId, value: stat-geo },
-        }
-
-  - id: try-and-wrap
-    chapter: "ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်ရရင်"
-    narration: >-
-      [[mark:w-try]] အခု ခဏ ရပ်ထားပြီး၊ STAIR_N ကို ၁၀၀ ကနေ ၁၀၀၀ ပြောင်းပြီး Compare ပြန်နှိပ်ကြည့်ပါ။
-      ငါးသိန်းငါးရာကို မျက်စိတစ်မှိတ်အတွင်း တွက်ပြပါလိမ့်မယ်။
-      [[mark:w-wrap]] ဒါဆို ပြန်ချုပ်ရရင်၊ ၁ ကနေ n ပေါင်းတာက စတုရန်းကြီး တစ်ဝက်၊ ထက်ဝက်ချင်း ဖြတ်တာက
-      ၁ ဘောင်ထဲ ညပ်နေပြီး၊ နှစ်ဆတိုးတာကျတော့ ရွှေ့နုတ်နည်း Shift and Subtract နဲ့ အလယ်အကုန်ကျေပြီး အစနဲ့ အဆုံးပဲ ကျန်ပါတယ်။
-      နောက် သင်ခန်းစာမှာတော့ ထက်ဝက်ခွဲ အကြိမ်ရေဖြစ်တဲ့ Logarithm နဲ့ Harmonic ပဟေဠိကို ဆက်ကြည့်မယ်။
-    sources:
-      - {
-          title: "Concrete Mathematics Ch. 2 · CLRS Appendix A",
-          url: "https://www-cs-faculty.stanford.edu/~knuth/gkp.html",
-        }
-    actions:
-      - id: sel-try
-        type: editor.select
-        at: { mark: w-try }
+        target:
+          by: testId
+          value: lab-title
+        textContains: Visual Sums
+        retry:
+          maxAttempts: 3
+          delayMs: 500
+      - at:
+          mark: exception
+        id: at-exception
+        type: editor.point
         target:
           file: algorithm.js
-          text: "export const STAIR_N = 100;"
+          text: r === 1
           occurrence: 1
-      - id: expect-file-geo
+      - id: click-chk2
+        type: preview.click
+        at:
+          mark: run
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: btn-check
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-5050
+        type: expect.preview
+        at:
+          afterAction: click-chk2
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: stat-stair
+        textContains: "5050"
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: verify-run-stat-geo
+        type: expect.preview
+        at:
+          afterAction: expect-5050
+        target:
+          by: testId
+          value: stat-geo
+        textContains: "1.9980"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: seats
+        id: at-seats
+        type: preview.point
+        target:
+          by: testId
+          value: stat-stair
+      - at:
+          mark: fraction
+        id: at-fraction
+        type: preview.point
+        target:
+          by: testId
+          value: stat-geo
+      - id: open-trial
+        type: workspace.openFile
+        path: try.js
+        at:
+          mark: turn
+      - id: click-try-case
+        type: preview.click
+        at:
+          mark: open
+        target:
+          by: testId
+          value: try-case
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-input
+        type: expect.preview
+        at:
+          afterAction: click-try-case
+        target:
+          by: testId
+          value: try-input
+        textContains: "2"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: click-try-check
+        type: preview.click
+        at:
+          mark: see
+        target:
+          by: testId
+          value: try-check
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-result
+        type: expect.preview
+        at:
+          afterAction: click-try-check
+        target:
+          by: testId
+          value: try-result
+        textContains: "15"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: check-input
         type: expect.file
-        at: { afterAction: sel-try }
-        path: algorithm.js
-        contains: "return (1 - r ** terms) / (1 - r);"
-
+        at:
+          afterAction: verify-try-result
+        path: try.js
+        contains: ratio = 2
+      - at:
+          mark: confirm
+        id: at-confirm
+        type: preview.point
+        target:
+          by: testId
+          value: try-result
+      - at:
+          mark: edit
+        id: at-edit
+        type: editor.point
+        target:
+          file: try.js
+          text: 2;
+          occurrence: 1
 checks:
-  - { type: timing.p95Ms, max: 300 }
+  - type: timing.p95Ms
+    max: 300

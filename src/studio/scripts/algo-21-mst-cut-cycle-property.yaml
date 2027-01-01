@@ -1,25 +1,11 @@
-# Algorithm Analysis & Design (Burmese) — Lesson 21:
-# Minimum Spanning Trees — Tree Characterizations, Cut & Cycle Properties (Exchange Proof), Kruskal (Union-Find), Prim & Clustering
-#
-# Primary Book Sources:
-#   - Jon Kleinberg & Éva Tardos, Algorithm Design (2005), §4.5–4.7 (Cut & Cycle Property, Kruskal + Union-Find, Maximum-Spacing k-Clustering)
-#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), Ch. 21 (Theorem 21.1 Safe Light Edge, Kruskal & Prim)
-#   - Sanjoy Dasgupta, Christos Papadimitriou & Umesh Vazirani (DPV), Algorithms (2008), §5.1 (Minimum Spanning Trees)
-#   - Robert Sedgewick & Kevin Wayne, Algorithms (4th ed.), §4.3 (Minimum Spanning Trees)
-#
-# Validate with:
-#   bun scripts/studio-director.ts src/studio/scripts/algo-21-mst-cut-cycle-property.yaml
-#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-21-mst-cut-cycle-property.yaml
-#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-21-mst-cut-cycle-property.yaml
 schemaVersion: 1
-
 lesson:
   slug: algo-21-mst-cut-cycle-property
-  title: "Algorithm Design 21: Minimum Spanning Trees — Cut Property၊ Cycle Property၊ Kruskal နဲ့ Prim"
+  title: "Algorithm Design 21: Minimum spanning trees — လမ်းခင်းခ သက်သာရင် နေ့တိုင်း သွားရတာလည်း နီးမလား"
   locale: my-MM
   workspace:
     lessonType: javascript
-    name: Algorithm Design 21 — Minimum Spanning Trees
+    name: 21 · Minimum spanning trees
     entryFilePath: algorithm.js
     files:
       package.json: |
@@ -46,8 +32,19 @@ lesson:
           </head>
           <body>
             <main class="canvas-shell">
+              <details id="try-it">
+                <summary data-testid="try-case"><span>21 &nbsp; / &nbsp; Try it</span><span>Back to lab</span></summary>
+                <h2 lang="my">သုံးရွာကို ဆက်မယ်။ လမ်းခ ၂၊ ၃၊ ၄။ အားလုံး ဆက်မိဖို့ ဘယ်နှလမ်း သုံးမလဲ။ ဘယ်လောက် ကုန်မလဲ။</h2>
+                <p>try.js</p>
+                <pre data-testid="try-input"></pre>
+                <button type="button" data-testid="try-check">Check prediction</button>
+                <div hidden>
+                  <p>Roads / total cost</p>
+                  <output data-testid="try-result" aria-live="polite"></output>
+                  <p lang="my">try.js မှာ တိုက်ရိုက် ဆက်တဲ့ လမ်းခ 4 ကို 1 လို့ ပြောင်းပါ။ အဲဒီအခါ ဘယ်လမ်းကို ပယ်လိုက်ရမလဲ။</p>
+                </div>
+              </details>
               <header class="masthead">
-                <span class="kicker">Kleinberg &amp; Tardos §4.5–4.7 · CLRS Ch. 21 · DPV §5.1 · Sedgewick §4.3</span>
                 <h1 data-testid="lab-title">MST Cut Property &amp; Kruskal Union-Find Lab</h1>
               </header>
 
@@ -68,13 +65,13 @@ lesson:
 
               <section class="plate" data-testid="duel-panel">
                 <div class="plate-bar">
-                  <span class="plate-title">2. Full Mesh (9 Edges) vs Kruskal MST (5 Edges)</span>
+                  <span class="plate-title">2. All candidates (9 edges) vs Kruskal MST (5 Edges)</span>
                   <button type="button" class="act primary" data-testid="run-mst-btn">Build MST</button>
                 </div>
                 <svg class="duel-svg" viewBox="0 0 380 96" data-testid="duel-svg"></svg>
                 <div class="duel-stats">
                   <span>All Edges: <strong class="coral" data-testid="cost-all">—</strong></span>
-                  <span>Kruskal MST: <strong class="sage" data-testid="cost-mst">—</strong></span>
+                  <span>Selected: <strong class="sage" data-testid="cost-mst">—</strong></span>
                 </div>
                 <p class="caption" data-testid="mst-note">Implement Kruskal Union-Find cycle guard in algorithm.js to cut cost 45 → 18.</p>
               </section>
@@ -192,6 +189,44 @@ lesson:
         .coral { color: #e87a6a; }
         .sage { color: #5fd3a7; }
         .caption { margin: 0; font-size: 11px; color: #94a3b8; }
+
+        #try-it summary {
+          color: #88e8d1;
+          cursor: pointer;
+          width: fit-content;
+          font: 700 14px/2 system-ui, sans-serif;
+        }
+        #try-it[open] { padding: 6px 4px; text-align: left; color: #e6eff7; }
+        #try-it[open] ~ *, #try-it[open] summary span:first-child,
+        #try-it:not([open]) summary span:last-child { display: none; }
+        #try-it h2, #try-it p {
+          font: 500 16px/1.85 "Noto Sans Myanmar", system-ui, sans-serif;
+          margin: 20px 0 6px;
+          text-transform: none;
+          letter-spacing: normal;
+        }
+        #try-it h2 { font-size: 19px; font-weight: 700; }
+        #try-it pre, #try-it output {
+          display: block;
+          margin: 2px 0 20px;
+          padding: 14px 12px;
+          border-radius: 10px;
+          background: #172b40;
+          color: #ffcf86;
+          font: 600 18px/1.5 Menlo, monospace;
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+        }
+        #try-it output { color: #88e8d1; font-size: 22px; }
+        #try-it button {
+          cursor: pointer;
+          background: #88e8d1;
+          color: #102732;
+          border: none;
+          font: 700 16px/1.3 system-ui, sans-serif;
+          border-radius: 8px;
+          padding: 12px 16px;
+        }
       algorithm.js: |
         // Lesson 21: Minimum Spanning Trees — Kruskal + Union-Find (CLRS Ch. 21 · KT §4.5–4.7)
         export const NODE_COUNT = 6;
@@ -210,6 +245,7 @@ lesson:
         // Lesson 12 Union-Find with Path Compression helper
         export function createUnionFind(n) {
           const parent = Array.from({ length: n }, (_, i) => i);
+          const size = new Array(n).fill(1);
           function find(x) {
             if (parent[x] === x) return x;
             parent[x] = find(parent[x]);
@@ -219,7 +255,9 @@ lesson:
             const ra = find(a);
             const rb = find(b);
             if (ra === rb) return false;
-            parent[ra] = rb;
+            const [small, big] = size[ra] < size[rb] ? [ra, rb] : [rb, ra];
+            parent[small] = big;
+            size[big] += size[small];
             return true;
           }
           return { find, union };
@@ -231,9 +269,19 @@ lesson:
 
         // Kruskal's MST O(E log V) with Union-Find cycle guard (upgrade live!)
         export function solveKruskalMST(n = NODE_COUNT, edges = GRAPH_EDGES) {
-          return totalMeshWeight(edges);
+          const sorted = [...edges].sort((a, b) => a.w - b.w);
+          const dsu = createUnionFind(n);
+          const chosen = [];
+          let weight = 0;
+          for (const e of sorted) {
+            chosen.push(e);
+            weight += e.w;
+            if (chosen.length === n - 1) break;
+          }
+          return { weight, count: chosen.length, chosen, connected: n > 0 && Array.from({ length: n }, (_, i) => dsu.find(i)).every(r => r === dsu.find(0)) };
         }
       main.js: |
+        import { direct as trialInput, check as evaluateTrial } from "./try.js";
         import {
           NODE_COUNT,
           GRAPH_EDGES,
@@ -308,13 +356,13 @@ lesson:
               if (e.u === 1 && e.v === 3) { mx -= 12; my -= 6; }
               if (e.u === 2 && e.v === 4) { mx += 12; my -= 6; }
             }
-            svg += `<rect x="${(mx - 8).toFixed(1)}" y="${(my - 7).toFixed(1)}" width="16" height="14" rx="4" fill="#0d1320" stroke="${isAcc ? "#5fd3a7" : isRej ? "#e87a6a" : "rgba(242,237,228,0.16)"}" stroke-width="0.9"/>`;
+            svg += `<rect data-testid="edge-${idx}" x="${(mx - 8).toFixed(1)}" y="${(my - 7).toFixed(1)}" width="16" height="14" rx="4" fill="#0d1320" stroke="${isAcc ? "#5fd3a7" : isRej ? "#e87a6a" : "rgba(242,237,228,0.16)"}" stroke-width="0.9"/>`;
             svg += `<text x="${mx.toFixed(1)}" y="${(my + 3).toFixed(1)}" text-anchor="middle" fill="${isAcc ? "#5fd3a7" : isRej ? "#e87a6a" : isNext ? "#e4b363" : "#94a3b8"}" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">${e.w}</text>`;
           });
 
           // Draw nodes
           POS.forEach((p, u) => {
-            svg += `<circle cx="${p.x}" cy="${p.y}" r="13" fill="#151d2e" stroke="${done ? "#5fd3a7" : "#6eb5ff"}" stroke-width="2"/>`;
+            svg += `<circle data-testid="node-${u}" cx="${p.x}" cy="${p.y}" r="13" fill="#151d2e" stroke="${done ? "#5fd3a7" : "#6eb5ff"}" stroke-width="2"/>`;
             svg += `<text x="${p.x}" y="${p.y + 4}" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="11" font-weight="700">${u}</text>`;
           });
 
@@ -330,23 +378,23 @@ lesson:
           const trackW = 246;
           const wAll = (all.weight / maxW) * trackW;
           const wMst = (mst.weight / maxW) * trackW;
-          const improved = mst.weight < all.weight;
+          const improved = mst.connected;
           const savePct = Math.round(((all.weight - mst.weight) / all.weight) * 100);
 
           let svg = '<defs><pattern id="dg21" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern></defs>';
           svg += '<rect width="380" height="96" fill="url(#dg21)"/>';
           svg += '<line x1="94" y1="12" x2="94" y2="82" stroke="rgba(242,237,228,0.22)" stroke-width="1"/>';
 
-          svg += '<text x="86" y="34" text-anchor="end" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">Full Mesh</text>';
+          svg += '<text x="86" y="34" text-anchor="end" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">All edges</text>';
           svg += `<rect x="96" y="22" width="${wAll.toFixed(1)}" height="16" rx="4" fill="#e87a6a" fill-opacity="0.88"/>`;
           svg += `<text x="104" y="33.5" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9" font-weight="700">weight ${all.weight} (${all.count} edges, cycles!)</text>`;
 
-          svg += '<text x="86" y="66" text-anchor="end" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">Kruskal MST</text>';
+          svg += '<text x="86" y="66" text-anchor="end" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">Selected</text>';
           svg += `<rect x="96" y="54" width="${wMst.toFixed(1)}" height="16" rx="4" fill="${improved ? "#5fd3a7" : "#e4b363"}" fill-opacity="0.9"/>`;
           if (improved) {
             svg += `<text x="${(96 + wMst + 8).toFixed(1)}" y="65.5" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9" font-weight="700">weight ${mst.weight} (${mst.count} edges, -${savePct}%!)</text>`;
           } else {
-            svg += `<text x="104" y="65.5" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9" font-weight="700">weight ${mst.weight} (mesh stub)</text>`;
+            svg += `<text x="104" y="65.5" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${mst.weight} (unguarded)</text>`;
           }
 
           duelSvg.innerHTML = svg;
@@ -354,7 +402,7 @@ lesson:
           costMst.textContent = `W=${mst.weight} (${mst.count}e)`;
           mstNote.textContent = improved
             ? `Kruskal + Union-Find pruned 4 cycle edges — cutting cost from ${all.weight} to ${mst.weight} (-${savePct}%)!`
-            : `Both return weight ${all.weight}. Sort edges & guard cycles with Union-Find in algorithm.js!`;
+            : `The first five edges leave node 5 out. Check components first.`;
         }
 
         stepBtn.addEventListener("click", () => {
@@ -390,612 +438,393 @@ lesson:
 
         renderGraph();
         renderDuel();
+
+        // Remember the open exercise when Vite reloads an edit to try.js.
+        const trial = document.querySelector("#try-it");
+        const outcome = trial.querySelector("output");
+        trial.querySelector("pre").textContent = "direct = " + JSON.stringify(trialInput);
+        function revealTrial() {
+          outcome.textContent = String(evaluateTrial());
+          outcome.parentElement.hidden = false;
+          location.hash = "checked";
+        }
+        trial.querySelector("button").addEventListener("click", revealTrial);
+        trial.addEventListener("toggle", () => {
+          if (!trial.open) {
+            outcome.parentElement.hidden = true;
+            location.hash = "";
+          }
+        });
+        if (location.hash === "#checked") {
+          trial.open = true;
+          revealTrial();
+        }
       study-notes.md: |
-        # Lesson 21 · Minimum Spanning Trees — Cut Property, Cycle Property, Kruskal & Prim
+        # 21 · Minimum spanning trees
 
-        ## ကိုးကားစာအုပ်များ (Canonical Books)
-        1. **Jon Kleinberg & Éva Tardos**, *Algorithm Design* (2005), §4.5–4.7 (*Cut & Cycle Property, Kruskal + Union-Find, Clustering*)
-        2. **CLRS (4th ed.)**, Ch. 21 (*Minimum Spanning Trees — Theorem 21.1*)
-        3. **DPV**, *Algorithms* (2008), §5.1 (*Minimum Spanning Trees*)
-        4. **Robert Sedgewick & Kevin Wayne**, *Algorithms* (4th ed.), §4.3
+        လမ်းခင်းခ သက်သာရင် နေ့တိုင်း သွားရတာလည်း နီးမလား။
 
-        ## ၁။ Tree Characterizations (Math from Scratch)
-        - Node $n$ ခုရှိ Graph တစ်ခုအတွက် အောက်ပါ ၃ ချက်မှ **မည်သည့် ၂ ချက်** ပြည့်စုံသည်ဖြစ်စေ ကျန် ၁ ချက် အလိုအလျောက် မှန်သည်:
-          1. Connected (ချိတ်ဆက်နေသည်) · 2. Acyclic (Cycle မရှိ) · 3. $|E| = n - 1$.
+        **လမ်းရေ မှန်၊ စရိတ်မှန်ပေမယ့် မြို့ကျန်နေသေးနိုင်တယ်။**
 
-        ## ₂။ Cut Property & Cycle Property (Cut-and-Paste Exchange Proof)
-        - **Cut Property (CLRS Thm. 21.1 / KT Thm. 4.17):** မည်သည့် Cut $(S, V \setminus S)$ ကိုမဆို ဖြတ်ကူးသည့် အပေါ့ဆုံး Edge $e$ သည် MST ထဲ အမြဲ ပါဝင်သည်။ (သက်သေ: $T$ ထဲ $e$ မပါလျှင် $T \cup \{e\}$ တွင် Cycle ဖြစ်ကာ အခြား Cut edge $e'$ ($w(e') > w(e)$) ကို ဖြုတ်လဲလိုက်လျှင် $T'$ သည် ပိုပေါ့သွား — Contradiction!)
-        - **Cycle Property:** မည်သည့် Cycle ပေါ်ကမဆို အလေးဆုံး Edge သည် MST ထဲ ဘယ်တော့မှ မပါဝင်ပါ။
+        ## ကိုယ်တိုင် စမ်းကြည့်ပါ
 
-        ## ₃။ Kruskal vs Prim, Single-Link Clustering & MST ≠ Shortest-Path Tree
-        - **Kruskal ($O(E \log V)$):** Edge များ စီပြီး **Lesson 12 Union-Find** ဖြင့် Cycle စစ်ကာ Forest ကြီးထွားစေသည်။ Lab 6-node trace: `0–1(2), 1–2(3), 0–3(4), 2–4(4)` accepted $\to$ `1–3(5)` rejected (cycle `0–1–3`) $\to$ `4–5(5)` accepted $\implies$ `W = 18` (`-60%` vs full mesh `45`).
-        - **Prim ($O(E \log V)$):** **Lesson 07 Binary Min-Heap** ဖြင့် Single Tree တစ်ပင်တည်း Cut ချဲ့သွားသည် (same `W = 18` from root `0`).
-        - **Single-Link $k$-Clustering (KT §4.7):** Kruskal ကို နောက်ဆုံး $k - 1$ edges မထည့်ဘဲ ရပ်လိုက်လျှင် Cluster များကြား အကွာအဝေး အများဆုံး ဖြစ်သည် ($k=2$ drops `4–5(5)` $\implies$ max spacing `= 5`).
-        - **MST ≠ Shortest-Path Tree:** Triangle `S–A(3), S–B(4), A–B(2)` တွင် MST သည် `S–A–B` (total `5`, $d(S,B)=5$) ဖြစ်သော်လည်း Shortest-Path Tree သည် `S–A, S–B` ($d(S,B)=4$, total `7`) ဖြစ်သည်။
+        သုံးရွာကို ဆက်မယ်။ လမ်းခ ၂၊ ၃၊ ၄။ အားလုံး ဆက်မိဖို့ ဘယ်နှလမ်း သုံးမလဲ။ ဘယ်လောက် ကုန်မလဲ။
 
+        1. အဖြေ မဖွင့်ခင် ကိုယ်ထင်တာနဲ့ ဘာကြောင့်လဲ ဆိုတာကို ရေးထားပါ။
+        2. Preview ထဲက **Try it** ကို ဖွင့်ပြီး **Check prediction** နဲ့ တိုက်ကြည့်ပါ။
+        3. try.js မှာ တိုက်ရိုက် ဆက်တဲ့ လမ်းခ 4 ကို 1 လို့ ပြောင်းပါ။ အဲဒီအခါ ဘယ်လမ်းကို ပယ်လိုက်ရမလဲ။
+        4. အဖြေ နှစ်ခု ကွာခြားတာကို ရှင်းပြတဲ့ စာကြောင်းကို algorithm.js ထဲမှာ ရှာပါ။
+
+        ## နမူနာကို ပြန်တွက်ကြည့်မယ်
+
+        ၂၊ ၃၊ ၄၊ ၄ ယူပြီး ပထမ ၅ ကို ကျော်တယ်။ ဒုတိယ ၅ ကို ယူမှ လမ်း ၅ ကြောင်းနဲ့ မြို့ ၆ မြို့လုံး ဆက်မိတယ်။ စရိတ် 18 ရတယ်။ အစက ရနိုင်သမျှ လမ်း ၉ ကြောင်း အကုန်ခင်းရင် 45 ကုန်တယ်။
+
+        ### Replace a crossing
+
+        - Tree T → has B–D, skips A–C
+        - Add A–C → one cycle
+        - Remove B–D → still connected
+        - Cost → new = old + 3 − 6
+        - Equal? → another optimum
+
+        ### Choose an edge in order
+
+        - Sorted → 2  3  4  4  5  5  6  7  9
+        - Accepted → 2 + 3 + 4 + 4 = 13
+        - Cycle → skip the first 5
+        - Connect → 13 + 5 = 18
+
+        ## ပုံထဲက စည်းကမ်း
+
+        Subset S နဲ့ V \ S ကြားက CUT (S, V \ S) ကို ကြည့်ပါ။ ရွေးပြီးသားလမ်းကို မခွဲထားရဘူး။ ဖြတ်လမ်းထဲက e* (min) ကို သစ်ပင် T ထဲ ထည့်ပြီး ပတ်လမ်းထဲက တခြားဖြတ်လမ်း e' (heavier) ကို ဖြုတ်ရင် T' = (T ∪ {e*}) \ {e'} ။ စရိတ်တူရင်လည်း လဲလို့ရတယ်။ Kruskal က အစဉ်လိုက် စစ်တယ်။ Prim က လက်ရှိအပင်နဲ့ အပြင်ကြားကပဲ ရွေးတယ်။ ရိုးရိုးဆက်နေတဲ့ simple graph မှာ စီရတဲ့စရိတ် အဓိကမို့ O(E log V)။
+
+        ## နောက်တစ်ဆင့်
+
+        အလေးချိန် ၁ စီတူတဲ့ တြိဂံမှာ အဖြေ ဘယ်နှခု ဖြစ်နိုင်လဲ။ ဘယ်မြို့မှ ဆက်လို့ မရဘဲ ကျန်ခဲ့ရင် connected က ဘာပြမလဲ။
+
+        ## ဖတ်စရာ
+
+        - [Jeff Erickson — Algorithms, ch. 7 · Safe edges and spanning trees](https://jeffe.cs.illinois.edu/teaching/algorithms/book/07-mst.pdf)
+        - [Dasgupta, Papadimitriou & Vazirani — Algorithms, §5.1 · The cut property and Kruskal’s algorithm](https://people.eecs.berkeley.edu/~vazirani/algorithms/chap5.pdf)
+        - [Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, ch. 21 · Growing a minimum spanning tree](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/)
+      try.js: |
+        import { solveKruskalMST } from "./algorithm.js";
+
+        export const direct = 4;
+
+        export function check() {
+          const roads = [
+            { u: 0, v: 1, w: 2 },
+            { u: 1, v: 2, w: 3 },
+            { u: 0, v: 2, w: direct },
+          ];
+          const plan = solveKruskalMST(3, roads);
+          return plan.count + " / " + plan.weight;
+        }
   slides:
-    - id: s1-cut-cycle-properties
+    - id: village
       contentType: html
-      name: "Tree Characterizations, Cut Property & Cycle Property Exchange Proofs"
+      name: A road for every village
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg21a" cx="22%" cy="14%" r="85%">
-              <stop offset="0%" stop-color="#182236"/>
-              <stop offset="62%" stop-color="#0d1320"/>
-              <stop offset="100%" stop-color="#080c14"/>
-            </radialGradient>
-            <pattern id="grid21a" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <rect width="1600" height="900" fill="url(#bg21a)"/>
-          <rect width="1600" height="900" fill="url(#grid21a)"/>
-
-          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">MODULE 6 · LESSON 21 · MINIMUM SPANNING TREES</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="42" font-weight="700">The Universal Cut Property &amp; Cycle Property (CLRS Thm. 21.1)</text>
-          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
-
-          <!-- Left: Cut Property Visual -->
-          <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. THE CUT PROPERTY (LIGHTEST BRIDGE IS ALWAYS SAFE!)</text>
-
-          <!-- Partition S and V \ S -->
-          <ellipse cx="225" cy="450" rx="135" ry="150" fill="rgba(110,181,255,0.07)" stroke="#6eb5ff" stroke-width="1.8" stroke-dasharray="6 4"/>
-          <text x="225" y="330" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Subset S</text>
-
-          <ellipse cx="575" cy="450" rx="135" ry="150" fill="rgba(184,156,247,0.07)" stroke="#b89cf7" stroke-width="1.8" stroke-dasharray="6 4"/>
-          <text x="575" y="330" text-anchor="middle" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">V \ S</text>
-
-          <!-- Vertical Cut Line (segmented cleanly around badge boxes) -->
-          <path d="M 400 274 L 400 374 M 400 408 L 400 490 M 400 524 L 400 626" fill="none" stroke="#e4b363" stroke-width="2" stroke-dasharray="8 5"/>
-          <text x="400" y="264" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15" font-weight="700">CUT (S, V \ S)</text>
-
-          <!-- Crossing edges: e* (lightest) vs e' (heavier in hypothetical MST) -->
-          <line x1="265" y1="396" x2="535" y2="396" stroke="#5fd3a7" stroke-width="4"/>
-          <rect x="348" y="376" width="104" height="30" rx="6" fill="#142925" stroke="#5fd3a7" stroke-width="1.8"/>
-          <text x="400" y="397" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">e* (min)</text>
-
-          <line x1="255" y1="510" x2="545" y2="510" stroke="#e87a6a" stroke-width="2.6" stroke-dasharray="6 4"/>
-          <rect x="342" y="492" width="116" height="30" rx="6" fill="#261822" stroke="#e87a6a" stroke-width="1.6"/>
-          <text x="400" y="513" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15">e' (heavier)</text>
-
-          <!-- Tree path inside S and V\S -->
-          <line x1="265" y1="396" x2="180" y2="455" stroke="#6eb5ff" stroke-width="2.4"/>
-          <line x1="180" y1="455" x2="255" y2="510" stroke="#6eb5ff" stroke-width="2.4"/>
-          <line x1="535" y1="396" x2="620" y2="455" stroke="#b89cf7" stroke-width="2.4"/>
-          <line x1="620" y1="455" x2="545" y2="510" stroke="#b89cf7" stroke-width="2.4"/>
-
-          <circle cx="265" cy="396" r="16" fill="#151d2e" stroke="#6eb5ff" stroke-width="2.2"/>
-          <circle cx="180" cy="455" r="15" fill="#151d2e" stroke="#6eb5ff" stroke-width="2"/>
-          <circle cx="255" cy="510" r="16" fill="#151d2e" stroke="#6eb5ff" stroke-width="2.2"/>
-          <circle cx="535" cy="396" r="16" fill="#151d2e" stroke="#b89cf7" stroke-width="2.2"/>
-          <circle cx="620" cy="455" r="15" fill="#151d2e" stroke="#b89cf7" stroke-width="2"/>
-          <circle cx="545" cy="510" r="16" fill="#151d2e" stroke="#b89cf7" stroke-width="2.2"/>
-
-          <text x="84" y="676" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">CUT-AND-PASTE EXCHANGE: T' = (T ∪ {e*}) \ {e'}</text>
-          <text x="84" y="716" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">Still connected, still |V|−1 edges, STRICTLY CHEAPER if w(e*) &lt; w(e')!</text>
-
-          <line x1="766" y1="210" x2="766" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <!-- Right: Tree Characterizations & Cycle Property -->
-          <text x="820" y="232" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. TREE CHARACTERIZATIONS (MATH FROM SCRATCH)</text>
-          <text x="820" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">For any n-vertex undirected graph, ANY TWO imply the third:</text>
-          <text x="848" y="318" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20">1. G is Connected</text>
-          <text x="848" y="356" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="20">2. G is Acyclic (no cycles)</text>
-          <text x="848" y="394" fill="#e4b363" font-family="ui-monospace,monospace" font-size="20">3. G has exactly |E| = n − 1 edges</text>
-
-          <line x1="820" y1="436" x2="1500" y2="436" stroke="rgba(242,237,228,0.14)"/>
-
-          <text x="820" y="486" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">III. THE CYCLE PROPERTY (DUAL THEOREM — KT §4.5)</text>
-          <text x="820" y="530" fill="#f6f1e7" font-family="system-ui,sans-serif" font-size="21">The strictly HEAVIEST edge on ANY cycle C NEVER belongs to the MST!</text>
-          <text x="820" y="574" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Proof: Deleting heaviest edge f from MST T splits T into two halves;</text>
-          <text x="840" y="610" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">cycle C must cross that cut via some lighter edge e (w(e) &lt; w(f))!</text>
-          <text x="820" y="662" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19">Notice: Graphic Matroid (Lesson 15!) guarantees BOTH properties!</text>
-
-          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e Ch. 21 (Theorem 21.1) · Kleinberg &amp; Tardos §4.5 (Theorems 4.17 &amp; 4.20) · DPV §5.1</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>A road for every village</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">MINIMUM SPANNING TREES</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    21    +    01</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">A road for every village</text>
+          <path d="M215 670 L744.3630837251619 371.8945091650112" fill="none" stroke="#ffcb72" stroke-width="6"/>
+          <rect x="468" y="472" width="80" height="66" rx="7" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <text x="508" y="519" fill="#ffcb72" font-family="Menlo,monospace" font-size="42" font-weight="650" text-anchor="middle">2</text>
+          <path d="M801 340 L1323.5282186539964 637.8140106318114" fill="none" stroke="#ffcb72" stroke-width="6"/>
+          <rect x="1050.5" y="472" width="80" height="66" rx="7" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <text x="1090.5" y="519" fill="#ffcb72" font-family="Menlo,monospace" font-size="42" font-weight="650" text-anchor="middle">3</text>
+          <path d="M215 670 L1315 670" fill="none" stroke="#89abc3" stroke-width="6"/>
+          <rect x="757.5" y="637" width="80" height="66" rx="7" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <text x="797.5" y="684" fill="#89abc3" font-family="Menlo,monospace" font-size="42" font-weight="650" text-anchor="middle">4</text>
+          <circle cx="215" cy="670" r="59" fill="#132538" stroke="#ffcb72" stroke-width="5"/>
+          <text x="215" y="685" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">0</text>
+          <circle cx="801" cy="340" r="59" fill="#132538" stroke="#6ee3c8" stroke-width="5"/>
+          <text x="801" y="355" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">1</text>
+          <circle cx="1380" cy="670" r="59" fill="#132538" stroke="#6ee3c8" stroke-width="5"/>
+          <text x="1380" y="685" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">2</text>
         </svg>
-
-    - id: s1b-kruskal-step-table
+    - id: cut
       contentType: html
-      name: "Concrete 6-Node Lab Trace: Kruskal Edge-by-Edge DSU Decisions & Witnesses"
+      name: Two banks of the river
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg21e" cx="22%" cy="14%" r="86%">
-              <stop offset="0%" stop-color="#182236"/>
-              <stop offset="62%" stop-color="#0d1320"/>
-              <stop offset="100%" stop-color="#080c14"/>
-            </radialGradient>
-            <pattern id="grid21e" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <rect width="1600" height="900" fill="url(#bg21e)"/>
-          <rect width="1600" height="900" fill="url(#grid21e)"/>
-
-          <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">CONCRETE HAND-TRACE BEFORE EXCHANGE PROOF · 6-NODE LAB NETWORK (9 EDGES)</text>
-          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="36" font-weight="700">Kruskal + Union-Find Step-by-Step: From Full Mesh W=45 to MST W=18</text>
-          <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
-
-          <!-- Main Decision Table -->
-          <rect x="84" y="206" width="1432" height="42" rx="6" fill="rgba(18,24,37,0.92)" stroke="rgba(242,237,228,0.18)"/>
-          <text x="108" y="233" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">STEP</text>
-          <text x="192" y="233" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">EDGE (w)</text>
-          <text x="364" y="233" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">DSU ACTION</text>
-          <text x="560" y="233" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">CUT / CYCLE WITNESS</text>
-          <text x="1050" y="233" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">COMPONENTS AFTER</text>
-          <text x="1420" y="233" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">SUM W</text>
-
-          <!-- Step 1 -->
-          <rect x="84" y="258" width="1432" height="54" rx="5" fill="rgba(95,211,167,0.10)" stroke="rgba(95,211,167,0.3)"/>
-          <text x="108" y="291" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">#1</text>
-          <text x="192" y="291" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">0 – 1 (w=2)</text>
-          <text x="364" y="291" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">ACCEPT (union)</text>
-          <text x="560" y="291" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">Lightest bridge across cut ({0}, V\{0})</text>
-          <text x="1050" y="291" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15">{0,1}, {2}, {3}, {4}, {5}</text>
-          <text x="1420" y="291" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">2</text>
-
-          <!-- Step 2 -->
-          <rect x="84" y="320" width="1432" height="54" rx="5" fill="rgba(95,211,167,0.10)" stroke="rgba(95,211,167,0.3)"/>
-          <text x="108" y="353" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">#2</text>
-          <text x="192" y="353" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">1 – 2 (w=3)</text>
-          <text x="364" y="353" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">ACCEPT (union)</text>
-          <text x="560" y="353" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">Lightest bridge across cut ({0,1}, {2,3,4,5})</text>
-          <text x="1050" y="353" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15">{0,1,2}, {3}, {4}, {5}</text>
-          <text x="1420" y="353" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">5</text>
-
-          <!-- Step 3 -->
-          <rect x="84" y="382" width="1432" height="54" rx="5" fill="rgba(95,211,167,0.10)" stroke="rgba(95,211,167,0.3)"/>
-          <text x="108" y="415" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">#3</text>
-          <text x="192" y="415" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">0 – 3 (w=4)</text>
-          <text x="364" y="415" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">ACCEPT (union)</text>
-          <text x="560" y="415" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">Lightest bridge across cut ({3}, V\{3})</text>
-          <text x="1050" y="415" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15">{0,1,2,3}, {4}, {5}</text>
-          <text x="1420" y="415" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">9</text>
-
-          <!-- Step 4 -->
-          <rect x="84" y="444" width="1432" height="54" rx="5" fill="rgba(95,211,167,0.10)" stroke="rgba(95,211,167,0.3)"/>
-          <text x="108" y="477" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">#4</text>
-          <text x="192" y="477" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">2 – 4 (w=4)</text>
-          <text x="364" y="477" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">ACCEPT (union)</text>
-          <text x="560" y="477" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">Lightest bridge across cut ({0,1,2,3}, {4,5})</text>
-          <text x="1050" y="477" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15">{0,1,2,3,4}, {5}</text>
-          <text x="1420" y="477" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">13</text>
-
-          <!-- Step 5 (REJECT!) -->
-          <rect x="84" y="506" width="1432" height="56" rx="5" fill="rgba(232,122,106,0.16)" stroke="#e87a6a" stroke-width="2"/>
-          <text x="108" y="540" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700">#5</text>
-          <text x="192" y="540" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700">1 – 3 (w=5)</text>
-          <text x="364" y="540" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">REJECT (cycle!)</text>
-          <text x="560" y="540" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">Heaviest on cycle 0–1–3 (weights 2, 4, 5)!</text>
-          <text x="1050" y="540" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15">find(1) == find(3)</text>
-          <text x="1420" y="540" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="17" font-weight="700">13</text>
-
-          <!-- Step 6 (DONE!) -->
-          <rect x="84" y="570" width="1432" height="58" rx="6" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7" stroke-width="2.2"/>
-          <text x="108" y="605" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">#6</text>
-          <text x="192" y="605" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">4 – 5 (w=5)</text>
-          <text x="364" y="605" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">ACCEPT → DONE!</text>
-          <text x="560" y="605" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">Lightest bridge to {5} · |E| = V−1 = 5 → STOP!</text>
-          <text x="1050" y="605" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">{0,1,2,3,4,5}</text>
-          <text x="1410" y="605" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">18 ★</text>
-
-          <!-- Bottom summary bar -->
-          <rect x="84" y="656" width="1432" height="106" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.4)" stroke-width="1.6"/>
-          <text x="114" y="694" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17.5" font-weight="700">EARLY EXIT SAVES REMAINING SCANS: edges 3–4 (6), 3–5 (7), 2–5 (9) are ALL cycle edges — skipped!</text>
-          <text x="114" y="736" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19.5">Full mesh (9 edges) = weight 45  →  Kruskal MST (5 edges) = weight 18  (−60% infrastructure cost!)</text>
-
-          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §21.2 (MST-KRUSKAL) · Exact GRAPH_EDGES trace in algorithm.js</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Two banks of the river</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">MINIMUM SPANNING TREES</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    21    +    02</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Two banks of the river</text>
+          <path d="M321 357 L321 640" fill="none" stroke="#89abc3" stroke-width="6"/>
+          <rect x="281" y="498" width="80" height="66" rx="7" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <text x="321" y="545" fill="#89abc3" font-family="Menlo,monospace" font-size="42" font-weight="650" text-anchor="middle">1</text>
+          <path d="M1250 357 L1250 640" fill="none" stroke="#89abc3" stroke-width="6"/>
+          <rect x="1210" y="498" width="80" height="66" rx="7" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <text x="1250" y="545" fill="#89abc3" font-family="Menlo,monospace" font-size="42" font-weight="650" text-anchor="middle">2</text>
+          <path d="M321 357 L1185 357" fill="none" stroke="#ffcb72" stroke-width="6"/>
+          <rect x="745.5" y="324" width="80" height="66" rx="7" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <text x="785.5" y="371" fill="#ffcb72" font-family="Menlo,monospace" font-size="42" font-weight="650" text-anchor="middle">3</text>
+          <path d="M321 705 L1185 705" fill="none" stroke="#89abc3" stroke-width="6"/>
+          <rect x="745.5" y="672" width="80" height="66" rx="7" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <text x="785.5" y="719" fill="#89abc3" font-family="Menlo,monospace" font-size="42" font-weight="650" text-anchor="middle">6</text>
+          <circle cx="321" cy="357" r="59" fill="#132538" stroke="#ffcb72" stroke-width="5"/>
+          <text x="321" y="372" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">A</text>
+          <circle cx="321" cy="705" r="59" fill="#132538" stroke="#ffcb72" stroke-width="5"/>
+          <text x="321" y="720" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">B</text>
+          <circle cx="1250" cy="357" r="59" fill="#132538" stroke="#6ee3c8" stroke-width="5"/>
+          <text x="1250" y="372" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">C</text>
+          <circle cx="1250" cy="705" r="59" fill="#132538" stroke="#6ee3c8" stroke-width="5"/>
+          <text x="1250" y="720" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">D</text>
         </svg>
-
-    - id: s2-kruskal-prim-clustering
+    - id: costs
       contentType: html
-      name: "Kruskal (Union-Find) vs Prim (Min-Heap) & Single-Link k-Clustering"
+      name: Two networks, two objectives
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg21b" cx="50%" cy="12%" r="88%">
-              <stop offset="0%" stop-color="#192136"/>
-              <stop offset="65%" stop-color="#0d1320"/>
-              <stop offset="100%" stop-color="#080c14"/>
-            </radialGradient>
-            <pattern id="grid21b" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <rect width="1600" height="900" fill="url(#bg21b)"/>
-          <rect width="1600" height="900" fill="url(#grid21b)"/>
-
-          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">TWO CLASSIC IMPLEMENTATIONS + DATA SCIENCE CLUSTERING</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="38" font-weight="700">Kruskal (Lesson 12 DSU) vs Prim (Lesson 07 Heap) &amp; k-Clustering</text>
-          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
-
-          <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">01 · KRUSKAL'S ALGORITHM (1956)</text>
-          <text x="84" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Sort all E edges ascending: O(E log E)</text>
-          <text x="84" y="312" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Scan edges: if find(u) ≠ find(v),</text>
-          <text x="102" y="346" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">union(u, v) and add edge to MST!</text>
-          <text x="84" y="394" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18">Time: O(E log V) + O(E · α(V))</text>
-          <text x="84" y="444" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">• Best for SPARSE graphs &amp; pre-sorted</text>
-          <text x="102" y="478" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">edge lists — grows multiple trees</text>
-          <text x="102" y="512" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">merging via Cut Property!</text>
-
-          <line x1="542" y1="210" x2="542" y2="740" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <text x="582" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">02 · PRIM'S ALGORITHM (1957)</text>
-          <text x="582" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Grow ONE tree S from arbitrary root s.</text>
-          <text x="582" y="312" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Binary Min-Heap extracts cheapest</text>
-          <text x="600" y="346" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">edge crossing cut (S, V \ S) each step!</text>
-          <text x="582" y="394" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18">Binary Heap: O(E log V)</text>
-          <text x="582" y="428" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="18">Dense Matrix (no heap): O(V²)!</text>
-          <text x="582" y="478" fill="#6eb5ff" font-family="system-ui,sans-serif" font-size="19">• Beats Kruskal on DENSE graphs</text>
-          <text x="600" y="512" fill="#6eb5ff" font-family="system-ui,sans-serif" font-size="19">(|E| ≈ V²) where O(V²) &lt; O(V² log V)!</text>
-
-          <line x1="1044" y1="210" x2="1044" y2="740" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <text x="1084" y="232" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">03 · MAX-SPACING k-CLUSTERING</text>
-          <text x="1084" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">Kleinberg &amp; Tardos §4.7 Theorem 4.26:</text>
-          <text x="1084" y="318" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Run Kruskal on point distances, but</text>
-          <text x="1102" y="352" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">STOP early when k components remain</text>
-          <text x="1102" y="386" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">(equivalently: delete k−1 heaviest MST</text>
-          <text x="1102" y="420" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">edges!).</text>
-          <text x="1084" y="470" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">• Provably MAXIMIZES the minimum</text>
-          <text x="1102" y="504" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">spacing between distinct clusters!</text>
-          <text x="1084" y="556" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="18.5">• Used in biology phylogenetics &amp; ML!</text>
-
-          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Kleinberg &amp; Tardos §4.6–4.7 · CLRS 4e §21.2 · Sedgewick &amp; Wayne §4.3</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Two networks, two objectives</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">MINIMUM SPANNING TREES</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    21    +    03</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Two networks, two objectives</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Build</text>
+          <text x="996" y="387.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">2 + 3 = 5</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Travel 0 → 2</text>
+          <text x="996" y="559.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">2 + 3 = 5</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Direct route</text>
+          <text x="996" y="731.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">4 &lt; 5</text>
         </svg>
-
-    - id: s2b-prim-clustering-spt
-      contentType: html
-      name: "Concrete Prim Min-Heap Trace, k=2 Clustering Spacing & MST ≠ Shortest-Path Tree"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg21f" cx="76%" cy="14%" r="86%">
-              <stop offset="0%" stop-color="#192136"/>
-              <stop offset="62%" stop-color="#0d1320"/>
-              <stop offset="100%" stop-color="#080c14"/>
-            </radialGradient>
-            <pattern id="grid21f" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <rect width="1600" height="900" fill="url(#bg21f)"/>
-          <rect width="1600" height="900" fill="url(#grid21f)"/>
-
-          <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">PRIM VS KRUSKAL TRACE · SINGLE-LINK CLUSTERING · MST ≠ SHORTEST-PATH TREE</text>
-          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="37" font-weight="700">Prim's Heap Trace, Max-Spacing Clustering &amp; Avoiding the SPT Trap</text>
-          <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
-
-          <!-- Left: Prim Min-Heap Trace on Exact Same 6-Node Graph -->
-          <text x="84" y="218" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. PRIM'S MIN-HEAP TRACE FROM ROOT 0 (SAME 6-NODE GRAPH)</text>
-
-          <rect x="84" y="242" width="710" height="334" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.42)" stroke-width="1.6"/>
-          <text x="110" y="278" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">Start S = {0}:  heap keys → 1:2,  3:4</text>
-          <text x="110" y="320" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">1. Pop 1 (w=2): S={0,1} · push 2:3 (1–3 w=5 ≥ key[3]=4, keep 4!)</text>
-          <text x="110" y="362" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">2. Pop 2 (w=3): S={0,1,2} · push 4:4, 5:9</text>
-          <text x="110" y="404" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">3. Pop 3 (w=4): S={0,1,2,3} · decrease-key 5: 9 → 7</text>
-          <text x="110" y="446" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">4. Pop 4 (w=4): S={0,1,2,3,4} · decrease-key 5: 7 → 5!</text>
-          <text x="110" y="488" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">5. Pop 5 (w=5): S={0..5} · Total = 2+3+4+4+5 = 18 ★</text>
-          <text x="110" y="544" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18.5">Prim grows ONE connected tree — every pop is a Cut Property edge!</text>
-
-          <!-- Bottom-Left: k=2 Clustering -->
-          <rect x="84" y="598" width="710" height="164" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(184,156,247,0.45)" stroke-width="1.6"/>
-          <text x="110" y="634" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">II. SINGLE-LINK k = 2 CLUSTERING ON THIS GRAPH (KT §4.7):</text>
-          <text x="110" y="674" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16.5">Drop k−1 = 1 heaviest MST edge: delete 4–5 (w = 5)!</text>
-          <text x="110" y="712" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">Clusters: C₁ = {0,1,2,3,4}, C₂ = {5} ⇒ max spacing d* = 5!</text>
-          <text x="110" y="744" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="17.5">Every edge between C₁ and C₂ has weight ≥ 5 (4–5=5, 3–5=7, 2–5=9)!</text>
-
-          <line x1="828" y1="204" x2="828" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <!-- Right: MST != Shortest-Path Tree Counterexample -->
-          <text x="864" y="218" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">III. CRITICAL DISTINCTION: MST ≠ SHORTEST-PATH TREE!</text>
-          <text x="864" y="256" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">3-node triangle: S–A (w=3), S–B (w=4), A–B (w=2):</text>
-
-          <!-- Two side-by-side triangles -->
-          <rect x="864" y="280" width="314" height="254" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.45)" stroke-width="1.6"/>
-          <text x="1021" y="314" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">MST (TOTAL = 5)</text>
-          <line x1="1021" y1="358" x2="932" y2="458" stroke="#5fd3a7" stroke-width="3.2"/>
-          <line x1="1021" y1="358" x2="1110" y2="458" stroke="rgba(148,163,184,0.28)" stroke-width="2" stroke-dasharray="5 3"/>
-          <line x1="932" y1="458" x2="1110" y2="458" stroke="#5fd3a7" stroke-width="3.2"/>
-          <circle cx="1021" cy="358" r="20" fill="#231d12" stroke="#e4b363" stroke-width="2.4"/>
-          <text x="1021" y="364" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">S</text>
-          <circle cx="932" cy="458" r="19" fill="#151d2e" stroke="#5fd3a7" stroke-width="2"/>
-          <text x="932" y="464" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">A</text>
-          <circle cx="1110" cy="458" r="19" fill="#151d2e" stroke="#5fd3a7" stroke-width="2"/>
-          <text x="1110" y="464" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">B</text>
-          <text x="954" y="406" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">3</text>
-          <text x="1082" y="406" fill="#64748b" font-family="ui-monospace,monospace" font-size="15">4</text>
-          <text x="1021" y="484" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">2</text>
-          <text x="1021" y="518" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15">d(S→B) = 3+2 = 5!</text>
-
-          <rect x="1202" y="280" width="314" height="254" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.45)" stroke-width="1.6"/>
-          <text x="1359" y="314" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">SPT FROM S (TOTAL = 7)</text>
-          <line x1="1359" y1="358" x2="1270" y2="458" stroke="#6eb5ff" stroke-width="3.2"/>
-          <line x1="1359" y1="358" x2="1448" y2="458" stroke="#6eb5ff" stroke-width="3.2"/>
-          <line x1="1270" y1="458" x2="1448" y2="458" stroke="rgba(148,163,184,0.28)" stroke-width="2" stroke-dasharray="5 3"/>
-          <circle cx="1359" cy="358" r="20" fill="#231d12" stroke="#e4b363" stroke-width="2.4"/>
-          <text x="1359" y="364" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">S</text>
-          <circle cx="1270" cy="458" r="19" fill="#151d2e" stroke="#6eb5ff" stroke-width="2"/>
-          <text x="1270" y="464" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">A</text>
-          <circle cx="1448" cy="458" r="19" fill="#151d2e" stroke="#6eb5ff" stroke-width="2"/>
-          <text x="1448" y="464" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">B</text>
-          <text x="1292" y="406" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">3</text>
-          <text x="1420" y="406" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">4</text>
-          <text x="1359" y="484" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="15">2</text>
-          <text x="1359" y="518" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15">d(S→B) = 4 (OPT!)</text>
-
-          <rect x="864" y="556" width="652" height="206" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.45)" stroke-width="1.6"/>
-          <text x="890" y="590" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">THE ONE-LINE DIFFERENCE BETWEEN PRIM &amp; DIJKSTRA:</text>
-          <text x="890" y="626" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17">• Prim (MST):       heap key[v] = w(u, v)</text>
-          <text x="890" y="660" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17">• Dijkstra (SPT):   heap key[v] = dist[u] + w(u, v)</text>
-          <text x="890" y="704" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18.5">MST minimizes TOTAL cable cost;</text>
-          <text x="890" y="736" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18.5">SPT minimizes each node's latency from S!</text>
-
-          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §21.2 (Prim) · Kleinberg &amp; Tardos §4.7 (Max-Spacing Clustering) · Prim vs Dijkstra</text>
-        </svg>
-
-    - id: s3-mst-engineering
-      contentType: html
-      name: "Senior Engineering — Borůvka Parallel MST, Karger-Klein-Tarjan O(E) & Bottleneck Paths"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg21c" cx="50%" cy="12%" r="88%">
-              <stop offset="0%" stop-color="#182236"/>
-              <stop offset="65%" stop-color="#0d1320"/>
-              <stop offset="100%" stop-color="#080c14"/>
-            </radialGradient>
-            <pattern id="grid21c" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <rect width="1600" height="900" fill="url(#bg21c)"/>
-          <rect width="1600" height="900" fill="url(#grid21c)"/>
-
-          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">SENIOR NETWORK ENGINEERING · PARALLEL &amp; LINEAR-TIME MST</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="36" font-weight="700">Borůvka's Parallel Rounds, Randomized O(E) MST &amp; Bottleneck Paths</text>
-          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
-
-          <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">01 · BORŮVKA'S ALGORITHM (1926)</text>
-          <text x="84" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• The OLDEST MST algorithm (1926, Czech</text>
-          <text x="102" y="308" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">electrical power grid design)!</text>
-          <text x="84" y="356" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Each round, EVERY component picks its</text>
-          <text x="102" y="390" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">lightest outgoing edge SIMULTANEOUSLY!</text>
-          <text x="84" y="438" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18">Components halve each round</text>
-          <text x="84" y="468" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18">⇒ log₂ V rounds!</text>
-          <text x="84" y="518" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">• Naturally parallel on GPUs &amp; Spark!</text>
-
-          <line x1="542" y1="210" x2="542" y2="740" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <text x="582" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">02 · KARGER–KLEIN–TARJAN O(E)</text>
-          <text x="582" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Can MST beat O(E log V) sorting?</text>
-          <text x="582" y="318" fill="#6eb5ff" font-family="system-ui,sans-serif" font-size="19">• Karger, Klein &amp; Tarjan (1995) combined</text>
-          <text x="600" y="352" fill="#6eb5ff" font-family="system-ui,sans-serif" font-size="19">2 Borůvka rounds + random edge sampling</text>
-          <text x="600" y="386" fill="#6eb5ff" font-family="system-ui,sans-serif" font-size="19">+ Cycle-Property filtering to achieve</text>
-          <text x="600" y="424" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">O(V + E) EXPECTED LINEAR TIME!</text>
-          <text x="582" y="476" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="18.5">• Deterministic O(E) MST remains one of</text>
-          <text x="600" y="510" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="18.5">CS's famous open problems!</text>
-
-          <line x1="1044" y1="210" x2="1044" y2="740" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <text x="1084" y="232" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">03 · MINIMAX BOTTLENECK PATHS</text>
-          <text x="1084" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Every MST is ALSO a Minimum Bottleneck</text>
-          <text x="1102" y="308" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">Spanning Tree (minimizes max edge on any</text>
-          <text x="1102" y="342" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">u → v path — e.g. max bridge height or</text>
-          <text x="1102" y="376" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">max bandwidth network routing!).</text>
-          <text x="1084" y="432" fill="#e87a6a" font-family="system-ui,sans-serif" font-size="19">• Caution: MST does NOT give shortest</text>
-          <text x="1102" y="466" fill="#e87a6a" font-family="system-ui,sans-serif" font-size="19">root-to-node paths — that's Lesson 22</text>
-          <text x="1102" y="500" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">(Dijkstra &amp; Bellman-Ford)!</text>
-
-          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Borůvka (1926) · Karger–Klein–Tarjan (1995) JACM · CLRS 4e Ch. 21</text>
-        </svg>
-
-    - id: s4-recap
-      contentType: html
-      name: "Lesson 21 Recap & Canonical Book References"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg21d" cx="20%" cy="20%" r="80%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="100%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="grid21d" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
-            .body{font:500 19.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
-            .tag{font:700 17px ui-monospace,monospace;letter-spacing:2px;fill:#5fd3a7}
-            .cite{font:600 16px ui-monospace,monospace;fill:#8c96a8}
-          </style>
-          <rect width="1600" height="900" fill="url(#bg21d)"/>
-          <rect width="1600" height="900" fill="url(#grid21d)"/>
-
-          <text x="90" y="76" class="tag">LESSON 21 RECAP · MINIMUM SPANNING TREES</text>
-          <text x="90" y="136" class="title">Minimum Spanning Trees အနှစ်ချုပ် ၄ ချက်</text>
-          <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <text x="90" y="224" class="h2" fill="#5fd3a7">၁။ Universal Cut Property &amp; Cycle Property</text>
-          <text x="90" y="262" class="body">Cut ပေါ်က အပေါ့ဆုံး Edge အမြဲ Safe ·</text>
-          <text x="90" y="294" class="body">Cycle ပေါ်က အလေးဆုံး Edge ဘယ်တော့မှ မပါ</text>
-          <line x1="90" y1="324" x2="770" y2="324" stroke="rgba(242,237,228,0.1)"/>
-
-          <text x="90" y="376" class="h2" fill="#e4b363">၂။ Kruskal + Union-Find (O(E log V))</text>
-          <text x="90" y="414" class="body">Full Mesh 9 edges (W=45) မှ Cycle 4 ခု ပယ်ပြီး MST 5 edges (W=18, -60%!) ရ</text>
-          <line x1="90" y1="446" x2="770" y2="446" stroke="rgba(242,237,228,0.1)"/>
-
-          <text x="90" y="498" class="h2" fill="#6eb5ff">၃။ Prim (Binary Heap / Dense O(V²)) &amp; k-Clustering</text>
-          <text x="90" y="536" class="body">Dense graph တွင် Prim O(V²) · Kruskal စောရပ်လျှင် Max-Spacing k-Clustering ရ</text>
-          <line x1="90" y1="568" x2="770" y2="568" stroke="rgba(242,237,228,0.1)"/>
-
-          <text x="90" y="620" class="h2" fill="#b89cf7">၄။ Borůvka Parallel &amp; Karger–Klein–Tarjan O(E)</text>
-          <text x="90" y="658" class="body">Parallel MST log₂ V rounds · MST ≠ Shortest-Path Tree (Next Lesson 22!)</text>
-
-          <line x1="825" y1="196" x2="825" y2="755" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <text x="870" y="232" class="tag" fill="#e4b363">CANONICAL BOOK REFERENCES</text>
-          <text x="870" y="294" class="h2">• Kleinberg &amp; Tardos — §4.5–4.7</text>
-          <text x="894" y="328" class="body">Cut/Cycle Property, Kruskal &amp; Clustering</text>
-          <text x="870" y="394" class="h2">• CLRS (4th ed.) — Ch. 21</text>
-          <text x="894" y="428" class="body">Theorem 21.1, Kruskal &amp; Prim</text>
-          <text x="870" y="494" class="h2">• DPV §5.1 · Sedgewick §4.3</text>
-          <text x="894" y="528" class="body">Minimum Spanning Trees &amp; Cut Proof</text>
-          <line x1="870" y1="588" x2="1485" y2="588" stroke="rgba(242,237,228,0.14)"/>
-          <text x="870" y="650" class="h2" fill="#5fd3a7">Next Lesson 22 → Dijkstra, DAG-SP &amp; Bellman-Ford</text>
-
-          <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
-          <text x="90" y="842" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 21 Complete — Edit edge weights in GRAPH_EDGES to test Cut Property!</text>
-        </svg>
-
   whiteboardAssets:
-    # Cut-and-Paste Exchange Proof for Cut Property (strictly inside 250..1100, 150..650)
-    - {
-        id: ms-title,
-        kind: text,
-        x: 265,
-        y: 162,
-        width: 820,
-        height: 46,
-        text: "CLRS Thm. 21.1: Cut-and-Paste MST Proof",
-        fontSize: 36,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: ms-b1,
-        kind: rectangle,
-        x: 265,
-        y: 232,
-        width: 390,
-        height: 146,
-        rounded: true,
-        strokeColor: "#e03131",
-      }
-    - {
-        id: ms-b1t,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 252,
-        width: 390,
-        height: 36,
-        text: "Suppose MST T skips e*",
-        fontSize: 28,
-        strokeColor: "#e03131",
-      }
-    - {
-        id: ms-b1f,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 304,
-        width: 390,
-        height: 36,
-        text: "T + {e*} forms a cycle",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: ms-arr,
-        kind: freedraw,
-        stroke: arrow-right,
-        x: 660,
-        y: 288,
-        width: 42,
-        height: 32,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: ms-b2,
-        kind: rectangle,
-        x: 708,
-        y: 232,
-        width: 380,
-        height: 146,
-        rounded: true,
-        strokeColor: "#6741d9",
-      }
-    - {
-        id: ms-b2t,
-        kind: text,
-        align: center,
-        x: 708,
-        y: 252,
-        width: 380,
-        height: 36,
-        text: "Cycle crosses cut again",
-        fontSize: 28,
-        strokeColor: "#6741d9",
-      }
-    - {
-        id: ms-b2f,
-        kind: text,
-        align: center,
-        x: 708,
-        y: 304,
-        width: 380,
-        height: 36,
-        text: "via e' with w(e') > w(e*)",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: ms-bot,
-        kind: rectangle,
-        x: 265,
-        y: 416,
-        width: 823,
-        height: 160,
-        rounded: true,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: ms-bot1,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 440,
-        width: 823,
-        height: 38,
-        text: "Swap: T' = (T + {e*}) - {e'} => w(T') < w(T)!",
-        fontSize: 28,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: ms-bot2,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 500,
-        width: 823,
-        height: 38,
-        text: "Contradiction! Lightest cut edge e* MUST be in MST!",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: ms-chk,
-        kind: freedraw,
-        stroke: check,
-        x: 1034,
-        y: 438,
-        width: 42,
-        height: 42,
-        strokeColor: "#2f9e44",
-      }
-
+    - id: swap-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: Replace a crossing
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: swap-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: has B–D, skips A–C
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: swap-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: Tree T
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: swap-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: swap-step2
+      kind: text
+      x: 490
+      y: 319
+      width: 580
+      height: 50
+      text: one cycle
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: swap-step2-1
+      kind: text
+      x: 285
+      y: 319
+      width: 204
+      height: 50
+      text: Add A–C
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: swap-step3
+      kind: text
+      x: 490
+      y: 393
+      width: 580
+      height: 50
+      text: still connected
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: swap-step3-1
+      kind: text
+      x: 285
+      y: 393
+      width: 204
+      height: 43
+      text: Remove B–D
+      fontSize: 31
+      strokeColor: "#1971c2"
+    - id: swap-step4
+      kind: text
+      x: 490
+      y: 467
+      width: 580
+      height: 50
+      text: new = old + 3 − 6
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: swap-step4-1
+      kind: text
+      x: 285
+      y: 467
+      width: 204
+      height: 50
+      text: Cost
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: swap-step5
+      kind: text
+      x: 490
+      y: 541
+      width: 580
+      height: 50
+      text: another optimum
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: swap-step5-1
+      kind: text
+      x: 285
+      y: 541
+      width: 204
+      height: 50
+      text: Equal?
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: swap-step5-2
+      kind: rectangle
+      x: 265
+      y: 529
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
+    - id: rule-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: Choose an edge in order
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: rule-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 46
+      text: 2  3  4  4  5  5  6  7  9
+      fontSize: 33
+      strokeColor: "#1e1e1e"
+    - id: rule-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 46
+      text: Sorted
+      fontSize: 33
+      strokeColor: "#d9480f"
+    - id: rule-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: rule-step2
+      kind: text
+      x: 490
+      y: 335
+      width: 580
+      height: 50
+      text: 2 + 3 + 4 + 4 = 13
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: rule-step2-1
+      kind: text
+      x: 285
+      y: 335
+      width: 204
+      height: 50
+      text: Accepted
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: rule-step3
+      kind: text
+      x: 490
+      y: 425
+      width: 580
+      height: 50
+      text: skip the first 5
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: rule-step3-1
+      kind: text
+      x: 285
+      y: 425
+      width: 204
+      height: 50
+      text: Cycle
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: rule-step4
+      kind: text
+      x: 490
+      y: 515
+      width: 580
+      height: 50
+      text: 13 + 5 = 18
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: rule-step4-1
+      kind: text
+      x: 285
+      y: 515
+      width: 204
+      height: 50
+      text: Connect
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: rule-step4-2
+      kind: rectangle
+      x: 265
+      y: 503
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
+  pdf:
+    asset: algorithm-design-festival.pdf
+    sha256: f6521a1d90d5d8e55d26a49513761e75428b6b3dd5adbd34d8bf765957204258
+    pages:
+      - 3
+      - 3
 build:
   voiceProfile: pocket-alba-v1
   seed: 9621
-
 runtime:
   kind: webcontainer
   adapterVersion: 1
@@ -1004,454 +833,792 @@ runtime:
   runCommand: pnpm dev
   expectedPort: 5173
   environment: {}
-
 scenes:
-  - id: cut-and-cycle-properties
-    chapter: "Tree Characterizations၊ Cut Property နဲ့ Cycle Property သက်သေပြချက်"
-    narration: >-
-      [[mark:s1-start]] မင်္ဂလာပါ ခင်ဗျာ။ Algorithm Analysis and Design Module 6 ရဲ့
-      သင်ခန်းစာ ၂၁ — Minimum Spanning Trees ကနေ ကြိုဆိုပါတယ်။
-      [[mark:s1-books]] ဒီသင်ခန်းစာကို Kleinberg နဲ့ Tardos အခန်း ၄ ဒသမ ၅ ကနေ ၄ ဒသမ ၇၊
-      CLRS အခန်း ၂၁၊ DPV အခန်း ၅ ဒသမ ၁ နဲ့ Sedgewick နဲ့ Wayne အခန်း ၄ ဒသမ ၃ တို့အပေါ်
-      အခြေခံထားပါတယ်။
-      [[mark:s1-cut]] ဘယ်ဘက်က Cut Property ပုံကို ကြည့်ပါ။ Vertex တွေကို ဘယ်လိုပဲ နှစ်ခြမ်း S နဲ့
-      V minus S ပိုင်းဖြတ်လိုက်ပါစေ အဲဒီ Cut ကို ဖြတ်ကူးနေတဲ့ Edge တွေထဲက အပေါ့ဆုံး Edge e star ဟာ
-      Minimum Spanning Tree ထဲမှာ အမြဲ ပါဝင်ရပါမယ်။
-      [[mark:s1-cyc]] ညာဘက်မှာတော့ Tree ဂုဏ်သတ္တိသုံးချက် — Connected၊ Acyclic နဲ့ n minus 1 edges
-      ထဲက နှစ်ချက်မှန်ရင် တတိယအချက် အလိုအလျောက် မှန်ကြောင်းနဲ့ Cycle Property — Cycle ပေါ်က
-      အလေးဆုံး Edge ဟာ MST ထဲ ဘယ်တော့မှ မပါနိုင်ကြောင်း တွေ့ရပါမယ်။ ဒီ Cut Property ကို Whiteboard မှာ
-      Cut-and-Paste Exchange Proof နဲ့ အခုပဲ သက်သေပြကြမယ်။
+  - id: village
+    chapter: သုံးရွာလုံး ဆက်မိဖို့ ဘယ်လောက် လိုလဲ
+    narration: |
+      [[mark:hello]] စာအုပ်တွေ ဝေဖို့ ရွာသုံးရွာကြား လမ်းဖောက်ပေးမယ်။ အသွားအပြန် နှစ်ဖက်စလုံး သုံးလို့ရတယ်။ ဘယ်ရွာကနေ ဘယ်ရွာမဆို သွားလို့ရပြီး လမ်းခင်းခ အနည်းဆုံး ဖြစ်ချင်တယ်။
+      [[mark:first]] ဒီတစ်လမ်းက နှစ်သိန်း။ အရင်ယူထားမယ်။
+      [[mark:second]] နောက် တစ်လမ်း သုံးသိန်း။ အခု သုံးရွာလုံး ဆက်သွားပြီ။
+      [[mark:third]] ဒီအောက်ခြေ လေးသိန်းတန်ကို ထည့်ဖို့ လိုသေးလား။ ရွာတိုင်း ရောက်နိုင်ဖို့ပဲ ဆိုရင် မလိုတော့ဘူး။
+      [[mark:home]] ဒါပေမယ့် ကိုယ်က ရွာနံပါတ် သုညမှာ နေတယ်။ နေ့တိုင်း နှစ်ဆီ သွားရမယ်။ နံပါတ်တွေက အကွာအဝေးလည်း ဖြစ်တယ်လို့ ယူပါ။ ငါးမိုင် သွားချင်လား၊ လေးမိုင် သွားချင်လား။
+      [[mark:separate]] တူတဲ့ပုံပေါ်မှာ မေးခွန်း နှစ်မျိုး ရှိနေပြီ။
+      [[mark:read]] နှစ်နဲ့ သုံး ပေါင်းတော့ ငါး။
+      [[mark:build]] အားလုံး ဆက်မိအောင် ခင်းဖို့က ငါးသိန်းနဲ့ ရတယ်။ ပတ်လမ်းမပါတဲ့ ဒီလို ကုန်ကျစရိတ် အနည်းဆုံး tree ကို minimum spanning tree လို့ ခေါ်တယ်။
+      [[mark:direct]] ရွာနှစ်ဆီ အမြန်ဆုံး သွားဖို့တော့ ကိုယ်မခင်းဖြစ်တဲ့ လေးမိုင်လမ်းက ပိုတိုတယ်။ အဲဒါကို နောက်ခန်းမှာ ဆက်ကြည့်မယ်။
     sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 21 (Theorem 21.1 Safe Light Edge Crossing a Cut)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-      - {
-          title: "Kleinberg & Tardos — Algorithm Design, §4.5 (Cut & Cycle Property)",
-          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
-        }
+      - title: Jeff Erickson — Algorithms, ch. 7 · Safe edges and spanning trees
+        url: https://jeffe.cs.illinois.edu/teaching/algorithms/book/07-mst.pdf
     actions:
-      - {
-          id: show-s1,
-          type: slide.show,
-          at: { mark: s1-start, offsetMs: -400 },
-          slideId: s1-cut-cycle-properties,
-        }
+      - at:
+          mark: hello
+        id: at-hello
+        type: slide.show
+        slideId: village
       - id: start-runtime
         type: runtime.start
-        at: { mark: s1-books }
+        at:
+          mark: first
         timeoutMs: 45000
-        retry: { maxAttempts: 2, delayMs: 500 }
-      - { id: pt-s1-c, type: slide.point, at: { mark: s1-cut }, target: { x: 0.25, y: 0.50 } }
-      - { id: pt-s1-y, type: slide.point, at: { mark: s1-cyc }, target: { x: 0.74, y: 0.50 } }
-
-  - id: kruskal-6node-step-trace
-    chapter: "လက်တွေ့ ဂဏန်းတွက်ချက်မှု — 6-Node Fiber Network ပေါ် Kruskal + Union-Find ဇယား"
-    narration: >-
-      [[mark:s1b-open]] Cut-and-Paste သက်သေမပြခင် ကျွန်တော်တို့ Live Lab ထဲက Node ၆ ခု၊ Edge ၉ ကြောင်း
-      ပါတဲ့ Fiber Network ပေါ်မှာ Kruskal နဲ့ Union-Find ဘယ်လို ဆုံးဖြတ်သလဲ တစ်ကြောင်းချင်း
-      လက်တွေ့ တွက်ကြည့်ကြမယ်။
-      [[mark:s1b-s14]] Edge ၉ ကြောင်းကို အလေးချိန် ငယ်ရာမှ ကြီးရာ စီလိုက်ပါတယ်။ အဆင့် ၁ ကနေ ၄ အထိ
-      0-1 weight 2၊ 1-2 weight 3၊ 0-3 weight 4 နဲ့ 2-4 weight 4 တွေဟာ တစ်ခုချင်းစီ သီးခြား
-      Component တွေကို ဆက်ပေးတဲ့ Safe Cut Edge တွေမို့ လက်ခံလိုက်ပြီး စုစုပေါင်း ၁၃ ရပါပြီ။
-      [[mark:s1b-s5]] အဆင့် ၅ ကို အထူးသတိထားကြည့်ပါ — Edge 1-3 weight 5 ရောက်တော့ Union-Find
-      find of 1 နဲ့ find of 3 နှစ်ခုလုံး အစုတစ်ခုတည်း ဖြစ်နေပါပြီ။ 0-1-3 Cycle ပေါ်က အလေးဆုံး
-      Edge ဖြစ်လို့ Cycle Property အရ ချက်ချင်း REJECT ပစ်လိုက်ပါတယ်။
-      [[mark:s1b-s6]] အဆင့် ၆ — 4-5 weight 5 ကို လက်ခံလိုက်တာနဲ့ Edge ၅ ကြောင်း — V minus 1
-      ပြည့်သွားလို့ စုစုပေါင်း Weight ၁၈ နဲ့ Early Exit ရပ်လိုက်ပါပြီ။
-      [[mark:s1b-save]] ကျန်နေတဲ့ weight 6, 7, 9 သုံးကြောင်းလုံးကို စစ်စရာတောင် မလိုတော့ဘဲ
-      Full Mesh ၄၅ ကနေ MST ၁၈ အထိ ၆၀ ရာခိုင်နှုန်း ကုန်ကျစရိတ် လျော့သွားတာကို တိတိကျကျ မြင်နိုင်ပါပြီ။
+        retry:
+          maxAttempts: 2
+          delayMs: 500
+      - at:
+          mark: first
+        id: at-first
+        type: slide.point
+        target:
+          x: 0.2925
+          y: 0.52444
+          width: 0.05
+          height: 0.07333
+      - at:
+          mark: second
+        id: at-second
+        type: slide.point
+        target:
+          x: 0.65656
+          y: 0.52444
+          width: 0.05
+          height: 0.07333
+      - at:
+          mark: third
+        id: at-third
+        type: slide.point
+        target:
+          x: 0.47344
+          y: 0.70778
+          width: 0.05
+          height: 0.07333
+      - at:
+          mark: home
+        id: at-home
+        type: slide.point
+        target:
+          x: 0.09688
+          y: 0.67778
+          width: 0.075
+          height: 0.13333
+      - at:
+          mark: separate
+        id: at-separate
+        type: slide.show
+        slideId: costs
+      - at:
+          mark: read
+        id: at-read
+        readUntil: build
+        type: slide.point
+        target:
+          x: 0.52269
+          y: 0.367
+          width: 0.19963
+          height: 0.08711
+      - at:
+          mark: build
+        id: at-build
+        type: slide.point
+        target:
+          x: 0.69437
+          y: 0.367
+          width: 0.02482
+          height: 0.08711
+      - at:
+          mark: direct
+        id: at-direct
+        type: slide.point
+        target:
+          x: 0.56483
+          y: 0.74922
+          width: 0.11535
+          height: 0.08711
+  - id: cut
+    chapter: မြစ်နှစ်ဖက်ကို တံတားတစ်စင်းနဲ့ ဆက်မယ်
+    narration: |
+      [[mark:banks]] တစ်ခုခု ရွေးပြီးရင် နောက်မှ နောင်တမရအောင် ဘယ်လို စစ်မလဲ။ အခု ရွာလေးရွာ။ ဘယ်ဘက်က နှစ်ရွာ၊ ညာဘက်က နှစ်ရွာ။
+      [[mark:same]] ဒီလမ်းက တစ်သိန်းပဲ တန်တယ်။ ဒါပေမယ့် မြစ်ကို ဖြတ်တဲ့ တံတား စဉ်းစားနေချိန်မှာ ဒီလမ်း ပါသလား။
+      [[mark:cheap]] မပါဘူး။ မြစ်ဖြတ်တဲ့အထဲက အသက်သာဆုံးက ဒီသုံးသိန်းတန်။
+      [[mark:expensive]] အကောင်းဆုံးဆိုတဲ့ စာရင်းတစ်ခုက ဒီခြောက်သိန်းတန်ကို ယူပြီး သုံးသိန်းတန်ကို ချန်ထားတယ် ဆိုပါစို့။ တကယ် အကောင်းဆုံး ဖြစ်နိုင်လား။
+      [[mark:proof]] လမ်းအားလုံး ဆက်ထားပြီး ပတ်လမ်းမပါတဲ့ ပုံကို စဉ်းစားပါ။ ဘယ်နှစ်ရွာကြားမဆို လမ်း တစ်လမ်းတည်း ရှိတယ်။
+      [[mark:best]] အခု မြစ်ကို ခြောက်သိန်းတန်နဲ့ ဖြတ်ထားတယ်။
+      [[mark:add]] သုံးသိန်းတန် ထပ်တပ်လိုက်ရင် မူလ အသွားလမ်းနဲ့ အခု ပြန်လမ်းရလို့ ပတ်လမ်းတစ်ခု ဖြစ်လာမယ်။
+      [[mark:take]] ပတ်လမ်းထဲက မူလ မြစ်ဖြတ်တဲ့ တံတား ဖြုတ်လိုက်။ ဟိုဘက်ကို တခြားဘက်က ပတ်သွားလို့ ရသေးတယ်။
+      [[mark:less]] အသစ်ကုန်တာ သုံး၊ သက်သာတာ ခြောက်။ သုံးသိန်း လျော့သွားပြီ။ အစက အကောင်းဆုံးဆိုတာ မဖြစ်နိုင်တော့ဘူး။
+      [[mark:tie]] နှစ်စင်းလုံး ဈေးတူနေရင်ရော။ ဘယ်တစ်ခု ရွေးရွေး ရတယ်။ အသက်သာဆုံးလမ်းဆိုတိုင်း အဖြေတိုင်းမှာ မဖြစ်မနေ ပါတယ်လို့ မပြောနိုင်ဘူးနော်။
     sources:
-      - {
-          title: "CLRS 4th ed. — §21.2 (MST-KRUSKAL) · Kleinberg & Tardos §4.6",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
+      - title: Jeff Erickson — Algorithms, ch. 7 · Safe edges and spanning trees
+        url: https://jeffe.cs.illinois.edu/teaching/algorithms/book/07-mst.pdf
+      - title: Dasgupta, Papadimitriou & Vazirani — Algorithms, §5.1 · The cut property and Kruskal’s algorithm
+        url: https://people.eecs.berkeley.edu/~vazirani/algorithms/chap5.pdf
     actions:
-      - { id: close-s1, type: slide.close, at: { mark: s1b-open } }
-      - { id: show-s1b, type: slide.show, at: { mark: s1b-open }, slideId: s1b-kruskal-step-table }
-      - { id: pt-s1b-14, type: slide.point, at: { mark: s1b-s14 }, target: { x: 0.40, y: 0.42 } }
-      - { id: pt-s1b-5, type: slide.point, at: { mark: s1b-s5 }, target: { x: 0.40, y: 0.59 } }
-      - { id: pt-s1b-6, type: slide.point, at: { mark: s1b-s6 }, target: { x: 0.40, y: 0.67 } }
-      - { id: pt-s1b-sv, type: slide.point, at: { mark: s1b-save }, target: { x: 0.45, y: 0.78 } }
-
-  - id: exchange-proof-kruskal-prim
-    chapter: "Cut-and-Paste Exchange Proof၊ Kruskal (Union-Find) နဲ့ Prim (Min-Heap)"
-    narration: >-
-      [[mark:wb-open]] CLRS Theorem 21.1 ကို Whiteboard ပေါ်မှာ Contradiction နဲ့
-      Cut-and-Paste Exchange သက်သေပြကြမယ်။
-      [[mark:wb-b1]] အကောင်းဆုံး MST T ထဲမှာ Cut ရဲ့ အပေါ့ဆုံး Edge e star မပါဘူးလို့ ဆန့်ကျင်ဘက်
-      ယူဆလိုက်ပါ။ T ထဲကို e star ထည့်လိုက်ရင် Cycle တစ်ခု ဖြစ်ပေါ်လာပါမယ်။
-      [[mark:wb-b2]] Cycle ဆိုတာ Cut ကို တစ်ခါဖြတ်သွားရင် ပြန်ကူးရမှာမို့ အဲဒီ Cycle ပေါ်မှာ e star ထက်
-      ပိုလေးတဲ့ နောက်ထပ် Cut Edge e prime တစ်ခု ရှိနေရပါမယ်။
-      [[mark:wb-bot]] အခု e prime ကို ဖြုတ်ပြီး e star နဲ့ လဲလှယ်ကာ T prime ဆောက်လိုက်ရင်
-      Spanning Tree ဖြစ်မြဲဖြစ်ပြီး အလေးချိန် ပိုပေါ့သွားလို့ T ဟာ MST ဖြစ်တယ်ဆိုတာနဲ့ ဆန့်ကျင်သွားပါပြီ။
-      ဒါကြောင့် အပေါ့ဆုံး Cut Edge e star ဟာ MST ထဲ အမြဲ ပါရပါမယ်။
-      [[mark:s2-open]] ဒီ Cut Property တစ်ခုတည်းကနေ Kruskal၊ Prim နဲ့ k-Clustering ဘယ်လို ထွက်လာသလဲ
-      Slide မှာ ကြည့်ကြမယ်။
-      [[mark:s2-kp]] ဘယ်ဘက် Kruskal က Edge တွေ စီပြီး သင်ခန်းစာ ၁၂ က Union-Find နဲ့ Cycle စစ်ကာ
-      O of E log V နဲ့ Forest ချဲ့သွားပါတယ်။ အလယ် Prim ကတော့ သင်ခန်းစာ ၇ က Binary Min-Heap နဲ့
-      သစ်ပင်တစ်ပင်တည်း Cut ချဲ့သွားပြီး Dense Graph မှာတော့ O of V squared နဲ့ Kruskal ထက် ပိုမြန်ပါတယ်။
-      [[mark:s2-cl]] ညာဘက် Kleinberg and Tardos Section 4.7 ရဲ့ Maximum-Spacing k-Clustering ကတော့
-      Kruskal ကို နောက်ဆုံး k minus 1 edges မထည့်ဘဲ ရပ်လိုက်ရုံနဲ့ Cluster တွေကြား အကွာအဝေး
-      အများဆုံး ဖြစ်အောင် ခွဲပေးနိုင်တာပါ။
+      - at:
+          mark: banks
+        id: at-banks
+        type: slide.show
+        slideId: cut
+      - at:
+          mark: same
+        id: at-same
+        type: slide.point
+        target:
+          x: 0.17563
+          y: 0.55333
+          width: 0.05
+          height: 0.07333
+      - at:
+          mark: cheap
+        id: at-cheap
+        type: slide.point
+        target:
+          x: 0.46594
+          y: 0.36
+          width: 0.05
+          height: 0.07333
+      - at:
+          mark: expensive
+        id: at-expensive
+        type: slide.point
+        target:
+          x: 0.46594
+          y: 0.74667
+          width: 0.05
+          height: 0.07333
+      - id: leave-proof
+        type: slide.close
+        at:
+          mark: proof
+      - at:
+          mark: proof
+        id: at-proof
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - swap-title
+        drawMs: 670
+      - at:
+          mark: best
+        id: at-best
+        type: whiteboard.apply
+        upsertIds:
+          - swap-step1
+          - swap-step1-1
+          - swap-step1-2
+        drawMs: 1275
+      - at:
+          mark: add
+        id: at-add
+        type: whiteboard.apply
+        upsertIds:
+          - swap-step2
+          - swap-step2-1
+        drawMs: 850
+      - at:
+          mark: take
+        id: at-take
+        type: whiteboard.apply
+        upsertIds:
+          - swap-step3
+          - swap-step3-1
+        drawMs: 850
+      - at:
+          mark: less
+        id: at-less
+        type: whiteboard.apply
+        upsertIds:
+          - swap-step4
+          - swap-step4-1
+        drawMs: 850
+      - at:
+          mark: tie
+        id: at-tie
+        type: whiteboard.apply
+        upsertIds:
+          - swap-step5
+          - swap-step5-1
+          - swap-step5-2
+        drawMs: 1275
+  - id: steps
+    chapter: ဈေးတူတဲ့ လမ်းနှစ်ခုမှာ တစ်ခုက ဘာလို့ ပြုတ်သွားလဲ
+    narration: |
+      [[mark:lab]] လက်တွေ့မှာ ရွာခြောက်ရွာကြား ကြိုးသွယ်မယ်။ ချိတ်လို့ရတဲ့ လမ်း ကိုးလမ်း။ ဈေးအနည်းဆုံးက စမယ်။ တစ်ဖွဲ့တည်း ဖြစ်ပြီးသားလားပဲ စစ်သွားမယ်။
+      [[mark:one]] သုညနဲ့ တစ်ကို ဆက်လိုက်မယ်။ စရိတ် နှစ်။
+      [[mark:two]] တစ်နဲ့ နှစ်ကြားက သုံး။ အပေါ်တန်း သုံးရွာ ဆက်မိပြီ။
+      [[mark:three]] ဘယ်ဘက်က လေးတန်ကို ဆွဲချမယ်။ ရွာသုံး ပါလာတယ်။
+      [[mark:four]] ရွာနှစ်ကနေ ရွာလေးဆီ နောက်ထပ် လေးတန်။ အခု ပေါင်းရင် ဆယ့်သုံး။
+      [[mark:check]] ဒီတစ်ရွာပဲ သီးသန့် ကျန်တယ်။ ငါးတန်လမ်း နှစ်လမ်း ရှိတယ်။ ဘယ်လမ်း ထပ်ယူရမလဲ။
+      [[mark:wrong]] ဒီငါးက တစ်နဲ့ သုံးကို ဆက်မှာ။ အဲဒီနှစ်ရွာက သုညကို ဖြတ်ပြီး သွားလို့ ရပြီးသား မဟုတ်လား။
+      [[mark:reject]] ဒါကြောင့် ကျော်လိုက်မယ်။ အဲဒီလမ်း ထပ်ထည့်ရင် ပတ်လမ်း ဖြစ်သွားမယ်။
+      [[mark:right]] ဒီငါးကတော့ လေးနဲ့ ငါးကို ဆက်မှာ။ ရွာသစ် တစ်ရွာ ပါလာမယ်။
+      [[mark:last]] ကဲ၊ အကုန် ဆက်မိသွားပြီ။
+      [[mark:weight]] လမ်း ငါးကြောင်း။ စုစုပေါင်း ဆယ့်ရှစ်။ ဒါ Kruskal ရဲ့ နည်းပါ။
     sources:
-      - {
-          title: "Kleinberg & Tardos — Algorithm Design, §4.6–4.7 (Kruskal, Union-Find & Clustering)",
-          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
-        }
-      - {
-          title: "CLRS 4th ed. — §21.2 (The Algorithms of Kruskal and Prim)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
+      - title: Dasgupta, Papadimitriou & Vazirani — Algorithms, §5.1 · The cut property and Kruskal’s algorithm
+        url: https://people.eecs.berkeley.edu/~vazirani/algorithms/chap5.pdf
     actions:
-      - { id: close-s1b, type: slide.close, at: { mark: wb-open } }
-      - {
-          id: wb-open,
-          type: whiteboard.apply,
-          at: { mark: wb-open },
-          open: true,
-          upsertIds: [ms-title],
-          drawMs: 700,
-        }
-      - {
-          id: wb-b1,
-          type: whiteboard.apply,
-          at: { mark: wb-b1 },
-          upsertIds: [ms-b1, ms-b1t, ms-b1f],
-          drawMs: 1100,
-        }
-      - {
-          id: wb-b2,
-          type: whiteboard.apply,
-          at: { mark: wb-b2 },
-          upsertIds: [ms-arr, ms-b2, ms-b2t, ms-b2f],
-          drawMs: 1300,
-        }
-      - {
-          id: wb-bot,
-          type: whiteboard.apply,
-          at: { mark: wb-bot },
-          upsertIds: [ms-bot, ms-bot1, ms-bot2, ms-chk],
-          drawMs: 1300,
-        }
-      - { id: wb-close, type: whiteboard.apply, at: { mark: s2-open }, open: false }
-      - {
-          id: show-s2,
-          type: slide.show,
-          at: { mark: s2-open },
-          slideId: s2-kruskal-prim-clustering,
-        }
-      - { id: pt-s2-kp, type: slide.point, at: { mark: s2-kp }, target: { x: 0.36, y: 0.44 } }
-      - { id: pt-s2-cl, type: slide.point, at: { mark: s2-cl }, target: { x: 0.81, y: 0.44 } }
-
-  - id: prim-trace-and-mst-vs-spt
-    chapter: "Prim Min-Heap ဂဏန်းတွက်ချက်မှု၊ k=2 Clustering နဲ့ MST ≠ Shortest-Path Tree"
-    narration: >-
-      [[mark:s2b-open]] အခု တူညီတဲ့ 6-node network ပေါ်မှာ Prim Min-Heap ဘယ်လို အလုပ်လုပ်သလဲ၊
-      k equals 2 Clustering ဘယ်လို ထွက်လာသလဲနဲ့ MST ဟာ ဘာကြောင့် Shortest-Path Tree မဟုတ်သလဲ
-      ဂဏန်းအတိအကျနဲ့ ကြည့်ကြမယ်။
-      [[mark:s2b-prim]] ဘယ်အပေါ် Prim trace ကို ကြည့်ပါ။ Root 0 ကနေ စပြီး အနီးဆုံး Cut edge 0-1 weight 2၊
-      1-2 weight 3၊ 0-3 weight 4၊ 2-4 weight 4 တို့ကို Min-Heap က ဆွဲထုတ်သွားပါတယ်။ Node 4 ဝင်လာတဲ့အခါ
-      Node 5 ရဲ့ key ကို ၇ ကနေ ၅ အထိ decrease-key လျှော့ချပြီး နောက်ဆုံး 4-5 ယူကာ တူညီတဲ့ Weight ၁၈ ရပါတယ်။
-      [[mark:s2b-cl]] ဘယ်အောက်မှာ k equals 2 Clustering ကို ကြည့်ပါ။ MST ရဲ့ အလေးဆုံး Edge 4-5 weight 5 ကို
-      ဖြုတ်လိုက်တာနဲ့ 0..4 နဲ့ 5 ဆိုပြီး အစု ၂ စု ဖြစ်သွားကာ Cluster ကြား အနည်းဆုံးအကွာအဝေး ၅ —
-      အများဆုံး Spacing ကို အာမခံပေးပါတယ်။
-      [[mark:s2b-spt]] ညာဘက်က 3-node တြိဂံ S-A 3, S-B 4, A-B 2 ကို သေချာကြည့်ပါ။ MST က ကေဘယ်စုစုပေါင်း
-      အသက်သာဆုံး ၅ ဖြစ်အောင် S-A-B ယူလို့ S ကနေ B ဟာ ၅ ကုန်ပါတယ်။ Shortest-Path Tree ကတော့ S-B ၄ ကို
-      တိုက်ရိုက် ယူလို့ စုစုပေါင်း ၇ ဖြစ်ပေမဲ့ S မှ B အတိုဆုံး ၄ ရပါတယ်။
-      [[mark:s2b-diff]] Prim နဲ့ Dijkstra ကုဒ်ချင်း တစ်ကြောင်းတည်းပဲ ကွာပါတယ် — Prim က edge weight w
-      သက်သက်ကို Heap key ထားပြီး Dijkstra က dist of u plus w ကို Heap key ထားတာပါ။
-      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး ပထမအပိုင်းမှာ 6-Node Fiber
-      Network ပေါ် Kruskal က Cut edge ၅ ကြောင်း လက်ခံပြီး 1-3 Cycle edge ကို ပယ်ချသွားပုံကို
-      တစ်ချက်ချင်း နှိပ်စမ်းကြည့်ကြရအောင်ပါ။
-    sources:
-      - {
-          title: "CLRS 4th ed. — §21.2 (Prim) · Kleinberg & Tardos §4.7 (Max-Spacing k-Clustering)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - { id: close-s2, type: slide.close, at: { mark: s2b-open } }
-      - { id: show-s2b, type: slide.show, at: { mark: s2b-open }, slideId: s2b-prim-clustering-spt }
-      - { id: pt-s2b-pr, type: slide.point, at: { mark: s2b-prim }, target: { x: 0.28, y: 0.44 } }
-      - { id: pt-s2b-cl, type: slide.point, at: { mark: s2b-cl }, target: { x: 0.28, y: 0.74 } }
-      - { id: pt-s2b-sp, type: slide.point, at: { mark: s2b-spt }, target: { x: 0.74, y: 0.44 } }
-      - { id: pt-s2b-df, type: slide.point, at: { mark: s2b-diff }, target: { x: 0.74, y: 0.72 } }
-      - { id: close-s2b, type: slide.close, at: { mark: open-lab } }
+      - id: leave-lab
+        type: whiteboard.apply
+        at:
+          mark: lab
+        open: false
       - id: wait-ready
         type: runtime.waitForReady
-        at: { mark: open-lab }
+        at:
+          mark: lab
         timeoutMs: 30000
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: open-preview
         type: preview.open
-        at: { afterAction: wait-ready }
+        at:
+          afterAction: wait-ready
         timeoutMs: 10000
         mode: docked
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: expect-lab-title
         type: expect.preview
-        at: { afterAction: open-preview }
+        at:
+          afterAction: open-preview
         timeoutMs: 5000
-        target: { by: testId, value: lab-title }
-        textContains: "MST Cut Property"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: lab-title
+        textContains: MST Cut Property
+        retry:
+          maxAttempts: 3
+          delayMs: 250
       - id: collapse-dock
         type: runtime.collapseDock
-        at: { afterAction: expect-lab-title }
-
-  - id: live-kruskal-stepper
-    chapter: "လက်တွေ့ Lab (၁) — Cut vs Cycle Property Stepper (W = 18)"
-    narration: >-
-      [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်း 6-node network မှာ Kruskal အဆင့်ဆင့်
-      edge ရွေးပုံကို နှိပ်ကြည့်မယ်။
-      [[mark:l1-e1]] ပထမ Step Edge — အပေါ့ဆုံး 0-1 weight 2 ကို Safe Cut edge အဖြစ် ယူလိုက်ပါပြီ။
-      [[mark:l1-e2]] ဒုတိယ — 1-2 weight 3 ကို ထပ်ယူလိုက်ပါပြီ။
-      [[mark:l1-e3]] တတိယ — 0-3 weight 4 ကို ထပ်ယူလိုက်ပါပြီ။
-      [[mark:l1-e4]] စတုတ္ထ — 2-4 weight 4 ကို ထပ်ယူလို့ Edge ၄ ခု ရှိသွားပါပြီ။
-      [[mark:l1-e5]] ပဉ္စမတစ်ချက်ကို သေချာကြည့်ပါ — 1-3 weight 5 ဟာ 0-1-3 Cycle ဖြစ်နေလို့
-      Cycle Property အရ အနီရောင်နဲ့ ချက်ချင်း REJECT ပစ်လိုက်ပါပြီ။
-      [[mark:l1-e6]] ဆဋ္ဌမတစ်ချက် — 4-5 weight 5 ကို ယူလိုက်တာနဲ့ Edge ၅ ခု ပြည့်ပြီး စုစုပေါင်း
-      Weight ၁၈ နဲ့ MST ပြီးဆုံးသွားပါပြီ။
-      [[mark:l1-m1]] အောက်ဘက်မှာ Build MST နှိပ်ကြည့်မယ်။ Full Mesh ၉ ကြောင်းက Weight ၄၅ ကုန်နေပြီး
-      Kruskal နေရာက လောလောဆယ် stub ဖြစ်နေတာ တွေ့ရပါမယ်။
-    sources:
-      - {
-          title: "CLRS 4th ed. — §21.2 (Cut & Cycle Property Stepper)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
-      - {
-          id: pt-mst,
-          type: preview.point,
-          at: { mark: l1-open },
-          target: { by: testId, value: mst-panel },
-        }
+        at:
+          afterAction: expect-lab-title
       - id: click-e1
         type: preview.click
-        at: { mark: l1-e1 }
+        at:
+          mark: one
         timeoutMs: 5000
-        target: { by: testId, value: step-edge-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: step-edge-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-e1
         type: expect.preview
-        at: { afterAction: click-e1 }
+        at:
+          afterAction: click-e1
         timeoutMs: 5000
-        target: { by: testId, value: mst-meta }
-        textContains: "1 / 5"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: mst-meta
+        textContains: 1 / 5
+        retry:
+          maxAttempts: 3
+          delayMs: 250
       - id: click-e2
         type: preview.click
-        at: { mark: l1-e2 }
+        at:
+          mark: two
         timeoutMs: 5000
-        target: { by: testId, value: step-edge-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: step-edge-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-e2
         type: expect.preview
-        at: { afterAction: click-e2 }
+        at:
+          afterAction: click-e2
         timeoutMs: 5000
-        target: { by: testId, value: mst-meta }
-        textContains: "2 / 5"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: mst-meta
+        textContains: 2 / 5
+        retry:
+          maxAttempts: 3
+          delayMs: 250
       - id: click-e3
         type: preview.click
-        at: { mark: l1-e3 }
+        at:
+          mark: three
         timeoutMs: 5000
-        target: { by: testId, value: step-edge-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: step-edge-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-e3
         type: expect.preview
-        at: { afterAction: click-e3 }
+        at:
+          afterAction: click-e3
         timeoutMs: 5000
-        target: { by: testId, value: mst-meta }
-        textContains: "3 / 5"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: mst-meta
+        textContains: 3 / 5
+        retry:
+          maxAttempts: 3
+          delayMs: 250
       - id: click-e4
         type: preview.click
-        at: { mark: l1-e4 }
+        at:
+          mark: four
         timeoutMs: 5000
-        target: { by: testId, value: step-edge-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: step-edge-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-e4
         type: expect.preview
-        at: { afterAction: click-e4 }
+        at:
+          afterAction: click-e4
         timeoutMs: 5000
-        target: { by: testId, value: mst-meta }
-        textContains: "4 / 5"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: mst-meta
+        textContains: 4 / 5
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: check
+        id: at-check
+        type: preview.point
+        target:
+          by: testId
+          value: node-5
+      - at:
+          mark: wrong
+        id: at-wrong
+        type: preview.point
+        target:
+          by: testId
+          value: edge-4
       - id: click-e5
         type: preview.click
-        at: { mark: l1-e5 }
+        at:
+          mark: reject
         timeoutMs: 5000
-        target: { by: testId, value: step-edge-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: step-edge-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-e5
         type: expect.preview
-        at: { afterAction: click-e5 }
+        at:
+          afterAction: click-e5
         timeoutMs: 5000
-        target: { by: testId, value: mst-status }
-        textContains: "REJECT"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: mst-status
+        textContains: REJECT
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: right
+        id: at-right
+        type: preview.point
+        target:
+          by: testId
+          value: edge-5
       - id: click-e6
         type: preview.click
-        at: { mark: l1-e6 }
+        at:
+          mark: last
         timeoutMs: 5000
-        target: { by: testId, value: step-edge-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: step-edge-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-e6
         type: expect.preview
-        at: { afterAction: click-e6 }
+        at:
+          afterAction: click-e6
         timeoutMs: 5000
-        target: { by: testId, value: mst-meta }
-        textContains: "W = 18"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: mst-meta
+        textContains: W = 18
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: weight
+        id: at-weight
+        type: preview.point
+        target:
+          by: testId
+          value: mst-meta
+  - id: tree
+    chapter: ဘယ်အချိန် ရပ်လို့ရပြီလဲ
+    narration: |
+      [[mark:trace]] အခု သတိထားစေချင်တဲ့ နေရာက စရိတ် ငါးနှစ်ခုပါ။ အစဉ်အတိုင်း ပြန်ဖတ်ကြည့်မယ်။
+      [[mark:list]] နှစ်၊ သုံး၊ လေး၊ လေး၊ ငါး၊ ငါး၊ ခြောက်၊ ခုနစ်၊ ကိုး။
+      [[mark:keep]] ပထမ လေးလမ်းက အကုန် လက်ခံလို့ရတယ်။
+      [[mark:lost]] ပဉ္စမလမ်းကိုလည်း ယူလိုက်ရင် စုစုပေါင်း ဆယ့်ရှစ် တော့ ရမယ်။ အဖြေမှန်နဲ့ ဂဏန်းတူတယ်။ ဒါပေမယ့် ရွာတစ်ရွာ ကျန်ခဲ့မယ်။
+      [[mark:after]] နောက် ငါးကို ယူမှ အကုန်ဆက်မိမှာ။ အဆင့်တိုင်းမှာ တစ်ဖွဲ့ကို မြစ်တစ်ဘက်လို့ ယူကြည့်ပါ။ အပြင်ကို ထွက်တဲ့ လမ်းထဲက ဈေးအနည်းဆုံးကို ရွေးနေတာပဲ။
+      [[mark:close]] တစ်ဖွဲ့တည်း ဖြစ်မဖြစ် စစ်တဲ့ ကုဒ် မှတ်မိသေးလား။ တစ်ဖွဲ့ကို ကိုယ်စားလှယ် တစ်ယောက်စီ ထားခဲ့တယ်နော်။
+    sources:
+      - title: Dasgupta, Papadimitriou & Vazirani — Algorithms, §5.1 · The cut property and Kruskal’s algorithm
+        url: https://people.eecs.berkeley.edu/~vazirani/algorithms/chap5.pdf
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, ch. 21 · Growing a minimum spanning tree
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    actions:
+      - at:
+          mark: trace
+        id: at-trace
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - rule-title
+        drawMs: 670
+      - at:
+          mark: list
+        id: at-list
+        type: whiteboard.apply
+        upsertIds:
+          - rule-step1
+          - rule-step1-1
+          - rule-step1-2
+        drawMs: 1275
+      - at:
+          mark: keep
+        id: at-keep
+        type: whiteboard.apply
+        upsertIds:
+          - rule-step2
+          - rule-step2-1
+        drawMs: 850
+      - at:
+          mark: lost
+        id: at-lost
+        type: whiteboard.apply
+        upsertIds:
+          - rule-step3
+          - rule-step3-1
+        drawMs: 850
+      - at:
+          mark: after
+        id: at-after
+        type: whiteboard.apply
+        upsertIds:
+          - rule-step4
+          - rule-step4-1
+          - rule-step4-2
+        drawMs: 1275
+      - id: leave-close
+        type: whiteboard.apply
+        at:
+          mark: close
+        open: false
+  - id: guard
+    chapter: တစ်ဖွဲ့တည်း ဖြစ်ရင် ကျော်မယ်
+    narration: |
+      [[mark:go]] အောက်က ကုဒ်က ဈေးအနည်းဆုံး ငါးလမ်းကိုပဲ အရင်ယူထားတယ်။ ဘယ်လောက် ရသလဲ။
+      [[mark:candidate]] ဆယ့်ရှစ်ပဲ။ ဒီအဖြေ မှားနေမှန်း ကုန်ကျစရိတ် တစ်ခုတည်းနဲ့ မသိနိုင်ဘူးဆိုတာ ခုနက မြင်ခဲ့ပြီ။
+      [[mark:sort]] ဈေးနဲ့ စီတာတော့ မှန်တယ်။ စီထားတဲ့အထဲက လက်မခံခင် တစ်ခု စစ်ဖို့ လိုတယ်။
+      [[mark:equal]] နှစ်ဖက် ကိုယ်စားလှယ်တူရင် ပေါင်းစရာ မရှိလို့ false ကို ပြန်ပေးတယ်။
+      [[mark:size]] မတူရင် အဖွဲ့ငယ်ကို အကြီးအောက်မှာ သွားချိတ်မယ်။
+      [[mark:type]] ဒီတော့ ပေါင်းလို့ မရခဲ့ရင် ဒီလမ်းကို စာရင်းထဲ မထည့်ဘဲ နောက်လမ်းကို ဆက်စစ်လို့ရပြီ။
+      [[mark:stop]] မြို့ခြောက်မြို့ကနေ တစ်ခါပေါင်းတိုင်း တစ်ဖွဲ့ လျော့တယ်။ ငါးခါ အောင်မြင်ရင် တစ်ဖွဲ့ပဲ ကျန်တော့မယ်။ ဒါကြောင့် ဒီမှာ ရပ်တာ။
+      [[mark:again]] ပြန်စစ်ကြည့်ပါ။ ဒီတစ်ခါ နောက်ဆုံးရွာပါ ဆက်မိပြီ။
+      [[mark:all]] ကြိုး ကိုးကြောင်းလုံး ဆွဲရင် လေးဆယ့်ငါး။ စီပြီး တစ်ကြောင်းစီ စစ်သွားတော့ အကုန်ဆက်မိတာ ဆယ့်ရှစ်နဲ့ ပြီးတယ်။
+    sources:
+      - title: Jeff Erickson — Algorithms, ch. 7 · Safe edges and spanning trees
+        url: https://jeffe.cs.illinois.edu/teaching/algorithms/book/07-mst.pdf
+    actions:
       - id: click-m1
         type: preview.click
-        at: { mark: l1-m1 }
+        at:
+          mark: go
         timeoutMs: 5000
-        target: { by: testId, value: run-mst-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: run-mst-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-45
         type: expect.preview
-        at: { afterAction: click-m1 }
+        at:
+          afterAction: click-m1
         timeoutMs: 5000
-        target: { by: testId, value: cost-all }
-        textContains: "W=45"
-        retry: { maxAttempts: 3, delayMs: 250 }
-
-  - id: live-kruskal-dsu-code
-    chapter: "လက်တွေ့ Lab (၂) — Kruskal + Union-Find O(E log V) ကုဒ်"
-    narration: >-
-      [[mark:l1-sel]] အခု ဒုတိယအပိုင်းမှာ ဘယ်ဘက် algorithm.js ထဲက solveKruskalMST ဖန်ရှင်ကို
-      တိုက်ရိုက် ရေးသား အဆင့်မြှင့်ကြမယ်။
-      [[mark:l1-type]] Edge တွေကို weight အလိုက် စီပြီး createUnionFind နဲ့ Cycle စစ်ကာ
-      MST ၅ ကြောင်း ပြည့်တာနဲ့ early break လုပ်မယ့် Kruskal loop ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
-      [[mark:l1-m2]] ကဲ၊ Build MST ပြန်နှိပ်ကြည့်မယ်။
-      [[mark:l1-res]] ကြည့်လိုက်ပါ။ Kruskal plus Union-Find ဟာ Cycle edge ၄ ခုကို ဖြတ်ထုတ်ပြီး
-      ကုန်ကျစရိတ် ၄၅ ကနေ ၁၈ — ၆၀ ရာခိုင်နှုန်း သက်သာသွားကြောင်း တိုက်ရိုက် အတည်ပြုလိုက်ပါပြီ။
-    sources:
-      - {
-          title: "CLRS 4th ed. — §21.2 (MST-KRUSKAL with Disjoint-Set Union)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - id: sel-kr
-        type: editor.select
-        at: { mark: l1-sel }
+        target:
+          by: testId
+          value: cost-all
+        textContains: W=45
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: candidate
+        id: at-candidate
+        type: preview.point
+        target:
+          by: testId
+          value: cost-mst
+      - at:
+          mark: sort
+        id: at-sort
+        type: editor.point
         target:
           file: algorithm.js
-          text: "export function solveKruskalMST(n = NODE_COUNT, edges = GRAPH_EDGES) {"
+          text: a.w - b.w
+          occurrence: 1
+      - at:
+          mark: equal
+        id: at-equal
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: ra === rb) return false
+          occurrence: 1
+      - at:
+          mark: size
+        id: at-size
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: size[ra] < size[rb]
           occurrence: 1
       - id: type-kr
         type: editor.type
-        at: { mark: l1-type }
+        at:
+          mark: type
         cadence: block
         target:
           file: algorithm.js
-          after: "export function solveKruskalMST(n = NODE_COUNT, edges = GRAPH_EDGES) {\n"
+          after: |2
+              for (const e of sorted) {
           occurrence: 1
-        text: |
-          const sorted = [...edges].sort((a, b) => a.w - b.w);
-          const dsu = createUnionFind(n);
-          let weight = 0;
-          let count = 0;
-          for (const e of sorted) {
-            if (dsu.union(e.u, e.v)) {
-              weight += e.w;
-              count += 1;
-              if (count === n - 1) break;
-            }
-          }
-          return { weight, count };
+        text: |2
+              if (!dsu.union(e.u, e.v)) continue;
+      - id: check-edit-1
+        type: expect.file
+        at:
+          afterAction: type-kr
+        path: algorithm.js
+        contains: if (!dsu.union(e.u, e.v)) continue;
       - id: expect-reload
         type: expect.preview
-        at: { afterAction: type-kr }
+        at:
+          afterAction: check-edit-1
         timeoutMs: 8000
-        target: { by: testId, value: lab-title }
-        textContains: "MST Cut Property"
-        retry: { maxAttempts: 3, delayMs: 500 }
-      - id: click-m2
-        type: preview.click
-        at: { mark: l1-m2 }
-        timeoutMs: 5000
-        target: { by: testId, value: run-mst-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
-      - id: expect-18
-        type: expect.preview
-        at: { afterAction: click-m2 }
-        timeoutMs: 5000
-        target: { by: testId, value: cost-mst }
-        textContains: "W=18"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - {
-          id: pt-duel,
-          type: preview.point,
-          at: { mark: l1-res },
-          target: { by: testId, value: duel-panel },
-        }
-
-  - id: senior-mst-engineering
-    chapter: "Senior Engineering — Borůvka Parallel MST၊ Karger-Klein-Tarjan O(E) နဲ့ Bottleneck Paths"
-    narration: >-
-      [[mark:s3-open]] MST ဟာ Kruskal နဲ့ Prim တင် မကဘဲ Parallel Computing နဲ့ သီအိုရီနယ်ပယ်မှာ
-      ဘယ်လောက်အထိ တိုးတက်နေပြီလဲ သုံးချက် ကြည့်ကြမယ်။
-      [[mark:s3-bor]] ပထမ — ၁၉၂၆ ခုနှစ် ချက်လျှပ်စစ်ဓာတ်အားလိုင်း ဒီဇိုင်းအတွက် ထွင်ခဲ့တဲ့ Borůvka
-      Algorithm ပါ။ အကျော့တိုင်း Component တိုင်းက မိမိရဲ့ အပေါ့ဆုံး ထွက်ပေါက် edge ကို ပြိုင်တူ
-      ရွေးလိုက်လို့ အစုအရေအတွက် ထက်ဝက်ကျသွားကာ log base 2 of V rounds တည်းနဲ့ GPU နဲ့ Spark မှာ
-      Parallel ပြေးနိုင်ပါတယ်။
-      [[mark:s3-kkt]] ဒုတိယ — ၁၉၉၅ မှာ Karger၊ Klein နဲ့ Tarjan တို့က Borůvka ၂ ကျော့နဲ့ Random
-      Sampling ကို Cycle Property နဲ့ ပေါင်းစပ်ပြီး O of V plus E Expected Linear Time MST ကို
-      သက်သေပြခဲ့ပါတယ်။
-      [[mark:s3-bot]] တတိယ — MST ဟာ u ကနေ v သွားတဲ့ လမ်းပေါ်က အကြီးဆုံး bottleneck edge ကိုပါ
-      အနည်းဆုံး ဖြစ်စေပါတယ်။ ဒါပေမဲ့ သတိထားရမှာက MST ဟာ Root ကနေ Node တိုင်းဆီ အတိုဆုံးလမ်း
-      Shortest-Path Tree မဟုတ်ပါဘူး — အဲဒါကို သင်ခန်းစာ ၂၂ မှာ ချက်ချင်း ဆက်သင်ကြပါမယ်။
-    sources:
-      - {
-          title: "Karger, Klein & Tarjan (1995) — JACM 42(2): A Randomized Linear-Time Algorithm to Find Minimum Spanning Trees",
-          url: "https://dl.acm.org/doi/10.1145/201019.201022",
-        }
-    actions:
-      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-mst-engineering }
-      - { id: pt-s3-1, type: slide.point, at: { mark: s3-bor }, target: { x: 0.19, y: 0.44 } }
-      - { id: pt-s3-2, type: slide.point, at: { mark: s3-kkt }, target: { x: 0.50, y: 0.44 } }
-      - { id: pt-s3-3, type: slide.point, at: { mark: s3-bot }, target: { x: 0.81, y: 0.44 } }
-
-  - id: recap-and-handover
-    chapter: "အနှစ်ချုပ်နဲ့ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်း"
-    narration: >-
-      [[mark:s4-open]] သင်ခန်းစာ ၂၁ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
-      [[mark:s4-12]] ပထမ — Cut Property နဲ့ Cycle Property နှစ်ခုကို Cut-and-Paste Exchange Proof နဲ့
-      သက်သေပြခဲ့ပါတယ်။ ဒုတိယ — Kruskal plus Union-Find ဖြင့် Mesh ၉ ကြောင်း ၄၅ မှ MST ၅ ကြောင်း
-      ၁၈ အထိ ၆၀ ရာခိုင်နှုန်း လျှော့ချနိုင်ခဲ့ပါတယ်။
-      [[mark:s4-34]] တတိယ — Dense graph မှာ Prim O of V squared ပိုမြန်ပြီး Kruskal စောရပ်ရင်
-      Max-Spacing k-Clustering ရပါတယ်။ စတုတ္ထ — Borůvka Parallel MST နဲ့ Karger-Klein-Tarjan O of E
-      အထိ တိုးတက်နေပါပြီ။
-      [[mark:s4-try]] အခု Pause လုပ်ပြီး algorithm.js ထဲက GRAPH_EDGES မှာ edge 1-3 ရဲ့ weight 5 ကို
-      1 ပြောင်းကာ Build MST နှိပ်ပြီး ဘယ် Cut edge ပြောင်းသွားမလဲ ကိုယ်တိုင် စမ်းကြည့်ပါ။
-      [[mark:s4-next]] နောက်သင်ခန်းစာ ၂၂ မှာ Shortest Paths — Relaxation၊ Dijkstra၊ DAG-SP နဲ့
-      Bellman-Ford FX Arbitrage တို့ကို ဆက်လက် လေ့လာကြမယ် ခင်ဗျာ။
-    sources:
-      - {
-          title: "Kleinberg & Tardos §4.5–4.7 · CLRS 4e Ch. 21 · DPV §5.1 · Sedgewick §4.3",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-recap }
-      - { id: pt-s4-12, type: slide.point, at: { mark: s4-12 }, target: { x: 0.27, y: 0.40 } }
-      - { id: pt-s4-34, type: slide.point, at: { mark: s4-34 }, target: { x: 0.27, y: 0.68 } }
-      - { id: close-s4, type: slide.close, at: { mark: s4-try } }
-      - id: sel-try
-        type: editor.select
-        at: { mark: s4-try }
+        target:
+          by: testId
+          value: lab-title
+        textContains: MST Cut Property
+        retry:
+          maxAttempts: 3
+          delayMs: 500
+      - at:
+          mark: stop
+        id: at-stop
+        type: editor.point
         target:
           file: algorithm.js
-          text: "export const GRAPH_EDGES = ["
+          text: chosen.length === n - 1
           occurrence: 1
-      - id: expect-file-kr
+      - id: click-m2
+        type: preview.click
+        at:
+          mark: again
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: run-mst-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-18
+        type: expect.preview
+        at:
+          afterAction: click-m2
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: cost-mst
+        textContains: W=18
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: verify-again-mst-note
+        type: expect.preview
+        at:
+          afterAction: expect-18
+        target:
+          by: testId
+          value: mst-note
+        textContains: Union-Find
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: all
+        id: at-all
+        type: preview.point
+        target:
+          by: testId
+          value: cost-all
+  - id: fair
+    chapter: စာအုပ်ပွဲ ညဘက် မီးထွန်းဖို့
+    narration: |
+      [[mark:case-atfair]] ခု စာအုပ်ပွဲရဲ့ မြေပုံကို ကြည့်ပါ။ ညကျရင် မီးထွန်းထားတဲ့ လမ်းအတိုင်းပဲ သွားလို့ ရမယ်။
+      [[mark:case-coin]] လမ်းတစ်ယူနစ် မီးထွန်းရင် တစ်ကျပ်။ ဝင်ပေါက်ကနေ ဆိုင်သုံးဆိုင်လုံး ရောက်ဖို့ အနည်းဆုံး ဘယ်လောက် ကုန်မလဲ။
+      [[mark:case-toproad]] အပေါ်လမ်း နှစ်ကျပ်နဲ့ ဝင်ပေါက်ကနေ A ရောက်ပြီ။
+      [[mark:case-eastroad]] နောက်ထပ် နှစ်ကျပ်နဲ့ B ရောက်တယ်။
+      [[mark:case-lowroad]] ဒီဘက် နှစ်ကျပ်ပါ ထပ်သုံးလိုက်ရင် လေးနေရာလုံး ဆက်မိပြီ။ ခြောက်ကျပ်အောက်နဲ့ရော ရနိုင်မလား။
+      [[mark:case-gate]] တစ်လမ်းမှ နှစ်ကျပ်အောက် မရှိဘူး။ အနည်းဆုံး သုံးလမ်း လိုတယ်။ ဒါနဲ့ပဲ ခြောက်ကျပ်အောက် မရနိုင်တော့ဘူး။ ဒီငါးကျပ်တန် လမ်းကို ဘာလို့ ချန်ခဲ့လဲ မှတ်ထားပါ။
+    sources:
+      - title: Jeff Erickson — Algorithms, ch. 7 · Safe edges and spanning trees
+        url: https://jeffe.cs.illinois.edu/teaching/algorithms/book/07-mst.pdf
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, ch. 21 · Growing a minimum spanning tree
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    actions:
+      - at:
+          mark: case-atfair
+        id: at-case-atfair
+        type: pdf.show
+        page: 1
+      - at:
+          mark: case-coin
+        id: at-case-coin
+        type: pdf.highlight
+        target:
+          x: 0.75521
+          y: 0.63156
+          width: 0.09262
+          height: 0.07
+      - at:
+          mark: case-toproad
+        id: at-case-toproad
+        type: pdf.point
+        target:
+          x: 0.4286
+          y: 0.4418
+      - at:
+          mark: case-eastroad
+        id: at-case-eastroad
+        type: pdf.point
+        target:
+          x: 0.6167
+          y: 0.6566
+      - at:
+          mark: case-lowroad
+        id: at-case-lowroad
+        type: pdf.point
+        target:
+          x: 0.4286
+          y: 0.7492
+      - at:
+          mark: case-gate
+        id: at-case-gate
+        type: pdf.point
+        target:
+          x: 0.1615
+          y: 0.6566
+  - id: transfer
+    chapter: သုံးရွာဆီ ပြန်လာမယ်
+    narration: |
+      [[mark:yourturn]] သုံးရွာ ပုံကို ပြန်ယူပါ။ အခု ကုန်ကျစရိတ်နဲ့ သွယ်ထားတဲ့ လမ်းရေ နှစ်ခုလုံး ပြမယ်။
+      [[mark:open]] သုံးရွာလုံး ဆက်မိဖို့ လိုမယ့် လမ်းနှစ်ခုကို အရင် ရွေးထားပါ။
+      [[mark:see]] အဖြေ တိုက်ကြည့်မယ်။
+      [[mark:answer]] လမ်းနှစ်လမ်း၊ ကုန်ကျစရိတ် ငါး။
+      [[mark:edit]] ခုနက မယူဖြစ်တဲ့ တိုက်ရိုက်လမ်း လေးကို တစ် ပြောင်းကြည့်ပါ။ ဘယ်လမ်းကို ပြန်ဖြုတ်ရမလဲ။ သူ့ကို ပတ်လမ်းထဲမှာ ကိုယ်တိုင် ညွှန်ပြကြည့်ပါ။
+    sources:
+      - title: Dasgupta, Papadimitriou & Vazirani — Algorithms, §5.1 · The cut property and Kruskal’s algorithm
+        url: https://people.eecs.berkeley.edu/~vazirani/algorithms/chap5.pdf
+    actions:
+      - id: leave-yourturn
+        type: pdf.close
+        at:
+          mark: yourturn
+      - id: open-trial
+        type: workspace.openFile
+        path: try.js
+        at:
+          mark: yourturn
+          offsetMs: 1250
+      - id: click-try-case
+        type: preview.click
+        at:
+          mark: open
+        target:
+          by: testId
+          value: try-case
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-input
+        type: expect.preview
+        at:
+          afterAction: click-try-case
+        target:
+          by: testId
+          value: try-input
+        textContains: "4"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: click-try-check
+        type: preview.click
+        at:
+          mark: see
+        target:
+          by: testId
+          value: try-check
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-result
+        type: expect.preview
+        at:
+          afterAction: click-try-check
+        target:
+          by: testId
+          value: try-result
+        textContains: 2 / 5
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: check-input
         type: expect.file
-        at: { afterAction: sel-try }
-        path: algorithm.js
-        contains: "if (dsu.union(e.u, e.v))"
-
+        at:
+          afterAction: verify-try-result
+        path: try.js
+        contains: direct = 4
+      - at:
+          mark: answer
+        id: at-answer
+        type: preview.point
+        target:
+          by: testId
+          value: try-result
+      - at:
+          mark: edit
+        id: at-edit
+        type: editor.point
+        target:
+          file: try.js
+          text: 4;
+          occurrence: 1
 checks:
-  - { type: timing.p95Ms, max: 300 }
+  - type: timing.p95Ms
+    max: 300

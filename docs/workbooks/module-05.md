@@ -1,12 +1,30 @@
-# Module 5 Companion Workbook — Dynamic Programming: DAGs, Sequences, Intervals & Bitmasks
+# Module 5 · Dynamic programming
 
-> **သက်ဆိုင်ရာ သင်ခန်းစာများ:** `algo-16-dp-foundations-dag` · `algo-17-sequence-dp-alignment` · `algo-18-knapsack-interval-dp` · `algo-19-tree-bitmask-dp`
-> **အဓိက ကျမ်းကိုးစာအုပ်များ:** CLRS 4e (Ch. 14) · Kleinberg & Tardos (_Algorithm Design_, Ch. 6 & §10.2) · DPV (_Algorithms_, Ch. 6) · Jeff Erickson (_Algorithms_, Ch. 3) · Tim Roughgarden (_Algorithms Illuminated_, Pt. 3 & Pt. 4 Ch. 21)
-> **အကြံပြု လေ့လာချိန်:** ၄ – ၅ နာရီ
+[သင်ခန်းစာမြေပုံ](../algorithm-design-course.md) · [စမ်းမယ်](../algorithm-design-review.html#lab/18) · [မှတ်စု](../algorithm-design-review.html#notes/18) · [ပုစ္ဆာစာအုပ်](./README.md)
 
----
+## တစ်ပုံးကို နှစ်ခါ ရောင်းမိလား
 
-## Pre-Flight DP Design Checklist (Erickson's 2-Step Recipe)
+နှစ်ကီလို ပုံးတစ်ပုံးက ငါးမှတ်တန်တယ်။ ဒီတစ်ပုံးတည်းပဲ ရှိတယ်။ လှည်းက လေးကီလို ဆံ့တယ်။ ဇယားကို `0 0 0 0 0` နဲ့ စပြီး ၂၊ ၃၊ ၄ ကီလို အစဉ်အတိုင်း ဖြည့်ရင် ဘယ်အကွက်မှာ အမှား စမလဲ။
+
+<details>
+<summary>အရင် ခန့်မှန်းပြီးမှ ဖွင့်ပါ</summary>
+
+နှစ်ကီလိုမှာ ၅ မှတ် ရေးမယ်။ သုံးကီလိုမှာလည်း ၅ မှတ်။ လေးကီလိုမှာ နှစ်ကီလိုအကွက်ကို ပြန်ဖတ်လိုက်ရင် အသစ်ထည့်ထားတဲ့ ၅ မှတ် ထပ်ပါသွားပြီး ၁၀ ဖြစ်သွားမယ်။ ပုံးက တစ်ပုံးတည်း ရှိတာ။ ၄၊ ၃၊ ၂ အစဉ်နဲ့ နောက်ပြန်ဖြည့်ရင် မှန်တဲ့ `0 0 5 5 5` ကို ရမယ်။
+
+</details>
+
+**တစ်ချက် ပြောင်းမယ်။** ဒီပုံးမျိုး အကန့်အသတ်မရှိ ယူလို့ရရင် အမှားလို့ ခုနက သတ်မှတ်ခဲ့တဲ့ ရလဒ်က ဘာဖြစ်သွားမလဲ။
+
+<details>
+<summary>ပြောင်းပြီးရင်</summary>
+
+ပုံးနှစ်ပုံး တကယ်ယူခွင့် ရသွားတော့ ၁၀ မှတ်က မှန်ပြီ။
+
+</details>
+
+**ကိုယ်တိုင် စမ်းဖို့** [16](../algorithm-design-review.html#16) · [17](../algorithm-design-review.html#17) · [18](../algorithm-design-review.html#18) · [19](../algorithm-design-review.html#19)
+
+## DP Design Checklist (Erickson's 2-Step Recipe)
 
 | အဆင့်                       | မေးရမည့် မေးခွန်း                                                           | အဖြစ်များသော အမှား                                                   |
 | :------------------------ | :---------------------------------------------------------------------- | :----------------------------------------------------------------- |
@@ -17,9 +35,11 @@
 
 ---
 
-## Problem 1 (`★☆☆☆☆` — Why Shortest Path Has Optimal Substructure While Longest Simple Path Fails)
+## Problem 1 · Why Shortest Path Has Optimal Substructure While Longest Simple Path Fails
 
-**Reference:** _CLRS 4e_ §14.3 (Fig. 14.4) · _Erickson_ Ch. 3
+ပြန်ကြည့်ဖို့ [16](../algorithm-design-review.html#notes/16)
+
+_CLRS 4e_ §14.3 (Fig. 14.4) · _Erickson_ Ch. 3
 
 4-node directed graph $V = \{q, r, s, t\}$ တွင် edges $q \leftrightarrow r$, $r \leftrightarrow t$, $t \leftrightarrow s$, $s \leftrightarrow q$ (2-way square cycle!) ရှိသည် ဆိုပါစို့။
 
@@ -27,21 +47,21 @@
 2. ဘာကြောင့် Shortest Simple Path (No negative cycles) တွင်မူ Subpath နှစ်ခုက Vertex တစ်ခု မျှဝေမိလျှင် Cut-and-paste လုပ်ပြီး ပိုတိုအောင် ဖြတ်နိုင်သဖြင့် Optimal Substructure အမြဲ မှန်သနည်း သက်သေပြပါ။
 
 <details>
-<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+<summary>အရိပ်အမြွက် ၁</summary>
 
 Longest Simple Path တွင် Subproblem နှစ်ခုသည် Vertex resource ကို **မျှဝေသုံးစွဲနေရသည် (not independent!)** — ဘယ်ဘက် subpath တွင် $s, t$ ကို သုံးလိုက်လျှင် ညာဘက် subpath တွင် ထပ်သုံးခွင့် မရှိတော့ပါ!
 
 </details>
 
 <details>
-<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+<summary>အရိပ်အမြွက် ၂</summary>
 
 Shortest Path တွင် $s \rightsquigarrow u$ နှင့် $u \rightsquigarrow t$ နှစ်ခုလုံး အတိုဆုံးဖြစ်နေပြီး ၎င်းတို့က တခြား vertex $w$ တွင် ဆုံမိခဲ့လျှင် $w \rightsquigarrow u \rightsquigarrow w$ cycle (weight $\ge 0$) ကို ဖြတ်ထုတ်လိုက်နိုင်သဖြင့် ပိုမရှည်သွားပါ — ထို့ကြောင့် Non-negative shortest path တွင် Vertex collision သည် ပြဿနာ မဖြစ်!
 
 </details>
 
 <details>
-<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် သက်သေပြချက်</summary>
+<summary>ကိုယ်တိုင် စမ်းပြီးမှ အဖြေ ကြည့်ပါ</summary>
 
 1. **Failure of Optimal Substructure (CLRS §14.3):** On the bidirectional 4-cycle $q \leftrightarrow r \leftrightarrow t \leftrightarrow s \leftrightarrow q$:
    - The longest simple path $q \rightsquigarrow t$ has length $2$ (e.g., $q \to r \to t$).
@@ -53,9 +73,11 @@ Shortest Path တွင် $s \rightsquigarrow u$ နှင့် $u \rightsquig
 
 ---
 
-## Problem 2 (`★★☆☆☆` — Weighted Interval Scheduling in $O(n \log n)$ with Solution Reconstruction)
+## Problem 2 · Weighted Interval Scheduling in $O(n \log n)$ with Solution Reconstruction
 
-**Reference:** _Kleinberg & Tardos_ §6.1–6.2
+ပြန်ကြည့်ဖို့ [16](../algorithm-design-review.html#notes/16)
+
+_Kleinberg & Tardos_ §6.1–6.2
 
 Job တစ်ခုစီတွင် `(id, start, end, weight)` ရှိသည်။ Unweighted Greedy EFT သည် Weight ကြီးသော Job ကို ကျော်သွားနိုင်သဖြင့် ကျရှုံးသည်။
 
@@ -63,21 +85,21 @@ Job တစ်ခုစီတွင် `(id, start, end, weight)` ရှိသည
 2. `OPT` Table မှ **ရွေးချယ်လိုက်သော Job IDs အစစ်** ကို Backtrack ပြန်ထုတ်ပေးသော `weightedIntervalScheduling(jobs)` ကို ရေးသားစမ်းသပ်ပါ။
 
 <details>
-<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+<summary>အရိပ်အမြွက် ၁</summary>
 
 1-indexed `dp[0..n]` (`dp[0] = 0`) ထားပါ။ Job $j$ (0-indexed `sorted[j-1]`) အတွက် `ends[0..j-2]` ထဲတွင် `end <= sorted[j-1].start` ဖြစ်သည့် အကြီးဆုံး index ကို Binary Search ဖြင့် ရှာပြီး `p[j]` (1-indexed, မရှိလျှင် `0`) သတ်မှတ်ပါ။
 
 </details>
 
 <details>
-<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+<summary>အရိပ်အမြွက် ၂</summary>
 
 Reconstruction: `let j = n; while (j > 0)`: အကယ်၍ `sorted[j-1].weight + dp[p[j]] >= dp[j-1]` ဖြစ်လျှင် `sorted[j-1]` ကို ရွေးပြီး `j = p[j]` သို့ ခုန်ပါ၊ မဟုတ်လျှင် `j -= 1` သို့ ဆုတ်ပါ။
 
 </details>
 
 <details>
-<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် Reference Code</summary>
+<summary>ကိုယ်တိုင် စမ်းပြီးမှ အဖြေ ကြည့်ပါ</summary>
 
 ### Correctness & Complexity
 
@@ -86,6 +108,7 @@ Every optimal subset of $\{1, \dots, j\}$ either **excludes** $j$ (optimal value
 ### Reference Implementation
 
 ```js
+// Ties take the last job here. The fair example skips it. Both choices are optimal.
 function weightedIntervalScheduling(jobs) {
   const sorted = [...jobs].sort((a, b) => a.end - b.end);
   const n = sorted.length;
@@ -138,15 +161,17 @@ console.assert(
 
 ---
 
-## Problem 3 (`★★★☆☆` — Edit Distance $O(\min(m,n))$ Space & $O(n \log n)$ Patience-Sorting LIS)
+## Problem 3 · Edit Distance $O(\min(m,n))$ Space & $O(n \log n)$ Patience-Sorting LIS
 
-**Reference:** _Kleinberg & Tardos_ §6.6–6.7 · _DPV_ §6.3 · _CLRS 4e_ §14.4
+ပြန်ကြည့်ဖို့ [17](../algorithm-design-review.html#notes/17)
+
+_Kleinberg & Tardos_ §6.6–6.7 · _DPV_ §6.3 · _CLRS 4e_ §14.4
 
 1. **Linear-Space Edit Distance (`editDistanceLinearSpace(a, b)`):** Levenshtein Edit Distance (insert = 1, delete = 1, substitute = 1) ကို $O(mn)$ table အစား **2-row Rolling Array** ဖြင့် $O(\min(m, n))$ space တည်းနှင့် တွက်ပါ။ _(Hirschberg 1975 ၏ Divide-and-Conquer midpoint splitting ဖြင့် Alignment path ကိုပါ $O(m+n)$ space ဖြင့် ပြန်ဖော်နိုင်ပုံကို ရှင်းပြပါ။)_
 2. **$O(n \log n)$ Longest Increasing Subsequence (`lisFast(nums)`):** `tails[len]` = အရှည် `len + 1` ရှိသော Increasing subsequence များအားလုံးထဲမှ **အငယ်ဆုံး နောက်ဆုံးကိန်း** ဟူသော Invariant ကို သုံး၍ Binary Search ဖြင့် $O(n \log n)$ တွက်ပြီး Actual LIS sequence ကိုပါ ပြန်ထုတ်ပေးပါ။
 
 <details>
-<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+<summary>အရိပ်အမြွက် ၁</summary>
 
 1. String နှစ်ခုထဲမှ အတိုဆုံးကို Column (`b`) ထားပါ။ `prev[0..n]` နှင့် `curr[0..n]` array နှစ်ခုသာ သုံးပြီး Row တစ်ခုပြီးတိုင်း Swap လုပ်ပါ။
 2. `lisFast`: `tailsIdx[len]` တွင် value အစား **index** ကို သိမ်းပြီး `parent[i] = tailsIdx[pos - 1]` ချိတ်ထားလျှင် နောက်ဆုံး `tailsIdx[tailsIdx.length - 1]` မှ `parent` အတိုင်း ပြန်လိုက်ရုံဖြင့် Exact LIS ရသည်!
@@ -154,14 +179,14 @@ console.assert(
 </details>
 
 <details>
-<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+<summary>အရိပ်အမြွက် ၂</summary>
 
-Hirschberg's trick: `a` ကို အလယ် `mid = m / 2` မှ ခွဲပြီး ဘယ်တစ်ဝက် `a[0..mid]` ကို Forward rolling DP၊ ညာတစ်ဝက် `a[mid..m]` ကို Reverse rolling DP တွက်ကာ `f[j] + g[n - j]` အနည်းဆုံးဖြစ်သော `j*` ကို ရှာသည်။ ထို့နောက် $(0,0) \to (\text{mid}, j^_)$ နှင့် $(\text{mid}, j^_) \to (m, n)$ ကို Recurse လုပ်လျှင် စုစုပေါင်း အချိန် $= mn + \frac{1}{2}mn + \frac{1}{4}mn + \dots = 2mn = O(mn)$ နှင့် Space $O(m + n)$!
+For reconstruction, split the longer input at index `mid`. Compute distances to each prefix of the other input from `a.slice(0, mid)`. Work backwards from the end using `a.slice(mid)` to price the remaining suffixes. A split $j^{\star}$ minimizing $f[j]+g[n-j]$ lies on an optimal path. Recurse on those two rectangles, releasing the old rows first. Their combined area roughly halves at each level, giving $O(mn)$ time and $O(m+n)$ space including the recovered alignment.
 
 </details>
 
 <details>
-<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် Reference Code</summary>
+<summary>ကိုယ်တိုင် စမ်းပြီးမှ အဖြေ ကြည့်ပါ</summary>
 
 ### Reference Implementation
 
@@ -221,15 +246,17 @@ for (let i = 1; i < lis.length; i += 1) console.assert(lis[i - 1] < lis[i], "Str
 
 ---
 
-## Problem 4 (`★★★★☆` — 0/1 Knapsack Pseudo-Polynomial Proof & Matrix-Chain Diagonal Interval DP)
+## Problem 4 · 0/1 Knapsack Pseudo-Polynomial Proof & Matrix-Chain Diagonal Interval DP
 
-**Reference:** _CLRS 4e_ §14.2 · _DPV_ §6.4–6.5
+ပြန်ကြည့်ဖို့ [18](../algorithm-design-review.html#notes/18)
+
+_CLRS 4e_ §14.2 · _DPV_ §6.4–6.5
 
 1. **Pseudo-Polynomial Proof:** 0/1 Knapsack DP ၏ Runtime $O(nW)$ သည် Capacity $W$ ကို Binary ဖြင့် ရေးသားရသော Input bit-length $b = \lceil \log_2(W + 1) \rceil$ နှင့် ယှဉ်လိုက်လျှင် $O(n \cdot 2^b)$ — **Exponential in input size!** — ဖြစ်ကြောင်း ရှင်းပြပြီး၊ 1D Space-optimized 0/1 Knapsack တွင် Capacity loop ကို ဘာကြောင့် **ညာမှ ဘယ် (`w = W` down to `wt`)** ပတ်ရသနည်း ရှင်းပြပါ။
 2. **Matrix-Chain Multiplication ($O(n^3)$):** Matrix dimensions `p = [30, 35, 15, 5, 10, 20, 25]` (CLRS Fig. 14.5!) အတွက် အနည်းဆုံး Scalar multiplications (`15,125`) နှင့် Optimal Parenthesization `((A1(A2A3))((A4A5)A6))` ကို Diagonal Interval DP ဖြင့် ရေးသားထုတ်ဖော်ပါ။
 
 <details>
-<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+<summary>အရိပ်အမြွက် ၁</summary>
 
 1. 1D array ကို `w = wt` မှ `W` (ဘယ်မှညာ) ပတ်လျှင် `dp[w - wt]` သည် လက်ရှိ Item $i$ ကို ထည့်ပြီးသား အသစ်တန်ဖိုး ဖြစ်နေ၍ Item $i$ ကို အကြိမ်ကြိမ် ယူမိသော **Unbounded Knapsack** ဖြစ်သွားမည်! ညာမှဘယ် (`W` down to `wt`) ပတ်မှသာ `dp[w - wt]` သည် ယခင် Row $i-1$ တန်ဖိုး ဖြစ်နေမည်။
 2. Matrix Chain: Interval length `len = 2 .. n` အပြင် loop ဖြင့် `m[i][j] = min_{i <= k < j} (m[i][k] + m[k+1][j] + p[i]*p[k+1]*p[j+1])` (0-indexed matrices) တွက်ပြီး Split point `s[i][j] = k` သိမ်းပါ။
@@ -237,14 +264,14 @@ for (let i = 1; i < lis.length; i += 1) console.assert(lis[i - 1] < lis[i], "Str
 </details>
 
 <details>
-<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+<summary>အရိပ်အမြွက် ၂</summary>
 
 CLRS Fig. 14.5: $n = 6$ matrices ($30\times 35, 35\times 15, 15\times 5, 5\times 10, 10\times 20, 20\times 25$). `buildParens(i, j)` သည် `i === j` တွင် `A${i+1}`, မဟုတ်လျှင် `(${buildParens(i, s[i][j])}${buildParens(s[i][j]+1, j)})` ပြန်ပေးသည်။
 
 </details>
 
 <details>
-<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် Reference Code</summary>
+<summary>ကိုယ်တိုင် စမ်းပြီးမှ အဖြေ ကြည့်ပါ</summary>
 
 ### Pseudo-Polynomial Analysis
 
@@ -299,15 +326,17 @@ console.assert(mcm.parens === "((A1(A2A3))((A4A5)A6))", `Parens: ${mcm.parens}`)
 
 ---
 
-## Problem 5 (`★★★★★` — Tree DP $O(V)$ & Held-Karp Bitmask TSP $O(n^2 2^n)$ with Exact Tour Recovery)
+## Problem 5 · Tree DP $O(V)$ & Held-Karp Bitmask TSP $O(n^2 2^n)$ with Exact Tour Recovery
 
-**Reference:** _DPV_ §6.6–6.7 · _Kleinberg & Tardos_ §10.2 · _Roughgarden_ Pt. 4 Ch. 21
+ပြန်ကြည့်ဖို့ [19](../algorithm-design-review.html#notes/19)
+
+_DPV_ §6.7 · _Kleinberg & Tardos_ §10.2 · [Held & Karp, A Dynamic Programming Approach to Sequencing Problems](https://epubs.siam.org/doi/10.1137/0110015)
 
 1. **Tree Maximum Weight Independent Set ($O(V)$):** General graph တွင် NP-Complete ဖြစ်သော်လည်း Tree ပေါ်တွင် Post-order DP နှစ်ခု (`take[u]`, `skip[u]`) ဖြင့် Linear time $O(V)$ ရကြောင်း `treeMWIS(weights, edges)` ရေးပါ။
 2. **Held-Karp Bitmask TSP ($O(n^2 2^n)$):** Brute-force $(n-1)!$ ($n=20 \implies 1.2 \times 10^{17}$) ကို Exponential-but-feasible $O(n^2 2^n)$ သို့ လျှော့ချပေးသော Bitmask DP `dp[mask][u]` (city 0 မှ စ၍ `mask` ထဲရှိ မြို့များအားလုံး ရောက်ပြီး `u` တွင် ဆုံးသော အတိုဆုံးလမ်း) နှင့် **Exact Tour Path Reconstruction** ကို ရေးသားစမ်းသပ်ပါ။
 
 <details>
-<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+<summary>အရိပ်အမြွက် ၁</summary>
 
 1. Tree DP:
    - `take[u] = w[u] + sum(skip[c] for child c of u)` (`u` ကို ယူလျှင် ကလေးတစ်ဦးမျှ မယူရ)
@@ -317,14 +346,14 @@ console.assert(mcm.parens === "((A1(A2A3))((A4A5)A6))", `Parens: ${mcm.parens}`)
 </details>
 
 <details>
-<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+<summary>အရိပ်အမြွက် ၂</summary>
 
 TSP tour ပြန်ဖော်ရန် `parent[mask][u]` တွင် ရှေ့မြို့ `prev` ကို သိမ်းထားပါ။ Full mask `(1 << n) - 1` တွင် `dp[full][u] + dist[u][0]` အနည်းဆုံးဖြစ်သော `bestLast` မှ နောက်ပြန်လိုက်လျှင် Exact Hamiltonian Tour `[0, ..., bestLast, 0]` ရသည်!
 
 </details>
 
 <details>
-<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် Reference Code</summary>
+<summary>ကိုယ်တိုင် စမ်းပြီးမှ အဖြေ ကြည့်ပါ</summary>
 
 ### Reference Implementation (Tree MWIS + Held-Karp Bitmask TSP)
 
@@ -430,10 +459,12 @@ console.assert(
 
 ---
 
-## Module 5 Mastery Self-Audit
+## Module 5 · ကိုယ့်ကိုယ်ကို စစ်မယ်
 
 - [ ] Subproblem DAG နှင့် Optimal Substructure ပျက်သော ဥပမာ (Longest Simple Path) ကို ရှင်းပြနိုင်ပြီ။
 - [ ] Weighted Interval Scheduling (`p[j]` binary search + reconstruction) ကို $O(n \log n)$ ဖြင့် ရေးနိုင်ပြီ။
 - [ ] Edit Distance 2-Row Rolling Array ($O(\min(m,n))$ space) နှင့် $O(n \log n)$ Patience LIS ကို ရေးတတ်ပြီ။
 - [ ] 0/1 Knapsack ဘာကြောင့် Pseudo-polynomial ဖြစ်ကြောင်းနှင့် 1D loop ညာမှဘယ် ပတ်ရကြောင်း ရှင်းပြနိုင်ပြီ။
 - [ ] Tree Post-Order DP နှင့် Held-Karp Bitmask TSP ($O(n^2 2^n)$) ကို Tour Reconstruction ပါ ရေးနိုင်ပြီ။
+
+[အပတ်စဉ် အစီအစဉ်](./README.md) · [စာအုပ်ပွဲ](./festival.md) · [မူရင်း ဖတ်စရာ](../algorithm-design-reference.md)

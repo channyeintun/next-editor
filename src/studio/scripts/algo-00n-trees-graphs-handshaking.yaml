@@ -1,11 +1,11 @@
 schemaVersion: 1
 lesson:
   slug: algo-00n-trees-graphs-handshaking
-  title: "Module 0 · Lesson 00n: Graphs နဲ့ Trees အခြေခံ — အစက်၊ မျဉ်း၊ Handshaking နဲ့ အမြင့်"
+  title: "Module 0 · Lesson 00n: Trees & graphs — လမ်းတစ်ကြောင်း ဖြုတ်တာနဲ့ ဘာလို့ နှစ်ခု လျော့သွားလဲ"
   locale: my-MM
   workspace:
     lessonType: javascript
-    name: Module 0 (00n) — Graph & Tree Inspector Lab
+    name: 00n · Trees & graphs
     entryFilePath: algorithm.js
     files:
       package.json: |
@@ -21,9 +21,8 @@ lesson:
           },
           "version": "1.0.0"
         }
-      index.html: >
+      index.html: |
         <!doctype html>
-
         <html lang="en">
           <head>
             <meta charset="UTF-8" />
@@ -33,8 +32,19 @@ lesson:
           </head>
           <body>
             <main class="lab">
+              <details id="try-it">
+                <summary data-testid="try-case"><span>00N &nbsp; / &nbsp; Try it</span><span>Back to lab</span></summary>
+                <h2 lang="my">အရွက် ရှစ်ခုလိုတဲ့ binary tree မှာ အမြစ်ကနေ အဝေးဆုံး အရွက်အထိ အနည်းဆုံး မျဉ်း ဘယ်နှကြောင်း လိုမလဲ။</h2>
+                <p>try.js</p>
+                <pre data-testid="try-input"></pre>
+                <button type="button" data-testid="try-check">Check prediction</button>
+                <div hidden>
+                  <p>Minimum height in edges</p>
+                  <output data-testid="try-result" aria-live="polite"></output>
+                  <p lang="my">try.js မှာ 8 ကို 9 ပြောင်းပါ။ အရွက် တစ်ခုအတွက်ပဲ အမြင့် တိုးရတာ ဘာကြောင့်လဲ။</p>
+                </div>
+              </details>
               <header class="head">
-                <div class="eyebrow">MODULE 0 · LESSON 00n</div>
                 <h1 data-testid="lab-title">Graph &amp; Tree Inspector</h1>
               </header>
 
@@ -65,11 +75,9 @@ lesson:
             <script type="module" src="./main.js"></script>
           </body>
         </html>
-      styles.css: >
+      styles.css: |
         :root { color-scheme: dark; }
-
         * { box-sizing: border-box; }
-
         body {
           margin: 0;
           padding: 16px;
@@ -77,18 +85,14 @@ lesson:
           color: #eef3fa;
           font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
         }
-
         .lab { display: flex; flex-direction: column; gap: 12px; max-width: 520px; margin: 0 auto; }
-
         .eyebrow {
           font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
           font-size: 11px;
           letter-spacing: 0.12em;
           color: #f6c453;
         }
-
         h1 { margin: 2px 0 0; font-size: 18px; }
-
         .card {
           background: #131c2e;
           border: 1px solid rgba(255, 255, 255, 0.1);
@@ -98,15 +102,12 @@ lesson:
           flex-direction: column;
           gap: 10px;
         }
-
         .row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-
         .label {
           font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
           font-size: 11px;
           color: #9fb0c8;
         }
-
         .badge {
           font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
           font-size: 11px;
@@ -114,11 +115,8 @@ lesson:
           padding: 3px 8px;
           border-radius: 999px;
         }
-
         .badge.warn { background: rgba(246, 196, 83, 0.16); color: #f6c453; border: 1px solid rgba(246, 196, 83, 0.4); }
-
         .badge.ok { background: rgba(95, 211, 167, 0.14); color: #5fd3a7; border: 1px solid rgba(95, 211, 167, 0.35); }
-
         .canvas {
           width: 100%;
           height: 150px;
@@ -126,9 +124,7 @@ lesson:
           border: 1px solid rgba(255, 255, 255, 0.08);
           border-radius: 10px;
         }
-
         .controls { display: flex; gap: 8px; }
-
         .btn {
           border-radius: 8px;
           padding: 6px 12px;
@@ -137,14 +133,9 @@ lesson:
           cursor: pointer;
           border: 1px solid transparent;
         }
-
         .btn.gold { background: #f6c453; color: #0b101b; }
-
-        .btn.quiet { flex: 1; background: rgba(110, 181, 255, 0.12); color: #93c5fd; border-color: rgba(110, 181, 255,
-        0.3); }
-
+        .btn.quiet { flex: 1; background: rgba(110, 181, 255, 0.12); color: #93c5fd; border-color: rgba(110, 181, 255, 0.3); }
         .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-
         .stat {
           background: #0d1422;
           border: 1px solid rgba(255, 255, 255, 0.08);
@@ -154,29 +145,66 @@ lesson:
           font-size: 11.5px;
           color: #9fb0c8;
         }
-
         .stat strong { color: #5fd3a7; }
-
         .note { margin: 0; font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+
+        #try-it summary {
+          color: #88e8d1;
+          cursor: pointer;
+          width: fit-content;
+          font: 700 14px/2 system-ui, sans-serif;
+        }
+        #try-it[open] { padding: 6px 4px; text-align: left; color: #e6eff7; }
+        #try-it[open] ~ *, #try-it[open] summary span:first-child,
+        #try-it:not([open]) summary span:last-child { display: none; }
+        #try-it h2, #try-it p {
+          font: 500 16px/1.85 "Noto Sans Myanmar", system-ui, sans-serif;
+          margin: 20px 0 6px;
+          text-transform: none;
+          letter-spacing: normal;
+        }
+        #try-it h2 { font-size: 19px; font-weight: 700; }
+        #try-it pre, #try-it output {
+          display: block;
+          margin: 2px 0 20px;
+          padding: 14px 12px;
+          border-radius: 10px;
+          background: #172b40;
+          color: #ffcf86;
+          font: 600 18px/1.5 Menlo, monospace;
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+        }
+        #try-it output { color: #88e8d1; font-size: 22px; }
+        #try-it button {
+          cursor: pointer;
+          background: #88e8d1;
+          color: #102732;
+          border: none;
+          font: 700 16px/1.3 system-ui, sans-serif;
+          border-radius: 8px;
+          padding: 12px 16px;
+        }
       algorithm.js: |
         // Lesson 00n: Handshaking Lemma & Binary Tree Min Height
         export const LEAVES = 8;
 
         // 1) Handshaking Lemma: sum of all degrees = 2 * |E|
         export function sumDegrees(edgeCount) {
-          return -1;
+          let degreeSum = -1;
+          return degreeSum;
         }
 
         // 2) Binary tree with L leaves needs height >= ceil(log2(L))
         export function minTreeHeight(leaves = LEAVES) {
-          return -1;
+          let height = -1;
+          return height;
         }
-      main.js: >
+      main.js: |
+        import { leaves as trialInput, check as evaluateTrial } from "./try.js";
         import { LEAVES, minTreeHeight, sumDegrees } from "./algorithm.js";
 
-
         const NS = "http://www.w3.org/2000/svg";
-
         const NODES = [
           { id: "A", x: 180, y: 28 },
           { id: "B", x: 96, y: 78 },
@@ -184,29 +212,20 @@ lesson:
           { id: "D", x: 52, y: 126 },
           { id: "E", x: 148, y: 126 },
         ];
-
         const TREE_EDGES = [
           [0, 1],
           [0, 2],
           [1, 3],
           [1, 4],
         ];
-
         const CYCLE_EDGE = [1, 2];
 
-
         let hasCycle = true;
-
         const graphSvg = document.querySelector('[data-testid="graph-svg"]');
-
         const badge = document.querySelector('[data-testid="graph-badge"]');
-
         const statDeg = document.querySelector('[data-testid="stat-deg"]');
-
         const statHeight = document.querySelector('[data-testid="stat-height"]');
-
         const graphNote = document.querySelector('[data-testid="graph-note"]');
-
 
         function svgEl(tag, attrs, text) {
           const el = document.createElementNS(NS, tag);
@@ -215,9 +234,10 @@ lesson:
           return el;
         }
 
-
         function renderGraph() {
           graphSvg.replaceChildren();
+          statDeg.textContent = "Σ deg(v): —";
+          graphNote.textContent = "Analyze Graph ကို နှိပ်ပြီး ဒီပုံကို စစ်ကြည့်ပါ။";
           const edges = hasCycle ? [...TREE_EDGES, CYCLE_EDGE] : TREE_EDGES;
           for (const [u, v] of edges) {
             const isCyc = hasCycle && u === 1 && v === 2;
@@ -233,8 +253,15 @@ lesson:
               }),
             );
           }
+          if (hasCycle) {
+            const [u, v] = CYCLE_EDGE.map(i => NODES[i]);
+            graphSvg.appendChild(svgEl("circle", {
+              "data-testid": "edge-12", cx: (u.x + v.x) / 2, cy: (u.y + v.y) / 2,
+              r: 5, fill: "#f48b7c"
+            }));
+          }
           for (const n of NODES) {
-            graphSvg.appendChild(svgEl("circle", { cx: n.x, cy: n.y, r: 14, fill: "#132520", stroke: "#5fd3a7", "stroke-width": 2 }));
+            graphSvg.appendChild(svgEl("circle", { "data-testid": `node-${NODES.indexOf(n)}`, cx: n.x, cy: n.y, r: 14, fill: "#132520", stroke: "#5fd3a7", "stroke-width": 2 }));
             graphSvg.appendChild(
               svgEl("text", { x: n.x, y: n.y + 4, "text-anchor": "middle", fill: "#eef3fa", "font-size": 12, "font-weight": 800, "font-family": "ui-monospace,monospace" }, n.id),
             );
@@ -244,19 +271,16 @@ lesson:
           badge.textContent = hasCycle ? `V=5 · E=${eCount} · HAS CYCLE` : `V=5 · E=${eCount} · TREE (V−1 ✓)`;
         }
 
-
         document.querySelector('[data-testid="btn-prune"]').addEventListener("click", () => {
           hasCycle = false;
           renderGraph();
         });
-
         document.querySelector('[data-testid="btn-reset"]').addEventListener("click", () => {
           hasCycle = true;
           renderGraph();
         });
-
         document.querySelector('[data-testid="btn-analyze"]').addEventListener("click", () => {
-          const eCount = TREE_EDGES.length;
+          const eCount = TREE_EDGES.length + (hasCycle ? 1 : 0);
           const degSum = sumDegrees(eCount);
           const h = minTreeHeight(LEAVES);
           if (degSum < 0 || h < 0) {
@@ -271,272 +295,410 @@ lesson:
             `မျဉ်း ${eCount} ချောင်းမို့ Degree ပေါင်းလဒ် ${degSum}၊ အရွက် ${LEAVES} ခုအတွက် Binary Tree အမြင့် အနည်းဆုံး ${h} လိုပါတယ်။`;
         });
 
-
         renderGraph();
-      study-notes.md: >
-        # Lesson 00n Notes — Graphs, Trees, Handshaking & DAGs
 
+        // Remember the open exercise when Vite reloads an edit to try.js.
+        const trial = document.querySelector("#try-it");
+        const outcome = trial.querySelector("output");
+        trial.querySelector("pre").textContent = "leaves = " + JSON.stringify(trialInput);
+        function revealTrial() {
+          outcome.textContent = String(evaluateTrial());
+          outcome.parentElement.hidden = false;
+          location.hash = "checked";
+        }
+        trial.querySelector("button").addEventListener("click", revealTrial);
+        trial.addEventListener("toggle", () => {
+          if (!trial.open) {
+            outcome.parentElement.hidden = true;
+            location.hash = "";
+          }
+        });
+        if (location.hash === "#checked") {
+          trial.open = true;
+          revealTrial();
+        }
+      study-notes.md: |
+        # 00n · Trees & graphs
 
-        - **Graph** $G = (V, E)$: Vertices $V$ (dots) connected by Edges $E$ (lines).
+        လမ်းတစ်ကြောင်း ဖြုတ်တာနဲ့ ဘာလို့ နှစ်ခု လျော့သွားလဲ။
 
-        - **Handshaking Lemma:** Every edge touches 2 vertices $\implies \sum_{v \in V} \deg(v) = 2|E|$.
+        **မြို့ကနေ ရေရင် လမ်းတစ်ကြောင်းဟာ အစွန်းနှစ်ဖက်မှာ တစ်ခါစီ ပါတယ်။**
 
-        - **Tree:** Connected graph with NO cycles $\implies |E| = |V| - 1$ always!
+        ## ကိုယ်တိုင် စမ်းကြည့်ပါ
 
-        - **Binary Tree Height:** Level $d$ holds at most $2^d$ nodes $\implies L$ leaves require height $h \ge \lceil
-        \log_2 L \rceil$.
+        အရွက် ရှစ်ခုလိုတဲ့ binary tree မှာ အမြစ်ကနေ အဝေးဆုံး အရွက်အထိ အနည်းဆုံး မျဉ်း ဘယ်နှကြောင်း လိုမလဲ။
 
-        - **DAG (Directed Acyclic Graph):** One-way arrows with no cycle (the skeleton of TopoSort & Dynamic
-        Programming).
+        1. အဖြေ မဖွင့်ခင် ကိုယ်ထင်တာနဲ့ ဘာကြောင့်လဲ ဆိုတာကို ရေးထားပါ။
+        2. Preview ထဲက **Try it** ကို ဖွင့်ပြီး **Check prediction** နဲ့ တိုက်ကြည့်ပါ။
+        3. try.js မှာ 8 ကို 9 ပြောင်းပါ။ အရွက် တစ်ခုအတွက်ပဲ အမြင့် တိုးရတာ ဘာကြောင့်လဲ။
+        4. အဖြေ နှစ်ခု ကွာခြားတာကို ရှင်းပြတဲ့ စာကြောင်းကို algorithm.js ထဲမှာ ရှာပါ။
+
+        ## နမူနာကို ပြန်တွက်ကြည့်မယ်
+
+        အလယ်လမ်း အရင်ဖြုတ်ပါ။ မြို့ B မှာ 4 ကနေ 3၊ C မှာ 2 ကနေ 1 ဖြစ်မယ်။ စုစုပေါင်း 10 ကနေ 8 ကို ကျသွားမယ်။ အလယ်လမ်း ပြန်တပ်ရင် 10 ပြန်ရတယ်။
+
+        ### Count from both sides
+
+        - Before → 2 + 4 + 2 + 1 + 1 = 10
+        - Remove BC → B loses 1, C loses 1
+        - After → 2 + 3 + 1 + 1 + 1 = 8
+        - Rule → Σ deg(v) = 2 |E|
+
+        ### When there is just one path
+
+        - Start → 1 vertex, 0 edges
+        - Grow → +1 vertex, +1 edge
+        - Connected → |E| = |V| − 1
+        - Binary → L ≤ 2ʰ
+        - Height → h ≥ ⌈log₂ L⌉
+
+        ## ပုံထဲက စည်းကမ်း
+
+        Σ deg(v) = 2 |E| ဟာ လမ်းညွှန်မဲ့ ပုံတိုင်းမှာ မှန်တယ်။ |E| = |V| − 1 က tree အတွက်။ အရေအတွက် ညီရုံနဲ့ မလုံလောက်ဘူး။ ဆက်နေကြောင်း စစ်ရမယ်။ Binary tree မှာ အမြစ်ကနေ အဝေးဆုံး အရွက်ဆီ မျဉ်းအရေအတွက်ကို h လို့ သတ်မှတ်ရင် အရွက် L ခုအတွက် h ≥ ⌈log₂ L⌉ ပါ။
+
+        ## နောက်တစ်ဆင့်
+
+        မြို့လေးမြို့၊ လမ်းသုံးလမ်း ရှိပေမဲ့ tree မဟုတ်တဲ့ ပုံတစ်ခု ဆွဲပါ။ နောက်တစ်ပုံမှာ မြားတွေ ကြည့်မှ အလုပ်အရင်လုပ်ရမယ့် အစဉ်ကို သိနိုင်အောင် ဆွဲပါ။
+
+        ## ဖတ်စရာ
+
+        - [Lehman, Leighton & Meyer — Mathematics for Computer Science, §§11.1, 11.9–11.10 · Degrees, connectivity and trees](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/)
+        - [Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, appendix B · Graphs and trees](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/)
+      try.js: |
+        import { minTreeHeight } from "./algorithm.js";
+
+        export const leaves = 8;
+
+        export function check() {
+          return minTreeHeight(leaves);
+        }
   slides:
-    - id: tg-1
+    - id: bridge
       contentType: html
-      name: Trees vs Cycles — |E| = |V| - 1
-      content: >
-        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
-          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
-            <rect width="1280" height="720" fill="#0b101b"/>
-            <text x="640" y="88" text-anchor="middle" fill="#f3efe6" font-size="38" font-weight="800">Cycle (ပတ်လမ်း) ဖြတ်ထုတ်လိုက်ရင် Tree (သစ်ပင်) ဖြစ်သွားတယ်</text>
-
-            <!-- Left: Graph with Cycle -->
-            <rect x="110" y="146" width="490" height="440" rx="22" fill="#2a151b" stroke="#f48b7c" stroke-width="3"/>
-            <text x="355" y="198" text-anchor="middle" fill="#f48b7c" font-size="28" font-weight="800">ပတ်လမ်း (Cycle) ပါနေတယ်</text>
-            <line x1="355" y1="250" x2="235" y2="360" stroke="#6eb5ff" stroke-width="5"/>
-            <line x1="355" y1="250" x2="475" y2="360" stroke="#6eb5ff" stroke-width="5"/>
-            <line x1="235" y1="360" x2="475" y2="360" stroke="#f48b7c" stroke-width="6" stroke-dasharray="10 6"/>
-            <line x1="235" y1="360" x2="235" y2="480" stroke="#6eb5ff" stroke-width="5"/>
-            <circle cx="355" cy="250" r="24" fill="#132238" stroke="#6eb5ff" stroke-width="3"/>
-            <circle cx="235" cy="360" r="24" fill="#132238" stroke="#6eb5ff" stroke-width="3"/>
-            <circle cx="475" cy="360" r="24" fill="#132238" stroke="#6eb5ff" stroke-width="3"/>
-            <circle cx="235" cy="480" r="24" fill="#132238" stroke="#6eb5ff" stroke-width="3"/>
-            <text x="355" y="556" text-anchor="middle" fill="#f48b7c" font-size="26" font-weight="800" font-family="ui-monospace,monospace">V = 4,  E = 4  (Cycle!)</text>
-
-            <!-- Right: Tree -->
-            <rect x="680" y="146" width="490" height="440" rx="22" fill="#132520" stroke="#5fd3a7" stroke-width="3"/>
-            <text x="925" y="198" text-anchor="middle" fill="#5fd3a7" font-size="28" font-weight="800">Tree (ပတ်လမ်း လုံးဝ မရှိ!)</text>
-            <line x1="925" y1="250" x2="805" y2="360" stroke="#5fd3a7" stroke-width="5"/>
-            <line x1="925" y1="250" x2="1045" y2="360" stroke="#5fd3a7" stroke-width="5"/>
-            <line x1="805" y1="360" x2="805" y2="480" stroke="#5fd3a7" stroke-width="5"/>
-            <circle cx="925" cy="250" r="24" fill="#0d1422" stroke="#5fd3a7" stroke-width="3"/>
-            <circle cx="805" cy="360" r="24" fill="#0d1422" stroke="#5fd3a7" stroke-width="3"/>
-            <circle cx="1045" cy="360" r="24" fill="#0d1422" stroke="#5fd3a7" stroke-width="3"/>
-            <circle cx="805" cy="480" r="24" fill="#0d1422" stroke="#5fd3a7" stroke-width="3"/>
-            <text x="925" y="556" text-anchor="middle" fill="#5fd3a7" font-size="28" font-weight="800" font-family="ui-monospace,monospace">|E| = |V| − 1  (4 − 1 = 3 ✓)</text>
-          </svg>
-        </div>
-    - id: tg-2
+      name: Count the ends of each road
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Count the ends of each road</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">TREES &amp; GRAPHS</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    00N    +    01</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Count the ends of each road</text>
+          <path d="M800 334 L590.0476383692567 491.0635987771973" fill="none" stroke="#89abc3" stroke-width="6"/>
+          <path d="M800 334 L1009.9523616307433 491.0635987771973" fill="none" stroke="#89abc3" stroke-width="6"/>
+          <path d="M538 530 L997 530" fill="none" stroke="#ffcb72" stroke-width="6"/>
+          <path d="M538 530 L342.1178726082662 683.8507397327787" fill="none" stroke="#89abc3" stroke-width="6"/>
+          <path d="M538 530 L681.6419495490998 677.4420011244728" fill="none" stroke="#89abc3" stroke-width="6"/>
+          <circle cx="800" cy="334" r="59" fill="#132538" stroke="#ffcb72" stroke-width="5"/>
+          <text x="800" y="349" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">A</text>
+          <circle cx="538" cy="530" r="59" fill="#132538" stroke="#ffcb72" stroke-width="5"/>
+          <text x="538" y="545" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">B</text>
+          <circle cx="1062" cy="530" r="59" fill="#132538" stroke="#ffcb72" stroke-width="5"/>
+          <text x="1062" y="545" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">C</text>
+          <circle cx="291" cy="724" r="59" fill="#132538" stroke="#ffcb72" stroke-width="5"/>
+          <text x="291" y="739" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">D</text>
+          <circle cx="727" cy="724" r="59" fill="#132538" stroke="#ffcb72" stroke-width="5"/>
+          <text x="727" y="739" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">E</text>
+        </svg>
+    - id: leaves
       contentType: html
-      name: Binary Tree Doubling — L <= 2^h => h >= ceil(log2 L)
-      content: >
-        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
-          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
-            <rect width="1280" height="720" fill="#0b101b"/>
-            <text x="640" y="84" text-anchor="middle" fill="#6eb5ff" font-size="38" font-weight="800">Binary Tree (နှစ်ခွသစ်ပင်) — တစ်ထပ်ဆင်းတိုင်း ၂ ဆ တိုး!</text>
-
-            <!-- Tree edges -->
-            <g stroke="#6eb5ff" stroke-width="3.5">
-              <line x1="560" y1="168" x2="360" y2="274"/>
-              <line x1="560" y1="168" x2="760" y2="274"/>
-              <line x1="360" y1="274" x2="260" y2="384"/>
-              <line x1="360" y1="274" x2="460" y2="384"/>
-              <line x1="760" y1="274" x2="660" y2="384"/>
-              <line x1="760" y1="274" x2="860" y2="384"/>
-            </g>
-
-            <!-- Nodes -->
-            <circle cx="560" cy="168" r="24" fill="#2c2414" stroke="#f6c453" stroke-width="4"/>
-            <circle cx="360" cy="274" r="22" fill="#132238" stroke="#6eb5ff" stroke-width="3"/>
-            <circle cx="760" cy="274" r="22" fill="#132238" stroke="#6eb5ff" stroke-width="3"/>
-            <circle cx="260" cy="384" r="20" fill="#132520" stroke="#5fd3a7" stroke-width="3"/>
-            <circle cx="460" cy="384" r="20" fill="#132520" stroke="#5fd3a7" stroke-width="3"/>
-            <circle cx="660" cy="384" r="20" fill="#132520" stroke="#5fd3a7" stroke-width="3"/>
-            <circle cx="860" cy="384" r="20" fill="#132520" stroke="#5fd3a7" stroke-width="3"/>
-
-            <!-- Level labels -->
-            <g font-family="ui-monospace,monospace" font-size="26" font-weight="800">
-              <text x="970" y="176" fill="#f6c453">Level 0:  1 node  (2⁰)</text>
-              <text x="970" y="282" fill="#6eb5ff">Level 1:  2 nodes (2¹)</text>
-              <text x="970" y="392" fill="#5fd3a7">Level 2:  4 leaves (2²)</text>
-            </g>
-
-            <rect x="210" y="486" width="860" height="126" rx="20" fill="#132520" stroke="#5fd3a7" stroke-width="3"/>
-            <text x="640" y="542" text-anchor="middle" fill="#5fd3a7" font-size="38" font-weight="800" font-family="ui-monospace,monospace">L ≤ 2ʰ   ⇒   h ≥ ⌈log₂ L⌉</text>
-            <text x="640" y="588" text-anchor="middle" fill="#cbd5e1" font-size="24">အရွက် L ခု ဆံ့ဖို့ အမြင့် h ဟာ အနည်းဆုံး ⌈log₂ L⌉ လိုပါတယ်!</text>
-          </svg>
-        </div>
-    - id: tg-3
+      name: How many leaves can fit?
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>How many leaves can fit?</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">TREES &amp; GRAPHS</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    00N    +    02</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">How many leaves can fit?</text>
+          <path d="M587.5 329 L341.25 457.66666666666663" stroke="#668097" stroke-width="5"/>
+          <path d="M587.5 329 L833.75 457.66666666666663" stroke="#668097" stroke-width="5"/>
+          <path d="M341.25 457.66666666666663 L218.125 586.3333333333333" stroke="#668097" stroke-width="5"/>
+          <path d="M341.25 457.66666666666663 L464.375 586.3333333333333" stroke="#668097" stroke-width="5"/>
+          <path d="M833.75 457.66666666666663 L710.625 586.3333333333333" stroke="#668097" stroke-width="5"/>
+          <path d="M833.75 457.66666666666663 L956.875 586.3333333333333" stroke="#668097" stroke-width="5"/>
+          <path d="M218.125 586.3333333333333 L156.5625 715" stroke="#668097" stroke-width="5"/>
+          <path d="M218.125 586.3333333333333 L279.6875 715" stroke="#668097" stroke-width="5"/>
+          <path d="M464.375 586.3333333333333 L402.8125 715" stroke="#668097" stroke-width="5"/>
+          <path d="M464.375 586.3333333333333 L525.9375 715" stroke="#668097" stroke-width="5"/>
+          <path d="M710.625 586.3333333333333 L649.0625 715" stroke="#668097" stroke-width="5"/>
+          <path d="M710.625 586.3333333333333 L772.1875 715" stroke="#668097" stroke-width="5"/>
+          <path d="M956.875 586.3333333333333 L895.3125 715" stroke="#668097" stroke-width="5"/>
+          <path d="M956.875 586.3333333333333 L1018.4375 715" stroke="#668097" stroke-width="5"/>
+          <rect x="531.5" y="286" width="112" height="86" rx="15" fill="#152738" stroke="#ffcb72" stroke-width="2"/>
+          <text x="587.5" y="344.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">●</text>
+          <text x="1290" y="343.52" fill="#ffcb72" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">h = 0</text>
+          <rect x="285.25" y="414.66666666666663" width="112" height="86" rx="15" fill="#152738" stroke="#ffcb72" stroke-width="2"/>
+          <text x="341.25" y="473.3066666666666" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">●</text>
+          <rect x="777.75" y="414.66666666666663" width="112" height="86" rx="15" fill="#152738" stroke="#ffcb72" stroke-width="2"/>
+          <text x="833.75" y="473.3066666666666" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">●</text>
+          <text x="1290" y="472.1866666666666" fill="#ffcb72" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">h = 1</text>
+          <rect x="162.125" y="543.3333333333333" width="112" height="86" rx="15" fill="#152738" stroke="#ffcb72" stroke-width="2"/>
+          <text x="218.125" y="601.9733333333332" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">●</text>
+          <rect x="408.375" y="543.3333333333333" width="112" height="86" rx="15" fill="#152738" stroke="#ffcb72" stroke-width="2"/>
+          <text x="464.375" y="601.9733333333332" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">●</text>
+          <rect x="654.625" y="543.3333333333333" width="112" height="86" rx="15" fill="#152738" stroke="#ffcb72" stroke-width="2"/>
+          <text x="710.625" y="601.9733333333332" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">●</text>
+          <rect x="900.875" y="543.3333333333333" width="112" height="86" rx="15" fill="#152738" stroke="#ffcb72" stroke-width="2"/>
+          <text x="956.875" y="601.9733333333332" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">●</text>
+          <text x="1290" y="600.8533333333332" fill="#ffcb72" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">h = 2</text>
+          <rect x="107.5" y="672" width="98.125" height="86" rx="15" fill="#152738" stroke="#ffcb72" stroke-width="2"/>
+          <text x="156.5625" y="730.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">1</text>
+          <rect x="230.625" y="672" width="98.125" height="86" rx="15" fill="#152738" stroke="#ffcb72" stroke-width="2"/>
+          <text x="279.6875" y="730.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">2</text>
+          <rect x="353.75" y="672" width="98.125" height="86" rx="15" fill="#152738" stroke="#ffcb72" stroke-width="2"/>
+          <text x="402.8125" y="730.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">3</text>
+          <rect x="476.875" y="672" width="98.125" height="86" rx="15" fill="#152738" stroke="#ffcb72" stroke-width="2"/>
+          <text x="525.9375" y="730.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">4</text>
+          <rect x="600" y="672" width="98.125" height="86" rx="15" fill="#152738" stroke="#ffcb72" stroke-width="2"/>
+          <text x="649.0625" y="730.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">5</text>
+          <rect x="723.125" y="672" width="98.125" height="86" rx="15" fill="#152738" stroke="#ffcb72" stroke-width="2"/>
+          <text x="772.1875" y="730.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">6</text>
+          <rect x="846.25" y="672" width="98.125" height="86" rx="15" fill="#152738" stroke="#ffcb72" stroke-width="2"/>
+          <text x="895.3125" y="730.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">7</text>
+          <rect x="969.375" y="672" width="98.125" height="86" rx="15" fill="#152738" stroke="#ffcb72" stroke-width="2"/>
+          <text x="1018.4375" y="730.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">8</text>
+          <text x="1290" y="729.52" fill="#ffcb72" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">h = 3</text>
+        </svg>
+    - id: tasks
       contentType: html
-      name: DAG — Directed Acyclic Graph (One-Way Task Order)
-      content: >
-        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
-          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
-            <rect width="1280" height="720" fill="#0b101b"/>
-            <text x="640" y="90" text-anchor="middle" fill="#f6c453" font-size="38" font-weight="800">DAG (Directed Acyclic Graph) — တစ်လမ်းမောင်း ပတ်လမ်းမဲ့ ကွန်ရက်</text>
-
-            <g text-anchor="middle">
-              <rect x="130" y="268" width="230" height="110" rx="18" fill="#132238" stroke="#6eb5ff" stroke-width="3"/>
-              <text x="245" y="334" fill="#6eb5ff" font-size="30" font-weight="800">ခြေအိတ် စွပ်</text>
-
-              <line x1="360" y1="323" x2="500" y2="323" stroke="#f6c453" stroke-width="6"/>
-              <polygon points="516,323 494,310 494,336" fill="#f6c453"/>
-
-              <rect x="520" y="268" width="230" height="110" rx="18" fill="#2c2414" stroke="#f6c453" stroke-width="3"/>
-              <text x="635" y="334" fill="#f6c453" font-size="30" font-weight="800">ဖိနပ် စီး</text>
-
-              <line x1="750" y1="323" x2="890" y2="323" stroke="#5fd3a7" stroke-width="6"/>
-              <polygon points="906,323 884,310 884,336" fill="#5fd3a7"/>
-
-              <rect x="910" y="268" width="240" height="110" rx="18" fill="#132520" stroke="#5fd3a7" stroke-width="3"/>
-              <text x="1030" y="334" fill="#5fd3a7" font-size="30" font-weight="800">လမ်းလျှောက်</text>
-            </g>
-
-            <rect x="210" y="470" width="860" height="114" rx="18" fill="#131c2e" stroke="#6eb5ff" stroke-width="3"/>
-            <text x="640" y="520" text-anchor="middle" fill="#eef3fa" font-size="28" font-weight="800">Directed = မြားဦးတည်ရာပါ  ·  Acyclic = ပြန်ပတ်မလာဘူး</text>
-            <text x="640" y="562" text-anchor="middle" fill="#9fb0c8" font-size="24">Dynamic Programming နဲ့ Task Ordering အားလုံးရဲ့ ကျောရိုးက DAG ပါ!</text>
-          </svg>
-        </div>
+      name: What can start first?
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>What can start first?</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">TREES &amp; GRAPHS</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    00N    +    03</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">What can start first?</text>
+          <path d="M220 520 L730.9568750845035 360.38170917953556" fill="none" stroke="#ffcb72" stroke-width="6"/>
+          <path d="M730.9568750845035 360.38170917953556 l-31.49715145394572 -6.923109871091517 l9.54176451915597 30.54430765070598 Z" fill="#ffcb72"/>
+          <path d="M220 520 L730.480398285963 665.2151918335287" fill="none" stroke="#89abc3" stroke-width="6"/>
+          <path d="M730.480398285963 665.2151918335287 l-22.553721805069166 -23.050588555165955 l-8.755597866570465 30.778880843833598 Z" fill="#89abc3"/>
+          <path d="M793 341 L1307.9187309584815 500.7408194827871" fill="none" stroke="#ffcb72" stroke-width="6"/>
+          <path d="M1307.9187309584815 500.7408194827871 l-22.001979152109435 -23.577805525327022 l-9.48144271616633 30.563086297362972 Z" fill="#ffcb72"/>
+          <path d="M793 683 L1307.448038834846 537.6706580067939" fill="none" stroke="#89abc3" stroke-width="6"/>
+          <path d="M1307.448038834846 537.6706580067939 l-31.295160626661755 -7.7854300684958995 l8.699400864883165 30.794811650537337 Z" fill="#89abc3"/>
+          <circle cx="220" cy="520" r="59" fill="#132538" stroke="#ffcb72" stroke-width="5"/>
+          <text x="220" y="535" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">A</text>
+          <circle cx="793" cy="341" r="59" fill="#132538" stroke="#ffcb72" stroke-width="5"/>
+          <text x="793" y="356" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">B</text>
+          <circle cx="793" cy="683" r="59" fill="#132538" stroke="#ffcb72" stroke-width="5"/>
+          <text x="793" y="698" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">C</text>
+          <circle cx="1370" cy="520" r="59" fill="#132538" stroke="#ffcb72" stroke-width="5"/>
+          <text x="1370" y="535" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">D</text>
+        </svg>
   whiteboardAssets:
-    - id: g-title
+    - id: degrees-title
       kind: text
-      x: 265
-      y: 156
-      width: 820
-      height: 48
-      text: Graph G = (V, E) နဲ့ Handshaking
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: Count from both sides
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: degrees-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: 2 + 4 + 2 + 1 + 1 = 10
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: degrees-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: Before
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: degrees-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: degrees-step2
+      kind: text
+      x: 490
+      y: 335
+      width: 580
+      height: 50
+      text: B loses 1, C loses 1
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: degrees-step2-1
+      kind: text
+      x: 285
+      y: 335
+      width: 204
+      height: 49
+      text: Remove BC
+      fontSize: 35
+      strokeColor: "#1971c2"
+    - id: degrees-step3
+      kind: text
+      x: 490
+      y: 425
+      width: 580
+      height: 50
+      text: 2 + 3 + 1 + 1 + 1 = 8
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: degrees-step3-1
+      kind: text
+      x: 285
+      y: 425
+      width: 204
+      height: 50
+      text: After
       fontSize: 36
       strokeColor: "#1971c2"
-    - id: g-def
+    - id: degrees-step4
       kind: text
-      x: 265
-      y: 214
-      width: 820
-      height: 38
-      text: Vertex (V) = အစက်   ·   Edge (E) = ဆက်မျဉ်း
-      fontSize: 28
-      strokeColor: "#1e1e1e"
-    - id: g-a
-      kind: ellipse
-      x: 320
-      y: 280
-      width: 72
-      height: 72
-      strokeColor: "#1971c2"
-    - id: g-at
-      kind: text
-      align: center
-      x: 320
-      y: 298
-      width: 72
-      height: 36
-      text: A
-      fontSize: 30
-      strokeColor: "#1971c2"
-    - id: g-b
-      kind: ellipse
-      x: 600
-      y: 280
-      width: 72
-      height: 72
-      strokeColor: "#1971c2"
-    - id: g-bt
-      kind: text
-      align: center
-      x: 600
-      y: 298
-      width: 72
-      height: 36
-      text: B
-      fontSize: 30
-      strokeColor: "#1971c2"
-    - id: g-c
-      kind: ellipse
-      x: 460
-      y: 400
-      width: 72
-      height: 72
-      strokeColor: "#1971c2"
-    - id: g-ct
-      kind: text
-      align: center
-      x: 460
-      y: 418
-      width: 72
-      height: 36
-      text: C
-      fontSize: 30
-      strokeColor: "#1971c2"
-    - id: g-e1
-      kind: freedraw
-      stroke: arrow-right
-      x: 396
-      y: 302
-      width: 198
-      height: 28
-      strokeColor: "#f08c00"
-    - id: g-e2
-      kind: freedraw
-      stroke: arrow-down-right
-      x: 378
-      y: 344
-      width: 88
-      height: 66
-      strokeColor: "#f08c00"
-    - id: g-e3
-      kind: freedraw
-      stroke: arrow-down-left
-      x: 526
-      y: 344
-      width: 88
-      height: 66
-      strokeColor: "#f08c00"
-    - id: g-box
-      kind: rectangle
-      x: 720
-      y: 278
-      width: 360
-      height: 196
-      rounded: true
-      strokeColor: "#2f9e44"
-    - id: g-b1
-      kind: text
-      align: center
-      x: 720
-      y: 294
-      width: 360
-      height: 38
-      text: V = 3,   E = 3
-      fontSize: 28
-      strokeColor: "#1e1e1e"
-    - id: g-b2
-      kind: text
-      align: center
-      x: 720
-      y: 346
-      width: 360
-      height: 38
-      text: "deg: 2 + 2 + 2 = 6"
-      fontSize: 28
-      strokeColor: "#f08c00"
-    - id: g-b3
-      kind: text
-      align: center
-      x: 720
-      y: 406
-      width: 360
-      height: 40
+      x: 490
+      y: 515
+      width: 580
+      height: 50
       text: Σ deg(v) = 2 |E|
-      fontSize: 30
-      strokeColor: "#2f9e44"
-    - id: g-foot
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: degrees-step4-1
       kind: text
-      align: center
+      x: 285
+      y: 515
+      width: 204
+      height: 50
+      text: Rule
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: degrees-step4-2
+      kind: rectangle
       x: 265
-      y: 520
-      width: 820
-      height: 40
-      text: "မျဉ်းတိုင်း အစွန်း ၂ ဖက်မို့  Σ deg = 2|E|!"
-      fontSize: 28
-      strokeColor: "#2f9e44"
+      y: 503
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
+    - id: tree-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: When there is just one path
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: tree-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: 1 vertex, 0 edges
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: tree-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: Start
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: tree-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: tree-step2
+      kind: text
+      x: 490
+      y: 319
+      width: 580
+      height: 50
+      text: +1 vertex, +1 edge
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: tree-step2-1
+      kind: text
+      x: 285
+      y: 319
+      width: 204
+      height: 50
+      text: Grow
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: tree-step3
+      kind: text
+      x: 490
+      y: 393
+      width: 580
+      height: 50
+      text: "|E| = |V| − 1"
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: tree-step3-1
+      kind: text
+      x: 285
+      y: 393
+      width: 204
+      height: 49
+      text: Connected
+      fontSize: 35
+      strokeColor: "#1971c2"
+    - id: tree-step4
+      kind: text
+      x: 490
+      y: 467
+      width: 580
+      height: 50
+      text: L ≤ 2ʰ
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: tree-step4-1
+      kind: text
+      x: 285
+      y: 467
+      width: 204
+      height: 50
+      text: Binary
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: tree-step5
+      kind: text
+      x: 490
+      y: 541
+      width: 580
+      height: 50
+      text: h ≥ ⌈log₂ L⌉
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: tree-step5-1
+      kind: text
+      x: 285
+      y: 541
+      width: 204
+      height: 50
+      text: Height
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: tree-step5-2
+      kind: rectangle
+      x: 265
+      y: 529
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
 build:
   voiceProfile: pocket-alba-v1
   seed: 9640
@@ -549,144 +711,152 @@ runtime:
   expectedPort: 5173
   environment: {}
 scenes:
-  - id: graph-and-handshaking
-    chapter: Graph G = (V, E) — အစက်၊ မျဉ်းနဲ့ Handshaking ဥပဒေသ
-    narration: "[[mark:g-open]] ကွန်ပျူတာသိပ္ပံမှာ Graph ဆိုတာ ကျောင်းတုန်းက ဆွဲခဲ့တဲ့ x-y မျဉ်းကွေး မဟုတ်ပါဘူး —
-      အစက်လေးတွေကို မျဉ်းနဲ့ ဆက်ထားတဲ့ ကွန်ရက်ပုံကို Graph လို့ ခေါ်ပါတယ်။ အစက်တွေကို အင်္ဂလိပ်လို Vertex — အတိုကောက် V
-      — လို့ ခေါ်ပြီး၊ ဆက်ထားတဲ့ မျဉ်းတွေကို Edge — အတိုကောက် E — လို့ ခေါ်ပါတယ်။ [[mark:g-nodes]] သူငယ်ချင်း A၊ B၊ C
-      သုံးယောက်ကို အစက် ၃ စက် ဆွဲကြည့်မယ်။ [[mark:g-edges]] တစ်ယောက်နဲ့ တစ်ယောက် ခင်မင်မှု မျဉ်း ၃ ချောင်းနဲ့
-      ဆက်လိုက်မယ်။ [[mark:g-deg]] အစက်တစ်ခုကနေ ထွက်နေတဲ့ မျဉ်းအရေအတွက်ကို Degree လို့ ခေါ်ပါတယ်။ A မှာ ၂ ချောင်း၊ B မှာ
-      ၂ ချောင်း၊ C မှာ ၂ ချောင်း — ပေါင်းလိုက်တော့ ၆ ဖြစ်နေတယ်။ [[mark:g-hand]] မျဉ်းက ၃ ချောင်းတည်းရှိပေမဲ့ Degree
-      ပေါင်းလဒ်က ၂ ဆ ဖြစ်တဲ့ ၆ ဖြစ်နေတာ တိုက်ဆိုင်မှု မဟုတ်ပါဘူး။ မျဉ်းတိုင်းမှာ အစွန်း ၂ ဖက် ရှိနေလို့ Degree
-      အားလုံးပေါင်းဟာ အမြဲ မျဉ်းအရေအတွက်ရဲ့ ၂ ဆ — 2 E — ဖြစ်ပါတယ်။ လက်ဆွဲနှုတ်ဆက်တိုင်း လက် ၂ ဖက် ပါသလိုမို့ Handshaking
-      Lemma လို့ ခေါ်ပါတယ်။"
+  - id: roads
+    chapter: လမ်းတစ်ကြောင်းကို ဘယ်နှခါ ရေမိလဲ
+    narration: |
+      [[mark:hello]] မြို့ငါးမြို့ကို ဆက်ထားတဲ့ လမ်းတွေပေါ်မှာ မြို့ဝင်တိုင်း ဆိုင်းဘုတ် တပ်မယ်။ လမ်းတစ်ကြောင်းရဲ့ အဆုံးနှစ်ဖက်လုံးမှာ တစ်ခုစီ ရှိရမယ်။ ဘယ်နှခု မှာရမလဲ။
+      [[mark:road]] အလယ်က လမ်းတစ်ကြောင်းကိုပဲ ကြည့်ပါ။ ဒီလမ်းမှာ ဆိုင်းဘုတ် ဘယ်နှခု ရှိမလဲ။
+      [[mark:b]] ဘီဘက်မှာ တစ်ခု။ ဒီမြို့ကို လာဆုံတဲ့ လမ်းအားလုံး ထည့်ရေရင် လေးခု။ ဒီအရေအတွက်ကို မြို့ရဲ့ degree လို့ ခေါ်မယ်။
+      [[mark:c]] စီဘက်လည်း တစ်ခု။ ဒီမြို့မှာတော့ လမ်းနှစ်ကြောင်းပဲ ဆုံတယ်။
+      [[mark:a]] အပေါ်က အေမှာလည်း နှစ်ကြောင်း။ အောက်ဆုံး နှစ်မြို့မှာ တစ်ကြောင်းစီ။ အခု အလယ်လမ်း ဖျက်လိုက်ရင် ဆိုင်းဘုတ် ဘယ်နှခု လျော့မလဲ။
+      [[mark:count]] မြို့တစ်မြို့စီကနေ ရေကြည့်မယ်။
+      [[mark:before]] မြို့ ငါးမြို့စာ ဘယ်ကနေ ညာကို ဖတ်ကြည့်ပါ။
+      [[mark:read]] နှစ်၊ လေး၊ နှစ်၊ တစ်၊ တစ်။ စုစုပေါင်း ဆယ်။
+      [[mark:cut]] ဘီနဲ့ စီ ဆက်တဲ့ လမ်း ဖျက်တယ်။ ဘီမှာ တစ်ခု လျော့တယ်။ စီမှာလည်း တစ်ခု လျော့တယ်။
+      [[mark:after]] အားလုံး ပေါင်းတော့ ရှစ်။
+      [[mark:rule]] ကြည့်တဲ့ဘက် မခွဲထားတဲ့ လမ်းတိုင်းမှာ အဆုံးနှစ်ဖက် ရှိတယ်။ ဒီတော့ မြို့တိုင်းရဲ့ degree ပေါင်းလဒ်က လမ်းအရေအတွက် နှစ်ဆ အမြဲ ဖြစ်တယ်။
     sources:
-      - title: CLRS 4th ed. — Appendix B.4–B.5 (Graphs & Trees)
-        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
-      - title: MIT 6.042J — Ch. 11 (Simple Graphs & Handshaking)
-        url: https://courses.csail.mit.edu/6.042/spring18/mcs.pdf
+      - title: Lehman, Leighton & Meyer — Mathematics for Computer Science, §§11.1, 11.9–11.10 · Degrees, connectivity and trees
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
     actions:
+      - at:
+          mark: hello
+        id: at-hello
+        type: slide.show
+        slideId: bridge
       - id: start-runtime
         type: runtime.start
         at:
-          mark: g-open
+          mark: road
         timeoutMs: 45000
         retry:
           maxAttempts: 2
           delayMs: 500
-      - id: draw-g-title
-        type: whiteboard.apply
-        at:
-          mark: g-open
-        open: true
-        upsertIds:
-          - g-title
-          - g-def
-        drawMs: 1200
-      - id: draw-g-nodes
-        type: whiteboard.apply
-        at:
-          mark: g-nodes
-        upsertIds:
-          - g-a
-          - g-at
-          - g-b
-          - g-bt
-          - g-c
-          - g-ct
-        drawMs: 1800
-      - id: draw-g-edges
-        type: whiteboard.apply
-        at:
-          mark: g-edges
-        upsertIds:
-          - g-e1
-          - g-e2
-          - g-e3
-        drawMs: 1100
-      - id: draw-g-deg
-        type: whiteboard.apply
-        at:
-          mark: g-deg
-        upsertIds:
-          - g-box
-          - g-b1
-          - g-b2
-        drawMs: 1200
-      - id: draw-g-hand
-        type: whiteboard.apply
-        at:
-          mark: g-hand
-        upsertIds:
-          - g-b3
-          - g-foot
-        drawMs: 1100
-  - id: trees-binary-and-dags
-    chapter: Tree (|E| = |V| − 1)၊ Binary Tree အမြင့်နဲ့ DAG တစ်လမ်းမောင်းကွန်ရက်
-    narration: "[[mark:t1-open]] အခု Graph ထဲကနေ အရေးအကြီးဆုံး ပုံစံ ၃ မျိုးကို ဆက်ကြည့်မယ်။ ဘယ်ဘက်ပုံမှာ စက်ဝိုင်းလို
-      ပတ်လည်ပြန်ရောက်နေတဲ့ လမ်းကို Cycle — ပတ်လမ်း လို့ ခေါ်ပါတယ်။ [[mark:t1-pt]] အဲဒီ ပတ်လမ်းမျဉ်းကို ဖြတ်ထုတ်လိုက်လို့
-      ပတ်လမ်း လုံးဝ မရှိဘဲ အားလုံး ဆက်နေတဲ့ ကွန်ရက်ကို Tree — သစ်ပင် လို့ ခေါ်ပါတယ်။ Tree တိုင်းမှာ အစက် V ခု ရှိရင်
-      မျဉ်းက အမြဲ V minus 1 ချောင်းတိတိပဲ ရှိပါတယ်။ [[mark:t2-open]] ဒုတိယ ပုံစံက Binary Tree — နှစ်ခွသစ်ပင်ပါ။
-      အစက်တိုင်းက အောက်ကို အများဆုံး ၂ ခွပဲ ခွဲထွက်ပါတယ်။ [[mark:t2-pt]] အပေါ်ဆုံးမှာ ၁ ခု၊ အောက်တစ်ထပ်မှာ ၂ ခု၊
-      နောက်တစ်ထပ်မှာ ၄ ခု ဆိုပြီး ၂ ဆစီ တိုးသွားတာမို့ — အောက်ဆုံး အရွက် Leaves L ခု ဆံ့ဖို့ အမြင့် h ဟာ အနည်းဆုံး
-      Ceiling of log base 2 of L လိုပါတယ်။ [[mark:t3-open]] နောက်ဆုံး ပုံစံက DAG — Directed Acyclic Graph ပါ။
-      [[mark:t3-pt]] Directed ဆိုတာ ဦးတည်ရာ မြားပါတာ၊ Acyclic ဆိုတာ ပတ်လမ်းမရှိတာ — ခြေအိတ်စွပ်ပြီးမှ ဖိနပ်စီး၊ ပြီးမှ
-      လမ်းလျှောက်သလို တစ်လမ်းမောင်း အစဉ်ဖြစ်ပြီး၊ Dynamic Programming တိုင်းရဲ့ ကျောရိုးပါ။ [[mark:open-lab]] ကဲ — အခု
-      ညာဘက်က လက်တွေ့ စမ်းသပ်ခန်း Graph နဲ့ Tree Inspector Lab ကို ဖွင့်ပြီး ပတ်လမ်းဖြတ်ကြည့်မယ်၊ ပြီးရင် Handshaking နဲ့
-      Tree အမြင့် code ၂ ကြောင်း ရေးကြည့်ကြမယ်။"
-    sources:
-      - title: CLRS Appendix B.5 · MIT 6.042J Ch. 11
-        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
-    actions:
-      - id: close-wb
-        type: whiteboard.apply
-        at:
-          mark: t1-open
-        open: false
-      - id: show-tg1
-        type: slide.show
-        at:
-          afterAction: close-wb
-        slideId: tg-1
-      - id: pt-tg1
+      - at:
+          mark: road
+        id: at-road
         type: slide.point
-        at:
-          mark: t1-pt
         target:
-          x: 0.72
-          y: 0.77
-      - id: show-tg2
-        type: slide.show
-        at:
-          mark: t2-open
-        slideId: tg-2
-      - id: pt-tg2
+          x: 0.45813
+          y: 0.55222
+          width: 0.08375
+          height: 0.07333
+      - at:
+          mark: b
+        id: at-b
         type: slide.point
-        at:
-          mark: t2-pt
         target:
-          x: 0.5
-          y: 0.76
-      - id: show-tg3
-        type: slide.show
-        at:
-          mark: t3-open
-        slideId: tg-3
-      - id: pt-tg3
+          x: 0.29875
+          y: 0.52222
+          width: 0.075
+          height: 0.13333
+      - at:
+          mark: c
+        id: at-c
         type: slide.point
-        at:
-          mark: t3-pt
         target:
-          x: 0.5
-          y: 0.74
-      - id: close-tg3
+          x: 0.62625
+          y: 0.52222
+          width: 0.075
+          height: 0.13333
+      - at:
+          mark: a
+        id: at-a
+        type: slide.point
+        target:
+          x: 0.4625
+          y: 0.30444
+          width: 0.075
+          height: 0.13333
+      - id: leave-count
         type: slide.close
         at:
-          mark: open-lab
+          mark: count
+      - at:
+          mark: count
+        id: at-count
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - degrees-title
+        drawMs: 670
+      - at:
+          mark: before
+        id: at-before
+        type: whiteboard.apply
+        upsertIds:
+          - degrees-step1
+          - degrees-step1-1
+          - degrees-step1-2
+        drawMs: 1275
+      - at:
+          mark: read
+        id: at-read
+        readUntil: cut
+        type: whiteboard.point
+        target:
+          assetId: degrees-step1
+      - at:
+          mark: cut
+        id: at-cut
+        type: whiteboard.apply
+        upsertIds:
+          - degrees-step2
+          - degrees-step2-1
+        drawMs: 850
+      - at:
+          mark: after
+        id: at-after
+        type: whiteboard.apply
+        upsertIds:
+          - degrees-step3
+          - degrees-step3-1
+        drawMs: 850
+      - at:
+          mark: rule
+        id: at-rule
+        type: whiteboard.apply
+        upsertIds:
+          - degrees-step4
+          - degrees-step4-1
+          - degrees-step4-2
+        drawMs: 1275
+  - id: cut
+    chapter: လမ်းတစ်ကြောင်း လျော့ပေမဲ့ ခရီး မပြတ်ဘူး
+    narration: |
+      [[mark:lab]] အပေါ်က သုံးမြို့ကို တစ်ပတ် ပတ်ပြီး မူလမြို့ကို ပြန်လာလို့ ရတယ်။ အဲဒီလို ပတ်လမ်းတစ်ခု ရှိနေတယ်။ အလယ်က လမ်းတစ်ကြောင်း မရှိတော့ရင် ဘီကနေ စီ သွားလို့ ရသေးလား။
+      [[mark:red]] ဒီလမ်းကို ဖျက်မယ်။
+      [[mark:prune]] တိုက်ရိုက် သွားလို့ မရတော့ဘူး။
+      [[mark:detour]] အေကနေ ပတ်သွားလို့ ရသေးတယ်။ အောက်က မြို့နှစ်မြို့နဲ့လည်း အဆက် မပြတ်ဘူး။
+      [[mark:tree]] အကုန်လုံး သွားလို့ရပြီး ပတ်လမ်း မရှိတဲ့ ပုံကို tree လို့ ခေါ်တယ်။ ဒီလို ပုံမှာ နှစ်မြို့ကြား မထပ်ဘဲ သွားတဲ့ လမ်းကြောင်း တစ်ခုပဲ ရှိတယ်။ နှစ်ခု ရှိရင် ခွဲသွားပြီး ပြန်ဆုံတဲ့နေရာမှာ ပတ်လမ်း ဖြစ်နေမယ်။
+      [[mark:why]] မြို့ ငါးမြို့၊ လမ်း လေးကြောင်း။ ဘာလို့ အမြဲ တစ် လျော့နေရတာလဲ။
+      [[mark:start]] မြို့တစ်မြို့က စမယ်။ လမ်း သုည။
+      [[mark:grow]] မရောက်သေးတဲ့ မြို့တစ်မြို့ကို ဆက်တိုင်း လမ်းတစ်ကြောင်းပဲ ထပ်လိုတယ်။ ပုံတစ်ခုလုံး ဆက်နေတော့ အကုန် ပြည့်တဲ့အထိ တိုးလို့ရမယ်။
+      [[mark:all]] အကုန်ရောက်ပြီးမှ တခြားလမ်းတစ်ကြောင်း ကျန်သေးရင် အဲဒီလမ်း ထည့်လိုက်တာနဲ့ ပတ်လမ်း ပေါ်လာမယ်။ ဒါကြောင့် tree မှာ လမ်းက မြို့ထက် တစ်ကြောင်း လျော့တယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer — Mathematics for Computer Science, §§11.1, 11.9–11.10 · Degrees, connectivity and trees
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+    actions:
+      - id: leave-lab
+        type: whiteboard.apply
+        at:
+          mark: lab
+        open: false
       - id: wait-ready
         type: runtime.waitForReady
         at:
-          mark: open-lab
+          mark: lab
         timeoutMs: 30000
         retry:
           maxAttempts: 2
@@ -716,24 +886,17 @@ scenes:
         type: runtime.collapseDock
         at:
           afterAction: expect-lab
-  - id: live-graph-tree-lab
-    chapter: လက်တွေ့ Lab — Cycle ဖြတ်ထုတ်ခြင်းနဲ့ Handshaking / Tree Height Code
-    narration: ညာဘက် အပေါ်ပုံမှာ အစက် ၅ စက်နဲ့ မျဉ်း ၅ ချောင်း ရှိနေပြီး အနီရောင် အစက်ပြောက်မျဉ်းက Cycle ဖြစ်နေပါတယ်။
-      [[mark:l-prune]] Remove Cycle Edge ခလုတ်ကို နှိပ်ပြီး အဲဒီမျဉ်းကို ဖြတ်ထုတ်ကြည့်မယ်။ [[mark:l-tree]] အပေါ်က
-      အမှတ်အသားကို ကြည့်ပါ — V ၅ ခု၊ E ၄ ခု ဖြစ်ပြီး Tree ဖြစ်သွားပါပြီ။ [[mark:l-a1]] အခု အောက်က Analyze Graph ခလုတ်ကို
-      နှိပ်ကြည့်မယ် — code မဖြည့်ရသေးလို့ STUB ဖြစ်နေသေးတယ်။ [[mark:l-sel]] ဘယ်ဘက် algorithm ဖိုင်ထဲက sumDegrees နဲ့
-      minTreeHeight ကို ကြည့်ပါ။ [[mark:l-type1]] Handshaking Lemma အတွက် 2 times edgeCount တစ်ကြောင်း ထည့်ရေးလိုက်မယ်။
-      [[mark:l-type2]] Binary Tree အနည်းဆုံး အမြင့်အတွက် Math ceil of Math log2 of leaves တစ်ကြောင်း ထည့်လိုက်မယ်။
-      [[mark:l-a2]] ကဲ၊ Analyze Graph ပြန်နှိပ်ကြည့်ရအောင်။ [[mark:l-ok1]] မျဉ်း ၄ ချောင်းမို့ Degree ပေါင်းလဒ် ၈ ကွက်တိ
-      ထွက်လာပြီး၊ [[mark:l-ok2]] အရွက် ၈ ခုအတွက် Binary Tree အမြင့် အနည်းဆုံး ၃ ထပ် လိုကြောင်း တွက်ပေးလိုက်ပါပြီ။
-    sources:
-      - title: CLRS App. B.4–B.5 · MIT 6.042J Ch. 11
-        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
-    actions:
+      - at:
+          mark: red
+        id: at-red
+        type: preview.point
+        target:
+          by: testId
+          value: edge-12
       - id: click-prune
         type: preview.click
         at:
-          mark: l-prune
+          mark: prune
         timeoutMs: 5000
         target:
           by: testId
@@ -753,17 +916,152 @@ scenes:
         retry:
           maxAttempts: 3
           delayMs: 250
-      - id: pt-badge
+      - at:
+          mark: detour
+        id: at-detour
         type: preview.point
-        at:
-          mark: l-tree
+        target:
+          by: testId
+          value: node-0
+      - at:
+          mark: tree
+        id: at-tree
+        type: preview.point
         target:
           by: testId
           value: graph-badge
+      - at:
+          mark: why
+        id: at-why
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - tree-title
+        drawMs: 670
+      - at:
+          mark: start
+        id: at-start
+        type: whiteboard.apply
+        upsertIds:
+          - tree-step1
+          - tree-step1-1
+          - tree-step1-2
+        drawMs: 1275
+      - at:
+          mark: grow
+        id: at-grow
+        type: whiteboard.apply
+        upsertIds:
+          - tree-step2
+          - tree-step2-1
+        drawMs: 850
+      - at:
+          mark: all
+        id: at-all
+        type: whiteboard.apply
+        upsertIds:
+          - tree-step3
+          - tree-step3-1
+        drawMs: 850
+  - id: height
+    chapter: အရွက် ရှစ်ခုလိုရင် အမြင့် ဘယ်လောက်လဲ
+    narration: |
+      [[mark:binary]] နောက်တစ်မျိုး။ အမြစ် တစ်ခုရွေးပြီး အောက်မှာ သားသမီး အများဆုံး နှစ်ခုစီ ထားတယ်။ အမြင့်ကို မျဉ်းအရေအတွက်နဲ့ ရေမယ်။ တစ်ထပ်ဆင်းတိုင်း အများဆုံး နှစ်ဆပဲ တိုးနိုင်တယ်။
+      [[mark:log]] အရွက် ဘယ်လောက် လိုသလဲ။ နှစ်ဆစီ တိုးပြီး အဲဒီအရေအတွက် ဆံ့တဲ့အထိ ဘယ်နှခါ ဆင်းရမလဲ ကြည့်ပါ။
+      [[mark:picture]] ပြည့်အောင် ခွဲထားတဲ့ ပုံတစ်ပုံ ကြည့်ကြမယ်။
+      [[mark:top]] အမြစ် တစ်ခုပဲ ရှိရင် အမြင့် သုည။
+      [[mark:mid]] နှစ်ဆင့် ဆင်းရင် အဆုံးသတ် လေးခုအထိ ရမယ်။
+      [[mark:last]] သုံးဆင့် ဆင်းရင် ရှစ်ခု။ စောစော ရပ်သွားတဲ့ အကိုင်းတွေ ရှိရင် ဒီထက် နည်းနိုင်တယ်။ ပိုတော့ မပိုနိုင်ဘူး။
+    sources:
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, appendix B · Graphs and trees
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    actions:
+      - at:
+          mark: binary
+        id: at-binary
+        type: whiteboard.apply
+        upsertIds:
+          - tree-step4
+          - tree-step4-1
+        drawMs: 850
+      - at:
+          mark: log
+        id: at-log
+        type: whiteboard.apply
+        upsertIds:
+          - tree-step5
+          - tree-step5-1
+          - tree-step5-2
+        drawMs: 1275
+      - id: leave-picture
+        type: whiteboard.apply
+        at:
+          mark: picture
+        open: false
+      - at:
+          mark: picture
+        id: at-picture
+        type: slide.show
+        slideId: leaves
+      - at:
+          mark: top
+        id: at-top
+        type: slide.point
+        target:
+          x: 0.33219
+          y: 0.31778
+          width: 0.07
+          height: 0.09556
+      - at:
+          mark: mid
+        id: at-mid
+        type: slide.point
+        target:
+          x: 0.76362
+          y: 0.61824
+          width: 0.08525
+          height: 0.06844
+      - at:
+          mark: last
+        id: at-last
+        type: slide.point
+        target:
+          x: 0.60586
+          y: 0.74667
+          width: 0.06133
+          height: 0.09556
+  - id: check
+    chapter: မတူတဲ့ အရေအတွက် နှစ်ခုကို စစ်မယ်
+    narration: |
+      [[mark:back]] ကုဒ်မှာ မေးခွန်း နှစ်ခု သပ်သပ် စစ်မယ်။ အပေါ်က ငါးမြို့ပုံရဲ့ degree ပေါင်းလဒ်နဲ့ အရွက် ရှစ်ခု လိုချင်တဲ့ တခြားပုံရဲ့ အနည်းဆုံး အမြင့်ပါ။
+      [[mark:empty]] နှစ်ခုလုံး မထည့်ရသေးဘူး။
+      [[mark:degree]] ဒါက လမ်းအရေအတွက်ကို ပေးထားတယ်။
+      [[mark:write]] နှစ်ဖက်ကနေ ရေတော့ နှစ်ဆ ပြန်ပေးမယ်။
+      [[mark:height]] ဒီဘက်က အရွက်ရေကိုပဲ ပေးထားတယ်။
+      [[mark:next]] အခြေ နှစ်နဲ့ လော့ဂ်ယူပြီး အပေါ်ကို တင်လိုက်မယ်။
+      [[mark:ceil]] တစ်ထပ် မပြည့်ဘဲ နည်းနည်းပဲ လိုတာဖြစ်ဖြစ် ထပ်ဆင်းရမှာမို့ အပေါ်ကို တင်တာပါ။
+      [[mark:restore]] စစချင်းက လမ်းငါးကြောင်းလုံးပါတဲ့ ပုံကို ပြန်ယူမယ်။ အလယ်မှာ ပတ်လမ်း ရှိနေတယ်နော်။
+      [[mark:initial]] ဒီပုံနဲ့ စစ်ကြည့်မယ်။
+      [[mark:ten]] ဆယ်။ မြို့တိုင်းက ရေသမျှ ပေါင်းရင် နှစ်ဆ ဖြစ်တာက tree တွေအတွက်ပဲ မဟုတ်ဘူးနော်။
+      [[mark:depth]] သီးခြား မေးထားတဲ့ အရွက် ရှစ်ခုအတွက် အမြင့် အနည်းဆုံး သုံး။
+      [[mark:remove]] အလယ်က လမ်း ပြန်ဖြုတ်လိုက်မယ်။
+      [[mark:again]] ခုနက ဆယ်ဟာ ကိုးကို ပြောင်းမလား၊ ရှစ်ကို ပြောင်းမလား။
+      [[mark:sum]] ရှစ်။ တစ်မြို့ကို တစ်ခုစီ လျော့လို့ နှစ်ခု လျော့သွားတယ်။
+    sources:
+      - title: Lehman, Leighton & Meyer — Mathematics for Computer Science, §§11.1, 11.9–11.10 · Degrees, connectivity and trees
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, appendix B · Graphs and trees
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    actions:
+      - id: leave-back
+        type: slide.close
+        at:
+          mark: back
       - id: click-a1
         type: preview.click
         at:
-          mark: l-a1
+          mark: empty
         timeoutMs: 5000
         target:
           by: testId
@@ -783,42 +1081,62 @@ scenes:
         retry:
           maxAttempts: 3
           delayMs: 250
-      - id: sel-deg
-        type: editor.select
-        at:
-          mark: l-sel
+      - at:
+          mark: degree
+        id: at-degree
+        type: editor.point
         target:
           file: algorithm.js
-          text: export function sumDegrees(edgeCount) {
+          text: sumDegrees(edgeCount)
           occurrence: 1
       - id: type-deg
         type: editor.type
         at:
-          mark: l-type1
-        cadence: line-by-line
+          mark: write
+        cadence: block
         target:
           file: algorithm.js
-          after: |
-            export function sumDegrees(edgeCount) {
+          after: |2
+              let degreeSum = -1;
           occurrence: 1
         text: |2
-            return 2 * edgeCount;
+            degreeSum = 2 * edgeCount;
+      - id: check-edit-1
+        type: expect.file
+        at:
+          afterAction: type-deg
+        path: algorithm.js
+        contains: degreeSum = 2 * edgeCount;
+      - at:
+          mark: height
+        id: at-height
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: minTreeHeight(leaves
+          occurrence: 1
       - id: type-h
         type: editor.type
         at:
-          mark: l-type2
-        cadence: line-by-line
+          mark: next
+        cadence: block
         target:
           file: algorithm.js
-          after: |
-            export function minTreeHeight(leaves = LEAVES) {
+          after: |2
+              let height = -1;
           occurrence: 1
         text: |2
-            return Math.ceil(Math.log2(leaves));
+            height = Math.ceil(Math.log2(leaves));
+      - id: check-edit-2
+        type: expect.file
+        at:
+          afterAction: type-h
+        path: algorithm.js
+        contains: height = Math.ceil(Math.log2(leaves));
       - id: expect-reload
         type: expect.preview
         at:
-          afterAction: type-h
+          afterAction: check-edit-2
         timeoutMs: 8000
         target:
           by: testId
@@ -827,10 +1145,113 @@ scenes:
         retry:
           maxAttempts: 3
           delayMs: 500
+      - at:
+          mark: ceil
+        id: at-ceil
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: Math.ceil(Math.log2(leaves))
+          occurrence: 1
+      - id: click-reset
+        type: preview.click
+        at:
+          mark: restore
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: btn-reset
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-reset
+        type: expect.preview
+        at:
+          afterAction: click-reset
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: graph-badge
+        textContains: HAS CYCLE
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: click-recheck
+        type: preview.click
+        at:
+          mark: initial
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: btn-analyze
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-restored
+        type: expect.preview
+        at:
+          afterAction: click-recheck
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: stat-deg
+        textContains: "10"
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: verify-initial-stat-height
+        type: expect.preview
+        at:
+          afterAction: expect-restored
+        target:
+          by: testId
+          value: stat-height
+        textContains: "3"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: ten
+        id: at-ten
+        type: preview.point
+        target:
+          by: testId
+          value: stat-deg
+      - at:
+          mark: depth
+        id: at-depth
+        type: preview.point
+        target:
+          by: testId
+          value: stat-height
+      - id: click-prune-again
+        type: preview.click
+        at:
+          mark: remove
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: btn-prune
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-pruned
+        type: expect.preview
+        at:
+          afterAction: click-prune-again
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: graph-badge
+        textContains: TREE
+        retry:
+          maxAttempts: 3
+          delayMs: 250
       - id: click-a2
         type: preview.click
         at:
-          mark: l-a2
+          mark: again
         timeoutMs: 5000
         target:
           by: testId
@@ -850,47 +1271,138 @@ scenes:
         retry:
           maxAttempts: 3
           delayMs: 250
-      - id: pt-deg
+      - at:
+          mark: sum
+        id: at-sum
         type: preview.point
-        at:
-          mark: l-ok1
         target:
           by: testId
           value: stat-deg
-      - id: pt-h
-        type: preview.point
-        at:
-          mark: l-ok2
-        target:
-          by: testId
-          value: stat-height
-  - id: try-and-wrap
-    chapter: ကိုယ်တိုင် စမ်းကြည့်ပြီး Module 0 ပြီးဆုံးခြင်း
-    narration:
-      "[[mark:w-try]] အခု ခဏ ရပ်ထားပြီး၊ LEAVES ကို ၈ ကနေ ၁၀၀၀ ပြောင်းပြီး Analyze Graph ပြန်နှိပ်ကြည့်ပါ။ အရွက်
-      ၁၀၀၀ ရှိတဲ့ Binary Tree အတွက် အမြင့် ၁၀ ထပ်ပဲ လိုတာ ကိုယ်တိုင် မြင်ရပါလိမ့်မယ်။ [[mark:w-wrap]] ဒါဆို
-      ပြန်ချုပ်ရရင်၊ Graph မှာ Degree ပေါင်းလဒ်က 2 E၊ Tree မှာ E ညီမျှ V minus 1၊ Binary Tree အမြင့်က log base 2 of L
-      ဖြစ်ပြီး၊ DAG က တစ်လမ်းမောင်း ပတ်လမ်းမဲ့ ကွန်ရက်ပါ။ အခုဆို ဆယ်တန်းသင်္ချာနဲ့ ကွန်ပျူတာသိပ္ပံကြား ကွက်လပ်တွေ
-      အားလုံး ပြည့်သွားပြီမို့၊ Module 1 သင်ခန်းစာ 01 မှာ Algorithm တွေနဲ့ သက်သေပြနည်းတွေကို ယုံကြည်မှု အပြည့်နဲ့
-      စတင်လေ့လာနိုင်ပါပြီ။"
+  - id: direction
+    chapter: သွားတဲ့ဘက် သတ်မှတ်ပေးရင်ရော
+    narration: |
+      [[mark:tasks]] နောက်ဆုံး အချက်။ အခု မျဉ်းတိုင်းမှာ မြားခေါင်း ထည့်လိုက်ပြီ။ အလုပ်တွေ လုပ်ရမယ့် အစီအစဉ်ကို ပြချင်တာ။
+      [[mark:first]] စာအုပ် ရိုက်ပြီးမှ အဖုံးတပ်၊ အတွင်းစာမျက်နှာ စစ်ဆိုတဲ့ အလုပ်နှစ်ခု စလို့ရမယ်။
+      [[mark:end]] နှစ်ခုလုံး ပြီးမှ ထုပ်လို့ရမယ်။ မျဉ်းတွေချည်း ကြည့်ရင် တစ်ပတ်ပတ်လို့ ရသလိုပဲ။ မြားအတိုင်း သွားရင် အစကို ပြန်ရောက်နိုင်သေးလား။
+      [[mark:path]] မရဘူး။ လမ်းညွှန် ရှိပြီး မြားအတိုင်း ပတ်မိတာ မရှိတဲ့ ဒီလိုပုံကို DAG လို့ ခေါ်တယ်။
+      [[mark:try]] ဒီတစ်ခါ ကိုယ်တိုင် စမ်းဖို့ အရွက် အရေအတွက်ကို ပြန်ကြည့်ရအောင်။
+      [[mark:open]] အမြင့် သုံးမှာ အများဆုံး ဘယ်နှရွက် ဆံ့လဲ မှတ်မိလား။
+      [[mark:see]] ရှစ်ရွက် ထည့်ထားတယ်။
+      [[mark:answer]] အနည်းဆုံး သုံးဆင့်။ အခု တစ်ရွက်ပဲ တိုးမယ်။
+      [[mark:edit]] ဒီရှစ်ကို ကိုး ပြင်လိုက်ပါ။ အရွက် တစ်ရွက်အတွက် ဘာလို့ အမြင့် ထပ်တိုးရသလဲ ရှင်းပြပြီး ကိုးရွက်တိတိ ရအောင် ရှစ်ရွက်ထဲက တစ်ရွက်ကို နှစ်ခွဲပြပါ။
     sources:
-      - title: CLRS App. B · MIT 6.042J Ch. 11
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, appendix B · Graphs and trees
         url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
     actions:
-      - id: sel-try
-        type: editor.select
-        at:
-          mark: w-try
+      - at:
+          mark: tasks
+        id: at-tasks
+        type: slide.show
+        slideId: tasks
+      - at:
+          mark: first
+        id: at-first
+        type: slide.point
         target:
-          file: algorithm.js
-          text: export const LEAVES = 8;
-          occurrence: 1
-      - id: expect-file-gt
+          x: 0.1
+          y: 0.51111
+          width: 0.075
+          height: 0.13333
+      - at:
+          mark: end
+        id: at-end
+        type: slide.point
+        target:
+          x: 0.81875
+          y: 0.51111
+          width: 0.075
+          height: 0.13333
+      - at:
+          mark: path
+        id: at-path
+        type: slide.point
+        target:
+          x: 0.63406
+          y: 0.44167
+          width: 0.08375
+          height: 0.07333
+      - id: leave-try
+        type: slide.close
+        at:
+          mark: try
+      - id: open-trial
+        type: workspace.openFile
+        path: try.js
+        at:
+          mark: try
+          offsetMs: 1250
+      - id: click-try-case
+        type: preview.click
+        at:
+          mark: open
+        target:
+          by: testId
+          value: try-case
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-input
+        type: expect.preview
+        at:
+          afterAction: click-try-case
+        target:
+          by: testId
+          value: try-input
+        textContains: "8"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: click-try-check
+        type: preview.click
+        at:
+          mark: see
+        target:
+          by: testId
+          value: try-check
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-result
+        type: expect.preview
+        at:
+          afterAction: click-try-check
+        target:
+          by: testId
+          value: try-result
+        textContains: "3"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: check-input
         type: expect.file
         at:
-          afterAction: sel-try
-        path: algorithm.js
-        contains: return Math.ceil(Math.log2(leaves));
+          afterAction: verify-try-result
+        path: try.js
+        contains: leaves = 8
+      - at:
+          mark: answer
+        id: at-answer
+        type: preview.point
+        target:
+          by: testId
+          value: try-result
+      - at:
+          mark: edit
+        id: at-edit
+        type: editor.point
+        target:
+          file: try.js
+          text: 8;
+          occurrence: 1
 checks:
   - type: timing.p95Ms
     max: 300

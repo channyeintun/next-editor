@@ -3,9 +3,11 @@
  * Read the same skill, docs and examples on each build. No generated copy in
  * the checkout. Run with --check to verify a previously exported archive.
  */
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { unzipSync, zipSync } from "fflate";
+import YAML from "yaml";
 import { lessonScriptPath } from "./lessonScriptsDir.ts";
 
 const ROOT = resolve(__dirname, "..");
@@ -174,6 +176,27 @@ export function buildPersona(canonical: string): string {
   return out;
 }
 
+// Both hall examples use the first page of our small public handout. A
+// standalone import cannot fetch a repository asset. Include this specific
+// handout inline and fail if the lesson ever needs a different excerpt.
+function hallExample(slug: string): string {
+  const path = lessonScriptPath(slug);
+  const doc = YAML.parseDocument(readFileSync(path, "utf8"));
+  const name = "algorithm-design-festival.pdf";
+  const pdf = doc.toJS().lesson.pdf;
+  const bytes = readFileSync(resolve(dirname(path), name));
+  if (
+    pdf?.asset !== name ||
+    pdf.pages?.[0] !== 1 ||
+    pdf.pages[1] !== 1 ||
+    pdf.sha256 !== createHash("sha256").update(bytes).digest("hex")
+  ) {
+    throw new Error(`Check the hall example and handout for ${slug}`);
+  }
+  doc.setIn(["lesson", "pdf"], { name, base64: bytes.toString("base64") });
+  return doc.toString({ lineWidth: 0 });
+}
+
 /** Keys are relative to the skill in the archive. */
 export function buildBundle(): Record<string, string> {
   const read = (path: string) => readFileSync(resolve(ROOT, path), "utf8");
@@ -188,6 +211,14 @@ export function buildBundle(): Record<string, string> {
     ),
     "references/studio-persona.md": buildPersona(read("docs/studio-persona.md")),
     "references/teaching-with-pointers.md": read("docs/teaching-with-pointers.md"),
+    "examples/algo-01-algorithms-loop-invariants.yaml": readFileSync(
+      lessonScriptPath("algo-01-algorithms-loop-invariants"),
+      "utf8",
+    ),
+    "examples/algo-13-greedy-stays-ahead-exchange.yaml": hallExample(
+      "algo-13-greedy-stays-ahead-exchange",
+    ),
+    "examples/algo-16-dp-foundations-dag.yaml": hallExample("algo-16-dp-foundations-dag"),
     "examples/rust-borrow.yaml": readFileSync(lessonScriptPath("rust-borrow"), "utf8"),
     "examples/follow-the-count.yaml": read(`${SKILL_DIR}/examples/follow-the-count.yaml`),
     "examples/which-quotes.yaml": read(`${SKILL_DIR}/examples/which-quotes.yaml`),

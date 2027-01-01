@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="my">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' blob:; font-src data:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Algorithm Analysis &amp; Design</title>
+    <style>
+      %%CSS%%
+    </style>
+  </head>
+  <body>
+    <header>
+      <button id="menu" aria-controls="shelf" aria-expanded="false" aria-label="စာရင်း ဖွင့်မယ်">
+        <svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18" /></svg>
+      </button>
+      <a class="brand" href="#start"
+        ><span class="mark"><i></i><i></i><i></i></span> <span>Algorithms</span></a
+      >
+      <span class="tag">NEXTEDITOR &nbsp; / &nbsp; မြန်မာ</span>
+      <a class="practice" href="algorithm-design-review.html"
+        >လေ့ကျင့်ခန်း <span aria-hidden="true">↗</span></a
+      >
+      <button id="print" aria-label="စာရွက်ထုတ်မယ်" title="Print">
+        <svg viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zm10-3h1" /></svg>
+      </button>
+    </header>
+    <div id="shade" hidden></div>
+    <aside id="shelf">
+      <div class="search">
+        <input
+          type="search"
+          id="find"
+          placeholder="နံပါတ်၊ ခေါင်းစဉ်နဲ့ ရှာပါ"
+          aria-label="သင်ခန်းစာ ရှာမယ်"
+          autocomplete="off"
+        />
+      </div>
+      <nav aria-label="သင်ခန်းစာ စာရင်း"></nav>
+    </aside>
+    <main tabindex="-1"><article></article></main>
+
+    <template id="start">
+      <div class="eyebrow">Algorithm Analysis &amp; Design &nbsp;/&nbsp; 01</div>
+      <h1>
+        ၁ ကို ရှေ့ဆုံး ပို့ချင်တယ်။<br />
+        ဘယ်နှချပ် ရွှေ့ပေးရမလဲ။
+      </h1>
+      <p>ပထမ ငါးချပ်ကို စီထားပြီးပြီ။ အခုမှ ရောက်လာတဲ့ ၁ ကို လက်ထဲ ခဏကိုင်ထားပါ။ သူ့အတွက် နေရာဖယ်ပေးရမယ့် ကတ်တွေကိုပဲ ရေကြည့်ပါ။</p>
+      <section class="tickets">
+        <div class="track" aria-label="2 3 4 5 6 · 1">
+          <span>2</span><span>3</span><span>4</span><span>5</span><span>6</span
+          ><span class="key">1</span>
+        </div>
+        <div id="bets">
+          <button data-bet="1">၁ ချပ်</button><button data-bet="5">၅ ချပ်</button
+          ><button data-bet="6">၆ ချပ်</button>
+        </div>
+        <p id="hint" role="status">အဖြေတစ်ခု ရွေးကြည့်ပါ။</p>
+      </section>
+      <div class="jump">
+        <a class="primary" href="#01">ပထမ သင်ခန်းစာ <span aria-hidden="true">→</span></a
+        ><a href="#plan">၁၂ ပတ် အစီအစဉ်</a>
+      </div>
+      <h2>ကိုယ်တိုင် စမ်းကြည့်ဖို့</h2>
+      <p>
+        နံပါတ်တစ်ခုကို ရွေးပြီး <b>try.js</b> ထဲက တန်ဖိုးကို ကြည့်ပါ။ အဖြေ ခန့်မှန်းပြီးမှ ကုဒ်ကို အလုပ်လုပ်ခိုင်းပါ။ တန်ဖိုးတစ်ခု
+        ပြောင်းပြီး ရလဒ်နှစ်ခု ဘယ်အဆင့်မှာ စကွာသလဲ ရှာပါ။ ပြင်ထားတာတွေကို ဖိုင်ထဲမှာ သိမ်းမထားပါဘူး။
+      </p>
+      <p>
+        သင်္ချာမှာ အခက်တွေ့ရင် အဲဒီသင်ခန်းစာအောက်က လင့်ခ်ကနေ ခဏဝင်ကြည့်ပါ။ နောက်တစ်ရက်မှာ
+        <a href="algorithm-design-review.html">လေ့ကျင့်ခန်း</a> ကို မှတ်စုမကြည့်ဘဲ ဖြေကြည့်ပါ။
+      </p>
+      <div class="modules"></div>
+      <p class="quiet">လေ့ကျင့်ခန်း၊ ပုစ္ဆာရှည်နဲ့ ကုဒ် စမ်းဖို့ အင်တာနက် မလိုပါဘူး။ ပြင်ပ ဖတ်စရာ လင့်ခ်တွေကို ဖွင့်ရင်တော့ လိုပါတယ်။</p>
+    </template>
+
+    <template id="trial">
+      <div class="eyebrow"></div>
+      <h1></h1>
+      <p class="ask"></p>
+      <section class="experiment">
+        <div class="strip"><strong>try.js</strong><span>JavaScript</span></div>
+        <label class="literal"
+          ><code></code
+          ><input
+            id="value"
+            maxlength="1024"
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            aria-describedby="edit"
+        /></label>
+        <p id="edit"></p>
+        <div class="commands">
+          <button class="run primary">ခန့်မှန်းပြီးပြီ၊ စစ်မယ် <span>→</span></button
+          ><button class="reset">မူလအတိုင်း</button>
+        </div>
+        <div class="previous" hidden>
+          <span>အရင်တစ်ခါ</span>
+          <code></code>
+        </div>
+        <output aria-live="polite" hidden></output>
+        <details class="source">
+          <summary>try.js</summary>
+          <pre><code></code></pre>
+        </details>
+        <details class="source">
+          <summary>algorithm.js</summary>
+          <pre><code></code></pre>
+        </details>
+      </section>
+      <div class="related"></div>
+      <details class="answer">
+        <summary>ကိုယ်တိုင် စမ်းပြီးမှ တွက်ပုံ ကြည့်မယ်</summary>
+        <div></div>
+      </details>
+    </template>
+
+    <script type="application/json" id="material">
+      %%DATA%%
+    </script>
+    <script>
+      %%JS%%
+    </script>
+  </body>
+</html>

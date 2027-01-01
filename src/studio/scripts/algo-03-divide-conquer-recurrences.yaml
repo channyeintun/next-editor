@@ -1,27 +1,11 @@
-# Algorithm Analysis & Design (Burmese) — Lesson 03:
-# Divide & Conquer — Geometric Series from Scratch, Merge Sort, Karatsuba & Master Theorem
-#
-# Primary Book Sources:
-#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), Ch. 2.3 (Merge Sort) & Ch. 4.1–4.5 (Recurrences & Master Theorem)
-#   - Dasgupta, Papadimitriou & Vazirani (DPV), Algorithms, Ch. 2.1 (Karatsuba) & Ch. 2.2 (Master Theorem Proof)
-#   - Jon Kleinberg & Éva Tardos (KT), Algorithm Design, Ch. 5.1, 5.3, 5.5
-#   - Jeff Erickson, Algorithms, Ch. 1 (Recursion & the Recursion Fairy)
-#   - Tim Roughgarden, Algorithms Illuminated, Part 1, Ch. 1, 3–4 (Evil vs Good Tug-of-War)
-#   - Graham, Knuth & Patashnik (GKP), Concrete Mathematics, 2nd ed., Ch. 2 (Perturbation Method)
-#
-# Validate with:
-#   bun scripts/studio-director.ts src/studio/scripts/algo-03-divide-conquer-recurrences.yaml
-#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-03-divide-conquer-recurrences.yaml
-#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-03-divide-conquer-recurrences.yaml
 schemaVersion: 1
-
 lesson:
   slug: algo-03-divide-conquer-recurrences
-  title: "Algorithm Design 03: Divide & Conquer — Geometric Series၊ Merge Sort၊ Karatsuba နဲ့ Master Theorem"
+  title: "Algorithm Design 03: Divide & conquer — နှစ်ပိုင်းခွဲရင် အလုပ် တစ်ဝက်ပဲ ကျန်မလား"
   locale: my-MM
   workspace:
     lessonType: javascript
-    name: Algorithm Design 03 — Divide & Conquer
+    name: 03 · Divide & conquer
     entryFilePath: algorithm.js
     files:
       package.json: |
@@ -48,8 +32,19 @@ lesson:
           </head>
           <body>
             <main class="lab">
+              <details id="try-it">
+                <summary data-testid="try-case"><span>03 &nbsp; / &nbsp; Try it</span><span>Back to lab</span></summary>
+                <h2 lang="my">ဆယ်ဂဏန်းနှစ်ခု မြှောက်တိုင်း အခြေခံအမြှောက် သုံးခါပဲ လိုသလား။</h2>
+                <p>try.js</p>
+                <pre data-testid="try-input"></pre>
+                <button type="button" data-testid="try-check">Check prediction</button>
+                <div hidden>
+                  <p>Product / single-digit products</p>
+                  <output data-testid="try-result" aria-live="polite"></output>
+                  <p lang="my">try.js မှာ 12 ကို 19 ပြောင်းပါ။ ဆယ်ပြည့်သွားတဲ့ ပေါင်းလဒ်ကို ရှာကြည့်ပါ။</p>
+                </div>
+              </details>
               <header class="lab-head">
-                <p class="eyebrow">CLRS Ch. 4 · DPV Ch. 2 · Roughgarden Pt. 1</p>
                 <h1 data-testid="lab-title">Master Theorem &amp; Divide-and-Conquer Lab</h1>
               </header>
 
@@ -208,6 +203,44 @@ lesson:
         .amber-t { color: #fbbf24; }
         .cyan-t { color: #38bdf8; }
         .bench-note { margin: 0; font-size: 11px; color: #94a3b8; }
+
+        #try-it summary {
+          color: #88e8d1;
+          cursor: pointer;
+          width: fit-content;
+          font: 700 14px/2 system-ui, sans-serif;
+        }
+        #try-it[open] { padding: 6px 4px; text-align: left; color: #e6eff7; }
+        #try-it[open] ~ *, #try-it[open] summary span:first-child,
+        #try-it:not([open]) summary span:last-child { display: none; }
+        #try-it h2, #try-it p {
+          font: 500 16px/1.85 "Noto Sans Myanmar", system-ui, sans-serif;
+          margin: 20px 0 6px;
+          text-transform: none;
+          letter-spacing: normal;
+        }
+        #try-it h2 { font-size: 19px; font-weight: 700; }
+        #try-it pre, #try-it output {
+          display: block;
+          margin: 2px 0 20px;
+          padding: 14px 12px;
+          border-radius: 10px;
+          background: #172b40;
+          color: #ffcf86;
+          font: 600 18px/1.5 Menlo, monospace;
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+        }
+        #try-it output { color: #88e8d1; font-size: 22px; }
+        #try-it button {
+          cursor: pointer;
+          background: #88e8d1;
+          color: #102732;
+          border: none;
+          font: 700 16px/1.3 system-ui, sans-serif;
+          border-radius: 8px;
+          padding: 12px 16px;
+        }
       algorithm.js: |
         // CLRS 4th ed., Ch. 2.3 & Ch. 4 · DPV Ch. 2.1–2.2 (Merge Sort & Karatsuba)
 
@@ -280,11 +313,25 @@ lesson:
           return p1 * (pow * pow) + (p2 + p3) * pow + p4;
         }
 
-        // DPV Ch. 2.1 — Karatsuba 3-way multiplication: T(n) = 3T(n/2) + O(n) => Θ(n^1.585)
+        // DPV Ch. 2.1 — Karatsuba 3-way multiplication: T(n) = 3T(n/2) + O(n) => Θ(n^log₂3)
         export function karatsubaMult(x, y, stats) {
-          return null;
+          if (x < 10n && y < 10n) {
+            stats.leafMults += 1;
+            return x * y;
+          }
+          const digits = Math.max(String(x).length, String(y).length);
+          const base = 10n ** BigInt(Math.floor(digits / 2));
+          const a = x / base, b = x % base;
+          const c = y / base, d = y % base;
+          const high = karatsubaMult(a, c, stats);
+          const low = karatsubaMult(b, d, stats);
+          let combined;
+          if (combined == null) return null;
+          const cross = combined - high - low;
+          return high * base * base + cross * base + low;
         }
       main.js: |
+        import { x as trialInput, check as evaluateTrial } from "./try.js";
         import {
           insertionSortComps,
           karatsubaMult,
@@ -296,7 +343,7 @@ lesson:
           balanced: { a: 2, b: 2, d: 1, bound: "Θ(n log n)", regime: "BALANCED (Case 2)", cls: "balanced" },
           root: { a: 2, b: 2, d: 2, bound: "Θ(n²)", regime: "ROOT-HEAVY (Case 3)", cls: "root" },
           leaf: { a: 4, b: 2, d: 1, bound: "Θ(n²)", regime: "LEAF-HEAVY (Case 1)", cls: "leaf" },
-          karatsuba: { a: 3, b: 2, d: 1, bound: "Θ(n^1.585)", regime: "LEAF-HEAVY (Case 1)", cls: "leaf" },
+          karatsuba: { a: 3, b: 2, d: 1, bound: "Θ(n^log₂3), log₂3 ≈ 1.585", regime: "LEAF-HEAVY (Case 1)", cls: "leaf" },
         };
 
         const regimeEl = document.querySelector('[data-testid="master-regime"]');
@@ -337,7 +384,7 @@ lesson:
           rows.forEach(({ k, nodes, work }) => {
             const row = document.createElement("div");
             row.className = "lvl-row";
-            const pct = Math.max(5, Math.round((work / maxW) * 100));
+            const pct = (work / maxW) * 100;
             row.innerHTML =
               `<span>L${k} (${nodes}×)</span>` +
               `<div class="lvl-track"><div class="lvl-fill ${cfg.cls}" style="width:${pct}%"></div></div>` +
@@ -383,523 +430,389 @@ lesson:
         document.querySelector('[data-testid="run-race-btn"]').addEventListener("click", runBenchmarks);
 
         renderMaster("balanced");
+
+        // Remember the open exercise when Vite reloads an edit to try.js.
+        const trial = document.querySelector("#try-it");
+        const outcome = trial.querySelector("output");
+        trial.querySelector("pre").textContent = "x = " + JSON.stringify(trialInput);
+        function revealTrial() {
+          outcome.textContent = String(evaluateTrial());
+          outcome.parentElement.hidden = false;
+          location.hash = "checked";
+        }
+        trial.querySelector("button").addEventListener("click", revealTrial);
+        trial.addEventListener("toggle", () => {
+          if (!trial.open) {
+            outcome.parentElement.hidden = true;
+            location.hash = "";
+          }
+        });
+        if (location.hash === "#checked") {
+          trial.open = true;
+          revealTrial();
+        }
       study-notes.md: |
-        # Lesson 03: Divide & Conquer — Geometric Series၊ Merge Sort၊ Karatsuba နဲ့ Master Theorem
+        # 03 · Divide & conquer
 
-        ## ကိုးကားစာအုပ်များ (Canonical Books)
-        1. **CLRS (4th ed.)** — *Introduction to Algorithms*, Ch. 2.3 (Merge Sort) & Ch. 4.1–4.5 (Recurrences & Master Theorem)
-        2. **Dasgupta, Papadimitriou & Vazirani (DPV)** — *Algorithms*, Ch. 2.1 (Karatsuba) & Ch. 2.2 (Master Theorem Proof)
-        3. **Jon Kleinberg & Éva Tardos (KT)** — *Algorithm Design*, Ch. 5.1, 5.3 (Counting Inversions), 5.5
-        4. **Jeff Erickson** — *Algorithms*, Ch. 1 (Recursion & the Recursion Fairy)
-        5. **Tim Roughgarden** — *Algorithms Illuminated*, Part 1, Ch. 1, 3–4 (Evil vs Good)
-        6. **Graham, Knuth & Patashnik (GKP)** — *Concrete Mathematics*, 2nd ed., Ch. 2
+        နှစ်ပိုင်းခွဲရင် အလုပ် တစ်ဝက်ပဲ ကျန်မလား။
 
-        ## ၁။ သင်္ချာအခြေခံ ၂ ခု (From Scratch)
-        - **Geometric Series:** `S = 1 + r + r² + ... + r^L = (r^(L+1) - 1) / (r - 1)` (`r ≠ 1`)
-          - `r < 1` → ပထမ term ကြီးစိုး (`O(1)`) · `r = 1` → `L + 1` · `r > 1` → နောက်ဆုံး term `r^L` ကြီးစိုး
-        - **Log-Swap Identity:** `a^(log_b n) = n^(log_b a)`
+        **တစ်ပုံစာကိုပဲ မကြည့်နဲ့။ တစ်ထပ်လုံးစာ ပေါင်းပါ။**
 
-        ## ၂။ Master Theorem (DPV Ch. 2.2 · Roughgarden Pt. 1 Ch. 4)
-        `T(n) = a·T(n/b) + Θ(n^d)` — Level `k` အလုပ် = `n^d · (a / b^d)^k`
-        - **Case 3 (Root-Heavy, `a < b^d`):** `Θ(n^d)`
-        - **Case 2 (Balanced, `a = b^d`):** `Θ(n^d log n)`
-        - **Case 1 (Leaf-Heavy, `a > b^d`):** `Θ(n^(log_b a))`
+        ## ကိုယ်တိုင် စမ်းကြည့်ပါ
 
-        ## ၃။ ကိုယ်တိုင် စမ်းသပ်ရန် (Pause & Try — Kleinberg & Tardos Ch. 5.3)
-        - `algorithm.js` ထဲက `mergeArrays` ရဲ့ `else` အပိုင်းမှာ `stats.inversions = (stats.inversions || 0) + (left.length - i);`
-          ထည့်လိုက်ရုံနဲ့ `O(n log n)` Inversion Counter ဖြစ်သွားတာကို စမ်းကြည့်ပါ!
+        ဆယ်ဂဏန်းနှစ်ခု မြှောက်တိုင်း အခြေခံအမြှောက် သုံးခါပဲ လိုသလား။
 
+        1. အဖြေ မဖွင့်ခင် ကိုယ်ထင်တာနဲ့ ဘာကြောင့်လဲ ဆိုတာကို ရေးထားပါ။
+        2. Preview ထဲက **Try it** ကို ဖွင့်ပြီး **Check prediction** နဲ့ တိုက်ကြည့်ပါ။
+        3. try.js မှာ 12 ကို 19 ပြောင်းပါ။ ဆယ်ပြည့်သွားတဲ့ ပေါင်းလဒ်ကို ရှာကြည့်ပါ။
+        4. အဖြေ နှစ်ခု ကွာခြားတာကို ရှင်းပြတဲ့ စာကြောင်းကို algorithm.js ထဲမှာ ရှာပါ။
+
+        ## နမူနာကို ပြန်တွက်ကြည့်မယ်
+
+        စာရွက် ၈ ရွက်ကို နှစ်ပုံ လေးပုံ ခွဲလည်း တစ်ထပ်ကို ၈ ရွက်စီပဲ။ 12 × 34 မှာ (1 + 2) × (3 + 4) − 3 − 8 = 10 က အလယ်ပိုင်းပါ။
+
+        ### Count the whole level
+
+        - Split → T(n) = 2T(n/2) + n
+        - Level k → 2ᵏ × (n / 2ᵏ) = n
+        - Depth → n / 2ᵏ = 1
+        - Merge sort → Θ(n log n)
+
+        ### 12 × 34
+
+        - Outside → 1 × 3 = 3,   2 × 4 = 8
+        - Together → 3 × 7 = 21
+        - Middle → 21 − 3 − 8 = 10
+        - Rebuild → 300 + 100 + 8 = 408
+
+        ## ပုံထဲက စည်းကမ်း
+
+        RECURSION TREE မှာ T(n) = a·T(n/b) + Θ(n^d) ဆိုရင် အထပ်လိုက် အလုပ်အချိုးက a/b^d။ MASTER THEOREM ရဲ့ ဒီပုံစံမှာ a ≥ 1, b > 1 နဲ့ ကိန်းသေ d အတွက် ခွဲစရိတ်ချင်း ယှဉ်နိုင်တယ်။ အောက်ဆုံး အရွက်ရေ a^(log_b n) = n^(log_b a)။ n/2 စီ ရိုက်ခွဲရာမှာ carry ကြောင့် အပေါင်းတစ်လုံးတိုးနိုင်တယ်။
+
+        ## နောက်တစ်ဆင့်
+
+        လေးခွဲပြီး တစ်ပုံစီ အရွယ် တစ်ဝက်၊ ပေါင်းစရိတ် n² ဆိုရင် အချိုးကို တွက်ပါ။ တစ်ထပ်လုံး အလုပ်တူရင် အထပ်ရေနဲ့ ထပ်မြှောက်ရမယ်။
+
+        ## ဖတ်စရာ
+
+        - [Dasgupta, Papadimitriou & Vazirani — Algorithms, §§2.1–2.3 · Integer multiplication, recurrences and merge sort](https://people.eecs.berkeley.edu/~vazirani/algorithms/chap2.pdf)
+        - [Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, §§4.4–4.5 · Recursion trees and the master method](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/)
+        - [Jeff Erickson — Algorithms, ch. 1 · Recursive design and analysis](https://jeffe.cs.illinois.edu/teaching/algorithms/book/01-recursion.pdf)
+      try.js: |
+        import { karatsubaMult } from "./algorithm.js";
+
+        export const x = 12;
+
+        export function check() {
+          const stats = { leafMults: 0 };
+          const result = karatsubaMult(BigInt(x), 34n, stats);
+          return result + " / " + stats.leafMults;
+        }
   slides:
-    - id: s1-dc-mergesort
+    - id: split
       contentType: html
-      name: "Divide & Conquer ၃ ဆင့်နဲ့ Merge Sort (CLRS Ch. 2.3 & Erickson Ch. 1)"
+      name: Where did the work go?
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <style>
-            .bg{fill:#090f1d}.title{font:700 40px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 23px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 18.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .mono{font:700 22px ui-monospace,monospace;fill:#f8fafc}
-            .tag{font:700 16px system-ui,sans-serif;letter-spacing:1.2px}
-            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
-            @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-            .d1{animation:fadeUp .5s .05s ease-out both}.d2{animation:fadeUp .5s .25s ease-out both}
-            .d3{animation:fadeUp .5s .45s ease-out both}
-            @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-          </style>
-          <rect width="1600" height="900" class="bg"/>
-          <text x="90" y="78" class="tag" fill="#38bdf8">MODULE 1 · LESSON 03 · CLRS CH. 2.3 · ERICKSON CH. 1 · KT CH. 5.1</text>
-          <text x="90" y="138" class="title">Divide &amp; Conquer: ခွဲခြမ်း၊ Recursion Fairy ကို ယုံကြည်၊ ပြန်ပေါင်းစည်း</text>
-
-          <!-- Left: 3 steps -->
-          <g class="d1">
-            <rect x="90" y="195" width="555" height="175" rx="20" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
-            <text x="118" y="242" class="tag" fill="#38bdf8">STEP 1 · DIVIDE</text>
-            <text x="118" y="290" class="h2">ပြဿနာကို အရွယ်တူ အပိုင်းငယ် ခွဲပါ</text>
-            <text x="118" y="335" class="body">Merge Sort: အလယ် mid မှာ n/2 စီ ၂ ခြမ်း ခွဲ — O(1)</text>
-          </g>
-          <g class="d2">
-            <rect x="90" y="395" width="555" height="175" rx="20" fill="#1b1736" stroke="#a78bfa" stroke-width="2.5"/>
-            <text x="118" y="442" class="tag" fill="#c4b5fd">STEP 2 · CONQUER (ERICKSON'S RECURSION FAIRY)</text>
-            <text x="118" y="490" class="h2">အပိုင်းငယ်တွေကို Recursion ဖြင့် ဖြေရှင်း</text>
-            <text x="118" y="535" class="body">n ≤ 1 base case မှန်ရင် ၂ ခြမ်းလုံး စီပြီးသား ပြန်ရ — 2·T(n/2)</text>
-          </g>
-          <g class="d3">
-            <rect x="90" y="595" width="555" height="180" rx="20" fill="#0d281f" stroke="#4ade80" stroke-width="2.5"/>
-            <text x="118" y="642" class="tag" fill="#4ade80">STEP 3 · COMBINE (MERGE)</text>
-            <text x="118" y="690" class="h2">စီပြီးသား ၂ ခြမ်းကို မျဉ်းဖြောင့်အချိန်နဲ့ ပေါင်း</text>
-            <text x="118" y="735" class="body">Two pointers i, j ဖြင့် တစ်ချက်ချင်း ရွေး — Θ(n)</text>
-          </g>
-
-          <!-- Right: Merge Sort visual tree -->
-          <rect x="675" y="195" width="835" height="580" rx="24" fill="#111d35" stroke="#334155" stroke-width="2"/>
-          <text x="710" y="248" class="tag" fill="#fbbf24">MERGE SORT RECURRENCE: T(n) = 2·T(n/2) + Θ(n)</text>
-
-          <!-- Root -->
-          <rect x="860" y="280" width="460" height="56" rx="12" fill="#17253f" stroke="#38bdf8" stroke-width="2"/>
-          <text x="1090" y="317" text-anchor="middle" class="mono">[38, 27, 43, 3, 9, 82, 10, 1]</text>
-          <line x1="990" y1="336" x2="880" y2="386" stroke="#38bdf8" stroke-width="2.5"/>
-          <line x1="1190" y1="336" x2="1300" y2="386" stroke="#38bdf8" stroke-width="2.5"/>
-
-          <!-- Split Level -->
-          <rect x="720" y="388" width="320" height="54" rx="12" fill="#1b1736" stroke="#a78bfa" stroke-width="2"/>
-          <text x="880" y="423" text-anchor="middle" class="mono">[38, 27, 43, 3]</text>
-          <rect x="1140" y="388" width="320" height="54" rx="12" fill="#1b1736" stroke="#a78bfa" stroke-width="2"/>
-          <text x="1300" y="423" text-anchor="middle" class="mono">[9, 82, 10, 1]</text>
-
-          <!-- Recursion Fairy arrow -->
-          <text x="880" y="485" text-anchor="middle" class="body" fill="#c4b5fd">↓ Recursion Fairy sorts</text>
-          <text x="1300" y="485" text-anchor="middle" class="body" fill="#c4b5fd">↓ Recursion Fairy sorts</text>
-
-          <!-- Sorted halves -->
-          <rect x="720" y="510" width="320" height="54" rx="12" fill="#0d281f" stroke="#4ade80" stroke-width="2.5"/>
-          <text x="880" y="545" text-anchor="middle" class="mono" fill="#86efac">[3, 27, 38, 43]</text>
-          <rect x="1140" y="510" width="320" height="54" rx="12" fill="#0d281f" stroke="#4ade80" stroke-width="2.5"/>
-          <text x="1300" y="545" text-anchor="middle" class="mono" fill="#86efac">[1, 9, 10, 82]</text>
-
-          <line x1="880" y1="564" x2="1020" y2="624" stroke="#4ade80" stroke-width="3"/>
-          <line x1="1300" y1="564" x2="1160" y2="624" stroke="#4ade80" stroke-width="3"/>
-
-          <!-- Merged final -->
-          <rect x="830" y="628" width="520" height="60" rx="14" fill="#14532d" stroke="#4ade80" stroke-width="3"/>
-          <text x="1090" y="667" text-anchor="middle" class="mono" fill="#ffffff">[1, 3, 9, 10, 27, 38, 43, 82]</text>
-          <text x="1090" y="736" text-anchor="middle" class="h2" fill="#fde047">Two-Pointer Merge Cost = Θ(n) → Total T(n) = Θ(n log n)!</text>
-
-          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
-          <text x="116" y="844" class="cite">Books: CLRS 4th ed., Ch. 2.3 (Merge Sort) · Jeff Erickson, Algorithms Ch. 1 (Recursion Fairy) · KT Ch. 5.1</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Where did the work go?</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">DIVIDE &amp; CONQUER</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    03    +    01</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Where did the work go?</text>
+          <path d="M587.5 329 L341.25 457.66666666666663" stroke="#668097" stroke-width="5"/>
+          <path d="M587.5 329 L833.75 457.66666666666663" stroke="#668097" stroke-width="5"/>
+          <path d="M341.25 457.66666666666663 L218.125 586.3333333333333" stroke="#668097" stroke-width="5"/>
+          <path d="M341.25 457.66666666666663 L464.375 586.3333333333333" stroke="#668097" stroke-width="5"/>
+          <path d="M833.75 457.66666666666663 L710.625 586.3333333333333" stroke="#668097" stroke-width="5"/>
+          <path d="M833.75 457.66666666666663 L956.875 586.3333333333333" stroke="#668097" stroke-width="5"/>
+          <path d="M218.125 586.3333333333333 L156.5625 715" stroke="#668097" stroke-width="5"/>
+          <path d="M218.125 586.3333333333333 L279.6875 715" stroke="#668097" stroke-width="5"/>
+          <path d="M464.375 586.3333333333333 L402.8125 715" stroke="#668097" stroke-width="5"/>
+          <path d="M464.375 586.3333333333333 L525.9375 715" stroke="#668097" stroke-width="5"/>
+          <path d="M710.625 586.3333333333333 L649.0625 715" stroke="#668097" stroke-width="5"/>
+          <path d="M710.625 586.3333333333333 L772.1875 715" stroke="#668097" stroke-width="5"/>
+          <path d="M956.875 586.3333333333333 L895.3125 715" stroke="#668097" stroke-width="5"/>
+          <path d="M956.875 586.3333333333333 L1018.4375 715" stroke="#668097" stroke-width="5"/>
+          <rect x="531.5" y="286" width="112" height="86" rx="15" fill="#152738" stroke="#adbcfa" stroke-width="2"/>
+          <text x="587.5" y="344.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">8</text>
+          <text x="1290" y="343.52" fill="#ffcb72" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">1 × 8</text>
+          <rect x="285.25" y="414.66666666666663" width="112" height="86" rx="15" fill="#152738" stroke="#adbcfa" stroke-width="2"/>
+          <text x="341.25" y="473.3066666666666" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">4</text>
+          <rect x="777.75" y="414.66666666666663" width="112" height="86" rx="15" fill="#152738" stroke="#adbcfa" stroke-width="2"/>
+          <text x="833.75" y="473.3066666666666" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">4</text>
+          <text x="1290" y="472.1866666666666" fill="#adbcfa" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">2 × 4</text>
+          <rect x="162.125" y="543.3333333333333" width="112" height="86" rx="15" fill="#152738" stroke="#adbcfa" stroke-width="2"/>
+          <text x="218.125" y="601.9733333333332" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">2</text>
+          <rect x="408.375" y="543.3333333333333" width="112" height="86" rx="15" fill="#152738" stroke="#adbcfa" stroke-width="2"/>
+          <text x="464.375" y="601.9733333333332" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">2</text>
+          <rect x="654.625" y="543.3333333333333" width="112" height="86" rx="15" fill="#152738" stroke="#adbcfa" stroke-width="2"/>
+          <text x="710.625" y="601.9733333333332" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">2</text>
+          <rect x="900.875" y="543.3333333333333" width="112" height="86" rx="15" fill="#152738" stroke="#adbcfa" stroke-width="2"/>
+          <text x="956.875" y="601.9733333333332" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">2</text>
+          <text x="1290" y="600.8533333333332" fill="#adbcfa" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">4 × 2</text>
+          <rect x="107.5" y="672" width="98.125" height="86" rx="15" fill="#152738" stroke="#adbcfa" stroke-width="2"/>
+          <text x="156.5625" y="730.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">1</text>
+          <rect x="230.625" y="672" width="98.125" height="86" rx="15" fill="#152738" stroke="#adbcfa" stroke-width="2"/>
+          <text x="279.6875" y="730.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">1</text>
+          <rect x="353.75" y="672" width="98.125" height="86" rx="15" fill="#152738" stroke="#adbcfa" stroke-width="2"/>
+          <text x="402.8125" y="730.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">1</text>
+          <rect x="476.875" y="672" width="98.125" height="86" rx="15" fill="#152738" stroke="#adbcfa" stroke-width="2"/>
+          <text x="525.9375" y="730.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">1</text>
+          <rect x="600" y="672" width="98.125" height="86" rx="15" fill="#152738" stroke="#adbcfa" stroke-width="2"/>
+          <text x="649.0625" y="730.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">1</text>
+          <rect x="723.125" y="672" width="98.125" height="86" rx="15" fill="#152738" stroke="#adbcfa" stroke-width="2"/>
+          <text x="772.1875" y="730.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">1</text>
+          <rect x="846.25" y="672" width="98.125" height="86" rx="15" fill="#152738" stroke="#adbcfa" stroke-width="2"/>
+          <text x="895.3125" y="730.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">1</text>
+          <rect x="969.375" y="672" width="98.125" height="86" rx="15" fill="#152738" stroke="#adbcfa" stroke-width="2"/>
+          <text x="1018.4375" y="730.64" fill="#eef4f5" font-family="Menlo,monospace" font-size="46" font-weight="700" text-anchor="middle">1</text>
+          <text x="1290" y="729.52" fill="#adbcfa" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">8 × 1</text>
         </svg>
-
-    - id: s2-geom-and-log-swap
+    - id: levels
       contentType: html
-      name: "သင်္ချာအခြေခံ — Geometric Series (S − rS) နဲ့ a^(log_b n) = n^(log_b a)"
+      name: Work on the next level
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <style>
-            .bg{fill:#090f1d}.title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 19px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 22px ui-monospace,monospace}
-            .math-sm{font:700 20px ui-monospace,monospace}
-            .tag{font:700 17px system-ui,sans-serif;letter-spacing:1.3px}
-            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
-          </style>
-          <rect width="1600" height="900" class="bg"/>
-          <text x="90" y="78" class="tag" fill="#fbbf24">MATH FROM SCRATCH · GRAHAM–KNUTH–PATASHNIK CH. 2 · DPV CH. 2.2</text>
-          <text x="90" y="138" class="title">Master Theorem ရဲ့ သင်္ချာအင်ဂျင် ၂ လုံးကို သုညကနေ သက်သေပြမယ်</text>
-
-          <!-- Left: Geometric Series -->
-          <rect x="90" y="195" width="695" height="585" rx="24" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
-          <text x="125" y="244" class="tag" fill="#38bdf8">ENGINE 1 · GEOMETRIC SERIES (PERTURBATION METHOD)</text>
-          <rect x="125" y="270" width="625" height="232" rx="16" fill="#0d1729" stroke="#38bdf8" stroke-width="2"/>
-          <text x="155" y="308" class="math" fill="#e2e8f0">S   = 1 + r + r² + … + r^L</text>
-          <text x="155" y="344" class="math" fill="#f472b6">r·S = r + r² + … + r^L + r^(L+1)</text>
-          <line x1="155" y1="364" x2="720" y2="364" stroke="#64748b" stroke-width="2"/>
-          <text x="155" y="400" class="math" fill="#4ade80">(r − 1)·S = r^(L+1) − 1</text>
-          <text x="155" y="436" class="math" fill="#fde047">⇒  S = (r^(L+1) − 1) / (r − 1)</text>
-          <text x="155" y="478" class="body" fill="#94a3b8">အလယ်က r, r², …, r^L အကုန် ချေပျက်သွား (Telescoping!)</text>
-
-          <text x="125" y="544" class="h2" fill="#4ade80">• r &lt; 1 (ဥပမာ 1 + ½ + ¼ + … &lt; 2):</text>
-          <text x="150" y="578" class="body">ပထမဆုံး term 1 က ကြီးစိုး → Θ(1)</text>
-          <text x="125" y="626" class="h2" fill="#38bdf8">• r = 1 (1 + 1 + … + 1):</text>
-          <text x="150" y="660" class="body">အလွှာတိုင်း တူညီ → L + 1 = Θ(L)</text>
-          <text x="125" y="708" class="h2" fill="#f87171">• r &gt; 1 (ဥပမာ 1 + 2 + 4 + … + 2^L):</text>
-          <text x="150" y="742" class="body">နောက်ဆုံး term r^L က အကုန်ထက် ပိုကြီး → Θ(r^L)</text>
-
-          <!-- Right: Log Swap Identity -->
-          <rect x="815" y="195" width="695" height="585" rx="24" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
-          <text x="850" y="244" class="tag" fill="#c4b5fd">ENGINE 2 · LOG-SWAP IDENTITY (LEAF COUNT FORMULA)</text>
-          <text x="850" y="294" class="body">Recursion tree တစ်ခုမှာ အဆင့်တိုင်း a ခွဲပြီး အရွယ် n/b ဖြစ်ရင်:</text>
-          <text x="850" y="334" class="body">• Tree အမြင့် L = log_b(n)</text>
-          <text x="850" y="372" class="body">• အောက်ဆုံး အရွက် (Leaves) အရေအတွက် = a^L = a^(log_b n)</text>
-
-          <rect x="850" y="408" width="625" height="214" rx="16" fill="#0d1729" stroke="#a78bfa" stroke-width="2"/>
-          <text x="878" y="450" class="math-sm" fill="#cbd5e1">Proof: Take log_b of a^(log_b n):</text>
-          <text x="878" y="494" class="math-sm" fill="#7dd3fc">log_b(a^(log_b n)) = (log_b n)·(log_b a)</text>
-          <text x="878" y="538" class="math-sm" fill="#7dd3fc">= (log_b a)·(log_b n) = log_b(n^(log_b a))</text>
-          <text x="878" y="590" class="math" fill="#fde047">⇒  a^(log_b n) = n^(log_b a)   Q.E.D.</text>
-
-          <text x="850" y="672" class="h2" fill="#4ade80">လက်တွေ့ ဥပမာ ၂ ခု:</text>
-          <text x="850" y="712" class="body">• a=4, b=2 → 4^(log₂ n) = n^(log₂ 4) = n²</text>
-          <text x="850" y="748" class="body" fill="#fde047">• Karatsuba a=3, b=2 → 3^(log₂ n) = n^(log₂ 3) ≈ n^1.585!</text>
-
-          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
-          <text x="116" y="844" class="cite">Books: Graham, Knuth &amp; Patashnik, Concrete Mathematics Ch. 2 · DPV Ch. 2.2 · CLRS 4e Appendix A &amp; Ch. 4.5</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Work on the next level</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">DIVIDE &amp; CONQUER</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    03    +    02</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Work on the next level</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Smaller</text>
+          <text x="996" y="387.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">2 × (1/2)² = 1/2</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Same</text>
+          <text x="996" y="559.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">2 × (1/2) = 1</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Larger</text>
+          <text x="996" y="731.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">4 × (1/2) = 2</text>
         </svg>
-
-    - id: s3-master-tug-of-war
+    - id: digits
       contentType: html
-      name: "Master Theorem — DPV Geometric Proof & Roughgarden Evil vs Good Tug-of-War"
+      name: Can one product do two jobs?
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 26px ui-monospace,monospace;fill:#fde047}
-            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
-            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
-          </style>
-          <rect width="1600" height="900" class="bg"/>
-          <text x="90" y="78" class="tag" fill="#4ade80">DPV CH. 2.2 · CLRS CH. 4.5 · ROUGHGARDEN ALGORITHMS ILLUMINATED PT. 1 CH. 4</text>
-          <text x="90" y="138" class="title">Master Theorem ကို အလွတ်မကျက်နဲ့ — Evil (a) နဲ့ Good (bᵈ) လွန်ဆွဲပွဲ</text>
-
-          <rect x="90" y="188" width="1420" height="125" rx="20" fill="#111d35" stroke="#fbbf24" stroke-width="2.5"/>
-          <text x="800" y="236" text-anchor="middle" class="math">T(n) = a · T(n / b) + Θ(nᵈ)    ⇒    Level k work = aᵏ · (n / bᵏ)ᵈ = nᵈ · (a / bᵈ)ᵏ</text>
-          <text x="800" y="286" text-anchor="middle" class="body" fill="#7dd3fc">Total Work = nᵈ · Σ (k = 0 to log_b n) rᵏ   where   r = a / bᵈ   (a = subproblem growth “Evil”, bᵈ = work shrinkage “Good”)</text>
-
-          <!-- Case 3: Root-heavy -->
-          <rect x="90" y="345" width="445" height="430" rx="22" fill="#0d2620" stroke="#4ade80" stroke-width="2.5"/>
-          <text x="122" y="395" class="tag" fill="#4ade80">ROOT-HEAVY (r = a/bᵈ &lt; 1)</text>
-          <text x="122" y="445" class="h2" fill="#86efac">Good (bᵈ) နိုင် — CLRS Case 3</text>
-          <rect x="122" y="478" width="360" height="22" rx="6" fill="#4ade80"/>
-          <rect x="122" y="510" width="180" height="22" rx="6" fill="#4ade80" fill-opacity=".75"/>
-          <rect x="122" y="542" width="90" height="22" rx="6" fill="#4ade80" fill-opacity=".5"/>
-          <rect x="122" y="574" width="45" height="22" rx="6" fill="#4ade80" fill-opacity=".3"/>
-          <text x="122" y="646" class="math" fill="#4ade80">T(n) = Θ(nᵈ)</text>
-          <text x="122" y="694" class="body">အလွှာဆင်းလေ အလုပ် ကျုံ့လေ</text>
-          <text x="122" y="732" class="body">Root အလွှာ ၀ ကပဲ ကြီးစိုး!</text>
-
-          <!-- Case 2: Balanced -->
-          <rect x="577" y="345" width="445" height="430" rx="22" fill="#102138" stroke="#38bdf8" stroke-width="3"/>
-          <text x="609" y="395" class="tag" fill="#38bdf8">BALANCED TIE (r = a/bᵈ = 1)</text>
-          <text x="609" y="445" class="h2" fill="#7dd3fc">သရေကျ — CLRS Case 2</text>
-          <rect x="609" y="478" width="240" height="22" rx="6" fill="#38bdf8"/>
-          <rect x="609" y="510" width="240" height="22" rx="6" fill="#38bdf8"/>
-          <rect x="609" y="542" width="240" height="22" rx="6" fill="#38bdf8"/>
-          <rect x="609" y="574" width="240" height="22" rx="6" fill="#38bdf8"/>
-          <text x="609" y="646" class="math" fill="#7dd3fc">T(n) = Θ(nᵈ log n)</text>
-          <text x="609" y="694" class="body">အလွှာတိုင်း အလုပ် nᵈ အတူတူ</text>
-          <text x="609" y="732" class="body">Merge Sort: a=2, b=2, d=1</text>
-
-          <!-- Case 1: Leaf-heavy -->
-          <rect x="1064" y="345" width="445" height="430" rx="22" fill="#2a1419" stroke="#f87171" stroke-width="2.5"/>
-          <text x="1096" y="395" class="tag" fill="#f87171">LEAF-HEAVY (r = a/bᵈ &gt; 1)</text>
-          <text x="1096" y="445" class="h2" fill="#fca5a5">Evil (a) နိုင် — CLRS Case 1</text>
-          <rect x="1096" y="478" width="55" height="22" rx="6" fill="#f87171" fill-opacity=".35"/>
-          <rect x="1096" y="510" width="110" height="22" rx="6" fill="#f87171" fill-opacity=".55"/>
-          <rect x="1096" y="542" width="220" height="22" rx="6" fill="#f87171" fill-opacity=".78"/>
-          <rect x="1096" y="574" width="375" height="22" rx="6" fill="#f87171"/>
-          <text x="1096" y="646" class="math" fill="#fca5a5">T(n) = Θ(n^(log_b a))</text>
-          <text x="1096" y="694" class="body">အလွှာဆင်းလေ အလုပ် ပေါက်ကွဲ</text>
-          <text x="1096" y="732" class="body">Karatsuba: a=3, b=2, d=1 → n^1.585</text>
-
-          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
-          <text x="116" y="844" class="cite">Books: DPV Ch. 2.2 (Master Theorem Proof) · CLRS 4e Ch. 4.5 · Tim Roughgarden, Algorithms Illuminated Pt. 1 Ch. 4</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Can one product do two jobs?</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">DIVIDE &amp; CONQUER</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    03    +    03</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Can one product do two jobs?</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">12 × 34</text>
+          <text x="996" y="387.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">(10 + 2)(30 + 4)</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Direct</text>
+          <text x="996" y="559.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">1×3   1×4   2×3   2×4</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Combine</text>
+          <text x="996" y="731.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">(1 + 2) × (3 + 4)</text>
         </svg>
-
-    - id: s4-substitution-limits
-      contentType: html
-      name: "Master Theorem ကန့်သတ်ချက်များနဲ့ Substitution Method (CLRS Ch. 4.3)"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <style>
-            .bg{fill:#090f1d}.title{font:700 38px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 24px ui-monospace,monospace;fill:#fde047}
-            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
-            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
-          </style>
-          <rect width="1600" height="900" class="bg"/>
-          <text x="90" y="78" class="tag" fill="#a78bfa">FULL THEORETICAL RIGOR · CLRS 4TH ED. CHAPTER 4.3–4.4</text>
-          <text x="90" y="138" class="title">Master Theorem မသုံးနိုင်တဲ့ Recurrence များ — Substitution Method ဖြေရှင်းနည်း</text>
-
-          <rect x="90" y="200" width="690" height="570" rx="24" fill="#111d35" stroke="#f87171" stroke-width="2.5"/>
-          <text x="130" y="255" class="tag" fill="#f87171">WHEN SIMPLE MASTER THEOREM FAILS</text>
-
-          <rect x="130" y="290" width="610" height="200" rx="16" fill="#0d1729" stroke="#f59e0b" stroke-width="2"/>
-          <text x="160" y="338" class="h2" fill="#fde047">1. Polynomial Gap (ε) မရှိတဲ့အခါ</text>
-          <text x="160" y="384" class="math">T(n) = 2·T(n/2) + n · log₂(n)</text>
-          <text x="160" y="428" class="body">n·log n ဟာ n ထက် log n ဆပဲ ပိုကြီးပြီး n^(1+ε) မဟုတ်!</text>
-          <text x="160" y="464" class="body" fill="#86efac">→ CLRS 4e Extended Case 2: T(n) = Θ(n log² n)</text>
-
-          <rect x="130" y="520" width="610" height="215" rx="16" fill="#0d1729" stroke="#38bdf8" stroke-width="2"/>
-          <text x="160" y="568" class="h2" fill="#7dd3fc">2. အရွယ်မညီတဲ့ Subproblems</text>
-          <text x="160" y="614" class="math">T(n) = T(n/3) + T(2n/3) + c·n</text>
-          <text x="160" y="658" class="body">အတိုဆုံး အကိုင်း log₃ n · အရှည်ဆုံး အကိုင်း log_(3/2) n</text>
-          <text x="160" y="698" class="body" fill="#86efac">→ Recursion Tree ခန့်မှန်း + Substitution ဖြင့် Θ(n log n)!</text>
-
-          <rect x="820" y="200" width="690" height="570" rx="24" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
-          <text x="860" y="255" class="tag" fill="#4ade80">THE SUBSTITUTION METHOD (CLRS CH. 4.3)</text>
-          <text x="860" y="315" class="h2" fill="#7dd3fc">Step 1: Guess the form (Recursion Tree မှ ခန့်မှန်း)</text>
-          <text x="860" y="360" class="body">ဥပမာ T(n) ≤ c · n · log₂(n) လို့ အဆိုပြုပါ</text>
-
-          <text x="860" y="428" class="h2" fill="#c4b5fd">Step 2: Inductive Hypothesis အစားသွင်း စစ်ဆေး</text>
-          <rect x="860" y="458" width="610" height="175" rx="16" fill="#0d1729" stroke="#4ade80" stroke-width="2"/>
-          <text x="888" y="502" class="math" style="font-size:21px" fill="#e2e8f0">T(n) = 2·T(n/2) + n</text>
-          <text x="888" y="544" class="math" style="font-size:21px" fill="#7dd3fc">     ≤ 2·[c·(n/2)·log₂(n/2)] + n</text>
-          <text x="888" y="586" class="math" style="font-size:21px" fill="#7dd3fc">     = c·n·(log₂ n − 1) + n = c·n·log₂ n − (c−1)n</text>
-          <text x="888" y="622" class="math" style="font-size:21px" fill="#4ade80">     ≤ c·n·log₂ n   (choose c ≥ 1)  Q.E.D.!</text>
-
-          <text x="860" y="690" class="h2" fill="#fde047">Step 3: Lower-order term နုတ်ရတဲ့ Trick</text>
-          <text x="860" y="732" class="body">T(n) ≤ c·n မအောင်ရင် T(n) ≤ c·n − d လို့ ပြောင်းစမ်းပါ (CLRS 4.3)</text>
-
-          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
-          <text x="116" y="844" class="cite">Books: CLRS 4th ed., Ch. 4.3 (Substitution Method) &amp; Ch. 4.4 (Recursion-Tree Method) · Erickson Ch. 1</text>
-        </svg>
-
-    - id: s5-senior-dc
-      contentType: html
-      name: "Senior Engineer အမြင် — Auxiliary Buffer၊ Counting Inversions နဲ့ Parallelism"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 28px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 21px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
-            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
-          </style>
-          <rect width="1600" height="900" class="bg"/>
-          <text x="90" y="78" class="tag" fill="#38bdf8">SENIOR ENGINEER PLAYBOOK · KT CH. 5.3 · SEDGEWICK &amp; WAYNE CH. 2.2 · CLRS CH. 26</text>
-          <text x="90" y="138" class="title">Divide &amp; Conquer ကို Production စနစ်တွေမှာ အသုံးချပုံ ၃ မျိုး</text>
-
-          <rect x="90" y="205" width="445" height="560" rx="24" fill="#111d35" stroke="#fbbf24" stroke-width="2.5"/>
-          <text x="125" y="260" class="tag" fill="#fbbf24">01 · ONE AUXILIARY BUFFER</text>
-          <text x="125" y="315" class="h2" fill="#fde047">GC Churn ကို ဖြတ်တောက်</text>
-          <text x="125" y="375" class="body">Recursive call တိုင်းမှာ slice/array</text>
-          <text x="125" y="415" class="body">အသစ် ဆောက်ရင် O(n log n) memory</text>
-          <text x="125" y="455" class="body">allocation ဖြစ်ပြီး GC နှေးစေတယ်။</text>
-          <text x="125" y="530" class="body" fill="#fde047">Sedgewick &amp; Wayne Ch. 2.2:</text>
-          <text x="125" y="575" class="body">အစမှာ aux array ၁ ခုတည်း</text>
-          <text x="125" y="615" class="body">allocate လုပ်ပြီး index (lo, mid, hi)</text>
-          <text x="125" y="655" class="body">ပဲ ပို့ပေးပါ — O(n) memory တိတိ!</text>
-
-          <rect x="577" y="205" width="445" height="560" rx="24" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
-          <text x="612" y="260" class="tag" fill="#4ade80">02 · COUNTING INVERSIONS</text>
-          <text x="612" y="315" class="h2" fill="#86efac">Recommendation Ranking</text>
-          <text x="612" y="375" class="body">User A နဲ့ User B ရဲ့ အကြိုက်</text>
-          <text x="612" y="415" class="body">ranking ဘယ်လောက် ကွာလဲ</text>
-          <text x="612" y="455" class="body">တိုင်းတာဖို့ Inversion အတွဲ ရေတွက်။</text>
-          <text x="612" y="530" class="body" fill="#86efac">Kleinberg &amp; Tardos Ch. 5.3:</text>
-          <text x="612" y="575" class="body">Merge လုပ်ချိန် right[j] &lt; left[i]</text>
-          <text x="612" y="615" class="body">ဖြစ်တိုင်း left.length − i ပေါင်းရုံနဲ့</text>
-          <text x="612" y="655" class="body">O(n²) ကနေ O(n log n) ဖြစ်သွား!</text>
-
-          <rect x="1064" y="205" width="445" height="560" rx="24" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
-          <text x="1099" y="260" class="tag" fill="#c4b5fd">03 · MULTI-CORE PARALLELISM</text>
-          <text x="1099" y="315" class="h2" fill="#c4b5fd">Independent Subproblems</text>
-          <text x="1099" y="375" class="body">ဘယ်ဘက်ခြမ်းနဲ့ ညာဘက်ခြမ်းက</text>
-          <text x="1099" y="415" class="body">တစ်ခုနဲ့တစ်ခု လုံးဝ မမှီခိုလို့</text>
-          <text x="1099" y="455" class="body">CPU core အများကြီးမှာ ပြိုင် run နိုင်။</text>
-          <text x="1099" y="530" class="body" fill="#c4b5fd">CLRS Ch. 26 (Parallel Algos):</text>
-          <text x="1099" y="575" class="body">MapReduce၊ Fork-Join pool နဲ့</text>
-          <text x="1099" y="615" class="body">GPU sorting တွေအားလုံးက</text>
-          <text x="1099" y="655" class="body">Divide &amp; Conquer အခြေခံပါပဲ!</text>
-
-          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
-          <text x="116" y="844" class="cite">Books: Sedgewick &amp; Wayne Ch. 2.2 · Kleinberg &amp; Tardos Ch. 5.3 · CLRS 4e Ch. 26 (Multithreaded Algorithms)</text>
-        </svg>
-
-    - id: s6-recap
-      contentType: html
-      name: "Lesson 03 အနှစ်ချုပ်နဲ့ စာအုပ်ကိုးကားစာရင်း"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 18.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
-            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
-          </style>
-          <rect width="1600" height="900" class="bg"/>
-          <text x="90" y="78" class="tag" fill="#38bdf8">LESSON 03 RECAP · DIVIDE &amp; CONQUER + MASTER THEOREM</text>
-          <text x="90" y="138" class="title">ဒီသင်ခန်းစာက ယူသွားရမယ့် အနှစ်ချုပ် ၄ ချက်</text>
-
-          <rect x="90" y="195" width="690" height="135" rx="18" fill="#111d35" stroke="#fbbf24" stroke-width="2.5"/>
-          <text x="122" y="245" class="h2" fill="#fde047">၁။ Geometric Series + Log-Swap Proof</text>
-          <text x="122" y="290" class="body">(r^(L+1)−1)/(r−1) နဲ့ a^(log_b n) = n^(log_b a) က Master Theorem အခြေခံ</text>
-
-          <rect x="90" y="355" width="690" height="135" rx="18" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
-          <text x="122" y="405" class="h2" fill="#86efac">၂။ Master Theorem = a vs bᵈ လွန်ဆွဲပွဲ</text>
-          <text x="122" y="450" class="body">Root-Heavy (nᵈ) · Balanced (nᵈ log n) · Leaf-Heavy (n^(log_b a))</text>
-
-          <rect x="90" y="515" width="690" height="135" rx="18" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
-          <text x="122" y="565" class="h2" fill="#7dd3fc">၃။ Karatsuba 3-Way Breakthrough</text>
-          <text x="122" y="610" class="body">4 calls မှ 3 calls လျှော့လိုက်ရုံနဲ့ n² မှ n^1.585 အထိ အရှိန်တက်</text>
-
-          <rect x="90" y="675" width="690" height="105" rx="18" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
-          <text x="122" y="720" class="h2" fill="#c4b5fd">၄။ Substitution Method + Production</text>
-          <text x="122" y="758" class="body">Unbalanced splits ကို Induction နဲ့ ဖြေရှင်း · Single Aux Buffer သုံး</text>
-
-          <rect x="820" y="195" width="690" height="585" rx="24" fill="#0f172a" stroke="#475569" stroke-width="2"/>
-          <text x="860" y="250" class="tag" fill="#fbbf24">LESSON 03 CANONICAL BOOK REFERENCES</text>
-          <text x="860" y="315" class="h2" fill="#f8fafc">• CLRS (4th ed.)</text>
-          <text x="884" y="350" class="body">Ch. 2.3 (Merge Sort) &amp; Ch. 4.1–4.5 (Recurrences)</text>
-          <text x="860" y="410" class="h2" fill="#f8fafc">• Dasgupta, Papadimitriou &amp; Vazirani</text>
-          <text x="884" y="445" class="body">Algorithms, Ch. 2.1 (Karatsuba) &amp; Ch. 2.2 (Master Proof)</text>
-          <text x="860" y="505" class="h2" fill="#f8fafc">• Roughgarden &amp; Jeff Erickson</text>
-          <text x="884" y="540" class="body">Algorithms Illuminated Pt. 1 Ch. 3–4 · Erickson Ch. 1</text>
-          <text x="860" y="600" class="h2" fill="#f8fafc">• Kleinberg–Tardos &amp; GKP</text>
-          <text x="884" y="635" class="body">Algorithm Design Ch. 5 · Concrete Mathematics Ch. 2</text>
-          <rect x="850" y="680" width="630" height="72" rx="14" fill="#17253f" stroke="#38bdf8" stroke-width="2"/>
-          <text x="1165" y="724" text-anchor="middle" style="font:600 17.5px 'Noto Sans Myanmar',system-ui,sans-serif;fill:#7dd3fc">Next Lesson 04 → Binary Search Invariant &amp; Ω(n log n) Lower Bounds</text>
-
-          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
-          <text x="116" y="844" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 03 Complete — Turn mergeArrays into an Inversion Counter!</text>
-        </svg>
-
   whiteboardAssets:
-    # Board 1 — Karatsuba 1960 4-mults -> 3-mults derivation (strictly inside 250..1100, 150..650)
-    - {
-        id: k-title,
-        kind: text,
-        x: 265,
-        y: 162,
-        width: 820,
-        height: 46,
-        text: "Karatsuba (1960): 4 Mults -> 3 Mults",
-        fontSize: 36,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: k-naive-box,
-        kind: rectangle,
-        x: 265,
-        y: 230,
-        width: 385,
-        height: 145,
-        rounded: true,
-        strokeColor: "#e03131",
-      }
-    - {
-        id: k-naive-t,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 248,
-        width: 385,
-        height: 36,
-        text: "Naive: 4T(n/2) + O(n)",
-        fontSize: 28,
-        strokeColor: "#e03131",
-      }
-    - {
-        id: k-naive-f,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 310,
-        width: 385,
-        height: 36,
-        text: "n^(log2 4) = Theta(n^2)",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: k-arr,
-        kind: freedraw,
-        stroke: arrow-right,
-        x: 658,
-        y: 284,
-        width: 48,
-        height: 36,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: k-fast-box,
-        kind: rectangle,
-        x: 712,
-        y: 230,
-        width: 375,
-        height: 145,
-        rounded: true,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: k-fast-t,
-        kind: text,
-        align: center,
-        x: 712,
-        y: 248,
-        width: 375,
-        height: 36,
-        text: "Karatsuba: 3T(n/2)+n",
-        fontSize: 28,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: k-fast-f,
-        kind: text,
-        align: center,
-        x: 712,
-        y: 310,
-        width: 375,
-        height: 36,
-        text: "n^(log2 3) ~ n^1.585!",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: k-trick-box,
-        kind: rectangle,
-        x: 265,
-        y: 418,
-        width: 822,
-        height: 185,
-        rounded: true,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: k-trick-1,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 440,
-        width: 822,
-        height: 36,
-        text: "P1 = xL*yL   P2 = xR*yR   P3 = (xL+xR)(yL+yR)",
-        fontSize: 28,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: k-trick-2,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 515,
-        width: 822,
-        height: 38,
-        text: "Middle Term: xL*yR + xR*yL = P3 - P1 - P2",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: k-chk,
-        kind: freedraw,
-        stroke: check,
-        x: 1020,
-        y: 512,
-        width: 44,
-        height: 44,
-        strokeColor: "#2f9e44",
-      }
-
+    - id: recurrence-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: Count the whole level
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: recurrence-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: T(n) = 2T(n/2) + n
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: recurrence-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: Split
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: recurrence-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: recurrence-step2
+      kind: text
+      x: 490
+      y: 335
+      width: 580
+      height: 50
+      text: 2ᵏ × (n / 2ᵏ) = n
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: recurrence-step2-1
+      kind: text
+      x: 285
+      y: 335
+      width: 204
+      height: 50
+      text: Level k
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: recurrence-step3
+      kind: text
+      x: 490
+      y: 425
+      width: 580
+      height: 50
+      text: n / 2ᵏ = 1
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: recurrence-step3-1
+      kind: text
+      x: 285
+      y: 425
+      width: 204
+      height: 50
+      text: Depth
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: recurrence-step4
+      kind: text
+      x: 490
+      y: 515
+      width: 580
+      height: 50
+      text: Θ(n log n)
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: recurrence-step4-1
+      kind: text
+      x: 285
+      y: 515
+      width: 204
+      height: 43
+      text: Merge sort
+      fontSize: 31
+      strokeColor: "#087f5b"
+    - id: recurrence-step4-2
+      kind: rectangle
+      x: 265
+      y: 503
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
+    - id: carry-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: 12 × 34
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: carry-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: 1 × 3 = 3,   2 × 4 = 8
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: carry-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: Outside
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: carry-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: carry-step2
+      kind: text
+      x: 490
+      y: 335
+      width: 580
+      height: 50
+      text: 3 × 7 = 21
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: carry-step2-1
+      kind: text
+      x: 285
+      y: 335
+      width: 204
+      height: 50
+      text: Together
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: carry-step3
+      kind: text
+      x: 490
+      y: 425
+      width: 580
+      height: 50
+      text: 21 − 3 − 8 = 10
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: carry-step3-1
+      kind: text
+      x: 285
+      y: 425
+      width: 204
+      height: 50
+      text: Middle
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: carry-step4
+      kind: text
+      x: 490
+      y: 515
+      width: 580
+      height: 50
+      text: 300 + 100 + 8 = 408
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: carry-step4-1
+      kind: text
+      x: 285
+      y: 515
+      width: 204
+      height: 50
+      text: Rebuild
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: carry-step4-2
+      kind: rectangle
+      x: 265
+      y: 503
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
 build:
   voiceProfile: pocket-alba-v1
   seed: 9603
-
 runtime:
   kind: webcontainer
   adapterVersion: 1
@@ -908,472 +821,663 @@ runtime:
   runCommand: pnpm dev
   expectedPort: 5173
   environment: {}
-
 scenes:
-  - id: divide-conquer-and-mergesort
-    chapter: Divide & Conquer နဲ့ Merge Sort — Erickson ရဲ့ Recursion Fairy
-    narration: >-
-      [[mark:s1-start]] မင်္ဂလာပါ ခင်ဗျာ။ Algorithm Analysis and Design သင်ခန်းစာ ၃ ကနေ
-      ကြိုဆိုပါတယ်။ သင်ခန်းစာ ၁ နဲ့ ၂ မှာ n နှစ်ထပ် တံတိုင်းကို ကျော်နိုင်ဖို့ Merge Sort က
-      n log n နဲ့ ဘယ်လို အနိုင်ရကြောင်း မြင်ခဲ့ရပါပြီ။ [[mark:s1-dc]] ဒီနေ့မှာတော့ CLRS
-      အခန်း ၂ ဒသမ ၃ နဲ့ အခန်း ၄၊ Dasgupta၊ Papadimitriou နဲ့ Vazirani တို့ရဲ့ Algorithms
-      အခန်း ၂၊ Jeff Erickson ရဲ့ Algorithms အခန်း ၁ နဲ့ Tim Roughgarden ရဲ့ Algorithms
-      Illuminated အပိုင်း ၁ တို့အပေါ် အခြေခံပြီး Divide and Conquer နဲ့ Master Theorem ကို
-      သင်္ချာအခြေခံ သုညကနေ သက်သေပြ လေ့လာသွားကြမယ်။
-      [[mark:s1-steps]] Divide and Conquer မှာ အဆင့် ၃ ဆင့် ရှိပါတယ်။ Divide — ပြဿနာကို
-      အရွယ်တူ အပိုင်းငယ်တွေ ခွဲပါ။ Conquer — အပိုင်းငယ်တွေကို Recursion နဲ့ ဖြေရှင်းပါ။
-      Jeff Erickson ရဲ့ စာအုပ်မှာ ဒါကို Recursion Fairy — ငါ့ Base Case မှန်ပြီး အရွယ်သေးသွားရင်
-      Recursion နတ်သမီးလေးက အပိုင်းငယ်တွေကို မှန်ကန်စွာ ဖြေရှင်းပေးလိမ့်မယ်လို့ Induction
-      အမြင်နဲ့ ယုံကြည်တွေးခေါ်ဖို့ သင်ပေးထားပါတယ်။
-      [[mark:s1-merge]] တတိယ Combine အဆင့်မှာ စီပြီးသား ၂ ခြမ်းကို Two-pointer i နဲ့ j သုံးပြီး
-      တစ်ချက်ချင်း နှိုင်းယှဉ်ပေါင်းစပ်လိုက်တော့ Linear Theta of n အချိန်ပဲ ကြာပါတယ်။
-      ဒါကြောင့် Merge Sort ရဲ့ Recurrence Equation ဟာ T of n equals 2 T of n over 2 plus Theta of n
-      ဖြစ်လာပါတယ်။
+  - id: split
+    chapter: တစ်ထပ်လုံးရဲ့ အလုပ်ကို ရေတွက်မယ်
+    narration: |
+      [[mark:start]] စာရွက် ရှစ်ရွက် စီစရာရှိတယ်။ လေးရွက်စီ နှစ်ပုံ ခွဲပေးလိုက်ရင် တစ်ပုံစာ အလုပ်ကတော့ လျော့ပြီ။ အကုန်လုံးအတွက် အလုပ် တစ်ဝက် သက်သာသွားပြီလား။
+      [[mark:pair]] နှစ်ပုံ၊ တစ်ပုံကို လေးရွက်။
+      [[mark:four]] နောက်တစ်ထပ်ဆင်းတော့ လေးပုံ၊ တစ်ပုံ နှစ်ရွက်။ တစ်ထပ်လုံးကို ပေါင်းကြည့်ပါဦး။ ကွာသွားတာ ဘာလဲ။
+      [[mark:base]] တစ်ရွက်တည်း ရှိရင် စီပြီးသားပဲ။ ပြန်တက်လာတော့ စီပြီးသား နှစ်ပုံရဲ့ ထိပ်ချင်း တိုက်ပြီး ငယ်တဲ့ တစ်ရွက်ကို အရင် ယူမယ်။ တစ်ပုံကုန်ရင် ကျန်တဲ့အပုံကို ဆက်ထည့်မယ်။
+      [[mark:join]] ဒီ လေးရွက်ကို ပြန်ရဖို့ နှစ်ရွက်စီပါတဲ့ အပုံနှစ်ပုံ ပေါင်းရတယ်။ ထိပ်မှာ အငယ်ဆုံး ရှိနေတော့ သူတို့နှစ်ရွက်ထဲက ငယ်တာဟာ ကျန်သမျှထဲမှာပါ အငယ်ဆုံး ဖြစ်တယ်။ အဲဒါ merge sort ရဲ့ အဓိက အကြောင်းပြချက်ပါ။
     sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 2.3 (Designing Algorithms: Merge Sort)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-      - {
-          title: "Jeff Erickson — Algorithms, Ch. 1 (Recursion & the Recursion Fairy)",
-          url: "https://jeffe.cs.illinois.edu/teaching/algorithms/",
-        }
-      - {
-          title: "Jon Kleinberg & Éva Tardos — Algorithm Design, Ch. 5.1 (Merge Sort Recurrence)",
-          url: "https://www.cs.cornell.edu/home/kleinber/alg-book.html",
-        }
+      - title: Dasgupta, Papadimitriou & Vazirani — Algorithms, §§2.1–2.3 · Integer multiplication, recurrences and merge sort
+        url: https://people.eecs.berkeley.edu/~vazirani/algorithms/chap2.pdf
     actions:
-      - {
-          id: show-s1,
-          type: slide.show,
-          at: { mark: s1-start, offsetMs: -400 },
-          slideId: s1-dc-mergesort,
-        }
+      - at:
+          mark: start
+        id: at-start
+        type: slide.show
+        slideId: split
       - id: start-runtime
         type: runtime.start
-        at: { mark: s1-dc }
+        at:
+          mark: pair
         timeoutMs: 45000
-        retry: { maxAttempts: 2, delayMs: 500 }
-      - { id: pt-s1-steps, type: slide.point, at: { mark: s1-steps }, target: { x: 0.22, y: 0.56 } }
-      - { id: pt-s1-merge, type: slide.point, at: { mark: s1-merge }, target: { x: 0.68, y: 0.78 } }
-
-  - id: math-from-scratch-geometric-series
-    chapter: သင်္ချာအခြေခံ — Geometric Series (S − rS) နဲ့ Log-Swap သက်သေပြချက်
-    narration: >-
-      [[mark:s2-open]] Master Theorem ကို ဖော်မြူလာ အလွတ်ကျက်လိုက်ရင် ၂ ပတ်နေရင် မေ့သွားမှာပါ။
-      အလွတ်မကျက်ဘဲ တစ်သက်လုံး ပိုင်သွားအောင် သင်္ချာအင်ဂျင် ၂ လုံးကို သုညကနေ သက်သေပြကြမယ်။
-      [[mark:s2-geom]] ပထမအင်ဂျင် — Geometric Series ပါ။ Graham၊ Knuth နဲ့ Patashnik တို့ရဲ့
-      Concrete Mathematics အခန်း ၂ က Perturbation Method ကို ကြည့်ပါ။ S ဟာ 1 plus r plus r squared
-      ကနေ r power L အထိ ပေါင်းလဒ် ဆိုပါစို့။ S ကို r နဲ့ မြှောက်ပြီး rS ရေးချလိုက်ပါ။
-      အဲဒီ ၂ ကြောင်းကို နှုတ်ချလိုက်တဲ့အခါ အလယ်က r၊ r squared ကနေ r power L အထိ အကုန်
-      ချေပျက်သွားပြီး၊ r minus 1 times S ဟာ r power L plus 1 minus 1 နဲ့ ညီသွားပါတယ်။
-      [[mark:s2-regimes]] ဒီပုံသေနည်းက အရေးအကြီးဆုံး အခြေအနေ ၃ ခု ထွက်လာပါတယ်။ r ဟာ ၁ အောက်
-      ငယ်ရင် — ဥပမာ ၁ ပေါင်း တစ်ဝက် ပေါင်း လေးပုံတစ်ပုံ — ဘယ်လောက်ပေါင်းပေါင်း ၂ မကျော်ဘဲ
-      ပထမ term ၁ က ကြီးစိုးပါတယ်။ r ဟာ ၁ နဲ့ ညီရင် အလွှာတိုင်း တူညီလို့ L plus 1 ရပါတယ်။
-      r ဟာ ၁ ထက် ကြီးရင်တော့ နောက်ဆုံး term r power L က ရှေ့က term အားလုံးပေါင်းထက်တောင်
-      ပိုကြီးပြီး ကြီးစိုးသွားပါတယ်။
-      [[mark:s2-logswap]] ဒုတိယအင်ဂျင် — Log-Swap Identity ပါ။ Recursion tree တစ်ခုမှာ အဆင့်တိုင်း
-      a ခွဲပြီး အရွယ် n over b ဖြစ်သွားရင်၊ အမြင့် L ဟာ log base b of n ဖြစ်ပြီး အောက်ဆုံး
-      အရွက်အရေအတွက်ဟာ a power log base b of n ဖြစ်ပါတယ်။ နှစ်ဖက်လုံးကို log base b ယူပြီး
-      မြှောက်ဖော်ကိန်း နေရာလဲလိုက်တဲ့အခါ a power log base b of n ဟာ n power log base b of a နဲ့
-      အတိအကျ ညီကြောင်း သက်သေပြပြီး ဖြစ်သွားပါတယ်။
+        retry:
+          maxAttempts: 2
+          delayMs: 500
+      - at:
+          mark: pair
+        id: at-pair
+        readUntil: four
+        type: slide.point
+        target:
+          x: 0.76362
+          y: 0.47527
+          width: 0.08525
+          height: 0.06844
+      - at:
+          mark: four
+        id: at-four
+        type: slide.point
+        target:
+          x: 0.76362
+          y: 0.61824
+          width: 0.08525
+          height: 0.06844
+      - at:
+          mark: base
+        id: at-base
+        type: slide.point
+        target:
+          x: 0.06719
+          y: 0.74667
+          width: 0.06133
+          height: 0.09556
+      - at:
+          mark: join
+        id: at-join
+        type: slide.point
+        target:
+          x: 0.17828
+          y: 0.46074
+          width: 0.07
+          height: 0.09556
+  - id: cost
+    chapter: အပုံရေနဲ့ အမြင့်
+    narration: |
+      [[mark:root]] တွက်ခကို စာရွက်တစ်ရွက် ပြန်ကူးတိုင်း တစ်ချက်စီ ယူကြည့်ရအောင်။ n က နှစ်ရဲ့ ထပ်ကိန်းတစ်ခု ဆိုပါစို့။
+      [[mark:equation]] အရွယ် တစ်ဝက်စီရှိတဲ့ အပုံနှစ်ပုံ စီရတဲ့ အလုပ်ရှိတယ်။ ပြီးရင် ပေါင်းဖို့ n ချက် ကုန်မယ်။ အကြီးရဲ့ အလုပ်ကို အသေးတွေနဲ့ ပြန်ရေးတာ recurrence ပါ။
+      [[mark:row]] တစ်ထပ်ဆင်းတိုင်း အပုံရေ နှစ်ဆတိုးပြီး တစ်ပုံစီက ထက်ဝက် သေးသွားတယ်။ နှစ်ခု မြှောက်လိုက်ရင် တစ်ထပ်စာ အလုပ်က n ပဲ ကျန်တယ်။
+      [[mark:height]] ရှစ်ရွက်ကနေ လေး၊ နှစ်၊ တစ် ဆိုတော့ သုံးခါ ခွဲရတယ်။ တစ်ရွက်အထိ ရောက်အောင် ထက်ဝက် ဘယ်နှခါ ခွဲရမလဲဆိုတာ log base ၂ of n ပါ။
+      [[mark:total]] တစ်ထပ်ကို n ချက်နဲ့ ပေါင်းရမယ့် အထပ်ရေက log n ဖြစ်လို့ စုစုပေါင်း Theta of n log n ရတယ်။ အောက်ဆုံး တစ်ရွက်စီအတွက် အလုပ်လည်း ဒီအထဲ ဝင်ဆံ့တယ်။
+      [[mark:why]] ဒီမှာ တစ်ထပ်ချင်း တူနေတယ်ဆိုတာ တစ်ဝက်စီ ခွဲလို့ချည်းပဲလား။ ပေါင်းတဲ့စရိတ်က n နှစ်ထပ်ဆိုရင်ရော။
     sources:
-      - {
-          title: "Graham, Knuth & Patashnik — Concrete Mathematics, 2nd ed., Ch. 2 (Sums & Perturbation Method)",
-          url: "https://www-cs-faculty.stanford.edu/~knuth/gkp.html",
-        }
-      - {
-          title: "Dasgupta, Papadimitriou & Vazirani (DPV) — Algorithms, Ch. 2.2 (Recurrence Relations)",
-          url: "https://algorithmsbook.com/",
-        }
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, §§4.4–4.5 · Recursion trees and the master method
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+      - title: Jeff Erickson — Algorithms, ch. 1 · Recursive design and analysis
+        url: https://jeffe.cs.illinois.edu/teaching/algorithms/book/01-recursion.pdf
     actions:
-      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-geom-and-log-swap }
-      - { id: pt-s2-geom, type: slide.point, at: { mark: s2-geom }, target: { x: 0.28, y: 0.50 } }
-      - {
-          id: pt-s2-regimes,
-          type: slide.point,
-          at: { mark: s2-regimes },
-          target: { x: 0.28, y: 0.74 },
-        }
-      - {
-          id: pt-s2-logswap,
-          type: slide.point,
-          at: { mark: s2-logswap },
-          target: { x: 0.74, y: 0.65 },
-        }
-
-  - id: master-theorem-tug-of-war
-    chapter: Master Theorem — DPV Proof၊ Roughgarden လွန်ဆွဲပွဲနဲ့ Karatsuba
-    narration: >-
-      [[mark:s3-open]] အခု ခုနက အင်ဂျင် ၂ လုံးကို ပေါင်းလိုက်တာနဲ့ Master Theorem တစ်ခုလုံး
-      အလိုလို ထွက်လာတာကို ကြည့်ပါ။ DPV အခန်း ၂ ဒသမ ၂ နဲ့ CLRS အခန်း ၄ ဒသမ ၅ မှာ
-      T of n equals a T of n over b plus Theta of n power d ကို ခွဲခြမ်းစိတ်ဖြာပါတယ်။
-      Level k မှာ subproblem အရေအတွက် a power k ရှိပြီး တစ်ခုချင်းရဲ့ အရွယ်က n over b power k
-      ဖြစ်လို့၊ Level k ရဲ့ စုစုပေါင်းအလုပ်ဟာ n power d times a over b power d raised to k ဖြစ်ပါတယ်။
-      [[mark:s3-tug]] Tim Roughgarden ရဲ့ Algorithms Illuminated အပိုင်း ၁ အခန်း ၄ မှာ ဒါကို
-      Evil a — subproblem ပွားနှုန်းနဲ့ Good b power d — အလုပ်ကျုံ့နှုန်းကြား လွန်ဆွဲပွဲလို့
-      တင်စားထားပါတယ်။ ratio r ဟာ a over b power d ပါပဲ။
-      [[mark:s3-root]] r ဟာ ၁ အောက် ငယ်ရင် Good နိုင်ပြီး အလွှာဆင်းလေ အလုပ်ကျုံ့သွားလို့
-      Root အလွှာ ၀ ကပဲ ကြီးစိုးကာ Theta of n power d ဖြစ်ပါတယ်။ ဒါက CLRS Case 3 ပါ။
-      [[mark:s3-bal]] r ဟာ ၁ နဲ့ ညီရင် သရေကျပြီး အလွှာတိုင်းမှာ n power d အတူတူ လုပ်ရလို့
-      အလွှာအရေအတွက် log n နဲ့ မြှောက်ကာ Theta of n power d log n ဖြစ်ပါတယ်။ Merge Sort က
-      a ၂၊ b ၂၊ d ၁ ဖြစ်လို့ ၂ ညီမျှခြင်း ၂ — Theta of n log n ထွက်လာတာပါ။
-      [[mark:s3-leaf]] r ဟာ ၁ ထက် ကြီးရင် Evil နိုင်ပြီး အောက်ဆုံးအရွက်တွေမှာ အလုပ် ပေါက်ကွဲလို့
-      အရွက်အရေအတွက်ဖြစ်တဲ့ Theta of n power log base b of a ဖြစ်သွားပါတယ်။ ဒါက CLRS Case 1 ပါ။
-      [[mark:wb1-open]] ဒီ Case 1 ရဲ့ သမိုင်းဝင် အသုံးချမှုဖြစ်တဲ့ ၁၉၆၀ ခုနှစ် Anatoly Karatsuba ရဲ့
-      ကိန်းဂဏန်း မြှောက်နည်း တော်လှန်ရေးကို Whiteboard မှာ ကြည့်ကြမယ်။ DPV အခန်း ၂ ဒသမ ၁ နဲ့
-      Kleinberg and Tardos အခန်း ၅ ဒသမ ၅ မှာ အသေးစိတ် ဖော်ပြထားပါတယ်။
-      [[mark:wb1-naive]] ဂဏန်း n လုံးရှိတဲ့ ကိန်း ၂ လုံးကို တစ်ဝက်စီ ခွဲမြှောက်ရင် ပုံမှန်အတိုင်းဆို
-      subproblem ၄ ခု 4 T of n over 2 plus O of n ဖြစ်ပြီး၊ Master Theorem အရ n power log base 2 of 4 —
-      Theta of n squared ပဲ ပြန်ထွက်လို့ ကျောင်းသားဘဝက မြှောက်နည်းထက် လုံးဝ မမြန်လာပါဘူး။
-      [[mark:wb1-trick]] အဲဒီအချိန်မှာ အသက် ၂၃ နှစ်သာ ရှိသေးတဲ့ Karatsuba က Gauss ရဲ့ အတွေးကို
-      သုံးပြီး လှည့်ကွက်တစ်ခု ရှာတွေ့ခဲ့ပါတယ်။ P1 ဟာ xL times yL၊ P2 ဟာ xR times yR၊ ပြီးတော့
-      P3 ဟာ xL plus xR times yL plus yR ဆိုတဲ့ မြှောက်ခြင်း ၃ ကြိမ်တည်း လုပ်လိုက်ပြီး၊
-      အလယ်က cross term ကို P3 minus P1 minus P2 နဲ့ အနှုတ်ပဲ သုံးကာ ပြန်ထုတ်လိုက်ပါတယ်။
-      [[mark:wb1-fast]] မြှောက်ခြင်း ၄ ခုကနေ ၃ ခု ဖြစ်သွားတာနဲ့ Recurrence က 3 T of n over 2 plus n
-      ဖြစ်သွားပြီး Master Theorem အရ n power log base 2 of 3 — အကြမ်းဖျင်း n power 1.585 အထိ
-      ထိုးကျသွားပါတယ်။
-      [[mark:open-lab]] အခု ကျွန်တော်တို့ရဲ့ Master Theorem Recursion-Tree Lab နဲ့ Merge Sort
-      ပြီးတော့ Karatsuba Benchmark ကို ညာဘက် Live Preview ထဲမှာ ဖွင့်ကြည့်ကြရအောင်ပါ။
-      Case ၃ ခုလုံးမှာ အလွှာတစ်လွှာချင်းစီရဲ့ အလုပ်ဘားတိုင်တွေ ဘယ်လို ပြောင်းလဲသွားလဲနဲ့
-      တကယ့် code benchmark တွေကို မျက်မြင် စမ်းသပ်သွားမှာ ဖြစ်ပါတယ်။
+      - id: leave-root
+        type: slide.close
+        at:
+          mark: root
+      - at:
+          mark: root
+        id: at-root
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - recurrence-title
+        drawMs: 670
+      - at:
+          mark: equation
+        id: at-equation
+        type: whiteboard.apply
+        upsertIds:
+          - recurrence-step1
+          - recurrence-step1-1
+          - recurrence-step1-2
+        drawMs: 1275
+      - at:
+          mark: row
+        id: at-row
+        type: whiteboard.apply
+        upsertIds:
+          - recurrence-step2
+          - recurrence-step2-1
+        drawMs: 850
+      - at:
+          mark: height
+        id: at-height
+        type: whiteboard.apply
+        upsertIds:
+          - recurrence-step3
+          - recurrence-step3-1
+        drawMs: 850
+      - at:
+          mark: total
+        id: at-total
+        type: whiteboard.apply
+        upsertIds:
+          - recurrence-step4
+          - recurrence-step4-1
+          - recurrence-step4-2
+        drawMs: 1275
+      - at:
+          mark: why
+        id: at-why
+        type: whiteboard.point
+        target:
+          assetId: recurrence-step2
+  - id: ratio
+    chapter: အထပ်လိုက် ကြီးလာလား၊ ငယ်လာလား
+    narration: |
+      [[mark:cost]] တစ်ပုံစာ အလုပ်အချိုးကို အပုံ ဘယ်နှပုံ ပွားလာသလဲနဲ့ မြှောက်ကြည့်မယ်။ ဒီဥပမာ သုံးခုကို Master theorem နဲ့ ခွဲနိုင်တယ်။
+      [[mark:decrease]] အရွယ် တစ်ဝက်ရဲ့ နှစ်ထပ်ဟာ လေးပုံတစ်ပုံ။ နှစ်ပုံ ပေါင်းလည်း တစ်ဝက်ပဲ ရှိတော့ အောက်ဆင်းလေလေ သေးလေလေပဲ။
+      [[mark:level]] တစ်ပုံစာ တစ်ဝက် လျော့ပြီး အပုံရေ နှစ်ဆတိုးရင်တော့ ခုနကလို အပေါ်အောက် ညီနေမယ်။
+      [[mark:increase]] အရွယ် တစ်ဝက်ကို လေးပုံ ခေါ်လိုက်ရင် တစ်ထပ်ကနေ နောက်တစ်ထပ် နှစ်ဆ ဖြစ်သွားပြီ။ အလုပ်က ဘယ်ဘက် ပိုများမလဲ။
+      [[mark:lab]] Preview မှာ တန်းတစ်တန်းက တစ်ထပ်လုံးရဲ့ အလုပ်။ တစ်ခုနဲ့တစ်ခု ယှဉ်တဲ့အခါ တန်းအရှည် ဘယ်လို ပြောင်းလဲသလဲ အရင်ကြည့်မယ်။
+      [[mark:balanced]] Merge မှာ အချိုးက ၁ တိတိ။ ဒါကြောင့် ဘယ်အထပ်ကိုမှ ချန်ခဲ့လို့ မရဘူး။
+      [[mark:heavier]] ပေါင်းတဲ့စရိတ်ကို နှစ်ထပ် ပြောင်းလိုက်မယ်။ အောက်ထပ်တွေက ထက်ဝက်စီ ကျသွားတယ်။
+      [[mark:top]] အပေါ်ဆုံး root က အကြီးဆုံး။ အောက်ထပ်တွေကို အကုန်ထည့်ပေါင်းလည်း အပေါ်ဆုံးရဲ့ နှစ်ဆထက် မကျော်ဘူး။ ဒါကြောင့် နှစ်ထပ်နှုန်းပဲ ကျန်တယ်။
+      [[mark:leaves]] လေးခွဲတဲ့ အမြှောက်နည်းကို ရွေးရင်တော့ တစ်ထပ်ဆင်းတိုင်း အလုပ်နှစ်ဆ။ အောက်ဆုံးမှာ အများဆုံး စုသွားတယ်။
+      [[mark:ratio]] ဒီ ၂ ဆိုတဲ့ အချိုးကို လျှော့ချင်ရင် အပုံလေးပုံအစား သုံးပုံနဲ့ ပြီးအောင် လုပ်နိုင်မလား။ အခု ကိန်းဂဏန်းဘက် လှည့်ကြည့်မယ်။
     sources:
-      - {
-          title: "Dasgupta, Papadimitriou & Vazirani (DPV) — Algorithms, Ch. 2.1 (Karatsuba) & Ch. 2.2 (Master Theorem)",
-          url: "https://algorithmsbook.com/",
-        }
-      - {
-          title: "Tim Roughgarden — Algorithms Illuminated, Part 1, Ch. 1 & Ch. 4 (The Master Method)",
-          url: "https://www.algorithmsilluminated.org/",
-        }
-      - {
-          title: "CLRS 4th ed. — Ch. 4.5 (The Master Method for Solving Recurrences)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, §§4.4–4.5 · Recursion trees and the master method
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
     actions:
-      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-master-tug-of-war }
-      - { id: pt-s3-root, type: slide.point, at: { mark: s3-root }, target: { x: 0.20, y: 0.62 } }
-      - { id: pt-s3-bal, type: slide.point, at: { mark: s3-bal }, target: { x: 0.50, y: 0.62 } }
-      - { id: pt-s3-leaf, type: slide.point, at: { mark: s3-leaf }, target: { x: 0.80, y: 0.62 } }
-      - { id: close-s3, type: slide.close, at: { mark: wb1-open } }
-      - {
-          id: wb1-open,
-          type: whiteboard.apply,
-          at: { mark: wb1-open },
-          open: true,
-          upsertIds: [k-title],
-          drawMs: 700,
-        }
-      - {
-          id: wb1-naive,
-          type: whiteboard.apply,
-          at: { mark: wb1-naive },
-          upsertIds: [k-naive-box, k-naive-t, k-naive-f],
-          drawMs: 1200,
-        }
-      - {
-          id: wb1-trick,
-          type: whiteboard.apply,
-          at: { mark: wb1-trick },
-          upsertIds: [k-trick-box, k-trick-1, k-trick-2],
-          drawMs: 1400,
-        }
-      - {
-          id: wb1-fast,
-          type: whiteboard.apply,
-          at: { mark: wb1-fast },
-          upsertIds: [k-arr, k-fast-box, k-fast-t, k-fast-f, k-chk],
-          drawMs: 1700,
-        }
-      - { id: wb1-close, type: whiteboard.apply, at: { mark: open-lab }, open: false }
+      - id: leave-cost
+        type: whiteboard.apply
+        at:
+          mark: cost
+        open: false
+      - at:
+          mark: cost
+        id: at-cost
+        type: slide.show
+        slideId: levels
+      - at:
+          mark: decrease
+        id: at-decrease
+        type: slide.point
+        target:
+          x: 0.44894
+          y: 0.367
+          width: 0.34712
+          height: 0.08711
+      - at:
+          mark: level
+        id: at-level
+        type: slide.point
+        target:
+          x: 0.48055
+          y: 0.55811
+          width: 0.28391
+          height: 0.08711
+      - at:
+          mark: increase
+        id: at-increase
+        type: slide.point
+        target:
+          x: 0.48055
+          y: 0.74922
+          width: 0.28391
+          height: 0.08711
+      - id: leave-lab
+        type: slide.close
+        at:
+          mark: lab
       - id: wait-ready
         type: runtime.waitForReady
-        at: { mark: open-lab }
+        at:
+          mark: lab
         timeoutMs: 30000
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: open-preview
         type: preview.open
-        at: { afterAction: wait-ready }
+        at:
+          afterAction: wait-ready
         timeoutMs: 10000
         mode: docked
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: expect-lab-title
         type: expect.preview
-        at: { afterAction: open-preview }
+        at:
+          afterAction: open-preview
         timeoutMs: 5000
-        target: { by: testId, value: lab-title }
-        textContains: "Master Theorem"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: lab-title
+        textContains: Master Theorem
+        retry:
+          maxAttempts: 3
+          delayMs: 250
       - id: collapse-dock
         type: runtime.collapseDock
-        at: { afterAction: expect-lab-title }
-
-  - id: live-master-tree-lab
-    chapter: လက်တွေ့ Visualizer ၁ — Master Theorem Recursion Tree နဲ့ Level-by-Level Work Bars
-    narration: >-
-      [[mark:lab1-open]] ညာဘက် Master Theorem Visualizer ကို ကြည့်ကြမယ်။ [[mark:lab1-bal]] အခု
-      Merge Sort ဖြစ်တဲ့ a ၂၊ b ၂၊ d ၁ ကို ရွေးထားပါတယ်။ Ratio r က ၁ ဒသမ ၀၀ ဖြစ်လို့
-      Level 0 ကနေ Level 4 အထိ အလွှာတိုင်းရဲ့ အပြာရောင် အလုပ်ဘားတိုင်တွေ အတိအကျ တူညီနေပြီး
-      Theta of n log n ဖြစ်နေတာကို မြင်ရပါတယ်။
-      [[mark:lab1-root]] အခု Root ခလုတ် — a ၂၊ b ၂၊ d ၂ ကို နှိပ်ကြည့်မယ်။ Ratio r က ၀ ဒသမ ၅၀
-      ဖြစ်သွားပြီး အစိမ်းရောင် ဘားတိုင်တွေ တစ်လွှာဆင်းတိုင်း တစ်ဝက်စီ ကျုံ့သွားလို့ Root-Heavy
-      Case 3 — Theta of n squared ဖြစ်သွားပါတယ်။
-      [[mark:lab1-leaf]] အခု Naive4 — a ၄၊ b ၂၊ d ၁ ကို နှိပ်ကြည့်မယ်။ Ratio r က ၂ ဒသမ ၀၀
-      ဖြစ်သွားပြီး အနီရောင် ဘားတိုင်တွေ အောက်ဆုံးအလွှာမှာ ၁၆ ဆအထိ ပေါက်ကွဲသွားလို့ Leaf-Heavy
-      Case 1 — Theta of n squared ဖြစ်သွားပါတယ်။
-      [[mark:lab1-kara]] နောက်ဆုံး Karatsuba — a ၃၊ b ၂၊ d ၁ ကို နှိပ်ကြည့်မယ်။ Ratio r က ၂ ကနေ
-      ၁ ဒသမ ၅၀ သာ ဖြစ်သွားပြီး Bound က Theta of n power 1.585 အထိ ကျဆင်းသွားတာကို တိုက်ရိုက်
-      မြင်ရပါပြီ။
-    sources:
-      - {
-          title: "Tim Roughgarden — Algorithms Illuminated, Part 1, Ch. 4 (Visualizing the Three Master Cases)",
-          url: "https://www.algorithmsilluminated.org/",
-        }
-    actions:
-      - { id: open-algo, type: workspace.openFile, at: { mark: lab1-open }, path: algorithm.js }
-      - {
-          id: pt-levels,
-          type: preview.point,
-          at: { mark: lab1-bal },
-          target: { by: testId, value: level-bars },
-        }
+        at:
+          afterAction: expect-lab-title
+      - at:
+          mark: balanced
+        id: at-balanced
+        type: preview.point
+        target:
+          by: testId
+          value: master-ratio
       - id: click-root
         type: preview.click
-        at: { mark: lab1-root }
+        at:
+          mark: heavier
         timeoutMs: 5000
-        target: { by: testId, value: case-root-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: case-root-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-root
         type: expect.preview
-        at: { afterAction: click-root }
+        at:
+          afterAction: click-root
         timeoutMs: 5000
-        target: { by: testId, value: master-regime }
-        textContains: "ROOT-HEAVY"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: master-regime
+        textContains: ROOT-HEAVY
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: top
+        id: at-top
+        type: preview.point
+        target:
+          by: testId
+          value: master-regime
       - id: click-leaf
         type: preview.click
-        at: { mark: lab1-leaf }
+        at:
+          mark: leaves
         timeoutMs: 5000
-        target: { by: testId, value: case-leaf-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: case-leaf-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-leaf
         type: expect.preview
-        at: { afterAction: click-leaf }
+        at:
+          afterAction: click-leaf
         timeoutMs: 5000
-        target: { by: testId, value: master-ratio }
+        target:
+          by: testId
+          value: master-ratio
         textContains: "2.00"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: ratio
+        id: at-ratio
+        type: preview.point
+        target:
+          by: testId
+          value: master-ratio
+  - id: product
+    chapter: အလယ်နှစ်ခုကို တစ်ခါတည်း တွက်မယ်
+    narration: |
+      [[mark:multiply]] ၁၂ နဲ့ ၃၄ ကို မြှောက်ချင်တယ်။ ဂဏန်းတစ်လုံးချင်း အမြှောက် ဘယ်နှခါ လုပ်လေ့ရှိသလဲ။
+      [[mark:cross]] အပြင်စွန်း နှစ်ခုအပြင် အလယ်မှာ ၁ နဲ့ ၄၊ ၂ နဲ့ ၃ ဆိုပြီး အတွဲနှစ်တွဲ ကျန်တယ်။ တကယ်လိုတာ အဲဒီအမြှောက် နှစ်ခုလုံးလား၊ သူတို့ရဲ့ ပေါင်းလဒ်ပဲလား။
+      [[mark:sum]] ၁ နဲ့ ၂ ကို ပေါင်း၊ ၃ နဲ့ ၄ ကို ပေါင်းပြီးမှ နှစ်ခုချင်း မြှောက်ကြည့်ပါ။ ဖြန့်လိုက်ရင် ဘယ်အတွဲတွေ ပါလာမလဲ။
+      [[mark:outside]] အလယ်က အတွဲနှစ်တွဲကို တစ်တွဲစီ လိုက်မရှာဘဲ ပေါင်းလဒ်ကိုပဲ ထုတ်မယ်။
+      [[mark:edges]] ၁ နဲ့ ၃ မြှောက်တော့ ၃။ ၂ နဲ့ ၄ မြှောက်တော့ ၈။ ဒီနှစ်ခုကို သိမ်းထားပါ။
+      [[mark:all]] ပေါင်းပြီး မြှောက်ထားတာက ၃ နဲ့ ၇ ဆိုတော့ ၂၁။ ဒီထဲမှာ အတွဲလေးတွဲစလုံး ပါတယ်။
+      [[mark:subtract]] ဒါကြောင့် ၃ နဲ့ ၈ ကို ပြန်နုတ်လိုက်ရင် အလယ်နှစ်ခု ပေါင်းလဒ် ၁၀ ပဲ ကျန်တယ်။ အမြှောက် တစ်ခါ သက်သာသွားပြီ။
+      [[mark:answer]] ရာဂဏန်းနေရာမှာ ၃၊ ဆယ်ဂဏန်းနေရာမှာ ၁၀၊ နောက်ဆုံးမှာ ၈။ ပေါင်းလိုက်တော့ ၄၀၈။ ဒါ Karatsuba ရဲ့ စိတ်ကူးပဲ။
+      [[mark:question]] လေးခါကနေ သုံးခါ လျော့တာဟာ တစ်ခါတည်း သက်သာရင် သိပ်မသိသာဘူး။ အလှည့်တိုင်းမှာ သက်သာသွားရင် ဘယ်လောက် ကွာမလဲ။
+    sources:
+      - title: Dasgupta, Papadimitriou & Vazirani — Algorithms, §§2.1–2.3 · Integer multiplication, recurrences and merge sort
+        url: https://people.eecs.berkeley.edu/~vazirani/algorithms/chap2.pdf
+    actions:
+      - at:
+          mark: multiply
+        id: at-multiply
+        type: slide.show
+        slideId: digits
+      - at:
+          mark: cross
+        id: at-cross
+        type: slide.point
+        target:
+          x: 0.39627
+          y: 0.55811
+          width: 0.45247
+          height: 0.08711
+      - at:
+          mark: sum
+        id: at-sum
+        type: slide.point
+        target:
+          x: 0.43841
+          y: 0.74922
+          width: 0.36819
+          height: 0.08711
+      - id: leave-outside
+        type: slide.close
+        at:
+          mark: outside
+      - at:
+          mark: outside
+        id: at-outside
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - carry-title
+        drawMs: 670
+      - at:
+          mark: edges
+        id: at-edges
+        type: whiteboard.apply
+        upsertIds:
+          - carry-step1
+          - carry-step1-1
+          - carry-step1-2
+        drawMs: 1275
+      - at:
+          mark: all
+        id: at-all
+        type: whiteboard.apply
+        upsertIds:
+          - carry-step2
+          - carry-step2-1
+        drawMs: 850
+      - at:
+          mark: subtract
+        id: at-subtract
+        type: whiteboard.apply
+        upsertIds:
+          - carry-step3
+          - carry-step3-1
+        drawMs: 850
+      - at:
+          mark: answer
+        id: at-answer
+        type: whiteboard.apply
+        upsertIds:
+          - carry-step4
+          - carry-step4-1
+          - carry-step4-2
+        drawMs: 1275
+      - at:
+          mark: question
+        id: at-question
+        type: whiteboard.point
+        target:
+          assetId: carry-step3
+  - id: bench
+    chapter: အဖြေတူတဲ့ အမြှောက်နှစ်နည်း
+    narration: |
+      [[mark:return]] အရွယ် တစ်ဝက်အတွက် သုံးခါခေါ်ပြီး ပြန်ပေါင်းရတာ linear ဆိုတဲ့ ပုံစံကို ရွေးကြည့်မယ်။
+      [[mark:kara]] အခု တစ်ထပ်နဲ့ တစ်ထပ် အလုပ်အချိုးက ၁ ဒသမ ၅ ဖြစ်သွားတယ်။
+      [[mark:exp]] အောက်ဆုံးမှာ ပွားလာတဲ့ အရေအတွက်ကို လိုက်တွက်ရင် n ရဲ့ ထပ်ကိန်းက log base ၂ of ၃။ အနီးစပ်ဆုံး ၁ ဒသမ ၅၈၅။ နှစ်ထပ်ထက် နှေးနှေး တိုးတယ်။
+      [[mark:run]] စမ်းသပ်ချက် နှစ်ခုရှိတယ်။ ပထမတစ်ခုက ပြောင်းပြန် စီထားတဲ့ ၆၄ ခုကို ပြန်စီတယ်။ ဒုတိယက ရှစ်လုံးစီပါတဲ့ ကိန်းနှစ်ခု မြှောက်တယ်။
+      [[mark:merge]] Merge sort မှာ နှိုင်းတာ ၁၉၂ ခါ။ ဒါက ဒီအပုံအတွက် နှိုင်းတဲ့ အကြိမ်ရေပါ။ စာရွက်ပြန်ကူးတဲ့ အလုပ်နဲ့ ခွဲထားပါ။
+      [[mark:naive]] လေးခွဲ အမြှောက်ကျတော့ တစ်လုံးစီ မြှောက်တာ ၆၄ ခါ။ အခု သုံးခွဲတဲ့ နည်းကို ဖြည့်ပြီး အဖြေချင်း တိုက်ကြည့်မယ်။
+      [[mark:next]] ရှေ့ခြမ်းချင်း မြှောက်ထားတယ်။ နောက်ခြမ်းချင်းလည်း မြှောက်ပြီးပြီ။ လိုနေတာ ဘယ်နှစ်ခုကို ပေါင်းပြီး မြှောက်ဖို့လဲ။
+      [[mark:add]] ပထမ ကိန်းရဲ့ ရှေ့နဲ့နောက်ကို ပေါင်း၊ ဒုတိယ ကိန်းကိုလည်း အဲဒီလိုပဲ ပေါင်းပြီး ဒီနည်းနဲ့ပဲ ဆက်မြှောက်မယ်။
+      [[mark:terms]] ဒီစာကြောင်းက စောစောက ၂၁ ထဲက ၃ နဲ့ ၈ နုတ်ခဲ့တဲ့ နေရာ။ အလယ်ပိုင်း ပြန်ရပြီ။
+      [[mark:verify]] ပြန်ပြိုင်ခိုင်းကြည့်တော့ အဖြေချင်း အတိအကျ တူတယ်။ အခြေခံအမြှောက်ကရော။
+      [[mark:less]] ဒီကိန်းနှစ်ခုအတွက် ၂၇ ခါပဲ လိုတယ်။ ဒါနဲ့ ရှစ်လုံးဆိုတိုင်း ၂၇ ခါလို့ မှတ်လိုက်ရင်တော့ ဆယ်ပြည့်တစ်တင်ကို မေ့သွားလိမ့်မယ်။
+    sources:
+      - title: Dasgupta, Papadimitriou & Vazirani — Algorithms, §§2.1–2.3 · Integer multiplication, recurrences and merge sort
+        url: https://people.eecs.berkeley.edu/~vazirani/algorithms/chap2.pdf
+      - title: Jeff Erickson — Algorithms, ch. 1 · Recursive design and analysis
+        url: https://jeffe.cs.illinois.edu/teaching/algorithms/book/01-recursion.pdf
+    actions:
+      - id: leave-return
+        type: whiteboard.apply
+        at:
+          mark: return
+        open: false
       - id: click-kara
         type: preview.click
-        at: { mark: lab1-kara }
+        at:
+          mark: kara
         timeoutMs: 5000
-        target: { by: testId, value: case-karatsuba-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: case-karatsuba-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-kara
         type: expect.preview
-        at: { afterAction: click-kara }
+        at:
+          afterAction: click-kara
         timeoutMs: 5000
-        target: { by: testId, value: master-bound }
-        textContains: "1.585"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - {
-          id: pt-kara-bound,
-          type: preview.point,
-          at: { afterAction: expect-kara },
-          target: { by: testId, value: master-bound },
-        }
-
-  - id: live-mergesort-and-karatsuba-code
-    chapter: လက်တွေ့ Visualizer ၂ — Merge Sort နဲ့ Karatsuba ကုဒ်ကို တိုက်ရိုက် ဖြည့်ရေး စမ်းသပ်မယ်
-    narration: >-
-      အခု algorithm.js ထဲက Merge Sort နဲ့ Karatsuba ကုဒ်တွေကို လက်တွေ့ run ပြီး တိုင်းကြည့်မယ်။
-      [[mark:c-merge-sel]] ဒီ mergeSort ဖန်ရှင်က အလယ် mid မှာ ၂ ခြမ်း ခွဲပြီး recursion ခေါ်ကာ
-      mergeArrays နဲ့ ပြန်ပေါင်းပေးပါတယ်။ [[mark:c-run1]] ညာဘက်က Run Benchmarks ခလုတ်ကို
-      နှိပ်ကြည့်လိုက်မယ်။ ပြောင်းပြန် ဂဏန်း ၆၄ လုံးပေါ်မှာ Insertion Sort က ၂,၀၁၆ ကြိမ်
-      နှိုင်းယှဉ်ရချိန်မှာ Merge Sort က ၁၉၂ ကြိမ်တည်းနဲ့ — ၁၀ ဆကျော် ပိုသက်သာပြီး စီပေးလိုက်ပါတယ်။
-      ဂဏန်း ၈ လုံး မြှောက်တဲ့နေရာမှာလည်း 4-Way Naive က leaf multiplication ၆၄ ကြိမ် လုပ်ရပါတယ်။
-      [[mark:c-kara-sel]] အခု karatsubaMult ဖန်ရှင်ကို ကြည့်ပါ — PENDING ဖြစ်နေပါသေးတယ်။
-      [[mark:c-kara-type]] Whiteboard မှာ ကျွန်တော်တို့ သက်သေပြခဲ့တဲ့ DPV အခန်း ၂ ဒသမ ၁ က
-      P1၊ P2၊ P3 မြှောက်ခြင်း ၃ ကြိမ်တည်းနဲ့ cross term P3 minus P1 minus P2 ကို အခုပဲ
-      algorithm.js ထဲ တိုက်ရိုက် ရေးထည့်လိုက်ပါမယ်။
-      [[mark:c-run2]] အခု Run Benchmarks ကို ပြန်နှိပ်ကြည့်မယ်။ [[mark:c-result]] ကြည့်လိုက်ပါ။
-      Karatsuba ဟာ EXACT — အတိအကျ မှန်ကန်တဲ့ BigInt မြှောက်လဒ်ကို 4-Way ရဲ့ ၆၄ ကြိမ်အစား
-      leaf multiplication ၂၇ ကြိမ်တည်းနဲ့ တွက်ပေးလိုက်ပါပြီ။ ၃ သုံးထပ် ၂၇ နဲ့ ၄ သုံးထပ် ၆၄ —
-      သီအိုရီနဲ့ လက်တွေ့ တစ်ချက်မလွဲ ထပ်တူကျနေပါတယ်။
-    sources:
-      - {
-          title: "Dasgupta, Papadimitriou & Vazirani (DPV) — Algorithms, Ch. 2.1 (Karatsuba Implementation)",
-          url: "https://algorithmsbook.com/",
-        }
-      - {
-          title: "CLRS 4th ed. — Ch. 2.3 (Merge Sort Implementation)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - id: sel-ms
-        type: editor.select
-        at: { mark: c-merge-sel }
         target:
-          file: algorithm.js
-          text: "const mid = Math.floor(arr.length / 2);\n  const left = mergeSort(arr.slice(0, mid), stats);\n  const right = mergeSort(arr.slice(mid), stats);"
-          occurrence: 1
+          by: testId
+          value: master-bound
+        textContains: "1.585"
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: exp
+        id: at-exp
+        type: preview.point
+        target:
+          by: testId
+          value: master-bound
       - id: click-bench-1
         type: preview.click
-        at: { mark: c-run1 }
+        at:
+          mark: run
         timeoutMs: 5000
-        target: { by: testId, value: run-race-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: run-race-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-merge-192
         type: expect.preview
-        at: { afterAction: click-bench-1 }
+        at:
+          afterAction: click-bench-1
         timeoutMs: 5000
-        target: { by: testId, value: ops-merge }
-        textContains: "192 comps"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - id: sel-kara
-        type: editor.select
-        at: { mark: c-kara-sel }
+        target:
+          by: testId
+          value: ops-merge
+        textContains: 192 comps
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: verify-run-ops-naive-mult
+        type: expect.preview
+        at:
+          afterAction: expect-merge-192
+        target:
+          by: testId
+          value: ops-naive-mult
+        textContains: "64"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: merge
+        id: at-merge
+        type: preview.point
+        target:
+          by: testId
+          value: ops-merge
+      - at:
+          mark: naive
+        id: at-naive
+        type: preview.point
+        target:
+          by: testId
+          value: ops-naive-mult
+      - at:
+          mark: next
+        id: at-next
+        type: editor.point
         target:
           file: algorithm.js
-          text: "export function karatsubaMult(x, y, stats) {"
+          text: low = karatsubaMult(b, d, stats);
           occurrence: 1
       - id: type-kara
         type: editor.type
-        at: { mark: c-kara-type }
+        at:
+          mark: add
         cadence: block
         target:
           file: algorithm.js
-          after: "export function karatsubaMult(x, y, stats) {\n"
+          after: |2
+              let combined;
           occurrence: 1
-        text: "  if (x < 10n && y < 10n) {\n    stats.leafMults += 1;\n    return x * y;\n  }\n  const digits = Math.max(String(x).length, String(y).length);\n  const m = Math.floor(digits / 2);\n  const pow = 10n ** BigInt(m);\n  const xL = x / pow;\n  const xR = x % pow;\n  const yL = y / pow;\n  const yR = y % pow;\n  const p1 = karatsubaMult(xL, yL, stats);\n  const p2 = karatsubaMult(xR, yR, stats);\n  const p3 = karatsubaMult(xL + xR, yL + yR, stats);\n  return p1 * (pow * pow) + (p3 - p1 - p2) * pow + p2;\n"
+        text: |2
+            combined = karatsubaMult(a + b, c + d, stats);
+      - id: check-edit-1
+        type: expect.file
+        at:
+          afterAction: type-kara
+        path: algorithm.js
+        contains: combined = karatsubaMult(a + b, c + d, stats);
       - id: expect-reload-ready
         type: expect.preview
-        at: { afterAction: type-kara }
+        at:
+          afterAction: check-edit-1
         timeoutMs: 8000
-        target: { by: testId, value: lab-title }
-        textContains: "Master Theorem"
-        retry: { maxAttempts: 3, delayMs: 500 }
-      - id: click-bench-2
-        type: preview.click
-        at: { mark: c-run2 }
-        timeoutMs: 5000
-        target: { by: testId, value: run-race-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
-      - id: expect-kara-27
-        type: expect.preview
-        at: { afterAction: click-bench-2 }
-        timeoutMs: 5000
-        target: { by: testId, value: ops-kara-mult }
-        textContains: "27 leaf mults"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - {
-          id: pt-bench-res,
-          type: preview.point,
-          at: { mark: c-result },
-          target: { by: testId, value: race-panel },
-        }
-
-  - id: substitution-and-master-limits
-    chapter: Master Theorem မသုံးနိုင်တဲ့ Recurrence တွေနဲ့ Substitution Method (CLRS Ch. 4.3)
-    narration: >-
-      [[mark:s4-open]] အခု Full Theoretical Rigor အတွက် အရေးကြီးတဲ့ မေးခွန်းတစ်ခု ရှိပါတယ်။
-      Master Theorem က Recurrence တိုင်းကို ဖြေရှင်းနိုင်သလား။ မဖြေရှင်းနိုင်ပါဘူး။
-      [[mark:s4-fail1]] CLRS အခန်း ၄ ဒသမ ၅ မှာ ထောက်ပြထားသလို ပထမ ကန့်သတ်ချက်က
-      2 T of n over 2 plus n log n လို polynomial gap epsilon မရှိတဲ့ ပုံစံပါ။ n log n ဟာ
-      n ထက် log n ဆပဲ ပိုကြီးလို့ ရိုးရိုး Case 3 ထဲ မဝင်ဘဲ CLRS စတုတ္ထအကြိမ်ထုတ်ရဲ့
-      Extended Case 2 အရ Theta of n log squared n ဖြစ်သွားပါတယ်။
-      [[mark:s4-fail2]] ဒုတိယ ကန့်သတ်ချက်က T of n equals T of n over 3 plus T of 2n over 3 plus cn
-      လို အရွယ်မညီတဲ့ ခွဲခြမ်းမှုပါ။ Master Theorem မှာ subproblem တိုင်း အရွယ် n over b
-      ညီမှ သုံးလို့ ရပါတယ်။
-      [[mark:s4-sub]] အဲဒီအခါမျိုးမှာ CLRS အခန်း ၄ ဒသမ ၃ ရဲ့ Substitution Method —
-      Recursion Tree နဲ့ ပုံစံ ခန့်မှန်းပြီး Mathematical Induction နဲ့ အစားသွင်း သက်သေပြတဲ့
-      နည်းကို သုံးရပါတယ်။ ညာဘက်မှာ ကြည့်ပါ — T of n less than or equal c n log n လို့
-      ခန့်မှန်းပြီး အစားသွင်းလိုက်တဲ့အခါ minus c minus 1 times n ပိုထွက်လာပြီး c greater than
-      or equal 1 ရွေးလိုက်တာနဲ့ သက်သေပြချက် ပြီးပြည့်စုံသွားပါတယ်။
-    sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 4.3 (The Substitution Method) & Ch. 4.4 (Recursion-Tree Method)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-substitution-limits }
-      - { id: pt-s4-1, type: slide.point, at: { mark: s4-fail1 }, target: { x: 0.27, y: 0.48 } }
-      - { id: pt-s4-2, type: slide.point, at: { mark: s4-fail2 }, target: { x: 0.27, y: 0.72 } }
-      - { id: pt-s4-sub, type: slide.point, at: { mark: s4-sub }, target: { x: 0.72, y: 0.62 } }
-
-  - id: senior-dc-engineering
-    chapter: Senior Engineer အမြင် — Auxiliary Buffer၊ Counting Inversions နဲ့ Parallelism
-    narration: >-
-      [[mark:s5-open]] Production စနစ်တွေမှာ Divide and Conquer ကို Senior Engineer တွေ ဘယ်လို
-      အသုံးချသလဲ ၃ ချက် ကြည့်ကြမယ်။
-      [[mark:s5-aux]] ပထမ — Sedgewick and Wayne ရဲ့ Algorithms အခန်း ၂ ဒသမ ၂ မှာ သတိပေးထားသလို
-      recursive call တိုင်းမှာ slice နဲ့ array အသစ်တွေ ဆောက်နေရင် Garbage Collector နှေးသွားပါတယ်။
-      Production Merge Sort မှာ အစကတည်းက Auxiliary Buffer array တစ်ခုတည်း allocate လုပ်ပြီး
-      lo၊ mid၊ hi index တွေပဲ ပို့ပေးလို့ အပို memory O of n တိတိပဲ သုံးပါတယ်။
-      [[mark:s5-inv]] ဒုတိယ — Kleinberg and Tardos အခန်း ၅ ဒသမ ၃ က နာမည်ကျော် Counting Inversions ပါ။
-      User နှစ်ယောက်ရဲ့ ရုပ်ရှင် ဒါမှမဟုတ် သီချင်း ranking ဘယ်လောက် တူညီလဲ တိုင်းတဲ့အခါ
-      Merge လုပ်ရင်း right element က left element ထက် ငယ်တိုင်း ကျန်နေတဲ့ left အရေအတွက်ကို
-      ပေါင်းထည့်လိုက်ရုံနဲ့ O of n squared ကနေ O of n log n ဖြစ်သွားပါတယ်။
-      [[mark:s5-par]] တတိယ — CLRS အခန်း ၂၆ မှာ ဖော်ပြထားတဲ့ Multi-core Parallelism ပါ။
-      Divide and Conquer ရဲ့ ဘယ်ခြမ်းနဲ့ ညာခြမ်းက တစ်ခုနဲ့တစ်ခု မမှီခိုလို့ CPU core
-      အများကြီးနဲ့ MapReduce လို distributed စနစ်တွေပေါ် တိုက်ရိုက် ဖြန့်ခွဲ run နိုင်ပါတယ်။
-    sources:
-      - {
-          title: "Robert Sedgewick & Kevin Wayne — Algorithms, 4th ed., Ch. 2.2 (Mergesort Auxiliary Buffer)",
-          url: "https://algs4.cs.princeton.edu/22mergesort/",
-        }
-      - {
-          title: "Jon Kleinberg & Éva Tardos — Algorithm Design, Ch. 5.3 (Counting Inversions)",
-          url: "https://www.cs.cornell.edu/home/kleinber/alg-book.html",
-        }
-      - {
-          title: "CLRS 4th ed. — Ch. 26 (Parallel Algorithms)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - { id: show-s5, type: slide.show, at: { mark: s5-open }, slideId: s5-senior-dc }
-      - { id: pt-s5-1, type: slide.point, at: { mark: s5-aux }, target: { x: 0.20, y: 0.56 } }
-      - { id: pt-s5-2, type: slide.point, at: { mark: s5-inv }, target: { x: 0.50, y: 0.56 } }
-      - { id: pt-s5-3, type: slide.point, at: { mark: s5-par }, target: { x: 0.80, y: 0.56 } }
-
-  - id: recap-and-handover
-    chapter: အနှစ်ချုပ်နဲ့ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်း
-    narration: >-
-      [[mark:s6-open]] သင်ခန်းစာ ၃ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
-      [[mark:s6-12]] ပထမ — Geometric Series ရဲ့ r minus 1 perturbation နဲ့ Log-Swap Identity
-      နှစ်ခုက Master Theorem ရဲ့ အခြေခံ သက်သေပြချက် ဖြစ်ပါတယ်။ ဒုတိယ — Master Theorem ဟာ
-      subproblem ပွားနှုန်း a နဲ့ အလုပ်ကျုံ့နှုန်း b power d တို့ရဲ့ လွန်ဆွဲပွဲ ဖြစ်ပြီး
-      Root-Heavy၊ Balanced နဲ့ Leaf-Heavy ဆိုပြီး ၃ မျိုး ထွက်ပါတယ်။
-      [[mark:s6-34]] တတိယ — Karatsuba က မြှောက်ခြင်း ၄ ခုကနေ ၃ ခု လျှော့လိုက်ရုံနဲ့ n squared
-      ကနေ n power 1.585 အထိ အရှိန်မြှင့်ပေးခဲ့ပါတယ်။ စတုတ္ထ — Master Theorem မဝင်တဲ့
-      recurrence တွေကို Substitution Method နဲ့ Induction သက်သေပြနိုင်ပါတယ်။
-      [[mark:s6-try]] အခု ဒီနေရာမှာ ခဏ Pause လုပ်ပြီး algorithm.js ထဲက mergeArrays ရဲ့ else
-      အပိုင်းမှာ Kleinberg and Tardos အခန်း ၅ ဒသမ ၃ အတိုင်း Inversion counter တစ်ကြောင်း
-      ထည့်စမ်းကြည့်ပါ။ [[mark:s6-next]] နောက်သင်ခန်းစာ ၄ မှာတော့ Jon Bentley ရဲ့ Binary Search
-      Invariant နဲ့ Comparison Sorting တိုင်း ဘာကြောင့် Omega of n log n ထက် ဘယ်တော့မှ ပိုမမြန်နိုင်လဲ
-      ဆိုတဲ့ Decision-Tree Lower Bound Theorem ကို ဆက်လက် သက်သေပြကြမယ် ခင်ဗျာ။
-    sources:
-      - {
-          title: "CLRS 4e Ch. 2.3 & 4 · DPV Ch. 2 · KT Ch. 5 · Erickson Ch. 1 · Roughgarden Pt. 1 · GKP Ch. 2",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - { id: show-s6, type: slide.show, at: { mark: s6-open }, slideId: s6-recap }
-      - { id: pt-s6-12, type: slide.point, at: { mark: s6-12 }, target: { x: 0.27, y: 0.44 } }
-      - { id: pt-s6-34, type: slide.point, at: { mark: s6-34 }, target: { x: 0.27, y: 0.72 } }
-      - { id: close-s6, type: slide.close, at: { mark: s6-try } }
-      - id: sel-try
-        type: editor.select
-        at: { mark: s6-try }
+        target:
+          by: testId
+          value: lab-title
+        textContains: Master Theorem
+        retry:
+          maxAttempts: 3
+          delayMs: 500
+      - at:
+          mark: terms
+        id: at-terms
+        type: editor.point
         target:
           file: algorithm.js
-          text: "} else {\n      out.push(right[j]);\n      j += 1;\n    }"
+          text: combined - high - low
           occurrence: 1
-      - id: expect-file-kara
+      - id: click-bench-2
+        type: preview.click
+        at:
+          mark: verify
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: run-race-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-kara-27
+        type: expect.preview
+        at:
+          afterAction: click-bench-2
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: ops-kara-mult
+        textContains: 27 leaf mults
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: verify-verify-bench-note
+        type: expect.preview
+        at:
+          afterAction: expect-kara-27
+        target:
+          by: testId
+          value: bench-note
+        textContains: EXACT
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: less
+        id: at-less
+        type: preview.point
+        target:
+          by: testId
+          value: ops-kara-mult
+  - id: carry
+    chapter: ဆယ်ပြည့်သွားရင်
+    narration: |
+      [[mark:trial]] မြှောက်တဲ့ ကိန်းတစ်ခုပဲ ပြောင်းပြီး အရွယ်တူတာချင်း အလုပ် ကွာမကွာ စမ်းကြည့်နိုင်တယ်။
+      [[mark:open]] ၁၂ နဲ့ ၃၄ ကို ပြန်မြှောက်မယ်။ ပေါင်းလဒ်နှစ်ခုက ၃ နဲ့ ၇၊ တစ်လုံးစီပဲ။ ဘယ်နှခါ လိုမလဲ။
+      [[mark:reveal]] အမြှောက်ရလဒ်နဲ့ တစ်လုံးချင်း မြှောက်တဲ့ အကြိမ်ရေ နှစ်ခု ခွဲကြည့်ပါ။
+      [[mark:result]] ၄၀၈ ရဖို့ သုံးခါ။ ဒီအထိ စာရွက်ပေါ်က တွက်ထားတာနဲ့ တူတယ်။
+      [[mark:edit]] ဒီမှာ ခဏရပ်ပြီး ၁၂ ကို ၁၉ ပြောင်းပါ။ ၁ နဲ့ ၉ ပေါင်းလိုက်တာ တစ်လုံးတည်းလား။ တစ်ထပ်လုံးရဲ့ အလုပ်ကို တွက်တိုင်း ခွဲရတဲ့ အပုံရေရော၊ ခွဲပြီးသား အရွယ်ရော ပြန်စစ်ပါ။
+    sources:
+      - title: Dasgupta, Papadimitriou & Vazirani — Algorithms, §§2.1–2.3 · Integer multiplication, recurrences and merge sort
+        url: https://people.eecs.berkeley.edu/~vazirani/algorithms/chap2.pdf
+    actions:
+      - id: open-trial
+        type: workspace.openFile
+        path: try.js
+        at:
+          mark: trial
+      - id: click-try-case
+        type: preview.click
+        at:
+          mark: open
+        target:
+          by: testId
+          value: try-case
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-input
+        type: expect.preview
+        at:
+          afterAction: click-try-case
+        target:
+          by: testId
+          value: try-input
+        textContains: "12"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: click-try-check
+        type: preview.click
+        at:
+          mark: reveal
+        target:
+          by: testId
+          value: try-check
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-result
+        type: expect.preview
+        at:
+          afterAction: click-try-check
+        target:
+          by: testId
+          value: try-result
+        textContains: 408 / 3
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: check-input
         type: expect.file
-        at: { afterAction: sel-try }
-        path: algorithm.js
-        contains: "p3 - p1 - p2"
-
+        at:
+          afterAction: verify-try-result
+        path: try.js
+        contains: x = 12
+      - at:
+          mark: result
+        id: at-result
+        type: preview.point
+        target:
+          by: testId
+          value: try-result
+      - at:
+          mark: edit
+        id: at-edit
+        type: editor.point
+        target:
+          file: try.js
+          text: 12;
+          occurrence: 1
 checks:
-  - { type: timing.p95Ms, max: 300 }
+  - type: timing.p95Ms
+    max: 300

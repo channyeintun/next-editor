@@ -1,26 +1,11 @@
-# Algorithm Analysis & Design (Burmese) — Lesson 12:
-# Disjoint-Set Union (Union-Find) — Binomial Rank Induction, Path Compression, log* n & Inverse Ackermann α(n)
-#
-# Primary Book Sources:
-#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), Ch. 19 (Data Structures for Disjoint Sets — Lemma 19.4, §19.3–19.4, Theorem 19.14)
-#   - Robert Endre Tarjan, Data Structures and Network Algorithms (SIAM, 1983), Ch. 2 & JACM 1975
-#   - Robert Tarjan & Jan van Leeuwen (1984), JACM 31(2) (Path Halving & Splitting)
-#   - John E. Hopcroft & Jeffrey D. Ullman (1973), SIAM J. Comput. (Iterated Logarithm log* n bound)
-#   - Robert Sedgewick & Kevin Wayne, Algorithms (4th ed.), §1.5 (Case Study: Union-Find)
-#
-# Validate with:
-#   bun scripts/studio-director.ts src/studio/scripts/algo-12-union-find-ackermann.yaml
-#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-12-union-find-ackermann.yaml
-#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-12-union-find-ackermann.yaml
 schemaVersion: 1
-
 lesson:
   slug: algo-12-union-find-ackermann
-  title: "Algorithm Design 12: Disjoint-Set Union — Path Compression၊ log* n နဲ့ Inverse Ackermann α(n)"
+  title: "Algorithm Design 12: Union–find — အသင်းတူမတူ တစ်ခါမေးပြီး နောက်တစ်ခါ ဘာလို့ ပိုမြန်သလဲ"
   locale: my-MM
   workspace:
     lessonType: javascript
-    name: Algorithm Design 12 — Union-Find & Ackermann
+    name: 12 · Union–find
     entryFilePath: algorithm.js
     files:
       package.json: |
@@ -47,8 +32,19 @@ lesson:
           </head>
           <body>
             <main class="canvas-shell">
+              <details id="try-it">
+                <summary data-testid="try-case"><span>12 &nbsp; / &nbsp; Try it</span><span>Back to lab</span></summary>
+                <h2 lang="my">နံပါတ် ၇ ရဲ့ ကိုယ်စားလှယ်ကို နှစ်ခါဆက် ရှာရင် လင့်ခ် ဘယ်နှခုစီ လိုက်ရမလဲ။</h2>
+                <p>try.js</p>
+                <pre data-testid="try-input"></pre>
+                <button type="button" data-testid="try-check">Check prediction</button>
+                <div hidden>
+                  <p>Links followed</p>
+                  <output data-testid="try-result" aria-live="polite"></output>
+                  <p lang="my">try.js မှာ ပထမအကြိမ် ရှာမယ့် 7 ကို 3 ပြောင်းပါ။ ဒုတိယအကြိမ်က 7 ကိုပဲ ရှာမယ်။</p>
+                </div>
+              </details>
               <header class="masthead">
-                <span class="kicker">CLRS Ch. 19 · Tarjan Ch. 2 (1975) · Sedgewick &amp; Wayne §1.5</span>
                 <h1 data-testid="lab-title">Disjoint-Set Forest &amp; Path Compression Lab</h1>
               </header>
 
@@ -75,9 +71,9 @@ lesson:
                 <svg class="bench-svg" viewBox="0 0 380 96" data-testid="bench-svg"></svg>
                 <div class="duel-stats">
                   <span>Naive: <strong class="coral" data-testid="bench-naive">—</strong></span>
-                  <span>Rank+PC: <strong class="sage" data-testid="bench-opt">—</strong></span>
+                  <span>Compressed: <strong class="sage" data-testid="bench-opt">—</strong></span>
                 </div>
-                <p class="caption" data-testid="bench-note">Upgrade benchmarkRankCompressed() in algorithm.js to unlock O(α(n)).</p>
+                <p class="caption" data-testid="bench-note">Compare parent-link traversals for the same unions and finds.</p>
               </section>
             </main>
             <script type="module" src="/main.js"></script>
@@ -195,6 +191,44 @@ lesson:
           font-size: 11px;
           color: #94a3b8;
         }
+
+        #try-it summary {
+          color: #88e8d1;
+          cursor: pointer;
+          width: fit-content;
+          font: 700 14px/2 system-ui, sans-serif;
+        }
+        #try-it[open] { padding: 6px 4px; text-align: left; color: #e6eff7; }
+        #try-it[open] ~ *, #try-it[open] summary span:first-child,
+        #try-it:not([open]) summary span:last-child { display: none; }
+        #try-it h2, #try-it p {
+          font: 500 16px/1.85 "Noto Sans Myanmar", system-ui, sans-serif;
+          margin: 20px 0 6px;
+          text-transform: none;
+          letter-spacing: normal;
+        }
+        #try-it h2 { font-size: 19px; font-weight: 700; }
+        #try-it pre, #try-it output {
+          display: block;
+          margin: 2px 0 20px;
+          padding: 14px 12px;
+          border-radius: 10px;
+          background: #172b40;
+          color: #ffcf86;
+          font: 600 18px/1.5 Menlo, monospace;
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+        }
+        #try-it output { color: #88e8d1; font-size: 22px; }
+        #try-it button {
+          cursor: pointer;
+          background: #88e8d1;
+          color: #102732;
+          border: none;
+          font: 700 16px/1.3 system-ui, sans-serif;
+          border-radius: 8px;
+          padding: 12px 16px;
+        }
       algorithm.js: |
         // Lesson 12: Disjoint-Set Union (CLRS 4e Ch. 19 · Tarjan Ch. 2 · Sedgewick & Wayne §1.5)
         export const WORKLOAD_N = 128;
@@ -215,10 +249,12 @@ lesson:
             hops += 1;
           }
           const root = cur;
+          let rewired = 0;
           for (const node of visited) {
+            if (parent[node] !== root) rewired += 1;
             parent[node] = root;
           }
-          return { root, hops, rewired: visited.length };
+          return { root, hops, rewired };
         }
 
         export function maxTreeDepth(parent) {
@@ -259,9 +295,26 @@ lesson:
 
         // 3. Optimized Union by Rank + Path Compression (CLRS 4e §19.3)
         export function benchmarkRankCompressed(n = WORKLOAD_N) {
-          return benchmarkNaive(n);
+          const parent = Array.from({ length: n }, (_, i) => i);
+          const rank = new Array(n).fill(0);
+          let hops = 0;
+          function find(x) {
+            if (parent[x] === x) return x;
+            hops += 1;
+            parent[x] = find(parent[x]);
+            return parent[x];
+          }
+          for (let i = 0; i < n - 1; i += 1) {
+            let a = find(i);
+            let b = find(i + 1);
+            if (a === b) continue;
+            parent[a] = b;
+          }
+          for (let q = 0; q < 64; q += 1) find(0);
+          return { hops, maxDepth: maxTreeDepth(parent) };
         }
       main.js: |
+        import { first as trialInput, check as evaluateTrial } from "./try.js";
         import {
           WORKLOAD_N,
           createSkewedChain,
@@ -355,7 +408,7 @@ lesson:
               svg += `<circle cx="${x}" cy="${y}" r="17" fill="none" stroke="rgba(228,179,99,0.28)" stroke-width="1.2" stroke-dasharray="3 2"/>`;
             }
             svg += `<circle cx="${x}" cy="${y}" r="12.5" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
-            svg += `<text x="${x}" y="${y + 4}" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="11" font-weight="700">${i}</text>`;
+            svg += `<text data-testid="node-${i}" x="${x}" y="${y + 4}" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="11" font-weight="700">${i}</text>`;
           }
 
           svg += `<text x="${pos[0].x}" y="${isFlat ? pos[0].y - 21 : pos[0].y + 26}" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">ROOT</text>`;
@@ -384,10 +437,10 @@ lesson:
           svg += `<rect x="96" y="23" width="${wNaive.toFixed(1)}" height="16" rx="4" fill="#e87a6a" fill-opacity="0.88"/>`;
           svg += `<text x="104" y="34.5" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">${naive.hops} hops (d=${naive.maxDepth})</text>`;
 
-          svg += '<text x="86" y="64" text-anchor="end" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="10" font-weight="700">Rank + PC</text>';
+          svg += '<text x="86" y="64" text-anchor="end" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="10" font-weight="700">With PC</text>';
           svg += `<rect x="96" y="53" width="${wOpt.toFixed(1)}" height="16" rx="4" fill="${improved ? "#5fd3a7" : "#e4b363"}" fill-opacity="0.9"/>`;
           if (improved) {
-            svg += `<text x="${(96 + wOpt + 8).toFixed(1)}" y="64.5" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">${opt.hops} hops · d=${opt.maxDepth} (${speedup}x faster)</text>`;
+            svg += `<text x="${(96 + wOpt + 8).toFixed(1)}" y="64.5" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">${opt.hops} hops · d=${opt.maxDepth} (hop ratio ${speedup}×)</text>`;
           } else {
             svg += `<text x="104" y="64.5" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">${opt.hops} hops (stubbed naive)</text>`;
           }
@@ -396,7 +449,7 @@ lesson:
           benchNaive.textContent = `${naive.hops} hops (d=${naive.maxDepth})`;
           benchOpt.textContent = `${opt.hops} hops (d=${opt.maxDepth})`;
           benchNote.textContent = improved
-            ? `Union by Rank + Path Compression cuts n=${WORKLOAD_N} from ${naive.hops} to ${opt.hops} hops (${speedup}x faster)!`
+            ? `For n=${WORKLOAD_N}: ${naive.hops} vs ${opt.hops} hops (hop ratio ${speedup}×)!`
             : `Both still take ${naive.hops} hops (depth ${naive.maxDepth}). Implement Rank + Path Compression in algorithm.js.`;
         }
 
@@ -404,7 +457,7 @@ lesson:
           const res = findWithPathCompression(parent, 7);
           lastHops = res.hops;
           forestStatus.textContent = res.hops > 1
-            ? `Compressed ${res.rewired} nodes to root 0 (${res.hops} hops)`
+            ? `${res.rewired} links changed · root 0 (${res.hops} hops)`
             : `Direct lookup: 7 → 0 (${res.hops} hop!)`;
           renderForest();
         });
@@ -422,791 +475,280 @@ lesson:
 
         renderForest();
         renderBenchmark();
+
+        // Remember the open exercise when Vite reloads an edit to try.js.
+        const trial = document.querySelector("#try-it");
+        const outcome = trial.querySelector("output");
+        trial.querySelector("pre").textContent = "first = " + JSON.stringify(trialInput);
+        function revealTrial() {
+          outcome.textContent = String(evaluateTrial());
+          outcome.parentElement.hidden = false;
+          location.hash = "checked";
+        }
+        trial.querySelector("button").addEventListener("click", revealTrial);
+        trial.addEventListener("toggle", () => {
+          if (!trial.open) {
+            outcome.parentElement.hidden = true;
+            location.hash = "";
+          }
+        });
+        if (location.hash === "#checked") {
+          trial.open = true;
+          revealTrial();
+        }
       study-notes.md: |
-        # Lesson 12 · Disjoint-Set Union (Union-Find), log* n & Inverse Ackermann α(n)
+        # 12 · Union–find
 
-        ## ကိုးကားစာအုပ်များ (Canonical Books)
-        1. **CLRS (4th ed.)**, Chapter 19 (*Data Structures for Disjoint Sets* — §19.3, Lemma 19.4, §19.4 Theorem 19.14)
-        2. **Robert Endre Tarjan**, *Data Structures and Network Algorithms* (SIAM, 1983), Ch. 2 & *JACM* 1975
-        3. **Robert Tarjan & Jan van Leeuwen** (1984), *JACM* 31(2) — Path Halving (`p[x] = p[p[x]]`)
-        4. **John E. Hopcroft & Jeffrey D. Ullman** (1973), *SIAM J. Comput.* ($O(m \log^* n)$)
-        5. **Robert Sedgewick & Kevin Wayne**, *Algorithms* (4th ed.), §1.5 (*Case Study: Union-Find*)
+        အသင်းတူမတူ တစ်ခါမေးပြီး နောက်တစ်ခါ ဘာလို့ ပိုမြန်သလဲ။
 
-        ## ၁။ Binomial Rank Tree Induction & Exact Hops (CLRS Lemma 19.4)
-        - Base case ($r = 0$): node တစ်ခုတည်း $\implies \text{size} = 1 = 2^0$.
-        - Inductive step: root ရဲ့ rank သည် rank တူ ($r - 1$) သစ်ပင်နှစ်ပင် ပေါင်းမှသာ $r$ ဖြစ်လာသဖြင့် $\text{size}(r) \ge 2^{r-1} + 2^{r-1} = 2^r$ ($r=0,1,2,3 \implies \text{size} \ge 1, 2, 4, 8$).
-        - ထို့ကြောင့် $2^r \le n \implies r \le \lfloor \log_2 n \rfloor$. Path Compression သုံးချိန်တွင် `rank` သည် height ရဲ့ upper bound ဖြစ်သည်။
-        - Live Lab (`n = 128`): Naive chain `0→1→…→127` ပေါ် 64 queries = `64 × 127 = 8,128 hops` vs Rank + Path Compression = `125 + 64 = 189 hops` (43× faster!).
+        **ကိုယ်စားလှယ်က တူတယ်။ သွားတဲ့လမ်းပဲ တိုသွားတယ်။**
 
-        ## ၂။ Hopcroft–Ullman Rank-Block Proof ($\log^* n$) နှင့် Inverse Ackermann $\alpha(n)$
-        - $\log^*(2) = 1,\; \log^*(4) = 2,\; \log^*(16) = 3,\; \log^*(65{,}536) = 4,\; \log^*(2^{65{,}536}) = 5$.
-        - **Rank-Block Charging (Hopcroft–Ullman 1973):** Ranks ကို Tower Blocks `[0], [1], [2..3], [4..15], [16..65535]` ခွဲလိုက်လျှင် block အရေအတွက် $\le \log^* n$ ဖြစ်ပြီး block တစ်ခုချင်းအတွင်း စုစုပေါင်း same-block hops $\le n$ ⇒ $O((m+n)\log^* n)$!
-        - စကြဝဠာထဲရှိ အက်တမ်အရေအတွက် $\approx 10^{80} \ll 2^{65{,}536}$ ဖြစ်၍ လက်တွေ့တွင် $\log^* n \le 5$ နှင့် $\alpha(n) \le 4$.
-        - Tarjan's Potential Bank (CLRS §19.4): $\Phi(x) = (\alpha(n) - \text{level}(x)) \cdot \text{rank}(x) - \text{iter}(x)$ ⇒ $O(m\,\alpha(n))$ tight (Fredman–Saks 1989 lower bound $\Omega(m\,\alpha(n))$!).
+        ## ကိုယ်တိုင် စမ်းကြည့်ပါ
 
-        ## ၃။ Senior Engineering Notes
-        - **Path Halving (`parent[x] = parent[parent[x]]`):** Single-pass loop, zero recursion stack overflow, identical $O(m\,\alpha(n))$ bound.
-        - **Single `Int32Array` Encoding:** Roots store `-size`, non-roots store parent index — 4 bytes/node, 16 nodes per 64-byte L1 cache line.
-        - **Pause & Try:** `algorithm.js` ထိပ်က `WORKLOAD_N = 128` ကို `512` ပြောင်းပြီး Run Benchmark နှိပ်ကြည့်ပါ!
+        နံပါတ် ၇ ရဲ့ ကိုယ်စားလှယ်ကို နှစ်ခါဆက် ရှာရင် လင့်ခ် ဘယ်နှခုစီ လိုက်ရမလဲ။
 
+        1. အဖြေ မဖွင့်ခင် ကိုယ်ထင်တာနဲ့ ဘာကြောင့်လဲ ဆိုတာကို ရေးထားပါ။
+        2. Preview ထဲက **Try it** ကို ဖွင့်ပြီး **Check prediction** နဲ့ တိုက်ကြည့်ပါ။
+        3. try.js မှာ ပထမအကြိမ် ရှာမယ့် 7 ကို 3 ပြောင်းပါ။ ဒုတိယအကြိမ်က 7 ကိုပဲ ရှာမယ်။
+        4. အဖြေ နှစ်ခု ကွာခြားတာကို ရှင်းပြတဲ့ စာကြောင်းကို algorithm.js ထဲမှာ ရှာပါ။
+
+        ## နမူနာကို ပြန်တွက်ကြည့်မယ်
+
+        PATH COMPRESSION အတွက် 7 → 6 → … → 0 သွားရင်း ကိုယ်ဖြတ်ခဲ့တဲ့ နေရာတိုင်းကို 0 ဆီ ပြန်ညွှန်းတယ်။ ပထမ 7 hops၊ နောက် 1 hop။
+
+        ### Only ties raise rank
+
+        - Start → rank 0 → 1 node
+        - Tie → rank 1 → ≥ 2 nodes
+        - Next tie → rank 2 → ≥ 4 nodes
+        - Rank r → ≥ 2ʳ nodes
+        - So → rank ≤ log₂ n
+
+        ## ပုံထဲက စည်းကမ်း
+
+        parent[x] = root က လမ်းတစ်လျှောက် ဖြတ်ခဲ့သမျှကို အမြစ်နဲ့ ဆက်ပေးတာ။ Rank မြင့်တဲ့ဘက်အောက်မှာ ချိတ်ပြီး လမ်းချုံ့ရင် လုပ်ဆောင်ချက် တစ်တွဲလုံးအတွက် တစ်ကြိမ်စာ O(α(n)) amortized ရတယ်။ တစ်ကြိမ်ချင်း အာမခံချက် မဟုတ်ဘူး။
+
+        ## နောက်တစ်ဆင့်
+
+        ကိုယ်စားလှယ်တူပြီးသား နှစ်ယောက်ကို ထပ်ပေါင်းကြည့်ပါ။ လက်ရှိ အသင်းရေကို လျှော့ရဦးမလား။ လမ်းရှိမရှိ စစ်နိုင်တာနဲ့ လမ်းကြောင်းကို ထုတ်ပြနိုင်တာ ဘာကွာလဲ။
+
+        ## ဖတ်စရာ
+
+        - [Sedgewick & Wayne — Algorithms, 4e, §1.5 · Union–find and path compression](https://algs4.cs.princeton.edu/15uf/)
+        - [Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, ch. 19 · Disjoint sets, union by rank and path compression](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/)
+        - [Robert E. Tarjan — Data Structures and Network Algorithms, ch. 2 · Disjoint sets](https://epubs.siam.org/doi/book/10.1137/1.9781611970265)
+      try.js: |
+        import { createSkewedChain, findWithPathCompression } from "./algorithm.js";
+
+        export const first = 7;
+
+        export function check() {
+          const parent = createSkewedChain();
+          const a = findWithPathCompression(parent, first);
+          const b = findWithPathCompression(parent, 7);
+          return a.hops + " then " + b.hops;
+        }
   slides:
-    - id: s1-dsu-landscape
+    - id: teams
       contentType: html
-      name: "Dynamic Connectivity & Disjoint-Set Forests — Skewed O(n) Chain vs O(α(n)) Star"
+      name: Same team or different teams?
       content: |
-        <style>
-          @keyframes bridgePulse {
-            0%, 100% { stroke-opacity: 0.45; stroke-width: 2.2; }
-            50% { stroke-opacity: 1; stroke-width: 3.4; }
-          }
-          .pulse-edge { animation: bridgePulse 2.4s ease-in-out infinite; }
-        </style>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg12a" cx="22%" cy="14%" r="85%">
-              <stop offset="0%" stop-color="#182236"/>
-              <stop offset="62%" stop-color="#0d1320"/>
-              <stop offset="100%" stop-color="#080c14"/>
-            </radialGradient>
-            <pattern id="grid12a" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-            <marker id="ar-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#e87a6a"/>
-            </marker>
-            <marker id="ar-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#5fd3a7"/>
-            </marker>
-          </defs>
-          <rect width="1600" height="900" fill="url(#bg12a)"/>
-          <rect width="1600" height="900" fill="url(#grid12a)"/>
-
-          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">LESSON 12 · DISJOINT-SET FORESTS &amp; DYNAMIC CONNECTIVITY</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">From Skewed O(n) Chains to Nearly-Constant O(α(n)) Stars</text>
-          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
-
-          <text x="84" y="226" fill="#6eb5ff" font-family="ui-monospace,Menlo,monospace" font-size="19" font-weight="700" letter-spacing="1.5">I. DYNAMIC CONNECTIVITY PROBLEM</text>
-          <text x="84" y="256" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="21">Maintain equivalence classes under MakeSet, Find(x), and Union(x, y).</text>
-
-          <ellipse cx="265" cy="430" rx="148" ry="118" fill="rgba(110,181,255,0.06)" stroke="rgba(110,181,255,0.34)" stroke-width="1.5" stroke-dasharray="6 5"/>
-          <text x="155" y="346" fill="#6eb5ff" font-family="ui-monospace,Menlo,monospace" font-size="16" font-weight="700">SET A (rep = 0)</text>
-          <line x1="205" y1="408" x2="310" y2="386" stroke="#6eb5ff" stroke-width="2.5"/>
-          <line x1="205" y1="408" x2="255" y2="490" stroke="#6eb5ff" stroke-width="2.5"/>
-          <line x1="310" y1="386" x2="345" y2="472" stroke="#6eb5ff" stroke-width="2.5"/>
-          <circle cx="205" cy="408" r="22" fill="#111a2b" stroke="#e4b363" stroke-width="3"/>
-          <text x="205" y="415" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">0</text>
-          <circle cx="310" cy="386" r="20" fill="#111a2b" stroke="#6eb5ff" stroke-width="2.2"/>
-          <text x="310" y="393" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">1</text>
-          <circle cx="255" cy="490" r="20" fill="#111a2b" stroke="#6eb5ff" stroke-width="2.2"/>
-          <text x="255" y="497" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">2</text>
-          <circle cx="345" cy="472" r="20" fill="#111a2b" stroke="#6eb5ff" stroke-width="2.2"/>
-          <text x="345" y="479" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">3</text>
-
-          <ellipse cx="565" cy="545" rx="126" ry="96" fill="rgba(95,211,167,0.06)" stroke="rgba(95,211,167,0.34)" stroke-width="1.5" stroke-dasharray="6 5"/>
-          <text x="565" y="476" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,Menlo,monospace" font-size="16" font-weight="700">SET B (rep = 4)</text>
-          <line x1="510" y1="538" x2="618" y2="520" stroke="#5fd3a7" stroke-width="2.5"/>
-          <line x1="510" y1="538" x2="585" y2="602" stroke="#5fd3a7" stroke-width="2.5"/>
-          <circle cx="510" cy="538" r="22" fill="#111a2b" stroke="#e4b363" stroke-width="3"/>
-          <text x="510" y="545" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">4</text>
-          <circle cx="618" cy="520" r="20" fill="#111a2b" stroke="#5fd3a7" stroke-width="2.2"/>
-          <text x="618" y="527" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">5</text>
-          <circle cx="585" cy="602" r="20" fill="#111a2b" stroke="#5fd3a7" stroke-width="2.2"/>
-          <text x="585" y="609" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">6</text>
-
-          <line class="pulse-edge" x1="365" y1="482" x2="488" y2="532" stroke="#e4b363" stroke-dasharray="8 6"/>
-          <text x="412" y="538" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">Union(3, 4)</text>
-
-          <line x1="84" y1="686" x2="700" y2="686" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-          <text x="84" y="722" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">WHERE DSU POWERS REAL SYSTEMS</text>
-          <text x="84" y="756" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Kruskal's Minimum Spanning Tree — O(1) amortized cycle check</text>
-          <text x="84" y="788" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Network Percolation · Image Connected Components · Compiler SSA</text>
-
-          <line x1="768" y1="210" x2="768" y2="800" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <text x="822" y="226" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="19" font-weight="700" letter-spacing="1.5">II. FOREST TOPOLOGY — WHY NAIVE FAILS</text>
-
-          <text x="822" y="274" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="18" font-weight="700">NAIVE LINKING · HEIGHT = n − 1 · O(n) PER FIND</text>
-          <line x1="946" y1="336" x2="884" y2="336" stroke="#e87a6a" stroke-width="2.6" marker-end="url(#ar-coral)"/>
-          <line x1="1036" y1="336" x2="974" y2="336" stroke="#e87a6a" stroke-width="2.6" marker-end="url(#ar-coral)"/>
-          <line x1="1126" y1="336" x2="1064" y2="336" stroke="#e87a6a" stroke-width="2.6" marker-end="url(#ar-coral)"/>
-          <line x1="1216" y1="336" x2="1154" y2="336" stroke="#e87a6a" stroke-width="2.6" marker-end="url(#ar-coral)"/>
-          <line x1="1306" y1="336" x2="1244" y2="336" stroke="#e87a6a" stroke-width="2.6" marker-end="url(#ar-coral)"/>
-          <line x1="1396" y1="336" x2="1334" y2="336" stroke="#e87a6a" stroke-width="2.6" marker-end="url(#ar-coral)"/>
-          <line x1="1486" y1="336" x2="1424" y2="336" stroke="#e87a6a" stroke-width="2.6" marker-end="url(#ar-coral)"/>
-          <circle cx="858" cy="336" r="23" fill="#231d12" stroke="#e4b363" stroke-width="3"/>
-          <text x="858" y="343" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">0</text>
-          <circle cx="948" cy="336" r="20" fill="#151d2e" stroke="#e87a6a" stroke-width="2"/>
-          <text x="948" y="343" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">1</text>
-          <circle cx="1038" cy="336" r="20" fill="#151d2e" stroke="#e87a6a" stroke-width="2"/>
-          <text x="1038" y="343" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">2</text>
-          <circle cx="1128" cy="336" r="20" fill="#151d2e" stroke="#e87a6a" stroke-width="2"/>
-          <text x="1128" y="343" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">3</text>
-          <circle cx="1218" cy="336" r="20" fill="#151d2e" stroke="#e87a6a" stroke-width="2"/>
-          <text x="1218" y="343" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">4</text>
-          <circle cx="1308" cy="336" r="20" fill="#151d2e" stroke="#e87a6a" stroke-width="2"/>
-          <text x="1308" y="343" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">5</text>
-          <circle cx="1398" cy="336" r="20" fill="#151d2e" stroke="#e87a6a" stroke-width="2"/>
-          <text x="1398" y="343" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">6</text>
-          <circle cx="1488" cy="336" r="22" fill="#261822" stroke="#e87a6a" stroke-width="3"/>
-          <text x="1488" y="343" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">7</text>
-          <text x="858" y="384" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="14">ROOT</text>
-          <text x="1488" y="384" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="14">7 HOPS!</text>
-
-          <line x1="822" y1="432" x2="1516" y2="432" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
-
-          <text x="822" y="482" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">UNION BY RANK + PATH COMPRESSION · O(α(n)) AMORTIZED</text>
-          <line x1="875" y1="686" x2="1152" y2="564" stroke="#5fd3a7" stroke-width="2.2" marker-end="url(#ar-sage)"/>
-          <line x1="972" y1="704" x2="1156" y2="572" stroke="#5fd3a7" stroke-width="2.2" marker-end="url(#ar-sage)"/>
-          <line x1="1070" y1="714" x2="1164" y2="578" stroke="#5fd3a7" stroke-width="2.2" marker-end="url(#ar-sage)"/>
-          <line x1="1170" y1="718" x2="1170" y2="582" stroke="#5fd3a7" stroke-width="2.2" marker-end="url(#ar-sage)"/>
-          <line x1="1270" y1="714" x2="1176" y2="578" stroke="#5fd3a7" stroke-width="2.2" marker-end="url(#ar-sage)"/>
-          <line x1="1368" y1="704" x2="1184" y2="572" stroke="#5fd3a7" stroke-width="2.2" marker-end="url(#ar-sage)"/>
-          <line x1="1465" y1="686" x2="1188" y2="564" stroke="#5fd3a7" stroke-width="2.6" marker-end="url(#ar-sage)"/>
-
-          <circle cx="1170" cy="552" r="34" fill="none" stroke="rgba(228,179,99,0.34)" stroke-width="1.5" stroke-dasharray="5 4"/>
-          <circle cx="1170" cy="552" r="25" fill="#231d12" stroke="#e4b363" stroke-width="3.2"/>
-          <text x="1170" y="559" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="21" font-weight="700">0</text>
-          <circle cx="875" cy="686" r="20" fill="#151d2e" stroke="#5fd3a7" stroke-width="2.2"/>
-          <text x="875" y="693" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">1</text>
-          <circle cx="972" cy="704" r="20" fill="#151d2e" stroke="#5fd3a7" stroke-width="2.2"/>
-          <text x="972" y="711" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">2</text>
-          <circle cx="1070" cy="714" r="20" fill="#151d2e" stroke="#5fd3a7" stroke-width="2.2"/>
-          <text x="1070" y="721" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">3</text>
-          <circle cx="1170" cy="718" r="20" fill="#151d2e" stroke="#5fd3a7" stroke-width="2.2"/>
-          <text x="1170" y="725" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">4</text>
-          <circle cx="1270" cy="714" r="20" fill="#151d2e" stroke="#5fd3a7" stroke-width="2.2"/>
-          <text x="1270" y="721" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">5</text>
-          <circle cx="1368" cy="704" r="20" fill="#151d2e" stroke="#5fd3a7" stroke-width="2.2"/>
-          <text x="1368" y="711" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">6</text>
-          <circle cx="1465" cy="686" r="22" fill="#142925" stroke="#5fd3a7" stroke-width="3"/>
-          <text x="1465" y="693" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">7</text>
-          <text x="1170" y="776" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="17">Every Find(x) flattens the visited path directly onto the root</text>
-
-          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e Ch. 19 · Robert Tarjan, Data Structures &amp; Network Algorithms Ch. 2 · Sedgewick &amp; Wayne §1.5</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Same team or different teams?</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">UNION–FIND</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    12    +    01</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Same team or different teams?</text>
+          <path d="M245 420 L515 420" fill="none" stroke="#89abc3" stroke-width="6"/>
+          <path d="M580 420 L451.40002728923673 653.0874505382584" fill="none" stroke="#89abc3" stroke-width="6"/>
+          <path d="M1020 420 L1290 420" fill="none" stroke="#89abc3" stroke-width="6"/>
+          <path d="M1020 420 L1157.1282325186926 653.9246319436522" fill="none" stroke="#89abc3" stroke-width="6"/>
+          <path d="M580 420 L955 420" fill="none" stroke="#ffcb72" stroke-width="6"/>
+          <rect x="760" y="387" width="80" height="66" rx="7" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <text x="800" y="434" fill="#ffcb72" font-family="Menlo,monospace" font-size="42" font-weight="650" text-anchor="middle">+</text>
+          <circle cx="245" cy="420" r="59" fill="#132538" stroke="#ff9e95" stroke-width="5"/>
+          <text x="245" y="435" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">A</text>
+          <circle cx="580" cy="420" r="59" fill="#132538" stroke="#ff9e95" stroke-width="5"/>
+          <text x="580" y="435" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">B</text>
+          <circle cx="420" cy="710" r="59" fill="#132538" stroke="#ff9e95" stroke-width="5"/>
+          <text x="420" y="725" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">C</text>
+          <circle cx="1020" cy="420" r="59" fill="#132538" stroke="#ff9e95" stroke-width="5"/>
+          <text x="1020" y="435" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">D</text>
+          <circle cx="1355" cy="420" r="59" fill="#132538" stroke="#ff9e95" stroke-width="5"/>
+          <text x="1355" y="435" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">E</text>
+          <circle cx="1190" cy="710" r="59" fill="#132538" stroke="#ff9e95" stroke-width="5"/>
+          <text x="1190" y="725" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">F</text>
         </svg>
-
-    - id: s1b-rank-binomial-trace
+    - id: chain
       contentType: html
-      name: "Binomial Tree Rank 0→1→2→3 လက်တွက် တည်ဆောက်ချက် & Live Lab 8,128 vs 189 Hops Math"
+      name: Who represents 7?
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="a12-bg1" cx="18%" cy="6%" r="85%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="68%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="a12-grid1" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.038)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 35px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 20.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .body{font:500 17.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 17.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
-            .tbl{font:700 17px ui-monospace,"SF Mono",Menlo,monospace}
-            .tag{font:700 15.5px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.2px}
-            .cite{font:600 15.5px system-ui,sans-serif;fill:#94a3b8}
-          </style>
-          <rect width="1600" height="900" fill="url(#a12-bg1)"/>
-          <rect width="1600" height="900" fill="url(#a12-grid1)"/>
-          <text x="60" y="72" class="tag" fill="#e4b363">CONCRETE BINOMIAL TREES &amp; EXACT BENCHMARK · CLRS LEMMA 19.4</text>
-          <text x="60" y="130" class="title">Rank r သစ်ပင် ဘာလို့ အနည်းဆုံး 2ʳ လုံး ရှိရသလဲ — နဲ့ n=128 မှာ 8,128 vs 189 Hops</text>
-
-          <!-- Left Plate: Concrete Binomial Tree Growth r=0,1,2,3 -->
-          <rect x="60" y="176" width="725" height="608" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.36)" stroke-width="1.8"/>
-          <text x="92" y="224" class="tag" fill="#6eb5ff">1. SMALLEST TREE OF RANK r = 0, 1, 2, 3 (DOUBLING RULE)</text>
-
-          <rect x="92" y="248" width="661" height="334" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
-          <text x="116" y="286" class="tbl" fill="#94a3b8">Rank r</text>
-          <text x="218" y="286" class="tbl" fill="#94a3b8">How Created</text>
-          <text x="476" y="286" class="tbl" fill="#94a3b8">Min Nodes</text>
-          <text x="616" y="286" class="tbl" fill="#94a3b8">Formula</text>
-          <line x1="114" y1="302" x2="732" y2="302" stroke="rgba(242,237,228,0.15)"/>
-          <text x="116" y="340" class="tbl" fill="#cbd5e1">r = 0</text>
-          <text x="218" y="340" class="tbl" fill="#cbd5e1">MakeSet(x)</text>
-          <text x="476" y="340" class="tbl" fill="#cbd5e1">1 node</text>
-          <text x="616" y="340" class="tbl" fill="#cbd5e1">2⁰ = 1</text>
-          <text x="116" y="382" class="tbl" fill="#6eb5ff">r = 1</text>
-          <text x="218" y="382" class="tbl" fill="#6eb5ff">Union(r=0, r=0)</text>
-          <text x="476" y="382" class="tbl" fill="#6eb5ff">2 nodes</text>
-          <text x="616" y="382" class="tbl" fill="#6eb5ff">2¹ = 2</text>
-          <text x="116" y="424" class="tbl" fill="#5fd3a7">r = 2</text>
-          <text x="218" y="424" class="tbl" fill="#5fd3a7">Union(r=1, r=1)</text>
-          <text x="476" y="424" class="tbl" fill="#5fd3a7">4 nodes</text>
-          <text x="616" y="424" class="tbl" fill="#5fd3a7">2² = 4</text>
-          <text x="116" y="466" class="tbl" fill="#e4b363">r = 3</text>
-          <text x="218" y="466" class="tbl" fill="#e4b363">Union(r=2, r=2)</text>
-          <text x="476" y="466" class="tbl" fill="#e4b363">8 nodes</text>
-          <text x="616" y="466" class="tbl" fill="#e4b363">2³ = 8</text>
-          <text x="116" y="508" class="tbl" fill="#b89cf7">r = k</text>
-          <text x="218" y="508" class="tbl" fill="#b89cf7">Union(r=k−1, r=k−1)</text>
-          <text x="476" y="508" class="tbl" fill="#b89cf7">2ᵏ nodes</text>
-          <text x="616" y="508" class="tbl" fill="#b89cf7">≤ n!</text>
-          <text x="116" y="556" class="body" fill="#5fd3a7">Rank မတူ (r=1 + r=3) ပေါင်းရင် rank မတိုး (3 အတိုင်းကျန်)!</text>
-
-          <rect x="92" y="602" width="661" height="156" rx="14" fill="rgba(110,181,255,0.08)" stroke="rgba(110,181,255,0.35)"/>
-          <text x="116" y="642" class="h2" fill="#6eb5ff">Counting Corollary (Used in Hopcroft–Ullman Proof!):</text>
-          <text x="116" y="684" class="math" fill="#e4b363"># of nodes with rank ≥ r  ≤  n / 2ʳ</text>
-          <text x="116" y="728" class="body">n = 1,000,000 မှာ Rank 20 ကျော်တဲ့ node တစ်လုံးမှ မရှိနိုင်!</text>
-
-          <!-- Right Plate: Exact n=128 Lab Hops Math -->
-          <rect x="815" y="176" width="725" height="608" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.36)" stroke-width="1.8"/>
-          <text x="847" y="224" class="tag" fill="#5fd3a7">2. EXACT LIVE LAB WORKLOAD (n = 128 + 64 QUERIES)</text>
-
-          <rect x="847" y="248" width="661" height="232" rx="14" fill="rgba(232,122,106,0.08)" stroke="rgba(232,122,106,0.36)"/>
-          <text x="871" y="290" class="h2" fill="#e87a6a">Naive Linking (parent[ra] = rb, no rank):</text>
-          <text x="871" y="334" class="body">• Union(0,1), Union(1,2), …, Union(126,127) ပြီးနောက်:</text>
-          <text x="871" y="376" class="math" fill="#f6f1e7">Chain: 0 → 1 → 2 → … → 127  (maxDepth = 127!)</text>
-          <text x="871" y="418" class="math" fill="#e87a6a">• 64 × find(0) = 64 × 127 = 8,128 hops!</text>
-          <text x="871" y="458" class="body" fill="#cbd5e1">n = 512 ဆို 64 × 511 = 32,704 hops အထိ ပေါက်ကွဲ!</text>
-
-          <rect x="847" y="502" width="661" height="256" rx="14" fill="rgba(95,211,167,0.08)" stroke="rgba(95,211,167,0.36)"/>
-          <text x="871" y="544" class="h2" fill="#5fd3a7">Union by Rank + Path Compression:</text>
-          <text x="871" y="590" class="body">• Union(0,1): rank[0]=rank[1]=0 ⇒ p[0]=1, rank[1]=1 (0 hops)</text>
-          <text x="871" y="630" class="body">• i = 2..126: rank[1]=1 &gt; rank[i+1]=0 ⇒ p[i+1]=1 (125 hops)</text>
-          <text x="871" y="670" class="body">• 64 × find(0): 0 → 1 တိုက်ရိုက် 1 hop စီ = 64 hops!</text>
-          <text x="871" y="720" class="math" fill="#5fd3a7">Total = 125 + 64 = 189 hops · maxDepth = 1 (43× Faster!)</text>
-
-          <rect x="60" y="808" width="1480" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
-          <text x="86" y="842" class="cite">Books: CLRS 4e Ch. 19.3 (Lemma 19.4) · Robert Sedgewick &amp; Kevin Wayne, Algorithms 4e §1.5</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Who represents 7?</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">UNION–FIND</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    12    +    02</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Who represents 7?</text>
+          <rect x="94" y="295" width="1412" height="209" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="151" rx="3" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="150" y="412.94" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Parent path</text>
+          <rect x="546" y="347" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="597" y="419.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">7</text>
+          <rect x="660" y="347" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="711" y="419.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">6</text>
+          <rect x="774" y="347" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="825" y="419.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">5</text>
+          <rect x="888" y="347" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="939" y="419.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">4</text>
+          <rect x="1002" y="347" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1053" y="419.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">3</text>
+          <rect x="1116" y="347" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1167" y="419.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">2</text>
+          <rect x="1230" y="347" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1281" y="419.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">1</text>
+          <rect x="1344" y="347" width="102" height="105" rx="14" fill="#ff9e95" stroke="#ff9e95" stroke-width="2"/><text x="1395" y="419.96" fill="#0c1521" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">0</text>
+          <rect x="94" y="527" width="1412" height="209" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="556" width="7" height="151" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="644.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Where to stop</text>
+          <text x="996" y="653.28" fill="#eef4f5" font-family="Menlo,monospace" font-size="66" font-weight="600" text-anchor="middle">parent[x] = x</text>
         </svg>
-
-    - id: s2-ackermann-tower
+    - id: compare
       contentType: html
-      name: "Math from Scratch — Iterated Logarithm log* n & Tarjan's Inverse Ackermann α(n)"
+      name: Same questions, same count?
       content: |
-        <style>
-          @keyframes glowRing {
-            0%, 100% { opacity: 0.45; }
-            50% { opacity: 1; }
-          }
-          .horizon-glow { animation: glowRing 2.6s ease-in-out infinite; }
-        </style>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg12b" cx="76%" cy="18%" r="85%">
-              <stop offset="0%" stop-color="#192136"/>
-              <stop offset="65%" stop-color="#0d1320"/>
-              <stop offset="100%" stop-color="#080c14"/>
-            </radialGradient>
-            <pattern id="grid12b" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <rect width="1600" height="900" fill="url(#bg12b)"/>
-          <rect width="1600" height="900" fill="url(#grid12b)"/>
-
-          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">MATH FROM SCRATCH · ULTRA-SLOW INVERSE FUNCTIONS</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">The log* n Tower &amp; Tarjan's Inverse Ackermann α(n)</text>
-          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
-
-          <text x="84" y="226" fill="#6eb5ff" font-family="ui-monospace,Menlo,monospace" font-size="17.5" font-weight="700" letter-spacing="1.1">I. ITERATED LOGARITHM · log* n (HOPCROFT–ULLMAN 1973)</text>
-          <text x="84" y="258" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="21">How many times must you apply log₂ before n drops to ≤ 1?</text>
-
-          <line x1="168" y1="306" x2="168" y2="758" stroke="rgba(242,237,228,0.32)" stroke-width="2"/>
-          <line x1="168" y1="758" x2="700" y2="758" stroke="rgba(242,237,228,0.32)" stroke-width="2"/>
-
-          <line x1="168" y1="704" x2="238" y2="704" stroke="#6eb5ff" stroke-width="3"/>
-          <circle cx="238" cy="704" r="6" fill="#6eb5ff"/>
-          <text x="150" y="710" text-anchor="end" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">log* = 1</text>
-          <text x="256" y="710" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">n = 2</text>
-
-          <line x1="168" y1="628" x2="308" y2="628" stroke="#6eb5ff" stroke-width="3"/>
-          <circle cx="308" cy="628" r="6" fill="#6eb5ff"/>
-          <text x="150" y="634" text-anchor="end" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">log* = 2</text>
-          <text x="326" y="634" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">n = 2² = 4</text>
-
-          <line x1="168" y1="548" x2="388" y2="548" stroke="#5fd3a7" stroke-width="3"/>
-          <circle cx="388" cy="548" r="6.5" fill="#5fd3a7"/>
-          <text x="150" y="554" text-anchor="end" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17">log* = 3</text>
-          <text x="406" y="554" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">n = 2⁴ = 16</text>
-
-          <line x1="168" y1="458" x2="482" y2="458" stroke="#e4b363" stroke-width="3.2"/>
-          <circle cx="482" cy="458" r="7" fill="#e4b363"/>
-          <text x="150" y="464" text-anchor="end" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">log* = 4</text>
-          <text x="500" y="464" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">n = 2¹⁶ = 65,536</text>
-
-          <line x1="168" y1="398" x2="700" y2="398" stroke="#e87a6a" stroke-width="1.5" stroke-dasharray="7 5"/>
-          <text x="698" y="388" text-anchor="end" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15" font-weight="700">Atoms in observable universe ≈ 10⁸⁰</text>
-
-          <line x1="168" y1="330" x2="640" y2="330" stroke="#b89cf7" stroke-width="3.6"/>
-          <circle class="horizon-glow" cx="640" cy="330" r="14" fill="none" stroke="#b89cf7" stroke-width="2"/>
-          <circle cx="640" cy="330" r="7.5" fill="#b89cf7"/>
-          <text x="150" y="336" text-anchor="end" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">log* = 5</text>
-          <text x="200" y="316" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">n = 2⁶⁵⁵³⁶ ≈ 10¹⁹⁷²⁸  (≫ universe!)</text>
-
-          <path d="M 238 704 Q 280 676 308 628 T 388 548 T 482 458 T 640 330" fill="none" stroke="rgba(228,179,99,0.45)" stroke-width="2" stroke-dasharray="4 4"/>
-          <text x="434" y="794" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">For every physical input n: log* n ≤ 5</text>
-
-          <line x1="766" y1="210" x2="766" y2="800" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <text x="820" y="226" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="17.5" font-weight="700" letter-spacing="1.1">II. ACKERMANN LADDER &amp; TARJAN'S α(n) (1975)</text>
-          <text x="820" y="258" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="21">Each level iterates the previous operator j + 1 times: Aₖ(j) = Aₖ₋₁⁽ʲ⁺¹⁾(j).</text>
-
-          <line x1="820" y1="292" x2="1516" y2="292" stroke="rgba(242,237,228,0.22)" stroke-width="1.5"/>
-          <text x="824" y="322" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16" font-weight="700">LEVEL</text>
-          <text x="944" y="322" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16" font-weight="700">GROWTH OPERATOR</text>
-          <text x="1282" y="322" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16" font-weight="700">VALUE AT Aₖ(1)</text>
-          <line x1="820" y1="336" x2="1516" y2="336" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-
-          <text x="824" y="376" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="20" font-weight="700">k = 0</text>
-          <text x="944" y="376" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19">A₀(j) = j + 1  (successor)</text>
-          <text x="1282" y="376" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="19">2</text>
-
-          <line x1="820" y1="396" x2="1516" y2="396" stroke="rgba(242,237,228,0.08)" stroke-width="1"/>
-          <text x="824" y="436" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="20" font-weight="700">k = 1</text>
-          <text x="944" y="436" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19">A₁(j) = 2j + 1  (doubling)</text>
-          <text x="1282" y="436" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="19">3</text>
-
-          <line x1="820" y1="456" x2="1516" y2="456" stroke="rgba(242,237,228,0.08)" stroke-width="1"/>
-          <text x="824" y="496" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">k = 2</text>
-          <text x="944" y="496" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19">A₂(j) = 2ʲ⁺¹(j+1)−1  (exp)</text>
-          <text x="1282" y="496" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19">7</text>
-
-          <line x1="820" y1="516" x2="1516" y2="516" stroke="rgba(242,237,228,0.08)" stroke-width="1"/>
-          <text x="824" y="556" fill="#e4b363" font-family="ui-monospace,monospace" font-size="20" font-weight="700">k = 3</text>
-          <text x="944" y="556" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19">A₃(j)  (power tower of 2s)</text>
-          <text x="1282" y="556" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19">2,047</text>
-
-          <line x1="820" y1="576" x2="1516" y2="576" stroke="rgba(242,237,228,0.08)" stroke-width="1"/>
-          <text x="824" y="616" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">k = 4</text>
-          <text x="944" y="616" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="19">A₄(1)  (tower of 2,048 twos!)</text>
-          <text x="1282" y="616" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">&gt; 10⁸⁰⁰⁰⁰</text>
-          <line x1="820" y1="636" x2="1516" y2="636" stroke="rgba(242,237,228,0.22)" stroke-width="1.5"/>
-
-          <text x="820" y="682" fill="#e4b363" font-family="ui-monospace,monospace" font-size="21" font-weight="700">α(n) = min { k : Aₖ(1) ≥ n }  ⇒  α(n) ≤ 4 in our universe</text>
-          <text x="820" y="726" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">CLRS §19.4 Tarjan Potential Bank:</text>
-          <text x="820" y="758" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="20">Φ(x) = ( α(n) − level(x) ) · rank(x) − iter(x)</text>
-          <text x="820" y="792" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">Every path-compression hop either shrinks Φ(x) or climbs level(x) ≤ α(n) times.</text>
-
-          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Robert Tarjan (1975) JACM · CLRS 4e §19.4 (Theorem 19.14) · Hopcroft &amp; Ullman (1973)</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Same questions, same count?</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">UNION–FIND</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    12    +    03</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Same questions, same count?</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">First</text>
+          <text x="996" y="387.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">127 links × 64 finds</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Then</text>
+          <text x="996" y="559.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">127 + 63 links</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">With rank</text>
+          <text x="996" y="731.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">count union work too</text>
         </svg>
-
-    - id: s2b-tarjan-potential-blocks
-      contentType: html
-      name: "Hopcroft–Ullman Rank-Block Accounting (log* n) & Tarjan Potential Bank (α(n))"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="a12-bg2" cx="18%" cy="6%" r="85%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="68%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="a12-grid2" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.038)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 33.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 20.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .body{font:500 17.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 17px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
-            .tag{font:700 15.5px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.2px}
-            .cite{font:600 15.5px system-ui,sans-serif;fill:#94a3b8}
-          </style>
-          <rect width="1600" height="900" fill="url(#a12-bg2)"/>
-          <rect width="1600" height="900" fill="url(#a12-grid2)"/>
-          <text x="60" y="72" class="tag" fill="#e4b363">AMORTIZED CHARGING PROOF · HOPCROFT–ULLMAN (1973) · CLRS §19.4 · FREDMAN–SAKS (1989)</text>
-          <text x="60" y="130" class="title">Path Compression ဘာလို့ O(log* n) နှင့် O(α(n)) ဖြစ်သလဲ — Rank-Block Charging Proof</text>
-
-          <!-- Left Plate: Hopcroft-Ullman Rank-Block Proof -->
-          <rect x="60" y="174" width="725" height="612" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.36)" stroke-width="1.8"/>
-          <text x="90" y="220" class="tag" fill="#e4b363">1. HOPCROFT–ULLMAN RANK-BLOCK PROOF (O((m+n) log* n))</text>
-
-          <rect x="90" y="244" width="665" height="194" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)"/>
-          <text x="114" y="284" class="h2" fill="#6eb5ff">Partition Ranks [0 .. log₂ n] into ≤ log* n Tower Blocks:</text>
-          <text x="114" y="328" class="math" fill="#f6f1e7">B₀={0} · B₁={1} · B₂=[2,3] · B₃=[4..15] · B₄=[16..65535]</text>
-          <text x="114" y="370" class="body">Block B_k = [2↑↑k .. 2↑↑(k+1) − 1] (စုစုပေါင်း Blocks ≤ 5!)</text>
-          <text x="114" y="410" class="body" fill="#5fd3a7">Block B_k ထဲမှာ ရှိနိုင်တဲ့ node စုစုပေါင်း ≤ n / 2^(B_k_min)!</text>
-
-          <rect x="90" y="456" width="665" height="308" rx="14" fill="rgba(95,211,167,0.08)" stroke="rgba(95,211,167,0.34)"/>
-          <text x="114" y="494" class="h2" fill="#5fd3a7">Charge Every Find(x) Hop into 2 Accounts:</text>
-          <text x="114" y="536" class="body">① <tspan fill="#6eb5ff" font-weight="700">Cross-Block Hop</tspan> (parent is in a HIGHER block):</text>
-          <text x="138" y="572" class="body">Find ၁ ခေါက်မှာ Block ≤ log* n ခုပဲ ကျော်နိုင် → m·log* n</text>
-          <text x="114" y="616" class="body">② <tspan fill="#e4b363" font-weight="700">Same-Block Hop</tspan> (x &amp; parent in SAME block B_k):</text>
-          <text x="138" y="652" class="body">Compress လုပ်တိုင်း rank(p[x]) ≥ +1 တက် → အများဆုံး 2^(B_k) ခါ!</text>
-          <text x="114" y="700" class="math" fill="#5fd3a7">Nodes(B_k) × 2^(B_k) ≤ (n / 2^(B_k)) · 2^(B_k) = n / block!</text>
-          <text x="114" y="740" class="body" fill="#cbd5e1">Blocks ≤ log* n ခု ပေါင်း ⇒ Total ≤ O((m + n) log* n) Q.E.D.!</text>
-
-          <!-- Right Plate: Tarjan Potential Bank & Lower Bound -->
-          <rect x="815" y="174" width="725" height="612" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(184,156,247,0.36)" stroke-width="1.8"/>
-          <text x="845" y="220" class="tag" fill="#b89cf7">2. TARJAN'S α(n) POTENTIAL &amp; LOWER BOUND (CLRS §19.4)</text>
-
-          <rect x="845" y="244" width="665" height="290" rx="14" fill="#0d1320" stroke="rgba(184,156,247,0.35)"/>
-          <text x="869" y="286" class="h2" fill="#b89cf7">Tightening log* n → α(n) (One Step Deeper!):</text>
-          <text x="869" y="332" class="math" fill="#e4b363">level(x) = max { k : rank(p[x]) ≥ A_k(rank(x)) }</text>
-          <text x="869" y="374" class="math" fill="#5fd3a7">Φ(x) = (α(n) − level(x)) · rank(x) − iter(x)</text>
-          <text x="869" y="422" class="body">• Find လမ်းပေါ်က level တစ်ခုချင်းရဲ့ နောက်ဆုံး node ≤ α(n)+1</text>
-          <text x="869" y="464" class="body">• ကျန်တဲ့ node အားလုံး Path Compression ကြောင့် Φ(x) ≥ 1 ကျပြီး</text>
-          <text x="885" y="504" class="body" fill="#5fd3a7">ကိုယ့် pointer hop ခ ကိုယ်တိုင် အခမဲ့ ပေးချေသွား!</text>
-
-          <rect x="845" y="554" width="665" height="210" rx="14" fill="rgba(232,122,106,0.08)" stroke="rgba(232,122,106,0.36)"/>
-          <text x="869" y="594" class="h2" fill="#e87a6a">Can ANY Data Structure Achieve True O(1)?</text>
-          <text x="869" y="638" class="math" fill="#f6f1e7">NO! Fredman &amp; Saks (STOC 1989) Lower Bound:</text>
-          <text x="869" y="680" class="math" fill="#e4b363">Every Union-Find algorithm requires Ω(m · α(n))!</text>
-          <text x="869" y="728" class="body">→ Tarjan ရဲ့ Union by Rank + Path Compression ဟာ သင်္ချာအရ Optimal!</text>
-
-          <rect x="60" y="810" width="1480" height="52" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
-          <text x="86" y="843" class="cite">Books: Hopcroft &amp; Ullman (1973) · CLRS 4e §19.4 (Thm. 19.14) · Fredman &amp; Saks (STOC 1989) Cell-Probe Lower Bound</text>
-        </svg>
-
-    - id: s3-dsu-engineering
-      contentType: html
-      name: "Senior Engineering — Path Halving, Single Int32Array Packing & Deletion Limits"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg12c" cx="50%" cy="10%" r="88%">
-              <stop offset="0%" stop-color="#182236"/>
-              <stop offset="65%" stop-color="#0d1320"/>
-              <stop offset="100%" stop-color="#080c14"/>
-            </radialGradient>
-            <pattern id="grid12c" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-            <marker id="ar-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#e4b363"/>
-            </marker>
-          </defs>
-          <rect width="1600" height="900" fill="url(#bg12c)"/>
-          <rect width="1600" height="900" fill="url(#grid12c)"/>
-
-          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">SENIOR ENGINEERING PLAYBOOK · PRODUCTION UNION-FIND</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="46" font-weight="700">Path Halving, Cache-Line Packing &amp; Deletion Limits</text>
-          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
-
-          <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">01 · PATH HALVING (SINGLE PASS)</text>
-          <text x="84" y="266" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">Tarjan &amp; van Leeuwen (1984) JACM</text>
-
-          <circle cx="132" cy="356" r="18" fill="#151d2e" stroke="#6eb5ff" stroke-width="2"/>
-          <text x="132" y="362" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16">x</text>
-          <circle cx="242" cy="356" r="18" fill="#151d2e" stroke="#94a3b8" stroke-width="1.6"/>
-          <text x="242" y="362" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15">p</text>
-          <circle cx="352" cy="356" r="18" fill="#231d12" stroke="#e4b363" stroke-width="2.4"/>
-          <text x="352" y="362" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="15">gp</text>
-          <line x1="150" y1="356" x2="218" y2="356" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <line x1="260" y1="356" x2="328" y2="356" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <path d="M 142 338 Q 242 284 342 336" fill="none" stroke="#e4b363" stroke-width="2.8" marker-end="url(#ar-gold)"/>
-          <text x="242" y="302" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15" font-weight="700">p[x] = p[p[x]]</text>
-
-          <text x="84" y="428" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">while (p[x] !== x) {</text>
-          <text x="108" y="458" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18">p[x] = p[p[x]];</text>
-          <text x="108" y="488" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">x = p[x];</text>
-          <text x="84" y="518" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">}</text>
-
-          <text x="84" y="576" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Zero recursion stack overflow risk</text>
-          <text x="84" y="610" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Half the pointer writes of 2-pass</text>
-          <text x="84" y="644" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Proven identical O(m · α(n)) bound</text>
-
-          <line x1="542" y1="212" x2="542" y2="750" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <text x="582" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">02 · NEGATIVE-SIZE INT32ARRAY</text>
-          <text x="582" y="266" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">Cache-Optimal Single-Array Encoding</text>
-
-          <text x="582" y="318" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">idx:    0      1      2      3      4      5</text>
-          <rect x="582" y="332" width="70" height="48" fill="rgba(228,179,99,0.14)" stroke="#e4b363" stroke-width="1.8"/>
-          <text x="617" y="362" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">-4</text>
-          <rect x="652" y="332" width="70" height="48" fill="rgba(110,181,255,0.08)" stroke="rgba(242,237,228,0.22)" stroke-width="1.2"/>
-          <text x="687" y="362" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">0</text>
-          <rect x="722" y="332" width="70" height="48" fill="rgba(110,181,255,0.08)" stroke="rgba(242,237,228,0.22)" stroke-width="1.2"/>
-          <text x="757" y="362" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">0</text>
-          <rect x="792" y="332" width="70" height="48" fill="rgba(110,181,255,0.08)" stroke="rgba(242,237,228,0.22)" stroke-width="1.2"/>
-          <text x="827" y="362" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">0</text>
-          <rect x="862" y="332" width="70" height="48" fill="rgba(95,211,167,0.14)" stroke="#5fd3a7" stroke-width="1.8"/>
-          <text x="897" y="362" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">-2</text>
-          <rect x="932" y="332" width="70" height="48" fill="rgba(95,211,167,0.08)" stroke="rgba(242,237,228,0.22)" stroke-width="1.2"/>
-          <text x="967" y="362" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="18">4</text>
-
-          <text x="582" y="422" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17">d[i] &lt; 0  ⇒  Root with size = −d[i]</text>
-          <text x="582" y="454" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="17">d[i] ≥ 0  ⇒  Parent index = d[i]</text>
-
-          <text x="582" y="518" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Only 4 bytes per node (no rank[] array)</text>
-          <text x="582" y="552" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• 16 nodes per 64-byte L1 cache line</text>
-          <text x="582" y="586" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Cuts L1/L2 cache misses nearly in half</text>
-          <text x="582" y="620" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Standard in Rust petgraph &amp; C++ Boost</text>
-
-          <line x1="1044" y1="212" x2="1044" y2="750" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <text x="1084" y="232" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">03 · LIMITS &amp; WHEN TO SWITCH</text>
-          <text x="1084" y="266" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">Engineering Trade-offs &amp; Edge Deletion</text>
-
-          <text x="1084" y="324" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="18" font-weight="700">WHAT DSU CANNOT DO</text>
-          <text x="1084" y="360" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Path compression erases edge history</text>
-          <text x="1084" y="394" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Arbitrary Delete(u, v) is NOT supported</text>
-
-          <line x1="1084" y1="430" x2="1516" y2="430" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
-          <text x="1084" y="472" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">SENIOR SOLUTIONS FOR DELETION</text>
-          <text x="1084" y="508" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Rollback DSU (Rank only + undo stack)</text>
-          <text x="1084" y="542" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Reverse-time offline (delete → union)</text>
-          <text x="1084" y="576" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Sleator–Tarjan Link-Cut Trees O(log n)</text>
-          <text x="1084" y="610" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Module 6 preview: Kruskal's MST!</text>
-
-          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Tarjan &amp; van Leeuwen (1984) JACM · Sedgewick &amp; Wayne §1.5 · CLRS 4e Ch. 19</text>
-        </svg>
-
-    - id: s4-recap
-      contentType: html
-      name: "Lesson 12 & Module 3 Recap — Book References & Module 4 Bridge"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg12d" cx="20%" cy="20%" r="80%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="100%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="grid12d" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
-            .body{font:500 19.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
-            .tag{font:700 17px ui-monospace,monospace;letter-spacing:2px;fill:#5fd3a7}
-            .cite{font:600 16px ui-monospace,monospace;fill:#8c96a8}
-          </style>
-          <rect width="1600" height="900" fill="url(#bg12d)"/>
-          <rect width="1600" height="900" fill="url(#grid12d)"/>
-
-          <text x="90" y="76" class="tag">LESSON 12 RECAP · MODULE 3 CAPSTONE COMPLETE</text>
-          <text x="90" y="136" class="title">Disjoint-Set Union အနှစ်ချုပ် ၄ ချက်နဲ့ Module 3 စုစည်းချက်</text>
-          <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <text x="90" y="232" class="h2" fill="#6eb5ff">၁။ CLRS Lemma 19.4 — Binomial Rank Induction</text>
-          <text x="90" y="270" class="body">Rank တူ သစ်ပင်နှစ်ပင် ပေါင်းမှ Rank တက်၍ size(r) ≥ 2ʳ ⇒ rank ≤ ⌊log₂ n⌋</text>
-          <line x1="90" y1="302" x2="770" y2="302" stroke="rgba(242,237,228,0.1)"/>
-
-          <text x="90" y="358" class="h2" fill="#5fd3a7">၂။ Path Compression Star Flattening</text>
-          <text x="90" y="396" class="body">Find လမ်းပေါ်က node အားလုံး Root ဆီ တိုက်ရိုက်ချိတ်လို့ 8,128 → 189 hops (43×)</text>
-          <line x1="90" y1="428" x2="770" y2="428" stroke="rgba(242,237,228,0.1)"/>
-
-          <text x="90" y="484" class="h2" fill="#e4b363">၃။ log* n ≤ 5 နှင့် Tarjan's α(n) ≤ 4</text>
-          <text x="90" y="522" class="body">CLRS §19.4 Potential Bank ဖြင့် O(m · α(n)) — စကြဝဠာအတွင်း Constant နီးပါး</text>
-          <line x1="90" y1="554" x2="770" y2="554" stroke="rgba(242,237,228,0.1)"/>
-
-          <text x="90" y="610" class="h2" fill="#b89cf7">၄။ Production Craft — Path Halving + Single Int32Array</text>
-          <text x="90" y="648" class="body">p[x] = p[p[x]] + negative size array (16 nodes/cache line); delete → Link-Cut Tree</text>
-
-          <line x1="825" y1="196" x2="825" y2="755" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <text x="870" y="232" class="tag" fill="#e4b363">CANONICAL BOOK REFERENCES</text>
-          <text x="870" y="290" class="h2">• CLRS (4th ed.) — Ch. 19</text>
-          <text x="894" y="324" class="body">Disjoint-Set Forests, Lemma 19.4 &amp; §19.4</text>
-          <text x="870" y="384" class="h2">• Robert E. Tarjan (1975, 1983, 1984)</text>
-          <text x="894" y="418" class="body">Data Structures &amp; Network Algorithms Ch. 2</text>
-          <text x="870" y="478" class="h2">• Sedgewick &amp; Wayne (4th ed.) — §1.5</text>
-          <text x="894" y="512" class="body">Case Study: Union-Find &amp; Percolation</text>
-
-          <line x1="870" y1="558" x2="1485" y2="558" stroke="rgba(228,179,99,0.28)"/>
-          <text x="870" y="606" class="tag" fill="#e4b363">MODULE 3 COMPLETE (L09 → L12)</text>
-          <text x="870" y="642" class="body">Amortized Φ · Red-Black · B-Trees · Union-Find</text>
-          <text x="870" y="698" class="h2" fill="#5fd3a7">Next · Module 4 (L13) → Greedy Proofs</text>
-
-          <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
-          <text x="90" y="842" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 12 Complete — Try WORKLOAD_N = 512 in algorithm.js!</text>
-        </svg>
-
   whiteboardAssets:
-    # CLRS Lemma 19.4 Binomial Rank Induction (strictly inside 250..1100, 150..650)
-    - {
-        id: uf-title,
-        kind: text,
-        x: 265,
-        y: 162,
-        width: 820,
-        height: 46,
-        text: "CLRS Lemma 19.4: size(r) >= 2^r",
-        fontSize: 36,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: uf-base,
-        kind: text,
-        x: 265,
-        y: 222,
-        width: 820,
-        height: 38,
-        text: "Base r = 0: single node -> size = 1 = 2^0",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: uf-box1,
-        kind: rectangle,
-        x: 265,
-        y: 278,
-        width: 240,
-        height: 112,
-        rounded: true,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: uf-b1t,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 295,
-        width: 240,
-        height: 36,
-        text: "Tree A",
-        fontSize: 28,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: uf-b1f,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 338,
-        width: 240,
-        height: 36,
-        text: ">= 2^(r-1)",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: uf-plus,
-        kind: text,
-        align: center,
-        x: 512,
-        y: 314,
-        width: 36,
-        height: 40,
-        text: "+",
-        fontSize: 34,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: uf-box2,
-        kind: rectangle,
-        x: 554,
-        y: 278,
-        width: 240,
-        height: 112,
-        rounded: true,
-        strokeColor: "#6741d9",
-      }
-    - {
-        id: uf-b2t,
-        kind: text,
-        align: center,
-        x: 554,
-        y: 295,
-        width: 240,
-        height: 36,
-        text: "Tree B",
-        fontSize: 28,
-        strokeColor: "#6741d9",
-      }
-    - {
-        id: uf-b2f,
-        kind: text,
-        align: center,
-        x: 554,
-        y: 338,
-        width: 240,
-        height: 36,
-        text: ">= 2^(r-1)",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: uf-arr,
-        kind: freedraw,
-        stroke: arrow-right,
-        x: 800,
-        y: 318,
-        width: 42,
-        height: 32,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: uf-box3,
-        kind: rectangle,
-        x: 848,
-        y: 278,
-        width: 240,
-        height: 112,
-        rounded: true,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: uf-b3t,
-        kind: text,
-        align: center,
-        x: 848,
-        y: 295,
-        width: 240,
-        height: 36,
-        text: "Rank r",
-        fontSize: 28,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: uf-b3f,
-        kind: text,
-        align: center,
-        x: 848,
-        y: 338,
-        width: 240,
-        height: 36,
-        text: ">= 2^r nodes",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: uf-bot,
-        kind: rectangle,
-        x: 265,
-        y: 428,
-        width: 823,
-        height: 146,
-        rounded: true,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: uf-bot1,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 448,
-        width: 823,
-        height: 38,
-        text: "2^r <= n  ==>  rank <= floor(log2 n)",
-        fontSize: 28,
-        strokeColor: "#6741d9",
-      }
-    - {
-        id: uf-bot2,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 504,
-        width: 823,
-        height: 38,
-        text: "Rank stays an upper bound under Path Compression!",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: uf-chk,
-        kind: freedraw,
-        stroke: check,
-        x: 1030,
-        y: 444,
-        width: 42,
-        height: 42,
-        strokeColor: "#2f9e44",
-      }
-
+    - id: rank-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: Only ties raise rank
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: rank-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: rank 0 → 1 node
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: rank-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: Start
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: rank-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: rank-step2
+      kind: text
+      x: 490
+      y: 319
+      width: 580
+      height: 50
+      text: rank 1 → ≥ 2 nodes
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: rank-step2-1
+      kind: text
+      x: 285
+      y: 319
+      width: 204
+      height: 50
+      text: Tie
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: rank-step3
+      kind: text
+      x: 490
+      y: 393
+      width: 580
+      height: 50
+      text: rank 2 → ≥ 4 nodes
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: rank-step3-1
+      kind: text
+      x: 285
+      y: 393
+      width: 204
+      height: 50
+      text: Next tie
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: rank-step4
+      kind: text
+      x: 490
+      y: 467
+      width: 580
+      height: 50
+      text: ≥ 2ʳ nodes
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: rank-step4-1
+      kind: text
+      x: 285
+      y: 467
+      width: 204
+      height: 50
+      text: Rank r
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: rank-step5
+      kind: text
+      x: 490
+      y: 541
+      width: 580
+      height: 50
+      text: rank ≤ log₂ n
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: rank-step5-1
+      kind: text
+      x: 285
+      y: 541
+      width: 204
+      height: 50
+      text: So
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: rank-step5-2
+      kind: rectangle
+      x: 265
+      y: 529
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
 build:
   voiceProfile: pocket-alba-v1
   seed: 9612
-
 runtime:
   kind: webcontainer
   adapterVersion: 1
@@ -1215,443 +757,607 @@ runtime:
   runCommand: pnpm dev
   expectedPort: 5173
   environment: {}
-
 scenes:
-  - id: dynamic-connectivity-and-forests
-    chapter: "Dynamic Connectivity နဲ့ Disjoint-Set Forests — Skewed O(n) vs Star O(α(n))"
-    narration: >-
-      [[mark:s1-start]] မင်္ဂလာပါ ခင်ဗျာ။ Algorithm Analysis and Design Module 3 ရဲ့
-      နောက်ဆုံးသင်ခန်းစာ ၁၂ ကနေ ကြိုဆိုပါတယ်။ ဒီနေ့မှာ ကွန်ပျူတာသိပ္ပံ သမိုင်းတစ်လျှောက်
-      အံ့ဩစရာအကောင်းဆုံး Data Structure ဖြစ်တဲ့ Disjoint-Set Union — Union-Find ကို
-      သင်္ချာသက်သေအပြည့်နဲ့ လေ့လာကြမယ်။
-      [[mark:s1-books]] ဒီသင်ခန်းစာကို CLRS စတုတ္ထအကြိမ်ထုတ် အခန်း ၁၉၊ Robert Tarjan ရဲ့
-      Data Structures and Network Algorithms အခန်း ၂ နဲ့ Sedgewick နဲ့ Wayne ရဲ့
-      Algorithms အခန်း ၁ ဒသမ ၅ တို့အပေါ် အခြေခံထားပါတယ်။
-      [[mark:s1-graph]] ဘယ်ဘက်ပုံက Dynamic Connectivity ပြဿနာကို ကြည့်ပါ။ ကွန်ရက်ထဲက
-      node နှစ်ခု တူညီတဲ့အုပ်စုထဲမှာ ရှိမရှိ စစ်တဲ့ find နဲ့ အုပ်စုနှစ်ခု ပေါင်းစပ်တဲ့ union
-      နှစ်ခုကို အလွန်မြန်အောင် လုပ်ချင်တာပါ။ ဒါဟာ Module 6 က Kruskal Minimum Spanning Tree၊
-      Network Percolation နဲ့ Image Connected Components တွေရဲ့ ကျောရိုး ဖြစ်ပါတယ်။
-      [[mark:s1-chain]] ညာဘက်အပေါ်ပုံကို ကြည့်ပါ။ ရိုးရိုး parent pointer သစ်ပင်နဲ့သာ ချိတ်ရင်
-      ၇ ကနေ ၀ အထိ ရှည်လျားတဲ့ သံကြိုးကြီး ဖြစ်သွားပြီး find တစ်ခါလုပ်တိုင်း Big-O n
-      အထိ နှေးသွားပါတယ်။
-      [[mark:s1-star]] အောက်ပုံမှာတော့ Union by Rank နဲ့ Path Compression နှစ်ခု ပေါင်းလိုက်တာနဲ့
-      ကြယ်ပုံစံ Star ဖြစ်သွားပြီး အချိန်ကုန်ကျမှုဟာ Constant နီးပါး ဖြစ်တဲ့ Big-O alpha of n
-      အထိ ပြုတ်ကျသွားပါတယ်။
+  - id: merge
+    chapter: အသင်းနှစ်သင်း ပေါင်းလိုက်မယ်
+    narration: |
+      [[mark:teams]] ပြိုင်ပွဲဝင် ခြောက်ယောက်ကို အသင်းနှစ်သင်း ခွဲထားတယ်။ လက်ရှိမှာ A နဲ့ C က တစ်သင်းတည်း။ A နဲ့ F ရော အသင်းတူသလား။
+      [[mark:old]] A က B နဲ့ ဆက်နေတယ်။ F ကတော့ ဟိုဘက် D တို့ အဖွဲ့ထဲမှာ ရှိတယ်။ အလယ်က အပေါင်းလက္ခဏာကို မထည့်သေးရင် နှစ်ဖွဲ့ ခွဲနေတာပဲ။
+      [[mark:link]] အခု B နဲ့ D ကို ချိတ်ပြီး အသင်းနှစ်သင်း ပေါင်းလိုက်မယ်။ A နဲ့ F တိုက်ရိုက် မချိတ်ပေမဲ့ အသင်းတူသွားပြီ။ လူတိုင်းရဲ့ အသင်းနာမည်ကို တစ်ယောက်ချင်း လိုက်ပြင်ရမလား။
+      [[mark:team]] အသင်းတစ်သင်းကို ကိုယ်စားလှယ် တစ်ယောက်စီ ရွေးထားရင် F ရဲ့ ကိုယ်စားလှယ်နဲ့ A ရဲ့ ကိုယ်စားလှယ် တူမတူပဲ စစ်ရတော့မယ်။ ရှာတာက find၊ နှစ်သင်း ပေါင်းတာက union ပါ။
     sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 19 (Data Structures for Disjoint Sets, §19.1–19.3)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-      - {
-          title: "Robert E. Tarjan — Data Structures and Network Algorithms (SIAM 1983), Ch. 2",
-          url: "https://epubs.siam.org/doi/book/10.1137/1.9781611970265",
-        }
-      - {
-          title: "Robert Sedgewick & Kevin Wayne — Algorithms (4th ed.), §1.5 (Union-Find)",
-          url: "https://algs4.cs.princeton.edu/15uf/",
-        }
+      - title: Sedgewick & Wayne — Algorithms, 4e, §1.5 · Union–find and path compression
+        url: https://algs4.cs.princeton.edu/15uf/
     actions:
-      - {
-          id: show-s1,
-          type: slide.show,
-          at: { mark: s1-start, offsetMs: -400 },
-          slideId: s1-dsu-landscape,
-        }
+      - at:
+          mark: teams
+        id: at-teams
+        type: slide.show
+        slideId: teams
       - id: start-runtime
         type: runtime.start
-        at: { mark: s1-books }
+        at:
+          mark: old
         timeoutMs: 45000
-        retry: { maxAttempts: 2, delayMs: 500 }
-      - { id: pt-s1-graph, type: slide.point, at: { mark: s1-graph }, target: { x: 0.28, y: 0.52 } }
-      - { id: pt-s1-chain, type: slide.point, at: { mark: s1-chain }, target: { x: 0.72, y: 0.37 } }
-      - { id: pt-s1-star, type: slide.point, at: { mark: s1-star }, target: { x: 0.73, y: 0.68 } }
-
-  - id: binomial-rank-and-exact-hops
-    chapter: "Binomial Tree Rank 0→3 လက်တွက် တည်ဆောက်ချက် နဲ့ Live Lab 8,128 vs 189 Hops Math"
-    narration: >-
-      [[mark:s1b-open]] Induction သက်သေမစခင် Union by Rank မှာ Rank ၀ ကနေ ၃ အထိ အသေးဆုံး
-      သစ်ပင်တွေ ဘယ်လို ကြီးထွားလာသလဲ ဂဏန်းအစစ်တွေနဲ့ လက်တွက် ကြည့်ကြမယ်။
-      [[mark:s1b-bin]] Rank ၀ က ၁ လုံးတည်းပါ။ Rank ၁ ရဖို့ Rank ၀ နှစ်ပင် ပေါင်းရလို့ ၂ လုံး၊
-      Rank ၂ ရဖို့ Rank ၁ နှစ်ပင် ပေါင်းရလို့ ၄ လုံး၊ Rank ၃ ရဖို့ Rank ၂ နှစ်ပင် ပေါင်းရလို့
-      ၈ လုံး ဖြစ်လာပါတယ်။ Rank ၁ နဲ့ Rank ၃ လို Rank မတူရင် ပေါင်းလိုက်လည်း Rank ၃ အတိုင်း
-      ကျန်နေလို့ Rank r တစ်ဆင့် တက်ဖို့ အရွယ်အစား နှစ်ဆ အမြဲ တိုးရပါတယ်။ ဒါကြောင့် Rank r အထက်
-      ရှိတဲ့ node အရေအတွက်ဟာ n over 2 power r ထက် ဘယ်တော့မှ မကျော်နိုင်ပါဘူး။
-      [[mark:s1b-lab]] ညာဘက်မှာ Live Lab ထဲက n ၁၂၈ workload ကို ကြိုတွက်ကြည့်ပါ။ Naive မှာ
-      ၀ ကနေ ၁၂၇ အထိ ဆက်တိုက် union လုပ်လိုက်တော့ အရှည် ၁၂၇ ရှိ သံကြိုးကြီး ဖြစ်သွားပြီး
-      find 0 ကို ၆၄ ခါ ခေါ်ချိန် ၆၄ မြှောက် ၁၂၇ — ၈,၁၂၈ hops ကုန်ပါတယ်။
-      [[mark:s1b-opt]] Union by Rank plus Path Compression မှာတော့ node ၁ ဟာ rank ၁ root ဖြစ်ပြီး
-      ကျန် ၁၂၇ လုံးလုံး တိုက်ရိုက် လာချိတ်လို့ ၁၂၅ ပေါင်း ၆၄ — ၁၈၉ hops တည်း — ၄၃ ဆ ပိုမြန်ပါတယ်။
+        retry:
+          maxAttempts: 2
+          delayMs: 500
+      - at:
+          mark: old
+        id: at-old
+        type: slide.point
+        target:
+          x: 0.11563
+          y: 0.4
+          width: 0.075
+          height: 0.13333
+      - at:
+          mark: link
+        id: at-link
+        type: slide.point
+        target:
+          x: 0.475
+          y: 0.43
+          width: 0.05
+          height: 0.07333
+      - at:
+          mark: team
+        id: at-team
+        type: slide.point
+        target:
+          x: 0.70625
+          y: 0.72222
+          width: 0.075
+          height: 0.13333
+  - id: chain
+    chapter: တစ်ခါသွားဖူးတဲ့ လမ်းကို တိုအောင်လုပ်မယ်
+    narration: |
+      [[mark:path]] ကိုယ်စားလှယ် ဘယ်သူလဲ မေးရင် တစ်ယောက်က တခြားတစ်ယောက်ဆီ လွှဲပေးတယ်။ ကိုယ့်ကိုယ်ကို ပြန်ညွှန်းတဲ့သူ ရောက်မှ ရပ်မယ်။
+      [[mark:read]] ခုနစ်၊ ခြောက်၊ ငါး၊ လေး၊ သုံး၊ နှစ်၊ တစ်၊ သုည။
+      [[mark:stop]] သုညက သူ့ကိုယ်သူပဲ ညွှန်းတော့ သူက root ပါ။ လူရှစ်ယောက် ပါပေမဲ့ လင့်ခ် ဘယ်နှခု လိုက်ခဲ့ရသလဲ။
+      [[mark:lab]] Preview မှာလည်း ဒီလမ်းကြောင်း အတိုင်းပါပဲ။ အရေးကြီးတာက နံပါတ် ၇ ရဲ့ အဖြေကို ရတာနဲ့ ရှာပြီးသားလမ်းကို ဘယ်လို အသုံးချမလဲ ဆိုတာပါ။
+      [[mark:seven]] ဒီ ၇ ကနေ စ မေးမယ်။ တစ်ယောက်ချင်း ဖြတ်သွားရင်း တွေ့ခဲ့တဲ့လူတွေကို မှတ်ထားမယ်။
+      [[mark:note]] ဒီစာရင်းထဲ ထည့်ထားတာ အပြန်ခရီးမှာ သုံးဖို့ပါ။ အခုတော့ ဘယ်သူက root လဲ မသိသေးဘူး။
+      [[mark:shorten]] root ကို သိရပြီဆိုမှ လမ်းမှာ တွေ့ခဲ့သူတိုင်းကို သူ့ဆီ တိုက်ရိုက် ညွှန်းပေးလိုက်မယ်။ ဒါ path compression ပါ။
+      [[mark:first]] ပထမအကြိမ် သွားတာ လင့်ခ် ခုနစ်ခု။ ပုံကို ပြန်ကြည့်တော့ အနက် တစ်ဆင့်ပဲ ကျန်တယ်။
+      [[mark:count]] လင့်ခ် ပြောင်းသွားတာ ခြောက်ခုပဲ။ ခုနစ်ခု လိုက်ရပြီး ဘာလို့ ခြောက်ခုပဲ ပြောင်းလဲသလဲ။ ၁ က မူလကတည်းက သုညကို ညွှန်းနေပြီးသားလေ။
+      [[mark:root]] ဒီ root မပြောင်းသေးဘူး။ အဖွဲ့ဝင်တွေကလည်း အရင်အတိုင်း။ နောက်တစ်ခေါက် ၇ ကနေ သုညအထိ ဘယ်နှဆင့် လိုတော့မလဲ။
+      [[mark:again]] တူတဲ့မေးခွန်း ထပ်မေးလိုက်ပြီ။ ဒီတစ်ခါ ၇ ရဲ့ မိဘကို တစ်ချက်ပဲ ဖတ်ရတော့မယ်။
+      [[mark:compare]] တစ်ဆင့်။ ဒီလို အချိန်သက်သာဖို့ ပထမအကြိမ်တုန်းကတော့ လမ်းရှည်ကြီး လိုက်ခဲ့ရတယ်။ မူလကတည်းက လမ်းအရှည်ကြီး မဖြစ်အောင် ထိန်းနိုင်ရင်ရော။
     sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 19.3 (Lemma 19.4 & Rank Counting Corollary)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
+      - title: Sedgewick & Wayne — Algorithms, 4e, §1.5 · Union–find and path compression
+        url: https://algs4.cs.princeton.edu/15uf/
     actions:
-      - { id: show-s1b, type: slide.show, at: { mark: s1b-open }, slideId: s1b-rank-binomial-trace }
-      - { id: pt-s1b-bn, type: slide.point, at: { mark: s1b-bin }, target: { x: 0.28, y: 0.50 } }
-      - { id: pt-s1b-lb, type: slide.point, at: { mark: s1b-lab }, target: { x: 0.72, y: 0.42 } }
-      - { id: pt-s1b-op, type: slide.point, at: { mark: s1b-opt }, target: { x: 0.72, y: 0.72 } }
-
-  - id: rank-induction-and-ackermann
-    chapter: "Math from Scratch: Binomial Rank Induction၊ log* n နဲ့ Inverse Ackermann α(n)"
-    narration: >-
-      [[mark:wb-open]] ပထမဆုံး Union by Rank တစ်ခုတည်းနဲ့ သစ်ပင်အမြင့်ကို log n အောက် ဘယ်လို
-      ထိန်းနိုင်သလဲ CLRS Lemma 19.4 ကို Whiteboard ပေါ်မှာ Induction နဲ့ သက်သေပြကြမယ်။
-      အခြေခံအဆင့် rank သုညမှာ node တစ်ခုတည်း ရှိလို့ အရေအတွက်ဟာ 2 power 0 — တစ် နဲ့ ညီပါတယ်။
-      [[mark:wb-ab]] အခု အဓိကသော့ချက်ကို ကြည့်ပါ။ rank မတူတဲ့ သစ်ပင်နှစ်ပင် ပေါင်းရင် ပိုနိမ့်တဲ့အပင်က
-      ပိုမြင့်တဲ့အပင်အောက် ဝင်သွားလို့ root ရဲ့ rank မတိုးပါဘူး။ Tree A နဲ့ Tree B လိုမျိုး
-      rank r minus 1 ချင်း တူညီတဲ့ သစ်ပင်နှစ်ပင် တိုက်မိမှသာ rank တစ်ဆင့် တိုးပါတယ်။
-      [[mark:wb-res]] Inductive hypothesis အရ တစ်ပင်ချင်းစီမှာ အနည်းဆုံး 2 power r minus 1 လုံး
-      ရှိတာမို့ ပေါင်းလိုက်တဲ့အခါ Rank r သစ်ပင်မှာ အနည်းဆုံး 2 power r လုံး ရှိသွားပါပြီ။
-      [[mark:wb-bot]] စုစုပေါင်း node n လုံးသာ ရှိလို့ 2 power r less than or equal n ဖြစ်ကာ
-      rank ဟာ အများဆုံး floor log base 2 of n ဖြစ်ကြောင်း သက်သေပြပြီး ဖြစ်သွားပါပြီ။ Path Compression
-      တွဲသုံးချိန်မှာ rank ကို မပြောင်းဘဲ ထားလို့ rank ဆိုတာ height ရဲ့ upper bound ဖြစ်ပါတယ်။
-      [[mark:s2-open]] ဒါပေမဲ့ Union by Rank နဲ့ Path Compression နှစ်ခုပေါင်းလိုက်တဲ့အခါ log n
-      တောင် မဟုတ်တော့ဘဲ log star n နဲ့ Inverse Ackermann alpha of n အထိ ဘာလို့ ကျဆင်းသွားသလဲ
-      Slide မှာ အခြေခံကနေ ကြည့်ကြမယ်။
-      [[mark:s2-logstar]] ဘယ်ဘက်က Hopcroft နဲ့ Ullman ရဲ့ ၁၉၇၃ log star n မျှော်စင်ကို ကြည့်ပါ။
-      log star n ဆိုတာ n ကို တစ် အောက် ရောက်အောင် log base 2 ဘယ်နှစ်ကြိမ် ဆက်တိုက် ယူရမလဲဆိုတဲ့
-      အရေအတွက်ပါ။ ၂ အတွက် ၁ ကြိမ်၊ ၄ အတွက် ၂ ကြိမ်၊ ၁၆ အတွက် ၃ ကြိမ်၊ ၆၅,၅၃၆ အတွက် ၄ ကြိမ်ပဲ
-      လိုပါတယ်။ ၅ ကြိမ်မြောက် ရောက်ဖို့ 2 power 65,536 — စကြဝဠာထဲက အက်တမ် 10 power 80 ထက်
-      အဆမတန် ကြီးတဲ့ ဂဏန်း လိုတာမို့ လက်တွေ့မှာ log star n ဟာ ၅ ထက် ဘယ်တော့မှ မကျော်ပါဘူး။
-      [[mark:s2-ack]] ညာဘက်မှာတော့ ၁၉၇၅ ခုနှစ်မှာ Robert Tarjan သက်သေပြခဲ့တဲ့ Ackermann
-      ဖန်ရှင် လှေကားကို ကြည့်ပါ။ A sub 0 က တစ်ပေါင်း၊ A sub 1 က နှစ်ဆတိုး၊ A sub 2 က ထပ်ကိန်း၊
-      A sub 3 က ထပ်ကိန်းမျှော်စင် ဖြစ်ပြီး A sub 4 of 1 ဆိုရင် နှစ်ဂဏန်း ၂,၀၄၈ လုံး ထပ်ဆင့်တင်ထားတဲ့
-      မဟာကိန်းကြီးပါ။ သူ့ပြောင်းပြန် alpha of n ဟာ လက်တွေ့စကြဝဠာထဲမှာ ၄ ထက် မကျော်ပါဘူး။
-      [[mark:s2-phi]] CLRS Section 19.4 မှာ Tarjan ဟာ Lesson 9 က Potential Method ကို သုံးပြီး
-      node တစ်ခုစီရဲ့ Potential Phi ကို alpha of n minus level times rank minus iter လို့ သတ်မှတ်ကာ
-      Path Compression လုပ်တိုင်း Potential ကျပြီး ကုန်ကျစရိတ် ပေးချေသွားလို့ O of m alpha of n
-      ဖြစ်ကြောင်း မဟာသက်သေ ပြခဲ့တာပါ။
-    sources:
-      - {
-          title: "CLRS 4th ed. — Lemma 19.4 & §19.4 Theorem 19.14 (Potential Analysis)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-      - {
-          title: "Robert E. Tarjan (1975) — JACM 22(2): Efficiency of a Good But Not Linear Set Union Algorithm",
-          url: "https://dl.acm.org/doi/10.1145/321879.321884",
-        }
-      - {
-          title: "John E. Hopcroft & Jeffrey D. Ullman (1973) — SIAM J. Comput. 2(4) (log* n bound)",
-          url: "https://epubs.siam.org/doi/10.1137/0202024",
-        }
-    actions:
-      - { id: close-s1b, type: slide.close, at: { mark: wb-open } }
-      - {
-          id: wb-open,
-          type: whiteboard.apply,
-          at: { mark: wb-open },
-          open: true,
-          upsertIds: [uf-title, uf-base],
-          drawMs: 900,
-        }
-      - {
-          id: wb-ab,
-          type: whiteboard.apply,
-          at: { mark: wb-ab },
-          upsertIds: [uf-box1, uf-b1t, uf-b1f, uf-plus, uf-box2, uf-b2t, uf-b2f],
-          drawMs: 2200,
-        }
-      - {
-          id: wb-res,
-          type: whiteboard.apply,
-          at: { mark: wb-res },
-          upsertIds: [uf-arr, uf-box3, uf-b3t, uf-b3f],
-          drawMs: 1300,
-        }
-      - {
-          id: wb-bot,
-          type: whiteboard.apply,
-          at: { mark: wb-bot },
-          upsertIds: [uf-bot, uf-bot1, uf-bot2, uf-chk],
-          drawMs: 1300,
-        }
-      - { id: wb-close, type: whiteboard.apply, at: { mark: s2-open }, open: false }
-      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-ackermann-tower }
-      - { id: pt-s2-ls, type: slide.point, at: { mark: s2-logstar }, target: { x: 0.28, y: 0.56 } }
-      - { id: pt-s2-ack, type: slide.point, at: { mark: s2-ack }, target: { x: 0.72, y: 0.52 } }
-      - { id: pt-s2-phi, type: slide.point, at: { mark: s2-phi }, target: { x: 0.72, y: 0.80 } }
-
-  - id: rank-blocks-and-tarjan-potential
-    chapter: "Hopcroft–Ullman Rank-Block Charging (log* n) နဲ့ Tarjan Potential Bank (α(n))"
-    narration: >-
-      [[mark:s2b-open]] စာအုပ်တွေမှာ log star n နဲ့ alpha of n ကို ရလဒ်ပဲ ပြောပြီး ကျော်သွားတတ်ပေမဲ့
-      ဘယ်လို သက်သေပြလဲဆိုတဲ့ အဓိက ယန္တရားကို အခု ရှင်းရှင်းလင်းလင်း ကြည့်ကြမယ်။
-      [[mark:s2b-blk]] Hopcroft နဲ့ Ullman ရဲ့ ၁၉၇၃ နည်းမှာ Rank ၀ ကနေ log n အထိကို
-      Tower Block — ၀၊ ၁၊ ၂ ကနေ ၃၊ ၄ ကနေ ၁၅၊ ၁၆ ကနေ ၆၅,၅၃၅ ဆိုပြီး Block ၅ ခုအောက် ခွဲလိုက်ပါတယ်။
-      Find လမ်းပေါ်က pointer hop တိုင်းကို ၂ မျိုး ခွဲပါ။ Block တစ်ခုကနေ ပိုမြင့်တဲ့ Block ဆီ
-      ကျော်တဲ့ hop ဟာ Find တစ်ခေါက်မှာ အများဆုံး log star n ခါပဲ ဖြစ်နိုင်ပါတယ်။
-      [[mark:s2b-same]] Block တစ်ခုတည်း အတွင်း hop ကျတော့ Path Compression လုပ်လိုက်တိုင်း parent ရဲ့
-      rank အနည်းဆုံး ၁ တက်သွားလို့ node တစ်ခုဟာ Block B_k ထဲမှာ အများဆုံး 2 power B_k ခါပဲ
-      နေနိုင်ပါတယ်။ ခုနက Corollary အရ အဲဒီ Block ထဲ node စုစုပေါင်း n over 2 power B_k ပဲ ရှိလို့
-      မြှောက်ချလိုက်တာနဲ့ Block တစ်ခုလုံး စုစုပေါင်း hop n ထက် မကျော်ပါဘူး — Block log star n ခု
-      ပေါင်းတော့ O of m plus n times log star n ရသွားပါပြီ။
-      [[mark:s2b-tarj]] Tarjan က အဲဒီ Block ခွဲနည်းကို Ackermann level နဲ့ ထပ်ချုံ့ပြီး
-      O of m alpha of n အထိ သက်သေပြခဲ့သလို၊ ၁၉၈၉ Fredman နဲ့ Saks တို့က ဘယ် Union-Find မဆို
-      Omega of m alpha of n အောက် မြန်အောင် လုံးဝ မဖြစ်နိုင်ကြောင်း Lower Bound သက်သေပြခဲ့ပါတယ်။
-      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး ရှည်လျားတဲ့ သံကြိုးကြီး
-      မျက်စိရှေ့မှာ ကြယ်ပုံစံ ဘယ်လို ပြားချပ်သွားလဲ ကိုယ်တိုင် နှိပ်စမ်းကာ algorithm.js ထဲမှာ
-      Union by Rank နဲ့ Path Compression ကို တိုက်ရိုက် ရေးထည့်ပြီး ၈,၁၂၈ hops မှ ၁၈၉ hops ပြောင်းကြည့်မယ်။
-    sources:
-      - {
-          title: "John E. Hopcroft & Jeffrey D. Ullman (1973) — Rank-Block Proof of O((m+n) log* n)",
-          url: "https://epubs.siam.org/doi/10.1137/0202024",
-        }
-      - {
-          title: "Michael L. Fredman & Michael E. Saks (STOC 1989) — Cell Probe Lower Bound Ω(m α(n))",
-          url: "https://dl.acm.org/doi/10.1145/73007.73040",
-        }
-    actions:
-      - {
-          id: show-s2b,
-          type: slide.show,
-          at: { mark: s2b-open },
-          slideId: s2b-tarjan-potential-blocks,
-        }
-      - { id: pt-s2b-bk, type: slide.point, at: { mark: s2b-blk }, target: { x: 0.28, y: 0.38 } }
-      - { id: pt-s2b-sm, type: slide.point, at: { mark: s2b-same }, target: { x: 0.28, y: 0.70 } }
-      - { id: pt-s2b-tj, type: slide.point, at: { mark: s2b-tarj }, target: { x: 0.72, y: 0.56 } }
-      - { id: close-s2b, type: slide.close, at: { mark: open-lab } }
+      - at:
+          mark: path
+        id: at-path
+        type: slide.show
+        slideId: chain
+      - at:
+          mark: read
+        id: at-read
+        readUntil: stop
+        type: slide.point
+        target:
+          x: 0.34125
+          y: 0.38556
+          width: 0.5625
+          height: 0.11667
+      - at:
+          mark: stop
+        id: at-stop
+        type: slide.point
+        target:
+          x: 0.84
+          y: 0.38556
+          width: 0.06375
+          height: 0.11667
+      - id: leave-lab
+        type: slide.close
+        at:
+          mark: lab
       - id: wait-ready
         type: runtime.waitForReady
-        at: { mark: open-lab }
+        at:
+          mark: lab
         timeoutMs: 30000
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: open-preview
         type: preview.open
-        at: { afterAction: wait-ready }
+        at:
+          afterAction: wait-ready
         timeoutMs: 10000
         mode: docked
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: expect-lab-title
         type: expect.preview
-        at: { afterAction: open-preview }
+        at:
+          afterAction: open-preview
         timeoutMs: 5000
-        target: { by: testId, value: lab-title }
-        textContains: "Disjoint-Set Forest"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: lab-title
+        textContains: Disjoint-Set Forest
+        retry:
+          maxAttempts: 3
+          delayMs: 250
       - id: collapse-dock
         type: runtime.collapseDock
-        at: { afterAction: expect-lab-title }
-
-  - id: live-path-compression-trace
-    chapter: "လက်တွေ့ Lab အပိုင်း ၁ — Interactive Path Compression Star Flattening ကြည့်မယ်"
-    narration: >-
-      [[mark:l1-open]] ညာဘက် Live Lab အပေါ်က Directed Forest ကို ကြည့်ပါ။ node ၇ ကနေ ၆၊ ၅၊ ၄၊ ၃၊
-      ၂၊ ၁ ကနေ root ၀ အထိ စောင်းဆင်းသွားတဲ့ DEPTH 7 သံကြိုးကြီး ဖြစ်နေပါတယ်။
-      [[mark:l1-c1]] Find 7 plus Compress ခလုတ်ကို ပထမဆုံးအကြိမ် နှိပ်ကြည့်မယ်။
-      ကြည့်လိုက်ပါဦး။ ပထမတစ်ခေါက်မှာ pointer ၇ ကြိမ် ခုန်ပြီး root ၀ ကို ရှာခဲ့ရပေမဲ့ လမ်းပေါ်က
-      node ၁ ကနေ ၇ အထိ အားလုံး root ၀ အောက်ကို ကြယ်ပုံစံ တိုက်ရိုက် လာချိတ်သွားလို့ DEPTH 7 ကနေ
-      DEPTH 1 အထိ ချက်ချင်း ပြားချပ်သွားပါပြီ။
-      [[mark:l1-c2]] နောက်တစ်ခေါက် ထပ်နှိပ်ကြည့်မယ်။ 1 HOP တည်းနဲ့ root ၀ ဆီ တန်းရောက်သွားပါပြီ။
-      ပထမအခေါက်မှာ ကုန်ခဲ့တဲ့ အားထုတ်မှုက နောက်လာမယ့် query အားလုံးကို 1 hop ဖြစ်အောင်
-      ကြိုတင် ရင်းနှီးမြှုပ်နှံပေးလိုက်တာပါ။
-      [[mark:l1-b1]] အောက်ဘက်က n equals 128 workload မှာ Run Benchmark နှိပ်ကြည့်မယ်။
-      လက်ရှိ နှစ်ဖက်လုံး ခုနက လက်တွက်ပြတဲ့ ၆၄ မြှောက် ၁၂၇ — ၈,၁၂၈ hops စီ တူနေသေးတာ တွေ့ရပါမယ်။
-    sources:
-      - {
-          title: "CLRS 4th ed. — §19.3 (Interactive Path Compression Visualization)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
-      - {
-          id: pt-forest,
-          type: preview.point,
-          at: { mark: l1-open },
-          target: { by: testId, value: forest-panel },
-        }
-      - id: click-c1
-        type: preview.click
-        at: { mark: l1-c1 }
-        timeoutMs: 5000
-        target: { by: testId, value: compress-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
-      - id: expect-d1-7h
-        type: expect.preview
-        at: { afterAction: click-c1 }
-        timeoutMs: 5000
-        target: { by: testId, value: forest-meta }
-        textContains: "DEPTH 1 · 7 HOPS"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - id: click-c2
-        type: preview.click
-        at: { mark: l1-c2 }
-        timeoutMs: 5000
-        target: { by: testId, value: compress-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
-      - id: expect-1hop
-        type: expect.preview
-        at: { afterAction: click-c2 }
-        timeoutMs: 5000
-        target: { by: testId, value: forest-meta }
-        textContains: "DEPTH 1 · 1 HOP"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - id: click-b1
-        type: preview.click
-        at: { mark: l1-b1 }
-        timeoutMs: 5000
-        target: { by: testId, value: run-bench-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
-      - id: expect-naive-8128
-        type: expect.preview
-        at: { afterAction: click-b1 }
-        timeoutMs: 5000
-        target: { by: testId, value: bench-naive }
-        textContains: "8128 hops"
-        retry: { maxAttempts: 3, delayMs: 250 }
-
-  - id: live-rank-compression-code
-    chapter: "လက်တွေ့ Lab အပိုင်း ၂ — Union by Rank + Path Compression ကုဒ်ဖြည့်ပြီး 8,128 → 189 Hops"
-    narration: >-
-      [[mark:l2-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက benchmarkRankCompressed ဖန်ရှင်ကို ကြည့်ပါ။
-      Rank array နဲ့ recursive Path Compression — parent of x equals find of parent of x ကို
-      ပေါင်းထည့်ပေးရုံနဲ့ ခုနက သံကြိုးရှည်ကြီး လုံးဝ မဖြစ်တော့ပါဘူး။
-      [[mark:l2-type]] CLRS Section 19.3 အတိုင်း recursive Path Compression နဲ့ Union by Rank
-      — rank နိမ့်တဲ့အပင်ကို rank မြင့်တဲ့အပင်အောက် ချိတ်ပြီး၊ rank တူမှသာ plus 1 တိုးတဲ့ ကုဒ်ကို
-      အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
-      [[mark:l2-b2]] ကဲ၊ Vite reload ဖြစ်သွားပြီဆိုတော့ Run Benchmark ပြန်နှိပ်ကြည့်မယ်။
-      [[mark:l2-res]] ကြည့်လိုက်ပါ။ Naive မှာ pointer ၈,၁၂၈ ကြိမ် ခုန်ပြီး depth ၁၂၇ ဖြစ်သွားတဲ့
-      တူညီတဲ့ workload ကို Union by Rank နဲ့ Path Compression က ခုနက တွက်ပြတဲ့အတိုင်း ၁၈၉ hops တည်းနဲ့
-      depth ၁ ပဲ ရှိအောင် — ၄၃ ဆ ပိုမြန်အောင် ချုံ့ပစ်လိုက်ကြောင်း မျက်မြင် အတည်ပြုလိုက်ပါပြီ။
-    sources:
-      - {
-          title: "CLRS 4th ed. — §19.3 (Disjoint-Set Forests: Union by Rank & Path Compression)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - id: sel-rank
-        type: editor.select
-        at: { mark: l2-sel }
+        at:
+          afterAction: expect-lab-title
+      - at:
+          mark: seven
+        id: at-seven
+        type: preview.point
+        target:
+          by: testId
+          value: node-7
+      - at:
+          mark: note
+        id: at-note
+        type: editor.point
         target:
           file: algorithm.js
-          text: "export function benchmarkRankCompressed(n = WORKLOAD_N) {"
+          text: visited.push(cur)
+          occurrence: 1
+      - at:
+          mark: shorten
+        id: at-shorten
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: parent[node] = root
+          occurrence: 1
+      - id: click-c1
+        type: preview.click
+        at:
+          mark: first
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: compress-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-d1-7h
+        type: expect.preview
+        at:
+          afterAction: click-c1
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: forest-meta
+        textContains: DEPTH 1 · 7 HOPS
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: verify-first-forest-status
+        type: expect.preview
+        at:
+          afterAction: expect-d1-7h
+        target:
+          by: testId
+          value: forest-status
+        textContains: "6"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: count
+        id: at-count
+        type: preview.point
+        target:
+          by: testId
+          value: forest-status
+      - at:
+          mark: root
+        id: at-root
+        type: preview.point
+        target:
+          by: testId
+          value: node-0
+      - id: click-c2
+        type: preview.click
+        at:
+          mark: again
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: compress-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-1hop
+        type: expect.preview
+        at:
+          afterAction: click-c2
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: forest-meta
+        textContains: DEPTH 1 · 1 HOP
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: compare
+        id: at-compare
+        type: preview.point
+        target:
+          by: testId
+          value: forest-meta
+  - id: rank
+    chapter: အမြင့်ကို ဘယ်လို ထိန်းမလဲ
+    narration: |
+      [[mark:board]] အသင်းနှစ်သင်း ပေါင်းတိုင်း ကိုယ်စားလှယ် နှစ်ယောက်ကို အရင် ရှာမယ်။ တူပြီးသားဆို ဘာမှမလုပ်ဘူး။ မတူရင် ဘယ်သူ့ကို ဘယ်သူ့အောက် ထားမလဲ။
+      [[mark:base]] တစ်ယောက်တည်းရှိတဲ့ အဖွဲ့ကို rank သုညကနေ စ ပေးမယ်။ rank နည်းတဲ့ root ကို များတဲ့ root အောက်မှာ ချိတ်မယ်။
+      [[mark:tie]] သုညချင်း တူရင် တစ်ယောက်ကို ရွေးပြီး အပေါ်ကသူရဲ့ rank ကို ၁ တိုးပေးမယ်။ rank ၁ ရဖို့ အနည်းဆုံး နှစ်ယောက် လိုပြီ။
+      [[mark:more]] rank ၂ ဖြစ်ဖို့ rank ၁ ချင်း ထပ်ပေါင်းရမယ်။ နှစ်ယောက်စီပါတဲ့ နှစ်ဖွဲ့ဆိုတော့ အနည်းဆုံး လေးယောက်။
+      [[mark:grow]] တစ်ဆင့်တိုးတိုင်း အနည်းဆုံး လိုတဲ့လူဦးရေ နှစ်ဆတိုးတယ်။ ဒါကြောင့် rank က r ဆို အနည်းဆုံး ၂ ကို r ထပ် တင်ထားသလောက် ပါရမယ်။
+      [[mark:end]] လူဦးရေ n ရှိရင် rank က log base ၂ of n ထက် မကြီးနိုင်ဘူး။ လင့်ခ်ကို အပေါ်လိုက်တိုင်း rank တက်သွားတာမို့ လမ်းအရှည်ကိုလည်း ကန့်ပေးတယ်။
+      [[mark:careful]] လမ်းတွေ ချုံ့ပြီးသွားရင် rank က လက်ရှိအမြင့် အတိအကျ မဟုတ်တော့ဘူး။ ငါတို့ rank ပြန်မလျှော့ဘူး။ ဘယ်အချိန်မှာ တိုးခဲ့သလဲဆိုတာပဲ မှတ်ထားတာပါ။
+    sources:
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, ch. 19 · Disjoint sets, union by rank and path compression
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+      - title: Robert E. Tarjan — Data Structures and Network Algorithms, ch. 2 · Disjoint sets
+        url: https://epubs.siam.org/doi/book/10.1137/1.9781611970265
+    actions:
+      - at:
+          mark: board
+        id: at-board
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - rank-title
+        drawMs: 670
+      - at:
+          mark: base
+        id: at-base
+        type: whiteboard.apply
+        upsertIds:
+          - rank-step1
+          - rank-step1-1
+          - rank-step1-2
+        drawMs: 1275
+      - at:
+          mark: tie
+        id: at-tie
+        type: whiteboard.apply
+        upsertIds:
+          - rank-step2
+          - rank-step2-1
+        drawMs: 850
+      - at:
+          mark: more
+        id: at-more
+        type: whiteboard.apply
+        upsertIds:
+          - rank-step3
+          - rank-step3-1
+        drawMs: 850
+      - at:
+          mark: grow
+        id: at-grow
+        type: whiteboard.apply
+        upsertIds:
+          - rank-step4
+          - rank-step4-1
+        drawMs: 850
+      - at:
+          mark: end
+        id: at-end
+        type: whiteboard.apply
+        upsertIds:
+          - rank-step5
+          - rank-step5-1
+          - rank-step5-2
+        drawMs: 1275
+      - at:
+          mark: careful
+        id: at-careful
+        type: whiteboard.point
+        target:
+          assetId: rank-step3
+  - id: benchmark
+    chapter: အရေအတွက်ကို ခွဲစစ်ကြမယ်
+    narration: |
+      [[mark:example]] အခု လူ ၁၂၈ ယောက်ကို အစဉ်လိုက် ပေါင်းမယ်။ ပြီးရင် နံပါတ် သုညရဲ့ ကိုယ်စားလှယ်ကို ၆၄ ခါ ရှာမယ်။ လင့်ခ်တစ်ခု လိုက်တိုင်း တစ်ချက်လို့ပဲ ရေမယ်။
+      [[mark:plain]] အရင်အဖွဲ့ကို အသစ်ဝင်လာသူအောက်မှာပဲ အမြဲချိတ်ရင် ၁၂၇ ဆင့် ရှည်မယ်။ မချုံ့ရင် ၆၄ ခါစလုံး ၁၂၇ ဆင့်စီ ပြန်လိုက်ရမယ်။
+      [[mark:pc]] ချုံ့ပေးရင် ပထမတစ်ခါပဲ ၁၂၇၊ ကျန် ၆၃ ခါက တစ်ဆင့်စီ။ ပေါင်းကြည့်ပါဦး။
+      [[mark:union]] Rank ပါ သုံးတဲ့အခါ တစ်ခု သတိထားရမယ်။ အဖွဲ့တွေ ပေါင်းတုန်းက ကိုယ်စားလှယ်ကို ရှာရတဲ့ ခြေလှမ်းတွေလည်း စရိတ်ထဲ ပါတယ်။
+      [[mark:back]] နှစ်နည်းကို တူညီတဲ့ အလုပ်ချင်းပဲ ယှဉ်မယ်။ အစမှာ လမ်းချုံ့တဲ့ အဆင့်တော့ ရေးပြီးသား။ Rank နဲ့ ပေါင်းတဲ့ အဆင့်က လိုသေးတယ်။
+      [[mark:run]] လင့်ခ်အတိုင်း လိုက်ရုံပဲ လိုက်တာနဲ့ ချုံ့ပေးတာ အရင် ယှဉ်ထားတယ်။
+      [[mark:cost]] မချုံ့တာက ၈၁၂၈ ချက်။ ၁၂၇ နဲ့ ၆၄ မြှောက်ထားတဲ့အတိုင်းပဲ။
+      [[mark:small]] ချုံ့လိုက်တော့ ၁၉၀။ ပထမဦးဆုံး လိုက်ခဲ့ရတဲ့ လမ်းက ရှည်ပေမဲ့ နောက်ပိုင်းမှာ သက်သာသွားတယ်။
+      [[mark:here]] ဒီတစ်ခါ recursion နဲ့ ရှာတယ်။ အဖြေ ပြန်တက်လာတိုင်း ကိုယ့်မိဘနေရာမှာ root ကို တစ်ခါတည်း မှတ်လိုက်တယ်။
+      [[mark:write]] အဖွဲ့နှစ်ဖွဲ့ ပေါင်းဖို့ rank ငယ်တဲ့သူကို အောက်မှာ ထားတဲ့အဆင့် ဖြည့်လိုက်မယ်။
+      [[mark:check]] A က ပိုမြင့်နေရင် သူတို့နှစ်ယောက်ရဲ့ နေရာကို အရင်လဲတယ်။ ဒါမှ နောက်ဆုံး B ကိုပဲ မိဘအဖြစ် စိတ်ချလက်ချ သုံးနိုင်မယ်။
+      [[mark:equal]] နှစ်ဖက် အဆင့်တူမှ B ရဲ့ rank ကို တိုးတယ်။ အဆင့်နိမ့်တဲ့အဖွဲ့ကို ထည့်ရုံနဲ့ တစ်ဆင့် မတိုးဘူး။
+      [[mark:both]] အရင်အလုပ် အတိုင်း ပြန်လုပ်လိုက်မယ်။ လမ်းချုံ့တာ တစ်ခုတည်းနဲ့ ယှဉ်ရင် ဘယ်လောက် ကွာမယ်ထင်သလဲ။
+      [[mark:why]] ၁၈၉ ချက်။ တစ်ချက်ပဲ လျော့တယ်။ ပေါင်းတဲ့အချိန်မှာ ၁၂၅ ချက်၊ ပြီးမှ ၆၄ ခါ ရှာတာ တစ်ချက်စီ။ စရိတ် ဘယ်အချိန်မှာ ကုန်သွားသလဲ ပြောင်းသွားတာပါ။
+      [[mark:bound]] နည်းနှစ်ခု တွဲသုံးရင် အလုပ်အတွဲရှည်အတွက် တစ်ကြိမ်စာ amortized စရိတ်ကို အလွန်နှေးနှေး တိုးတဲ့ inverse Ackermann function နဲ့ ကန့်နိုင်တယ်။ ဒီကိန်းနှစ်လုံး ယှဉ်ရုံနဲ့ အဲဒီ သက်သေပြချက် ရတာတော့ မဟုတ်ဘူး။
+    sources:
+      - title: Sedgewick & Wayne — Algorithms, 4e, §1.5 · Union–find and path compression
+        url: https://algs4.cs.princeton.edu/15uf/
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, ch. 19 · Disjoint sets, union by rank and path compression
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    actions:
+      - id: leave-example
+        type: whiteboard.apply
+        at:
+          mark: example
+        open: false
+      - at:
+          mark: example
+        id: at-example
+        type: slide.show
+        slideId: compare
+      - at:
+          mark: plain
+        id: at-plain
+        type: slide.point
+        target:
+          x: 0.4068
+          y: 0.367
+          width: 0.4314
+          height: 0.08711
+      - at:
+          mark: pc
+        id: at-pc
+        type: slide.point
+        target:
+          x: 0.47001
+          y: 0.55811
+          width: 0.30498
+          height: 0.08711
+      - at:
+          mark: union
+        id: at-union
+        type: slide.point
+        target:
+          x: 0.4068
+          y: 0.74922
+          width: 0.4314
+          height: 0.08711
+      - id: leave-back
+        type: slide.close
+        at:
+          mark: back
+      - id: click-b1
+        type: preview.click
+        at:
+          mark: run
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: run-bench-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-naive-8128
+        type: expect.preview
+        at:
+          afterAction: click-b1
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: bench-naive
+        textContains: 8128 hops
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: verify-run-bench-opt
+        type: expect.preview
+        at:
+          afterAction: expect-naive-8128
+        target:
+          by: testId
+          value: bench-opt
+        textContains: "190"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: cost
+        id: at-cost
+        type: preview.point
+        target:
+          by: testId
+          value: bench-naive
+      - at:
+          mark: small
+        id: at-small
+        type: preview.point
+        target:
+          by: testId
+          value: bench-opt
+      - at:
+          mark: here
+        id: at-here
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: parent[x] = find(parent[x])
           occurrence: 1
       - id: type-rank
         type: editor.type
-        at: { mark: l2-type }
+        at:
+          mark: write
         cadence: block
         target:
           file: algorithm.js
-          after: "export function benchmarkRankCompressed(n = WORKLOAD_N) {\n"
+          after: |2
+                if (a === b) continue;
           occurrence: 1
-        text: |
-          const parent = Array.from({ length: n }, (_, i) => i);
-          const rank = new Array(n).fill(0);
-          let hops = 0;
-          function find(x) {
-            if (parent[x] === x) return x;
-            hops += 1;
-            parent[x] = find(parent[x]);
-            return parent[x];
-          }
-          for (let i = 0; i < n - 1; i += 1) {
-            const ra = find(i);
-            const rb = find(i + 1);
-            if (ra !== rb) {
-              if (rank[ra] < rank[rb]) parent[ra] = rb;
-              else if (rank[ra] > rank[rb]) parent[rb] = ra;
-              else { parent[ra] = rb; rank[rb] += 1; }
-            }
-          }
-          for (let q = 0; q < 64; q += 1) find(0);
-          return { hops, maxDepth: maxTreeDepth(parent) };
+        text: |2
+              if (rank[a] > rank[b]) [a, b] = [b, a];
+              if (rank[a] === rank[b]) rank[b] += 1;
+      - id: check-edit-1
+        type: expect.file
+        at:
+          afterAction: type-rank
+        path: algorithm.js
+        contains: |-
+          if (rank[a] > rank[b]) [a, b] = [b, a];
+              if (rank[a] === rank[b]) rank[b] += 1;
       - id: expect-reload
         type: expect.preview
-        at: { afterAction: type-rank }
+        at:
+          afterAction: check-edit-1
         timeoutMs: 8000
-        target: { by: testId, value: lab-title }
-        textContains: "Disjoint-Set Forest"
-        retry: { maxAttempts: 3, delayMs: 500 }
-      - id: click-b2
-        type: preview.click
-        at: { mark: l2-b2 }
-        timeoutMs: 5000
-        target: { by: testId, value: run-bench-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
-      - id: expect-opt-189
-        type: expect.preview
-        at: { afterAction: click-b2 }
-        timeoutMs: 5000
-        target: { by: testId, value: bench-opt }
-        textContains: "189 hops"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - {
-          id: pt-bench,
-          type: preview.point,
-          at: { mark: l2-res },
-          target: { by: testId, value: bench-panel },
-        }
-
-  - id: senior-dsu-engineering
-    chapter: "Senior Engineer အမြင် — Path Halving၊ Single Int32Array နဲ့ Deletion Limits"
-    narration: >-
-      [[mark:s3-open]] Production စနစ်တွေမှာ Senior Engineer တွေ သုံးတဲ့ Union-Find
-      လက်တွေ့ပညာ သုံးချက်ကို ကြည့်ကြမယ်။
-      [[mark:s3-halve]] ပထမ — ၁၉၈၄ ခုနှစ် Tarjan နဲ့ van Leeuwen တို့ သက်သေပြခဲ့တဲ့ Path Halving ပါ။
-      Recursion မသုံးဘဲ while loop တစ်ပတ်တည်းနဲ့ parent of x ကို အဖိုးဖြစ်တဲ့ parent of parent of x
-      ဆီ ကျော်ချိတ်လိုက်ရုံနဲ့ stack overflow မဖြစ်ဘဲ တူညီတဲ့ O of m alpha of n ကို ရရှိစေပါတယ်။
-      [[mark:s3-arr]] ဒုတိယ — Memory Cache Optimization ပါ။ parent နဲ့ rank array နှစ်ခု ခွဲမထားဘဲ
-      Int32Array တစ်ခုတည်းထဲမှာ root ဆိုရင် အနုတ်လက္ခဏာနဲ့ minus size ကို သိမ်းပြီး non-root ဆိုရင်
-      parent index ကို သိမ်းထားရင် node တစ်ခု ၄ byte ပဲ ကုန်ပြီး 64-byte L1 cache line တစ်ကြောင်းထဲမှာ
-      node ၁၆ ခု တစ်ပြိုင်နက် ဆံ့သွားပါတယ်။ ဒါကို Rust petgraph နဲ့ C++ Boost မှာ စံအဖြစ် သုံးပါတယ်။
-      [[mark:s3-lim]] တတိယ — ကန့်သတ်ချက်ပါ။ Path Compression ဟာ မူလ edge သမိုင်းကို ဖျက်ပစ်လို့
-      ရိုးရိုး Union-Find မှာ edge ပြန်ဖြတ်တဲ့ delete ကို တိုက်ရိုက် မလုပ်နိုင်ပါဘူး။ delete လိုအပ်ရင်
-      Rollback DSU၊ အချိန်ပြောင်းပြန် Offline Query ဒါမှမဟုတ် Sleator နဲ့ Tarjan ရဲ့
-      Link-Cut Tree ကို ပြောင်းသုံးရပါတယ်။
-    sources:
-      - {
-          title: "Robert Tarjan & Jan van Leeuwen (1984) — JACM 31(2): Worst-Case Analysis of Set Union Algorithms",
-          url: "https://dl.acm.org/doi/10.1145/62.2160",
-        }
-      - {
-          title: "Robert Sedgewick & Kevin Wayne — Algorithms (4th ed.), §1.5",
-          url: "https://algs4.cs.princeton.edu/15uf/",
-        }
-    actions:
-      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-dsu-engineering }
-      - { id: pt-s3-halve, type: slide.point, at: { mark: s3-halve }, target: { x: 0.19, y: 0.48 } }
-      - { id: pt-s3-arr, type: slide.point, at: { mark: s3-arr }, target: { x: 0.50, y: 0.48 } }
-      - { id: pt-s3-lim, type: slide.point, at: { mark: s3-lim }, target: { x: 0.81, y: 0.48 } }
-
-  - id: recap-and-module3-bridge
-    chapter: "အနှစ်ချုပ်၊ Module 3 စုစည်းချက်နဲ့ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်း"
-    narration: >-
-      [[mark:s4-open]] သင်ခန်းစာ ၁၂ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
-      [[mark:s4-12]] ပထမ — CLRS Lemma 19.4 အရ Rank တူ သစ်ပင်နှစ်ပင် ပေါင်းမှ Rank တက်လို့
-      rank ဟာ အများဆုံး floor log base 2 of n ဖြစ်ပါတယ်။ ဒုတိယ — Path Compression က လမ်းပေါ်က
-      node အားလုံး Root ဆီ တိုက်ရိုက် ချိတ်ပေးလို့ ၈,၁၂၈ hops ကနေ ၁၈၉ hops အထိ ကျသွားပါတယ်။
-      [[mark:s4-34]] တတိယ — စကြဝဠာအတွင်း log star n ဟာ ၅ အောက်၊ Tarjan ရဲ့ alpha of n ဟာ
-      ၄ အောက် ဖြစ်လို့ O of m alpha of n ဟာ Constant နီးပါး ဖြစ်ပါတယ်။ စတုတ္ထ — Production မှာ
-      Path Halving နဲ့ Single Int32Array ကို တွဲသုံးကြပါတယ်။
-      [[mark:s4-try]] အခု ဒီနေရာမှာ Pause လုပ်ပြီး algorithm.js ထိပ်က WORKLOAD_N ကို ၁၂၈ ကနေ
-      ၅၁၂ ပြောင်းပြီး Run Benchmark နှိပ်ကြည့်ပါ — Naive ဟာ ၃၂,၀၀၀ ကျော်အထိ ပေါက်ကွဲသွားချိန်မှာ
-      Rank plus Path Compression ဘယ်လောက် သေးနေသေးလဲ ကိုယ်တိုင် ကြည့်လိုက်ပါ။
-      [[mark:s4-next]] ဒီနေ့နဲ့အတူ Module 3 ဖြစ်တဲ့ Amortized Analysis၊ Red-Black Trees၊ B-Trees နဲ့
-      Union-Find လေးခုလုံး ပြီးဆုံးသွားပါပြီ။ ရှေ့ဆက်မယ့် Module 4 မှာတော့ Greedy Algorithms နဲ့
-      Greedy Stays Ahead၊ Exchange Argument သက်သေပြနည်းတွေကို ဆက်လက် လေ့လာကြမယ် ခင်ဗျာ။
-    sources:
-      - {
-          title: "CLRS 4e Ch. 19 · Tarjan (1975, 1983, 1984) · Sedgewick & Wayne §1.5",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-recap }
-      - { id: pt-s4-12, type: slide.point, at: { mark: s4-12 }, target: { x: 0.27, y: 0.40 } }
-      - { id: pt-s4-34, type: slide.point, at: { mark: s4-34 }, target: { x: 0.27, y: 0.68 } }
-      - { id: close-s4, type: slide.close, at: { mark: s4-try } }
-      - id: sel-try
-        type: editor.select
-        at: { mark: s4-try }
+        target:
+          by: testId
+          value: lab-title
+        textContains: Disjoint-Set Forest
+        retry:
+          maxAttempts: 3
+          delayMs: 500
+      - at:
+          mark: check
+        id: at-check
+        type: editor.point
         target:
           file: algorithm.js
-          text: "export const WORKLOAD_N = 128;"
+          text: rank[a] > rank[b]
           occurrence: 1
-      - id: expect-file-pc
+      - at:
+          mark: equal
+        id: at-equal
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: rank[b] += 1
+          occurrence: 1
+      - id: click-b2
+        type: preview.click
+        at:
+          mark: both
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: run-bench-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-opt-189
+        type: expect.preview
+        at:
+          afterAction: click-b2
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: bench-opt
+        textContains: 189 hops
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: why
+        id: at-why
+        type: preview.point
+        target:
+          by: testId
+          value: bench-opt
+  - id: trial
+    chapter: ကိုယ် မသွားဖူးတဲ့ လမ်းရော
+    narration: |
+      [[mark:trial]] အစက ရှစ်ယောက်ပါတဲ့ လမ်းရှည်လေးကို ပြန်သွားမယ်။ ပထမတစ်ခါ ဘယ်ကနေ စ မေးမလဲ ကိုယ်တိုင် ရွေးလို့ရတယ်။
+      [[mark:second]] ဒုတိယအကြိမ်မှာတော့ ၇ ရဲ့ ကိုယ်စားလှယ်ကိုပဲ အမြဲ ရှာမယ်။
+      [[mark:open]] နှစ်ကြိမ်စလုံး ၇ က စ တဲ့အခါ ဘယ်နှဆင့်စီလဲ မှတ်မိသေးလား။
+      [[mark:answer]] ပထမအကြိမ်နဲ့ ဒုတိယအကြိမ်ရဲ့ အဖြေကို တွဲဖတ်မယ်။
+      [[mark:result]] ပထမ ခုနစ်ဆင့်၊ နောက် တစ်ဆင့်။ ပထမတစ်ခါ ခရီးဆုံးအထိ လိုက်ပေးခဲ့လို့ တစ်လမ်းလုံး တိုသွားတာပါ။
+      [[mark:edit]] ဒီမှာ ရပ်ပြီး ပထမတစ်ခါကို ၃ ကနေ စ မေးပါ။ ၇ ကနေ ၃ အထိ လမ်းကိုရော အရင်က လိုက်ဖူးသလား။ သွားဖူးတဲ့လမ်းပဲ တိုသွားတယ်ဆိုတာနဲ့ အဖြေကို ရှာကြည့်ပါ။
+    sources:
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, ch. 19 · Disjoint sets, union by rank and path compression
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    actions:
+      - id: open-trial
+        type: workspace.openFile
+        path: try.js
+        at:
+          mark: trial
+      - at:
+          mark: second
+        id: at-second
+        type: editor.point
+        target:
+          file: try.js
+          text: findWithPathCompression(parent, 7)
+          occurrence: 1
+      - id: click-try-case
+        type: preview.click
+        at:
+          mark: open
+        target:
+          by: testId
+          value: try-case
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-input
+        type: expect.preview
+        at:
+          afterAction: click-try-case
+        target:
+          by: testId
+          value: try-input
+        textContains: "7"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: click-try-check
+        type: preview.click
+        at:
+          mark: answer
+        target:
+          by: testId
+          value: try-check
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-result
+        type: expect.preview
+        at:
+          afterAction: click-try-check
+        target:
+          by: testId
+          value: try-result
+        textContains: 7 then 1
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: check-input
         type: expect.file
-        at: { afterAction: sel-try }
-        path: algorithm.js
-        contains: "parent[x] = find(parent[x]);"
-
+        at:
+          afterAction: verify-try-result
+        path: try.js
+        contains: first = 7
+      - at:
+          mark: result
+        id: at-result
+        type: preview.point
+        target:
+          by: testId
+          value: try-result
+      - at:
+          mark: edit
+        id: at-edit
+        type: editor.point
+        target:
+          file: try.js
+          text: 7;
+          occurrence: 1
 checks:
-  - { type: timing.p95Ms, max: 300 }
+  - type: timing.p95Ms
+    max: 300

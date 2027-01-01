@@ -1,26 +1,46 @@
-# Module 3 Companion Workbook — Amortized Analysis & Advanced Data Structures
+# Module 3 · Data structures
 
-> **သက်ဆိုင်ရာ သင်ခန်းစာများ:** `algo-09-amortized-analysis` · `algo-10-balanced-bst-red-black` · `algo-11-btrees-cache-external` · `algo-12-union-find-ackermann`
-> **အဓိက ကျမ်းကိုးစာအုပ်များ:** CLRS 4e (Ch. 12, 13, 16, 18, 19) · Robert E. Tarjan (_Data Structures and Network Algorithms_, Ch. 2 & 1985 _Amortized Computational Complexity_) · Sedgewick & Wayne (_Algorithms_ 4e, §1.5 & §3.3) · Knuth (_TAOCP_ Vol. 3 §6.2.4) · Jeff Erickson (_Algorithms_, Ch. 10)
-> **အကြံပြု လေ့လာချိန်:** ၃ – ၄ နာရီ
+[သင်ခန်းစာမြေပုံ](../algorithm-design-course.md) · [စမ်းမယ်](../algorithm-design-review.html#lab/09) · [မှတ်စု](../algorithm-design-review.html#notes/09) · [ပုစ္ဆာစာအုပ်](./README.md)
+
+## ကိုးခုမြောက်မှာ ဘာလို့ ကြာတာလဲ
+
+ပထမနေရာ တစ်ကွက် ရှိတယ်။ နေရာပြည့်တိုင်း အသစ်ထည့်ဖို့ အရွယ် နှစ်ဆ တိုးပြီး အဟောင်းတွေ အကုန် ကူးတယ်။ အသစ် ရေးတာ တစ်မှတ်၊ အဟောင်းတစ်ခု ကူးတာ တစ်မှတ်။ ရှစ်ခုအထိ စုစုပေါင်း ကုန်ထားတာနဲ့ ကိုးခုမြောက် တစ်ခုတည်းအတွက် ကုန်တာကို ခွဲတွက်ပါ။
+
+<details>
+<summary>အရင် ခန့်မှန်းပြီးမှ ဖွင့်ပါ</summary>
+
+ရှစ်ခုအထိ အသစ်ရေးတာ ၈၊ အဟောင်းကူးတာ ၁ + ၂ + ၄။ စုစုပေါင်း ၁၅။ ကိုးခုမြောက်အတွက် အဟောင်း ၈ ခုနဲ့ အသစ် ၁ ခုမို့ ၉ မှတ် ထပ်ကုန်မယ်။ စုစုပေါင်း ၂၄။ တစ်ခါတည်း ၉ မှတ် ကုန်တာနဲ့ ကိုးခါပေါင်း ပျမ်းမျှ ၃ မှတ်အောက်ပဲ ကျတာ နှစ်ခုလုံး မှန်တယ်။
+
+</details>
+
+**တစ်ချက် ပြောင်းမယ်။** တစ်ဆယ့်ခြောက်ခုအထိ ကူးခ ထပ်ကုန်ဦးမလား။ အရွယ်ကို တစ်ကွက်စီပဲ တိုးမယ်ဆိုရင် ကိုးခုအထိ ဘယ်နှခါ ကူးရမလဲ။
+
+<details>
+<summary>ပြောင်းပြီးရင်</summary>
+
+လက်ရှိ ၁၆ နေရာရသွားပြီ။ တစ်ကွက်စီပဲ တိုးခဲ့ရင် ၁ ကနေ ၈ အထိ ပေါင်း၊ ၃၆ ခါ ကူးရမယ်။
+
+</details>
+
+**ကိုယ်တိုင် စမ်းဖို့** [09](../algorithm-design-review.html#09) · [10](../algorithm-design-review.html#10) · [11](../algorithm-design-review.html#11) · [12](../algorithm-design-review.html#12)
+
+## Proof & Complexity notes
+
+| Data Structure / Method        | အဓိက သီအိုရီ / Potential Function                                             | Amortized vs Worst-Case                                                        |
+| :----------------------------- | :----------------------------------------------------------------------- | :----------------------------------------------------------------------------- |
+| **Potential Method**           | $\hat{c}_i = c_i + \Phi(D_i) - \Phi(D_{i-1})$, $\Phi(D_n) \ge \Phi(D_0)$ | $\sum c_i \le \sum \hat{c}_i$ (Telescoping!)                                   |
+| **Dynamic Table**              | Expand $2\times$ at $n = \text{cap}$, Shrink $1/2$ at $n = \text{cap}/4$ | $O(1)$ amortized (Shrink at $1/2$ thrashes $O(n)$!)                            |
+| **Red-Black Trees**            | Subtree size $\ge 2^{bh(x)} - 1 \implies h \le 2\log_2(n+1)$             | $O(\log n)$ worst-case search/insert/delete                                    |
+| **B-tree, minimum degree $t$** | $h \le \log_t ((n+1)/2)$ counts edges.                                   | A root-to-leaf search reads at most $h+1$ pages, or $h$ if the root is cached. |
+| **Union–find**                 | Path compression with union by rank or size                              | $O(n+m\,\alpha(n))$ for setup and $m$ operations. This is a sequence bound.    |
 
 ---
 
-## Pre-Flight Proof & Complexity Quick-Reference
+## Problem 1 · Dynamic Table Hysteresis: Why Shrink-at-$1/2$ Thrashes vs Shrink-at-$1/4$
 
-| Data Structure / Method | အဓိက သီအိုရီ / Potential Function                                                   | Amortized vs Worst-Case                                      |
-| :---------------------- | :----------------------------------------------------------------------------- | :----------------------------------------------------------- |
-| **Potential Method**    | $\hat{c}_i = c_i + \Phi(D_i) - \Phi(D_{i-1})$, $\Phi(D_n) \ge \Phi(D_0)$       | $\sum c_i \le \sum \hat{c}_i$ (Telescoping!)                 |
-| **Dynamic Table**       | Expand $2\times$ at $n = \text{cap}$, Shrink $1/2$ at $n = \text{cap}/4$       | $O(1)$ amortized (Shrink at $1/2$ thrashes $O(n)$!)          |
-| **Red-Black Trees**     | Subtree size $\ge 2^{bh(x)} - 1 \implies h \le 2\log_2(n+1)$                   | $O(\log n)$ worst-case search/insert/delete                  |
-| **B-Trees (Order $t$)** | $h \le \log_t \frac{n+1}{2}$ (e.g., $\log_{512}(10^9) \approx 3.3$ disk I/Os!) | $O(\log_t n)$ disk page reads                                |
-| **Union-Find (DSU)**    | Union by Rank ($\text{size} \ge 2^r$) + Path Compression                       | $O(m \, \alpha(n))$, $\alpha(n) \le 4$ for $n \le 2^{65536}$ |
+ပြန်ကြည့်ဖို့ [09](../algorithm-design-review.html#notes/09)
 
----
-
-## Problem 1 (`★☆☆☆☆` — Dynamic Table Hysteresis: Why Shrink-at-$1/2$ Thrashes vs Shrink-at-$1/4$)
-
-**Reference:** _CLRS 4e_ §16.4 · _Tarjan (1985)_
+_CLRS 4e_ §16.4 · _Tarjan (1985)_
 
 Dynamic Array (`std::vector` / Java `ArrayList`) တွင် `push` နှင့် `pop` နှစ်ခုလုံး ထောက်ပံ့မည် ဆိုပါစို့။
 
@@ -30,7 +50,7 @@ Dynamic Array (`std::vector` / Java `ArrayList`) တွင် `push` နှင�
    ကို သုံး၍ `push` (expanding နှင့် non-expanding) နှင့် `pop` (shrinking နှင့် non-shrinking) ၄ မျိုးလုံး၏ Amortized Cost $\hat{c}_i \le 3 = O(1)$ ဖြစ်ကြောင်း သက်သေပြပါ။
 
 <details>
-<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+<summary>အရိပ်အမြွက် ၁</summary>
 
 1. $n = \text{cap} = 2^k$ ပြည့်နေချိန်တွင် `push` $\to$ expand to $2^{k+1}$ (copy $2^k$)၊ ချက်ချင်း `pop` $\to$ $n = 2^k = \text{cap}/2$ ဖြစ်၍ shrink to $2^k$ (copy $2^k$)၊ ထပ် `push` $\to$ expand... တစ်လှည့်စီ ပြန်လုပ်ပါ!
 2. Shrink ဖြစ်ချိန် ($n = c/4$ မှ $n' = c/4 - 1$ သို့မဟုတ် $n = c/4$ တွင် $c' = c/2$ ပြောင်းချိန်) ၌ $\Phi$ သည် $c/4$ မှ $0$ သို့ ကျဆင်းသွားပြီး copy cost $c/4$ ကို အပြည့်အဝ ပေးချေပေးသည်။
@@ -38,14 +58,14 @@ Dynamic Array (`std::vector` / Java `ArrayList`) တွင် `push` နှင�
 </details>
 
 <details>
-<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+<summary>အရိပ်အမြွက် ၂</summary>
 
 $\Phi(n, c)$ သည် $n = c/2$ တွင် တိတိကျကျ $0$ ဖြစ်ပြီး နေရာတိုင်းတွင် $\Phi \ge 0$ ဖြစ်သည်။ Expand ဖြစ်ပြီးချိန် ($n' = c+1, c' = 2c$) တွင် $n' \approx c'/2$ ဖြစ်၍ $\Phi \approx 0$၊ Shrink ဖြစ်ပြီးချိန် ($n' = c/4, c' = c/2$) တွင်လည်း $n' = c'/2$ ဖြစ်၍ $\Phi = 0$! နှစ်ဖက်လုံး၌ Resize ပြီးတာနှင့် Buffer အသစ် $c'/4$ အကွာအဝေး ရသွားသည်။
 
 </details>
 
 <details>
-<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် သက်သေပြချက်</summary>
+<summary>ကိုယ်တိုင် စမ်းပြီးမှ အဖြေ ကြည့်ပါ</summary>
 
 ### (1) Thrashing Attack on Shrink-at-$1/2$
 
@@ -58,22 +78,24 @@ Fill table to $n = c = 2^k$. Then repeat `push`, `pop`, `pop`, `push`? Even simp
 
 ### (2) Potential Function Proof for Shrink-at-$1/4$
 
-Notice $\Phi(n, c) \ge 0$ everywhere and $\Phi(0, 0) = 0$.
+Use capacities that are powers of two, with minimum capacity 2. Start empty with $\Phi=1$. The potential is nonnegative, so the total actual cost is at most the sum of the amortized costs plus one.
 
 - **Case A (`push`, no resize, $n \ge c/2$):** $c_i = 1$, $\Delta \Phi = 2(n+1) - c - (2n - c) = +2 \implies \hat{c}_i = 1 + 2 = 3$.
-- **Case B (`push`, no resize, $n < c/2$):** $c_i = 1$, $\Delta \Phi \le -1$ (or $+1$ at boundary) $\implies \hat{c}_i \le 2$.
+- **Case B (push below half, no resize).** For even $c$, the new load is at most one half. The potential falls by 1 and the amortized cost is zero.
 - **Case C (`push`, expand at $n = c$):** $c_i = n + 1$, new state $(n+1, 2c)$ has $\Phi' = 2(n+1) - 2n = 2$, old $\Phi = 2n - n = n$. Thus $\hat{c}_i = (n + 1) + (2 - n) = 3$!
-- **Case D (`pop`, no resize, $n \le c/2$):** $c_i = 1$, $\Delta \Phi = (c/2 - (n-1)) - (c/2 - n) = +1 \implies \hat{c}_i = 2$.
-- **Case E (`pop`, shrink at $n = c/4$ after decrement):** Before shrink $n = c/4$, $\Phi = c/2 - c/4 = c/4$. Shrink sets $c' = c/2$, copies $c/4$ items ($c_i = c/4 + 1$), and new potential $\Phi' = 2(c/4) - c/2 = 0$. Thus $\hat{c}_i = (c/4 + 1) + (0 - c/4) = 1 \le 3$!
-  Every operation has amortized cost $\hat{c}_i \le 3 = O(1)$. $\blacksquare$
+- **Case D (pop without resizing).** Starting above half full lowers the potential by 2, for amortized cost $-1$. Starting at or below half full raises it by 1, for cost $2$.
+- **Case E (pop and shrink).** Before the operation $n=c/4+1$ with $c\ge4$, so $\Phi=c/4-1$. Removing one and halving the capacity leaves $c/4$ items in $c/2$ slots and $\Phi_{new}=0$. The actual cost is $1+c/4$, so the amortized cost is $1+c/4-(c/4-1)=2$.
+  Thus $m$ operations cost at most $3m+1$ units. For example, a pop from 5 items in 16 slots costs 5 but releases 3 units of potential.
 
 </details>
 
 ---
 
-## Problem 2 (`★★☆☆☆` — Two-Stack FIFO Queue with Exact Potential Proof)
+## Problem 2 · Two-Stack FIFO Queue with Exact Potential Proof
 
-**Reference:** _CLRS 4e_ Ex. 16.3-6 · _Erickson_ Ch. 10
+ပြန်ကြည့်ဖို့ [09](../algorithm-design-review.html#notes/09)
+
+_CLRS 4e_ §16.3 · [Erickson, extra notes 9, Amortized Analysis](https://jeffe.cs.illinois.edu/teaching/algorithms/notes/09-amortize.pdf)
 
 LIFO Stack နှစ်ခု (`inStack`, `outStack`) ကိုသာ အသုံးပြုပြီး FIFO Queue (`enqueue`, `dequeue`) တစ်ခု တည်ဆောက်မည်။
 
@@ -81,14 +103,14 @@ LIFO Stack နှစ်ခု (`inStack`, `outStack`) ကိုသာ အသု�
 2. `TwoStackQueue` class ကို JavaScript ဖြင့် ရေးသားပြီး `totalStackOps <= 3 * totalQueueOps` ဖြစ်ကြောင်း Test Assertions ဖြင့် အတည်ပြုပါ။
 
 <details>
-<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+<summary>အရိပ်အမြွက် ၁</summary>
 
 `dequeue` လုပ်ချိန် `outStack` ဗလာဖြစ်နေလျှင် `inStack` ထဲမှ ဒြပ်စင် $k$ ခုလုံးကို `pop` လုပ်ပြီး `outStack` ထဲ `push` ပြောင်းထည့် (actual cost = $2k$ stack ops + $1$ final pop = $2k + 1$)။
 
 </details>
 
 <details>
-<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+<summary>အရိပ်အမြွက် ၂</summary>
 
 - `enqueue`: actual cost $c_i = 1$, $\Delta \Phi = 2(m+1) - 2m = +2 \implies \hat{c}_i = 3$.
 - `dequeue` (no transfer): actual cost $c_i = 1$, $\Delta \Phi = 0 \implies \hat{c}_i = 1$.
@@ -97,7 +119,7 @@ LIFO Stack နှစ်ခု (`inStack`, `outStack`) ကိုသာ အသု�
 </details>
 
 <details>
-<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် Reference Code</summary>
+<summary>ကိုယ်တိုင် စမ်းပြီးမှ အဖြေ ကြည့်ပါ</summary>
 
 ### Potential Function Proof ($\Phi = 2 \cdot |\text{inStack}|$)
 
@@ -160,15 +182,17 @@ console.assert(q.stackOps <= 3 * ops, `Amortized bound violated: ${q.stackOps} >
 
 ---
 
-## Problem 3 (`★★★☆☆` — Red-Black Tree Height Theorem & Left-Leaning Red-Black Tree Implementation)
+## Problem 3 · Red-Black Tree Height Theorem & Left-Leaning Red-Black Tree Implementation
 
-**Reference:** _CLRS 4e_ §13.1 Lemma 13.1 · _Sedgewick & Wayne_ §3.3
+ပြန်ကြည့်ဖို့ [10](../algorithm-design-review.html#notes/10)
+
+_CLRS 4e_ §13.1 Lemma 13.1 · _Sedgewick & Wayne_ §3.3
 
 1. **Height Proof:** Red-Black Tree ၏ မည်သည့် Node $x$ အောက်မှ Subtree မဆို အနည်းဆုံး $2^{bh(x)} - 1$ Internal Nodes ရှိကြောင်း Induction ဖြင့် သက်သေပြပြီး၊ ထိုမှတစ်ဆင့် $n$-node Red-Black Tree ၏ အမြင့်သည် $h \le 2\log_2(n + 1)$ ဖြစ်ကြောင်း ဆွဲထုတ်ပါ။
 2. **LLRB Implementation:** Sedgewick ၏ 2-3 Tree Isomorphism အခြေခံ **Left-Leaning Red-Black Tree (`insert` + `rotateLeft` + `rotateRight` + `flipColors`)** ကို ရေးသားပြီး Sorted order `1..255` ထည့်သွင်းသည့်တိုင် (Naive BST တွင် height 255 ဖြစ်မည့် worst case!) Tree height $\le 2\log_2(256) = 16$ ဖြစ်ပြီး Black-height တူညီကြောင်း Verifier ဖြင့် စစ်ဆေးပါ။
 
 <details>
-<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+<summary>အရိပ်အမြွက် ၁</summary>
 
 1. Induction on height of $x$: ကလေးတစ်ဦးချင်းစီ၏ Black-height သည် $x$ ၏ Black-height ထက် အနည်းဆုံး $bh(x) - 1$ ရှိသည် (ကလေး Red ဆိုလျှင် $bh(x)$၊ Black ဆိုလျှင် $bh(x)-1$)။ ထို့ကြောင့် $1 + 2(2^{bh(x)-1} - 1) = 2^{bh(x)} - 1$!
 2. LLRB fix-up ၃ ကြောင်းတည်းသာ လိုသည်: (1) Right red & left black $\to$ `rotateLeft`၊ (2) Left red & left-left red $\to$ `rotateRight`၊ (3) Both children red $\to$ `flipColors`!
@@ -176,14 +200,14 @@ console.assert(q.stackOps <= 3 * ops, `Amortized bound violated: ${q.stackOps} >
 </details>
 
 <details>
-<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+<summary>အရိပ်အမြွက် ၂</summary>
 
 Red node နှစ်ခု ဆက်တိုက်မရှိရ (No Red-Red) စည်းမျဉ်းကြောင့် Root မှ Leaf သွားသော အရှည်ဆုံးလမ်း၏ အနည်းဆုံး ထက်ဝက်သည် Black nodes ဖြစ်ရမည် $\implies bh(\text{root}) \ge h / 2 \implies n \ge 2^{h/2} - 1 \implies h \le 2 \log_2(n+1)$!
 
 </details>
 
 <details>
-<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် Reference Code</summary>
+<summary>ကိုယ်တိုင် စမ်းပြီးမှ အဖြေ ကြည့်ပါ</summary>
 
 ### Formal Black-Height Induction Proof (CLRS Lemma 13.1)
 
@@ -267,42 +291,45 @@ console.assert(audit.height <= 2 * Math.log2(256), `Height ${audit.height} excee
 
 ---
 
-## Problem 4 (`★★★★☆` — B-Tree Disk I/O Math & Split-Child Implementation)
+## Problem 4 · B-Tree Disk I/O Math & Split-Child Implementation
 
-**Reference:** _CLRS 4e_ Ch. 18 (§18.1–18.2) · _Knuth TAOCP_ Vol. 3 §6.2.4
+ပြန်ကြည့်ဖို့ [11](../algorithm-design-review.html#notes/11)
 
-1. **Disk I/O Calculation:** Database Page Size = 16 KB၊ Key + Pointer pair = 16 bytes ဖြစ်သော B-Tree တွင် Node တစ်ခုသည် Branching Factor $2t = 1024$ ($t = 512$) ဆံ့သည်။ Record $N = 10^{12}$ (1 Trillion rows!) ကို ရှာဖွေရန် B-Tree ၏ Worst-case Height $h \le \log_t \frac{N+1}{2}$ နှင့် Disk Page Read အရေအတွက်ကို တွက်ပြီး Red-Black Tree ($\log_2 10^{12} \approx 40$) နှင့် နှိုင်းယှဉ်ပါ။
-2. **B-Tree Insertion with Proactive `splitChild`:** Minimum degree $t = 2$ (2-3-4 Tree) B-Tree Insertion (`insert`, `splitChild`, `search`) ကို ရေးသားပြီး Key ၁ မှ ၅၀ အထိ ထည့်သွင်းကာ B-Tree Invariant အားလုံး (Node key count $\in [t-1, 2t-1]$, Uniform leaf depth) စစ်ဆေးပါ။
+_CLRS 4e_ Ch. 18 (§18.1–18.2) · _Knuth TAOCP_ Vol. 3 §6.2.4
+
+1. စာမျက်နှာ တစ်ခုကို 16 KiB လို့ ယူပါ။ နမူနာတွက်ဖို့ အခြား အသုံးစရိတ် ခဏချန်ပြီး key နဲ့ pointer တစ်တွဲကို 16 bytes သတ်မှတ်ရင် $2t=1024$ ဖြစ်မယ်။ $N=10^{12}$ ခုမှာ အမြစ်ကနေ အရွက်အထိ အများဆုံး ဘယ်နှဆင့် ဆင်းရမလဲ။ အမြစ်ကို ကြိုမဖတ်ထားရင်ရော၊ ဖတ်ထားရင်ရော disk page ဘယ်နှခုအထိ ဖတ်ရမလဲ။
+2. အခု စာရွက်ပေါ်မှာ ဆွဲဖို့ minimum degree $t=3$ ထားပါ။ ၁ ကနေ ၆၀ အထိ တစ်ခုချင်း ထည့်ပြီး `insert`၊ `splitChild`၊ `search` ကို စမ်းပါ။ ခွဲပြီးတိုင်း key တွေ စီလျက်သား ဖြစ်ရမယ်။ သားအရေအတွက်၊ အနည်းဆုံးနဲ့ အများဆုံး key အရေအတွက်၊ အရွက်တွေ အနက်တူမတူပါ စစ်ပါ။
 
 <details>
-<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+<summary>အရိပ်အမြွက် ၁</summary>
 
-1. $t = 512 = 2^9$ ဖြစ်သဖြင့် $\log_{512}(5 \times 10^{11}) = \frac{\log_2(5 \times 10^{11})}{9} \approx \frac{38.86}{9} \approx 4.32 \implies h \le 4$ (Root RAM ထဲ cache ထားလျှင် Disk I/O 4 ကြိမ်တည်း!)
+1. အမြစ်ကို အနက် သုညက စရေပါ။ $\log_2 512 = 9$။ အမြစ်ပါ ဖတ်ရင် အနက်ထက် တစ်မျက်နှာ ပိုမယ်။
 2. CLRS §18.2 Single-pass proactive split: Root ပြည့်နေလျှင် (`keys.length === 2*t - 1`) Root အသစ်တည်ဆောက်ပြီး `splitChild(newRoot, 0)` လုပ်ပါ။ ဆင်းသွားချိန် ကလေးပြည့်နေတိုင်း အရင်ခွဲပြီးမှ ဆင်းပါ။
 
 </details>
 
 <details>
-<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+<summary>အရိပ်အမြွက် ၂</summary>
 
 `splitChild(parent, i)` တွင် ပြည့်နေသော Child `y` (`2t-1` keys) ၏ အလယ် key `y.keys[t - 1]` ကို `parent.keys` ထဲ `i` နေရာသို့ တင်ပေးပြီး၊ ညာဘက် `t-1` keys (နှင့် internal ဖြစ်လျှင် ညာဘက် `t` children) ကို Node အသစ် `z` ထဲ ပြောင်းထည့်ပါ။
 
 </details>
 
 <details>
-<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် Reference Code</summary>
+<summary>ကိုယ်တိုင် စမ်းပြီးမှ အဖြေ ကြည့်ပါ</summary>
 
 ### Disk I/O Height Bound Proof (CLRS Theorem 18.1)
 
-Every non-root node has $\ge t - 1$ keys and $\ge t$ children; root has $\ge 1$ key and $\ge 2$ children. Thus at depth $d \ge 1$ there are at least $2t^{d-1}$ nodes:
+Each non-root node holds at least $t-1$ keys. Each non-root internal node has at least $t$ children. A nonempty root holds at least one key and an internal root has at least two children. At each depth $1\le d\le h$, there are at least $2t^{d-1}$ nodes.
 $$N \ge 1 + (t - 1) \sum_{d=1}^{h} 2 t^{d-1} = 1 + 2(t^h - 1) = 2t^h - 1 \implies h \le \log_t \left(\frac{N + 1}{2}\right)$$
-For $t = 512 = 2^9$ and $N = 10^{12}$: $h \le \frac{\log_2(5 \times 10^{11})}{9} \approx 4.32 \implies \mathbf{h \le 4}$ disk reads (vs $\sim 40$ random pointer-chasing reads in a Red-Black Tree — a **$10\times$ I/O reduction**!). $\blacksquare$
+With $t=512$ and $N=10^{12}$, the bound is about $4.32$, so the integer height is at most 4. That means at most five page reads on a cold path or four with a cached root. Actual page traffic depends on the storage layout and cache.
 
 ### Reference Implementation (CLRS B-Tree Insert + Split + Audit)
 
 ```js
 class BTree {
   constructor(t = 2) {
+    if (!Number.isInteger(t) || t < 2) throw new RangeError("Minimum degree must be at least 2");
     this.t = t;
     this.root = { leaf: true, keys: [], children: [] };
   }
@@ -331,6 +358,7 @@ class BTree {
     }
   }
   insert(k) {
+    if (this.search(k)) return; // This exercise stores a set of distinct keys.
     const r = this.root;
     if (r.keys.length === 2 * this.t - 1) {
       const s = { leaf: false, keys: [], children: [r] };
@@ -347,17 +375,19 @@ class BTree {
     if (i < x.keys.length && k === x.keys[i]) return true;
     return x.leaf ? false : this.search(k, x.children[i]);
   }
-  audit(x = this.root, depth = 0, isRoot = true) {
-    if (!isRoot) {
-      console.assert(
-        x.keys.length >= this.t - 1 && x.keys.length <= 2 * this.t - 1,
-        "Key count invariant",
-      );
+  audit(x = this.root, depth = 0, lo = -Infinity, hi = Infinity) {
+    const count = x.keys.length;
+    const min = x === this.root ? (x.leaf ? 0 : 1) : this.t - 1;
+    console.assert(count >= min && count <= 2 * this.t - 1, "Key count invariant");
+    for (const [i, key] of x.keys.entries()) {
+      console.assert((x.keys[i - 1] ?? lo) < key && key < hi, "Subtree order");
     }
-    for (let i = 1; i < x.keys.length; i += 1)
-      console.assert(x.keys[i - 1] < x.keys[i], "Sorted keys");
+    console.assert(x.children.length === (x.leaf ? 0 : count + 1), "Child count");
     if (x.leaf) return depth;
-    const depths = x.children.map((c) => this.audit(c, depth + 1, false));
+    const depths = x.children.map((child, i) =>
+      this.audit(child, depth + 1, x.keys[i - 1] ?? lo, x.keys[i] ?? hi),
+    );
+
     console.assert(
       depths.every((d) => d === depths[0]),
       "All leaves at uniform depth",
@@ -367,7 +397,11 @@ class BTree {
 }
 
 const bt = new BTree(3);
-for (let k = 1; k <= 60; k += 1) bt.insert(k);
+for (let k = 1; k <= 60; k += 1) {
+  bt.insert(k);
+  bt.audit();
+}
+bt.insert(20);
 const h = bt.audit();
 console.assert(h <= Math.floor(Math.log(30.5) / Math.log(3)), `B-Tree height bound h=${h}`);
 for (let k = 1; k <= 60; k += 1) console.assert(bt.search(k), `Missing ${k}`);
@@ -378,15 +412,17 @@ console.assert(!bt.search(61), "Non-existent rejected");
 
 ---
 
-## Problem 5 (`★★★★★` — Union-Find Size-Rank Lemma & Dynamic Connected-Components Engine)
+## Problem 5 · Union-Find Size-Rank Lemma & Dynamic Connected-Components Engine
 
-**Reference:** _CLRS 4e_ Ch. 19 · _Tarjan (1983)_ Ch. 2 · _Sedgewick & Wayne_ §1.5
+ပြန်ကြည့်ဖို့ [12](../algorithm-design-review.html#notes/12)
+
+_CLRS 4e_ Ch. 19 · _Tarjan (1983)_ Ch. 2 · _Sedgewick & Wayne_ §1.5
 
 1. **Size-Rank Induction Lemma:** Union by Rank (Path Compression မပါသေးဘဲတောင်) တွင် Rank $r$ ရှိသော Root တိုင်း၏ Tree တွင် Node အနည်းဆုံး $2^r$ ခု ရှိကြောင်း Induction ဖြင့် သက်သေပြပြီး၊ ထို့ကြောင့် မည်သည့် Tree ၏ အမြင့်မဆို $\le \lfloor \log_2 n \rfloor$ ဖြစ်ကြောင်း ပြပါ။
 2. **Production DSU Engine:** Iterative Path Compression (Stack overflow ကင်းစေရန် Two-pass halving/compression) + Union by Rank ဖြင့် `DisjointSet` class ကို ရေးပြီး Dynamic Connectivity query (Kruskal MST / Network Partition detection / Accounts Merge) တွင် Connected Components အရေအတွက်ကို $O(\alpha(n))$ amortized ဖြင့် အချိန်နှင့်တစ်ပြေးညီ ခြေရာခံပါ။
 
 <details>
-<summary>💡 အရိပ်အမြွက် ၁ (Hint 1 — လမ်းကြောင်းညွှန်)</summary>
+<summary>အရိပ်အမြွက် ၁</summary>
 
 1. Rank သည် တူညီသော Rank $r-1$ ရှိသည့် Root နှစ်ခု ပေါင်းမှသာ $r$ သို့ တိုးသည်။ Induction Hypothesis အရ တစ်ခုစီတွင် Node $\ge 2^{r-1}$ ရှိသဖြင့် ပေါင်းလဒ် $\ge 2^{r-1} + 2^{r-1} = 2^r$!
 2. Iterative Path Compression: `let r = x; while (parent[r] !== r) r = parent[r];` ဖြင့် Root `r` ကို အရင်ရှာပြီး၊ ဒုတိယ loop ဖြင့် `x` မှ `r` လမ်းတစ်လျှောက် Node တိုင်း၏ `parent` ကို `r` တိုက်ရိုက် ချိတ်ပေးပါ။
@@ -394,14 +430,14 @@ console.assert(!bt.search(61), "Non-existent rejected");
 </details>
 
 <details>
-<summary>🧭 အရိပ်အမြွက် ၂ (Hint 2 — အဓိက သော့ချက်)</summary>
+<summary>အရိပ်အမြွက် ၂</summary>
 
 `components` counter ကို `n` မှ စထားပြီး `union(a, b)` တွင် `ra !== rb` ဖြစ်၍ တကယ်ပေါင်းလိုက်မှ `components -= 1` လုပ်ပါ။
 
 </details>
 
 <details>
-<summary>✅ အပြည့်အစုံ ဖြေရှင်းချက်နှင့် Reference Code</summary>
+<summary>ကိုယ်တိုင် စမ်းပြီးမှ အဖြေ ကြည့်ပါ</summary>
 
 ### Size-Rank Induction Proof (CLRS Lemma 19.4)
 
@@ -461,10 +497,12 @@ console.assert(dsu.parent[0] === dsu.find(5), "Path compression flattened parent
 
 ---
 
-## Module 3 Mastery Self-Audit
+## Module 3 · ကိုယ့်ကိုယ်ကို စစ်မယ်
 
 - [ ] Dynamic Table တွင် Shrink-at-$1/2$ ဘာကြောင့် Thrash ဖြစ်ပြီး Shrink-at-$1/4$ က ဘာကြောင့် $O(1)$ Amortized ဖြစ်ကြောင်း Potential Function ဖြင့် သက်သေပြနိုင်ပြီ။
 - [ ] Potential Method ဖြင့် Two-Stack Queue သို့မဟုတ် Binary Counter ကို ကိုယ်တိုင် ခွဲခြမ်းစိတ်ဖြာနိုင်ပြီ။
 - [ ] Red-Black Tree Black-Height Induction နှင့် Left-Leaning Red-Black Insertion ကို ရေးနိုင်ပြီ။
-- [ ] B-Tree ဘာကြောင့် Database Engine များတွင် Red-Black Tree ထက် $10\times$ Disk I/O သက်သာကြောင်း တွက်ပြနိုင်ပြီ။
+- [ ] B-tree အမြင့်နဲ့ အမြစ် ကြိုဖတ်ထားမှုအပေါ် မူတည်ပြီး စာမျက်နှာ ဘယ်နှခု ဖတ်ရမလဲ တွက်နိုင်တယ်။
 - [ ] Union-Find Iterative Path Compression + Rank Lemma ကို ကိုယ်တိုင် အလွတ်ရေးနိုင်ပြီ။
+
+[အပတ်စဉ် အစီအစဉ်](./README.md) · [စာအုပ်ပွဲ](./festival.md) · [မူရင်း ဖတ်စရာ](../algorithm-design-reference.md)

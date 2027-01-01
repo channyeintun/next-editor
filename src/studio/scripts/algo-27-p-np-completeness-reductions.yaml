@@ -1,26 +1,11 @@
-# Algorithm Analysis & Design (Burmese) — Lesson 27:
-# Intractability & NP-Completeness — P, NP, Polynomial Reductions (<=_P) & Karp's Chain
-#
-# Primary Book Sources:
-#   - Jon Kleinberg & Éva Tardos, Algorithm Design (2005), Ch. 8 (§8.1–8.6 NP & Computational Intractability)
-#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), Ch. 34 (§34.1–34.5 NP-Completeness & Reductions)
-#   - Sanjoy Dasgupta, Christos Papadimitriou & Umesh Vazirani (DPV), Algorithms (2008), Ch. 8 (§8.1–8.3 NP-Complete Problems)
-#   - Michael Sipser, Introduction to the Theory of Computation (3rd ed.), Ch. 7 (Time Complexity)
-#   - Michael R. Garey & David S. Johnson (1979), Computers and Intractability
-#
-# Validate with:
-#   bun scripts/studio-director.ts src/studio/scripts/algo-27-p-np-completeness-reductions.yaml
-#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-27-p-np-completeness-reductions.yaml
-#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-27-p-np-completeness-reductions.yaml
 schemaVersion: 1
-
 lesson:
   slug: algo-27-p-np-completeness-reductions
-  title: "Algorithm Design 27: Intractability & NP-Completeness — P၊ NP၊ Reductions (≤_P) နဲ့ Karp's Chain"
+  title: "Algorithm Design 27: Verification & reductions — အဖြေ ရှာပေးရတာနဲ့ သူများအဖြေ စစ်ပေးရတာ တူသလား"
   locale: my-MM
   workspace:
     lessonType: javascript
-    name: Algorithm Design 27 — P, NP & 3-SAT Reductions
+    name: 27 · Verification & reductions
     entryFilePath: algorithm.js
     files:
       package.json: |
@@ -47,8 +32,19 @@ lesson:
           </head>
           <body>
             <main class="canvas-shell">
+              <details id="try-it">
+                <summary data-testid="try-case"><span>27 &nbsp; / &nbsp; Try it</span><span>Back to lab</span></summary>
+                <h2 lang="my">0, 5, 7 သုံးနေရာကို ရွေးတယ်။ တစ်တွဲနဲ့ တစ်တွဲ ဆက်နေသလား။ ကျန်ခြောက်နေရာနဲ့ လမ်းတွေကို ဖုံးမိသလား။</h2>
+                <p>try.js</p>
+                <pre data-testid="try-input"></pre>
+                <button type="button" data-testid="try-check">Check prediction</button>
+                <div hidden>
+                  <p>Independent / complement covers</p>
+                  <output data-testid="try-result" aria-live="polite"></output>
+                  <p lang="my">try.js မှာ [0, 5, 7] ကို [0, 3, 7] ပြောင်းပါ။ ရွေးထားတာချင်း ဆက်သွားတဲ့ လမ်းတစ်ကြောင်းကို ရှာပါ။ ကျန်အစုကရော အဲဒီလမ်းကို ဖုံးနိုင်သေးလား။</p>
+                </div>
+              </details>
               <header class="masthead">
-                <span class="kicker">Kleinberg &amp; Tardos Ch. 8 · CLRS Ch. 34 · DPV Ch. 8 · Sipser Ch. 7</span>
                 <h1 data-testid="lab-title">3-SAT → Independent Set Reduction Lab</h1>
               </header>
 
@@ -77,7 +73,7 @@ lesson:
                   <span>IS Witness: <strong class="sage" data-testid="is-val">—</strong></span>
                   <span>VC Complement: <strong class="gold" data-testid="vc-val">—</strong></span>
                 </div>
-                <p class="caption" data-testid="ver-note">Implement O(E) verifyWitness() in algorithm.js to certify IS=3 &amp; VC=6.</p>
+                <p class="caption" data-testid="ver-note">Implement O(V + E) verifyWitness() in algorithm.js to certify IS=3 &amp; VC=6.</p>
               </section>
             </main>
             <script type="module" src="/main.js"></script>
@@ -193,6 +189,44 @@ lesson:
         .gold { color: #e4b363; }
         .sage { color: #5fd3a7; }
         .caption { margin: 0; font-size: 11px; color: #94a3b8; }
+
+        #try-it summary {
+          color: #88e8d1;
+          cursor: pointer;
+          width: fit-content;
+          font: 700 14px/2 system-ui, sans-serif;
+        }
+        #try-it[open] { padding: 6px 4px; text-align: left; color: #e6eff7; }
+        #try-it[open] ~ *, #try-it[open] summary span:first-child,
+        #try-it:not([open]) summary span:last-child { display: none; }
+        #try-it h2, #try-it p {
+          font: 500 16px/1.85 "Noto Sans Myanmar", system-ui, sans-serif;
+          margin: 20px 0 6px;
+          text-transform: none;
+          letter-spacing: normal;
+        }
+        #try-it h2 { font-size: 19px; font-weight: 700; }
+        #try-it pre, #try-it output {
+          display: block;
+          margin: 2px 0 20px;
+          padding: 14px 12px;
+          border-radius: 10px;
+          background: #172b40;
+          color: #ffcf86;
+          font: 600 18px/1.5 Menlo, monospace;
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+        }
+        #try-it output { color: #88e8d1; font-size: 22px; }
+        #try-it button {
+          cursor: pointer;
+          background: #88e8d1;
+          color: #102732;
+          border: none;
+          font: 700 16px/1.3 system-ui, sans-serif;
+          border-radius: 8px;
+          padding: 12px 16px;
+        }
       algorithm.js: |
         // Lesson 27: 3-SAT <=_P Independent Set <=_P Vertex Cover (KT §8.2 · CLRS §34.5 · DPV §8.2)
         // Formula: (x1 v ¬x2 v x3) ^ (¬x1 v x2 v x3) ^ (¬x1 v ¬x2 v ¬x3)
@@ -211,9 +245,27 @@ lesson:
 
         // Polynomial-time O(E) NP Certifier for Independent Set & Vertex Cover complement (upgrade live!)
         export function verifyWitness(edges = GADGET_EDGES, picked = GOOD_WITNESS, k = 3) {
-          return { validIS: false, conflicts: -1, vcSize: 0, vcValid: false };
+          const n = LITERALS.length;
+          const set = new Set(picked);
+          const distinct = set.size === picked.length;
+          const inRange = picked.every(i => Number.isInteger(i) && i >= 0 && i < n);
+          const allowed = distinct && inRange;
+          let conflicts = 0;
+          for (const [u, v] of edges) {
+          }
+          const cover = new Set();
+          for (let i = 0; i < n; i += 1) {
+            if (!set.has(i)) cover.add(i);
+          }
+          return {
+            validIS: allowed && set.size >= k && conflicts === 0,
+            conflicts,
+            vcSize: cover.size,
+            vcValid: allowed && edges.every(([u, v]) => cover.has(u) || cover.has(v)),
+          };
         }
       main.js: |
+        import { picked as trialInput, check as evaluateTrial } from "./try.js";
         import { LITERALS, GADGET_EDGES, GOOD_WITNESS, BAD_WITNESS, verifyWitness } from "./algorithm.js";
 
         const gadgetSvg = document.querySelector('[data-testid="gadget-svg"]');
@@ -289,7 +341,7 @@ lesson:
                 ? "rgba(95,211,167,0.25)"
                 : "#151d2e";
             const stroke = isBadNode ? "#e87a6a" : isSel ? "#5fd3a7" : "#6eb5ff";
-            svg += `<circle cx="${p.x}" cy="${p.y}" r="13.5" fill="${fill}" stroke="${stroke}" stroke-width="${isSel ? 2.4 : 1.5}"/>`;
+            svg += `<circle data-testid="node-${i}" cx="${p.x}" cy="${p.y}" r="13.5" fill="${fill}" stroke="${stroke}" stroke-width="${isSel ? 2.4 : 1.5}"/>`;
             svg += `<text x="${p.x}" y="${p.y + 3.5}" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700">${LITERALS[i]}</text>`;
           });
 
@@ -312,25 +364,25 @@ lesson:
           svg += '<rect width="380" height="104" fill="url(#vg27)"/>';
 
           if (!good || !bad) {
-            svg += '<text x="190" y="56" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="10">Click Verify Witness to run O(E) NP Certifier &amp; VC Complement</text>';
+            svg += '<text x="190" y="56" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="10">Click Verify Witness to run O(V + E) NP Certifier &amp; VC Complement</text>';
             verSvg.innerHTML = svg;
             return;
           }
 
           svg += '<text x="14" y="25" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700">GOOD WITNESS S={0,5,7} ({x1, x3, ¬x2}):</text>';
           svg += `<rect x="14" y="32" width="352" height="22" rx="5" fill="${ok ? "rgba(95,211,167,0.14)" : "rgba(232,122,106,0.16)"}" stroke="${ok ? "#5fd3a7" : "#e87a6a"}" stroke-width="1"/>`;
-          svg += `<text x="190" y="47" text-anchor="middle" fill="${ok ? "#5fd3a7" : "#e87a6a"}" font-family="ui-monospace,monospace" font-size="9.2" font-weight="700">${ok ? "IS k=3 VALID (0 conflicts) · VC V\\S=6 COVERS 15/15 ✓" : "STUB CERTIFIER — IMPLEMENT O(E) SCAN IN algorithm.js"}</text>`;
+          svg += `<text x="190" y="47" text-anchor="middle" fill="${ok ? "#5fd3a7" : "#e87a6a"}" font-family="ui-monospace,monospace" font-size="9.2" font-weight="700">${ok ? "IS k=3 VALID (0 conflicts) · VC V\\S=6 COVERS 15/15 ✓" : "Witness {0, 5, 7} passed"}</text>`;
 
           svg += '<text x="14" y="72" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700">BAD WITNESS {0,3,7} ({x1, ¬x1, ¬x2}):</text>';
           svg += `<rect x="14" y="79" width="352" height="20" rx="5" fill="rgba(232,122,106,0.12)" stroke="rgba(232,122,106,0.45)" stroke-width="1"/>`;
-          svg += `<text x="190" y="93" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="9.2" font-weight="700">${ok ? "REJECTED IN O(E): 1 conflict edge (x1 ↔ ¬x1) caught ✓" : "Waiting for live O(E) conflict check..."}</text>`;
+          svg += `<text x="190" y="93" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="9.2" font-weight="700">${ok ? "REJECTED IN O(V + E): 1 conflict edge (x1 ↔ ¬x1) caught ✓" : "Wrong verdict: accepted {0, 3, 7} too"}</text>`;
 
           verSvg.innerHTML = svg;
-          isVal.textContent = ok ? "k=3 VALID (0 err)" : "STUB";
-          vcVal.textContent = ok ? "n−k=6 (15/15)" : "0 (STUB)";
+          isVal.textContent = ok ? "k=3 VALID (0 err)" : "accepted both";
+          vcVal.textContent = ok ? "n−k=6 (15/15)" : "—";
           verNote.textContent = ok
-            ? "Certified in O(E): S={0,5,7} is IS(3) iff V\\S (size 6) is Vertex Cover(6)!"
-            : "Stub returns false — upgrade verifyWitness() in algorithm.js to certify in O(E)!";
+            ? "Certified in O(V + E): S={0,5,7} is IS(3) iff V\\S (size 6) is Vertex Cover(6)!"
+            : "Three different nodes alone do not prove independence. Check the edges.";
         }
 
         badBtn.addEventListener("click", () => {
@@ -347,600 +399,406 @@ lesson:
 
         renderGadget();
         renderVerify(null, null);
+
+        // Remember the open exercise when Vite reloads an edit to try.js.
+        const trial = document.querySelector("#try-it");
+        const outcome = trial.querySelector("output");
+        trial.querySelector("pre").textContent = "picked = " + JSON.stringify(trialInput);
+        function revealTrial() {
+          outcome.textContent = String(evaluateTrial());
+          outcome.parentElement.hidden = false;
+          location.hash = "checked";
+        }
+        trial.querySelector("button").addEventListener("click", revealTrial);
+        trial.addEventListener("toggle", () => {
+          if (!trial.open) {
+            outcome.parentElement.hidden = true;
+            location.hash = "";
+          }
+        });
+        if (location.hash === "#checked") {
+          trial.open = true;
+          revealTrial();
+        }
       study-notes.md: |
-        # Lesson 27 Study Notes — P, NP, Polynomial Reductions & NP-Completeness
+        # 27 · Verification & reductions
 
-        ## Canonical Textbook References
-        - **Kleinberg & Tardos**, *Algorithm Design*, Ch. 8 (§8.1–8.6 NP & Computational Intractability)
-        - **CLRS 4th ed.**, Ch. 34 (§34.1–34.5 NP-Completeness & Reductions)
-        - **Dasgupta, Papadimitriou & Vazirani (DPV)**, *Algorithms*, Ch. 8 (§8.1–8.3)
-        - **Michael Sipser**, *Introduction to the Theory of Computation*, Ch. 7
-        - **Garey & Johnson (1979)**, *Computers and Intractability*
+        အဖြေ ရှာပေးရတာနဲ့ သူများအဖြေ စစ်ပေးရတာ တူသလား။
 
-        ## 1. Complexity Classes ($P$, $NP$, $co\text{-}NP$)
-        - **$P$ (Polynomial Solvable):** Decision problems with an $O(n^k)$ algorithm (e.g., 2-SAT, MST, Max-Flow, Shortest Path).
-        - **$NP$ (Polynomial Verifiable):** Decision problems where every YES-instance has a polynomial-size witness $w$ verifiable in polynomial time $V(x, w)$. Clearly $P \subseteq NP$.
-        - **$co\text{-}NP$:** Problems where every NO-instance has a polynomial-time refutation witness (e.g., UNSAT / Tautology).
+        **A ကို ဖြေချင်လို့ B အဖြေရှာစက် ငှားမယ်ဆိုရင် A ကနေ B ဆီ ပြောင်းပေးရတယ်။**
 
-        ## 2. Polynomial-Time Reduction ($A \le_P B$) & Direction Discipline
-        $A \le_P B$ means an instance $x$ of $A$ can be transformed in polynomial time into an instance $f(x)$ of $B$ such that:
-        $$x \in A \iff f(x) \in B$$
-        - **CRITICAL DIRECTION:** To prove a target problem $B$ is NP-Hard, ALWAYS reduce **KNOWN NP-Complete $A \le_P B$** ("if $B$ had a fast solver, it would solve famous hard problem $A$!"). Reducing $B \le_P A$ proves nothing about $B$'s hardness!
+        ## ကိုယ်တိုင် စမ်းကြည့်ပါ
 
-        ## 3. Cook-Levin (1971) & Karp's 1972 Reduction Chain
-        $$\text{SAT} \le_P \text{3-SAT} \le_P \text{Independent Set} \le_P \text{Vertex Cover} \le_P \text{Set Cover} / \text{TSP}$$
-        - **3-SAT $\le_P$ Independent Set (KT §8.2):** Each clause becomes a 3-vertex triangle ($K_3$); add conflict edges between $x_i$ and $\neg x_i$ across triangles. Formula is satisfiable $\iff$ graph has an Independent Set of size $k$ (number of clauses).
-        - **Independent Set $\le_P$ Vertex Cover (KT §8.1):** $S$ is an Independent Set of size $k \iff V \setminus S$ is a Vertex Cover of size $|V| - k$!
+        0, 5, 7 သုံးနေရာကို ရွေးတယ်။ တစ်တွဲနဲ့ တစ်တွဲ ဆက်နေသလား။ ကျန်ခြောက်နေရာနဲ့ လမ်းတွေကို ဖုံးမိသလား။
 
-        ## 4. Concrete 9-Node, 15-Edge Lab Gadget Hand-Trace
-        - **Formula:** $(x_1 \lor \neg x_2 \lor x_3) \land (\neg x_1 \lor x_2 \lor x_3) \land (\neg x_1 \lor \neg x_2 \lor \neg x_3)$.
-        - **Clause Triangles (9 edges):** `C1: {0,1,2}`, `C2: {3,4,5}`, `C3: {6,7,8}` — picking an Independent Set of size $k=3$ forces **exactly 1 literal per clause**!
-        - **Consistency Conflict Edges (6 edges):** `(0,3)`, `(0,6)` (`x1↔¬x1`), `(1,4)`, `(4,7)` (`¬x2↔x2`), `(2,8)`, `(5,8)` (`x3↔¬x3`).
-        - **Bad Witness `{0, 3, 7}` (`{x1, ¬x1, ¬x2}`):** Violates edge `(0, 3)` — impossible truth assignment (`x1 = T` and `x1 = F`).
-        - **Good Witness `S = {0, 5, 7}` (`{x1, x3, ¬x2}`):** Zero conflicts across all 15 edges $\implies x_1 = T, x_2 = F, x_3 = T$ satisfies all 3 clauses!
-        - **Complement Vertex Cover `V \ S = {1, 2, 3, 4, 6, 8}` (size $9 - 3 = 6$):** Covers all **15/15** edges because no edge has both endpoints in $S$.
+        1. အဖြေ မဖွင့်ခင် ကိုယ်ထင်တာနဲ့ ဘာကြောင့်လဲ ဆိုတာကို ရေးထားပါ။
+        2. Preview ထဲက **Try it** ကို ဖွင့်ပြီး **Check prediction** နဲ့ တိုက်ကြည့်ပါ။
+        3. try.js မှာ [0, 5, 7] ကို [0, 3, 7] ပြောင်းပါ။ ရွေးထားတာချင်း ဆက်သွားတဲ့ လမ်းတစ်ကြောင်းကို ရှာပါ။ ကျန်အစုကရော အဲဒီလမ်းကို ဖုံးနိုင်သေးလား။
+        4. အဖြေ နှစ်ခု ကွာခြားတာကို ရှင်းပြတဲ့ စာကြောင်းကို algorithm.js ထဲမှာ ရှာပါ။
 
-        ## 5. Sharp Phase Transitions & The 3 Fatal Reduction Pitfalls
-        - **Sharp Boundaries:** 2-SAT ($O(V+E)$ SCC) vs 3-SAT (NPC); 2-Coloring (BFS) vs 3-Coloring (NPC); Shortest Path ($O(E \log V)$) vs Longest Simple Path (NPC).
-        - **Pitfall 1 (Wrong Direction):** Reducing $X \le_P \text{3-SAT}$ only shows $X \in NP$; NEVER proves NP-Hardness.
-        - **Pitfall 2 (One-Way Proof):** Omitting $\text{YES}_X \implies \text{YES}_A$ allows invalid solutions (e.g., omitting conflict edges lets inconsistent literals form an IS).
-        - **Pitfall 3 (Weak vs Strong NP-Hardness):** 0/1 Knapsack $O(nW)$ is pseudo-polynomial (exponential in $\log W$ input bits), whereas 3-SAT / Vertex Cover / TSP are strongly NP-Complete.
+        ## နမူနာကို ပြန်တွက်ကြည့်မယ်
 
-        ## 6. Two-Step Recipe to Prove Problem $X$ is NP-Complete
-        1. Show $X \in NP$ (describe polynomial-size witness + polynomial verifier).
-        2. Pick a known NP-Complete problem $A$, build polynomial reduction $A \le_P X$, and prove BOTH directions ($\text{YES}_A \implies \text{YES}_X$ and $\text{YES}_X \implies \text{YES}_A$).
+        P vs NP မှာ P ⊆ NP ကို သိတယ်။ P = NP? ဆိုတာ အဖြေ မသိသေးဘူး။ 3-SAT ကို NP-Complete ဖြစ်တယ်လို့ သိထားပြီး စမယ်။ 3-SAT → INDEPENDENT SET အတွက် ပထမတန်း (x1, ¬x2, x3) နဲ့ ဒုတိယတန်း (¬x1, x2, x3) မှာ ဆန့်ကျင်တဲ့အတွဲတွေကို လမ်းနဲ့ ဆက်ပါ။
 
+        ### A triangle per clause
+
+        - Inside → at most 1 per triangle
+        - Across → no x and ¬x together
+        - True ⇒ pick → one true per row
+        - Pick ⇒ true → assign chosen signs
+        - Size → k rows → k choices
+
+        ### Use a solver for B
+
+        - Given → an instance of A
+        - Convert → A → B in poly time
+        - Promise → yes ⇔ yes
+        - Solve → answer B to answer A
+
+        ## ပုံထဲက စည်းကမ်း
+
+        3-SAT ≤_P INDEPENDENT SET ≤_P VERTEX COVER ။ မူလ ဟုတ်၊ မဟုတ် နှစ်ဘက်လုံး ထိန်းရမယ်။ စာကြောင်းတိုင်းက မှန်တဲ့ တစ်ခုစီ ရွေးရင် အချင်းချင်း မဆန့်ကျင်ဘူး။ ပြောင်းပြန်မှာလည်း ရွေးမိတဲ့ သင်္ကေတတွေ မှန်အောင် တန်ဖိုးပေးနိုင်တယ်။ လမ်းမဆက်တဲ့ k နေရာ ရွေးနိုင်တာနဲ့ ကျန် n − k နေရာက လမ်းတိုင်းကို ဖုံးနိုင်တာ ညီတယ်။
+
+        ## နောက်တစ်ဆင့်
+
+        အရေအတွက် ပြည့်ပေမဲ့ မှားနေတဲ့ နမူနာတစ်ခု ရေးပါ။ စစ်တဲ့သူက ဘယ်လမ်းတစ်ကြောင်း ပြလိုက်ရင် လုံလောက်မလဲ။
+
+        ## ဖတ်စရာ
+
+        - [Jeff Erickson — Algorithms, ch. 12 · NP-hardness and the direction of a reduction](https://jeffe.cs.illinois.edu/teaching/algorithms/book/12-nphard.pdf)
+        - [Dasgupta, Papadimitriou & Vazirani — Algorithms, §§8.1–8.3 · Witnesses, NP-completeness and reductions](https://people.eecs.berkeley.edu/~vazirani/algorithms/chap8.pdf)
+        - [Kleinberg & Tardos — Algorithm Design, ch. 8 · Independent sets and vertex covers](https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259/9780321295354)
+      try.js: |
+        import { GADGET_EDGES, verifyWitness } from "./algorithm.js";
+
+        export const picked = [0, 5, 7];
+
+        export function check() {
+          const answer = verifyWitness(GADGET_EDGES, picked, 3);
+          return [answer.validIS, answer.vcValid].map(ok => ok ? "yes" : "no").join(" / ");
+        }
   slides:
-    - id: s1-p-np-reductions
+    - id: seats
       contentType: html
-      name: "P vs NP, Reduction Direction & Karp's 1972 Chain"
+      name: Pick two who cannot talk
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg27a" cx="20%" cy="10%" r="92%">
-              <stop offset="0%" stop-color="#182236"/>
-              <stop offset="56%" stop-color="#0d1320"/>
-              <stop offset="100%" stop-color="#080c14"/>
-            </radialGradient>
-            <pattern id="grid27a" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-            <marker id="ar27-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#e4b363"/>
-            </marker>
-          </defs>
-          <rect width="1600" height="900" fill="url(#bg27a)"/>
-          <rect width="1600" height="900" fill="url(#grid27a)"/>
-
-          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">MODULE 8 · LESSON 27 · COMPUTATIONAL INTRACTABILITY</text>
-          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">P၊ NP၊ Polynomial Reductions (≤_P) နဲ့ Karp's Reduction Chain</text>
-          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-
-          <!-- Left column: Complexity Universe & Direction Rule -->
-          <text x="80" y="208" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · P vs NP vs NP-COMPLETE (SIPSER CH. 7)</text>
-          <!-- Clean editorial Euler Diagram -->
-          <g transform="translate(80, 234)">
-            <ellipse cx="300" cy="146" rx="280" ry="126" fill="rgba(110,181,255,0.07)" stroke="#6eb5ff" stroke-width="2"/>
-            <text x="456" y="64" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">NP</text>
-            <text x="410" y="88" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="16">Poly-time စစ်နိုင်</text>
-
-            <ellipse cx="164" cy="176" rx="122" ry="74" fill="rgba(95,211,167,0.12)" stroke="#5fd3a7" stroke-width="2"/>
-            <text x="164" y="168" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">P</text>
-            <text x="164" y="194" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="14">2-SAT · MST · Flow</text>
-
-            <ellipse cx="448" cy="172" rx="134" ry="72" fill="rgba(232,122,106,0.12)" stroke="#e87a6a" stroke-width="2" stroke-dasharray="6 4"/>
-            <text x="448" y="162" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="18" font-weight="700">NP-Complete</text>
-            <text x="448" y="188" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="14">3-SAT · IS · VC · TSP</text>
-            <text x="448" y="214" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="13">NP ∩ NP-Hard</text>
-          </g>
-
-          <line x1="80" y1="534" x2="720" y2="534" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
-
-          <text x="80" y="578" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · #1 REDUCTION DIRECTION RULE (KT §8.1)</text>
-          <text x="80" y="622" fill="#e4b363" font-family="ui-monospace,monospace" font-size="22" font-weight="700">KNOWN NP-Complete (A)  ≤_P  TARGET (B)</text>
-          <text x="80" y="662" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">• B ကို ခက်ကြောင်း ပြချင်ရင် ခက်ပြီးသား A ကို B ထဲ ပြောင်းထည့်ပြရမယ်!</text>
-          <text x="80" y="700" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">• B မှာ Poly-time Solver ရှိရင် A ပါ ပြေလည်သွားမယ် → B ဟာ A ထက် မလွယ်နိုင်</text>
-          <text x="80" y="738" fill="#e87a6a" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18">• ပြောင်းပြန် B ≤_P A ရေးမိရင် သက်သေပြချက် တစ်ခုလုံး အလကား ဖြစ်သွားမယ်!</text>
-
-          <!-- Vertical editorial divider -->
-          <line x1="775" y1="196" x2="775" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-
-          <!-- Right column: Cook-Levin & Karp's 1972 Reduction Chain -->
-          <text x="820" y="208" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">COOK-LEVIN (1971) → KARP'S REDUCTION CHAIN (1972)</text>
-
-          <g transform="translate(830, 240)" font-family="ui-monospace,monospace">
-            <!-- Node 1: Circuit-SAT / SAT -->
-            <rect x="0" y="0" width="660" height="68" rx="10" fill="rgba(228,179,99,0.14)" stroke="#e4b363" stroke-width="2"/>
-            <text x="26" y="30" fill="#e4b363" font-size="19" font-weight="700">SAT (Cook-Levin Theorem, 1971)</text>
-            <text x="26" y="54" fill="#cbd5e1" font-size="15">Every NP verifier Turing Machine encodes into a Boolean formula</text>
-
-            <line x1="330" y1="68" x2="330" y2="106" stroke="#e4b363" stroke-width="2.4" marker-end="url(#ar27-g)"/>
-            <text x="348" y="92" fill="#e4b363" font-size="15" font-weight="700">≤_P  split long clauses</text>
-
-            <!-- Node 2: 3-SAT -->
-            <rect x="0" y="112" width="660" height="68" rx="10" fill="rgba(110,181,255,0.14)" stroke="#6eb5ff" stroke-width="2"/>
-            <text x="26" y="142" fill="#6eb5ff" font-size="19" font-weight="700">3-SAT  (2-SAT ∈ P, yet 3-SAT is NP-Complete!)</text>
-            <text x="26" y="166" fill="#cbd5e1" font-size="15">(x1 ∨ ¬x2 ∨ x3) ∧ (¬x1 ∨ x2 ∨ x3) ∧ (¬x1 ∨ ¬x2 ∨ ¬x3)</text>
-
-            <line x1="330" y1="180" x2="330" y2="218" stroke="#e4b363" stroke-width="2.4" marker-end="url(#ar27-g)"/>
-            <text x="348" y="204" fill="#5fd3a7" font-size="15" font-weight="700">≤_P  k clause triangles + conflict edges</text>
-
-            <!-- Node 3: Independent Set -->
-            <rect x="0" y="224" width="660" height="68" rx="10" fill="rgba(95,211,167,0.14)" stroke="#5fd3a7" stroke-width="2"/>
-            <text x="26" y="254" fill="#5fd3a7" font-size="19" font-weight="700">Independent Set (IS of size k)</text>
-            <text x="26" y="278" fill="#cbd5e1" font-size="15">3-SAT satisfiable ⇔ 9-node gadget graph has IS of size k = 3</text>
-
-            <line x1="330" y1="292" x2="330" y2="330" stroke="#e4b363" stroke-width="2.4" marker-end="url(#ar27-g)"/>
-            <text x="348" y="316" fill="#b89cf7" font-size="15" font-weight="700">≤_P  complement S ↔ V \ S (size n − k)</text>
-
-            <!-- Node 4: Vertex Cover -->
-            <rect x="0" y="336" width="660" height="68" rx="10" fill="rgba(184,156,247,0.14)" stroke="#b89cf7" stroke-width="2"/>
-            <text x="26" y="366" fill="#b89cf7" font-size="19" font-weight="700">Vertex Cover (VC of size n − k = 6)</text>
-            <text x="26" y="390" fill="#cbd5e1" font-size="15">S is Independent Set(k) ⇔ V \ S touches every single edge!</text>
-
-            <line x1="200" y1="404" x2="160" y2="444" stroke="#e4b363" stroke-width="2.2" marker-end="url(#ar27-g)"/>
-            <line x1="460" y1="404" x2="500" y2="444" stroke="#e4b363" stroke-width="2.2" marker-end="url(#ar27-g)"/>
-
-            <!-- Branch 5: Set Cover & TSP / Subset Sum -->
-            <rect x="0" y="450" width="314" height="68" rx="10" fill="rgba(232,122,106,0.12)" stroke="#e87a6a" stroke-width="1.8"/>
-            <text x="157" y="480" text-anchor="middle" fill="#e87a6a" font-size="18" font-weight="700">Set Cover &amp; Clique</text>
-            <text x="157" y="504" text-anchor="middle" fill="#cbd5e1" font-size="14">Resource &amp; Sensor Packing</text>
-
-            <rect x="346" y="450" width="314" height="68" rx="10" fill="rgba(232,122,106,0.12)" stroke="#e87a6a" stroke-width="1.8"/>
-            <text x="503" y="480" text-anchor="middle" fill="#e87a6a" font-size="18" font-weight="700">Ham-Cycle · TSP · 0/1 Knap</text>
-            <text x="503" y="504" text-anchor="middle" fill="#cbd5e1" font-size="14">Routing &amp; Scheduling</text>
-          </g>
-
-          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: Kleinberg &amp; Tardos §8.1–8.5 · CLRS 4e Ch. 34 · DPV Ch. 8 · Karp (1972) · Garey &amp; Johnson</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Pick two who cannot talk</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">VERIFICATION &amp; REDUCTIONS</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    27    +    01</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Pick two who cannot talk</text>
+          <path d="M265 520 L564 520" fill="none" stroke="#89abc3" stroke-width="6"/>
+          <path d="M629 520 L934 520" fill="none" stroke="#89abc3" stroke-width="6"/>
+          <path d="M999 520 L1285 520" fill="none" stroke="#89abc3" stroke-width="6"/>
+          <circle cx="265" cy="520" r="59" fill="#132538" stroke="#adbcfa" stroke-width="5"/>
+          <text x="265" y="535" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">0</text>
+          <circle cx="629" cy="520" r="59" fill="#132538" stroke="#adbcfa" stroke-width="5"/>
+          <text x="629" y="535" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">1</text>
+          <circle cx="999" cy="520" r="59" fill="#132538" stroke="#adbcfa" stroke-width="5"/>
+          <text x="999" y="535" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">2</text>
+          <circle cx="1350" cy="520" r="59" fill="#132538" stroke="#adbcfa" stroke-width="5"/>
+          <text x="1350" y="535" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">3</text>
         </svg>
-
-    - id: s1b-3sat-gadget-hand-trace
+    - id: questions
       contentType: html
-      name: "Concrete Hand-Trace — 9-Node 3-SAT Gadget, Good vs Bad Witness & VC Complement"
+      name: Same graph, three jobs
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg27d" cx="20%" cy="10%" r="92%">
-              <stop offset="0%" stop-color="#182236"/>
-              <stop offset="56%" stop-color="#0d1320"/>
-              <stop offset="100%" stop-color="#080c14"/>
-            </radialGradient>
-            <pattern id="grid27d" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <rect width="1600" height="900" fill="url(#bg27d)"/>
-          <rect width="1600" height="900" fill="url(#grid27d)"/>
-
-          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">CONCRETE HAND-TRACE · KT §8.2 (EXACT 9-NODE LAB GADGET)</text>
-          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="38" font-weight="700">3-SAT ကို 9-Node 15-Edge ဂရပ်ပြောင်းပြီး Good vs Bad Witness လက်တွေ့စစ်ခြင်း</text>
-          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-
-          <!-- Left column: Exact 3-Triangle + 6-Conflict Edge Blueprint -->
-          <text x="80" y="206" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · BUILDING THE 9-NODE, 15-EDGE GADGET GRAPH</text>
-          <rect x="80" y="226" width="710" height="562" rx="12" fill="rgba(18,24,37,0.88)" stroke="rgba(242,237,228,0.14)" stroke-width="1.2"/>
-          <g font-family="ui-monospace,monospace">
-            <text x="108" y="264" fill="#f6f1e7" font-size="16" font-weight="700">Φ = (x1 ∨ ¬x2 ∨ x3) ∧ (¬x1 ∨ x2 ∨ x3) ∧ (¬x1 ∨ ¬x2 ∨ ¬x3)</text>
-
-            <!-- 3 Clause Triangles diagram -->
-            <g transform="translate(115, 296)">
-              <!-- Triangle edges -->
-              <polygon points="88,24 26,126 150,126" fill="rgba(110,181,255,0.08)" stroke="#6eb5ff" stroke-width="2.2"/>
-              <polygon points="316,24 254,126 378,126" fill="rgba(110,181,255,0.08)" stroke="#6eb5ff" stroke-width="2.2"/>
-              <polygon points="544,24 482,126 606,126" fill="rgba(110,181,255,0.08)" stroke="#6eb5ff" stroke-width="2.2"/>
-
-              <!-- Conflict edges (x1<->¬x1 etc.) -->
-              <line x1="112" y1="24" x2="292" y2="24" stroke="#e87a6a" stroke-width="2.4" stroke-dasharray="6 4"/>
-              <path d="M 102 6 Q 316 -30 530 6" fill="none" stroke="rgba(228,179,99,0.65)" stroke-width="1.8" stroke-dasharray="5 4"/>
-              <path d="M 46 144 Q 150 184 236 144" fill="none" stroke="rgba(228,179,99,0.65)" stroke-width="1.8" stroke-dasharray="5 4"/>
-              <path d="M 272 144 Q 378 184 464 144" fill="none" stroke="rgba(228,179,99,0.65)" stroke-width="1.8" stroke-dasharray="5 4"/>
-              <path d="M 396 144 Q 492 184 588 144" fill="none" stroke="rgba(228,179,99,0.65)" stroke-width="1.8" stroke-dasharray="5 4"/>
-              <path d="M 164 144 Q 378 214 592 144" fill="none" stroke="rgba(228,179,99,0.55)" stroke-width="1.6" stroke-dasharray="5 4"/>
-
-              <!-- Highlight GOOD_WITNESS: 0(88,24), 5(378,126), 7(482,126) in sage -->
-              <circle cx="88" cy="24" r="21" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7" stroke-width="2.6"/><text x="88" y="30" text-anchor="middle" fill="#5fd3a7" font-size="14" font-weight="700">x1</text>
-              <circle cx="26" cy="126" r="20" fill="#151d2e" stroke="#6eb5ff" stroke-width="1.8"/><text x="26" y="132" text-anchor="middle" fill="#f6f1e7" font-size="13">¬x2</text>
-              <circle cx="150" cy="126" r="20" fill="#151d2e" stroke="#6eb5ff" stroke-width="1.8"/><text x="150" y="132" text-anchor="middle" fill="#f6f1e7" font-size="13">x3</text>
-
-              <circle cx="316" cy="24" r="20" fill="rgba(232,122,106,0.2)" stroke="#e87a6a" stroke-width="2.2"/><text x="316" y="30" text-anchor="middle" fill="#e87a6a" font-size="13" font-weight="700">¬x1</text>
-              <circle cx="254" cy="126" r="20" fill="#151d2e" stroke="#6eb5ff" stroke-width="1.8"/><text x="254" y="132" text-anchor="middle" fill="#f6f1e7" font-size="13">x2</text>
-              <circle cx="378" cy="126" r="21" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7" stroke-width="2.6"/><text x="378" y="132" text-anchor="middle" fill="#5fd3a7" font-size="14" font-weight="700">x3</text>
-
-              <circle cx="544" cy="24" r="20" fill="#151d2e" stroke="#6eb5ff" stroke-width="1.8"/><text x="544" y="30" text-anchor="middle" fill="#f6f1e7" font-size="13">¬x1</text>
-              <circle cx="482" cy="126" r="21" fill="rgba(95,211,167,0.22)" stroke="#5fd3a7" stroke-width="2.6"/><text x="482" y="132" text-anchor="middle" fill="#5fd3a7" font-size="13" font-weight="700">¬x2</text>
-              <circle cx="606" cy="126" r="20" fill="#151d2e" stroke="#6eb5ff" stroke-width="1.8"/><text x="606" y="132" text-anchor="middle" fill="#f6f1e7" font-size="13">¬x3</text>
-
-              <text x="88" y="168" text-anchor="middle" fill="#6eb5ff" font-size="13" font-weight="700">C1: {0,1,2}</text>
-              <text x="316" y="168" text-anchor="middle" fill="#6eb5ff" font-size="13" font-weight="700">C2: {3,4,5}</text>
-              <text x="544" y="168" text-anchor="middle" fill="#6eb5ff" font-size="13" font-weight="700">C3: {6,7,8}</text>
-            </g>
-
-            <line x1="108" y1="534" x2="764" y2="534" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
-            <text x="108" y="572" fill="#e4b363" font-size="16" font-weight="700">TWO STRUCTURAL INVARIANTS:</text>
-            <text x="108" y="606" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17.5">1. တြိဂံ ၁ ခုထဲက အများဆုံး ၁ မှတ်ပဲ ယူနိုင် → |S|=3 ဆိုရင် Clause တိုင်း ၁ မှတ်တိတိ!</text>
-            <text x="108" y="640" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17.5">2. Conflict edge ၆ ကြောင်း (0,3)(0,6)(1,4)(2,8)(4,7)(5,8)</text>
-            <text x="108" y="674" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17.5">   က x_i နဲ့ ¬x_i ကို တစ်ပြိုင်နက် တွဲမယူအောင် တား!</text>
-            <text x="108" y="716" fill="#5fd3a7" font-size="16" font-weight="700">Graph size: |V| = 3k = 9,  |E| ≤ 3k + (3k)² = Poly(n)!</text>
-            <text x="108" y="752" fill="#94a3b8" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17.5">Reduction ကိုယ်တိုင်က Polynomial time နဲ့ တည်ဆောက်နိုင်မှ တရားဝင် ≤_P ဖြစ်!</text>
-          </g>
-
-          <!-- Right column: Witness Verification & Complement VC Check -->
-          <text x="820" y="206" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · WITNESS TRACE &amp; VERTEX COVER COMPLEMENT</text>
-          <rect x="820" y="226" width="700" height="562" rx="12" fill="rgba(18,24,37,0.88)" stroke="rgba(242,237,228,0.14)" stroke-width="1.2"/>
-          <g font-family="ui-monospace,monospace">
-            <!-- Bad witness -->
-            <rect x="846" y="252" width="648" height="140" rx="10" fill="rgba(232,122,106,0.11)" stroke="#e87a6a" stroke-width="1.4"/>
-            <text x="870" y="286" fill="#e87a6a" font-size="17" font-weight="700">BAD WITNESS: {0, 3, 7}  →  { x1, ¬x1, ¬x2 }</text>
-            <text x="870" y="320" fill="#f6f1e7" font-size="15.5">Scan all 15 edges:  edge (0, 3) has BOTH 0 ∈ S and 3 ∈ S!</text>
-            <text x="870" y="356" fill="#e87a6a" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• x1 ကို True ရော False ပါ ပေးလို့မရ → O(E) Certifier ချက်ချင်း ပယ်ချ!</text>
-
-            <!-- Good witness -->
-            <rect x="846" y="414" width="648" height="168" rx="10" fill="rgba(95,211,167,0.11)" stroke="#5fd3a7" stroke-width="1.4"/>
-            <text x="870" y="448" fill="#5fd3a7" font-size="17" font-weight="700">GOOD WITNESS: S = {0, 5, 7}  →  { x1, x3, ¬x2 }</text>
-            <text x="870" y="482" fill="#f6f1e7" font-size="15.5">Scan 15 edges:  0 conflicts!  ⇒  Valid Independent Set k = 3 ✓</text>
-            <text x="870" y="514" fill="#6eb5ff" font-size="15.5">Truth assignment:  x1 = T,  x2 = F,  x3 = T</text>
-            <text x="870" y="546" fill="#cbd5e1" font-size="15">C1=(T∨T∨T)=T  ·  C2=(F∨F∨T)=T  ·  C3=(F∨T∨F)=T  ⇒  ALL SAT!</text>
-
-            <!-- Complement VC check -->
-            <rect x="846" y="604" width="648" height="158" rx="10" fill="rgba(184,156,247,0.11)" stroke="#b89cf7" stroke-width="1.4"/>
-            <text x="870" y="638" fill="#b89cf7" font-size="17" font-weight="700">COMPLEMENT DUALITY:  IS(k=3)  ⇔  VC(n−k = 6)</text>
-            <text x="870" y="672" fill="#f6f1e7" font-size="15.5">V \ S = { 1, 2, 3, 4, 6, 8 }  (6 nodes out of 9)</text>
-            <text x="870" y="706" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• Edge (u,v) တိုင်းမှာ u,v ၂ ခုလုံး S ထဲ မပါလို့ အနည်းဆုံး ၁ ခု V \ S ထဲ ပါ!</text>
-            <text x="870" y="738" fill="#5fd3a7" font-size="15.5" font-weight="700">⇒ V \ S touches ALL 15/15 edges!  (Exact Lab Verification)</text>
-          </g>
-
-          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: Kleinberg &amp; Tardos §8.1–8.2 · CLRS 4e §34.5.1–34.5.2 · DPV §8.2</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Same graph, three jobs</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">VERIFICATION &amp; REDUCTIONS</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    27    +    02</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Same graph, three jobs</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Decide</text>
+          <text x="996" y="387.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">Is there a set of 3?</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Find</text>
+          <text x="996" y="559.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">Give me the 3 names</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Check</text>
+          <text x="996" y="731.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">Do these 3 work?</text>
         </svg>
-
-    - id: s2b-reduction-pitfalls-and-2sat-vs-3sat
+    - id: clauses
       contentType: html
-      name: "Sharp P vs NPC Phase Transitions & The 3 Fatal Reduction Mistakes"
+      name: One true choice in each row
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg27e" cx="20%" cy="10%" r="92%">
-              <stop offset="0%" stop-color="#182236"/>
-              <stop offset="56%" stop-color="#0d1320"/>
-              <stop offset="100%" stop-color="#080c14"/>
-            </radialGradient>
-            <pattern id="grid27e" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <rect width="1600" height="900" fill="url(#bg27e)"/>
-          <rect width="1600" height="900" fill="url(#grid27e)"/>
-
-          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">SHARP PHASE TRANSITIONS &amp; PROOF DISCIPLINE · GAREY &amp; JOHNSON · KT §8.4</text>
-          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="38" font-weight="700">2-SAT (P) vs 3-SAT (NP-Complete) နယ်နိမိတ် နဲ့ Reduction အမှားကြီး ၃ ခု</text>
-          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-
-          <!-- Left column: Sharp Phase Transitions Table -->
-          <text x="80" y="206" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · TINY TWIST → EXPONENTIAL CLIFF (P vs NP-COMPLETE)</text>
-          <rect x="80" y="226" width="700" height="562" rx="12" fill="rgba(18,24,37,0.88)" stroke="rgba(242,237,228,0.14)" stroke-width="1.2"/>
-          <g font-family="ui-monospace,monospace" font-size="15.5">
-            <text x="108" y="264" fill="#5fd3a7" font-weight="700">IN P (POLYNOMIAL)</text>
-            <text x="456" y="264" fill="#e87a6a" font-weight="700">NP-COMPLETE (CLIFF!)</text>
-            <line x1="100" y1="280" x2="758" y2="280" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-
-            <text x="108" y="324" fill="#5fd3a7" font-weight="700">2-SAT  O(V + E)</text>
-            <text x="456" y="324" fill="#e87a6a" font-weight="700">3-SAT  (Cook-Levin)</text>
-            <text x="108" y="350" fill="#94a3b8" font-size="14">¬a → b single edge (SCC L20)</text>
-            <text x="456" y="350" fill="#94a3b8" font-size="14">¬a → (b ∨ c) branching!</text>
-            <line x1="100" y1="368" x2="758" y2="368" stroke="rgba(242,237,228,0.08)" stroke-width="1"/>
-
-            <text x="108" y="412" fill="#5fd3a7" font-weight="700">2-Coloring  O(V + E)</text>
-            <text x="456" y="412" fill="#e87a6a" font-weight="700">3-Coloring  (Karp 1972)</text>
-            <text x="108" y="438" fill="#94a3b8" font-size="14">Bipartite BFS check</text>
-            <text x="456" y="438" fill="#94a3b8" font-size="14">Register allocation NP-Hard</text>
-            <line x1="100" y1="456" x2="758" y2="456" stroke="rgba(242,237,228,0.08)" stroke-width="1"/>
-
-            <text x="108" y="500" fill="#5fd3a7" font-weight="700">Shortest Simple Path</text>
-            <text x="456" y="500" fill="#e87a6a" font-weight="700">Longest Simple Path</text>
-            <text x="108" y="526" fill="#94a3b8" font-size="14">Dijkstra / BF (Lesson 22)</text>
-            <text x="456" y="526" fill="#94a3b8" font-size="14">Includes Hamiltonian Path!</text>
-            <line x1="100" y1="544" x2="758" y2="544" stroke="rgba(242,237,228,0.08)" stroke-width="1"/>
-
-            <text x="108" y="588" fill="#5fd3a7" font-weight="700">Eulerian Tour  O(E)</text>
-            <text x="456" y="588" fill="#e87a6a" font-weight="700">Hamiltonian Cycle</text>
-            <text x="108" y="614" fill="#94a3b8" font-size="14">Visit every edge (even deg)</text>
-            <text x="456" y="614" fill="#94a3b8" font-size="14">Visit every vertex once</text>
-            <line x1="100" y1="632" x2="758" y2="632" stroke="rgba(242,237,228,0.08)" stroke-width="1"/>
-
-            <text x="108" y="676" fill="#5fd3a7" font-weight="700">Min-Cut  O(VE²)</text>
-            <text x="456" y="676" fill="#e87a6a" font-weight="700">Max-Cut  (Karp 1972)</text>
-            <text x="108" y="702" fill="#94a3b8" font-size="14">Edmonds-Karp (Lesson 24)</text>
-            <text x="456" y="702" fill="#94a3b8" font-size="14">0.878-Approx via SDP!</text>
-
-            <text x="108" y="756" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="18.5">• စကားလုံး ၁ လုံး (Min→Max, 2→3) ပြောင်းရုံနဲ့ Polynomial မှ Exponential ကွာ!</text>
-          </g>
-
-          <!-- Right column: 3 Fatal Reduction Mistakes -->
-          <text x="820" y="206" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · THE 3 FATAL REDUCTION PITFALLS (EXAM &amp; REVIEW)</text>
-          <rect x="820" y="226" width="700" height="562" rx="12" fill="rgba(18,24,37,0.88)" stroke="rgba(242,237,228,0.14)" stroke-width="1.2"/>
-          <g font-family="ui-monospace,monospace">
-            <rect x="846" y="252" width="648" height="148" rx="10" fill="rgba(232,122,106,0.11)" stroke="#e87a6a" stroke-width="1.3"/>
-            <text x="870" y="286" fill="#e87a6a" font-size="17" font-weight="700">PITFALL 1: REDUCING BACKWARDS (X ≤_P 3-SAT)</text>
-            <text x="870" y="324" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17">• X ကို 3-SAT ပြောင်းပြရုံနဲ့ "X ဟာ 3-SAT ထက် မခက်ဘူး" ပဲ ပြရာရောက်!</text>
-            <text x="870" y="358" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17">• မှန်ကန်ပုံ: ခက်ပြီးသား Known NPC (A) ကို Target X ထဲ ပြောင်းထည့် (A ≤_P X)!</text>
-
-            <rect x="846" y="422" width="648" height="154" rx="10" fill="rgba(228,179,99,0.10)" stroke="#e4b363" stroke-width="1.3"/>
-            <text x="870" y="456" fill="#e4b363" font-size="17" font-weight="700">PITFALL 2: PROVING ONLY ONE DIRECTION (⇒)</text>
-            <text x="870" y="494" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17">• YES(A) ⇒ YES(X) တစ်ဖက်တည်း ပြပြီး YES(X) ⇒ YES(A) မေ့ကျန်တတ်</text>
-            <text x="870" y="528" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17">• Conflict edge ၆ ကြောင်း မေ့ရင် UNSAT 3-SAT မှာတောင် IS(3) ထွက်သွားမယ်!</text>
-
-            <rect x="846" y="598" width="648" height="164" rx="10" fill="rgba(184,156,247,0.11)" stroke="#b89cf7" stroke-width="1.3"/>
-            <text x="870" y="632" fill="#b89cf7" font-size="17" font-weight="700">PITFALL 3: WEAK vs STRONG NP-COMPLETENESS</text>
-            <text x="870" y="670" fill="#f6f1e7" font-size="15.5">0/1 Knapsack DP O(n·W) = Pseudo-Poly (exp in log₂ W bits!)</text>
-            <text x="870" y="706" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17">• Knapsack က Weakly NPC (W သေးရင် DP ရ) · 3-SAT / VC / TSP က</text>
-            <text x="870" y="738" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="17">  Strongly NPC — ဂဏန်းသေးလည်း Poly-time မရှိ (P ≠ NP အောက်မှာ)!</text>
-          </g>
-
-          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: Garey &amp; Johnson (1979) Ch. 4 · Kleinberg &amp; Tardos §8.4 · CLRS 4e §34.3 &amp; §34.5</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>One true choice in each row</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">VERIFICATION &amp; REDUCTIONS</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    27    +    03</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">One true choice in each row</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Row 1</text>
+          <rect x="766.5" y="321.5" width="145" height="96" rx="14" fill="#adbcfa" stroke="#adbcfa" stroke-width="2"/><text x="839" y="388.31" fill="#0c1521" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">x1</text>
+          <rect x="923.5" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="996" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">¬x2</text>
+          <rect x="1080.5" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1153" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">x3</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Row 2</text>
+          <rect x="766.5" y="493.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="839" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">¬x1</text>
+          <rect x="923.5" y="493.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="996" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">x2</text>
+          <rect x="1080.5" y="493.5" width="145" height="96" rx="14" fill="#ff9e95" stroke="#ff9e95" stroke-width="2"/><text x="1153" y="560.31" fill="#0c1521" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">x3</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Row 3</text>
+          <rect x="766.5" y="665.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="839" y="732.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">¬x1</text>
+          <rect x="923.5" y="665.5" width="145" height="96" rx="14" fill="#6ee3c8" stroke="#6ee3c8" stroke-width="2"/><text x="996" y="732.31" fill="#0c1521" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">¬x2</text>
+          <rect x="1080.5" y="665.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1153" y="732.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">¬x3</text>
         </svg>
-
-    - id: s2-engineering-np-hard
+    - id: inverse
       contentType: html
-      name: "Senior Engineering Playbook — When Your Production Problem is NP-Hard"
+      name: Every edge must touch the rest
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg27b" cx="18%" cy="10%" r="92%">
-              <stop offset="0%" stop-color="#182236"/>
-              <stop offset="56%" stop-color="#0d1320"/>
-              <stop offset="100%" stop-color="#080c14"/>
-            </radialGradient>
-            <pattern id="grid27b" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <rect width="1600" height="900" fill="url(#bg27b)"/>
-          <rect width="1600" height="900" fill="url(#grid27b)"/>
-
-          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">SENIOR ENGINEERING · COPING WITH INTRACTABILITY IN PRODUCTION</text>
-          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">အလုပ်မှာ NP-Hard ပြဿနာ တွေ့ရင် Senior Engineer ဘာလုပ်သလဲ</text>
-          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-
-          <!-- Col 1: Exploit Structure & FPT -->
-          <text x="80" y="214" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">01 · EXPLOIT SPECIAL STRUCTURE &amp; FPT</text>
-          <text x="80" y="264" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22" font-weight="700">တကယ့် Data ဟာ Worst-Case မဟုတ်!</text>
-          <text x="80" y="306" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Tree / DAG ဖြစ်ရင် IS &amp; VC → O(V+E) DP</text>
-          <text x="80" y="340" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Bipartite ဖြစ်ရင် VC = Max-Flow (König's Thm)</text>
-          <text x="80" y="374" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• 2-SAT ဖြစ်ရင် Kosaraju SCC → O(V+E)!</text>
-
-          <line x1="80" y1="414" x2="500" y2="414" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
-
-          <text x="80" y="458" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">Fixed-Parameter Tractable (FPT)</text>
-          <text x="80" y="498" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">Vertex Cover: O(2^k · n)  (KT §10.1)</text>
-          <text x="80" y="538" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">n = 1,000,000 ဖြစ်ပေမယ့် k ≤ 20 ဆိုရင်</text>
-          <text x="80" y="570" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Branching + Kernelization နဲ့ မီလီစက္ကန့်ပိုင်း ရ!</text>
-
-          <line x1="540" y1="196" x2="540" y2="780" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-
-          <!-- Col 2: SAT/SMT & ILP Solvers -->
-          <text x="580" y="214" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">02 · MODERN SAT / SMT &amp; ILP SOLVERS</text>
-          <text x="580" y="264" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22" font-weight="700">NP-Complete ကို SAT/ILP ပြန်ပြောင်း!</text>
-          <text x="580" y="306" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Reduction ဟာ ခက်ကြောင်း ပြဖို့သာမက</text>
-          <text x="580" y="338" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">Solver ကြီးတွေဆီ ပို့ဖို့လည်း သုံးနိုင်ပါတယ်</text>
-
-          <line x1="580" y1="382" x2="1010" y2="382" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
-
-          <text x="580" y="426" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">CDCL SAT &amp; SMT (Z3, Kissat, CaDiCaL)</text>
-          <text x="580" y="464" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Package Dependency Solver (uv, Cargo, apt)</text>
-          <text x="580" y="498" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Hardware Verification &amp; AWS Zelkova IAM</text>
-
-          <text x="580" y="556" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">MILP / CP-SAT (OR-Tools, Gurobi)</text>
-          <text x="580" y="594" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Flight Crew Scheduling &amp; Cloud Bin-Packing</text>
-
-          <line x1="1060" y1="196" x2="1060" y2="780" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-
-          <!-- Col 3: Approximation & LP Relaxation -->
-          <text x="1100" y="214" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="2">03 · APPROXIMATION &amp; LP DUALITY</text>
-          <text x="1100" y="264" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22" font-weight="700">အတိအကျ အစား အာမခံချက်ရှိတဲ့ အနီးစပ်ဆုံး</text>
-          <text x="1100" y="306" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Vertex Cover: 2-Approx in O(V+E)</text>
-          <text x="1100" y="340" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Metric TSP: 1.5-Approx (Christofides)</text>
-          <text x="1100" y="374" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">• Knapsack: (1−ε) FPTAS in O(n³/ε)</text>
-
-          <line x1="1100" y1="414" x2="1520" y2="414" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
-
-          <text x="1100" y="458" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">WHY PROVING NP-HARD SAVES MONTHS</text>
-          <text x="1100" y="498" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">မန်နေဂျာကို "ကျွန်တော် ရှာမတွေ့သေးလို့"</text>
-          <text x="1100" y="532" fill="#cbd5e1" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">မဟုတ်ဘဲ "ဒါ 3-SAT လောက် ခက်ကြောင်း</text>
-          <text x="1100" y="566" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">သင်္ချာအရ သက်သေရှိလို့ Approximation</text>
-          <text x="1100" y="600" fill="#5fd3a7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="19">သို့မဟုတ် CP-SAT သုံးမယ်" လို့ ပြောနိုင်!</text>
-
-          <line x1="80" y1="826" x2="1520" y2="826" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: Kleinberg &amp; Tardos Ch. 8 &amp; 10 · DPV Ch. 8 · Garey &amp; Johnson (1979) · Google OR-Tools</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Every edge must touch the rest</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">VERIFICATION &amp; REDUCTIONS</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    27    +    04</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Every edge must touch the rest</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Pick</text>
+          <rect x="688" y="321.5" width="145" height="96" rx="14" fill="#adbcfa" stroke="#adbcfa" stroke-width="2"/><text x="760.5" y="388.31" fill="#0c1521" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">0</text>
+          <rect x="845" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="917.5" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">1</text>
+          <rect x="1002" y="321.5" width="145" height="96" rx="14" fill="#adbcfa" stroke="#adbcfa" stroke-width="2"/><text x="1074.5" y="388.31" fill="#0c1521" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">2</text>
+          <rect x="1159" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1231.5" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">3</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Rest</text>
+          <rect x="688" y="493.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="760.5" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">0</text>
+          <rect x="845" y="493.5" width="145" height="96" rx="14" fill="#ff9e95" stroke="#ff9e95" stroke-width="2"/><text x="917.5" y="560.31" fill="#0c1521" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">1</text>
+          <rect x="1002" y="493.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1074.5" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">2</text>
+          <rect x="1159" y="493.5" width="145" height="96" rx="14" fill="#ff9e95" stroke="#ff9e95" stroke-width="2"/><text x="1231.5" y="560.31" fill="#0c1521" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">3</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Rule</text>
+          <text x="996" y="731.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">no edge inside the pick</text>
         </svg>
-
-    - id: s3-recap
-      contentType: html
-      name: "Lesson 27 Recap & Bridge to Grand Finale Lesson 28"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg27c" cx="20%" cy="10%" r="92%">
-              <stop offset="0%" stop-color="#182236"/>
-              <stop offset="56%" stop-color="#0d1320"/>
-              <stop offset="100%" stop-color="#080c14"/>
-            </radialGradient>
-            <pattern id="grid27c" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <rect width="1600" height="900" fill="url(#bg27c)"/>
-          <rect width="1600" height="900" fill="url(#grid27c)"/>
-
-          <text x="80" y="74" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700" letter-spacing="3">LESSON 27 RECAP · NP-COMPLETENESS &amp; REDUCTIONS</text>
-          <text x="80" y="132" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="40" font-weight="700">သင်ခန်းစာ ၂၇ အနှစ်ချုပ် — Certifiers၊ 3-SAT Gadget နဲ့ Karp's Chain</text>
-          <line x1="80" y1="158" x2="1520" y2="158" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-
-          <text x="80" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">01 · P vs NP CERTIFIERS</text>
-          <text x="80" y="272" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">P = Poly-time ဖြေရှင်းနိုင် · NP = Poly-time Witness စစ်ဆေးနိုင် · NP-Complete = NP ထဲ အခက်ဆုံး</text>
-
-          <line x1="80" y1="306" x2="1520" y2="306" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
-
-          <text x="80" y="366" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="18" font-weight="700">02 · REDUCTION DIRECTION: KNOWN ≤_P TARGET</text>
-          <text x="80" y="406" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">NP-Complete ပြဖို့ (1) X ∈ NP ပြပြီး (2) ခက်ပြီးသား A ≤_P X ကို YES ⇔ YES သက်သေပြ</text>
-
-          <line x1="80" y1="440" x2="1520" y2="440" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
-
-          <text x="80" y="500" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">03 · 3-SAT ≤_P INDEPENDENT SET ≤_P VERTEX COVER</text>
-          <text x="80" y="540" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">Clause triangles + conflict edges ဖြင့် IS(3) = {0,5,7} ⇔ VC(6) = V\S (15/15 edges) သက်သေပြ</text>
-
-          <line x1="80" y1="574" x2="1520" y2="574" stroke="rgba(242,237,228,0.10)" stroke-width="1"/>
-
-          <text x="80" y="634" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">04 · ENGINEERING RESPONSE TO NP-HARDNESS</text>
-          <text x="80" y="674" fill="#f6f1e7" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="22">Special structure (Tree/2-SAT/FPT)၊ CDCL SAT / CP-SAT Solvers နဲ့ Provable Approximation</text>
-
-          <line x1="80" y1="734" x2="1520" y2="734" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-          <text x="80" y="778" fill="#e4b363" font-family="Noto Sans Myanmar,system-ui,sans-serif" font-size="21" font-weight="700">GRAND FINALE · LESSON 28 → Linear Programming Duality, 2-Approx Proofs &amp; Senior Playbook!</text>
-          <text x="80" y="860" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">SOURCES: Kleinberg &amp; Tardos Ch. 8 · CLRS 4e Ch. 34 · DPV Ch. 8 · Sipser Ch. 7 · Garey &amp; Johnson</text>
-        </svg>
-
   whiteboardAssets:
-    - {
-        id: np-title,
-        kind: text,
-        x: 265,
-        y: 162,
-        width: 820,
-        height: 46,
-        text: "2-Step NP-Completeness Proof (KT §8.4 · CLRS §34.3)",
-        fontSize: 36,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: np-b1,
-        kind: rectangle,
-        x: 265,
-        y: 232,
-        width: 390,
-        height: 146,
-        rounded: true,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: np-b1t,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 252,
-        width: 390,
-        height: 36,
-        text: "Step 1: X in NP",
-        fontSize: 28,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: np-b1f,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 304,
-        width: 390,
-        height: 36,
-        text: "Poly certifier V(x, w)",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: np-arr,
-        kind: freedraw,
-        stroke: arrow-right,
-        x: 660,
-        y: 288,
-        width: 42,
-        height: 32,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: np-b2,
-        kind: rectangle,
-        x: 708,
-        y: 232,
-        width: 380,
-        height: 146,
-        rounded: true,
-        strokeColor: "#6741d9",
-      }
-    - {
-        id: np-b2t,
-        kind: text,
-        align: center,
-        x: 708,
-        y: 252,
-        width: 380,
-        height: 36,
-        text: "Step 2: A <=_P X",
-        fontSize: 28,
-        strokeColor: "#6741d9",
-      }
-    - {
-        id: np-b2f,
-        kind: text,
-        align: center,
-        x: 708,
-        y: 304,
-        width: 380,
-        height: 36,
-        text: "Known NPC A -> Target X",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: np-bot,
-        kind: rectangle,
-        x: 265,
-        y: 416,
-        width: 823,
-        height: 184,
-        rounded: true,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: np-bot1,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 438,
-        width: 823,
-        height: 36,
-        text: "3-SAT -> IS: k triangles + (x_i, ~x_i) edges",
-        fontSize: 28,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: np-bot2,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 492,
-        width: 823,
-        height: 36,
-        text: "YES(3-SAT) <=> YES(IS of size k)  [BOTH WAYS!]",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: np-bot3,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 546,
-        width: 823,
-        height: 36,
-        text: "IS(k) <=> VC(n-k) via complement V \\ S! QED",
-        fontSize: 28,
-        strokeColor: "#e03131",
-      }
-
+    - id: why-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: A triangle per clause
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: why-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: at most 1 per triangle
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: why-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: Inside
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: why-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: why-step2
+      kind: text
+      x: 490
+      y: 319
+      width: 580
+      height: 50
+      text: no x and ¬x together
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: why-step2-1
+      kind: text
+      x: 285
+      y: 319
+      width: 204
+      height: 50
+      text: Across
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: why-step3
+      kind: text
+      x: 490
+      y: 393
+      width: 580
+      height: 50
+      text: one true per row
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: why-step3-1
+      kind: text
+      x: 285
+      y: 393
+      width: 204
+      height: 39
+      text: True ⇒ pick
+      fontSize: 28
+      strokeColor: "#1971c2"
+    - id: why-step4
+      kind: text
+      x: 490
+      y: 467
+      width: 580
+      height: 50
+      text: assign chosen signs
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: why-step4-1
+      kind: text
+      x: 285
+      y: 467
+      width: 204
+      height: 39
+      text: Pick ⇒ true
+      fontSize: 28
+      strokeColor: "#1971c2"
+    - id: why-step5
+      kind: text
+      x: 490
+      y: 541
+      width: 580
+      height: 50
+      text: k rows → k choices
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: why-step5-1
+      kind: text
+      x: 285
+      y: 541
+      width: 204
+      height: 50
+      text: Size
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: why-step5-2
+      kind: rectangle
+      x: 265
+      y: 529
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
+    - id: map-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: Use a solver for B
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: map-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: an instance of A
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: map-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: Given
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: map-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: map-step2
+      kind: text
+      x: 490
+      y: 335
+      width: 580
+      height: 50
+      text: A → B in poly time
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: map-step2-1
+      kind: text
+      x: 285
+      y: 335
+      width: 204
+      height: 50
+      text: Convert
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: map-step3
+      kind: text
+      x: 490
+      y: 425
+      width: 580
+      height: 50
+      text: yes ⇔ yes
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: map-step3-1
+      kind: text
+      x: 285
+      y: 425
+      width: 204
+      height: 50
+      text: Promise
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: map-step4
+      kind: text
+      x: 490
+      y: 515
+      width: 580
+      height: 50
+      text: answer B to answer A
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: map-step4-1
+      kind: text
+      x: 285
+      y: 515
+      width: 204
+      height: 50
+      text: Solve
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: map-step4-2
+      kind: rectangle
+      x: 265
+      y: 503
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
 build:
   voiceProfile: pocket-alba-v1
   seed: 9627
-
 runtime:
   kind: webcontainer
   adapterVersion: 1
@@ -949,393 +807,698 @@ runtime:
   runCommand: pnpm dev
   expectedPort: 5173
   environment: {}
-
 scenes:
-  - id: p-np-and-karp-chain
-    chapter: "P vs NP၊ Polynomial Reduction Direction နဲ့ Karp's 1972 Reduction Chain"
-    narration: >-
-      [[mark:s1-open]] မင်္ဂလာပါ။ နောက်ဆုံး Module 8 ရဲ့ သင်ခန်းစာ ၂၇ မှာ Kleinberg and Tardos Chapter 8၊
-      CLRS Chapter 34၊ DPV Chapter 8 နဲ့ Sipser Chapter 7 တို့ရဲ့ အမြင့်ဆုံး သီအိုရီဖြစ်တဲ့ P versus NP၊
-      Polynomial Reductions နဲ့ NP-Completeness ကို အခြေခံကနေ လေ့လာကြမယ်။
-      [[mark:s1-cls]] P ဆိုတာ Polynomial time နဲ့ တိုက်ရိုက် ဖြေရှင်းနိုင်တဲ့ ပြဿနာတွေ ဖြစ်ပြီး၊ NP ဆိုတာကတော့
-      အဖြေတစ်ခု Witness w ပေးလာရင် Polynomial time နဲ့ မှန်မမှန် စစ်ဆေးနိုင်တဲ့ ပြဿနာအစု ဖြစ်ပါတယ်။
-      NP-Complete ဆိုတာက NP ထဲမှာ အခက်ဆုံး ပြဿနာတွေဖြစ်ပြီး တစ်ခုကို မြန်မြန်ဖြေရှင်းနိုင်ရင် NP အားလုံး ပြေလည်သွားမှာပါ။
-      [[mark:s1-dir]] ဒီနေရာမှာ လူအများဆုံး မှားတတ်တဲ့ စည်းမျဉ်းက Reduction Direction ပါ — Target ပြဿနာ B ကို
-      NP-Hard ဖြစ်ကြောင်း သက်သေပြချင်ရင် ခက်ပြီးသား NP-Complete ပြဿနာ A ကို B ထဲ ပြောင်းထည့်ပြတဲ့
-      A less-than-or-equal-P B လားရာအတိုင်း အမြဲ ရေးရပါမယ်။
-      [[mark:s1-karp]] ညာဘက် Karp's Reduction Chain ကို ကြည့်ပါ — ၁၉၇၁ Cook-Levin Theorem က SAT ကို ပထမဆုံး
-      NP-Complete အဖြစ် သက်သေပြခဲ့ပြီး၊ အဲဒီကနေ 3-SAT၊ Independent Set၊ Vertex Cover၊ Set Cover နဲ့ TSP အထိ
-      Domino တန်းလို ဆက်တိုက် သက်သေပြသွားနိုင်ခဲ့တာ ဖြစ်ပါတယ်။
+  - id: seat
+    chapter: ဘယ်သူ့ကို ဘယ်တာဝန် ပေးလိုက်တာလဲ
+    narration: |
+      [[mark:hello]] စာမေးပွဲခန်းထဲမှာ ကပ်လျက် မဖြစ်အောင် နှစ်ယောက်ကို နေရာချချင်တယ်။ မျဉ်းဆက်ထားရင် အတူတူ မရွေးရဘူး။ ဆရာက သုညနဲ့ နှစ်လို့ ဖြေထားတယ်။ မှန်သလား စစ်ပေးပါ။
+      [[mark:first]] ဒီမှာ သုည။
+      [[mark:last]] ဒီမှာ နှစ်။ တစ်နေရာ ခြားထားတယ်။ နှစ်ယောက်ကို တိုက်ရိုက် ဆက်ထားတဲ့ မျဉ်း ရှိလား။
+      [[mark:edge]] ဒီမျဉ်းက တစ်နဲ့ နှစ်ကြား။ သုညဆီ မရောက်ဘူး။ အဖြေမှန်တယ်နော်။ ဒီလို အချင်းချင်း မဆက်တဲ့ အစုကို independent set လို့ ခေါ်တယ်။
+      [[mark:ask]] တခြားပုံတစ်ခုမှာ လူတွေ အများကြီး ပါလာရင် ဘာတာဝန် ခိုင်းလိုက်သလဲ အရင်ခွဲပါ။
+      [[mark:yes]] သုံးယောက် ရွေးလို့ ရသလား။ ရတယ်၊ မရဘူးပဲ ဖြေရမယ်။
+      [[mark:find]] ရတယ်ဆိုရင် ဘယ်သူတွေလဲ။ နာမည် ရှာပေးရမယ်။
+      [[mark:check]] နောက်တစ်မျိုးက နာမည် သုံးခု ရေးပေးထားတယ်။ သူတို့ကို တကယ် ရွေးလို့ရလား စစ်ပေးရုံပဲ။ အဖြေကို ကိုယ်တိုင် လိုက်ရှာစရာ မလိုဘူး။
     sources:
-      - {
-          title: "Kleinberg & Tardos — Algorithm Design, Ch. 8 (§8.1–8.5 NP-Completeness)",
-          url: "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/",
-        }
-      - {
-          title: "CLRS 4th ed. — Ch. 34 (NP-Completeness) & Sipser Ch. 7",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
+      - title: Kleinberg & Tardos — Algorithm Design, ch. 8 · Independent sets and vertex covers
+        url: https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259/9780321295354
     actions:
+      - at:
+          mark: hello
+        id: at-hello
+        type: slide.show
+        slideId: seats
       - id: start-runtime
         type: runtime.start
-        at: { mark: s1-open }
+        at:
+          mark: first
         timeoutMs: 45000
-        retry: { maxAttempts: 2, delayMs: 500 }
-      - { id: show-s1, type: slide.show, at: { mark: s1-open }, slideId: s1-p-np-reductions }
-      - { id: pt-cls, type: slide.point, at: { mark: s1-cls }, target: { x: 0.25, y: 0.36 } }
-      - { id: pt-dir, type: slide.point, at: { mark: s1-dir }, target: { x: 0.26, y: 0.70 } }
-      - { id: pt-karp, type: slide.point, at: { mark: s1-karp }, target: { x: 0.74, y: 0.50 } }
-
-  - id: three-sat-gadget-hand-trace
-    chapter: "လက်တွေ့ ဂဏန်းချတွက်ခြင်း — 9-Node 3-SAT Gadget နဲ့ Good vs Bad Witness"
-    narration: >-
-      [[mark:t1-open]] Whiteboard သက်သေပြချက် မသွားခင် ကျွန်တော်တို့ Lab ထဲက 3-SAT Formula အစစ်ကို
-      9-node, 15-edge Independent Set ဂရပ်အဖြစ် ဘယ်လို တည်ဆောက်သလဲ အသေးစိတ် ချတွက်ကြည့်မယ်။
-      [[mark:t1-tri]] ဘယ်ဘက်မှာ Clause ၃ ခု C1, C2, C3 အတွက် တြိဂံ ၃ ခု ဆွဲထားပါတယ်။ တြိဂံတစ်ခုထဲက ၃ မှတ်လုံး
-      ချိတ်နေတာမို့ Independent Set ထဲ တြိဂံတစ်ခုမှ အများဆုံး ၁ မှတ်ပဲ ယူနိုင်ပြီး k equals 3 ရဖို့ Clause တိုင်းက
-      ၁ မှတ်တိတိ ယူရပါမယ်။
-      [[mark:t1-conf]] တြိဂံတွေကြားမှာ x1 နဲ့ not x1၊ x2 နဲ့ not x2၊ x3 နဲ့ not x3 ကို ချိတ်ထားတဲ့ Conflict edge ၆ ကြောင်း
-      ထည့်ထားလို့ Bad witness 0, 3, 7 ဖြစ်တဲ့ x1, not x1, not x2 ကို ရွေးမိရင် edge 0, 3 မှာ တိုက်မိပြီး ချက်ချင်း
-      ပယ်ချခံရပါတယ်။
-      [[mark:t1-good]] Good witness S equals 0, 5, 7 ဖြစ်တဲ့ x1, x3, not x2 မှာတော့ Edge ၁၅ ကြောင်းလုံး Conflict ၀ ဖြစ်ပြီး
-      x1 True, x2 False, x3 True ဟာ Clause ၃ ခုလုံးကို ပြေလည်စေပါတယ်။
-      [[mark:t1-vc]] အဲဒီအပြင် ကျန်တဲ့ ၆ မှတ် V minus S ဖြစ်တဲ့ 1, 2, 3, 4, 6, 8 ဟာ Edge ၁၅ ကြောင်းလုံးကို ဖုံးအုပ်တဲ့
-      Vertex Cover ဖြစ်နေတာမို့ Independent Set k equals 3 နဲ့ Vertex Cover 6 ဟာ တစ်ခုနဲ့တစ်ခု တိတိကျကျ ညီမျှပါတယ်။
+        retry:
+          maxAttempts: 2
+          delayMs: 500
+      - at:
+          mark: first
+        id: at-first
+        type: slide.point
+        target:
+          x: 0.12812
+          y: 0.51111
+          width: 0.075
+          height: 0.13333
+      - at:
+          mark: last
+        id: at-last
+        type: slide.point
+        target:
+          x: 0.58688
+          y: 0.51111
+          width: 0.075
+          height: 0.13333
+      - at:
+          mark: edge
+        id: at-edge
+        type: slide.point
+        target:
+          x: 0.46687
+          y: 0.54111
+          width: 0.08375
+          height: 0.07333
+      - at:
+          mark: ask
+        id: at-ask
+        type: slide.show
+        slideId: questions
+      - at:
+          mark: yes
+        id: at-yes
+        type: slide.point
+        target:
+          x: 0.4068
+          y: 0.367
+          width: 0.4314
+          height: 0.08711
+      - at:
+          mark: find
+        id: at-find
+        type: slide.point
+        target:
+          x: 0.41734
+          y: 0.55811
+          width: 0.41033
+          height: 0.08711
+      - at:
+          mark: check
+        id: at-check
+        type: slide.point
+        target:
+          x: 0.44894
+          y: 0.74922
+          width: 0.34712
+          height: 0.08711
+  - id: class
+    chapter: မြန်မြန် စစ်လို့ရတာ ဘာကို ပြောတာလဲ
+    narration: |
+      [[mark:p]] အခု ပုံနဲ့ လိုချင်တဲ့ လူရေ နှစ်ခုလုံးကို ပြောင်းလို့ရတယ်လို့ ယူပါ။ အဖြေ ရှိမရှိကို input အရွယ်ရဲ့ သတ်မှတ်ထားတဲ့ ထပ်ကိန်း တစ်ခုအတွင်း အချိန်နဲ့ ဖြေနိုင်ရင် P လို့ ခေါ်တဲ့ အုပ်စုထဲ ပါတယ်။
+      [[mark:np]] NP ကတော့ ရတယ်ဆိုတဲ့ အဖြေအတွက် အရှည်လည်း အဲဒီလို ကန့်သတ်ထားတဲ့ အထောက်အထား ရှိပြီး စစ်ရတဲ့အချိန်လည်း အဲဒီလို ကန့်သတ်လို့ ရတာ။ မရတဲ့ ကိစ္စကို ရတယ်လို့ လိမ်ပြလို့ မရရဘူး။
+      [[mark:easy]] ကိုယ်တိုင် ဖြေတတ်ပြီးသားဆိုရင် အထောက်အထား မဖတ်ဘဲတောင် ဖြေပြီး စစ်လို့ရတယ်။ ဒါကြောင့် P ထဲက အကုန် NP ထဲမှာ ပါတယ်။
+      [[mark:openquestion]] ပြောင်းပြန်ရော။ မြန်မြန် စစ်လို့ရသမျှကို မြန်မြန်လည်း ဖြေလို့ ရသလား။ ဒါကို မသိသေးပါဘူး။ ဒီနေ့ ပြမယ့် ဥပမာကလည်း အဲဒီမေးခွန်းရဲ့ အဖြေ မဟုတ်ဘူးနော်။
     sources:
-      - {
-          title: "Kleinberg & Tardos — §8.1–8.2 (3-SAT ≤_P Independent Set & Vertex Cover Complement)",
-          url: "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/",
-        }
+      - title: Dasgupta, Papadimitriou & Vazirani — Algorithms, §§8.1–8.3 · Witnesses, NP-completeness and reductions
+        url: https://people.eecs.berkeley.edu/~vazirani/algorithms/chap8.pdf
     actions:
-      - { id: close-s1, type: slide.close, at: { mark: t1-open } }
-      - {
-          id: show-s1b,
-          type: slide.show,
-          at: { mark: t1-open },
-          slideId: s1b-3sat-gadget-hand-trace,
-        }
-      - { id: pt-t1-tri, type: slide.point, at: { mark: t1-tri }, target: { x: 0.27, y: 0.44 } }
-      - { id: pt-t1-conf, type: slide.point, at: { mark: t1-conf }, target: { x: 0.72, y: 0.36 } }
-      - { id: pt-t1-good, type: slide.point, at: { mark: t1-good }, target: { x: 0.72, y: 0.54 } }
-      - { id: pt-t1-vc, type: slide.point, at: { mark: t1-vc }, target: { x: 0.72, y: 0.74 } }
-
-  - id: two-step-npc-proof-whiteboard
-    chapter: "Whiteboard သက်သေပြချက် — NP-Complete ဖြစ်ကြောင်း အဆင့် ၂ ဆင့်နဲ့ 3-SAT Gadget"
-    narration: >-
-      [[mark:wb-open]] ခုနက 9-node ဂရပ်တည်ဆောက်ပုံကို ယေဘုယျ သင်္ချာသက်သေပြချက်အဖြစ် ဘယ်လို ရေးမလဲ —
-      ပြဿနာအသစ် X တစ်ခုကို NP-Complete ဖြစ်ကြောင်း တရားဝင် သက်သေပြနည်း အဆင့် ၂ ဆင့်ကို Whiteboard ပေါ်မှာ ရေးပြမယ်။
-      [[mark:wb-b1]] ပထမအဆင့် — X ဟာ NP ထဲမှာ ပါကြောင်း ပြရမယ်။ Witness w တစ်ခု ပေးလာရင် Polynomial time နဲ့
-      စစ်ဆေးနိုင်တဲ့ Certifier V of x comma w ရှိကြောင်း ဖော်ပြရုံပါပဲ။
-      [[mark:wb-b2]] ဒုတိယအဆင့် — ခက်ပြီးသား NP-Complete ပြဿနာ A ကို Target X ဆီ Polynomial time နဲ့
-      ပြောင်းပေးမယ့် Reduction A less-than-or-equal-P X ကို တည်ဆောက်ရပါမယ်။
-      [[mark:wb-bot]] 3-SAT ကနေ Independent Set ပြောင်းဖို့ Clause k ခုအတွက် တြိဂံ k ခု တည်ဆောက်ပြီး
-      ဆန့်ကျင်ဘက် Literal x_i နဲ့ not x_i ကြား Conflict edge ဆွဲလိုက်မယ်။ 3-SAT အဖြေရှိခြင်းဟာ အရွယ် k ရှိတဲ့
-      Independent Set ရှိခြင်းနဲ့ နှစ်ဖက်စလုံး တူညီပြီး၊ Complement V minus S ယူလိုက်တာနဲ့ Vertex Cover
-      အရွယ် n minus k ပါ ချက်ချင်း သက်သေပြပြီး ဖြစ်သွားပါတယ်။
+      - at:
+          mark: p
+        id: at-p
+        type: slide.point
+        target:
+          x: 0.4068
+          y: 0.367
+          width: 0.4314
+          height: 0.08711
+      - at:
+          mark: np
+        id: at-np
+        type: slide.point
+        target:
+          x: 0.44894
+          y: 0.74922
+          width: 0.34712
+          height: 0.08711
+      - at:
+          mark: easy
+        id: at-easy
+        type: slide.point
+        target:
+          x: 0.4068
+          y: 0.367
+          width: 0.4314
+          height: 0.08711
+      - at:
+          mark: openquestion
+        id: at-openquestion
+        type: slide.point
+        target:
+          x: 0.41734
+          y: 0.55811
+          width: 0.41033
+          height: 0.08711
+  - id: triangles
+    chapter: စည်းကမ်း သုံးကြောင်းကို ပုံပြောင်းမယ်
+    narration: |
+      [[mark:switches]] မီးခလုတ် သုံးခုကို ဖွင့်ပိတ်လုပ်ရမယ်။ အတန်းတိုင်းမှာ အနည်းဆုံး တစ်ချက်စီ မှန်ရမယ်။ ပထမအတန်းကို ဖတ်ပြမယ်။
+      [[mark:row]] ပထမခလုတ် ဖွင့်၊ ဒုတိယခလုတ် ပိတ်၊ တတိယခလုတ် ဖွင့်။
+      [[mark:one]] ဒီသုံးခုလုံး လိုတာ မဟုတ်ဘူး။ ပထမခလုတ် ဖွင့်ထားတာနဲ့ ပထမအတန်း ကျေနပ်ပြီ။
+      [[mark:opposite]] ဒုတိယ အတန်းမှာ ဒီသင်္ကေတက ပထမခလုတ် ပိတ်ထားတာကို ဆိုလိုတယ်။ ခုနက ဖွင့်ထားလို့ ဒီတစ်ခုတော့ ရွေးလို့ မရဘူး။
+      [[mark:other]] ဒါပေမယ့် တတိယခလုတ် ဖွင့်ရင် ဒီအတန်းလည်း အဆင်ပြေတယ်။
+      [[mark:third]] ဒုတိယခလုတ် ပိတ်ပေးလိုက်ရင် တတိယအတန်းပါ မှန်ပြီ။ ဒီလို ရွေးစရာ သုံးခုစီ ပါတဲ့ ပြဿနာကို three SAT လို့ ခေါ်တယ်။
+      [[mark:why]] ဒီမီးခလုတ် မေးခွန်းကို ခုနက ထိုင်ခုံ ရွေးရတဲ့ မေးခွန်းအဖြစ် ပြောင်းလို့ရတယ်။ အတန်းတစ်တန်းကို တြိဂံတစ်ခု ဆွဲမယ်။
+      [[mark:inside]] ထောင့်သုံးခုက အချင်းချင်း ဆက်ထားတယ်။ ဒါကြောင့် တစ်တန်းမှာ အများဆုံး တစ်ခုပဲ ယူလို့ရတယ်။
+      [[mark:across]] အတန်းမတူပေမယ့် ခလုတ်တစ်ခုတည်းကို ဖွင့်ခိုင်းတာနဲ့ ပိတ်ခိုင်းတာကိုပါ မျဉ်းတစ်ကြောင်း ဆက်ထားမယ်။
+      [[mark:forward]] ခလုတ်တွေ ဖြေပြီးသားဆိုရင် တစ်တန်းစီမှာ မှန်တဲ့တစ်ခု ရွေးပေးပါ။ ဖွင့်နဲ့ ပိတ် တစ်ပြိုင်တည်း မမှန်နိုင်လို့ အဲဒီရွေးထားတာချင်း မျဉ်းမရှိဘူး။
+      [[mark:reverse]] ပြောင်းပြန်က အရေးကြီးတယ်။ မျဉ်းမဆက်ထားတဲ့ သုံးနေရာ ရခဲ့ရင် တြိဂံတိုင်းက တစ်ခုစီ ဖြစ်ရမယ်။ သူတို့ပြောသလို ခလုတ်လှည့်ပေးလိုက်။ တစ်ခုနဲ့ တစ်ခု မငြိဘူး။
+      [[mark:general]] အတန်း ဘယ်နှခုရှိရှိ အတန်းရေနဲ့ ညီတဲ့ အစုတစ်ခု ရှိမရှိပဲ မေးရတော့မယ်။ မပါတဲ့ ခလုတ်တွေက ကြိုက်သလို ထားလို့ရတယ်။
     sources:
-      - {
-          title: "Kleinberg & Tardos — §8.2 (3-SAT ≤_P Independent Set) & §8.4 (Proving NP-Completeness)",
-          url: "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/",
-        }
-      - {
-          title: "DPV — Algorithms, §8.2 (The Reductions)",
-          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms/chap8.pdf",
-        }
+      - title: Jeff Erickson — Algorithms, ch. 12 · NP-hardness and the direction of a reduction
+        url: https://jeffe.cs.illinois.edu/teaching/algorithms/book/12-nphard.pdf
+      - title: Kleinberg & Tardos — Algorithm Design, ch. 8 · Independent sets and vertex covers
+        url: https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259/9780321295354
     actions:
-      - { id: close-s1b, type: slide.close, at: { mark: wb-open } }
-      - {
-          id: wb-title,
-          type: whiteboard.apply,
-          at: { mark: wb-open },
-          open: true,
-          upsertIds: [np-title],
-          drawMs: 700,
-        }
-      - {
-          id: wb-b1,
-          type: whiteboard.apply,
-          at: { mark: wb-b1 },
-          upsertIds: [np-b1, np-b1t, np-b1f],
-          drawMs: 1100,
-        }
-      - {
-          id: wb-b2,
-          type: whiteboard.apply,
-          at: { mark: wb-b2 },
-          upsertIds: [np-arr, np-b2, np-b2t, np-b2f],
-          drawMs: 1300,
-        }
-      - {
-          id: wb-bot,
-          type: whiteboard.apply,
-          at: { mark: wb-bot },
-          upsertIds: [np-bot, np-bot1, np-bot2, np-bot3],
-          drawMs: 1300,
-        }
-
-  - id: phase-transitions-and-pitfalls
-    chapter: "2-SAT vs 3-SAT နယ်နိမိတ်၊ Reduction အမှားကြီး ၃ ခုနဲ့ Lab ဖွင့်ခြင်း"
-    narration: >-
-      [[mark:t2-open]] Live Lab မဖွင့်ခင် Senior Engineer တွေနဲ့ စာမေးပွဲဖြေသူတွေ အမှားများဆုံးဖြစ်တဲ့
-      P နဲ့ NP-Complete ကြား ပါးလွှာတဲ့ နယ်နိမိတ်နဲ့ Reduction အမှားကြီး ၃ ခုကို ကြည့်ကြမယ်။
-      [[mark:t2-edge]] ဘယ်ဘက်ဇယားကို ကြည့်ပါ — 2-SAT ဟာ သင်ခန်းစာ ၂၀ SCC နဲ့ O of V plus E ရပေမယ့် 3-SAT က
-      NP-Complete ဖြစ်သွားတယ်။ 2-Coloring၊ Shortest Path၊ Eulerian Tour နဲ့ Min-Cut အားလုံး Polynomial ဖြစ်ပေမယ့်
-      3-Coloring၊ Longest Simple Path၊ Hamiltonian Cycle နဲ့ Max-Cut တို့ကတော့ Exponential ချောက်ကမ်းပါး ဖြစ်သွားပါတယ်။
-      [[mark:t2-pit]] ညာဘက်မှာ Reduction အမှား ၃ ခုကို သတိထားပါ — တစ်၊ ပြောင်းပြန် X less-than-or-equal-P 3-SAT ရေးမိရင်
-      ခက်ကြောင်း လုံးဝ သက်သေမပြနိုင်ပါဘူး။ နှစ်၊ နှစ်ဖက်စလုံး if-and-only-if မပြရင် Conflict edge မေ့သလို မှားသွားမယ်။
-      သုံး၊ 0/1 Knapsack O of n W ဟာ Weakly NP-Complete Pseudo-Polynomial ပဲဖြစ်ပြီး 3-SAT နဲ့ Vertex Cover ကတော့
-      Strongly NP-Complete ဖြစ်ပါတယ်။
-      [[mark:open-lab]] အခု Interactive 3-SAT Clause-Gadget Reduction Lab ကို ဖွင့်ပြီး တြိဂံ ၃ ခု ၉ မှတ် ၁၅ ကြိုး
-      ဂရပ်ပေါ်မှာ Conflict edge က မှားတဲ့ Assignment ကို ဘယ်လို တားသလဲနဲ့ O of E NP Verifier ကုဒ်ကို
-      အဆင့်နှစ်ဆင့်ခွဲကာ ကိုယ်တိုင် ရေးသား စစ်ဆေးကြမယ်။
+      - at:
+          mark: switches
+        id: at-switches
+        type: slide.show
+        slideId: clauses
+      - at:
+          mark: row
+        id: at-row
+        readUntil: one
+        type: slide.point
+        target:
+          x: 0.47906
+          y: 0.35722
+          width: 0.28687
+          height: 0.10667
+      - at:
+          mark: one
+        id: at-one
+        type: slide.point
+        target:
+          x: 0.47906
+          y: 0.35722
+          width: 0.09062
+          height: 0.10667
+      - at:
+          mark: opposite
+        id: at-opposite
+        type: slide.point
+        target:
+          x: 0.47906
+          y: 0.54833
+          width: 0.09062
+          height: 0.10667
+      - at:
+          mark: other
+        id: at-other
+        type: slide.point
+        target:
+          x: 0.67531
+          y: 0.54833
+          width: 0.09062
+          height: 0.10667
+      - at:
+          mark: third
+        id: at-third
+        type: slide.point
+        target:
+          x: 0.57719
+          y: 0.73944
+          width: 0.09062
+          height: 0.10667
+      - id: leave-why
+        type: slide.close
+        at:
+          mark: why
+      - at:
+          mark: why
+        id: at-why
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - why-title
+        drawMs: 670
+      - at:
+          mark: inside
+        id: at-inside
+        type: whiteboard.apply
+        upsertIds:
+          - why-step1
+          - why-step1-1
+          - why-step1-2
+        drawMs: 1275
+      - at:
+          mark: across
+        id: at-across
+        type: whiteboard.apply
+        upsertIds:
+          - why-step2
+          - why-step2-1
+        drawMs: 850
+      - at:
+          mark: forward
+        id: at-forward
+        type: whiteboard.apply
+        upsertIds:
+          - why-step3
+          - why-step3-1
+        drawMs: 850
+      - at:
+          mark: reverse
+        id: at-reverse
+        type: whiteboard.apply
+        upsertIds:
+          - why-step4
+          - why-step4-1
+        drawMs: 850
+      - at:
+          mark: general
+        id: at-general
+        type: whiteboard.apply
+        upsertIds:
+          - why-step5
+          - why-step5-1
+          - why-step5-2
+        drawMs: 1275
+  - id: direction
+    chapter: ဘယ်သူ့ကို သုံးပြီး ဘယ်သူ့ကို ဖြေနေတာလဲ
+    narration: |
+      [[mark:map]] တစ်ခါတလေ ဒီမြားကို လှည့်ပြောင်း ရေးမိတတ်တယ်။ လက်ထဲမှာ ဘာရှိပြီး ဘာကို သူများဆီ သွားမေးမှာလဲ စဉ်းစားပါ။
+      [[mark:given]] ကိုယ့်ဆီ လာအပ်တာ မီးခလုတ်မေးခွန်း။
+      [[mark:convert]] ကိုယ် ပြောင်းပေးတာ ထိုင်ခုံပုံ။ တစ်ကြောင်းကို ထောင့်သုံးခုစီ။ မတည့်တဲ့ အတွဲ စစ်ဖို့ အများဆုံး အစက်ချင်း အတွဲတိုင်းကို စစ်ရုံပဲ။
+      [[mark:iff]] မူလအဖြေ ရတယ်ဆို ပုံထဲမှာလည်း ရတယ်။ ပုံထဲ ရတယ်ဆို မူလမှာလည်း ရတယ်။ နှစ်ဘက်လုံး ပြပြီးပြီ။
+      [[mark:solver]] ဒါကြောင့် ထိုင်ခုံရွေးတာ ဖြေပေးမယ့်သူ ရှိရင် မူလမီးခလုတ် ပြဿနာကိုပါ ဖြေနိုင်မယ်။ ဒီမြားက သုံးချင်တဲ့ ဖြေစက်ဘက်ကို ဦးတည်တယ်။
     sources:
-      - {
-          title: "Garey & Johnson (1979) — Ch. 4 (Strong vs Weak NP-Completeness)",
-          url: "https://dl.acm.org/doi/book/10.5555/574848",
-        }
-      - {
-          title: "Kleinberg & Tardos — §8.4 (Reduction Proof Pitfalls)",
-          url: "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/",
-        }
+      - title: Jeff Erickson — Algorithms, ch. 12 · NP-hardness and the direction of a reduction
+        url: https://jeffe.cs.illinois.edu/teaching/algorithms/book/12-nphard.pdf
+      - title: Dasgupta, Papadimitriou & Vazirani — Algorithms, §§8.1–8.3 · Witnesses, NP-completeness and reductions
+        url: https://people.eecs.berkeley.edu/~vazirani/algorithms/chap8.pdf
     actions:
-      - { id: wb-close, type: whiteboard.apply, at: { mark: t2-open }, open: false }
-      - {
-          id: show-s2b,
-          type: slide.show,
-          at: { mark: t2-open },
-          slideId: s2b-reduction-pitfalls-and-2sat-vs-3sat,
-        }
-      - { id: pt-t2-edge, type: slide.point, at: { mark: t2-edge }, target: { x: 0.27, y: 0.50 } }
-      - { id: pt-t2-pit, type: slide.point, at: { mark: t2-pit }, target: { x: 0.72, y: 0.52 } }
-      - { id: close-s2b, type: slide.close, at: { mark: open-lab } }
+      - id: leave-map
+        type: whiteboard.apply
+        at:
+          mark: map
+        open: false
+      - at:
+          mark: map
+        id: at-map
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - map-title
+        drawMs: 670
+      - at:
+          mark: given
+        id: at-given
+        type: whiteboard.apply
+        upsertIds:
+          - map-step1
+          - map-step1-1
+          - map-step1-2
+        drawMs: 1275
+      - at:
+          mark: convert
+        id: at-convert
+        type: whiteboard.apply
+        upsertIds:
+          - map-step2
+          - map-step2-1
+        drawMs: 850
+      - at:
+          mark: iff
+        id: at-iff
+        type: whiteboard.apply
+        upsertIds:
+          - map-step3
+          - map-step3-1
+        drawMs: 850
+      - at:
+          mark: solver
+        id: at-solver
+        type: whiteboard.apply
+        upsertIds:
+          - map-step4
+          - map-step4-1
+          - map-step4-2
+        drawMs: 1275
+  - id: verify
+    chapter: ပေးထားတဲ့ စာရင်းကို တကယ် စစ်မယ်
+    narration: |
+      [[mark:lab]] အခု တြိဂံ သုံးခုကို ဖွင့်မယ်။ မျဉ်းတွေ များတော့ တစ်ပုံလုံးကြည့်ရင် ရှုပ်တယ်။ အရင်ဆုံး ဘယ်ဘက်ဆုံး ထိပ်နှစ်ခုကိုပဲ ညွှန်ပြမယ်။
+      [[mark:bad]] အခု ရွေးထားတာ သုံးနေရာ။ တစ်တန်း တစ်ခုစီလည်း မှန်တယ်။ ဒါတောင် ဘာများ မှားနေသလဲ။
+      [[mark:a]] ပထမခလုတ် ဖွင့်ခိုင်းတယ်။
+      [[mark:b]] ဒီနေရာက အဲဒီခလုတ်ကိုပဲ ပိတ်ခိုင်းတယ်။ တိုက်ရိုက် ငြိနေတယ်။
+      [[mark:good]] အလယ် တြိဂံထဲက တစ်ခုတည်း ပြောင်းရွေးမယ်။
+      [[mark:new]] တတိယခလုတ် ဖွင့်ထားရင် ရပြီ။ အဲဒီသုံးနေရာကြားမှာ မျဉ်း မရှိတော့ဘူး။
+      [[mark:trybad]] အောက်က စစ်ပေးတဲ့ ကုဒ်ကို စမ်းမယ်။ မှန်တဲ့အဖြေနဲ့ မှားတဲ့အဖြေ နှစ်ခုလုံး ပေးလိုက်မယ်။
+      [[mark:accepted]] နှစ်ခုလုံးကို လက်ခံလိုက်တယ်။ ဘယ်စည်းကမ်း ပျောက်နေလဲ။
+      [[mark:range]] နံပါတ်တွေ တကယ် ရှိတဲ့ အစက် ဖြစ်ရမယ်။ နံပါတ်တစ်ခု ထပ်ရေးပြီးလည်း လူရေ တိုးလို့ မရဘူး။
+      [[mark:count]] ဒါပေမယ့် ငြိတဲ့ အတွဲရေကို သုညလို့ပဲ ထားထားတယ်။
+      [[mark:type]] လမ်းတစ်ကြောင်းချင်းစီရဲ့ အစွန်း နှစ်ဖက်လုံးကို ရွေးထားလား စစ်မယ်။ ရွေးထားခဲ့ရင် အမှား တစ်ခု ရေမယ်။
+      [[mark:run]] နှစ်ခုလုံး ပြန်ပေးကြည့်မယ်။ အခု ဘယ်သူ့ကို လက်ခံသလဲ။
+      [[mark:valid]] သုံးခုလုံး မငြိတဲ့ စာရင်းကိုပဲ လက်ခံတယ်။ အဲဒီလို စစ်ပေးလို့ရတာနဲ့ အရင် ပြောင်းပြခဲ့တာ နှစ်ခု ပေါင်းကြည့်ပါ။
+      [[mark:class]] three SAT ဟာ NP complete ဖြစ်ပြီးသားလို့ ယူသုံးရင် ဒီ independent set မေးခွန်းလည်း NP complete ဖြစ်တယ်။ အခု ဘေးမှာ ပြထားတဲ့ ခြောက်ကရော ဘာလဲ။
+    sources:
+      - title: Dasgupta, Papadimitriou & Vazirani — Algorithms, §§8.1–8.3 · Witnesses, NP-completeness and reductions
+        url: https://people.eecs.berkeley.edu/~vazirani/algorithms/chap8.pdf
+      - title: Kleinberg & Tardos — Algorithm Design, ch. 8 · Independent sets and vertex covers
+        url: https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259/9780321295354
+    actions:
+      - id: leave-lab
+        type: whiteboard.apply
+        at:
+          mark: lab
+        open: false
       - id: wait-ready
         type: runtime.waitForReady
-        at: { mark: open-lab }
+        at:
+          mark: lab
         timeoutMs: 30000
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: open-preview
         type: preview.open
-        at: { afterAction: wait-ready }
+        at:
+          afterAction: wait-ready
         timeoutMs: 10000
         mode: docked
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: expect-lab-title
         type: expect.preview
-        at: { afterAction: open-preview }
+        at:
+          afterAction: open-preview
         timeoutMs: 5000
-        target: { by: testId, value: lab-title }
-        textContains: "3-SAT"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: lab-title
+        textContains: 3-SAT
+        retry:
+          maxAttempts: 3
+          delayMs: 250
       - id: collapse-dock
         type: runtime.collapseDock
-        at: { afterAction: expect-lab-title }
-
-  - id: live-gadget-conflict-exploration
-    chapter: "လက်တွေ့ Lab အပိုင်း ၁ — 3-SAT Clause-Gadget Conflict Check နဲ့ Stub Baseline"
-    narration: >-
-      [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်းမှာ Clause ၃ ခု C1, C2, C3 အတွက် တြိဂံ ၃ ခုနဲ့
-      အဝါရောင်မျဉ်းပြတ် Consistency Conflict edge ၆ ကြောင်း — စုစုပေါင်း ၁၅ ကြိုးကို မြင်နေရပါပြီ။
-      [[mark:l1-bad]] Conflict Pick ခလုတ်ကို နှိပ်လိုက်မယ် — C1 ထဲက x1 နဲ့ C2 ထဲက not x1 ကို တွဲရွေးလိုက်တာနဲ့
-      အနီရောင် Conflict edge ပေါ်လာပြီး x1 ကို တစ်ပြိုင်နက် အမှန်ရော အမှားပါ ပေးလို့မရကြောင်း တားမြစ်လိုက်ပါတယ်။
-      [[mark:l1-good]] အခု Valid IS ခလုတ်ကို နှိပ်လိုက်မယ် — x1, x3 နဲ့ not x2 ကို ရွေးလိုက်တာနဲ့ ကြားမှာ
-      Edge တစ်ကြောင်းမှ မရှိတဲ့ Independent Set k equals 3 ရပြီး x1 True, x2 False, x3 True ဟာ 3-SAT
-      Clause ၃ ခုလုံးကို ပြေလည်စေပါတယ်။
-      [[mark:l1-v1]] အောက်ဘက်က NP Verifier မှာ Verify Witness နှိပ်ကြည့်မယ် — Stub ဖြစ်နေသေးလို့
-      စစ်ဆေးမှု မလုပ်သေးပါဘူး။ နောက်အခန်းမှာ O of E Certifier အစစ်ကို ရေးကြမယ်။
-    sources:
-      - {
-          title: "Kleinberg & Tardos — §8.2 (3-SAT Clause-Gadget Visualization)",
-          url: "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/",
-        }
-    actions:
-      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
-      - {
-          id: pt-gad,
-          type: preview.point,
-          at: { mark: l1-open },
-          target: { by: testId, value: gadget-panel },
-        }
+        at:
+          afterAction: expect-lab-title
       - id: click-bad
         type: preview.click
-        at: { mark: l1-bad }
+        at:
+          mark: bad
         timeoutMs: 5000
-        target: { by: testId, value: bad-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: bad-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-bad
         type: expect.preview
-        at: { afterAction: click-bad }
+        at:
+          afterAction: click-bad
         timeoutMs: 5000
-        target: { by: testId, value: gadget-meta }
-        textContains: "CONFLICT"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: gadget-meta
+        textContains: CONFLICT
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: a
+        id: at-a
+        type: preview.point
+        target:
+          by: testId
+          value: node-0
+      - at:
+          mark: b
+        id: at-b
+        type: preview.point
+        target:
+          by: testId
+          value: node-3
       - id: click-good
         type: preview.click
-        at: { mark: l1-good }
+        at:
+          mark: good
         timeoutMs: 5000
-        target: { by: testId, value: good-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: good-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-good
         type: expect.preview
-        at: { afterAction: click-good }
+        at:
+          afterAction: click-good
         timeoutMs: 5000
-        target: { by: testId, value: gadget-meta }
-        textContains: "VALID IS"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: gadget-meta
+        textContains: VALID IS
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: new
+        id: at-new
+        type: preview.point
+        target:
+          by: testId
+          value: node-5
       - id: click-v1
         type: preview.click
-        at: { mark: l1-v1 }
+        at:
+          mark: trybad
         timeoutMs: 5000
-        target: { by: testId, value: run-ver-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: run-ver-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-stub
         type: expect.preview
-        at: { afterAction: click-v1 }
+        at:
+          afterAction: click-v1
         timeoutMs: 5000
-        target: { by: testId, value: is-val }
-        textContains: "STUB"
-        retry: { maxAttempts: 3, delayMs: 250 }
-
-  - id: live-np-verifier-code
-    chapter: "လက်တွေ့ Lab အပိုင်း ၂ — O(E) Polynomial NP Certifier နဲ့ Vertex Cover Complement ကုဒ်"
-    narration: >-
-      [[mark:l1-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက verifyWitness ဖန်ရှင်ကို ကြည့်ပါ။
-      NP အတန်းအစားရဲ့ အဓိပ္ပာယ်အတိုင်း Polynomial time O of E နဲ့ Witness စစ်ဆေးတဲ့ Certifier ကို ရေးကြမယ်။
-      [[mark:l1-type]] Edge ၁၅ ကြောင်းလုံးကို O of E တစ်ခေါက်တည်း ဖြတ်စစ်ပြီး Independent Set conflict နဲ့
-      Complement Vertex Cover V minus S ကိုပါ တစ်ပြိုင်နက် အတည်ပြုပေးမယ့် Certifier ကုဒ်ကို ရေးထည့်လိုက်မယ်။
-      [[mark:l1-v2]] ကဲ၊ Verify Witness ပြန်နှိပ်ကြည့်မယ်။
-      [[mark:l1-res]] ကြည့်လိုက်ပါ — Good witness 0, 5, 7 ဟာ 0 conflicts နဲ့ IS k equals 3 VALID ဖြစ်သလို
-      Complement ၆ မှတ်ကလည်း Edge ၁၅ ကြောင်းလုံးကို ဖုံးအုပ်ပြီး၊ Bad witness 0, 3, 7 ကိုတော့ Conflict ၁ ခုနဲ့
-      O of E အတွင်း ချက်ချင်း ဖမ်းမိသွားပါပြီ။
-    sources:
-      - {
-          title: "CLRS 4th ed. — §34.2 (Polynomial-Time Verification) & §34.5.2 (Vertex Cover)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - id: sel-ver
-        type: editor.select
-        at: { mark: l1-sel }
+        target:
+          by: testId
+          value: is-val
+        textContains: accepted both
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: accepted
+        id: at-accepted
+        type: preview.point
+        target:
+          by: testId
+          value: is-val
+      - at:
+          mark: range
+        id: at-range
+        type: editor.point
         target:
           file: algorithm.js
-          text: "export function verifyWitness(edges = GADGET_EDGES, picked = GOOD_WITNESS, k = 3) {"
+          text: Number.isInteger(i)
+          occurrence: 1
+      - at:
+          mark: count
+        id: at-count
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: conflicts = 0
           occurrence: 1
       - id: type-ver
         type: editor.type
-        at: { mark: l1-type }
+        at:
+          mark: type
         cadence: block
         target:
           file: algorithm.js
-          after: "export function verifyWitness(edges = GADGET_EDGES, picked = GOOD_WITNESS, k = 3) {\n"
+          after: |2
+              for (const [u, v] of edges) {
           occurrence: 1
-        text: |
-          const set = new Set(picked);
-          let conflicts = 0;
-          for (const [u, v] of edges) {
-            if (set.has(u) && set.has(v)) conflicts += 1;
-          }
-          const cover = new Set();
-          for (let i = 0; i < LITERALS.length; i += 1) {
-            if (!set.has(i)) cover.add(i);
-          }
-          const vcValid = edges.every(([u, v]) => cover.has(u) || cover.has(v));
-          return {
-            validIS: set.size >= k && conflicts === 0,
-            conflicts,
-            vcSize: cover.size,
-            vcValid,
-          };
+        text: |2
+              if (set.has(u) && set.has(v)) conflicts += 1;
+      - id: check-edit-1
+        type: expect.file
+        at:
+          afterAction: type-ver
+        path: algorithm.js
+        contains: if (set.has(u) && set.has(v)) conflicts += 1;
       - id: expect-reload
         type: expect.preview
-        at: { afterAction: type-ver }
+        at:
+          afterAction: check-edit-1
         timeoutMs: 8000
-        target: { by: testId, value: lab-title }
-        textContains: "3-SAT"
-        retry: { maxAttempts: 3, delayMs: 500 }
+        target:
+          by: testId
+          value: lab-title
+        textContains: 3-SAT
+        retry:
+          maxAttempts: 3
+          delayMs: 500
       - id: click-v2
         type: preview.click
-        at: { mark: l1-v2 }
+        at:
+          mark: run
         timeoutMs: 5000
-        target: { by: testId, value: run-ver-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: run-ver-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-valid
         type: expect.preview
-        at: { afterAction: click-v2 }
+        at:
+          afterAction: click-v2
         timeoutMs: 5000
-        target: { by: testId, value: is-val }
-        textContains: "k=3 VALID"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - {
-          id: pt-ver,
-          type: preview.point,
-          at: { mark: l1-res },
-          target: { by: testId, value: ver-panel },
-        }
-
-  - id: senior-np-hard-playbook
-    chapter: "Senior Engineering — Production မှာ NP-Hard တွေ့ရင် ဖြေရှင်းရမယ့် လမ်းကြောင်း ၃ သွယ်"
-    narration: >-
-      [[mark:s2-open]] တကယ့် Production System မှာ ကိုယ်ဖြေရှင်းရမယ့် ပြဿနာဟာ NP-Hard ဖြစ်နေကြောင်း
-      သိလိုက်တဲ့အခါ Senior Engineer တစ်ယောက် ဘယ်လို တုံ့ပြန်သလဲ ကြည့်ကြမယ်။
-      [[mark:s2-str]] ပထမ — ကိုယ့် Data မှာ အထူးဖွဲ့စည်းပုံ ရှိမရှိ စစ်ပါ။ Tree သို့မဟုတ် DAG ဖြစ်ရင် DP နဲ့
-      O of V plus E ရသလို၊ Bipartite ဖြစ်ရင် Max-Flow နဲ့ ရပြီး Parameter k သေးရင် FPT O of 2 to the k times n နဲ့
-      မီလီစက္ကန့်ပိုင်း ဖြေရှင်းနိုင်ပါတယ်။
-      [[mark:s2-sat]] ဒုတိယ — Reduction ကို ပြောင်းပြန်အသုံးချပြီး ကိုယ့်ပြဿနာကို Modern CDCL SAT solver Z3
-      သို့မဟုတ် CP-SAT OR-Tools ဆီ ပို့လိုက်ပါ။ Package dependency resolver တွေနဲ့ Cloud Scheduling တွေမှာ
-      Variable သိန်းချီကို စက္ကန့်ပိုင်းနဲ့ ဖြေရှင်းနေကြပါတယ်။
-      [[mark:s2-apx]] တတိယ — အတိအကျအစား သင်္ချာအာမခံချက်ရှိတဲ့ Approximation Algorithm နဲ့ LP Relaxation ကို
-      ရွေးပါ။ ဒါဟာ NP-Hard ဖြစ်ကြောင်း သက်သေပြတတ်ခြင်းက အဖွဲ့တစ်ဖွဲ့လုံးရဲ့ လပေါင်းများစွာ အချိန်ကို
-      ကယ်တင်ပေးတဲ့ အကြောင်းရင်း ဖြစ်ပါတယ်။
-    sources:
-      - {
-          title: "Kleinberg & Tardos — Ch. 10 (Extending the Limits of Tractability: FPT & Treewidth)",
-          url: "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/",
-        }
-      - {
-          title: "Garey & Johnson (1979) — Computers and Intractability: A Guide to NP-Completeness",
-          url: "https://dl.acm.org/doi/book/10.5555/574848",
-        }
-    actions:
-      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-engineering-np-hard }
-      - { id: pt-s2-1, type: slide.point, at: { mark: s2-str }, target: { x: 0.19, y: 0.44 } }
-      - { id: pt-s2-2, type: slide.point, at: { mark: s2-sat }, target: { x: 0.50, y: 0.44 } }
-      - { id: pt-s2-3, type: slide.point, at: { mark: s2-apx }, target: { x: 0.81, y: 0.44 } }
-
-  - id: recap-and-handover
-    chapter: "အနှစ်ချုပ်၊ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်းနဲ့ နောက်ဆုံး သင်ခန်းစာ ၂၈ ဆီသို့"
-    narration: >-
-      [[mark:s3-open]] သင်ခန်းစာ ၂၇ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
-      [[mark:s3-12]] ပထမ — P ဟာ Poly-time ဖြေရှင်းနိုင်ပြီး NP ဟာ Poly-time စစ်ဆေးနိုင်တဲ့ အတန်းအစား ဖြစ်ပါတယ်။
-      ဒုတိယ — NP-Hard သက်သေပြဖို့ ခက်ပြီးသား A ကို Target B ဆီ ပြောင်းတဲ့ A less-than-or-equal-P B လားရာကို
-      အမြဲ လိုက်နာရပါမယ်။
-      [[mark:s3-34]] တတိယ — 3-SAT ကနေ Independent Set နဲ့ Vertex Cover အထိ Clause-Gadget Reduction ကို
-      O of E Certifier ကုဒ်နဲ့ ကိုယ်တိုင် အတည်ပြုခဲ့ပါတယ်။ စတုတ္ထ — Production မှာ Special Structure၊
-      SAT / CP-SAT Solvers နဲ့ Approximation တွေကို သုံးကြပါတယ်။
-      [[mark:s3-try]] အခု Pause လုပ်ပြီး algorithm.js ထဲက GOOD_WITNESS ကို 1, 5, 7 သို့မဟုတ် 2, 4, 6 ပြောင်းကာ
-      Verify Witness နှိပ်ပြီး ဘယ် Clause Assignment တွေက Conflict မရှိသလဲ ကိုယ်တိုင် စမ်းကြည့်ပါ။
-      [[mark:s3-next]] နောက်ဆုံး Grand Finale သင်ခန်းစာ ၂၈ မှာတော့ Linear Programming Duality၊
-      2-Approximation Vertex Cover သက်သေပြချက်နဲ့ Senior Engineer Decision Playbook ကို အဆုံးသတ် လေ့လာကြမယ် ခင်ဗျာ။
-    sources:
-      - {
-          title: "Kleinberg & Tardos Ch. 8 · CLRS 4e Ch. 34 · DPV Ch. 8 · Sipser Ch. 7",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-recap }
-      - { id: pt-s3-12, type: slide.point, at: { mark: s3-12 }, target: { x: 0.28, y: 0.40 } }
-      - { id: pt-s3-34, type: slide.point, at: { mark: s3-34 }, target: { x: 0.28, y: 0.68 } }
-      - { id: close-s3, type: slide.close, at: { mark: s3-try } }
-      - id: sel-try
-        type: editor.select
-        at: { mark: s3-try }
         target:
-          file: algorithm.js
-          text: "export const GOOD_WITNESS = [0, 5, 7]; // x1=T, x3=T, x2=F -> 0 conflicts!"
-          occurrence: 1
-      - id: expect-file-ver
+          by: testId
+          value: is-val
+        textContains: k=3 VALID
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: verify-run-vc-val
+        type: expect.preview
+        at:
+          afterAction: expect-valid
+        target:
+          by: testId
+          value: vc-val
+        textContains: "15"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: valid
+        id: at-valid
+        type: preview.point
+        target:
+          by: testId
+          value: is-val
+      - at:
+          mark: class
+        id: at-class
+        type: preview.point
+        target:
+          by: testId
+          value: vc-val
+  - id: rest
+    chapter: မရွေးခဲ့တဲ့ လူတွေကို အလုပ်တစ်ခု ပေးမယ်
+    narration: |
+      [[mark:rest]] အစက ထိုင်ခုံ လေးခု ပြန်ယူမယ်။ သုညနဲ့ နှစ်ကို ရွေးထားတယ်။
+      [[mark:insidepick]] ရွေးထားတဲ့ နှစ်ခုကြားမှာ မျဉ်းမရှိဘူး။ ဆိုလိုတာက လမ်းတိုင်းရဲ့ အနည်းဆုံး တစ်ဖက်ဟာ ဘယ်သူ့ဆီမှာလဲ။
+      [[mark:outside]] မရွေးထားတဲ့ လူတွေထဲမှာ ရှိတယ်။ ကျန်တဲ့ တစ်နဲ့ သုံးဟာ လမ်းအားလုံးကို ဖုံးပေးနိုင်တယ်။ ဒါ vertex cover ပါ။ ခုနက ကိုးယောက်မှာ သုံးယောက် ရွေးရင် ခြောက်ယောက် ကျန်တာ အဲဒါပါ။
+      [[mark:turn]] ပုံကြီးထဲမှာ ရွေးထားတဲ့ သုံးနေရာကို တစ်ခုပြင်ကြည့်မယ်။
+      [[mark:open]] အချင်းချင်း မဆက်ဘူးဆိုရင် ကျန်ခြောက်ယောက်က လမ်းအကုန် ဖုံးနိုင်ရမယ်နော်။
+      [[mark:see]] အဲဒီနှစ်ချက်ကို သီးခြား စစ်ထားတယ်။
+      [[mark:answer]] နှစ်ခုလုံး မှန်တယ်။ အခု ပြဿနာတက်ခဲ့တဲ့ ပထမ ခလုတ်ကို ပြန်ယူကြည့်ပါ။
+      [[mark:edit]] အလယ်က ငါးကို သုံး ပြောင်းလိုက်ပါ။ နှစ်ခုလုံး မှားသွားစေတဲ့ မျဉ်းတစ်ကြောင်းတည်းကို ရှာကြည့်ပါ။ မရွေးထားတဲ့သူ ခြောက်ယောက်ထဲက ဘယ်သူမှ အဲဒီမျဉ်းကို မထိတော့ဘူး။
+    sources:
+      - title: Jeff Erickson — Algorithms, ch. 12 · NP-hardness and the direction of a reduction
+        url: https://jeffe.cs.illinois.edu/teaching/algorithms/book/12-nphard.pdf
+    actions:
+      - at:
+          mark: rest
+        id: at-rest
+        type: slide.show
+        slideId: inverse
+      - at:
+          mark: insidepick
+        id: at-insidepick
+        type: slide.point
+        target:
+          x: 0.43
+          y: 0.35722
+          width: 0.385
+          height: 0.10667
+      - at:
+          mark: outside
+        id: at-outside
+        type: slide.point
+        target:
+          x: 0.43
+          y: 0.54833
+          width: 0.385
+          height: 0.10667
+      - id: leave-turn
+        type: slide.close
+        at:
+          mark: turn
+      - id: open-trial
+        type: workspace.openFile
+        path: try.js
+        at:
+          mark: turn
+          offsetMs: 1250
+      - id: click-try-case
+        type: preview.click
+        at:
+          mark: open
+        target:
+          by: testId
+          value: try-case
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-input
+        type: expect.preview
+        at:
+          afterAction: click-try-case
+        target:
+          by: testId
+          value: try-input
+        textContains: "[0,5,7]"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: click-try-check
+        type: preview.click
+        at:
+          mark: see
+        target:
+          by: testId
+          value: try-check
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-result
+        type: expect.preview
+        at:
+          afterAction: click-try-check
+        target:
+          by: testId
+          value: try-result
+        textContains: yes / yes
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: check-input
         type: expect.file
-        at: { afterAction: sel-try }
-        path: algorithm.js
-        contains: "const vcValid = edges.every(([u, v]) => cover.has(u) || cover.has(v));"
-
+        at:
+          afterAction: verify-try-result
+        path: try.js
+        contains: picked = [0, 5, 7]
+      - at:
+          mark: answer
+        id: at-answer
+        type: preview.point
+        target:
+          by: testId
+          value: try-result
+      - at:
+          mark: edit
+        id: at-edit
+        type: editor.point
+        target:
+          file: try.js
+          text: 5, 7];
+          occurrence: 1
 checks:
-  - { type: timing.p95Ms, max: 300 }
+  - type: timing.p95Ms
+    max: 300

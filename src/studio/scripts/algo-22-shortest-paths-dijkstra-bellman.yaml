@@ -1,24 +1,11 @@
-# Algorithm Analysis & Design (Burmese) — Lesson 22:
-# Shortest Paths — Triangle Inequality, Edge Relaxation, Dijkstra (+ Negative-Edge Counterexample), DAG-SP & Bellman-Ford FX Arbitrage
-#
-# Primary Book Sources:
-#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), Ch. 22 (Single-Source Shortest Paths — §22.1 Bellman-Ford, §22.2 DAG-SP, §22.3 Dijkstra)
-#   - Sanjoy Dasgupta, Christos Papadimitriou & Umesh Vazirani (DPV), Algorithms (2008), Ch. 4 (§4.4 Dijkstra, §4.6 Bellman-Ford, §4.7 DAGs)
-#   - Jon Kleinberg & Éva Tardos, Algorithm Design (2005), §4.4 (Dijkstra) & §6.8 (Bellman-Ford & Currency Arbitrage)
-#
-# Validate with:
-#   bun scripts/studio-director.ts src/studio/scripts/algo-22-shortest-paths-dijkstra-bellman.yaml
-#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-22-shortest-paths-dijkstra-bellman.yaml
-#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-22-shortest-paths-dijkstra-bellman.yaml
 schemaVersion: 1
-
 lesson:
   slug: algo-22-shortest-paths-dijkstra-bellman
-  title: "Algorithm Design 22: Shortest Paths — Relaxation၊ Dijkstra၊ DAG-SP နဲ့ Bellman-Ford"
+  title: "Algorithm Design 22: Shortest paths — လမ်းခ ပြန်အမ်းပေးရင် အစောဆုံး ရောက်တာကို ယုံလို့ ရဦးမလား"
   locale: my-MM
   workspace:
     lessonType: javascript
-    name: Algorithm Design 22 — Dijkstra & Bellman-Ford
+    name: 22 · Shortest paths
     entryFilePath: algorithm.js
     files:
       package.json: |
@@ -45,14 +32,25 @@ lesson:
           </head>
           <body>
             <main class="canvas-shell">
+              <details id="try-it">
+                <summary data-testid="try-case"><span>22 &nbsp; / &nbsp; Try it</span><span>Back to lab</span></summary>
+                <h2 lang="my">B ကနေ A ကို ၃ ကျပ် ပြန်အမ်းပေးတယ်။ နောက်ဆုံး T အထိ စရိတ် ဘယ်လောက်စီ ထွက်မလဲ။</h2>
+                <p>try.js</p>
+                <pre data-testid="try-input"></pre>
+                <button type="button" data-testid="try-check">Check prediction</button>
+                <div hidden>
+                  <p>Dijkstra / Bellman–Ford</p>
+                  <output data-testid="try-result" aria-live="polite"></output>
+                  <p lang="my">try.js မှာ −3 ကို 1 ပြောင်းပါ။ B ဘက်က ပြန်ဝင်တဲ့ စရိတ် ဘယ်လောက် ဖြစ်သွားလဲ။ အဖြေနှစ်ခု ပြန်တူမလား။</p>
+                </div>
+              </details>
               <header class="masthead">
-                <span class="kicker">CLRS Ch. 22 · DPV Ch. 4 · Kleinberg &amp; Tardos §4.4 &amp; §6.8</span>
                 <h1 data-testid="lab-title">Shortest-Path Relaxation &amp; Negative-Edge Lab</h1>
               </header>
 
               <section class="plate" data-testid="sp-panel">
                 <div class="plate-bar">
-                  <span class="plate-title">1. Negative-Edge Trap (B→A = −3): Dijkstra vs BF</span>
+                  <span class="plate-title">1. Negative-Edge Trap (B→A = −3): Dijkstra vs DAG order</span>
                   <span class="pill-tag" data-testid="sp-meta">READY · S → T</span>
                 </div>
                 <svg class="sp-svg" viewBox="0 0 380 185" data-testid="sp-svg"></svg>
@@ -60,21 +58,21 @@ lesson:
                   <span class="readout" data-testid="sp-status">Compare Dijkstra (settled set) vs Bellman-Ford</span>
                   <div class="actions">
                     <button type="button" class="act quiet" data-testid="dijk-btn">Run Dijkstra</button>
-                    <button type="button" class="act primary" data-testid="bf-btn">Bellman-Ford</button>
+                    <button type="button" class="act primary" data-testid="bf-btn">DAG order</button>
                   </div>
                 </div>
               </section>
 
               <section class="plate" data-testid="duel-panel">
                 <div class="plate-bar">
-                  <span class="plate-title">2. S→T Distance &amp; FX Arbitrage Cycle Check</span>
+                  <span class="plate-title">2. S→T Distance &amp; Separate Cycle Check</span>
                   <button type="button" class="act primary" data-testid="run-bf-btn">Run Solver</button>
                 </div>
                 <svg class="duel-svg" viewBox="0 0 380 96" data-testid="duel-svg"></svg>
                 <div class="duel-stats">
                   <span>Dijkstra T: <strong class="coral" data-testid="dist-dijk">—</strong></span>
                   <span>BF T: <strong class="sage" data-testid="dist-bf">—</strong></span>
-                  <span>FX Cycle: <strong class="gold" data-testid="fx-arb">—</strong></span>
+                  <span>Cycle: <strong class="gold" data-testid="fx-arb">—</strong></span>
                 </div>
                 <p class="caption" data-testid="bf-note">Implement Bellman-Ford V−1 rounds + V-th cycle check in algorithm.js.</p>
               </section>
@@ -193,8 +191,46 @@ lesson:
         .sage { color: #5fd3a7; }
         .gold { color: #e4b363; }
         .caption { margin: 0; font-size: 11px; color: #94a3b8; }
+
+        #try-it summary {
+          color: #88e8d1;
+          cursor: pointer;
+          width: fit-content;
+          font: 700 14px/2 system-ui, sans-serif;
+        }
+        #try-it[open] { padding: 6px 4px; text-align: left; color: #e6eff7; }
+        #try-it[open] ~ *, #try-it[open] summary span:first-child,
+        #try-it:not([open]) summary span:last-child { display: none; }
+        #try-it h2, #try-it p {
+          font: 500 16px/1.85 "Noto Sans Myanmar", system-ui, sans-serif;
+          margin: 20px 0 6px;
+          text-transform: none;
+          letter-spacing: normal;
+        }
+        #try-it h2 { font-size: 19px; font-weight: 700; }
+        #try-it pre, #try-it output {
+          display: block;
+          margin: 2px 0 20px;
+          padding: 14px 12px;
+          border-radius: 10px;
+          background: #172b40;
+          color: #ffcf86;
+          font: 600 18px/1.5 Menlo, monospace;
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+        }
+        #try-it output { color: #88e8d1; font-size: 22px; }
+        #try-it button {
+          cursor: pointer;
+          background: #88e8d1;
+          color: #102732;
+          border: none;
+          font: 700 16px/1.3 system-ui, sans-serif;
+          border-radius: 8px;
+          padding: 12px 16px;
+        }
       algorithm.js: |
-        // Lesson 22: Dijkstra Trap vs Bellman-Ford & FX Arbitrage (CLRS Ch. 22 · DPV Ch. 4)
+        // Lesson 22: Dijkstra Trap vs Bellman-Ford & a negative cycle (CLRS Ch. 22 · DPV Ch. 4)
         // Nodes: 0(S), 1(A), 2(B), 3(C), 4(T)
         export const NODES = ["S", "A", "B", "C", "T"];
         export const SP_EDGES = [
@@ -206,11 +242,11 @@ lesson:
           { u: 2, v: 4, w: 6 },
         ];
 
-        // 3-currency FX negative cycle (-log(rate)): USD->EUR->JPY->USD sums to -0.1 < 0!
-        export const FX_EDGES = [
-          { u: 0, v: 1, w: -0.2 },
-          { u: 1, v: 2, w: 0.3 },
-          { u: 2, v: 0, w: -0.2 },
+        // A different graph: a round trip with net cost -1.
+        export const CYCLE_EDGES = [
+          { u: 0, v: 1, w: -2 },
+          { u: 1, v: 2, w: 3 },
+          { u: 2, v: 0, w: -2 },
         ];
 
         // Standard settled-set Dijkstra (assumes w >= 0, fails on negative edge B->A!)
@@ -231,15 +267,23 @@ lesson:
               }
             }
           }
-          return { dist, hasNegCycle: false };
+          return { dist };
         }
 
         // Bellman-Ford O(VE): V - 1 relaxation rounds + V-th negative-cycle check (upgrade live!)
         export function runBellmanFord(n = 5, edges = SP_EDGES, src = 0) {
-          return runDijkstra(n, edges, src);
+          const dist = new Array(n).fill(Infinity);
+          dist[src] = 0;
+          const shorter = e => dist[e.u] < Infinity && dist[e.u] + e.w < dist[e.v];
+          for (let pass = 1; pass < n; pass += 1) {
+            for (const e of edges) {
+            }
+          }
+          return { dist, hasNegCycle: edges.some(shorter) };
         }
       main.js: |
-        import { NODES, SP_EDGES, FX_EDGES, runDijkstra, runBellmanFord } from "./algorithm.js";
+        import { fare as trialInput, check as evaluateTrial } from "./try.js";
+        import { NODES, SP_EDGES, CYCLE_EDGES, runDijkstra, runBellmanFord } from "./algorithm.js";
 
         const spSvg = document.querySelector('[data-testid="sp-svg"]');
         const spMeta = document.querySelector('[data-testid="sp-meta"]');
@@ -264,14 +308,12 @@ lesson:
           { x: 334, y: 98 }, // 4 T
         ];
 
-        function exactBellmanFord(n, edges, src) {
-          const dist = new Array(n).fill(Infinity);
-          dist[src] = 0;
-          for (let r = 0; r < n - 1; r += 1) {
-            for (const e of edges) {
-              if (dist[e.u] !== Infinity && dist[e.u] + e.w < dist[e.v]) {
-                dist[e.v] = dist[e.u] + e.w;
-              }
+        // Direct reference calculation for this DAG. B must precede A.
+        function dagReference() {
+          const dist = [0, Infinity, Infinity, Infinity, Infinity];
+          for (const u of [0, 2, 1, 3, 4]) {
+            for (const e of SP_EDGES) {
+              if (e.u === u) dist[e.v] = Math.min(dist[e.v], dist[u] + e.w);
             }
           }
           return dist;
@@ -279,7 +321,7 @@ lesson:
 
         function renderGraph() {
           const dD = runDijkstra(5, SP_EDGES, 0).dist;
-          const dB = exactBellmanFord(5, SP_EDGES, 0);
+          const dB = dagReference();
           const curDist = mode === "dijk" ? dD : mode === "bf" ? dB : null;
           const dijkPath = new Set(["0-1", "1-3", "3-4"]);
           const bfPath = new Set(["0-2", "2-1", "1-3", "3-4"]);
@@ -294,13 +336,13 @@ lesson:
             mode === "dijk"
               ? "DIJKSTRA FAILS · SETTLES A=4 PERMANENTLY → T = 7 (WRONG!)"
               : mode === "bf"
-                ? "BELLMAN-FORD RELAXES B→A (−3) · S→B→A→C→T = 5 (OPT!)"
+                ? "DAG ORDER UPDATES B→A (−3) · S→B→A→C→T = 5 (OPT!)"
                 : "DIRECTED GRAPH WITH NEGATIVE EDGE B → A (w = −3)";
           const hCol = mode === "dijk" ? "#e87a6a" : mode === "bf" ? "#5fd3a7" : "#e4b363";
           svg += `<text x="14" y="15" fill="${hCol}" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${hdr}</text>`;
 
           // Edges
-          SP_EDGES.forEach((e) => {
+          SP_EDGES.forEach((e, idx) => {
             const a = POS[e.u];
             const b = POS[e.v];
             const key = `${e.u}-${e.v}`;
@@ -319,7 +361,7 @@ lesson:
             svg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${stroke}" stroke-width="${onB || onD || isNeg ? 2.4 : 1.5}" marker-end="${marker}"/>`;
             const mx = (a.x + b.x) / 2;
             const my = (a.y + b.y) / 2;
-            svg += `<rect x="${(mx - 11).toFixed(1)}" y="${(my - 8).toFixed(1)}" width="22" height="15" rx="4" fill="#0d1320" stroke="${isNeg ? "#e4b363" : stroke}" stroke-width="1"/>`;
+            svg += `<rect data-testid="edge-${idx}" x="${(mx - 11).toFixed(1)}" y="${(my - 8).toFixed(1)}" width="22" height="15" rx="4" fill="#0d1320" stroke="${isNeg ? "#e4b363" : stroke}" stroke-width="1"/>`;
             svg += `<text x="${mx.toFixed(1)}" y="${(my + 3).toFixed(1)}" text-anchor="middle" fill="${isNeg ? "#e4b363" : onB ? "#5fd3a7" : onD ? "#e87a6a" : "#cbd5e1"}" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${e.w}</text>`;
           });
 
@@ -327,7 +369,7 @@ lesson:
           POS.forEach((p, u) => {
             const isGoal = u === 4;
             const stroke = isGoal ? (mode === "bf" ? "#5fd3a7" : mode === "dijk" ? "#e87a6a" : "#e4b363") : "#6eb5ff";
-            svg += `<circle cx="${p.x}" cy="${p.y}" r="14" fill="#151d2e" stroke="${stroke}" stroke-width="2.2"/>`;
+            svg += `<circle data-testid="node-${u}" cx="${p.x}" cy="${p.y}" r="14" fill="#151d2e" stroke="${stroke}" stroke-width="2.2"/>`;
             svg += `<text x="${p.x}" y="${p.y + 4}" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="11" font-weight="700">${NODES[u]}</text>`;
             if (curDist) {
               const ly = u === 1 || u === 3 ? p.y - 19 : p.y + 25;
@@ -338,27 +380,27 @@ lesson:
           spSvg.innerHTML = svg;
           if (mode === "idle") {
             spMeta.textContent = "READY · S → T";
-            spStatus.textContent = "Compare Dijkstra (settled set) vs Bellman-Ford";
+            spStatus.textContent = "Compare settled order and topological order";
           } else if (mode === "dijk") {
             spMeta.textContent = "DIJKSTRA · T = 7 (ERR)";
             spStatus.textContent = "Dijkstra settled A=4 early & missed B→A(−3)!";
           } else {
-            spMeta.textContent = "BELLMAN-FORD · T = 5";
-            spStatus.textContent = "Bellman-Ford relaxed B→A(−3): A=2, C=4, T=5 OPT!";
+            spMeta.textContent = "DAG ORDER · T = 5";
+            spStatus.textContent = "Order S, B, A, C, T gives A=2, C=4, T=5";
           }
         }
 
         function renderDuel() {
           const dj = runDijkstra(5, SP_EDGES, 0);
           const bf = runBellmanFord(5, SP_EDGES, 0);
-          const fx = runBellmanFord(3, FX_EDGES, 0);
+          const fx = runBellmanFord(3, CYCLE_EDGES, 0);
           const dT = dj.dist[4];
           const bT = bf.dist[4];
-          const fixed = bT === 5 && fx.hasNegCycle;
-          const maxD = Math.max(dT, bT, 1);
+          const fixed = Number.isFinite(bT);
+          const maxD = Math.max(dT, fixed ? bT : 0, 1);
           const trackW = 228;
           const wD = (dT / maxD) * trackW;
-          const wB = (bT / maxD) * trackW;
+          const wB = fixed ? (bT / maxD) * trackW : 0;
 
           let svg = '<defs><pattern id="dg22" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(242,237,228,0.04)" stroke-width="0.7"/></pattern></defs>';
           svg += '<rect width="380" height="96" fill="url(#dg22)"/>';
@@ -370,15 +412,15 @@ lesson:
 
           svg += '<text x="86" y="66" text-anchor="end" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">Bellman-Ford</text>';
           svg += `<rect x="96" y="54" width="${wB.toFixed(1)}" height="16" rx="4" fill="${fixed ? "#5fd3a7" : "#e4b363"}" fill-opacity="0.9"/>`;
-          svg += `<text x="104" y="65.5" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9" font-weight="700">d[T] = ${bT}${fixed ? " OPT · FX NEG CYCLE!" : " (dijkstra stub)"}</text>`;
+          svg += `<text x="104" y="65.5" fill="#0b0f17" font-family="ui-monospace,monospace" font-size="9" font-weight="700">${fixed ? "d[T] = " + bT : ""}</text>`;
 
           duelSvg.innerHTML = svg;
           distDijk.textContent = `${dT} (ERR)`;
-          distBf.textContent = `${bT}`;
-          fxArb.textContent = fx.hasNegCycle ? "DETECTED" : "NONE";
+          distBf.textContent = fixed ? String(bT) : '—';
+          fxArb.textContent = !fixed ? "—" : fx.hasNegCycle ? "DETECTED" : "NONE";
           bfNote.textContent = fixed
-            ? "Bellman-Ford fixed S→T to exact 5 AND detected the FX negative arbitrage cycle!"
-            : "Still using Dijkstra stub (d[T]=7, FX=NONE). Implement Bellman-Ford in algorithm.js!";
+            ? "S → T agrees with DAG order. Separate cycle: −2 + 3 − 2 = −1."
+            : "Compare each direct cost with the route through its neighbour.";
         }
 
         dijkBtn.addEventListener("click", () => {
@@ -395,612 +437,427 @@ lesson:
 
         renderGraph();
         renderDuel();
+
+        // Remember the open exercise when Vite reloads an edit to try.js.
+        const trial = document.querySelector("#try-it");
+        const outcome = trial.querySelector("output");
+        trial.querySelector("pre").textContent = "fare = " + JSON.stringify(trialInput);
+        function revealTrial() {
+          outcome.textContent = String(evaluateTrial());
+          outcome.parentElement.hidden = false;
+          location.hash = "checked";
+        }
+        trial.querySelector("button").addEventListener("click", revealTrial);
+        trial.addEventListener("toggle", () => {
+          if (!trial.open) {
+            outcome.parentElement.hidden = true;
+            location.hash = "";
+          }
+        });
+        if (location.hash === "#checked") {
+          trial.open = true;
+          revealTrial();
+        }
       study-notes.md: |
-        # Lesson 22 · Shortest Paths — Relaxation, Dijkstra, DAG-SP & Bellman-Ford
+        # 22 · Shortest paths
 
-        ## ကိုးကားစာအုပ်များ (Canonical Books)
-        1. **CLRS (4th ed.)**, Ch. 22 (§22.1 Bellman-Ford, §22.2 DAG-SP, §22.3 Dijkstra, §22.4 Relaxation Lemmas)
-        2. **DPV**, *Algorithms* (2008), Ch. 4 (§4.4, §4.6, §4.7)
-        3. **Jon Kleinberg & Éva Tardos**, *Algorithm Design* (2005), §4.4 & §6.8 (*Negative Weights & FX Arbitrage*)
+        လမ်းခ ပြန်အမ်းပေးရင် အစောဆုံး ရောက်တာကို ယုံလို့ ရဦးမလား။
 
-        ## ၁။ Edge Relaxation & Triangle Inequality
-        - Triangle Inequality: $\delta(s, v) \le \delta(s, u) + w(u, v)$.
-        - Relaxation: `if (dist[u] + w < dist[v]) dist[v] = dist[u] + w` — အမြဲ `dist[v] >= delta(s, v)` Upper-Bound Invariant ကို ထိန်းသိမ်းသည်။
+        **ပြန်အမ်းငွေ ပါရင် ပိတ်ထားပြီးသား နေရာကို ထပ်ကြည့်ဖို့ လိုနိုင်တယ်။**
 
-        ## ၂။ Dijkstra ($O((V+E)\log V)$) vs Negative-Edge Counterexample
-        - Edge weight အားလုံး $w \ge 0$ ဖြစ်လျှင် Min-Heap မှ ထုတ်ယူသော အသေးဆုံး $u$ သည် အခြားမည်သည့် လမ်းမှ ပိုတိုမသွားနိုင်တော့၍ အပြီးသတ် Settled ဖြစ်သည်။
-        - Negative edge `B→A (-3)` ပါလျှင် Dijkstra သည် `A = 4` ကို စောစော Settled လုပ်မိပြီး `S→B→A = 2` (`T = 5`) ကို လွဲချော်ကာ `T = 7` မှားထွက်သည်။
-        - **Why "+C Offset Hack" Fails:** Edge တိုင်းကို `+3` ပေါင်းလိုက်လျှင် 3-edge path `S→A→C→T` သည် `7+9=16` ဖြစ်ပြီး 4-edge path `S→B→A→C→T` သည် `5+12=17` ဖြစ်သွား၍ hop ပိုများသော အတိုဆုံးလမ်းကို ဖျက်ဆီးပစ်သည်။
+        ## ကိုယ်တိုင် စမ်းကြည့်ပါ
 
-        ## ₃။ DAG-SP $O(V+E)$ & Bellman-Ford $O(VE)$ + FX Arbitrage
-        - **DAG:** Topological order `S, B, A, C, T` အတိုင်း တစ်ကြိမ်တည်း Relax လုပ်လျှင် Negative weight `B→A (-3)` ပါသော်လည်း $O(V + E)$ ဖြင့် exact `T = 5` ရသည်။
-        - **Bellman-Ford:** Worst-case reverse edge order တွင် `V − 1 = 4` ကျော့ relax လုပ်မှ `S→B→A→C→T = 5` ရောက်သည်။ $V$-th ကျော့တွင် ထပ်လျော့နေသေးလျှင် **Negative Cycle** ရှိသည်!
-        - **FX Currency Arbitrage:** $r_1 r_2 r_3 > 1 \iff -\log r_1 - \log r_2 - \log r_3 < 0$ (Lab `FX_EDGES` sum `-0.1` $\implies$ Round 3 catches `-0.4 < -0.3`!).
+        B ကနေ A ကို ၃ ကျပ် ပြန်အမ်းပေးတယ်။ နောက်ဆုံး T အထိ စရိတ် ဘယ်လောက်စီ ထွက်မလဲ။
 
+        1. အဖြေ မဖွင့်ခင် ကိုယ်ထင်တာနဲ့ ဘာကြောင့်လဲ ဆိုတာကို ရေးထားပါ။
+        2. Preview ထဲက **Try it** ကို ဖွင့်ပြီး **Check prediction** နဲ့ တိုက်ကြည့်ပါ။
+        3. try.js မှာ −3 ကို 1 ပြောင်းပါ။ B ဘက်က ပြန်ဝင်တဲ့ စရိတ် ဘယ်လောက် ဖြစ်သွားလဲ။ အဖြေနှစ်ခု ပြန်တူမလား။
+        4. အဖြေ နှစ်ခု ကွာခြားတာကို ရှင်းပြတဲ့ စာကြောင်းကို algorithm.js ထဲမှာ ရှာပါ။
+
+        ## နမူနာကို ပြန်တွက်ကြည့်မယ်
+
+        S → A က +4၊ S → B က +5၊ B→A = −3။ B က လှည့်ရင် A အထိ 2၊ C အထိ 4၊ T အထိ 5။ နောက်တစ်ပုံက သီးခြားပါ။ −2 + 3 − 2 = −1 ဖြစ်လို့ တစ်ပတ်ပတ်တိုင်း စရိတ် ကျတယ်။
+
+        ### Safe to settle?
+
+        - Assume → every edge ≥ 0
+        - Pick u → cheapest open label
+        - New route → first open vertex x
+        - So far → label(u) ≤ label(x)
+        - Rest → cannot make it cheaper
+
+        ### What a whole pass buys
+
+        - Start → 0 edges from home
+        - One pass → covers one more edge
+        - No cycle → ≤ V − 1 edges suffice
+        - Extra pass → can a cost still drop?
+
+        ## ပုံထဲက စည်းကမ်း
+
+        အသက်သာဆုံး ခရီးစရိတ် δ တကယ်ရှိရင် δ(s, v) ≤ δ(s, u) + w(u, v) ။ ဒါကြောင့် ညာဘက်က ပိုနည်းနေသေးရင် လက်ရှိ စရိတ်ကို ပြင်တယ်။ ပတ်လမ်းမရှိရင် မြားအစဉ်အတိုင်း O(V + E) နဲ့ ဖြေလို့ရတယ်။ ပုံမှာ စစ်ကြည့်ဖို့ edge list ကို ထပ်ဖတ်ထားတယ်။ အနုတ်လမ်းရှိတဲ့ အထွေထွေပုံမှာ Bellman–Ford ရဲ့ အချိန် O(VE)။
+
+        ## နောက်တစ်ဆင့်
+
+        အစကနေ သွားမရတဲ့ အနုတ်ပတ်လမ်းကို စစ်မိမလား။ အနုတ်ပတ်လမ်းတစ်ခုကနေ အဆုံးကို မရောက်နိုင်ရင် အဲဒီအဆုံးအတွက် အသက်သာဆုံးလမ်း ရှိနိုင်သေးသလား။
+
+        ## ဖတ်စရာ
+
+        - [Jeff Erickson — Algorithms, ch. 8 · Shortest paths and relaxation](https://jeffe.cs.illinois.edu/teaching/algorithms/book/08-sssp.pdf)
+        - [Dasgupta, Papadimitriou & Vazirani — Algorithms, §§4.4, 4.6 · Dijkstra and negative edges](https://people.eecs.berkeley.edu/~vazirani/algorithms/chap4.pdf)
+        - [Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, ch. 22 · Bellman–Ford and Dijkstra](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/)
+      try.js: |
+        import { SP_EDGES, runDijkstra, runBellmanFord } from "./algorithm.js";
+
+        export const fare = -3;
+
+        export function check() {
+          const edges = SP_EDGES.map(e =>
+            e.u === 2 && e.v === 1 ? { ...e, w: fare } : e
+          );
+          return runDijkstra(5, edges).dist[4] + " / " + runBellmanFord(5, edges).dist[4];
+        }
   slides:
-    - id: s1-relaxation-dijkstra
+    - id: coupon
       contentType: html
-      name: "Edge Relaxation, Dijkstra's Greedy Proof & Negative-Edge Counterexample"
+      name: Can a later arrival be cheaper?
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg22a" cx="22%" cy="14%" r="85%">
-              <stop offset="0%" stop-color="#182236"/>
-              <stop offset="62%" stop-color="#0d1320"/>
-              <stop offset="100%" stop-color="#080c14"/>
-            </radialGradient>
-            <pattern id="grid22a" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-            <marker id="ar22a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#e4b363"/>
-            </marker>
-          </defs>
-          <rect width="1600" height="900" fill="url(#bg22a)"/>
-          <rect width="1600" height="900" fill="url(#grid22a)"/>
-
-          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">MODULE 6 · LESSON 22 · SINGLE-SOURCE SHORTEST PATHS</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="38" font-weight="700">Edge Relaxation, Dijkstra's Cloud Proof &amp; The Negative-Edge Trap</text>
-          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
-
-          <!-- Left: Triangle Inequality & Dijkstra Settled Cloud -->
-          <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. EDGE RELAXATION &amp; DIJKSTRA'S INVARIANT (w ≥ 0)</text>
-          <text x="84" y="274" fill="#e4b363" font-family="ui-monospace,monospace" font-size="21" font-weight="700">Triangle Inequality:  δ(s, v) ≤ δ(s, u) + w(u, v)</text>
-          <text x="84" y="314" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="17.5">Relax(u, v):  if d[u] + w(u,v) &lt; d[v] ⇒ d[v] = d[u] + w(u,v)</text>
-
-          <!-- Settled Cloud Diagram -->
-          <ellipse cx="265" cy="490" rx="165" ry="125" fill="rgba(95,211,167,0.08)" stroke="#5fd3a7" stroke-width="2" stroke-dasharray="6 4"/>
-          <text x="265" y="400" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">Settled Cloud S (exact δ)</text>
-
-          <circle cx="170" cy="488" r="22" fill="#231d12" stroke="#e4b363" stroke-width="2.6"/>
-          <text x="170" y="495" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">s</text>
-
-          <circle cx="356" cy="462" r="20" fill="#142925" stroke="#5fd3a7" stroke-width="2.2"/>
-          <text x="356" y="469" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="17">x</text>
-
-          <circle cx="570" cy="462" r="24" fill="#151d2e" stroke="#6eb5ff" stroke-width="2.8"/>
-          <text x="570" y="469" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">u</text>
-
-          <line x1="192" y1="484" x2="332" y2="465" stroke="#5fd3a7" stroke-width="2.2" marker-end="url(#ar22a)"/>
-          <line x1="376" y1="462" x2="540" y2="462" stroke="#e4b363" stroke-width="2.8" marker-end="url(#ar22a)"/>
-          <text x="458" y="448" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">min d[u]</text>
-
-          <text x="84" y="666" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Any detour outside S enters via some vertex y with d[y] ≥ d[u].</text>
-          <text x="84" y="704" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="20">• Since all edges w ≥ 0, detour length ≥ d[y] + 0 ≥ d[u] ⇒ d[u] = δ(s, u)!</text>
-
-          <line x1="766" y1="210" x2="766" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <!-- Right: Negative-Edge Counterexample -->
-          <text x="820" y="232" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. ONE NEGATIVE EDGE BREAKS DIJKSTRA!</text>
-          <text x="820" y="268" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">The detour through y = B can SHRINK below d[A] once w(B, A) &lt; 0:</text>
-
-          <!-- 3-Node Counterexample Triangle -->
-          <line x1="922" y1="466" x2="1172" y2="366" stroke="#e87a6a" stroke-width="2.8" marker-end="url(#ar22a)"/>
-          <line x1="922" y1="484" x2="1172" y2="574" stroke="#5fd3a7" stroke-width="2.8" marker-end="url(#ar22a)"/>
-          <line x1="1200" y1="554" x2="1200" y2="392" stroke="#e4b363" stroke-width="3.2" marker-end="url(#ar22a)"/>
-
-          <circle cx="900" cy="474" r="28" fill="#231d12" stroke="#e4b363" stroke-width="3"/>
-          <text x="900" y="482" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="22" font-weight="700">S</text>
-          <circle cx="1200" cy="360" r="28" fill="#261822" stroke="#e87a6a" stroke-width="3"/>
-          <text x="1200" y="368" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">A</text>
-          <circle cx="1200" cy="586" r="28" fill="#142925" stroke="#5fd3a7" stroke-width="3"/>
-          <text x="1200" y="594" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">B</text>
-
-          <text x="1032" y="396" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="21" font-weight="700">+4</text>
-          <text x="1032" y="566" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="21" font-weight="700">+5</text>
-          <text x="1224" y="480" fill="#e4b363" font-family="ui-monospace,monospace" font-size="24" font-weight="700">−3 !</text>
-
-          <text x="820" y="666" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="20" font-weight="700">Dijkstra pops A (d=4 &lt; 5) → locks A = 4 PERMANENTLY!</text>
-          <text x="820" y="706" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">True shortest path: S → B (5) → A (−3) = 2!</text>
-          <text x="820" y="746" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="19">• Even adding +C to all edges FAILS — it penalizes paths with more hops!</text>
-
-          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §22.3–22.4 (Dijkstra &amp; Relaxation) · DPV §4.4 · Kleinberg &amp; Tardos §4.4</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Can a later arrival be cheaper?</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">SHORTEST PATHS</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    22    +    01</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="75" font-weight="700" text-anchor="start">Can a later arrival be cheaper?</text>
+          <path d="M260 516 L858.0256968723148 363.10084300843994" fill="none" stroke="#89abc3" stroke-width="6"/>
+          <path d="M858.0256968723148 363.10084300843994 l-31.090676549388032 -8.565619166256065 l7.926568865693499 31.002733847475753 Z" fill="#89abc3"/>
+          <rect x="550.5" y="398.5" width="80" height="66" rx="7" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <text x="590.5" y="445.5" fill="#89abc3" font-family="Menlo,monospace" font-size="42" font-weight="650" text-anchor="middle">+4</text>
+          <path d="M260 516 L858.2597868945103 678.0098363904953" fill="none" stroke="#89abc3" stroke-width="6"/>
+          <path d="M858.2597868945103 678.0098363904953 l-22.844359218486687 -22.762584473137977 l-8.364388238525425 30.88748952885646 Z" fill="#89abc3"/>
+          <rect x="550.5" y="572.5" width="80" height="66" rx="7" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <text x="590.5" y="619.5" fill="#89abc3" font-family="Menlo,monospace" font-size="42" font-weight="650" text-anchor="middle">+5</text>
+          <path d="M921 695 L921 412" fill="none" stroke="#ffcb72" stroke-width="6"/>
+          <path d="M921 412 l-16 28 l32 0 Z" fill="#ffcb72"/>
+          <rect x="881" y="488" width="80" height="66" rx="7" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <text x="921" y="535" fill="#ffcb72" font-family="Menlo,monospace" font-size="42" font-weight="650" text-anchor="middle">−3</text>
+          <circle cx="260" cy="516" r="59" fill="#132538" stroke="#ffcb72" stroke-width="5"/>
+          <text x="260" y="531" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">S</text>
+          <circle cx="921" cy="347" r="59" fill="#132538" stroke="#ffcb72" stroke-width="5"/>
+          <text x="921" y="362" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">A</text>
+          <circle cx="921" cy="695" r="59" fill="#132538" stroke="#ffcb72" stroke-width="5"/>
+          <text x="921" y="710" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">B</text>
         </svg>
-
-    - id: s1b-dijkstra-bellman-trace
+    - id: compare
       contentType: html
-      name: "Concrete Trace: Dijkstra Settled-Set Bug, Why +C Hack Fails & Bellman-Ford 4-Round Table"
+      name: Try to improve A
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg22e" cx="22%" cy="14%" r="86%">
-              <stop offset="0%" stop-color="#182236"/>
-              <stop offset="62%" stop-color="#0d1320"/>
-              <stop offset="100%" stop-color="#080c14"/>
-            </radialGradient>
-            <pattern id="grid22e" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <rect width="1600" height="900" fill="url(#bg22e)"/>
-          <rect width="1600" height="900" fill="url(#grid22e)"/>
-
-          <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">CONCRETE LAB GRAPH TRACE · S→A(4), S→B(5), B→A(−3), A→C(2), C→T(1), B→T(6)</text>
-          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="36" font-weight="700">Why Dijkstra &amp; "+C Hack" Both Fail — And Why BF Needs V−1 Rounds!</text>
-          <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
-
-          <!-- Left: Dijkstra Trace + "+C Offset" Counterexample -->
-          <text x="84" y="218" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. DIJKSTRA SETTLED-SET FAILURE ON LAB GRAPH</text>
-
-          <rect x="84" y="242" width="690" height="252" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(232,122,106,0.45)" stroke-width="1.6"/>
-          <text x="110" y="278" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">1. Pop S(0): d[A]=4, d[B]=5 · settled = {S}</text>
-          <text x="110" y="316" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">2. Pop A(4): d[C]=6 · LOCKS A=4 PERMANENTLY!</text>
-          <text x="110" y="354" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15.5">3. Pop B(5): sees B→A(−3) → 2 &lt; 4, SKIPPED (A settled!)</text>
-          <text x="110" y="392" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">4. Pop C(6): d[T] = min(11, 6+1) = 7</text>
-          <text x="110" y="430" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16" font-weight="700">5. Pop T(7): RETURNS T = 7  (TRUE OPT = 5!)</text>
-          <text x="110" y="470" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="17.5">Removing settled guard fixes A, but can blow up to O(2ⱽ)!</text>
-
-          <rect x="84" y="518" width="690" height="244" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(228,179,99,0.45)" stroke-width="1.6"/>
-          <text x="110" y="554" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17" font-weight="700">WHY "ADD +3 TO EVERY EDGE" FAILS COMPLETELY!</text>
-          <text x="110" y="594" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18.5">Add +3 to all 6 edges so B→A becomes 0 ≥ 0:</text>
-          <text x="110" y="636" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16.5">• 3-hop path S→A→C→T:   7 + 3·(+3) = 16  (WINS WRONGLY!)</text>
-          <text x="110" y="674" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16.5">• 4-hop path S→B→A→C→T: 5 + 4·(+3) = 17  (LOSES!)</text>
-          <text x="110" y="724" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18.5">Constant shift penalizes extra hops — ONLY Johnson h(u)−h(v) works!</text>
-
-          <line x1="808" y1="204" x2="808" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <!-- Right: Bellman-Ford Worst-Case Reverse Edge Order Table -->
-          <text x="844" y="218" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. BELLMAN-FORD WORST-CASE REVERSE ORDER (V−1 = 4)</text>
-          <text x="844" y="254" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15">Edge list order: B→T, C→T, A→C, B→A, S→B, S→A (reverse of OPT!)</text>
-
-          <rect x="844" y="276" width="672" height="38" rx="6" fill="rgba(18,24,37,0.92)" stroke="rgba(242,237,228,0.18)"/>
-          <text x="868" y="300" fill="#e4b363" font-family="ui-monospace,monospace" font-size="15" font-weight="700">ROUND</text>
-          <text x="1008" y="300" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15" font-weight="700">S</text>
-          <text x="1088" y="300" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15" font-weight="700">A</text>
-          <text x="1168" y="300" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15" font-weight="700">B</text>
-          <text x="1248" y="300" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15" font-weight="700">C</text>
-          <text x="1328" y="300" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="15" font-weight="700">T</text>
-          <text x="1428" y="300" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15" font-weight="700">NEW OPT</text>
-
-          <rect x="844" y="322" width="672" height="46" rx="4" fill="rgba(148,163,184,0.06)"/>
-          <text x="868" y="351" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="15.5">Init (0)</text>
-          <text x="1008" y="351" text-anchor="middle" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="16">0</text>
-          <text x="1088" y="351" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="16">∞</text>
-          <text x="1168" y="351" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="16">∞</text>
-          <text x="1248" y="351" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="16">∞</text>
-          <text x="1328" y="351" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="16">∞</text>
-          <text x="1428" y="351" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="14">S = 0</text>
-
-          <rect x="844" y="376" width="672" height="48" rx="4" fill="rgba(18,24,37,0.75)"/>
-          <text x="868" y="406" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">Round 1</text>
-          <text x="1008" y="406" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">0</text>
-          <text x="1088" y="406" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">4</text>
-          <text x="1168" y="406" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">5</text>
-          <text x="1248" y="406" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="16">∞</text>
-          <text x="1328" y="406" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="16">∞</text>
-          <text x="1428" y="406" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="14">B locked</text>
-
-          <rect x="844" y="432" width="672" height="48" rx="4" fill="rgba(18,24,37,0.75)"/>
-          <text x="868" y="462" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">Round 2</text>
-          <text x="1008" y="462" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">0</text>
-          <text x="1088" y="462" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">2 ★</text>
-          <text x="1168" y="462" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">5</text>
-          <text x="1248" y="462" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">6</text>
-          <text x="1328" y="462" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">11</text>
-          <text x="1428" y="462" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="14">B→A fixes A</text>
-
-          <rect x="844" y="488" width="672" height="48" rx="4" fill="rgba(18,24,37,0.75)"/>
-          <text x="868" y="518" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="15.5" font-weight="700">Round 3</text>
-          <text x="1008" y="518" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">0</text>
-          <text x="1088" y="518" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">2</text>
-          <text x="1168" y="518" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">5</text>
-          <text x="1248" y="518" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">4 ★</text>
-          <text x="1328" y="518" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16">7</text>
-          <text x="1428" y="518" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="14">A→C fixes C</text>
-
-          <rect x="844" y="544" width="672" height="54" rx="6" fill="rgba(95,211,167,0.18)" stroke="#5fd3a7" stroke-width="2"/>
-          <text x="868" y="577" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">Round 4</text>
-          <text x="1008" y="577" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">0</text>
-          <text x="1088" y="577" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">2</text>
-          <text x="1168" y="577" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">5</text>
-          <text x="1248" y="577" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16">4</text>
-          <text x="1328" y="577" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">5 ★</text>
-          <text x="1428" y="577" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="14.5" font-weight="700">T = 5 OPT!</text>
-
-          <rect x="844" y="622" width="672" height="140" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.4)" stroke-width="1.5"/>
-          <text x="870" y="658" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">PATH-LENGTH INDUCTION IN ACTION:</text>
-          <text x="870" y="698" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18.5">Each round propagates 1 more edge along S → B → A → C → T!</text>
-          <text x="870" y="734" fill="#e4b363" font-family="system-ui,sans-serif" font-size="18.5">4-edge optimal path converges on Round 4 = V − 1 (never misses!).</text>
-
-          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §22.1 &amp; §22.3 · Exact SP_EDGES trace in algorithm.js</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Try to improve A</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">SHORTEST PATHS</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    22    +    02</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Try to improve A</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Recorded</text>
+          <text x="996" y="387.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">S → A           4</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Via B</text>
+          <text x="996" y="559.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">5 + (−3) = 2</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Keep</text>
+          <text x="996" y="731.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">min(4, 2) = 2</text>
         </svg>
-
-    - id: s2-dag-bellman-arbitrage
+    - id: order
       contentType: html
-      name: "Linear DAG-SP O(V+E), Bellman-Ford O(VE) & FX Currency Arbitrage"
+      name: In what order can we finish?
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg22b" cx="76%" cy="16%" r="85%">
-              <stop offset="0%" stop-color="#192136"/>
-              <stop offset="65%" stop-color="#0d1320"/>
-              <stop offset="100%" stop-color="#080c14"/>
-            </radialGradient>
-            <pattern id="grid22b" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <rect width="1600" height="900" fill="url(#bg22b)"/>
-          <rect width="1600" height="900" fill="url(#grid22b)"/>
-
-          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">NEGATIVE WEIGHTS SOLVED · CLRS §22.1–22.2 · KLEINBERG &amp; TARDOS §6.8</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="39" font-weight="700">DAG-SP O(V + E), Bellman-Ford O(VE) &amp; FX Currency Arbitrage</text>
-          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
-
-          <!-- Left: DAG-SP & Bellman-Ford Induction -->
-          <text x="84" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. DAG SHORTEST PATHS — ONE PASS O(V + E)</text>
-          <text x="84" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Topologically sort vertices (Lesson 20 DFS Reverse Post-Order).</text>
-          <text x="84" y="312" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">• Relax outgoing edges of each u in topological order ONCE!</text>
-          <text x="84" y="352" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="18.5">• Works with NEGATIVE weights &amp; solves Longest Path in DAGs (negate w)!</text>
-
-          <line x1="84" y1="394" x2="718" y2="394" stroke="rgba(242,237,228,0.14)"/>
-
-          <text x="84" y="446" fill="#e4b363" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. BELLMAN-FORD DP — PATH-LENGTH INDUCTION (O(VE))</text>
-          <text x="84" y="488" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">Without negative cycles, every simple shortest path has ≤ V − 1 edges.</text>
-          <text x="84" y="534" fill="#f6f1e7" font-family="ui-monospace,monospace" font-size="21" font-weight="700">After round k: d[v] ≤ shortest ≤ k-edge path!</text>
-          <text x="84" y="582" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="20">• Round 1..V−1: relax ALL E edges → exact δ(s, v) for all v!</text>
-          <text x="84" y="622" fill="#e87a6a" font-family="system-ui,sans-serif" font-size="20">• Round V: if ANY edge STILL relaxes ⇒ NEGATIVE CYCLE EXISTS!</text>
-          <text x="84" y="672" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="19">Notice: Bellman-Ford IS Dynamic Programming</text>
-          <text x="84" y="704" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="19">over hop count k!</text>
-
-          <line x1="766" y1="210" x2="766" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <!-- Right: FX Currency Arbitrage -->
-          <text x="820" y="232" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">III. QUANT FINANCE: FX CURRENCY ARBITRAGE (KT §6.8)</text>
-          <text x="820" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20">Can you convert USD → EUR → JPY → USD and end up with MORE money?</text>
-
-          <text x="820" y="330" fill="#e4b363" font-family="ui-monospace,monospace" font-size="22" font-weight="700">Profitable cycle:   r₁ · r₂ · … · rₖ  &gt;  1</text>
-          <text x="820" y="378" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="21">Take −log on both sides (product → sum!):</text>
-          <text x="820" y="426" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="22" font-weight="700">(−log r₁) + (−log r₂) + … + (−log rₖ)  &lt;  0 !</text>
-
-          <line x1="820" y1="468" x2="1500" y2="468" stroke="rgba(242,237,228,0.14)"/>
-
-          <!-- 3-Currency Cycle Schematic -->
-          <circle cx="1010" cy="575" r="34" fill="#151d2e" stroke="#e4b363" stroke-width="2.6"/>
-          <text x="1010" y="582" text-anchor="middle" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">USD</text>
-          <circle cx="1290" cy="575" r="34" fill="#151d2e" stroke="#6eb5ff" stroke-width="2.6"/>
-          <text x="1290" y="582" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="18" font-weight="700">EUR</text>
-          <circle cx="1150" cy="705" r="34" fill="#151d2e" stroke="#5fd3a7" stroke-width="2.6"/>
-          <text x="1150" y="712" text-anchor="middle" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="18" font-weight="700">JPY</text>
-
-          <line x1="1044" y1="575" x2="1250" y2="575" stroke="#e87a6a" stroke-width="2.4"/>
-          <line x1="1264" y1="600" x2="1178" y2="682" stroke="#e87a6a" stroke-width="2.4"/>
-          <line x1="1122" y1="682" x2="1036" y2="600" stroke="#e87a6a" stroke-width="2.4"/>
-          <text x="1150" y="562" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16">−0.2</text>
-          <text x="1256" y="660" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">+0.3</text>
-          <text x="1036" y="660" text-anchor="end" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="16">−0.2</text>
-          <text x="1150" y="772" text-anchor="middle" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="18" font-weight="700">Cycle sum = −0.1 &lt; 0 ⇒ FREE ARBITRAGE!</text>
-
-          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §22.1–22.2 · DPV §4.6–4.7 · Kleinberg &amp; Tardos §6.8 (Currency Arbitrage)</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>In what order can we finish?</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">SHORTEST PATHS</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    22    +    03</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">In what order can we finish?</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">By price</text>
+          <rect x="609.5" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="682" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">S</text>
+          <rect x="766.5" y="321.5" width="145" height="96" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/><text x="839" y="388.31" fill="#0c1521" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">A</text>
+          <rect x="923.5" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="996" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">B</text>
+          <rect x="1080.5" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1153" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">C</text>
+          <rect x="1237.5" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1310" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">T</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">By arrows</text>
+          <rect x="609.5" y="493.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="682" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">S</text>
+          <rect x="766.5" y="493.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="839" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">B</text>
+          <rect x="923.5" y="493.5" width="145" height="96" rx="14" fill="#adbcfa" stroke="#adbcfa" stroke-width="2"/><text x="996" y="560.31" fill="#0c1521" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">A</text>
+          <rect x="1080.5" y="493.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1153" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">C</text>
+          <rect x="1237.5" y="493.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1310" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">T</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Totals</text>
+          <rect x="609.5" y="665.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="682" y="732.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">0</text>
+          <rect x="766.5" y="665.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="839" y="732.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">5</text>
+          <rect x="923.5" y="665.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="996" y="732.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">2</text>
+          <rect x="1080.5" y="665.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1153" y="732.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">4</text>
+          <rect x="1237.5" y="665.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1310" y="732.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">5</text>
         </svg>
-
-    - id: s2b-dag-and-fx-trace
+    - id: loop
       contentType: html
-      name: "Concrete DAG-SP Single-Pass Trace & FX Arbitrage V-th Round Cycle Detection"
+      name: A different graph
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg22f" cx="76%" cy="14%" r="86%">
-              <stop offset="0%" stop-color="#192136"/>
-              <stop offset="62%" stop-color="#0d1320"/>
-              <stop offset="100%" stop-color="#080c14"/>
-            </radialGradient>
-            <pattern id="grid22f" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <rect width="1600" height="900" fill="url(#bg22f)"/>
-          <rect width="1600" height="900" fill="url(#grid22f)"/>
-
-          <text x="84" y="84" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">CONCRETE TRACES · SINGLE-PASS DAG-SP &amp; FX NEGATIVE CYCLE DETECTION</text>
-          <text x="84" y="142" fill="#f6f1e7" font-family="Georgia,serif" font-size="38" font-weight="700">1-Pass DAG-SP on SP_EDGES &amp; Catching FX Arbitrage on Round V!</text>
-          <line x1="84" y1="170" x2="1516" y2="170" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
-
-          <!-- Left: Single-Pass DAG-SP on exact SP_EDGES -->
-          <text x="84" y="218" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">I. DAG-SP ON SP_EDGES IN 1 SINGLE PASS O(V + E)</text>
-          <text x="84" y="256" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">Notice SP_EDGES has ZERO cycles — Topological Order is S → B → A → C → T!</text>
-
-          <rect x="84" y="280" width="690" height="314" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.42)" stroke-width="1.6"/>
-          <text x="110" y="318" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">Init: d = [ S:0, A:∞, B:∞, C:∞, T:∞ ]</text>
-          <text x="110" y="362" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16">1. Visit S(0): relax S→A(4), S→B(5)  ⇒ A=4, B=5</text>
-          <text x="110" y="406" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">2. Visit B(5): relax B→A(−3), B→T(6) ⇒ A=2!, T=11</text>
-          <text x="110" y="450" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16">3. Visit A(2): relax A→C(2)          ⇒ C=4</text>
-          <text x="110" y="494" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16" font-weight="700">4. Visit C(4): relax C→T(1)          ⇒ T=5 OPT!</text>
-          <text x="110" y="538" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">5. Visit T(5): no outgoing edges → DONE in 6 relaxations!</text>
-          <text x="110" y="576" fill="#e4b363" font-family="system-ui,sans-serif" font-size="18">Every incoming edge into A (S→A and B→A) finishes BEFORE A!</text>
-
-          <rect x="84" y="616" width="690" height="146" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.4)" stroke-width="1.5"/>
-          <text x="110" y="652" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">ALGORITHM SELECTION CHEATSHEET:</text>
-          <text x="110" y="692" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">Unweighted → BFS O(V+E)  ·  DAG (any w) → Topo O(V+E)</text>
-          <text x="110" y="730" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="16">w ≥ 0 → Dijkstra O(E log V) · Neg + Cycles → BF O(VE)</text>
-
-          <line x1="808" y1="204" x2="808" y2="790" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <!-- Right: Concrete FX_EDGES Bellman-Ford Trace -->
-          <text x="844" y="218" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="19" font-weight="700">II. FX_EDGES ARBITRAGE TRACE (V = 3, SUM = −0.1)</text>
-          <text x="844" y="256" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">USD→EUR (−0.2), EUR→JPY (+0.3), JPY→USD (−0.2) ⇒ e^0.1 ≈ 1.105×!</text>
-
-          <rect x="844" y="280" width="672" height="330" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(232,122,106,0.48)" stroke-width="1.8"/>
-          <text x="870" y="318" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="16">Init:    d = [ USD: 0.0,  EUR: ∞,    JPY: ∞ ]</text>
-          <line x1="870" y1="336" x2="1488" y2="336" stroke="rgba(242,237,228,0.12)"/>
-
-          <text x="870" y="374" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">Round 1: EUR = 0−0.2 = −0.2 · JPY = +0.1 · USD = −0.1</text>
-          <text x="870" y="410" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">         d = [ −0.1,  −0.2,  +0.1 ]  (1 full cycle = −0.1!)</text>
-          <line x1="870" y1="430" x2="1488" y2="430" stroke="rgba(242,237,228,0.12)"/>
-
-          <text x="870" y="468" fill="#e4b363" font-family="ui-monospace,monospace" font-size="16" font-weight="700">Round 2 (V−1): EUR = −0.3 · JPY = 0.0 · USD = −0.2</text>
-          <text x="870" y="504" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="15.5">         d = [ −0.2,  −0.3,   0.0 ]  (drops another −0.1!)</text>
-          <line x1="870" y1="524" x2="1488" y2="524" stroke="rgba(232,122,106,0.35)"/>
-
-          <text x="870" y="564" fill="#e87a6a" font-family="ui-monospace,monospace" font-size="17" font-weight="700">Round 3 (V-th CHECK): USD→EUR gives −0.2 − 0.2 = −0.4 &lt; −0.3!</text>
-          <text x="870" y="596" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="16.5" font-weight="700">⇒ hasNegCycle = true (ARBITRAGE DETECTED!)</text>
-
-          <rect x="844" y="632" width="672" height="130" rx="10" fill="rgba(18,24,37,0.88)" stroke="rgba(184,156,247,0.45)" stroke-width="1.5"/>
-          <text x="870" y="668" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="17" font-weight="700">QUANT TRADING NOTE:</text>
-          <text x="870" y="706" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="18.5">$1,000,000 looped once USD→EUR→JPY→USD returns $1,105,171</text>
-          <text x="870" y="738" fill="#e4b363" font-family="system-ui,sans-serif" font-size="18">(+10.5% risk-free profit before exchange spreads &amp; latency!).</text>
-
-          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: CLRS 4e §22.1–22.2 · Kleinberg &amp; Tardos §6.8 · Exact FX_EDGES trace in algorithm.js</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>A different graph</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">SHORTEST PATHS</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    22    +    04</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">A different graph</text>
+          <path d="M234 648 L743.7564163990945 373.79240387703027" fill="none" stroke="#ffcb72" stroke-width="6"/>
+          <path d="M743.7564163990945 373.79240387703027 l-32.23844312088979 -0.8263081393483027 l15.159337293307207 28.18145654198422 Z" fill="#ffcb72"/>
+          <rect x="477.5" y="462.5" width="80" height="66" rx="7" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <text x="517.5" y="509.5" fill="#ffcb72" font-family="Menlo,monospace" font-size="42" font-weight="650" text-anchor="middle">−2</text>
+          <path d="M801 343 L1281.4801872881173 615.8984303964168" fill="none" stroke="#89abc3" stroke-width="6"/>
+          <path d="M1281.4801872881173 615.8984303964168 l-16.445071419621275 -27.740937727545464 l-15.803849650994847 27.825138565849944 Z" fill="#89abc3"/>
+          <rect x="1029.5" y="462.5" width="80" height="66" rx="7" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <text x="1069.5" y="509.5" fill="#89abc3" font-family="Menlo,monospace" font-size="42" font-weight="650" text-anchor="middle">+3</text>
+          <path d="M1338 648 L299 648" fill="none" stroke="#ffcb72" stroke-width="6"/>
+          <path d="M299 648 l28 16 l0 -32 Z" fill="#ffcb72"/>
+          <rect x="746" y="615" width="80" height="66" rx="7" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <text x="786" y="662" fill="#ffcb72" font-family="Menlo,monospace" font-size="42" font-weight="650" text-anchor="middle">−2</text>
+          <circle cx="234" cy="648" r="59" fill="#132538" stroke="#ffcb72" stroke-width="5"/>
+          <text x="234" y="663" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">X</text>
+          <circle cx="801" cy="343" r="59" fill="#132538" stroke="#ffcb72" stroke-width="5"/>
+          <text x="801" y="358" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">Y</text>
+          <circle cx="1338" cy="648" r="59" fill="#132538" stroke="#ffcb72" stroke-width="5"/>
+          <text x="1338" y="663" fill="#eef4f5" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">Z</text>
         </svg>
-
-    - id: s3-routing-engineering
-      contentType: html
-      name: "Senior Engineering — Internet OSPF vs BGP/RIP, Lazy Heap Dijkstra & SPFA"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg22c" cx="50%" cy="12%" r="88%">
-              <stop offset="0%" stop-color="#182236"/>
-              <stop offset="65%" stop-color="#0d1320"/>
-              <stop offset="100%" stop-color="#080c14"/>
-            </radialGradient>
-            <pattern id="grid22c" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <rect width="1600" height="900" fill="url(#bg22c)"/>
-          <rect width="1600" height="900" fill="url(#grid22c)"/>
-
-          <text x="84" y="88" fill="#e4b363" font-family="ui-monospace,Menlo,monospace" font-size="20" font-weight="700" letter-spacing="3">SENIOR NETWORK ENGINEERING · INTERNET ROUTING &amp; HEAP CRAFT</text>
-          <text x="84" y="148" fill="#f6f1e7" font-family="Georgia,serif" font-size="39" font-weight="700">OSPF vs BGP Routing, Lazy-Deletion Heaps &amp; Early Termination</text>
-          <line x1="84" y1="176" x2="1516" y2="176" stroke="rgba(242,237,228,0.16)" stroke-width="1.5"/>
-
-          <text x="84" y="232" fill="#5fd3a7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">01 · HOW THE INTERNET ROUTES</text>
-          <text x="84" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• OSPF (Inside an ISP — Link-State):</text>
-          <text x="102" y="308" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">every router knows the full topology</text>
-          <text x="102" y="342" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">and runs Dijkstra locally!</text>
-          <text x="84" y="394" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• RIP &amp; BGP (Across ISPs — Distance-Vector):</text>
-          <text x="102" y="428" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">routers only tell direct neighbors their</text>
-          <text x="102" y="462" fill="#e4b363" font-family="system-ui,sans-serif" font-size="19">distance vectors — distributed Bellman-Ford!</text>
-          <text x="84" y="514" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="18.5">• BGP tracks full AS_PATH to prevent cycles.</text>
-
-          <line x1="542" y1="210" x2="542" y2="740" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <text x="582" y="232" fill="#6eb5ff" font-family="ui-monospace,monospace" font-size="19" font-weight="700">02 · LAZY-DELETION BINARY HEAP</text>
-          <text x="582" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Textbooks cite Fibonacci Heaps for</text>
-          <text x="600" y="308" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">O(E + V log V) decrease-key.</text>
-          <text x="582" y="356" fill="#6eb5ff" font-family="system-ui,sans-serif" font-size="19">• In production C++/Rust/Go, a 4-ary</text>
-          <text x="600" y="390" fill="#6eb5ff" font-family="system-ui,sans-serif" font-size="19">Binary Heap pushing duplicate (d, v)</text>
-          <text x="600" y="424" fill="#6eb5ff" font-family="system-ui,sans-serif" font-size="19">pairs with a 1-line stale check:</text>
-          <text x="596" y="472" fill="#e4b363" font-family="ui-monospace,monospace" font-size="17">if (d &gt; dist[u]) continue;</text>
-          <text x="582" y="522" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">is 3–5× faster due to L1 cache locality!</text>
-
-          <line x1="1044" y1="210" x2="1044" y2="740" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <text x="1084" y="232" fill="#b89cf7" font-family="ui-monospace,monospace" font-size="19" font-weight="700">03 · EARLY STOP &amp; 0-1 BFS</text>
-          <text x="1084" y="274" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• Early Exit in Bellman-Ford: if a round</text>
-          <text x="1102" y="308" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">relaxes 0 edges, STOP immediately!</text>
-          <text x="1084" y="356" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">• 0-1 BFS (edges weighted 0 or 1):</text>
-          <text x="1102" y="390" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="19">replace heap with a Deque (push_front 0,</text>
-          <text x="1102" y="424" fill="#5fd3a7" font-family="system-ui,sans-serif" font-size="19">push_back 1) → exact O(V + E) time!</text>
-          <text x="1084" y="478" fill="#b89cf7" font-family="system-ui,sans-serif" font-size="19">• Need ALL-PAIRS or Heuristic Maps?</text>
-          <text x="1102" y="512" fill="#e4b363" font-family="ui-monospace,monospace" font-size="18" font-weight="700">→ Next Lesson 23: Floyd, Johnson &amp; A*!</text>
-
-          <line x1="84" y1="836" x2="1516" y2="836" stroke="rgba(242,237,228,0.14)" stroke-width="1"/>
-          <text x="84" y="868" fill="#94a3b8" font-family="ui-monospace,Menlo,monospace" font-size="16">SOURCES: Kleinberg &amp; Tardos §6.9 (Distance-Vector Internet Routing) · CLRS 4e Ch. 22</text>
-        </svg>
-
-    - id: s4-recap
-      contentType: html
-      name: "Lesson 22 Recap & Canonical Book References"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="bg22d" cx="20%" cy="20%" r="80%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="100%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="grid22d" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.045)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 42px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 24px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f2ede4}
-            .body{font:500 19.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#c6cedb}
-            .tag{font:700 17px ui-monospace,monospace;letter-spacing:2px;fill:#5fd3a7}
-            .cite{font:600 16px ui-monospace,monospace;fill:#8c96a8}
-          </style>
-          <rect width="1600" height="900" fill="url(#bg22d)"/>
-          <rect width="1600" height="900" fill="url(#grid22d)"/>
-
-          <text x="90" y="76" class="tag">LESSON 22 RECAP · SINGLE-SOURCE SHORTEST PATHS</text>
-          <text x="90" y="136" class="title">Dijkstra၊ DAG-SP နဲ့ Bellman-Ford အနှစ်ချုပ် ၄ ချက်</text>
-          <line x1="90" y1="162" x2="1510" y2="162" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <text x="90" y="232" class="h2" fill="#5fd3a7">၁။ Edge Relaxation &amp; Dijkstra (w ≥ 0)</text>
-          <text x="90" y="270" class="body">w ≥ 0 ဖြစ်မှ Settled Cloud invariant မှန် — Lazy Binary Heap ဖြင့် O((V+E) log V)</text>
-          <line x1="90" y1="302" x2="770" y2="302" stroke="rgba(242,237,228,0.1)"/>
-
-          <text x="90" y="358" class="h2" fill="#e87a6a">၂။ Negative-Edge Trap (B→A = −3)</text>
-          <text x="90" y="396" class="body">Dijkstra သည် A=4 စော settle ၍ T=7 မှား — Bellman-Ford က T=5 အမှန် ရ</text>
-          <line x1="90" y1="428" x2="770" y2="428" stroke="rgba(242,237,228,0.1)"/>
-
-          <text x="90" y="484" class="h2" fill="#e4b363">၃။ DAG-SP O(V+E) &amp; Bellman-Ford FX Arbitrage</text>
-          <text x="90" y="522" class="body">V−1 ကျော့ relax + V-th ကျော့ Negative Cycle (−log rate) ဖြင့် FX Arbitrage ဖမ်း</text>
-          <line x1="90" y1="554" x2="770" y2="554" stroke="rgba(242,237,228,0.1)"/>
-
-          <text x="90" y="610" class="h2" fill="#6eb5ff">၄။ Internet Routing (OSPF vs BGP) &amp; 0-1 BFS</text>
-          <text x="90" y="648" class="body">OSPF = Dijkstra · BGP/RIP = Distributed Bellman-Ford · Deque 0-1 BFS = O(V+E)</text>
-
-          <line x1="825" y1="196" x2="825" y2="755" stroke="rgba(242,237,228,0.14)" stroke-width="1.5"/>
-
-          <text x="870" y="232" class="tag" fill="#e4b363">CANONICAL BOOK REFERENCES</text>
-          <text x="870" y="294" class="h2">• CLRS (4th ed.) — Ch. 22</text>
-          <text x="894" y="328" class="body">Bellman-Ford, DAG-SP &amp; Dijkstra Proofs</text>
-          <text x="870" y="394" class="h2">• DPV — Ch. 4 · KT §4.4 &amp; §6.8</text>
-          <text x="894" y="428" class="body">Shortest Paths, Arbitrage &amp; Distance-Vector</text>
-          <line x1="870" y1="496" x2="1485" y2="496" stroke="rgba(242,237,228,0.14)"/>
-          <text x="870" y="562" class="h2" fill="#5fd3a7">Next Lesson 23 → Floyd-Warshall, Johnson &amp; A*</text>
-
-          <line x1="90" y1="802" x2="1510" y2="802" stroke="rgba(242,237,228,0.12)" stroke-width="1"/>
-          <text x="90" y="842" class="cite">Algorithm Analysis &amp; Design (Burmese) · Lesson 22 Complete — Edit FX_EDGES weights in algorithm.js to test cycle detection!</text>
-        </svg>
-
   whiteboardAssets:
-    # Bellman-Ford Path-Length Induction (strictly inside 250..1100, 150..650)
-    - {
-        id: bf-title,
-        kind: text,
-        x: 265,
-        y: 162,
-        width: 820,
-        height: 46,
-        text: "Bellman-Ford: Path-Length Induction",
-        fontSize: 36,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: bf-b1,
-        kind: rectangle,
-        x: 265,
-        y: 232,
-        width: 390,
-        height: 146,
-        rounded: true,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: bf-b1t,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 252,
-        width: 390,
-        height: 36,
-        text: "Round k Invariant",
-        fontSize: 28,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: bf-b1f,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 304,
-        width: 390,
-        height: 36,
-        text: "Exact for <= k-edge paths",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: bf-arr,
-        kind: freedraw,
-        stroke: arrow-right,
-        x: 660,
-        y: 288,
-        width: 42,
-        height: 32,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: bf-b2,
-        kind: rectangle,
-        x: 708,
-        y: 232,
-        width: 380,
-        height: 146,
-        rounded: true,
-        strokeColor: "#6741d9",
-      }
-    - {
-        id: bf-b2t,
-        kind: text,
-        align: center,
-        x: 708,
-        y: 252,
-        width: 380,
-        height: 36,
-        text: "Simple Path Bound",
-        fontSize: 28,
-        strokeColor: "#6741d9",
-      }
-    - {
-        id: bf-b2f,
-        kind: text,
-        align: center,
-        x: 708,
-        y: 304,
-        width: 380,
-        height: 36,
-        text: "At most V - 1 edges!",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: bf-bot,
-        kind: rectangle,
-        x: 265,
-        y: 416,
-        width: 823,
-        height: 160,
-        rounded: true,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: bf-bot1,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 440,
-        width: 823,
-        height: 38,
-        text: "V - 1 rounds x E edges => O(VE) exact distances!",
-        fontSize: 28,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: bf-bot2,
-        kind: text,
-        align: center,
-        x: 265,
-        y: 500,
-        width: 823,
-        height: 38,
-        text: "Round V still relaxes? ==> NEGATIVE CYCLE! QED",
-        fontSize: 28,
-        strokeColor: "#e03131",
-      }
-    - {
-        id: bf-chk,
-        kind: freedraw,
-        stroke: check,
-        x: 1034,
-        y: 438,
-        width: 42,
-        height: 42,
-        strokeColor: "#2f9e44",
-      }
-
+    - id: proof-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: Safe to settle?
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: proof-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: every edge ≥ 0
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: proof-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: Assume
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: proof-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: proof-step2
+      kind: text
+      x: 490
+      y: 319
+      width: 580
+      height: 50
+      text: cheapest open label
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: proof-step2-1
+      kind: text
+      x: 285
+      y: 319
+      width: 204
+      height: 50
+      text: Pick u
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: proof-step3
+      kind: text
+      x: 490
+      y: 393
+      width: 580
+      height: 50
+      text: first open vertex x
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: proof-step3-1
+      kind: text
+      x: 285
+      y: 393
+      width: 204
+      height: 49
+      text: New route
+      fontSize: 35
+      strokeColor: "#1971c2"
+    - id: proof-step4
+      kind: text
+      x: 490
+      y: 467
+      width: 580
+      height: 50
+      text: label(u) ≤ label(x)
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: proof-step4-1
+      kind: text
+      x: 285
+      y: 467
+      width: 204
+      height: 50
+      text: So far
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: proof-step5
+      kind: text
+      x: 490
+      y: 541
+      width: 580
+      height: 50
+      text: cannot make it cheaper
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: proof-step5-1
+      kind: text
+      x: 285
+      y: 541
+      width: 204
+      height: 50
+      text: Rest
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: proof-step5-2
+      kind: rectangle
+      x: 265
+      y: 529
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
+    - id: passes-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: What a whole pass buys
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: passes-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: 0 edges from home
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: passes-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: Start
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: passes-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: passes-step2
+      kind: text
+      x: 490
+      y: 335
+      width: 580
+      height: 50
+      text: covers one more edge
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: passes-step2-1
+      kind: text
+      x: 285
+      y: 335
+      width: 204
+      height: 50
+      text: One pass
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: passes-step3
+      kind: text
+      x: 490
+      y: 425
+      width: 580
+      height: 50
+      text: ≤ V − 1 edges suffice
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: passes-step3-1
+      kind: text
+      x: 285
+      y: 425
+      width: 204
+      height: 50
+      text: No cycle
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: passes-step4
+      kind: text
+      x: 490
+      y: 515
+      width: 580
+      height: 50
+      text: can a cost still drop?
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: passes-step4-1
+      kind: text
+      x: 285
+      y: 515
+      width: 204
+      height: 43
+      text: Extra pass
+      fontSize: 31
+      strokeColor: "#087f5b"
+    - id: passes-step4-2
+      kind: rectangle
+      x: 265
+      y: 503
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
+  pdf:
+    asset: algorithm-design-festival.pdf
+    sha256: f6521a1d90d5d8e55d26a49513761e75428b6b3dd5adbd34d8bf765957204258
+    pages:
+      - 3
+      - 3
 build:
   voiceProfile: pocket-alba-v1
   seed: 9622
-
 runtime:
   kind: webcontainer
   adapterVersion: 1
@@ -1009,411 +866,728 @@ runtime:
   runCommand: pnpm dev
   expectedPort: 5173
   environment: {}
-
 scenes:
-  - id: relaxation-and-dijkstra-trap
-    chapter: "Edge Relaxation၊ Dijkstra Greedy Proof နဲ့ Negative-Edge Counterexample"
-    narration: >-
-      [[mark:s1-start]] မင်္ဂလာပါ ခင်ဗျာ။ Algorithm Analysis and Design Module 6 ရဲ့
-      သင်ခန်းစာ ၂၂ — Shortest Paths၊ Dijkstra နဲ့ Bellman-Ford ကနေ ကြိုဆိုပါတယ်။
-      [[mark:s1-books]] ဒီသင်ခန်းစာကို CLRS စတုတ္ထအကြိမ်ထုတ် အခန်း ၂၂၊ DPV အခန်း ၄ နဲ့
-      Kleinberg နဲ့ Tardos အခန်း ၄ ဒသမ ၄ နဲ့ ၆ ဒသမ ၈ တို့အပေါ် အခြေခံထားပါတယ်။
-      [[mark:s1-dijk]] ဘယ်ဘက်က Settled Cloud S ပုံကို ကြည့်ပါ။ Edge Relaxation ဟာ Triangle
-      Inequality အတိုင်း d of u plus w less than d of v ဖြစ်ရင် အကွာအဝေးကို လျှော့ပေးပါတယ်။
-      Edge weight အားလုံး သုညထက် ကြီးနေရင် Min-Heap က ဆွဲထုတ်လိုက်တဲ့ အနီးဆုံး node u ဟာ
-      တခြားဘယ်လမ်းကမှ ပိုတိုမသွားနိုင်တော့လို့ Dijkstra ဟာ Induction အရ ၁၀၀ ရာခိုင်နှုန်း မှန်ပါတယ်။
-      [[mark:s1-neg]] ဒါပေမဲ့ ညာဘက်ပုံကို ကြည့်ပါ — Negative Edge တစ်ချောင်းတည်း ပါလာတာနဲ့
-      Dijkstra ပြိုလဲသွားပါတယ်။ S ကနေ A က ၄၊ S ကနေ B က ၅ ဖြစ်နေတော့ Dijkstra က A ကို ၄ နဲ့
-      အပြီးသတ် ပိတ်သိမ်းလိုက်ပြီးမှ နောက်ကလာတဲ့ B to A minus 3 — စုစုပေါင်း ၂ ဆိုတဲ့ လမ်းတိုကို
-      လွဲချော်သွားပါတယ်။
+  - id: price
+    chapter: ကားခ လေးကျပ်နဲ့ ငါးကျပ်
+    narration: |
+      [[mark:hello]] အရင်ခန်းက လမ်းခင်းတဲ့ ကုန်ကျငွေကို တွက်ပြီးပြီ။ ဒီနေ့ ကိုယ်တိုင် သွားရမယ်။ ကားစီးခ အနည်းဆုံး ဖြစ်မယ့် လမ်းကို ရွေးပေးပါ။
+      [[mark:a]] ဒီကနေ A ကို တန်းသွားရင် လေးကျပ်။
+      [[mark:b]] B ကို သွားရင် ငါးကျပ်။ အခု A ဆီ လေးကျပ်ထက် သက်သာအောင် သွားလို့ မရတော့ဘူးလို့ ပြောလို့ရပြီလား။
+      [[mark:credit]] B ကနေ A ကို ကားပြောင်းစီးရင် သုံးကျပ် ပြန်အမ်းပေးမယ်တဲ့။ အနုတ်သုံးလို့ မှတ်မယ်။ အကွာအဝေး အနုတ် မဟုတ်ဘူးနော်။ ပိုက်ဆံ ပြန်ရတာပါ။
+      [[mark:value]] ရောက်နိုင်တဲ့ စရိတ်အသစ်တစ်ခု တွေ့တိုင်း မှတ်ထားတဲ့ စရိတ်နဲ့ ယှဉ်မယ်။
+      [[mark:old]] A အတွက် ပထမ လေးကျပ်လို့ ရေးထားတယ်။
+      [[mark:read]] ငါးထဲက သုံးနုတ်ရင် နှစ်။
+      [[mark:better]] သက်သာသွားပြီ။ လေးကို ဖျက်ပြီး နှစ်လို့ ပြင်ရေးမယ်။ ဒီလို ပိုကောင်းတာနဲ့ အစားထိုးတာကို relaxation လို့ ခေါ်တယ်။
     sources:
-      - {
-          title: "CLRS 4th ed. — §22.3–22.4 (Dijkstra's Algorithm & Relaxation Properties)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-      - {
-          title: "DPV — §4.4 (Dijkstra's Algorithm)",
-          url: "https://people.eecs.berkeley.edu/~vazirani/algorithms.html",
-        }
+      - title: Dasgupta, Papadimitriou & Vazirani — Algorithms, §§4.4, 4.6 · Dijkstra and negative edges
+        url: https://people.eecs.berkeley.edu/~vazirani/algorithms/chap4.pdf
     actions:
-      - {
-          id: show-s1,
-          type: slide.show,
-          at: { mark: s1-start, offsetMs: -400 },
-          slideId: s1-relaxation-dijkstra,
-        }
+      - at:
+          mark: hello
+        id: at-hello
+        type: slide.show
+        slideId: coupon
       - id: start-runtime
         type: runtime.start
-        at: { mark: s1-books }
+        at:
+          mark: a
         timeoutMs: 45000
-        retry: { maxAttempts: 2, delayMs: 500 }
-      - { id: pt-s1-d, type: slide.point, at: { mark: s1-dijk }, target: { x: 0.25, y: 0.50 } }
-      - { id: pt-s1-n, type: slide.point, at: { mark: s1-neg }, target: { x: 0.74, y: 0.50 } }
-
-  - id: dijkstra-vs-bellman-round-trace
-    chapter: "လက်တွေ့ ဂဏန်းတွက်ချက်မှု — Dijkstra အမှား၊ +C ထောင်ချောက်နဲ့ Bellman-Ford 4 Rounds"
-    narration: >-
-      [[mark:s1b-open]] Bellman-Ford သီအိုရီထဲ မဝင်ခင် ကျွန်တော်တို့ Live Lab ထဲက 5-node Graph ပေါ်မှာ
-      Dijkstra ဘယ်လို မှားသွားသလဲ၊ Edge တိုင်းကို အပေါင်း ၃ ပေါင်းလိုက်ရင် ဘာလို့ မရသလဲနဲ့
-      Bellman-Ford ဘာကြောင့် ၄ ကျော့အပြည့် လိုသလဲ လက်တွေ့ တွက်ကြည့်ကြမယ်။
-      [[mark:s1b-dj]] ဘယ်အပေါ် Dijkstra trace ကို ကြည့်ပါ။ S ကို ၀ နဲ့ စထုတ်ပြီး A ၄ နဲ့ B ၅ ကို
-      ရပါတယ်။ A ၄ က B ၅ ထက် ငယ်လို့ A ကို အရင်ထုတ်ပြီး settled set ထဲ အပြီးသတ် ပိတ်သိမ်းလိုက်ပါတယ်။
-      နောက်မှ B ၅ ထွက်လာတော့ B to A minus 3 ဟာ ၂ ပဲ ရှိပေမဲ့ A ကို settled ဖြစ်ပြီးသားမို့ ကျော်သွားပြီး
-      နောက်ဆုံး T equals 7 မှားထွက်သွားတာပါ။
-      [[mark:s1b-hack]] ဘယ်အောက်မှာ လူတိုင်း စဉ်းစားမိတတ်တဲ့ မေးခွန်း — Negative ပျောက်အောင် Edge တိုင်းကို
-      plus 3 ပေါင်းလိုက်ရင် မရဘူးလား။ မရပါဘူး။ 3-hop လမ်း S-A-C-T က plus 9 ပဲ တက်ပြီး ၁၆ ဖြစ်ချိန်မှာ
-      4-hop လမ်းအမှန် S-B-A-C-T က plus 12 တက်ပြီး ၁၇ ဖြစ်သွားလို့ အဖြေအမှန်ကို ဖျက်ဆီးပစ်ပါတယ်။
-      [[mark:s1b-bf]] ညာဘက်မှာတော့ Bellman-Ford ကို အဆိုးဆုံး edge အစီအစဉ် ပြောင်းပြန်နဲ့ စမ်းကြည့်ပါ။
-      Round 1 မှာ B ၅ မှန်၊ Round 2 မှာ B to A minus 3 ကြောင့် A ၂ မှန်၊ Round 3 မှာ C ၄ မှန်၊
-      နောက်ဆုံး Round 4 — V minus 1 ကျော့မြောက်မှာမှ T equals 5 အတိအကျ ရောက်လာပါတယ်။
-      [[mark:s1b-ind]] အကျော့တိုင်းမှာ အတိုဆုံးလမ်းပေါ်က Edge တစ်ကြောင်းစီ သေချာပေါက် မှန်သွားတာဟာ
-      Bellman-Ford Path-Length Induction ရဲ့ လက်တွေ့ သက်သေပဲ ဖြစ်ပါတယ်။
+        retry:
+          maxAttempts: 2
+          delayMs: 500
+      - at:
+          mark: a
+        id: at-a
+        type: slide.point
+        target:
+          x: 0.34406
+          y: 0.44278
+          width: 0.05
+          height: 0.07333
+      - at:
+          mark: b
+        id: at-b
+        type: slide.point
+        target:
+          x: 0.34406
+          y: 0.63611
+          width: 0.05
+          height: 0.07333
+      - at:
+          mark: credit
+        id: at-credit
+        type: slide.point
+        target:
+          x: 0.55063
+          y: 0.54222
+          width: 0.05
+          height: 0.07333
+      - at:
+          mark: value
+        id: at-value
+        type: slide.show
+        slideId: compare
+      - at:
+          mark: old
+        id: at-old
+        type: slide.point
+        target:
+          x: 0.43841
+          y: 0.367
+          width: 0.36819
+          height: 0.08711
+      - at:
+          mark: read
+        id: at-read
+        readUntil: better
+        type: slide.point
+        target:
+          x: 0.49108
+          y: 0.55811
+          width: 0.26284
+          height: 0.08711
+      - at:
+          mark: better
+        id: at-better
+        type: slide.point
+        target:
+          x: 0.48055
+          y: 0.74922
+          width: 0.28391
+          height: 0.08711
+  - id: safe
+    chapter: ဘယ်တော့ စာရင်း ပိတ်လို့ရလဲ
+    narration: |
+      [[mark:why]] အစက လေးကျပ်ကို အတည်ပြုလိုက်ချင်မိတာ ဘာကြောင့်လဲ။ တစ်ဆင့်စီးလေ စရိတ်တိုးလေလို့ စိတ်ထဲမှာ မှတ်ထားမိတယ် မဟုတ်လား။
+      [[mark:assume]] လမ်းအားလုံး စရိတ် သုညနဲ့ အထက် ဖြစ်တယ်ဆိုရင် အဲဒီစိတ်ကူးကို သုံးလို့ရတယ်။
+      [[mark:choose]] မပိတ်ရသေးတဲ့ထဲက စရိတ် အငယ်ဆုံး နေရာကို ရွေးမယ်။ သူ့အတွက် ပိုတိုတဲ့ လမ်းတစ်ခု ကျန်နေသေးတယ်လို့ တွေးကြည့်ပါ။
+      [[mark:first]] အဲဒီလမ်းအတိုင်း အိမ်က စလိုက်ရင် ပိတ်မထားသေးတဲ့ ပထမဆုံး မြို့တစ်ခု ရှိမယ်။ သူ့အရှေ့က မြို့ကို ပိတ်တုန်းက ဒီမြို့ဆီ လာတဲ့ စရိတ်ကို စစ်ခဲ့ပြီးပြီ။
+      [[mark:bound]] ဒါကြောင့် အဲဒီအထိ လာရမယ့် စရိတ်ဟာ ကိုယ် အခုရွေးတဲ့ အနည်းဆုံးထက် မငယ်နိုင်ဘူး။
+      [[mark:rest]] အဲဒီကနေ ဆက်သွားလည်း ဈေး ပြန်မလျော့နိုင်ဘူး။ ဒါကြောင့် အခုမြို့ကို ပိတ်လို့ရတယ်။ Dijkstra ရဲ့ အဓိက အချက်က ဒါပါ။ အမ်းငွေ ပါလာရင် ဒီနောက်ဆုံးအဆင့်မှာ ပျက်တာ။
     sources:
-      - {
-          title: "CLRS 4th ed. — §22.1 & §22.3 (Bellman-Ford vs Dijkstra Counterexample)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
+      - title: Jeff Erickson — Algorithms, ch. 8 · Shortest paths and relaxation
+        url: https://jeffe.cs.illinois.edu/teaching/algorithms/book/08-sssp.pdf
     actions:
-      - { id: close-s1, type: slide.close, at: { mark: s1b-open } }
-      - {
-          id: show-s1b,
-          type: slide.show,
-          at: { mark: s1b-open },
-          slideId: s1b-dijkstra-bellman-trace,
-        }
-      - { id: pt-s1b-dj, type: slide.point, at: { mark: s1b-dj }, target: { x: 0.28, y: 0.38 } }
-      - { id: pt-s1b-hk, type: slide.point, at: { mark: s1b-hack }, target: { x: 0.28, y: 0.70 } }
-      - { id: pt-s1b-bf, type: slide.point, at: { mark: s1b-bf }, target: { x: 0.74, y: 0.56 } }
-      - { id: pt-s1b-in, type: slide.point, at: { mark: s1b-ind }, target: { x: 0.74, y: 0.76 } }
-
-  - id: dag-sp-bellman-and-arbitrage
-    chapter: "DAG-SP O(V + E)၊ Bellman-Ford Path-Length Induction နဲ့ FX Arbitrage"
-    narration: >-
-      [[mark:s2-open]] Negative Edge တွေ ပါလာတဲ့အခါ ဖြေရှင်းပေးမယ့် DAG-SP နဲ့ Bellman-Ford
-      သီအိုရီကို ကြည့်ကြမယ်။
-      [[mark:s2-dag]] ဘယ်ဘက်မှာ Cycle မရှိတဲ့ DAG ဆိုရင် သင်ခန်းစာ ၂၀ က Topological Order အတိုင်း
-      edge တွေကို တစ်ကြိမ်တည်း relax လုပ်လိုက်ရုံနဲ့ Negative weight ပါလည်း O of V plus E နဲ့
-      ပြီးသွားပါတယ်။
-      [[mark:s2-fx]] ညာဘက်မှာတော့ Kleinberg and Tardos Section 6.8 ရဲ့ Quant Finance FX Arbitrage
-      ပြဿနာပါ။ USD မှ EUR မှ JPY မှ USD ပြန်လဲတဲ့အခါ မြှောက်လဒ် ၁ ထက် ကြီးရင် minus log ယူလိုက်တာနဲ့
-      ပေါင်းလဒ် သုညအောက် — Negative Cycle ဖြစ်သွားပါတယ်။
-      [[mark:wb-open]] Cycle ပါတဲ့ ဘယ် Graph မဆို Negative weight ကို နိုင်ပြီး Negative Cycle ကိုပါ
-      ဖမ်းပေးတဲ့ Bellman-Ford ကို Whiteboard မှာ Path-Length Induction နဲ့ သက်သေပြကြမယ်။
-      [[mark:wb-b1]] Edge အားလုံးကို k ကျော့ relax လုပ်ပြီးချိန်မှာ Edge k ကြောင်းအောက် သုံးတဲ့
-      အတိုဆုံးလမ်း အားလုံး အတိအကျ မှန်ကန်နေပါပြီ။
-      [[mark:wb-b2]] Negative Cycle မရှိရင် Simple Shortest Path တိုင်းမှာ Edge အများဆုံး V minus 1
-      ကြောင်းပဲ ရှိနိုင်ပါတယ်။
-      [[mark:wb-bot]] ဒါကြောင့် V minus 1 ကျော့ relax လုပ်ရင် O of VE နဲ့ အဖြေအမှန် အားလုံး ရပြီး၊
-      V-th ကျော့ ထပ်စစ်လို့ ထပ်လျော့နေသေးရင် Negative Cycle ရှိကြောင်း ၁၀၀ ရာခိုင်နှုန်း သေချာသွားပါပြီ။
+      - id: leave-why
+        type: slide.close
+        at:
+          mark: why
+      - at:
+          mark: why
+        id: at-why
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - proof-title
+        drawMs: 670
+      - at:
+          mark: assume
+        id: at-assume
+        type: whiteboard.apply
+        upsertIds:
+          - proof-step1
+          - proof-step1-1
+          - proof-step1-2
+        drawMs: 1275
+      - at:
+          mark: choose
+        id: at-choose
+        type: whiteboard.apply
+        upsertIds:
+          - proof-step2
+          - proof-step2-1
+        drawMs: 850
+      - at:
+          mark: first
+        id: at-first
+        type: whiteboard.apply
+        upsertIds:
+          - proof-step3
+          - proof-step3-1
+        drawMs: 850
+      - at:
+          mark: bound
+        id: at-bound
+        type: whiteboard.apply
+        upsertIds:
+          - proof-step4
+          - proof-step4-1
+        drawMs: 850
+      - at:
+          mark: rest
+        id: at-rest
+        type: whiteboard.apply
+        upsertIds:
+          - proof-step5
+          - proof-step5-1
+          - proof-step5-2
+        drawMs: 1275
+  - id: stop
+    chapter: အဖြေမှားတာကို မြို့တစ်မြို့မှာ ဖမ်းမယ်
+    narration: |
+      [[mark:lab]] ဒါဆို ပြန်အမ်းငွေ ပါနေတာကို သိသိနဲ့ ဒီနည်း သုံးကြည့်မယ်။ မြို့ငါးမြို့ ဆက်ထားတယ်။ အဆုံး T ကို ရောက်တဲ့အထိ ဘယ်မှာ စလွဲမလဲ လိုက်ကြည့်ပါ။
+      [[mark:run]] ပထမ ထွက်လာတဲ့ လမ်းကြောင်းက အပေါ်ဘက်။
+      [[mark:fixed]] ဒီ A ကို လေးလို့ အတည်ပြုပြီး စာရင်းပိတ်တယ်။
+      [[mark:refund]] နောက်မှ B ဆီ ရောက်ပြီး ဒီသုံးကျပ် ပြန်အမ်းမယ့် အခွင့်အရေး တွေ့တာ။
+      [[mark:settle]] ရွေးပြီးတဲ့သူကို ဒီမှာ ပိတ်ထားတယ်။
+      [[mark:guard]] သွားမယ့်နေရာက ပိတ်ပြီးသားလားလို့ ဒီမှာ စစ်တယ်။ A ကို ပိတ်ပြီးပြီမို့ ဈေးသက်သာလာတာ လက်မခံတော့ဘူး။
+      [[mark:wrong]] ဒီတော့ လေးနဲ့ နောက်ထပ် နှစ်ကျပ်၊ နောက် တစ်ကျပ်။ နောက်ဆုံး ခုနစ်တဲ့။ ဒီဂဏန်းကို အရင်မှတ်ပါ။
+      [[mark:order]] ဒါပေမယ့် ဒီပုံမှာ မြားအတိုင်း ပတ်ပြီး မူလနေရာ ပြန်ရောက်လို့ မရဘူး။ အဲဒီအချက် သုံးကြည့်မယ်။
+      [[mark:cheap]] ဈေးနဲ့ဆို A အရင် ရောက်တယ်။
+      [[mark:arrows]] မြားနဲ့ဆို B က A ဆီ သွားနိုင်တယ်။ ဒါကြောင့် B ကို အရင်တွက်မယ်။ မြားတွေ ရှေ့ကိုပဲ သွားတဲ့ အစဉ် ဖြစ်အောင် စီတာပါ။
+      [[mark:cost]] အခုမှ A ကို တွက်ရင် နှစ် ရပြီ။ သူ့ဆီ လာနိုင်တဲ့သူ အကုန်တွက်ပြီးမှ တွက်လို့ရတာကိုး။
+      [[mark:back]] ပတ်လမ်းမရှိတဲ့ ဒီမြေပုံအတွက်တော့ အဲဒီနည်းနဲ့ အဖြေ ရတယ်။ အပေါ်က ဒုတိယ ခလုတ်နဲ့ စစ်မယ်။
+      [[mark:dag]] ငါး၊ နှစ်၊ လေး၊ ငါး ဖြစ်လာတဲ့ စရိတ်ကို ကြည့်ပါ။
+      [[mark:result]] ဟော၊ နောက်ဆုံး ငါး။ အခု ပတ်လမ်းတွေ ရှိတဲ့ မြေပုံပါ ဖြေချင်ရင် ဘယ်လိုလုပ်မလဲ။
     sources:
-      - {
-          title: "CLRS 4th ed. — §22.1–22.2 (Bellman-Ford & DAG Shortest Paths)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-      - {
-          title: "Kleinberg & Tardos — Algorithm Design, §6.8 (Negative Cycles & Currency Arbitrage)",
-          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
-        }
+      - title: Dasgupta, Papadimitriou & Vazirani — Algorithms, §§4.4, 4.6 · Dijkstra and negative edges
+        url: https://people.eecs.berkeley.edu/~vazirani/algorithms/chap4.pdf
     actions:
-      - { id: close-s1b, type: slide.close, at: { mark: s2-open } }
-      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-dag-bellman-arbitrage }
-      - { id: pt-s2-d, type: slide.point, at: { mark: s2-dag }, target: { x: 0.25, y: 0.44 } }
-      - { id: pt-s2-f, type: slide.point, at: { mark: s2-fx }, target: { x: 0.74, y: 0.56 } }
-      - { id: close-s2, type: slide.close, at: { mark: wb-open } }
-      - {
-          id: wb-open,
-          type: whiteboard.apply,
-          at: { mark: wb-open },
-          open: true,
-          upsertIds: [bf-title],
-          drawMs: 700,
-        }
-      - {
-          id: wb-b1,
-          type: whiteboard.apply,
-          at: { mark: wb-b1 },
-          upsertIds: [bf-b1, bf-b1t, bf-b1f],
-          drawMs: 1100,
-        }
-      - {
-          id: wb-b2,
-          type: whiteboard.apply,
-          at: { mark: wb-b2 },
-          upsertIds: [bf-arr, bf-b2, bf-b2t, bf-b2f],
-          drawMs: 1300,
-        }
-      - {
-          id: wb-bot,
-          type: whiteboard.apply,
-          at: { mark: wb-bot },
-          upsertIds: [bf-bot, bf-bot1, bf-bot2, bf-chk],
-          drawMs: 1300,
-        }
-
-  - id: dag-topo-and-fx-cycle-trace
-    chapter: "DAG-SP တစ်ကျော့တည်း တွက်ချက်မှုနဲ့ FX Arbitrage Round 3 ဖမ်းမိပုံ"
-    narration: >-
-      [[mark:s2b-open]] အခု ကျွန်တော်တို့ Lab ထဲက SP_EDGES ပေါ် DAG-SP တစ်ကျော့တည်း ဘယ်လို
-      အလုပ်လုပ်သလဲနဲ့ FX_EDGES မှာ Round 3 က Arbitrage Negative Cycle ကို ဘယ်လို ဖမ်းသလဲ
-      ဂဏန်းအတိအကျနဲ့ စစ်ကြည့်ကြမယ်။
-      [[mark:s2b-dag]] ဘယ်ဘက်ကို ကြည့်ပါ။ SP_EDGES မှာ Cycle လုံးဝ မရှိလို့ Topological Order ဟာ
-      S, B, A, C, T ဖြစ်ပါတယ်။ B ဟာ A ထက် အရင်လာတာမို့ B ကို ဝင်တဲ့အခါ B to A minus 3 ကို relax
-      လုပ်ပြီး A equals 2 ဖြစ်သွားပြီးမှ A နဲ့ C ကို ဆက်ဝင်လို့ ၆ ကြိမ်တည်းနဲ့ exact T equals 5 ရပါတယ်။
-      [[mark:s2b-cheat]] ဒါကြောင့် အလုပ်ခွင်မှာ Graph အမျိုးအစား စစ်ပြီး ရွေးတတ်ရပါမယ် —
-      Unweighted ဆို BFS၊ DAG ဆို Topo ၁ ကျော့၊ w greater than or equal 0 ဆို Dijkstra၊
-      Negative plus Cycles ဆို Bellman-Ford ပါ။
-      [[mark:s2b-fx]] ညာဘက် FX_EDGES — USD to EUR minus 0.2၊ EUR to JPY plus 0.3၊ JPY to USD minus 0.2
-      ကို တစ်ကျော့ချင်း ကြည့်ပါ။ Cycle ပေါင်းလဒ် minus 0.1 ဆိုတာ တစ်ပတ်ပတ်တိုင်း ၁၀ ဒသမ ၅ ရာခိုင်နှုန်း
-      အမြတ်ထွက်နေတာပါ။
-      [[mark:s2b-r3]] Round 1 မှာ USD ဟာ minus 0.1၊ Round 2 မှာ USD ဟာ minus 0.2 နဲ့ EUR ဟာ minus 0.3
-      ဖြစ်သွားပါတယ်။ V-th ကျော့ Round 3 ထပ်စစ်တော့ USD to EUR က minus 0.4 less than minus 0.3
-      ထပ်လျော့နေသေးလို့ hasNegCycle true — Arbitrage ဖမ်းမိသွားပါပြီ။
-      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး ပထမအပိုင်းမှာ B to A minus 3
-      ထောင်ချောက်ပေါ် Dijkstra T equals 7 မှားပုံနဲ့ Bellman-Ford T equals 5 မှန်ပုံကို တိုက်ရိုက်
-      နှိပ်စမ်းကြည့်ကြရအောင်ပါ။
-    sources:
-      - {
-          title: "CLRS 4th ed. — §22.1–22.2 · Kleinberg & Tardos §6.8 (Currency Arbitrage)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - { id: wb-close, type: whiteboard.apply, at: { mark: s2b-open }, open: false }
-      - { id: show-s2b, type: slide.show, at: { mark: s2b-open }, slideId: s2b-dag-and-fx-trace }
-      - { id: pt-s2b-dg, type: slide.point, at: { mark: s2b-dag }, target: { x: 0.28, y: 0.48 } }
-      - { id: pt-s2b-ch, type: slide.point, at: { mark: s2b-cheat }, target: { x: 0.28, y: 0.76 } }
-      - { id: pt-s2b-fx, type: slide.point, at: { mark: s2b-fx }, target: { x: 0.74, y: 0.48 } }
-      - { id: pt-s2b-r3, type: slide.point, at: { mark: s2b-r3 }, target: { x: 0.74, y: 0.64 } }
-      - { id: close-s2b, type: slide.close, at: { mark: open-lab } }
+      - id: leave-lab
+        type: whiteboard.apply
+        at:
+          mark: lab
+        open: false
       - id: wait-ready
         type: runtime.waitForReady
-        at: { mark: open-lab }
+        at:
+          mark: lab
         timeoutMs: 30000
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: open-preview
         type: preview.open
-        at: { afterAction: wait-ready }
+        at:
+          afterAction: wait-ready
         timeoutMs: 10000
         mode: docked
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: expect-lab-title
         type: expect.preview
-        at: { afterAction: open-preview }
+        at:
+          afterAction: open-preview
         timeoutMs: 5000
-        target: { by: testId, value: lab-title }
-        textContains: "Shortest-Path Relaxation"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: lab-title
+        textContains: Shortest-Path Relaxation
+        retry:
+          maxAttempts: 3
+          delayMs: 250
       - id: collapse-dock
         type: runtime.collapseDock
-        at: { afterAction: expect-lab-title }
-
-  - id: live-negative-edge-exploration
-    chapter: "လက်တွေ့ Lab (၁) — Negative-Edge Trap (Dijkstra 7 vs Bellman-Ford 5)"
-    narration: >-
-      [[mark:l1-open]] ညာဘက် Live Lab အပေါ်ပိုင်း 5-Node Graph မှာ ရွှေရောင် B to A minus 3
-      Negative Edge ကို ကြည့်ပါ။
-      [[mark:l1-dj]] Run Dijkstra ခလုတ်ကို နှိပ်လိုက်မယ် — A ကို ၄ နဲ့ အပြီးသတ် သတ်မှတ်မိပြီး
-      S-A-C-T စုစုပေါင်း T equals 7 ဆိုတဲ့ အမှားကြီး ထွက်လာပါပြီ။
-      [[mark:l1-bf]] အခု Bellman-Ford ခလုတ်ကို နှိပ်လိုက်မယ် — B to A minus 3 ကို မှန်ကန်စွာ relax လုပ်ပြီး
-      A ၂၊ C ၄၊ T ၅ ဆိုတဲ့ အတိုဆုံးလမ်းအမှန် အစိမ်းရောင် လင်းလာပါပြီ။
-      [[mark:l1-r1]] အောက်ဘက်မှာ Run Solver နှိပ်ကြည့်မယ်။ လက်ရှိ stubbed ဖြစ်နေလို့ BF T က ၇ နဲ့
-      FX Cycle က NONE ပဲ ပြနေသေးတာ တွေ့ရပါမယ်။
-    sources:
-      - {
-          title: "CLRS 4th ed. — §22.3 (Dijkstra Negative-Edge Counterexample)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
-      - {
-          id: pt-sp,
-          type: preview.point,
-          at: { mark: l1-open },
-          target: { by: testId, value: sp-panel },
-        }
+        at:
+          afterAction: expect-lab-title
       - id: click-dj
         type: preview.click
-        at: { mark: l1-dj }
+        at:
+          mark: run
         timeoutMs: 5000
-        target: { by: testId, value: dijk-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: dijk-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-dj7
         type: expect.preview
-        at: { afterAction: click-dj }
+        at:
+          afterAction: click-dj
         timeoutMs: 5000
-        target: { by: testId, value: sp-meta }
-        textContains: "T = 7"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - id: click-bf
-        type: preview.click
-        at: { mark: l1-bf }
-        timeoutMs: 5000
-        target: { by: testId, value: bf-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
-      - id: expect-bf5
-        type: expect.preview
-        at: { afterAction: click-bf }
-        timeoutMs: 5000
-        target: { by: testId, value: sp-meta }
-        textContains: "T = 5"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - id: click-r1
-        type: preview.click
-        at: { mark: l1-r1 }
-        timeoutMs: 5000
-        target: { by: testId, value: run-bf-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
-      - id: expect-d7
-        type: expect.preview
-        at: { afterAction: click-r1 }
-        timeoutMs: 5000
-        target: { by: testId, value: dist-dijk }
-        textContains: "7 (ERR)"
-        retry: { maxAttempts: 3, delayMs: 250 }
-
-  - id: live-bellman-ford-code
-    chapter: "လက်တွေ့ Lab (၂) — Bellman-Ford O(VE) နဲ့ FX Negative-Cycle Detector ကုဒ်"
-    narration: >-
-      [[mark:l1-sel]] အခု ဒုတိယအပိုင်းမှာ ဘယ်ဘက် algorithm.js ထဲက runBellmanFord ဖန်ရှင်ကို
-      တိုက်ရိုက် ရေးသား အဆင့်မြှင့်ကြမယ်။
-      [[mark:l1-type]] Edge အားလုံးကို n minus 1 ကျော့ relax လုပ်ပြီး n-th ကျော့မှာ Negative Cycle
-      စစ်ပေးမယ့် Bellman-Ford အစစ်ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
-      [[mark:l1-r2]] ကဲ၊ Run Solver ပြန်နှိပ်ကြည့်မယ်။
-      [[mark:l1-res]] ကြည့်လိုက်ပါ။ Bellman-Ford ဟာ T ကို ၇ မှ ၅ အမှန်ပြင်ပေးလိုက်သလို
-      FX Arbitrage Negative Cycle ကိုပါ DETECTED လို့ ချက်ချင်း ဖမ်းမိသွားကြောင်း မျက်မြင်
-      အတည်ပြုလိုက်ပါပြီ။
-    sources:
-      - {
-          title: "CLRS 4th ed. — §22.1 (BELLMAN-FORD Algorithm)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - id: sel-bf
-        type: editor.select
-        at: { mark: l1-sel }
+        target:
+          by: testId
+          value: sp-meta
+        textContains: T = 7
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: fixed
+        id: at-fixed
+        type: preview.point
+        target:
+          by: testId
+          value: node-1
+      - at:
+          mark: refund
+        id: at-refund
+        type: preview.point
+        target:
+          by: testId
+          value: edge-2
+      - at:
+          mark: settle
+        id: at-settle
+        type: editor.point
         target:
           file: algorithm.js
-          text: "export function runBellmanFord(n = 5, edges = SP_EDGES, src = 0) {"
+          text: settled.add(u)
+          occurrence: 1
+      - at:
+          mark: guard
+        id: at-guard
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: "!settled.has(e.v)"
+          occurrence: 1
+      - at:
+          mark: wrong
+        id: at-wrong
+        type: preview.point
+        target:
+          by: testId
+          value: node-4
+      - at:
+          mark: order
+        id: at-order
+        type: slide.show
+        slideId: order
+      - at:
+          mark: cheap
+        id: at-cheap
+        type: slide.point
+        target:
+          x: 0.47906
+          y: 0.35722
+          width: 0.09062
+          height: 0.10667
+      - at:
+          mark: arrows
+        id: at-arrows
+        type: slide.point
+        target:
+          x: 0.47906
+          y: 0.54833
+          width: 0.09062
+          height: 0.10667
+      - at:
+          mark: cost
+        id: at-cost
+        type: slide.point
+        target:
+          x: 0.57719
+          y: 0.73944
+          width: 0.09062
+          height: 0.10667
+      - id: leave-back
+        type: slide.close
+        at:
+          mark: back
+      - id: click-bf
+        type: preview.click
+        at:
+          mark: dag
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: bf-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-bf5
+        type: expect.preview
+        at:
+          afterAction: click-bf
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: sp-meta
+        textContains: T = 5
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: result
+        id: at-result
+        type: preview.point
+        target:
+          by: testId
+          value: node-4
+  - id: passes
+    chapter: လမ်း အကုန်ကို နောက်တစ်ခေါက် ထပ်စစ်မယ်
+    narration: |
+      [[mark:passes]] Bellman Ford ကတော့ တစ်မြို့ပြီး တစ်မြို့ အမြဲတမ်း ပိတ်မထားဘူး။ လမ်းတိုင်း စစ်ပြီး သက်သာတာတွေ့တိုင်း ပြင်ပေးတယ်။
+      [[mark:base]] အစမှာ အိမ်ဆီပဲ စရိတ်သုညနဲ့ ရောက်တယ်လို့ သိထားတယ်။
+      [[mark:pass]] လမ်းတိုင်း တစ်ကျော့စစ်ပြီးရင် အနည်းဆုံး တစ်လမ်းတည်းနဲ့ ရောက်တဲ့ ခရီးတွေကို ဖုံးမိပြီ။ ထပ်စစ်တိုင်း လမ်းတစ်ကြောင်း ပိုပါတဲ့ ခရီးအထိ သေချာတယ်။ အစဉ်ကောင်းရင် ပိုစောပြီး တွေ့ချင်တွေ့မယ်။
+      [[mark:limit]] ပတ်လေလေ စရိတ်လျော့လေဆိုတဲ့ ပတ်လမ်း မရှိရင် ထပ်နေတဲ့ ပတ်လမ်းတွေကို ဖယ်လို့ရတယ်။ မြို့ငါးမြို့မှာ ထပ်မသွားရင် လေးလမ်းအထိပဲ လိုမယ်။
+      [[mark:extra]] ဒါဆို အဲဒီလောက် စစ်ပြီးမှ နောက်တစ်ကျော့မှာ ထပ်သက်သာလာရင် ဘာကို သတိထားရမလဲ။
+      [[mark:loop]] ဒါ နောက်ထပ် မြေပုံ တစ်ခု။ ဘယ်ဘက်က စပြီး တစ်ပတ်ပြန်ရောက်ဖို့ ဘယ်လောက် ကုန်သလဲ တွက်ကြည့်ပါ။
+      [[mark:firstedge]] ပထမ နှစ်ကျပ် ပြန်ရတယ်။
+      [[mark:secondedge]] နောက် သုံးကျပ်ပေးရတယ်။ တစ်ကျပ် ကုန်နေပြီ။
+      [[mark:thirdedge]] နောက်ထပ် နှစ်ကျပ် ပြန်ရတော့ အစမှာ ရှိတာထက် တစ်ကျပ် ပိုလာတယ်။ တစ်ပတ်ပြီး တစ်ပတ် သွားခွင့်ရှိရင် အနည်းဆုံး စရိတ်ဆိုတာ ရှာလို့ မဆုံးတော့ဘူး။
+    sources:
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, ch. 22 · Bellman–Ford and Dijkstra
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    actions:
+      - at:
+          mark: passes
+        id: at-passes
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - passes-title
+        drawMs: 670
+      - at:
+          mark: base
+        id: at-base
+        type: whiteboard.apply
+        upsertIds:
+          - passes-step1
+          - passes-step1-1
+          - passes-step1-2
+        drawMs: 1275
+      - at:
+          mark: pass
+        id: at-pass
+        type: whiteboard.apply
+        upsertIds:
+          - passes-step2
+          - passes-step2-1
+        drawMs: 850
+      - at:
+          mark: limit
+        id: at-limit
+        type: whiteboard.apply
+        upsertIds:
+          - passes-step3
+          - passes-step3-1
+        drawMs: 850
+      - at:
+          mark: extra
+        id: at-extra
+        type: whiteboard.apply
+        upsertIds:
+          - passes-step4
+          - passes-step4-1
+          - passes-step4-2
+        drawMs: 1275
+      - id: leave-loop
+        type: whiteboard.apply
+        at:
+          mark: loop
+        open: false
+      - at:
+          mark: loop
+        id: at-loop
+        type: slide.show
+        slideId: loop
+      - at:
+          mark: firstedge
+        id: at-firstedge
+        type: slide.point
+        target:
+          x: 0.29844
+          y: 0.51389
+          width: 0.05
+          height: 0.07333
+      - at:
+          mark: secondedge
+        id: at-secondedge
+        type: slide.point
+        target:
+          x: 0.64344
+          y: 0.51389
+          width: 0.05
+          height: 0.07333
+      - at:
+          mark: thirdedge
+        id: at-thirdedge
+        type: slide.point
+        target:
+          x: 0.46625
+          y: 0.68333
+          width: 0.05
+          height: 0.07333
+  - id: bellman
+    chapter: လမ်းတိုင်းမှာ လျှော့လို့ရမရ စစ်မယ်
+    narration: |
+      [[mark:close]] အောက်မှာ ပထမပုံအတွက် သွားခ၊ ဒုတိယပုံအတွက် ပတ်လမ်း ရှိမရှိ သီးခြား စစ်ပေးမယ်။
+      [[mark:before]] ခုနက လမ်းလွဲတဲ့ ခုနစ်ကို မူလအတိုင်း ထားမယ်။ နည်းသစ်ရဲ့ အဖြေကို သူ့ဘေးမှာ ယှဉ်ကြည့်မယ်။
+      [[mark:round]] မြို့အရေအတွက်ထက် တစ်နည်းတဲ့ အကြိမ်အထိ ပတ်တယ်။
+      [[mark:condition]] လမ်းအစဆီ ရောက်ဖူးပြီးသား ဖြစ်ရမယ်။ ဒီလမ်းခ ထပ်ပေါင်းလိုက်တာ လက်ရှိ စာရင်းထက် သက်သာသလား။
+      [[mark:type]] သက်သာရင် ဈေးအသစ်နဲ့ အစားထိုးလိုက်မယ်။ တစ်ကျော့တိုင်း လမ်းအကုန် စစ်ရလို့ မြို့ရေနဲ့ လမ်းရေ မြှောက်ထားတဲ့အထိ အလုပ် ကုန်နိုင်တယ်။
+      [[mark:cycle]] ပြီးတော့ တစ်ကျော့ ထပ်စစ်တယ်။ စရိတ် ကျနိုင်သေးတဲ့ လမ်းရှိရင် ကိုယ်စခဲ့တဲ့ နေရာကနေ ရောက်နိုင်တဲ့ အနုတ်ပတ်လမ်း ရှိတယ်။
+      [[mark:after]] အဲဒီနှစ်ခုလုံး စစ်ကြည့်ရအောင်။
+      [[mark:five]] ပထမပုံမှာ စရိတ် ငါး။ မြားအစဉ်အတိုင်း တွက်ခဲ့တာနဲ့ တူတယ်။
+      [[mark:detected]] ဒီအချက်ပေးတာ ဒုတိယ မြေပုံအတွက်။ အနုတ်လမ်း တစ်ကြောင်း တွေ့တာနဲ့ အနုတ်ပတ်လမ်း တွေ့တာ မရောစေချင်ဘူး။
+    sources:
+      - title: Jeff Erickson — Algorithms, ch. 8 · Shortest paths and relaxation
+        url: https://jeffe.cs.illinois.edu/teaching/algorithms/book/08-sssp.pdf
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, ch. 22 · Bellman–Ford and Dijkstra
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+    actions:
+      - id: leave-close
+        type: slide.close
+        at:
+          mark: close
+      - id: click-r1
+        type: preview.click
+        at:
+          mark: before
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: run-bf-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-d7
+        type: expect.preview
+        at:
+          afterAction: click-r1
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: dist-dijk
+        textContains: 7 (ERR)
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: round
+        id: at-round
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: pass < n
+          occurrence: 1
+      - at:
+          mark: condition
+        id: at-condition
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: dist[e.u] + e.w < dist[e.v]
           occurrence: 1
       - id: type-bf
         type: editor.type
-        at: { mark: l1-type }
+        at:
+          mark: type
         cadence: block
         target:
           file: algorithm.js
-          after: "export function runBellmanFord(n = 5, edges = SP_EDGES, src = 0) {\n"
-          occurrence: 1
-        text: |
-          const dist = new Array(n).fill(Infinity);
-          dist[src] = 0;
-          for (let r = 0; r < n - 1; r += 1) {
-            for (const e of edges) {
-              if (dist[e.u] !== Infinity && dist[e.u] + e.w < dist[e.v]) {
-                dist[e.v] = dist[e.u] + e.w;
-              }
-            }
-          }
-          let hasNegCycle = false;
-          for (const e of edges) {
-            if (dist[e.u] !== Infinity && dist[e.u] + e.w < dist[e.v]) {
-              hasNegCycle = true;
-            }
-          }
-          return { dist, hasNegCycle };
+          after: |2
+                for (const e of edges) {
+          occurrence: 2
+        text: |2
+                if (shorter(e)) dist[e.v] = dist[e.u] + e.w;
+      - id: check-edit-1
+        type: expect.file
+        at:
+          afterAction: type-bf
+        path: algorithm.js
+        contains: if (shorter(e)) dist[e.v] = dist[e.u] + e.w;
       - id: expect-reload
         type: expect.preview
-        at: { afterAction: type-bf }
+        at:
+          afterAction: check-edit-1
         timeoutMs: 8000
-        target: { by: testId, value: lab-title }
-        textContains: "Shortest-Path Relaxation"
-        retry: { maxAttempts: 3, delayMs: 500 }
-      - id: click-r2
-        type: preview.click
-        at: { mark: l1-r2 }
-        timeoutMs: 5000
-        target: { by: testId, value: run-bf-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
-      - id: expect-opt5
-        type: expect.preview
-        at: { afterAction: click-r2 }
-        timeoutMs: 5000
-        target: { by: testId, value: dist-bf }
-        textContains: "5"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - id: expect-fx
-        type: expect.preview
-        at: { afterAction: expect-opt5 }
-        timeoutMs: 5000
-        target: { by: testId, value: fx-arb }
-        textContains: "DETECTED"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - {
-          id: pt-duel,
-          type: preview.point,
-          at: { mark: l1-res },
-          target: { by: testId, value: duel-panel },
-        }
-
-  - id: senior-routing-engineering
-    chapter: "Senior Engineering — OSPF vs BGP/RIP Routing၊ Lazy Heap နဲ့ 0-1 BFS"
-    narration: >-
-      [[mark:s3-open]] Shortest-Path algorithm တွေဟာ အင်တာနက် routing နဲ့ Production engineering မှာ
-      ဘယ်လို လက်တွေ့ ပြေးနေကြသလဲ သုံးချက် ကြည့်ကြမယ်။
-      [[mark:s3-net]] ပထမ — အင်တာနက် routing ပါ။ ISP တစ်ခုအတွင်း Link-State OSPF က router တိုင်းမှာ
-      Dijkstra run ပြီး၊ ISP တွေကြားက RIP နဲ့ BGP ကတော့ အိမ်နီးချင်း router တွေဆီ Distance Vector
-      ဖလှယ်တဲ့ Distributed Bellman-Ford ဖြစ်ပါတယ်။
-      [[mark:s3-heap]] ဒုတိယ — စာအုပ်တွေမှာ Fibonacci Heap ကို O of E plus V log V အတွက် ညွှန်းပေမဲ့
-      Production C++ နဲ့ Rust မှာတော့ 4-ary Binary Heap ထဲ duplicate pair တွေ push ပြီး if d greater than
-      dist of u continue ဆိုတဲ့ Lazy Deletion ၁ ကြောင်း ထည့်လိုက်တာက L1 cache locality ကြောင့်
-      ၃ ဆကနေ ၅ ဆ ပိုမြန်ပါတယ်။
-      [[mark:s3-bfs01]] တတိယ — Edge weight တွေက ၀ နဲ့ ၁ ပဲ ရှိရင် Heap အစား Deque သုံးပြီး 0-edge ကို
-      ရှေ့ထည့် 1-edge ကို နောက်ထည့်တဲ့ 0-1 BFS နဲ့ Exact O of V plus E ရရှိနိုင်ပါတယ်။
-    sources:
-      - {
-          title: "Kleinberg & Tardos — §6.9 (Shortest Paths & Distance-Vector Protocols in the Internet)",
-          url: "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
-        }
-    actions:
-      - { id: show-s3, type: slide.show, at: { mark: s3-open }, slideId: s3-routing-engineering }
-      - { id: pt-s3-1, type: slide.point, at: { mark: s3-net }, target: { x: 0.19, y: 0.44 } }
-      - { id: pt-s3-2, type: slide.point, at: { mark: s3-heap }, target: { x: 0.50, y: 0.44 } }
-      - { id: pt-s3-3, type: slide.point, at: { mark: s3-bfs01 }, target: { x: 0.81, y: 0.44 } }
-
-  - id: recap-and-handover
-    chapter: "အနှစ်ချုပ်နဲ့ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်း"
-    narration: >-
-      [[mark:s4-open]] သင်ခန်းစာ ၂၂ ရဲ့ အနှစ်ချုပ် ၄ ချက်ကို ပြန်စုစည်းကြည့်မယ်။
-      [[mark:s4-12]] ပထမ — w greater than or equal 0 ဖြစ်မှ Dijkstra Settled Cloud မှန်ပြီး Lazy
-      Binary Heap ဖြင့် O of V plus E log V ဖြစ်ပါတယ်။ ဒုတိယ — Negative Edge တစ်ချောင်းတည်းက
-      Dijkstra ကို T equals 7 မှားစေပြီး Bellman-Ford က T equals 5 အမှန် ရခဲ့ပါတယ်။
-      [[mark:s4-34]] တတိယ — DAG မှာ Topological ၁ ကျော့တည်း O of V plus E ရပြီး Bellman-Ford V-th ကျော့က
-      FX Negative Cycle ကို ဖမ်းပေးခဲ့ပါတယ်။ စတုတ္ထ — OSPF ဟာ Dijkstra၊ BGP ဟာ Distributed
-      Bellman-Ford ဖြစ်ပါတယ်။
-      [[mark:s4-try]] အခု Pause လုပ်ပြီး algorithm.js ထဲက FX_EDGES မှာ minus 0.2 ကို plus 0.2 ပြောင်းကာ
-      Run Solver နှိပ်ပြီး Arbitrage ပျောက်သွားပုံကို ကိုယ်တိုင် စမ်းကြည့်ပါ။
-      [[mark:s4-next]] နောက်သင်ခန်းစာ ၂၃ — Module 6 ရဲ့ နောက်ဆုံးသင်ခန်းစာမှာ Floyd-Warshall၊
-      Johnson Reweighting နဲ့ A-Star Search တို့ကို ဆက်လက် လေ့လာကြမယ် ခင်ဗျာ။
-    sources:
-      - {
-          title: "CLRS 4e Ch. 22 · DPV Ch. 4 · Kleinberg & Tardos §4.4 & §6.8",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-recap }
-      - { id: pt-s4-12, type: slide.point, at: { mark: s4-12 }, target: { x: 0.27, y: 0.40 } }
-      - { id: pt-s4-34, type: slide.point, at: { mark: s4-34 }, target: { x: 0.27, y: 0.68 } }
-      - { id: close-s4, type: slide.close, at: { mark: s4-try } }
-      - id: sel-try
-        type: editor.select
-        at: { mark: s4-try }
+        target:
+          by: testId
+          value: lab-title
+        textContains: Shortest-Path Relaxation
+        retry:
+          maxAttempts: 3
+          delayMs: 500
+      - at:
+          mark: cycle
+        id: at-cycle
+        type: editor.point
         target:
           file: algorithm.js
-          text: "export const FX_EDGES = ["
+          text: edges.some(shorter)
           occurrence: 1
-      - id: expect-file-bf
+      - id: click-r2
+        type: preview.click
+        at:
+          mark: after
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: run-bf-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-opt5
+        type: expect.preview
+        at:
+          afterAction: click-r2
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: dist-bf
+        textContains: "5"
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: expect-fx
+        type: expect.preview
+        at:
+          afterAction: expect-opt5
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: fx-arb
+        textContains: DETECTED
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: five
+        id: at-five
+        type: preview.point
+        target:
+          by: testId
+          value: dist-bf
+      - at:
+          mark: detected
+        id: at-detected
+        type: preview.point
+        target:
+          by: testId
+          value: fx-arb
+  - id: fair
+    chapter: တစ်လမ်းတည်းကို မီးထွန်းခနဲ့ လမ်းလျှောက်ချိန် ခွဲကြည့်မယ်
+    narration: |
+      [[mark:case-atfair]] စာအုပ်ပွဲမှာ နေပြန်ထွက်လာပြီ။ အခု လမ်း အကုန် ဖွင့်ထားတယ်။ ဝင်ပေါက်ကနေ ဆိုင် C ကို စာအုပ် သွားပို့ရမယ်။
+      [[mark:case-minute]] တစ်ယူနစ်ကို တစ်မိနစ်။ ညက မီးထွန်းထားတဲ့ လမ်းတွေအတိုင်း သွားရင် ဘယ်လောက် ကြာမလဲ။
+      [[mark:case-startwalk]] ပထမ နှစ်မိနစ် လျှောက်ပြီးရင် A ကို ရောက်မယ်။
+      [[mark:case-other]] ဒီနေရာကနေ ထောင့်ဖြတ်သွားရင် နောက်ထပ် လေးမိနစ်။ B က ပတ်သွားရင်လည်း လေးမိနစ်ပဲ။
+      [[mark:case-shortcut]] ညက ချန်ထားတဲ့ ဒီလမ်းကျတော့ ငါးမိနစ်တည်း။ အခု မြေပုံ တစ်ချက်မှ မပြောင်းဘဲနဲ့ အဖြေ ပြောင်းသွားတယ်။ ဘာကို သက်သာချင်တာလဲ ဆိုတာ အရင်မေးရမယ်နော်။
+    sources:
+      - title: Jeff Erickson — Algorithms, ch. 8 · Shortest paths and relaxation
+        url: https://jeffe.cs.illinois.edu/teaching/algorithms/book/08-sssp.pdf
+    actions:
+      - at:
+          mark: case-atfair
+        id: at-case-atfair
+        type: pdf.show
+        page: 1
+      - at:
+          mark: case-minute
+        id: at-case-minute
+        type: pdf.highlight
+        target:
+          x: 0.75521
+          y: 0.77415
+          width: 0.12827
+          height: 0.07
+      - at:
+          mark: case-startwalk
+        id: at-case-startwalk
+        type: pdf.point
+        target:
+          x: 0.4286
+          y: 0.4418
+      - at:
+          mark: case-other
+        id: at-case-other
+        type: pdf.point
+        target:
+          x: 0.4307
+          y: 0.5678
+      - at:
+          mark: case-shortcut
+        id: at-case-shortcut
+        type: pdf.point
+        target:
+          x: 0.1615
+          y: 0.6566
+  - id: transfer
+    chapter: အမ်းငွေကနေ သွားခ ပြောင်းမယ်
+    narration: |
+      [[mark:turn]] ပထမ ပုံကို ပြန်ပေးထားမယ်။ နည်းနှစ်ခုနဲ့ အဖြေ ဘယ်လောက်စီ ရခဲ့သလဲ။
+      [[mark:open]] တစ်ကြောင်းတည်း ကွာတဲ့ လမ်းကို လိုက်ကြည့်ပါ။
+      [[mark:see]] လက်ရှိ ကုန်ကျစရိတ် နှစ်ခု။
+      [[mark:pair]] ခုနစ်နဲ့ ငါး။ အခု B ကနေ A ကို သုံးကျပ် ပြန်မအမ်းတော့ဘဲ တစ်ကျပ် ပေးရမယ် ဆိုရင်ရော။
+      [[mark:edit]] အနုတ် သုံးကို တစ်လို့ ပြောင်းပါ။ A ကို တန်းသွားတာနဲ့ B က လှည့်ဝင်တာ ဘယ်ဟာ သက်သာတော့မလဲ။ နှစ်နည်းလုံးရဲ့ အဖြေကို စစ်ကြည့်ပါ။
+    sources:
+      - title: Dasgupta, Papadimitriou & Vazirani — Algorithms, §§4.4, 4.6 · Dijkstra and negative edges
+        url: https://people.eecs.berkeley.edu/~vazirani/algorithms/chap4.pdf
+    actions:
+      - id: leave-turn
+        type: pdf.close
+        at:
+          mark: turn
+      - id: open-trial
+        type: workspace.openFile
+        path: try.js
+        at:
+          mark: turn
+          offsetMs: 1250
+      - id: click-try-case
+        type: preview.click
+        at:
+          mark: open
+        target:
+          by: testId
+          value: try-case
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-input
+        type: expect.preview
+        at:
+          afterAction: click-try-case
+        target:
+          by: testId
+          value: try-input
+        textContains: "-3"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: click-try-check
+        type: preview.click
+        at:
+          mark: see
+        target:
+          by: testId
+          value: try-check
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-result
+        type: expect.preview
+        at:
+          afterAction: click-try-check
+        target:
+          by: testId
+          value: try-result
+        textContains: 7 / 5
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: check-input
         type: expect.file
-        at: { afterAction: sel-try }
-        path: algorithm.js
-        contains: "hasNegCycle = true;"
-
+        at:
+          afterAction: verify-try-result
+        path: try.js
+        contains: fare = -3
+      - at:
+          mark: pair
+        id: at-pair
+        type: preview.point
+        target:
+          by: testId
+          value: try-result
+      - at:
+          mark: edit
+        id: at-edit
+        type: editor.point
+        target:
+          file: try.js
+          text: 3;
+          occurrence: 1
 checks:
-  - { type: timing.p95Ms, max: 300 }
+  - type: timing.p95Ms
+    max: 300

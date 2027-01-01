@@ -1,11 +1,11 @@
 schemaVersion: 1
 lesson:
   slug: algo-00k-sets-and-binary-bitmasks
-  title: "Module 0 · Lesson 00k: Sets (အစုသင်္ကေတ) နဲ့ Binary Bitmasks (မီးခလုတ် အစု)"
+  title: "Module 0 · Lesson 00k: Sets & bitmasks — မီးလုံး လေးလုံးနဲ့ ဘယ်မြို့ ရောက်ပြီးလဲ မှတ်လို့ရလား"
   locale: my-MM
   workspace:
     lessonType: javascript
-    name: Module 0 (00k) — Switch Panel & Bitmask Lab
+    name: 00k · Sets & bitmasks
     entryFilePath: algorithm.js
     files:
       package.json: |
@@ -21,9 +21,8 @@ lesson:
           },
           "version": "1.0.0"
         }
-      index.html: >
+      index.html: |
         <!doctype html>
-
         <html lang="en">
           <head>
             <meta charset="UTF-8" />
@@ -33,8 +32,19 @@ lesson:
           </head>
           <body>
             <main class="lab">
+              <details id="try-it">
+                <summary data-testid="try-case"><span>00K &nbsp; / &nbsp; Try it</span><span>Back to lab</span></summary>
+                <h2 lang="my">A က မြို့ 0 နဲ့ 2 ကို ရောက်ပြီးပြီ။ B က 1 နဲ့ 2 ကို ရောက်ပြီးပြီ။ နှစ်ယောက်လုံး ရောက်ဖူးတာ ဘယ်မြို့လဲ။</h2>
+                <p>try.js</p>
+                <pre data-testid="try-input"></pre>
+                <button type="button" data-testid="try-check">Check prediction</button>
+                <div hidden>
+                  <p>Both / either</p>
+                  <output data-testid="try-result" aria-live="polite"></output>
+                  <p lang="my">try.js မှာ 6 ကို 10 ပြောင်းပြီး B ကို မြို့ 1 နဲ့ 3 ဆီ ပို့ပါ။ တူတဲ့မြို့ ရှိသေးလား။ စုစုပေါင်း ဘယ်နှမြို့ ရောက်ဖူးပြီလဲ။</p>
+                </div>
+              </details>
               <header class="head">
-                <div class="eyebrow">MODULE 0 · LESSON 00k</div>
                 <h1 data-testid="lab-title">Switch Panel &amp; Bitmask Lab</h1>
               </header>
 
@@ -153,6 +163,44 @@ lesson:
         }
         .stat strong { color: #5fd3a7; }
         .note { margin: 0; font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+
+        #try-it summary {
+          color: #88e8d1;
+          cursor: pointer;
+          width: fit-content;
+          font: 700 14px/2 system-ui, sans-serif;
+        }
+        #try-it[open] { padding: 6px 4px; text-align: left; color: #e6eff7; }
+        #try-it[open] ~ *, #try-it[open] summary span:first-child,
+        #try-it:not([open]) summary span:last-child { display: none; }
+        #try-it h2, #try-it p {
+          font: 500 16px/1.85 "Noto Sans Myanmar", system-ui, sans-serif;
+          margin: 20px 0 6px;
+          text-transform: none;
+          letter-spacing: normal;
+        }
+        #try-it h2 { font-size: 19px; font-weight: 700; }
+        #try-it pre, #try-it output {
+          display: block;
+          margin: 2px 0 20px;
+          padding: 14px 12px;
+          border-radius: 10px;
+          background: #172b40;
+          color: #ffcf86;
+          font: 600 18px/1.5 Menlo, monospace;
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+        }
+        #try-it output { color: #88e8d1; font-size: 22px; }
+        #try-it button {
+          cursor: pointer;
+          background: #88e8d1;
+          color: #102732;
+          border: none;
+          font: 700 16px/1.3 system-ui, sans-serif;
+          border-radius: 8px;
+          padding: 12px 16px;
+        }
       algorithm.js: |
         // Lesson 00k: Sets encoded as 4-bit Binary Bitmasks
         export const MASK_A = 0b0101; // {0, 2} = 5
@@ -168,29 +216,25 @@ lesson:
 
         // 1) A ∪ B (Union — နှစ်ခုထဲက တစ်ခုခုမှာ ပါရင် 1)
         export function setUnion(a, b) {
-          return -1;
+          let union = -1;
+          return union;
         }
 
         // 2) A ∩ B (Intersection — နှစ်ခုလုံးမှာ ပါမှ 1)
         export function setIntersect(a, b) {
-          return -1;
+          let intersection = -1;
+          return intersection;
         }
-      main.js: >
+      main.js: |
+        import { routeB as trialInput, check as evaluateTrial } from "./try.js";
         import { MASK_A, MASK_B, maskToSetText, setIntersect, setUnion } from "./algorithm.js";
 
-
         let curMask = MASK_A;
-
         const badge = document.querySelector('[data-testid="mask-badge"]');
-
         const swNote = document.querySelector('[data-testid="sw-note"]');
-
         const statUnion = document.querySelector('[data-testid="stat-union"]');
-
         const statInter = document.querySelector('[data-testid="stat-inter"]');
-
         const opsNote = document.querySelector('[data-testid="ops-note"]');
-
 
         function renderSwitches() {
           const bin = curMask.toString(2).padStart(4, "0");
@@ -202,9 +246,8 @@ lesson:
             btn.classList.toggle("on", isOn);
             st.textContent = isOn ? "ON" : "OFF";
           }
-          swNote.textContent = `Binary ${bin}₂ = ဂဏန်း ${curMask} = အစု ${maskToSetText(curMask)} (တစ်ဝက်ခွဲ >> 1 = ${curMask >> 1})`;
+          swNote.textContent = `Binary ${bin}₂ = ဂဏန်း ${curMask} = အစု ${maskToSetText(curMask)} · အောက်မှာ မူလ A, B နှစ်စုကို စစ်မယ်။`;
         }
-
 
         for (let bit = 0; bit < 4; bit += 1) {
           document.querySelector(`[data-testid="sw-${bit}"]`).addEventListener("click", () => {
@@ -212,7 +255,6 @@ lesson:
             renderSwitches();
           });
         }
-
 
         document.querySelector('[data-testid="btn-ops"]').addEventListener("click", () => {
           const u = setUnion(MASK_A, MASK_B);
@@ -231,227 +273,305 @@ lesson:
               : `OR (|) က ပေါင်းစု Union ${maskToSetText(u)}၊ AND (&) က ဆုံချက် Intersection ${maskToSetText(inter)} ပေးပါတယ်။`;
         });
 
-
         renderSwitches();
-      study-notes.md: >
-        # Lesson 00k Notes — Sets & Binary Bitmasks
 
+        // Remember the open exercise when Vite reloads an edit to try.js.
+        const trial = document.querySelector("#try-it");
+        const outcome = trial.querySelector("output");
+        trial.querySelector("pre").textContent = "routeB = " + JSON.stringify(trialInput);
+        function revealTrial() {
+          outcome.textContent = String(evaluateTrial());
+          outcome.parentElement.hidden = false;
+          location.hash = "checked";
+        }
+        trial.querySelector("button").addEventListener("click", revealTrial);
+        trial.addEventListener("toggle", () => {
+          if (!trial.open) {
+            outcome.parentElement.hidden = true;
+            location.hash = "";
+          }
+        });
+        if (location.hash === "#checked") {
+          trial.open = true;
+          revealTrial();
+        }
+      study-notes.md: |
+        # 00k · Sets & bitmasks
 
-        - **Set ($A$):** Collection of distinct items. $x \in A$ means "$x$ is in $A$". $|A|$ is its size (cardinality).
-        $\emptyset$ is the empty set.
+        မီးလုံး လေးလုံးနဲ့ ဘယ်မြို့ ရောက်ပြီးလဲ မှတ်လို့ရလား။
 
-        - **Operations:**
-          - **Union** $A \cup B$: items in $A$ or $B$ (or both).
-          - **Intersection** $A \cap B$: items in both $A$ and $B$. If $A \cap B = \emptyset$, they are **Disjoint**.
-          - **Difference** $B \setminus A$: items in $B$ that are NOT in $A$.
-        - **Binary Bitmask:** Each switch/bit $i$ (value $2^i$) is `1` if item $i$ is in the set, `0` if not.
-          - Union = `a | b`, Intersection = `a & b`, Right shift `n >> 1` = integer divide by 2!
+        **မီးလုံးတစ်လုံးက မြို့တစ်မြို့ကို ကိုယ်စားပြုတယ်။ သွားတဲ့ အစဉ်ကိုတော့ မမှတ်ဘူး။**
+
+        ## ကိုယ်တိုင် စမ်းကြည့်ပါ
+
+        A က မြို့ 0 နဲ့ 2 ကို ရောက်ပြီးပြီ။ B က 1 နဲ့ 2 ကို ရောက်ပြီးပြီ။ နှစ်ယောက်လုံး ရောက်ဖူးတာ ဘယ်မြို့လဲ။
+
+        1. အဖြေ မဖွင့်ခင် ကိုယ်ထင်တာနဲ့ ဘာကြောင့်လဲ ဆိုတာကို ရေးထားပါ။
+        2. Preview ထဲက **Try it** ကို ဖွင့်ပြီး **Check prediction** နဲ့ တိုက်ကြည့်ပါ။
+        3. try.js မှာ 6 ကို 10 ပြောင်းပြီး B ကို မြို့ 1 နဲ့ 3 ဆီ ပို့ပါ။ တူတဲ့မြို့ ရှိသေးလား။ စုစုပေါင်း ဘယ်နှမြို့ ရောက်ဖူးပြီလဲ။
+        4. အဖြေ နှစ်ခု ကွာခြားတာကို ရှင်းပြတဲ့ စာကြောင်းကို algorithm.js ထဲမှာ ရှာပါ။
+
+        ## နမူနာကို ပြန်တွက်ကြည့်မယ်
+
+        Set ops ဥပမာ A = {1, 2, 3} နဲ့ B = {2, 3, 4} မှာ A ∪ B = {1, 2, 3, 4} နဲ့ A ∩ B = {2, 3} ။ နောက်ထပ် Bitmask ဥပမာက မြို့နံပါတ် 0 ကနေ 3 အထိ သုံးတယ်။
+
+        ### Turn the fourth light on
+
+        - Start → 0101 = 4 + 1 = 5
+        - Town 3 → 1000 = 8
+        - Add → 1101 = 8 + 4 + 1 = 13
+        - Again → 1101 OR 1000 = 1101
+
+        ## ပုံထဲက စည်းကမ်း
+
+        0101 | 0110 = 0111 နဲ့ 0101 & 0110 = 0100 ။ ပုံသေမူလ အစုတွေက {0, 2} နဲ့ {1, 2} ပါ။ အတူပါရင် မီးဆက်လင်းရမှာမို့ ပုံမှန် ပေါင်းခြင်းနဲ့ မတူဘူး။ ဒီ lab က လေးနေရာစာပဲ သုံးတယ်။
+
+        ## နောက်တစ်ဆင့်
+
+        နှစ်ယောက်ထဲက တစ်ယောက်တည်း ရောက်ဖူးတဲ့ မြို့တွေကို ရှာပါ။ နှစ်ဖက်လုံး ပါနေတဲ့ မီးလုံးကို ပိတ်ဖို့ OR, AND, XOR သုံးမျိုးထဲက ဘယ်ဟာကို သုံးမလဲ။
+
+        ## ဖတ်စရာ
+
+        - [Lehman, Leighton & Meyer — Mathematics for Computer Science, §4.1 · Sets](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/)
+        - [MDN — JavaScript bitwise and](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Bitwise_AND)
+        - [MDN — JavaScript bitwise or](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Bitwise_OR)
+      try.js: |
+        import { MASK_A, maskToSetText, setIntersect, setUnion } from "./algorithm.js";
+
+        export const routeB = 6;
+
+        export function check() {
+          const both = setIntersect(MASK_A, routeB);
+          const either = setUnion(MASK_A, routeB);
+          return [both, either].map(maskToSetText).join(" / ");
+        }
   slides:
-    - id: bm-1
+    - id: names
       contentType: html
-      name: "Binary Bitmask — Step 1: 4 Light Switches = 1 Number"
-      content: >
-        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
-          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
-            <rect width="1280" height="720" fill="#0b101b"/>
-            <text x="640" y="92" text-anchor="middle" fill="#f3efe6" font-size="38" font-weight="800">မီးခလုတ် ၄ ခု (0/1) = Binary ဂဏန်း ၁ လုံး = အစု ၁ ခု</text>
-
-            <g font-family="ui-monospace,monospace" text-anchor="middle">
-              <rect x="190" y="180" width="180" height="220" rx="18" fill="#131c2e" stroke="#475569" stroke-width="3"/>
-              <text x="280" y="226" fill="#9fb0c8" font-size="24">Switch #3 (8)</text>
-              <text x="280" y="316" fill="#64748b" font-size="64" font-weight="800">0</text>
-              <text x="280" y="370" fill="#64748b" font-size="22">OFF</text>
-
-              <rect x="420" y="180" width="180" height="220" rx="18" fill="#2c2414" stroke="#f6c453" stroke-width="4"/>
-              <text x="510" y="226" fill="#f6c453" font-size="24" font-weight="700">Switch #2 (4)</text>
-              <text x="510" y="316" fill="#fde68a" font-size="64" font-weight="800">1</text>
-              <text x="510" y="370" fill="#f6c453" font-size="22" font-weight="700">ON (+4)</text>
-
-              <rect x="650" y="180" width="180" height="220" rx="18" fill="#131c2e" stroke="#475569" stroke-width="3"/>
-              <text x="740" y="226" fill="#9fb0c8" font-size="24">Switch #1 (2)</text>
-              <text x="740" y="316" fill="#64748b" font-size="64" font-weight="800">0</text>
-              <text x="740" y="370" fill="#64748b" font-size="22">OFF</text>
-
-              <rect x="880" y="180" width="180" height="220" rx="18" fill="#2c2414" stroke="#f6c453" stroke-width="4"/>
-              <text x="970" y="226" fill="#f6c453" font-size="24" font-weight="700">Switch #0 (1)</text>
-              <text x="970" y="316" fill="#fde68a" font-size="64" font-weight="800">1</text>
-              <text x="970" y="370" fill="#f6c453" font-size="22" font-weight="700">ON (+1)</text>
-            </g>
-
-            <rect x="260" y="464" width="760" height="104" rx="18" fill="#132520" stroke="#5fd3a7" stroke-width="3"/>
-            <text x="640" y="510" text-anchor="middle" fill="#5fd3a7" font-size="34" font-weight="800" font-family="ui-monospace,monospace">0101₂  =  4 + 1  =  5  ↔  {0, 2}</text>
-            <text x="640" y="550" text-anchor="middle" fill="#cbd5e1" font-size="24">ဖွင့်ထားတဲ့ ခလုတ်နံပါတ်တွေက အစု A = {0, 2} ဖြစ်သွားပါပြီ!</text>
-          </svg>
-        </div>
-    - id: bm-2
+      name: Which towns have we visited?
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Which towns have we visited?</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">SETS &amp; BITMASKS</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    00K    +    01</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Which towns have we visited?</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Trip 1</text>
+          <rect x="688" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="760.5" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">1</text>
+          <rect x="845" y="321.5" width="145" height="96" rx="14" fill="#adbcfa" stroke="#adbcfa" stroke-width="2"/><text x="917.5" y="388.31" fill="#0c1521" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">2</text>
+          <rect x="1002" y="321.5" width="145" height="96" rx="14" fill="#adbcfa" stroke="#adbcfa" stroke-width="2"/><text x="1074.5" y="388.31" fill="#0c1521" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">3</text>
+          <rect x="1159" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1231.5" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">2</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Trip 2</text>
+          <rect x="766.5" y="493.5" width="145" height="96" rx="14" fill="#ff9e95" stroke="#ff9e95" stroke-width="2"/><text x="839" y="560.31" fill="#0c1521" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">2</text>
+          <rect x="923.5" y="493.5" width="145" height="96" rx="14" fill="#ff9e95" stroke="#ff9e95" stroke-width="2"/><text x="996" y="560.31" fill="#0c1521" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">3</text>
+          <rect x="1080.5" y="493.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1153" y="560.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">4</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Together</text>
+          <rect x="688" y="665.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="760.5" y="732.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">1</text>
+          <rect x="845" y="665.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="917.5" y="732.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">2</text>
+          <rect x="1002" y="665.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1074.5" y="732.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">3</text>
+          <rect x="1159" y="665.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1231.5" y="732.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">4</text>
+        </svg>
+    - id: lights
       contentType: html
-      name: "Binary Bitmask — Step 2: Stack Two Bitmasks A & B"
-      content: >
-        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
-          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
-            <rect width="1280" height="720" fill="#0b101b"/>
-            <text x="640" y="90" text-anchor="middle" fill="#6eb5ff" font-size="38" font-weight="800">အစု ၂ ခုကို Bitmask နဲ့ ထပ်ယှဉ်ကြည့်မယ်</text>
-
-            <g font-family="ui-monospace,monospace">
-              <rect x="210" y="168" width="860" height="118" rx="18" fill="#2c2414" stroke="#f6c453" stroke-width="3"/>
-              <text x="270" y="238" fill="#f6c453" font-size="36" font-weight="800">A = {0, 2}</text>
-              <text x="650" y="242" fill="#fde68a" font-size="52" font-weight="800" letter-spacing="18">0 1 0 1</text>
-              <text x="980" y="238" fill="#f6c453" font-size="32" font-weight="700">= 5</text>
-
-              <rect x="210" y="324" width="860" height="118" rx="18" fill="#132238" stroke="#6eb5ff" stroke-width="3"/>
-              <text x="270" y="394" fill="#6eb5ff" font-size="36" font-weight="800">B = {1, 2}</text>
-              <text x="650" y="398" fill="#bfdbfe" font-size="52" font-weight="800" letter-spacing="18">0 1 1 0</text>
-              <text x="980" y="394" fill="#6eb5ff" font-size="32" font-weight="700">= 6</text>
-            </g>
-
-            <text x="640" y="544" text-anchor="middle" fill="#cbd5e1" font-size="30" font-weight="700">တိုင်တစ်တိုင်ချင်း (Bit တစ်ကွက်ချင်း) တိုက်ကြည့်လိုက်ရင်...</text>
-          </svg>
-        </div>
-    - id: bm-3
+      name: A light for every town
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>A light for every town</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">SETS &amp; BITMASKS</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    00K    +    02</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">A light for every town</text>
+          <text x="481" y="327" fill="#adbcfa" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="middle">3</text>
+          <text x="747" y="327" fill="#adbcfa" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="middle">2</text>
+          <text x="1013" y="327" fill="#adbcfa" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="middle">1</text>
+          <text x="1279" y="327" fill="#adbcfa" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="middle">0</text>
+          <text x="308" y="438.3333333333333" fill="#ffcb72" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="end">Value</text>
+          <rect x="354" y="364" width="254" height="114.66666666666667" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="481" y="441.05333333333334" fill="#eef4f5" font-family="Menlo,monospace" font-size="58" font-weight="600" text-anchor="middle">8</text>
+          <rect x="620" y="364" width="254" height="114.66666666666667" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="747" y="441.05333333333334" fill="#eef4f5" font-family="Menlo,monospace" font-size="58" font-weight="600" text-anchor="middle">4</text>
+          <rect x="886" y="364" width="254" height="114.66666666666667" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1013" y="441.05333333333334" fill="#eef4f5" font-family="Menlo,monospace" font-size="58" font-weight="600" text-anchor="middle">2</text>
+          <rect x="1152" y="364" width="254" height="114.66666666666667" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1279" y="441.05333333333334" fill="#eef4f5" font-family="Menlo,monospace" font-size="58" font-weight="600" text-anchor="middle">1</text>
+          <text x="308" y="565" fill="#ffcb72" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="end">A</text>
+          <rect x="354" y="490.6666666666667" width="254" height="114.66666666666667" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="481" y="567.72" fill="#eef4f5" font-family="Menlo,monospace" font-size="58" font-weight="600" text-anchor="middle">0</text>
+          <rect x="620" y="490.6666666666667" width="254" height="114.66666666666667" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="747" y="567.72" fill="#0b1523" font-family="Menlo,monospace" font-size="58" font-weight="600" text-anchor="middle">1</text>
+          <rect x="886" y="490.6666666666667" width="254" height="114.66666666666667" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1013" y="567.72" fill="#eef4f5" font-family="Menlo,monospace" font-size="58" font-weight="600" text-anchor="middle">0</text>
+          <rect x="1152" y="490.6666666666667" width="254" height="114.66666666666667" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="1279" y="567.72" fill="#0b1523" font-family="Menlo,monospace" font-size="58" font-weight="600" text-anchor="middle">1</text>
+          <text x="308" y="691.6666666666667" fill="#ffcb72" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="end">B</text>
+          <rect x="354" y="617.3333333333334" width="254" height="114.66666666666667" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="481" y="694.3866666666668" fill="#eef4f5" font-family="Menlo,monospace" font-size="58" font-weight="600" text-anchor="middle">0</text>
+          <rect x="620" y="617.3333333333334" width="254" height="114.66666666666667" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="747" y="694.3866666666668" fill="#0b1523" font-family="Menlo,monospace" font-size="58" font-weight="600" text-anchor="middle">1</text>
+          <rect x="886" y="617.3333333333334" width="254" height="114.66666666666667" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="1013" y="694.3866666666668" fill="#0b1523" font-family="Menlo,monospace" font-size="58" font-weight="600" text-anchor="middle">1</text>
+          <rect x="1152" y="617.3333333333334" width="254" height="114.66666666666667" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1279" y="694.3866666666668" fill="#eef4f5" font-family="Menlo,monospace" font-size="58" font-weight="600" text-anchor="middle">0</text>
+          <text x="800" y="814" fill="#adbcfa" font-family="Menlo,monospace" font-size="37" font-weight="600" text-anchor="middle">Read town numbers from right to left. A lit town has a 1.</text>
+        </svg>
+    - id: compare
       contentType: html
-      name: "Binary Bitmask — Step 3: OR = Union, AND = Intersection, >> 1 = Halve"
-      content: >
-        <div style="width:100vw;height:100vh;margin:0;background:#0b101b;overflow:hidden;">
-          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:'Noto Sans Myanmar',system-ui,sans-serif;">
-            <rect width="1280" height="720" fill="#0b101b"/>
-            <text x="640" y="84" text-anchor="middle" fill="#5fd3a7" font-size="38" font-weight="800">CPU တစ်ချက်တည်းနဲ့ Union (|), Intersection (&amp;), တစ်ဝက်ခွဲ (&gt;&gt; 1)</text>
-
-            <g font-family="ui-monospace,monospace">
-              <rect x="130" y="148" width="490" height="220" rx="18" fill="#132520" stroke="#5fd3a7" stroke-width="3"/>
-              <text x="375" y="200" text-anchor="middle" fill="#5fd3a7" font-size="28" font-weight="800">Union:  A | B</text>
-              <text x="375" y="262" text-anchor="middle" fill="#eef3fa" font-size="38" font-weight="800">0101 | 0110 = 0111</text>
-              <text x="375" y="324" text-anchor="middle" fill="#5fd3a7" font-size="28" font-weight="700">= 7  ↔  {0, 1, 2}</text>
-
-              <rect x="660" y="148" width="490" height="220" rx="18" fill="#132238" stroke="#6eb5ff" stroke-width="3"/>
-              <text x="905" y="200" text-anchor="middle" fill="#6eb5ff" font-size="28" font-weight="800">Intersection:  A &amp; B</text>
-              <text x="905" y="262" text-anchor="middle" fill="#eef3fa" font-size="38" font-weight="800">0101 &amp; 0110 = 0100</text>
-              <text x="905" y="324" text-anchor="middle" fill="#6eb5ff" font-size="28" font-weight="700">= 4  ↔  {2}</text>
-
-              <rect x="210" y="424" width="860" height="148" rx="18" fill="#2c2414" stroke="#f6c453" stroke-width="3"/>
-              <text x="640" y="484" text-anchor="middle" fill="#f6c453" font-size="32" font-weight="800">Right Shift (&gt;&gt; 1):  0110 (6)  →  0011 (3)</text>
-              <text x="640" y="538" text-anchor="middle" fill="#cbd5e1" font-size="24" font-family="'Noto Sans Myanmar',system-ui,sans-serif">ညာဘက် ၁ ကွက် ရွှေ့ချလိုက်တာ = ၂ နဲ့ စားပြီး တစ်ဝက်ခွဲတာပါ!</text>
-            </g>
-          </svg>
-        </div>
+      name: Make two new rows
+      content: |
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Make two new rows</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#adbcfa" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#adbcfa" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">SETS &amp; BITMASKS</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    00K    +    03</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Make two new rows</text>
+          <text x="481" y="327" fill="#adbcfa" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="middle">3</text>
+          <text x="747" y="327" fill="#adbcfa" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="middle">2</text>
+          <text x="1013" y="327" fill="#adbcfa" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="middle">1</text>
+          <text x="1279" y="327" fill="#adbcfa" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="middle">0</text>
+          <text x="308" y="422.5" fill="#ffcb72" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="end">A</text>
+          <rect x="354" y="364" width="254" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="481" y="423.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">0</text>
+          <rect x="620" y="364" width="254" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="747" y="423.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">1</text>
+          <rect x="886" y="364" width="254" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1013" y="423.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">0</text>
+          <rect x="1152" y="364" width="254" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1279" y="423.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">1</text>
+          <text x="308" y="517.5" fill="#ffcb72" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="end">B</text>
+          <rect x="354" y="459" width="254" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="481" y="518.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">0</text>
+          <rect x="620" y="459" width="254" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="747" y="518.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">1</text>
+          <rect x="886" y="459" width="254" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1013" y="518.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">1</text>
+          <rect x="1152" y="459" width="254" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1279" y="518.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">0</text>
+          <text x="308" y="612.5" fill="#ffcb72" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="end">Either</text>
+          <rect x="354" y="554" width="254" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="481" y="613.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">0</text>
+          <rect x="620" y="554" width="254" height="83" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="747" y="613.86" fill="#0b1523" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">1</text>
+          <rect x="886" y="554" width="254" height="83" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="1013" y="613.86" fill="#0b1523" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">1</text>
+          <rect x="1152" y="554" width="254" height="83" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="1279" y="613.86" fill="#0b1523" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">1</text>
+          <text x="308" y="707.5" fill="#ffcb72" font-family="Menlo,monospace" font-size="50" font-weight="600" text-anchor="end">Both</text>
+          <rect x="354" y="649" width="254" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="481" y="708.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">0</text>
+          <rect x="620" y="649" width="254" height="83" rx="14" fill="#ffcb72" stroke="#ffcb72" stroke-width="2"/>
+          <text x="747" y="708.86" fill="#0b1523" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">1</text>
+          <rect x="886" y="649" width="254" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1013" y="708.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">0</text>
+          <rect x="1152" y="649" width="254" height="83" rx="14" fill="#17293a" stroke="#3a5266" stroke-width="2"/>
+          <text x="1279" y="708.86" fill="#eef4f5" font-family="Menlo,monospace" font-size="54" font-weight="600" text-anchor="middle">0</text>
+          <text x="800" y="814" fill="#adbcfa" font-family="Menlo,monospace" font-size="44" font-weight="600" text-anchor="middle">OR includes either traveler. AND requires both.</text>
+        </svg>
   whiteboardAssets:
-    - id: s-title
+    - id: mask-title
       kind: text
-      x: 265
-      y: 156
-      width: 820
-      height: 48
-      text: Set (အစု) သင်္ကေတ ၅ ခု — မှတ်နည်း
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: Turn the fourth light on
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: mask-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: 0101 = 4 + 1 = 5
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: mask-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: Start
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: mask-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: mask-step2
+      kind: text
+      x: 490
+      y: 335
+      width: 580
+      height: 50
+      text: 1000 = 8
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: mask-step2-1
+      kind: text
+      x: 285
+      y: 335
+      width: 204
+      height: 50
+      text: Town 3
       fontSize: 36
       strokeColor: "#1971c2"
-    - id: s-ab
+    - id: mask-step3
       kind: text
-      x: 265
-      y: 218
-      width: 820
-      height: 40
-      text: A = {1, 2, 3}   (|A| = 3)      B = {2, 3, 4}
-      fontSize: 28
+      x: 490
+      y: 425
+      width: 580
+      height: 50
+      text: 1101 = 8 + 4 + 1 = 13
+      fontSize: 36
       strokeColor: "#1e1e1e"
-    - id: s-in-box
-      kind: rectangle
-      x: 265
-      y: 274
-      width: 390
-      height: 82
-      rounded: true
+    - id: mask-step3-1
+      kind: text
+      x: 285
+      y: 425
+      width: 204
+      height: 50
+      text: Add
+      fontSize: 36
       strokeColor: "#1971c2"
-    - id: s-in-txt
+    - id: mask-step4
       kind: text
-      align: center
-      x: 265
-      y: 296
-      width: 390
-      height: 38
-      text: 2 ∈ A   (အစုဝင် ဖြစ်)
-      fontSize: 28
-      strokeColor: "#1971c2"
-    - id: s-sub-box
-      kind: rectangle
-      x: 685
-      y: 274
-      width: 400
-      height: 82
-      rounded: true
-      strokeColor: "#6741d9"
-    - id: s-sub-txt
+      x: 490
+      y: 515
+      width: 580
+      height: 50
+      text: 1101 OR 1000 = 1101
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: mask-step4-1
       kind: text
-      align: center
-      x: 685
-      y: 296
-      width: 400
-      height: 38
-      text: "{1, 2} ⊆ A  (အစုငယ်)"
-      fontSize: 28
-      strokeColor: "#6741d9"
-    - id: s-u-box
+      x: 285
+      y: 515
+      width: 204
+      height: 50
+      text: Again
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: mask-step4-2
       kind: rectangle
       x: 265
-      y: 380
-      width: 390
-      height: 90
-      rounded: true
-      strokeColor: "#2f9e44"
-    - id: s-u-txt
-      kind: text
-      align: center
-      x: 265
-      y: 404
-      width: 390
-      height: 38
-      text: A ∪ B = {1, 2, 3, 4}
-      fontSize: 28
-      strokeColor: "#2f9e44"
-    - id: s-i-box
-      kind: rectangle
-      x: 685
-      y: 380
-      width: 400
-      height: 90
-      rounded: true
-      strokeColor: "#f08c00"
-    - id: s-i-txt
-      kind: text
-      align: center
-      x: 685
-      y: 404
-      width: 400
-      height: 38
-      text: A ∩ B = {2, 3}
-      fontSize: 28
-      strokeColor: "#f08c00"
-    - id: s-d-box
-      kind: rectangle
-      x: 265
-      y: 494
-      width: 820
-      height: 112
-      rounded: true
-      strokeColor: "#e03131"
-    - id: s-d-t1
-      kind: text
-      align: center
-      x: 265
-      y: 508
-      width: 820
-      height: 38
-      text: B \ A = {4}   (B ထဲက A ကို ဖယ်ထုတ်)
-      fontSize: 28
-      strokeColor: "#e03131"
-    - id: s-d-t2
-      kind: text
-      align: center
-      x: 265
-      y: 554
-      width: 820
-      height: 38
-      text: A ∩ C = ∅  ⇒  Disjoint (လုံးဝ မဆုံ)
-      fontSize: 28
-      strokeColor: "#1e1e1e"
+      y: 503
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
 build:
   voiceProfile: pocket-alba-v1
   seed: 9637
@@ -464,149 +584,210 @@ runtime:
   expectedPort: 5173
   environment: {}
 scenes:
-  - id: sets-in-plain-burmese
-    chapter: Set သင်္ကေတ ၅ ခု — ခွက်လို ပေါင်းစုတာနဲ့ ဆုံချက်ရှာတာ
-    narration: "[[mark:s-open]] ဆယ်တန်းမှာ မသင်ခဲ့ရပေမဲ့ ကွန်ပျူတာသိပ္ပံ စာအုပ်တိုင်းမှာ မြင်ရမယ့် အင်္ဂလိပ်စကားလုံး Set
-      ဆိုတာ ပစ္စည်းတွေကို တစ်စုတည်း ထည့်ထားတဲ့ အစု ပါပဲ။ A ထဲမှာ ၁၊ ၂၊ ၃ ရှိပြီး B ထဲမှာ ၂၊ ၃၊ ၄ ရှိတယ် ဆိုပါစို့။
-      အစုထဲက အရေအတွက်ကို ဒေါင်လိုက်မျဉ်း ၂ ချောင်းနဲ့ ရေးလို့ A အရေအတွက်က ၃ ပါ။ [[mark:s-in]] ၂ ဟာ A ထဲမှာ ပါနေတယ်
-      ဆိုတာကို အစုဝင် သင်္ကေတနဲ့ ရေးပြီး၊ ၁ နဲ့ ၂ ပါတဲ့ အစုငယ် Subset ကိုတော့ C အောက်မျဉ်းနဲ့ ရေးပါတယ်။ [[mark:s-uni]]
-      အခု အသုံးအများဆုံး ၂ ခုကို ကြည့်ပါ — Union ဆိုတာ ပေါင်းစုတာ။ U ပုံစံ ခွက်လို အပေါ်ဖွင့်ထားတဲ့ သင်္ကေတမို့ A ရော B
-      ရော အကုန်ထည့်ပေါင်းလိုက်ရင် ၁၊ ၂၊ ၃၊ ၄ ရပါတယ်။ [[mark:s-int]] Intersection ဆိုတာကတော့ ဆုံချက် — ခွက်ကို
-      မှောက်ထားတဲ့ ပုံစံဖြစ်ပြီး A ရော B ရော နှစ်ခုလုံးမှာ တူတူပါတဲ့ ၂ နဲ့ ၃ ကိုပဲ ယူတာပါ။ [[mark:s-diff]] နောက်ဆုံး — B
-      မျဉ်းစောင်း A ဆိုတာ Difference ဖယ်ထုတ်ခြင်း — B ထဲကနေ A မှာပါတဲ့ ၂ နဲ့ ၃ ကို ဖယ်လိုက်တော့ ၄ ပဲ ကျန်တယ်။ အကယ်၍ အစု
-      ၂ ခုကြား တူတာ လုံးဝ မရှိရင် ဗလာအစု Empty Set ဖြစ်ပြီး၊ အဲဒါကို Disjoint — သီးခြားခွဲနေတဲ့ အစုတွေလို့ ခေါ်ပါတယ်။"
+  - id: town
+    chapter: ဘယ်မြို့တွေ ရောက်ဖူးလဲ
+    narration: |
+      [[mark:hello]] ခရီးသွားမှတ်တမ်း နှစ်အုပ် ရှိတယ်။ ရောက်ဖူးတဲ့ မြို့စာရင်းပဲ ပြန်ပြောရမယ်။ ဘယ်နေ့က ဘယ်ကို အရင် ရောက်ခဲ့လဲဆိုတာ မမေးဘူးနော်။
+      [[mark:first]] တစ်၊ နှစ်၊ သုံး၊ နှစ်။
+      [[mark:again]] မြို့နံပါတ် နှစ်ကို နောက်တစ်ခါ ပြန်ရောက်တာ။ နောက်ထပ် မြို့တစ်မြို့ ရောက်တာလား။ မဟုတ်ဘူး။ ဒါကြောင့် အစုတစ်ခုထဲမှာ နှစ်ကို တစ်ခါပဲ ရေးမယ်။
+      [[mark:second]] နောက်လူက နှစ်၊ သုံး၊ လေး။ နှစ်ယောက်လုံး ရောက်တဲ့ မြို့တွေက ဘယ်မြို့တွေလဲ။
+      [[mark:share]] နှစ်နဲ့ သုံး။ ဒီလို နှစ်စုလုံးမှာ ပါတာကို intersection လို့ ခေါ်တယ်။
+      [[mark:all]] တစ်ယောက်ယောက် ရောက်ဖူးတာဆိုရင်တော့ တစ်ကနေ လေးအထိ အကုန်ပါတယ်။ ဒီလို ပေါင်းတာကို union လို့ ခေါ်မယ်။
     sources:
-      - title: Kenneth H. Rosen — Discrete Mathematics, §2.1–2.2 (Sets & Set Operations)
-        url: https://www.mheducation.com/highered/product/discrete-mathematics-applications-rosen/M9781259676512.html
-      - title: MIT 6.042J — §4.1 (Sets)
-        url: https://courses.csail.mit.edu/6.042/spring18/mcs.pdf
+      - title: Lehman, Leighton & Meyer — Mathematics for Computer Science, §4.1 · Sets
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
     actions:
+      - at:
+          mark: hello
+        id: at-hello
+        type: slide.show
+        slideId: names
       - id: start-runtime
         type: runtime.start
         at:
-          mark: s-open
+          mark: first
         timeoutMs: 45000
         retry:
           maxAttempts: 2
           delayMs: 500
-      - id: draw-s-open
-        type: whiteboard.apply
-        at:
-          mark: s-open
-        open: true
-        upsertIds:
-          - s-title
-          - s-ab
-        drawMs: 1200
-      - id: draw-s-in
-        type: whiteboard.apply
-        at:
-          mark: s-in
-        upsertIds:
-          - s-in-box
-          - s-in-txt
-          - s-sub-box
-          - s-sub-txt
-        drawMs: 1500
-      - id: draw-s-uni
-        type: whiteboard.apply
-        at:
-          mark: s-uni
-        upsertIds:
-          - s-u-box
-          - s-u-txt
-        drawMs: 1000
-      - id: draw-s-int
-        type: whiteboard.apply
-        at:
-          mark: s-int
-        upsertIds:
-          - s-i-box
-          - s-i-txt
-        drawMs: 1000
-      - id: draw-s-diff
-        type: whiteboard.apply
-        at:
-          mark: s-diff
-        upsertIds:
-          - s-d-box
-          - s-d-t1
-          - s-d-t2
-        drawMs: 1400
-  - id: light-switch-bitmask
-    chapter: Binary Bitmask — မီးခလုတ် 0/1 နဲ့ အစုတစ်ခုလုံး သိမ်းနည်း
-    narration: "[[mark:b1-open]] အခု ကွန်ပျူတာထဲမှာ အဲဒီ အစုတွေကို ဘယ်လို အမြန်ဆုံး သိမ်းသလဲ ကြည့်ရအောင်။ အင်္ဂလိပ်လို
-      Binary ဆိုတာ 0 နဲ့ 1 နှစ်မျိုးတည်း သုံးတဲ့ ဂဏန်းစနစ်ပါ။ မီးခလုတ် ၄ ခု တန်းစီထားတယ် ဆိုပါစို့ — ညာကနေ ဘယ်ကို
-      တန်ဖိုး ၁၊ ၂၊ ၄၊ ၈ ဆိုပြီး နှစ်ဆစီ တက်သွားတယ်။ [[mark:b1-pt]] ခလုတ် နံပါတ် 0 နဲ့ 2 ကို ဖွင့်လိုက်ရင် 0 1 0 1
-      ဖြစ်သွားပြီး၊ ၄ နဲ့ ၁ ပေါင်း ၅ ရပါတယ်။ ဒီလို 0 နဲ့ 1 ကွက်လေးတွေ — Bits — ကို မျက်နှာဖုံးလို သုံးပြီး
-      အစုတစ်ခုလုံးကို ဂဏန်းတစ်လုံးတည်း ကိုယ်စားပြုတာကို Bitmask လို့ ခေါ်ပါတယ်။ [[mark:b2-open]] အခု အစု A ဖြစ်တဲ့ 0 1 0
-      1 နဲ့ အစု B ဖြစ်တဲ့ 0 1 1 0 ကို အပေါ်အောက် ထပ်ယှဉ်ကြည့်ပါ။ [[mark:b2-pt]] ခလုတ်တစ်တိုင်ချင်း တည့်တည့်
-      ယှဉ်ကြည့်လိုက်ရင် အံ့ဩစရာ ဖြစ်လာပါမယ်။ [[mark:b3-open]] နှစ်ခုထဲက တစ်ခုခု ဖွင့်ထားရင် 1 ယူတဲ့ Bitwise OR ကို
-      နှိပ်လိုက်တာနဲ့ Union — 0 1 1 1 ညီမျှ ၇ — ချက်ချင်း ထွက်လာတယ်။ [[mark:b3-and]] နှစ်ခုလုံး ဖွင့်ထားမှ 1 ယူတဲ့
-      Bitwise AND ကတော့ Intersection — 0 1 0 0 ညီမျှ ၄ — တစ်ချက်တည်း ထွက်လာပါတယ်။ [[mark:b3-shift]] ပြီးတော့ ဂဏန်းကို
-      ညာဘက် တစ်ကွက် ရွှေ့ချတဲ့ Right Shift က ၂ နဲ့ စားပြီး တစ်ဝက်ခွဲတာနဲ့ အတူတူပါပဲ — ၆ ကနေ ၃ ဖြစ်သွားတယ်။
-      [[mark:open-lab]] ကဲ — အခု ညာဘက်က လက်တွေ့ စမ်းသပ်ခန်း Switch Panel Lab ကို ဖွင့်ပြီး မီးခလုတ်တွေ ကိုယ်တိုင်
-      ဖွင့်ပိတ်ကာ Union နဲ့ Intersection code ၂ ကြောင်း ရေးကြည့်ကြမယ်။"
+      - at:
+          mark: first
+        id: at-first
+        readUntil: again
+        type: slide.point
+        target:
+          x: 0.43
+          y: 0.35722
+          width: 0.385
+          height: 0.10667
+      - at:
+          mark: again
+        id: at-again
+        type: slide.point
+        target:
+          x: 0.72437
+          y: 0.35722
+          width: 0.09062
+          height: 0.10667
+      - at:
+          mark: second
+        id: at-second
+        type: slide.point
+        target:
+          x: 0.47906
+          y: 0.54833
+          width: 0.28687
+          height: 0.10667
+      - at:
+          mark: share
+        id: at-share
+        type: slide.point
+        target:
+          x: 0.57719
+          y: 0.54833
+          width: 0.09062
+          height: 0.10667
+      - at:
+          mark: all
+        id: at-all
+        type: slide.point
+        target:
+          x: 0.43
+          y: 0.73944
+          width: 0.385
+          height: 0.10667
+  - id: lights
+    chapter: လမ်းကြောင်းအစား မီးလုံးတွေ မှတ်မယ်
+    narration: |
+      [[mark:lights]] အခု ပရိုဂရမ်အတွက် မြို့နံပါတ်တွေကို သုညကနေ သုံးအထိ ပြန်တပ်ထားတယ်။ မြို့တစ်မြို့အတွက် မီးတစ်လုံး။ ရောက်ဖူးရင် မီးဖွင့်မယ်။
+      [[mark:right]] ညာအစွန်က သုည။ ဒီအလုံးရဲ့ တန်ဖိုးက တစ်။
+      [[mark:two]] ဒီအလုံးက မြို့နံပါတ် နှစ်။ သူ့တန်ဖိုးက လေး။ တစ်လုံး ဘယ်ဘက် ရွှေ့တိုင်း နှစ်ဆ ဖြစ်တယ်။
+      [[mark:a]] ပထမလူက သုညနဲ့ နှစ်ကို ရောက်ဖူးတယ်။ တစ်နဲ့ လေး ပေါင်းရင် ငါး။
+      [[mark:b]] ဒုတိယလူက တစ်နဲ့ နှစ်။ နှစ်နဲ့ လေး ပေါင်းရင် ခြောက်။ ဒီလို အစုကို ကိန်းတစ်ခုနဲ့ မှတ်တာ bitmask ပါ။
+      [[mark:mask]] ပထမလူက အခုမှ မြို့နံပါတ် သုံးဆီ ခရီးဆက်မယ်။
+      [[mark:start]] မူလက ငါး။
+      [[mark:high]] အသစ် ဖွင့်ရမယ့် မီးလုံး တန်ဖိုးက ရှစ်။
+      [[mark:thirteen]] နှစ်ခု ပေါင်းတော့ ဆယ့်သုံး။ နောက်တစ်ခါ အဲဒီမြို့ ထပ်သွားရင် ရှစ် ထပ်ပေါင်းမလား။
+      [[mark:repeat]] မပေါင်းရဘူး။ ဖွင့်ပြီးရင် ဖွင့်ထားတဲ့အတိုင်းပဲ ထားရမယ်။ ဒါကြောင့် အစု ပေါင်းတဲ့နည်းကို သုံးမယ်။
     sources:
-      - title: DPV — Algorithms, §6.6 (Subset Bitmasks in Dynamic Programming)
-        url: https://algorithmsbook.com/
+      - title: Lehman, Leighton & Meyer — Mathematics for Computer Science, §4.1 · Sets
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook/
     actions:
-      - id: close-wb
-        type: whiteboard.apply
-        at:
-          mark: b1-open
-        open: false
-      - id: show-b1
+      - at:
+          mark: lights
+        id: at-lights
         type: slide.show
-        at:
-          afterAction: close-wb
-        slideId: bm-1
-      - id: pt-b1
+        slideId: lights
+      - at:
+          mark: right
+        id: at-right
         type: slide.point
-        at:
-          mark: b1-pt
         target:
-          x: 0.5
-          y: 0.72
-      - id: show-b2
-        type: slide.show
-        at:
-          mark: b2-open
-        slideId: bm-2
-      - id: pt-b2
+          x: 0.72125
+          y: 0.30556
+          width: 0.15625
+          height: 0.07556
+      - at:
+          mark: two
+        id: at-two
         type: slide.point
-        at:
-          mark: b2-pt
         target:
-          x: 0.58
-          y: 0.45
-      - id: show-b3
-        type: slide.show
-        at:
-          mark: b3-open
-        slideId: bm-3
-      - id: pt-b3-and
+          x: 0.38875
+          y: 0.30556
+          width: 0.15625
+          height: 0.07556
+      - at:
+          mark: a
+        id: at-a
         type: slide.point
-        at:
-          mark: b3-and
         target:
-          x: 0.71
-          y: 0.36
-      - id: pt-b3-sh
+          x: 0.22125
+          y: 0.54519
+          width: 0.6575
+          height: 0.12741
+      - at:
+          mark: b
+        id: at-b
         type: slide.point
-        at:
-          mark: b3-shift
         target:
-          x: 0.5
-          y: 0.7
-      - id: close-b3
+          x: 0.22125
+          y: 0.68593
+          width: 0.6575
+          height: 0.12741
+      - id: leave-mask
         type: slide.close
         at:
-          mark: open-lab
+          mark: mask
+      - at:
+          mark: mask
+        id: at-mask
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - mask-title
+        drawMs: 670
+      - at:
+          mark: start
+        id: at-start
+        type: whiteboard.apply
+        upsertIds:
+          - mask-step1
+          - mask-step1-1
+          - mask-step1-2
+        drawMs: 1275
+      - at:
+          mark: high
+        id: at-high
+        type: whiteboard.apply
+        upsertIds:
+          - mask-step2
+          - mask-step2-1
+        drawMs: 850
+      - at:
+          mark: thirteen
+        id: at-thirteen
+        type: whiteboard.apply
+        upsertIds:
+          - mask-step3
+          - mask-step3-1
+        drawMs: 850
+      - at:
+          mark: repeat
+        id: at-repeat
+        type: whiteboard.apply
+        upsertIds:
+          - mask-step4
+          - mask-step4-1
+          - mask-step4-2
+        drawMs: 1275
+  - id: live
+    chapter: မြို့သုံးကို ဖွင့်မယ်
+    narration: |
+      [[mark:lab]] အပေါ်က မီးခလုတ် လေးခုကို ကြည့်ပါ။ လင်းနေတာ နှစ်လုံး။ မူလက ငါးလို့ ဖြစ်နေတယ်။ ဒီခလုတ်တွေက နှိပ်တိုင်း ဖွင့်လိုက်၊ ပိတ်လိုက် စမ်းလို့ရအောင် လုပ်ထားတာပါ။
+      [[mark:target]] ဘယ်အစွန်က မြို့သုံး။ ဖွင့်ကြည့်မယ်။
+      [[mark:on]] ခလုတ် တစ်ခု ပြောင်းသွားတယ်။
+      [[mark:result]] ဆယ့်သုံး ရပြီ။ ဒီအပေါ်က စမ်းတာနဲ့ အောက်က တွက်ခိုင်းမှာကို သီးခြား ထားတယ်နော်။ အောက်မှာတော့ မူလ ခရီးသည် နှစ်ယောက်ကိုပဲ သုံးမယ်။
+      [[mark:test]] နှစ်ယောက် ဘယ်မြို့မှာ ဆုံသလဲ စစ်မယ်။
+      [[mark:missing]] မရေးရသေးဘူး။ အရင် ပုံပေါ်မှာ တွဲကြည့်မယ်။
+      [[mark:compare]] အပေါ် နှစ်တန်းက မူလ ငါးနဲ့ ခြောက်။
+      [[mark:either]] ဒီမြို့ကို တစ်ယောက်ပဲ ရောက်တယ်။ တစ်ယောက်ယောက် ရောက်ရင် ရပြီဆိုတဲ့ အတန်းမှာ မီးဖွင့်တယ်။
+      [[mark:both]] ဒီမြို့ကျတော့ နှစ်ယောက်စလုံး ရောက်တယ်။ နှစ်ယောက်လုံး လိုတဲ့အတန်းမှာ ဒီတစ်လုံးပဲ လင်းမယ်။
+    sources:
+      - title: MDN — JavaScript bitwise and
+        url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Bitwise_AND
+      - title: MDN — JavaScript bitwise or
+        url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Bitwise_OR
+    actions:
+      - id: leave-lab
+        type: whiteboard.apply
+        at:
+          mark: lab
+        open: false
       - id: wait-ready
         type: runtime.waitForReady
         at:
-          mark: open-lab
+          mark: lab
         timeoutMs: 30000
         retry:
           maxAttempts: 2
@@ -636,25 +817,17 @@ scenes:
         type: runtime.collapseDock
         at:
           afterAction: expect-lab
-  - id: live-bitmask-lab
-    chapter: လက်တွေ့ Lab — မီးခလုတ် ဖွင့်ပိတ်ခြင်းနဲ့ Bitwise Set Operations
-    narration:
-      ညာဘက် အပေါ်မှာ ခလုတ် S0 နဲ့ S2 ဖွင့်ထားလို့ Binary 0 1 0 1 ညီမျှ ၅ ဖြစ်နေပါတယ်။ [[mark:l-sw3]] ခလုတ် S3 —
-      တန်ဖိုး ၈ — ကို ထပ်ဖွင့်ကြည့်မယ်။ [[mark:l-sw3-ok]] ကြည့်လိုက်ပါ — 1 1 0 1 ညီမျှ ၁၃ ဖြစ်ပြီး အစုထဲ ၃ ပါဝင်လာပြီ။
-      [[mark:l-ops1]] အခု အောက်က Run Set Ops ခလုတ်ကို နှိပ်ကြည့်မယ် — code မဖြည့်ရသေးလို့ STUB ပဲ ပြနေသေးတယ်။
-      [[mark:l-sel]] ဘယ်ဘက် algorithm ဖိုင်ထဲက setUnion နဲ့ setIntersect ကို ကြည့်ပါ။ [[mark:l-type1]] Union အတွက်
-      Bitwise OR ဖြစ်တဲ့ a vertical bar b တစ်ကြောင်း ထည့်လိုက်မယ်။ [[mark:l-type2]] Intersection အတွက် Bitwise AND
-      ဖြစ်တဲ့ a ampersand b တစ်ကြောင်း ထည့်လိုက်မယ်။ [[mark:l-ops2]] ကဲ၊ Run Set Ops ပြန်နှိပ်ကြည့်ရအောင်။
-      [[mark:l-ok1]] Union က 0၊ 1၊ 2 ဂဏန်း ၇ ကွက်တိ ထွက်လာပြီး၊ [[mark:l-ok2]] Intersection က နှစ်ခုလုံးပါတဲ့ 2 ဂဏန်း ၄
-      ကွက်တိ ထွက်လာပါပြီ။
-    sources:
-      - title: DPV §6.6 · CLRS Ch. 14–19
-        url: https://algorithmsbook.com/
-    actions:
+      - at:
+          mark: target
+        id: at-target
+        type: preview.point
+        target:
+          by: testId
+          value: sw-3
       - id: click-sw3
         type: preview.click
         at:
-          mark: l-sw3
+          mark: on
         timeoutMs: 5000
         target:
           by: testId
@@ -674,17 +847,17 @@ scenes:
         retry:
           maxAttempts: 3
           delayMs: 250
-      - id: pt-badge
+      - at:
+          mark: result
+        id: at-result
         type: preview.point
-        at:
-          mark: l-sw3-ok
         target:
           by: testId
           value: mask-badge
       - id: click-ops1
         type: preview.click
         at:
-          mark: l-ops1
+          mark: test
         timeoutMs: 5000
         target:
           by: testId
@@ -704,42 +877,128 @@ scenes:
         retry:
           maxAttempts: 3
           delayMs: 250
-      - id: sel-u
-        type: editor.select
+      - at:
+          mark: missing
+        id: at-missing
+        type: preview.point
+        target:
+          by: testId
+          value: stat-inter
+      - at:
+          mark: compare
+        id: at-compare
+        type: slide.show
+        slideId: compare
+      - at:
+          mark: either
+        id: at-either
+        type: slide.point
+        target:
+          x: 0.55375
+          y: 0.61556
+          width: 0.15875
+          height: 0.09222
+      - at:
+          mark: both
+        id: at-both
+        type: slide.point
+        target:
+          x: 0.3875
+          y: 0.72111
+          width: 0.15875
+          height: 0.09222
+  - id: code
+    chapter: နှစ်ကြောင်းစီ ရေးစရာ လိုသလား
+    narration: |
+      [[mark:back]] လေးနေရာကို တစ်ခါတည်း တွက်လို့ရတဲ့ သင်္ကေတ နှစ်ခု သုံးမယ်။
+      [[mark:ma]] ဒီမှာ ပထမလူရဲ့ မီးလုံး လေးလုံး။
+      [[mark:mb]] အောက်မှာ ဒုတိယလူရဲ့ လေးလုံး။
+      [[mark:join]] တစ်ခုခု ပါရင် ရပြီဆိုတာအတွက် ဒေါင်လိုက် မျဉ်းတစ်ချောင်း သုံးတယ်။
+      [[mark:or]] နေရာချင်း တူတာတွေကို တွဲပြီး တစ်နေရာစီမှာ OR လုပ်ပေးတယ်။
+      [[mark:write]] နှစ်ခုလုံး လိုရင် AND ကို သုံးမယ်။
+      [[mark:and]] ဒီဟာလည်း တစ်လုံးပဲ ရေးထားတယ်။ အလုံးလိုက် အမှန်အမှား ကြည့်တာနဲ့ မရောပါနဲ့နော်။
+      [[mark:run]] မူလ အတွဲနဲ့ ပြန်စစ်မယ်။
+      [[mark:together]] တစ်ယောက်ယောက် ရောက်တာ သုံးမြို့။ သုည၊ တစ်၊ နှစ်။
+      [[mark:only]] နှစ်ယောက်လုံးဆို မြို့နံပါတ် နှစ်။ ဒီတိုင်းတာနဲ့ ဘယ်သူ အရင် ရောက်သလဲတော့ ပြန်သိလို့ မရဘူးနော်။
+      [[mark:try]] အခု ဒုတိယလူ သွားတဲ့မြို့တွေ ပြောင်းကြည့်မယ်။
+      [[mark:open]] အတွဲ အစဉ်ကို သတိထားပါ။ ဒီမှာ နှစ်ယောက်လုံး ရောက်တာကို ရှေ့က ပြမယ်။
+      [[mark:see]] အရင်ဆုံး မူလအဖြေ တိုက်ကြည့်မယ်။
+      [[mark:check]] နှစ်ယောက်လုံးမှာ နှစ် ပါသေးတယ်။
+      [[mark:edit]] ခြောက်ကို ဆယ် ပြောင်းလိုက်ပါ။ ရှစ်နဲ့ နှစ် ပေါင်းရင် ဆယ်။ ဘယ်မီးလုံးတွေ လင်းသွားသလဲ။ ပထမလူနဲ့ ဆုံတဲ့ မြို့တစ်မြို့ ကျန်သေးသလား။
+    sources:
+      - title: MDN — JavaScript bitwise and
+        url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Bitwise_AND
+      - title: MDN — JavaScript bitwise or
+        url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Bitwise_OR
+    actions:
+      - id: leave-back
+        type: slide.close
         at:
-          mark: l-sel
+          mark: back
+      - at:
+          mark: ma
+        id: at-ma
+        type: editor.point
         target:
           file: algorithm.js
-          text: export function setUnion(a, b) {
+          text: MASK_A = 0b0101
+          occurrence: 1
+      - at:
+          mark: mb
+        id: at-mb
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: MASK_B = 0b0110
           occurrence: 1
       - id: type-u
         type: editor.type
         at:
-          mark: l-type1
-        cadence: line-by-line
+          mark: join
+        cadence: block
         target:
           file: algorithm.js
-          after: |
-            export function setUnion(a, b) {
+          after: |2
+              let union = -1;
           occurrence: 1
         text: |2
-            return a | b;
+            union = a | b;
+      - id: check-edit-1
+        type: expect.file
+        at:
+          afterAction: type-u
+        path: algorithm.js
+        contains: union = a | b;
+      - at:
+          mark: or
+        id: at-or
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: union = a | b
+          occurrence: 1
       - id: type-i
         type: editor.type
         at:
-          mark: l-type2
-        cadence: line-by-line
+          mark: write
+        cadence: block
         target:
           file: algorithm.js
-          after: |
-            export function setIntersect(a, b) {
+          after: |2
+              let intersection = -1;
           occurrence: 1
         text: |2
-            return a & b;
+            intersection = a & b;
+      - id: check-edit-2
+        type: expect.file
+        at:
+          afterAction: type-i
+        path: algorithm.js
+        contains: intersection = a & b;
       - id: expect-reload
         type: expect.preview
         at:
-          afterAction: type-i
+          afterAction: check-edit-2
         timeoutMs: 8000
         target:
           by: testId
@@ -748,10 +1007,18 @@ scenes:
         retry:
           maxAttempts: 3
           delayMs: 500
+      - at:
+          mark: and
+        id: at-and
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: intersection = a & b
+          occurrence: 1
       - id: click-ops2
         type: preview.click
         at:
-          mark: l-ops2
+          mark: run
         timeoutMs: 5000
         target:
           by: testId
@@ -771,46 +1038,104 @@ scenes:
         retry:
           maxAttempts: 3
           delayMs: 250
-      - id: pt-u
-        type: preview.point
+      - id: verify-run-stat-inter
+        type: expect.preview
         at:
-          mark: l-ok1
-        target:
-          by: testId
-          value: stat-union
-      - id: pt-i
-        type: preview.point
-        at:
-          mark: l-ok2
+          afterAction: expect-7
         target:
           by: testId
           value: stat-inter
-  - id: try-and-wrap
-    chapter: ကိုယ်တိုင် စမ်းကြည့်ပြီး ပြန်ချုပ်ရရင်
-    narration:
-      "[[mark:w-try]] အခု ခဏ ရပ်ထားပြီး၊ MASK_B ကို 0b0110 ကနေ 0b1010 ပြောင်းကြည့်ပါ။ Run Set Ops ပြန်နှိပ်လိုက်ရင်
-      A နဲ့ B တူတာ လုံးဝ မရှိတော့ဘဲ ဗလာအစု Disjoint ဖြစ်သွားတာ မြင်ရပါလိမ့်မယ်။ [[mark:w-wrap]] ဒါဆို ပြန်ချုပ်ရရင်၊
-      Union က ပေါင်းစု၊ Intersection က ဆုံချက်၊ Difference က ဖယ်ထုတ်ခြင်းဖြစ်ပြီး၊ ကွန်ပျူတာထဲမှာ မီးခလုတ် Bitmask
-      ဂဏန်းတစ်လုံးတည်းနဲ့ OR၊ AND၊ Right Shift လုပ်လို့ ရပါတယ်။ နောက် သင်ခန်းစာ 00l မှာတော့ Floor၊ Ceiling၊ Telescoping
-      ပေါင်းနည်းနဲ့ ဘောင်ခတ်တွက်နည်းကို ဆက်ကြည့်မယ်။"
-    sources:
-      - title: Rosen §2.1–2.2 · DPV §6.6
-        url: https://algorithmsbook.com/
-    actions:
-      - id: sel-try
-        type: editor.select
-        at:
-          mark: w-try
+        textContains: "{2}"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: together
+        id: at-together
+        type: preview.point
         target:
-          file: algorithm.js
-          text: export const MASK_B = 0b0110; // {1, 2} = 6
-          occurrence: 1
-      - id: expect-file-bm
+          by: testId
+          value: stat-union
+      - at:
+          mark: only
+        id: at-only
+        type: preview.point
+        target:
+          by: testId
+          value: stat-inter
+      - id: open-trial
+        type: workspace.openFile
+        path: try.js
+        at:
+          mark: try
+      - id: click-try-case
+        type: preview.click
+        at:
+          mark: open
+        target:
+          by: testId
+          value: try-case
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-input
+        type: expect.preview
+        at:
+          afterAction: click-try-case
+        target:
+          by: testId
+          value: try-input
+        textContains: "6"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: click-try-check
+        type: preview.click
+        at:
+          mark: see
+        target:
+          by: testId
+          value: try-check
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-result
+        type: expect.preview
+        at:
+          afterAction: click-try-check
+        target:
+          by: testId
+          value: try-result
+        textContains: "{2} / {0, 1, 2}"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: check-input
         type: expect.file
         at:
-          afterAction: sel-try
-        path: algorithm.js
-        contains: return a & b;
+          afterAction: verify-try-result
+        path: try.js
+        contains: routeB = 6
+      - at:
+          mark: check
+        id: at-check
+        type: preview.point
+        target:
+          by: testId
+          value: try-result
+      - at:
+          mark: edit
+        id: at-edit
+        type: editor.point
+        target:
+          file: try.js
+          text: 6;
+          occurrence: 1
 checks:
   - type: timing.p95Ms
     max: 300

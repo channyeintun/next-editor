@@ -1,25 +1,11 @@
-# Algorithm Analysis & Design (Burmese) — Lesson 08:
-# Hashing Theory — Simple Uniform Hashing, HashDoS, Carter–Wegman Universal Hashing, FKS Perfect Hashing & Open Addressing
-#
-# Primary Book Sources:
-#   - Cormen, Leiserson, Rivest & Stein (CLRS 4e), Ch. 11.1–11.5 (Hash Tables, Chaining, Universal & Perfect Hashing, Open Addressing)
-#   - Michael Mitzenmacher & Eli Upfal, Probability and Computing, 2nd ed., Ch. 5 & Ch. 15 (Hashing & Load Balancing)
-#   - Donald E. Knuth, The Art of Computer Programming, Vol. 3, §6.4 (Hashing)
-#   - Steven S. Skiena, The Algorithm Design Manual, 3rd ed., Ch. 3.7 (Hashing)
-#
-# Validate with:
-#   bun scripts/studio-director.ts src/studio/scripts/algo-08-hashing-universal-perfect.yaml
-#   bun scripts/studio-compile-check.ts src/studio/scripts/algo-08-hashing-universal-perfect.yaml
-#   bun scripts/studio-verify-lesson.ts src/studio/scripts/algo-08-hashing-universal-perfect.yaml
 schemaVersion: 1
-
 lesson:
   slug: algo-08-hashing-universal-perfect
-  title: "Algorithm Design 08: Hashing Theory — Universal Hashing၊ FKS Perfect Hashing နဲ့ HashDoS"
+  title: "Algorithm Design 08: Hash tables — အံဆွဲရှစ်လုံး ရှိပါလျက်နဲ့ တစ်လုံးတည်းမှာ စုပုံလာရင်"
   locale: my-MM
   workspace:
     lessonType: javascript
-    name: Algorithm Design 08 — Hashing Theory
+    name: 08 · Hash tables
     entryFilePath: algorithm.js
     files:
       package.json: |
@@ -41,14 +27,25 @@ lesson:
           <head>
             <meta charset="UTF-8" />
             <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-            <title>Lesson 08: HashDoS vs Universal Hashing Lab</title>
+            <title>Lesson 08: Bucket Chains Lab</title>
             <link rel="stylesheet" href="/style.css" />
           </head>
           <body>
             <main class="lab">
+              <details id="try-it">
+                <summary data-testid="try-case"><span>08 &nbsp; / &nbsp; Try it</span><span>Back to lab</span></summary>
+                <h2 lang="my">ကတ် ၈ က အံဆွဲ ၄ ထဲ ရောက်တယ်။ ကတ် ၃၂ လည်း အဲဒီမှာ ရှိမလား။</h2>
+                <p>try.js</p>
+                <pre data-testid="try-input"></pre>
+                <button type="button" data-testid="try-check">Check prediction</button>
+                <div hidden>
+                  <p>Drawer · direct / mixed</p>
+                  <output data-testid="try-result" aria-live="polite"></output>
+                  <p lang="my">try.js မှာ 32 ကို 24 ပြောင်းပါ။ အရင်စည်းကမ်းနဲ့ရော အသစ်နဲ့ပါ လိပ်စာ ပြောင်းသလား။</p>
+                </div>
+              </details>
               <header class="lab-head">
-                <p class="eyebrow">CLRS Ch. 11 · Mitzenmacher–Upfal Ch. 5 · Knuth TAOCP §6.4</p>
-                <h1 data-testid="lab-title">HashDoS vs. Universal Hashing Lab</h1>
+                <h1 data-testid="lab-title">Bucket Chains Lab</h1>
               </header>
 
               <section class="card" data-testid="controls-panel">
@@ -58,11 +55,11 @@ lesson:
                 </div>
                 <div class="btn-row">
                   <button type="button" class="pill active" data-testid="keys-normal-btn">Normal Keys</button>
-                  <button type="button" class="pill" data-testid="keys-adv-btn">Adversary (×8)</button>
+                  <button type="button" class="pill" data-testid="keys-adv-btn">Multiples of 8</button>
                 </div>
                 <div class="btn-row">
-                  <button type="button" class="btn warn" data-testid="hash-naive-btn">Naive: k % 8</button>
-                  <button type="button" class="btn primary" data-testid="hash-uni-btn">Universal: ((ak+b)%p)%m</button>
+                  <button type="button" class="btn warn" data-testid="hash-naive-btn">Direct: k % 8</button>
+                  <button type="button" class="btn primary" data-testid="hash-uni-btn">Mixed: ((ak+b)%p)%m</button>
                 </div>
               </section>
 
@@ -201,9 +198,47 @@ lesson:
         }
         .blabel { font-size: 10px; color: #94a3b8; font-family: ui-monospace, "SF Mono", Menlo, monospace; margin-top: 2px; }
         .sub { margin: 0; font-size: 11px; color: #94a3b8; }
+
+        #try-it summary {
+          color: #88e8d1;
+          cursor: pointer;
+          width: fit-content;
+          font: 700 14px/2 system-ui, sans-serif;
+        }
+        #try-it[open] { padding: 6px 4px; text-align: left; color: #e6eff7; }
+        #try-it[open] ~ *, #try-it[open] summary span:first-child,
+        #try-it:not([open]) summary span:last-child { display: none; }
+        #try-it h2, #try-it p {
+          font: 500 16px/1.85 "Noto Sans Myanmar", system-ui, sans-serif;
+          margin: 20px 0 6px;
+          text-transform: none;
+          letter-spacing: normal;
+        }
+        #try-it h2 { font-size: 19px; font-weight: 700; }
+        #try-it pre, #try-it output {
+          display: block;
+          margin: 2px 0 20px;
+          padding: 14px 12px;
+          border-radius: 10px;
+          background: #172b40;
+          color: #ffcf86;
+          font: 600 18px/1.5 Menlo, monospace;
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+        }
+        #try-it output { color: #88e8d1; font-size: 22px; }
+        #try-it button {
+          cursor: pointer;
+          background: #88e8d1;
+          color: #102732;
+          border: none;
+          font: 700 16px/1.3 system-ui, sans-serif;
+          border-radius: 8px;
+          padding: 12px 16px;
+        }
       algorithm.js: |
         // CLRS 4th ed., Ch. 11.2–11.3 — Chaining & Carter–Wegman Universal Hashing
-        // Prime p = 101 > universe max key (64), m = 8 buckets
+        // Prime p = 101 > largest example key (80), m = 8 buckets
 
         export const TABLE_M = 8;
         export const HASH_A = 37;
@@ -215,7 +250,7 @@ lesson:
           adversary: [8, 16, 24, 32, 40, 48, 56, 64],
         };
 
-        // Fixed naive hash: trivially broken by multiples of m (HashDoS O(n) chain!)
+        // Direct indexing by remainder. All keys here are nonnegative integers.
         export function naiveHash(key, m = TABLE_M) {
           return key % m;
         }
@@ -223,9 +258,11 @@ lesson:
         // CLRS Ch. 11.3.3 — Carter–Wegman Universal Hash Family:
         // h_{a,b}(k) = ((a * k + b) mod p) mod m,  where 1 <= a < p, 0 <= b < p
         export function universalHash(key, m = TABLE_M) {
-          return null;
+          let slot = null;
+          return slot;
         }
       main.js: |
+        import { card as trialInput, check as evaluateTrial } from "./try.js";
         import {
           KEY_SETS,
           TABLE_M,
@@ -261,26 +298,28 @@ lesson:
           advBtn.classList.toggle("active", keyMode === "adversary");
 
           if (pending) {
-            modeEl.textContent = "Universal: PENDING";
+            gridEl.replaceChildren();
+            modeEl.textContent = "Mixed: PENDING";
             healthEl.textContent = "PENDING";
             healthEl.className = "badge fail";
-            noteEl.textContent = "Implement Carter–Wegman universalHash in algorithm.js to defeat HashDoS!";
+            noteEl.textContent = "Choose a rule first. Then compare both sets of keys.";
             return;
           }
 
           const maxChain = Math.max(...buckets.map((b) => b.length));
-          const isDos = maxChain >= 5;
-          modeEl.textContent = hashKind === "naive" ? "Naive k % 8" : "Universal ((37k+19)%101)%8";
-          healthEl.textContent = isDos ? `MAX CHAIN: ${maxChain} (DOS!)` : `MAX CHAIN: ${maxChain} (O(1))`;
-          healthEl.className = `badge ${isDos ? "fail" : "pass"}`;
+          const longChain = maxChain >= 5;
+          modeEl.textContent = hashKind === "naive" ? "Direct k % 8" : "Mixed ((37k+19)%101)%8";
+          healthEl.textContent = `MAX CHAIN: ${maxChain}`;
+          healthEl.className = `badge ${longChain ? "fail" : "pass"}`;
 
           gridEl.innerHTML = "";
           buckets.forEach((chain, bIdx) => {
             const col = document.createElement("div");
             col.className = "bcol";
+            col.dataset.testid = "bucket-" + bIdx;
             chain.forEach((k) => {
               const pill = document.createElement("div");
-              pill.className = `kpill${isDos ? " dos" : ""}`;
+              pill.className = `kpill${longChain ? " dos" : ""}`;
               pill.textContent = String(k);
               col.append(pill);
             });
@@ -291,13 +330,8 @@ lesson:
             gridEl.append(col);
           });
 
-          if (isDos) {
-            noteEl.textContent = `HashDoS! All ${keys.length} adversary keys collided in Bucket 0 -> O(n) lookup!`;
-          } else if (hashKind === "universal") {
-            noteEl.textContent = `Universal hash scattered the EXACT same adversary keys! Max chain = ${maxChain}.`;
-          } else {
-            noteEl.textContent = `Normal keys spread evenly across all ${TABLE_M} buckets (Max Chain = ${maxChain}).`;
-          }
+          const occupied = buckets.filter(list => list.length).length;
+          noteEl.textContent = `${occupied} of ${TABLE_M} buckets used. Longest lookup here checks up to ${maxChain} keys.`;
         }
 
         normBtn.addEventListener("click", () => { keyMode = "normal"; render(); });
@@ -306,516 +340,408 @@ lesson:
         document.querySelector('[data-testid="hash-uni-btn"]').addEventListener("click", () => { hashKind = "universal"; render(); });
 
         render();
+
+        // Remember the open exercise when Vite reloads an edit to try.js.
+        const trial = document.querySelector("#try-it");
+        const outcome = trial.querySelector("output");
+        trial.querySelector("pre").textContent = "card = " + JSON.stringify(trialInput);
+        function revealTrial() {
+          outcome.textContent = String(evaluateTrial());
+          outcome.parentElement.hidden = false;
+          location.hash = "checked";
+        }
+        trial.querySelector("button").addEventListener("click", revealTrial);
+        trial.addEventListener("toggle", () => {
+          if (!trial.open) {
+            outcome.parentElement.hidden = true;
+            location.hash = "";
+          }
+        });
+        if (location.hash === "#checked") {
+          trial.open = true;
+          revealTrial();
+        }
       study-notes.md: |
-        # Lesson 08: Hashing Theory — Universal Hashing၊ FKS Perfect Hashing နဲ့ HashDoS
+        # 08 · Hash tables
 
-        ## ကိုးကားစာအုပ်များ (Canonical Books)
-        1. **CLRS (4th ed.)** — *Introduction to Algorithms*, Ch. 11.1–11.5 (Hash Tables, Chaining, Universal & Perfect Hashing, Open Addressing)
-        2. **Michael Mitzenmacher & Eli Upfal** — *Probability and Computing*, 2nd ed., Ch. 5 & Ch. 15
-        3. **Donald E. Knuth** — *The Art of Computer Programming*, Vol. 3, §6.4 (Hashing)
-        4. **Steven S. Skiena** — *The Algorithm Design Manual*, 3rd ed., Ch. 3.7
+        အံဆွဲရှစ်လုံး ရှိပါလျက်နဲ့ တစ်လုံးတည်းမှာ စုပုံလာရင်။
 
-        ## ၁။ Expected Chain Length = α = n / m (Indicator Proof)
-        - Key `y ≠ x` နှင့် `x` တိုက်မိနိုင်ခြေ `Pr[h(y) = h(x)] ≤ 1 / m`
-        - Linearity of Expectation: `E[collisions with x] = Σ_{y ≠ x} Pr[h(y) = h(x)] ≤ (n − 1) / m < α`
-        - Load factor `α = O(1)` ထိန်းထားရင် Lookup = **`O(1)` Expected**!
+        **လိပ်စာတွက်ပြီးမှ အဲဒီတန်းထဲက ကတ်တွေကို စစ်ရတယ်။**
 
-        ## ၂။ Carter–Wegman Universal Hashing (CLRS Ch. 11.3.3)
-        - Fixed hash တိုင်းကို Adversary က `O(n)` chain ဖြစ်အောင် တိုက်ခိုက်နိုင် (HashDoS)။
-        - Prime `p > max key`, ကျပန်း `a ∈ {1..p-1}, b ∈ {0..p-1}` ဖြင့် `h_{a,b}(k) = ((a·k + b) mod p) mod m` သည် `Pr[h(x)=h(y)] ≤ 1/m` အာမခံ!
-        - Concrete Hand-Trace (`p = 101, a = 37, b = 19, m = 8`): Adversary keys `[8,16,24,32,40,48,56,64]` → `mod 101 = [12, 5, 99, 92, 85, 78, 71, 64]` → buckets `[B4, B5, B3, B4, B5, B6, B7, B0]` (**Max Chain = 2** vs Naive `8`)!
+        ## ကိုယ်တိုင် စမ်းကြည့်ပါ
 
-        ## ၃။ FKS 2-Level Perfect Hashing & Open Addressing Tombstones (CLRS Ch. 11.4–11.5)
-        - Static key `n` ခုအတွက် size `m = n²` ဇယားမှာ Expected collisions `< 1/2` ဖြစ်၍ Zero-collision hash ကို ၂ ကြိမ်ခန့် စမ်းရုံဖြင့် ရ။
-        - **FKS Space Proof:** `n_j² = n_j + 2·C(n_j, 2)` ⇒ `E[Σ n_j²] = n + 2·E[Collisions] ≤ n + 2·(n(n−1)/2)·(1/n) = 2n − 1 < 2n = O(n)`!
-        - **Open Addressing Tombstone Trap:** Linear probing မှာ delete လုပ်ရင် `EMPTY` မထားဘဲ `DELETED` marker ထားမှ probe chain မပြတ်! Knuth 1962: unsuccessful probes `≈ ½(1 + 1/(1−α)²)` (`α=0.5 → 2.5`, `α=0.9 → 50.5`).
+        ကတ် ၈ က အံဆွဲ ၄ ထဲ ရောက်တယ်။ ကတ် ၃၂ လည်း အဲဒီမှာ ရှိမလား။
 
-        ## ၄။ ကိုယ်တိုင် စမ်းသပ်ရန် (Pause & Try)
-        - `algorithm.js` ထဲက `HASH_A = 37` နဲ့ `HASH_B = 19` ကို တခြား ကျပန်းကိန်းတွေ (`a = 53, b = 7`) ပြောင်းကြည့်ပါ — Adversary (×8) keys တွေ ဘယ်တော့မှ Bucket 0 ထဲ စုပုံမသွားတော့တာ စစ်ဆေးပါ။
+        1. အဖြေ မဖွင့်ခင် ကိုယ်ထင်တာနဲ့ ဘာကြောင့်လဲ ဆိုတာကို ရေးထားပါ။
+        2. Preview ထဲက **Try it** ကို ဖွင့်ပြီး **Check prediction** နဲ့ တိုက်ကြည့်ပါ။
+        3. try.js မှာ 32 ကို 24 ပြောင်းပါ။ အရင်စည်းကမ်းနဲ့ရော အသစ်နဲ့ပါ လိပ်စာ ပြောင်းသလား။
+        4. အဖြေ နှစ်ခု ကွာခြားတာကို ရှင်းပြတဲ့ စာကြောင်းကို algorithm.js ထဲမှာ ရှာပါ။
 
+        ## နမူနာကို ပြန်တွက်ကြည့်မယ်
+
+        ၈၊ ၁၆၊ ၂၄၊ ၃၂၊ ၄၀၊ ၄၈ ကို ၈ နဲ့ စားရင် အားလုံး B0 မှာ ဆုံတယ်။ စည်းကမ်းပြောင်းရင် 8 → B4, 16 → B5, 24 → B3, 32 → B4, 40 → B5, 48 → B6 ရတယ်။
+
+        ### Find the drawer for card 8
+
+        - Multiply → 37 × 8 + 19 = 315
+        - Wrap → 315 − 3 × 101 = 12
+        - Drawer → 12 mod 8 = 4
+
+        ### A particular card x
+
+        - One rival → P(same drawer) ≤ 1/m
+        - Others → n − 1 cards
+        - Expected → ≤ 1 + (n − 1) / m
+        - Lookup → O(1 + α),  α = n / m
+
+        ## ပုံထဲက စည်းကမ်း
+
+        UNIVERSAL HASHING အတွက် h_(a,b)(k) = ((a · k + b) mod p) mod m။ ကတ်နံပါတ် 0 ≤ k < p၊ p က သုဒ္ဓကိန်း။ a ကို 1..p−1၊ b ကို 0..p−1 မှ သီးခြား အခွင့်တူ ရွေးရင် မတူတဲ့ key နှစ်ခုအတွက် Pr[h(x) = h(y)] ≤ 1 / m။
+
+        ## နောက်တစ်ဆင့်
+
+        FKS perfect hashing က ပြောင်းလဲမှုမရှိတဲ့ key စာရင်းအတွက်ပါ။ ပထမဇယားမှာ m = n ထားရင် တန်းအရှည် n_j တွေအတွက် E[Σ n_j²] < 2n။ တစ်တန်းစီကို n_j² နေရာပါတဲ့ ဒုတိယဇယား ပေးပြီး မတိုက်မိတဲ့ စည်းကမ်းကို ပြန်ရွေးနိုင်တယ်။ တကယ်ဖတ်တဲ့အခါ မူလ key ကိုလည်း စစ်ပါ။
+
+        ## ဖတ်စရာ
+
+        - [Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, ch. 11 · Chaining and hash functions](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/)
+        - [MIT OpenCourseWare — 6.046J, lecture 8 · Universal and perfect hashing](https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/5e4c05ec33ad4e733c1e6a247f21d1de_MIT6_046JS15_lec08.pdf)
+        - [Dasgupta, Papadimitriou & Vazirani — Algorithms, §1.5 · Universal hashing](https://people.eecs.berkeley.edu/~vazirani/algorithms/chap1.pdf)
+      try.js: |
+        import { naiveHash, universalHash } from "./algorithm.js";
+
+        export const card = 32;
+
+        export function check() {
+          return naiveHash(card) + " / " + universalHash(card);
+        }
   slides:
-    - id: s1-chaining-and-hashdos
+    - id: drawers
       contentType: html
-      name: "Hash Tables — Load Factor α = n/m နဲ့ Fixed Hash ကို HashDoS တိုက်ခိုက်ခြင်း"
+      name: Eight drawers for eight cards
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <style>
-            .bg{fill:#090f1d}.title{font:700 35px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 23px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 18.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 19.5px ui-monospace,monospace;fill:#fde047}
-            .tag{font:700 16.5px system-ui,sans-serif;letter-spacing:1.4px}
-            .cite{font:600 16.5px system-ui,sans-serif;fill:#94a3b8}
-          </style>
-          <rect width="1600" height="900" class="bg"/>
-          <text x="65" y="76" class="tag" fill="#38bdf8">MODULE 2 · LESSON 08 · CLRS CH. 11.2–11.3 · KNUTH TAOCP VOL. 3 §6.4</text>
-          <text x="65" y="134" class="title">Hash Table ဘာလို့ O(1) မြန်သလဲ — Fixed Hash ကို HashDoS ဖြင့် ဖြိုချခြင်း</text>
-
-          <!-- Left: Simple Uniform Hashing & Load Factor -->
-          <rect x="65" y="190" width="725" height="588" rx="24" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
-          <text x="95" y="242" class="tag" fill="#4ade80">1. CHAINING &amp; LOAD FACTOR α = n / m (CLRS THM. 11.1)</text>
-          <text x="95" y="294" class="h2" fill="#86efac">Indicator Variable + Linearity Proof (Lesson 05!):</text>
-          <rect x="95" y="324" width="665" height="222" rx="16" fill="#0d1729" stroke="#4ade80" stroke-width="2"/>
-          <text x="120" y="368" class="math" fill="#e2e8f0">Let I_y = 1 if h(y) = h(x), else 0</text>
-          <text x="120" y="414" class="math" fill="#7dd3fc">If Pr[h(y) = h(x)] ≤ 1 / m for every y ≠ x:</text>
-          <text x="120" y="460" class="math" fill="#4ade80">E[Chain(x)] = Σ_(y≠x) E[I_y] ≤ (n − 1) / m &lt; α</text>
-          <text x="120" y="512" class="body" fill="#94a3b8">m = Θ(n) ထိန်းထားရင် α = O(1) ⇒ Expected O(1) Lookup!</text>
-
-          <text x="95" y="600" class="h2" fill="#fde047">Pigeonhole Theorem (CLRS Ch. 11.3):</text>
-          <text x="95" y="644" class="body">Universe |U| ≫ m ဖြစ်တဲ့အခါ ဘယ် Fixed Deterministic</text>
-          <text x="95" y="684" class="body">Hash function h ကိုမဆို၊ Bucket တစ်ခုတည်းထဲ ကျမယ့်</text>
-          <text x="95" y="724" class="body" fill="#fca5a5">Key n လုံး အမြဲ ရှိနေတယ် — O(1) ကနေ O(n) ကျသွား!</text>
-
-          <!-- Right: HashDoS Real-World Attack -->
-          <rect x="815" y="190" width="720" height="588" rx="24" fill="#241218" stroke="#f87171" stroke-width="2.5"/>
-          <text x="845" y="242" class="tag" fill="#f87171">2. REAL-WORLD HASH-DOS ATTACK (2011 WEB SERVERS)</text>
-          <text x="845" y="294" class="h2" fill="#fca5a5">Multiples of m → Bucket 0 Linked-List Disaster!</text>
-
-          <!-- Visual Bucket 0 chain -->
-          <rect x="850" y="330" width="96" height="48" rx="8" fill="#7f1d1d" stroke="#f87171"/>
-          <text x="898" y="361" text-anchor="middle" font-family="ui-monospace,monospace" font-size="18" font-weight="700" fill="#fff">B0</text>
-          <text x="964" y="361" class="math" fill="#f87171">→ [8] → [16] → [24] → [32] → … → [64]</text>
-          <rect x="850" y="392" width="96" height="46" rx="8" fill="#1e293b"/>
-          <text x="898" y="421" text-anchor="middle" font-family="ui-monospace,monospace" font-size="17" font-weight="700" fill="#cbd5e1">B1</text>
-          <text x="964" y="421" class="body" fill="#64748b">empty</text>
-          <rect x="850" y="452" width="96" height="46" rx="8" fill="#1e293b"/>
-          <text x="898" y="481" text-anchor="middle" font-family="ui-monospace,monospace" font-size="17" font-weight="700" fill="#cbd5e1">B2..B7</text>
-          <text x="964" y="481" class="body" fill="#64748b">all empty!</text>
-
-          <rect x="845" y="522" width="660" height="228" rx="16" fill="#171015" stroke="#ef4444" stroke-width="2"/>
-          <text x="872" y="568" class="h2" fill="#fde047">2011 CVE Hash-Flooding Incident:</text>
-          <text x="872" y="612" class="body">• HTTP POST parameter 65,000 ခုလုံး hash တူအောင် ပို့လိုက်ရင်</text>
-          <text x="872" y="650" class="body">  n insert = O(n²) ဖြစ်ပြီး CPU 100% ကြာရှည် ရပ်တန့်သွား!</text>
-          <text x="872" y="704" class="body" fill="#86efac">→ ကာကွယ်နည်း: Random Hash Family (Universal / SipHash)!</text>
-
-          <rect x="65" y="810" width="1470" height="54" rx="12" fill="#111827"/>
-          <text x="92" y="844" class="cite">Books: CLRS 4th ed., Ch. 11.2–11.3 (Chaining &amp; Universal Hashing) · Mitzenmacher &amp; Upfal Ch. 5</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Eight drawers for eight cards</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">HASH TABLES</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    08    +    01</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Eight drawers for eight cards</text>
+          <rect x="94" y="295" width="1412" height="209" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="151" rx="3" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="150" y="412.94" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Shelf A</text>
+          <rect x="546" y="347" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="597" y="419.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">17</text>
+          <rect x="660" y="347" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="711" y="419.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">26</text>
+          <rect x="774" y="347" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="825" y="419.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">35</text>
+          <rect x="888" y="347" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="939" y="419.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">44</text>
+          <rect x="1002" y="347" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1053" y="419.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">53</text>
+          <rect x="1116" y="347" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1167" y="419.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">62</text>
+          <rect x="1230" y="347" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1281" y="419.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">71</text>
+          <rect x="1344" y="347" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1395" y="419.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">80</text>
+          <rect x="94" y="527" width="1412" height="209" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="556" width="7" height="151" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="644.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Shelf B</text>
+          <rect x="546" y="579" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="597" y="651.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">8</text>
+          <rect x="660" y="579" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="711" y="651.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">16</text>
+          <rect x="774" y="579" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="825" y="651.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">24</text>
+          <rect x="888" y="579" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="939" y="651.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">32</text>
+          <rect x="1002" y="579" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1053" y="651.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">40</text>
+          <rect x="1116" y="579" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1167" y="651.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">48</text>
+          <rect x="1230" y="579" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1281" y="651.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">56</text>
+          <rect x="1344" y="579" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1395" y="651.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">64</text>
         </svg>
-
-    - id: s1b-modular-hash-trace
+    - id: circle
       contentType: html
-      name: "Carter–Wegman Modular Arithmetic လက်တွက် trace & Prime p သက်သေပြချက်"
+      name: The same average hides a queue
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="h08-bg1" cx="18%" cy="6%" r="85%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="68%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="h08-grid1" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.038)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 34px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 21.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .body{font:500 18px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 18.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
-            .tbl{font:700 18.5px ui-monospace,"SF Mono",Menlo,monospace}
-            .tag{font:700 15.5px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.3px}
-            .cite{font:600 15.5px system-ui,sans-serif;fill:#94a3b8}
-          </style>
-          <rect width="1600" height="900" fill="url(#h08-bg1)"/>
-          <rect width="1600" height="900" fill="url(#h08-grid1)"/>
-          <text x="65" y="76" class="tag" fill="#e4b363">HAND TRACE &amp; NUMBER THEORY PROOF · CLRS THM. 11.5 · MODULE 00d MODULAR INVERSES</text>
-          <text x="65" y="132" class="title">Prime p = 101 ဖြင့် Adversary Keys [8..64] ကို ဘယ်လို ဖြိုခွဲသလဲ — လက်တွက် Trace</text>
-
-          <!-- Left Plate: Concrete numerical trace -->
-          <rect x="65" y="182" width="720" height="598" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(95,211,167,0.35)" stroke-width="1.8"/>
-          <text x="95" y="230" class="tag" fill="#5fd3a7">1. CONCRETE TRACE: h(k) = ((37·k + 19) mod 101) mod 8</text>
-
-          <rect x="95" y="254" width="660" height="378" rx="14" fill="#0d1320" stroke="rgba(242,237,228,0.1)" stroke-width="1.5"/>
-          <text x="122" y="294" class="tbl" fill="#94a3b8">Key k</text>
-          <text x="315" y="294" text-anchor="end" class="tbl" fill="#94a3b8">37k + 19</text>
-          <text x="445" y="294" text-anchor="end" class="tbl" fill="#94a3b8">mod 101</text>
-          <text x="555" y="294" text-anchor="end" class="tbl" fill="#94a3b8">mod 8</text>
-          <text x="728" y="294" text-anchor="end" class="tbl" fill="#94a3b8">Naive k%8</text>
-          <line x1="118" y1="308" x2="732" y2="308" stroke="rgba(242,237,228,0.15)" stroke-width="1.2"/>
-
-          <text x="122" y="344" class="tbl" fill="#f6f1e7">k =  8</text><text x="315" y="344" text-anchor="end" class="tbl" fill="#f6f1e7">315</text><text x="445" y="344" text-anchor="end" class="tbl" fill="#e4b363">12</text><text x="555" y="344" text-anchor="end" class="tbl" fill="#5fd3a7">B4</text><text x="728" y="344" text-anchor="end" class="tbl" fill="#e87a6a">(B0!)</text>
-          <text x="122" y="382" class="tbl" fill="#f6f1e7">k = 16</text><text x="315" y="382" text-anchor="end" class="tbl" fill="#f6f1e7">611</text><text x="445" y="382" text-anchor="end" class="tbl" fill="#e4b363">5</text><text x="555" y="382" text-anchor="end" class="tbl" fill="#5fd3a7">B5</text><text x="728" y="382" text-anchor="end" class="tbl" fill="#e87a6a">(B0!)</text>
-          <text x="122" y="420" class="tbl" fill="#f6f1e7">k = 24</text><text x="315" y="420" text-anchor="end" class="tbl" fill="#f6f1e7">907</text><text x="445" y="420" text-anchor="end" class="tbl" fill="#e4b363">99</text><text x="555" y="420" text-anchor="end" class="tbl" fill="#5fd3a7">B3</text><text x="728" y="420" text-anchor="end" class="tbl" fill="#e87a6a">(B0!)</text>
-          <text x="122" y="458" class="tbl" fill="#6eb5ff">k = 32</text><text x="315" y="458" text-anchor="end" class="tbl" fill="#6eb5ff">1203</text><text x="445" y="458" text-anchor="end" class="tbl" fill="#e4b363">92</text><text x="555" y="458" text-anchor="end" class="tbl" fill="#5fd3a7">B4</text><text x="728" y="458" text-anchor="end" class="tbl" fill="#e87a6a">(B0!)</text>
-          <text x="122" y="496" class="tbl" fill="#6eb5ff">k = 40</text><text x="315" y="496" text-anchor="end" class="tbl" fill="#6eb5ff">1499</text><text x="445" y="496" text-anchor="end" class="tbl" fill="#e4b363">85</text><text x="555" y="496" text-anchor="end" class="tbl" fill="#5fd3a7">B5</text><text x="728" y="496" text-anchor="end" class="tbl" fill="#e87a6a">(B0!)</text>
-          <text x="122" y="534" class="tbl" fill="#5fd3a7">k = 48</text><text x="315" y="534" text-anchor="end" class="tbl" fill="#5fd3a7">1795</text><text x="445" y="534" text-anchor="end" class="tbl" fill="#e4b363">78</text><text x="555" y="534" text-anchor="end" class="tbl" fill="#5fd3a7">B6</text><text x="728" y="534" text-anchor="end" class="tbl" fill="#e87a6a">(B0!)</text>
-          <text x="122" y="572" class="tbl" fill="#5fd3a7">k = 56</text><text x="315" y="572" text-anchor="end" class="tbl" fill="#5fd3a7">2091</text><text x="445" y="572" text-anchor="end" class="tbl" fill="#e4b363">71</text><text x="555" y="572" text-anchor="end" class="tbl" fill="#5fd3a7">B7</text><text x="728" y="572" text-anchor="end" class="tbl" fill="#e87a6a">(B0!)</text>
-          <text x="122" y="610" class="tbl" fill="#5fd3a7">k = 64</text><text x="315" y="610" text-anchor="end" class="tbl" fill="#5fd3a7">2387</text><text x="445" y="610" text-anchor="end" class="tbl" fill="#e4b363">64</text><text x="555" y="610" text-anchor="end" class="tbl" fill="#5fd3a7">B0</text><text x="728" y="610" text-anchor="end" class="tbl" fill="#e87a6a">(B0!)</text>
-
-          <rect x="95" y="648" width="660" height="106" rx="14" fill="rgba(95,211,167,0.09)" stroke="rgba(95,211,167,0.35)" stroke-width="1.5"/>
-          <text x="120" y="688" class="h2" fill="#5fd3a7">Max Chain: 8 → 2! (B4:[8,32], B5:[16,40], others 1)</text>
-          <text x="120" y="728" class="body">Step Δ = 37·8 = 296 ≡ −7 (mod 101) — Prime 101 ဝိုင်းပတ်ချိုးဖျက်!</text>
-
-          <!-- Right Plate: Rigorous Proof of Pr <= 1/m -->
-          <rect x="810" y="182" width="725" height="598" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(110,181,255,0.35)" stroke-width="1.8"/>
-          <text x="840" y="230" class="tag" fill="#6eb5ff">2. WHY PRIME p GUARANTEES Pr[h(x) = h(y)] ≤ 1/m</text>
-
-          <rect x="840" y="254" width="665" height="240" rx="14" fill="#0d1320" stroke="rgba(110,181,255,0.34)" stroke-width="1.5"/>
-          <text x="865" y="294" class="h2" fill="#e4b363">Linear System in Prime Field ℤ_p (x ≠ y):</text>
-          <text x="865" y="338" class="math" fill="#f6f1e7">r ≡ a·x + b (mod p)  and  s ≡ a·y + b (mod p)</text>
-          <text x="865" y="380" class="math" fill="#6eb5ff">⇒  a · (x − y) ≡ r − s (mod p)</text>
-          <text x="865" y="424" class="body">p သည် Prime ဖြစ်၍ (x − y)⁻¹ mod p တစ်ခုတည်းသာ ရှိ (00d)!</text>
-          <text x="865" y="464" class="body" fill="#5fd3a7">⇒ မတူညီသော (r, s) တိုင်း (a, b) တစ်တွဲတည်းနှင့် 1-to-1 ချိတ်!</text>
-
-          <rect x="840" y="514" width="665" height="240" rx="14" fill="rgba(184,156,247,0.08)" stroke="rgba(184,156,247,0.35)" stroke-width="1.5"/>
-          <text x="865" y="554" class="h2" fill="#b89cf7">Collision Pair Counting (Exact Bound):</text>
-          <text x="865" y="596" class="body">• ဖြစ်နိုင်တဲ့ (a, b) စုစုပေါင်း = p · (p − 1)</text>
-          <text x="865" y="636" class="body">• r ≠ s ဖြစ်ပြီး r ≡ s (mod m) ဖြစ်တဲ့ (r, s) အရေအတွက်:</text>
-          <text x="865" y="678" class="math" fill="#e4b363">  ≤ p · ⌊(p − 1) / m⌋ ≤ p · (p − 1) / m</text>
-          <text x="865" y="722" class="math" style="font-size:17.5px" fill="#5fd3a7">∴ Pr[h(x) = h(y)] ≤ (p(p−1)/m) / p(p−1) = 1/m Q.E.D.!</text>
-
-          <rect x="65" y="808" width="1470" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
-          <text x="92" y="842" class="cite">Books: CLRS 4e Ch. 11.3.3 (Thm. 11.5 Proof) · Carter &amp; Wegman (1979) · MIT 6.042J (Modular Inverses)</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>The same average hides a queue</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">HASH TABLES</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    08    +    02</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">The same average hides a queue</text>
+          <rect x="94" y="295" width="1412" height="209" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="151" rx="3" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="150" y="412.94" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Shelf A</text>
+          <rect x="546" y="347" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="597" y="419.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">1</text>
+          <rect x="660" y="347" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="711" y="419.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">1</text>
+          <rect x="774" y="347" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="825" y="419.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">1</text>
+          <rect x="888" y="347" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="939" y="419.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">1</text>
+          <rect x="1002" y="347" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1053" y="419.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">1</text>
+          <rect x="1116" y="347" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1167" y="419.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">1</text>
+          <rect x="1230" y="347" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1281" y="419.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">1</text>
+          <rect x="1344" y="347" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1395" y="419.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">1</text>
+          <rect x="94" y="527" width="1412" height="209" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="556" width="7" height="151" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="644.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Shelf B</text>
+          <rect x="546" y="579" width="102" height="105" rx="14" fill="#6ee3c8" stroke="#6ee3c8" stroke-width="2"/><text x="597" y="651.96" fill="#0c1521" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">8</text>
+          <rect x="660" y="579" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="711" y="651.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">0</text>
+          <rect x="774" y="579" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="825" y="651.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">0</text>
+          <rect x="888" y="579" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="939" y="651.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">0</text>
+          <rect x="1002" y="579" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1053" y="651.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">0</text>
+          <rect x="1116" y="579" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1167" y="651.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">0</text>
+          <rect x="1230" y="579" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1281" y="651.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">0</text>
+          <rect x="1344" y="579" width="102" height="105" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1395" y="651.96" fill="#eef4f5" font-family="Menlo,monospace" font-size="62" font-weight="600" text-anchor="middle">0</text>
         </svg>
-
-    - id: s2-universal-and-fks
+    - id: rule
       contentType: html
-      name: "Carter–Wegman Universal Hashing & FKS 2-Level Perfect Hashing (CLRS Ch. 11.3 & 11.5)"
+      name: One rule from a family
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <style>
-            .bg{fill:#090f1d}.title{font:700 35px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 21.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 18.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 20px ui-monospace,monospace;fill:#fde047}
-            .tag{font:700 16.5px system-ui,sans-serif;letter-spacing:1.4px}
-            .cite{font:600 16.5px system-ui,sans-serif;fill:#94a3b8}
-          </style>
-          <rect width="1600" height="900" class="bg"/>
-          <text x="65" y="76" class="tag" fill="#fbbf24">CARTER &amp; WEGMAN (1979) · FREDMAN–KOMLÓS–SZEMERÉDI (1984) · CLRS CH. 11.3 &amp; 11.5</text>
-          <text x="65" y="134" class="title">Universal Hashing ဖြင့် O(1) Expected နှင့် FKS 2-Level ဖြင့် O(1) Worst-Case!</text>
-
-          <!-- Left: Carter-Wegman -->
-          <rect x="65" y="190" width="720" height="588" rx="24" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
-          <text x="95" y="242" class="tag" fill="#38bdf8">1. CARTER–WEGMAN UNIVERSAL FAMILY (CLRS THM. 11.5)</text>
-          <rect x="95" y="274" width="660" height="165" rx="16" fill="#0d1729" stroke="#38bdf8" stroke-width="2"/>
-          <text x="425" y="328" text-anchor="middle" class="math">h_(a,b)(k) = ((a · k + b) mod p) mod m</text>
-          <text x="425" y="376" text-anchor="middle" class="body" fill="#7dd3fc">Prime p &gt; max key · Pick random a ∈ {1..p−1}, b ∈ {0..p−1}</text>
-          <text x="425" y="416" text-anchor="middle" class="math" fill="#4ade80">⇒ Pr[h(x) = h(y)] ≤ 1 / m   (Universal!)</text>
-
-          <text x="95" y="498" class="h2" fill="#fde047">ဘာလို့ Prime p မဖြစ်မနေ လိုအပ်တာလဲ?</text>
-          <text x="95" y="546" class="body">• x ≠ y ဆိုရင် (x − y) ဟာ prime p နဲ့ ဘုံဆခွဲကိန်း မရှိ (coprime)</text>
-          <text x="95" y="588" class="body">• ဒါကြောင့် (a·x + b, a·y + b) mod p ဟာ မတူညီတဲ့</text>
-          <text x="95" y="628" class="body">  (r, s) အတွဲ p(p−1) မျိုးထဲ တစ်ခုချင်း တူညီစွာ ကျရောက်!</text>
-          <text x="95" y="680" class="body" fill="#86efac">• Adversary ဘယ် Key ပို့ပို့ (a, b) ကို မသိလို့ O(1) Expected!</text>
-
-          <!-- Right: FKS 2-Level Perfect Hashing -->
-          <rect x="810" y="190" width="725" height="588" rx="24" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
-          <text x="840" y="242" class="tag" fill="#c4b5fd">2. FKS 2-LEVEL PERFECT HASHING (CLRS CH. 11.5)</text>
-          <text x="840" y="294" class="h2" fill="#c4b5fd">Static Keys n ခုအတွက် O(1) Worst-Case Lookup + O(n) Space!</text>
-
-          <rect x="840" y="324" width="665" height="184" rx="16" fill="#0d1729" stroke="#a78bfa" stroke-width="2"/>
-          <text x="868" y="368" class="h2" fill="#fde047">Step A (Birthday Trick): Table Size m = n²</text>
-          <text x="868" y="416" class="math" fill="#7dd3fc">E[Total Collisions] ≤ C(n, 2) · (1 / n²) &lt; ½</text>
-          <text x="868" y="466" class="body" fill="#86efac">Markov Inequality: Pr[0 collisions] &gt; ½ (၂ ခါစမ်းရုံနဲ့ Collision 0!)</text>
-
-          <rect x="840" y="528" width="665" height="226" rx="16" fill="#0d281f" stroke="#4ade80" stroke-width="2"/>
-          <text x="868" y="572" class="h2" fill="#86efac">Step B (2-Level Space Collapse to O(n)!):</text>
-          <text x="868" y="614" class="body">Level 1 မှာ size m = n သုံးပြီး၊ Bucket j ထဲ n_j လုံးကျရင်</text>
-          <text x="868" y="652" class="body">Level 2 မှာ size m_j = n_j² သုံးကာ Collision 0 ရှာ!</text>
-          <text x="868" y="698" class="math" fill="#4ade80">E[Σ n_j²] &lt; 2n = O(n) Total Space</text>
-          <text x="868" y="734" class="math" fill="#4ade80">Lookup = 2 Array Reads → Worst-Case O(1)!</text>
-
-          <rect x="65" y="810" width="1470" height="54" rx="12" fill="#111827"/>
-          <text x="92" y="844" class="cite">Books: CLRS 4th ed., Ch. 11.3.3 (Universal Hashing) &amp; Ch. 11.5 (Perfect Hashing) · Mitzenmacher &amp; Upfal Ch. 15</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>One rule from a family</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">HASH TABLES</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    08    +    03</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">One rule from a family</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Key k</text>
+          <text x="996" y="387.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">0 ≤ k &lt; 101</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">First</text>
+          <text x="996" y="559.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">(37k + 19) mod 101</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Then</text>
+          <text x="996" y="731.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">remainder mod 8</text>
         </svg>
-
-    - id: s2b-fks-and-probing-clinic
+    - id: fixed
       contentType: html
-      name: "FKS Space Proof (E[Σ n_j²] < 2n) + Open Addressing Tombstone Bug နှင့် Knuth Curve"
+      name: What if the keys never change?
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <defs>
-            <radialGradient id="h08-bg2" cx="18%" cy="6%" r="85%">
-              <stop offset="0%" stop-color="#172033"/>
-              <stop offset="68%" stop-color="#0b0f17"/>
-            </radialGradient>
-            <pattern id="h08-grid2" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(242,237,228,0.038)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <style>
-            .title{font:700 34px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .h2{font:700 21.5px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f6f1e7}
-            .body{font:500 18px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .math{font:700 18.5px ui-monospace,"SF Mono",Menlo,monospace;fill:#e4b363}
-            .tag{font:700 15.5px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:1.3px}
-            .cite{font:600 15.5px system-ui,sans-serif;fill:#94a3b8}
-          </style>
-          <rect width="1600" height="900" fill="url(#h08-bg2)"/>
-          <rect width="1600" height="900" fill="url(#h08-grid2)"/>
-          <text x="65" y="76" class="tag" fill="#e4b363">PROOF &amp; BUG CLINIC · CLRS THM. 11.9 &amp; CH. 11.4 · KNUTH TAOCP VOL. 3 §6.4</text>
-          <text x="65" y="132" class="title">FKS Memory ဘာလို့ 2n အောက် ဖြစ်သလဲ — Open Addressing Tombstone Bug</text>
-
-          <!-- Left Plate: FKS O(n) Space Proof -->
-          <rect x="65" y="182" width="720" height="598" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(184,156,247,0.36)" stroke-width="1.8"/>
-          <text x="95" y="230" class="tag" fill="#b89cf7">1. FKS SPACE PROOF: E[Σ n_j²] &lt; 2n (CLRS THM. 11.9)</text>
-
-          <rect x="95" y="254" width="660" height="284" rx="14" fill="#0d1320" stroke="rgba(184,156,247,0.35)" stroke-width="1.5"/>
-          <text x="120" y="294" class="h2" fill="#e4b363">Combinatorial Identity (No Magic!):</text>
-          <text x="120" y="338" class="math" fill="#f6f1e7">n_j² = n_j + 2 · C(n_j, 2)  (pairs in bucket j)</text>
-          <text x="120" y="382" class="math" fill="#6eb5ff">Σ n_j² = n + 2 · (Total Level-1 Collisions)</text>
-          <text x="120" y="426" class="math" fill="#cbd5e1">E[Collisions] ≤ C(n, 2) · (1 / n) = (n − 1) / 2</text>
-          <text x="120" y="470" class="math" fill="#5fd3a7">E[Σ n_j²] ≤ n + 2 · (n − 1)/2 = 2n − 1 &lt; 2n!</text>
-          <text x="120" y="514" class="body" fill="#94a3b8">(Module 00c Combinations + Linearity of Expectation!)</text>
-
-          <rect x="95" y="558" width="660" height="196" rx="14" fill="rgba(95,211,167,0.09)" stroke="rgba(95,211,167,0.35)" stroke-width="1.5"/>
-          <text x="120" y="598" class="h2" fill="#5fd3a7">Markov's Inequality (Module 00c):</text>
-          <text x="120" y="644" class="math" fill="#e4b363">Pr[Σ n_j² ≥ 4n] ≤ E[Σ n_j²] / (4n) &lt; 1/2</text>
-          <text x="120" y="690" class="body">⇒ Level-1 hash ကို ပျမ်းမျှ 2 ကြိမ်သာ စမ်းရုံဖြင့် Total Space &lt; 4n</text>
-          <text x="120" y="726" class="body" fill="#cbd5e1">   နှင့် Lookup တိုင်း Array 2 ချက်တည်း Worst-Case O(1)!</text>
-
-          <!-- Right Plate: Tombstone Bug & Knuth Curve -->
-          <rect x="810" y="182" width="725" height="598" rx="22" fill="rgba(18,24,37,0.88)" stroke="rgba(232,122,106,0.36)" stroke-width="1.8"/>
-          <text x="840" y="230" class="tag" fill="#e87a6a">2. LINEAR PROBING TOMBSTONE BUG &amp; KNUTH 1962 CURVE</text>
-
-          <rect x="840" y="252" width="665" height="274" rx="14" fill="#0d1320" stroke="rgba(232,122,106,0.36)" stroke-width="1.5"/>
-          <text x="865" y="292" class="h2" fill="#e87a6a">Why Delete Cannot Set Slot to EMPTY (m = 5):</text>
-          <text x="865" y="334" class="math" style="font-size:18px" fill="#f6f1e7">Insert 5, 10, 15 (%5=0) → [ 5 | 10 | 15 | _ | _ ]</text>
-          <text x="865" y="376" class="math" style="font-size:18px" fill="#e87a6a">BUG: Delete 10 → EMPTY  → [ 5 |  _ | 15 | _ | _ ]</text>
-          <text x="865" y="416" class="body">Search(15) probes 0 (5), hits 1 (EMPTY) → FALSE NOT FOUND!</text>
-          <text x="865" y="458" class="math" style="font-size:18px" fill="#5fd3a7">FIX: Write TOMBSTONE    → [ 5 | ✝ | 15 | _ | _ ]</text>
-          <text x="865" y="498" class="body" fill="#cbd5e1">Search skips ✝ · Insert reuses ✝ · Rehash cleans ✝</text>
-
-          <rect x="840" y="544" width="665" height="210" rx="14" fill="rgba(228,179,99,0.08)" stroke="rgba(228,179,99,0.36)" stroke-width="1.5"/>
-          <text x="865" y="584" class="h2" fill="#e4b363">Knuth (1962) Linear Probing Blow-Up:</text>
-          <text x="865" y="628" class="math" fill="#6eb5ff">E[Unsuccessful Probes] ≈ ½ · (1 + 1 / (1 − α)²)</text>
-          <text x="865" y="672" class="math" fill="#5fd3a7">α = 0.50 → 2.5 probes · α = 0.70 → 6.1 probes</text>
-          <text x="865" y="716" class="math" fill="#e87a6a">α = 0.90 → 50.5 probes! (Resize before α ≥ 0.7!)</text>
-
-          <rect x="65" y="808" width="1470" height="54" rx="12" fill="rgba(18,24,37,0.75)" stroke="rgba(242,237,228,0.08)"/>
-          <text x="92" y="842" class="cite">Books: CLRS 4e Ch. 11.4–11.5 (Thm. 11.9) · Knuth TAOCP Vol. 3 §6.4 (1962 First Analysis of Linear Probing)</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>What if the keys never change?</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">HASH TABLES</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    08    +    04</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">What if the keys never change?</text>
+          <rect x="94" y="295" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="91" rx="3" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="150" y="382.94" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">B4</text>
+          <rect x="845" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="917.5" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">8</text>
+          <rect x="1002" y="321.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1074.5" y="388.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">32</text>
+          <rect x="94" y="467" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="496" width="7" height="91" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="554.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">New space</text>
+          <text x="996" y="559.98" fill="#eef4f5" font-family="Menlo,monospace" font-size="56" font-weight="600" text-anchor="middle">2² = 4 slots</text>
+          <rect x="94" y="639" width="1412" height="149" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="668" width="7" height="91" rx="3" fill="#ffcb72" stroke="none" stroke-width="2"/>
+          <text x="150" y="726.94" fill="#ffcb72" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Second table</text>
+          <rect x="688" y="665.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="760.5" y="732.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">32</text>
+          <rect x="845" y="665.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="917.5" y="732.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">8</text>
+          <rect x="1002" y="665.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1074.5" y="732.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">_</text>
+          <rect x="1159" y="665.5" width="145" height="96" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1231.5" y="732.31" fill="#eef4f5" font-family="Menlo,monospace" font-size="57" font-weight="600" text-anchor="middle">_</text>
         </svg>
-
-    - id: s3-open-addressing-production
+    - id: delete
       contentType: html
-      name: "Senior Engineer အမြင် — Open Addressing၊ Robin Hood၊ SwissTable နဲ့ SipHash"
+      name: Can the search stop here?
       content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <style>
-            .bg{fill:#090f1d}.title{font:700 35px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
-            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
-          </style>
-          <rect width="1600" height="900" class="bg"/>
-          <text x="90" y="78" class="tag" fill="#38bdf8">SENIOR ENGINEER PRODUCTION · CLRS CH. 11.4 · KNUTH §6.4 · SKIENA CH. 3.7</text>
-          <text x="90" y="136" class="title">Production Hash Maps (Python, Rust, Go, Abseil) အတွင်းပိုင်း ဒီဇိုင်း ၃ ခု</text>
-
-          <rect x="90" y="205" width="445" height="560" rx="24" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
-          <text x="125" y="260" class="tag" fill="#38bdf8">01 · OPEN ADDRESSING &amp; CACHE</text>
-          <text x="125" y="315" class="h2" fill="#7dd3fc">Linear Probing vs Chaining</text>
-          <text x="125" y="375" class="body">Chaining က Linked-List pointer</text>
-          <text x="125" y="415" class="body">လိုက်ရလို့ L1 Cache miss များတယ်။</text>
-          <text x="125" y="455" class="body">Linear Probing (h(k), h(k)+1, …) က</text>
-          <text x="125" y="495" class="body">ကပ်လျက် Cache line ကို ဖတ်လို့ ပိုမြန်!</text>
-          <text x="125" y="565" class="body" fill="#fde047">Knuth 1962 Warning (α → 1):</text>
-          <text x="125" y="610" class="body">Load factor α &gt; 0.7 ကျော်ရင်</text>
-          <text x="125" y="650" class="body">Primary Clustering ဖြစ်လို့ Resize လုပ်!</text>
-
-          <rect x="577" y="205" width="445" height="560" rx="24" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
-          <text x="612" y="260" class="tag" fill="#4ade80">02 · ROBIN HOOD &amp; SWISSTABLE</text>
-          <text x="612" y="315" class="h2" fill="#86efac">Modern Rust / C++ HashMaps</text>
-          <text x="612" y="375" class="body">• Robin Hood Hashing: အိမ်ဝေးတဲ့</text>
-          <text x="612" y="415" class="body">  key ကို အိမ်နီးတဲ့ key နေရာ ပေးပြီး</text>
-          <text x="612" y="455" class="body">  probe variance ကို ချုံ့ပစ်!</text>
-          <text x="612" y="530" class="body" fill="#86efac">Google SwissTable / Rust hashbrown:</text>
-          <text x="612" y="575" class="body">SIMD 16-byte control metadata ဖြင့်</text>
-          <text x="612" y="615" class="body">Slot 16 ခုကို CPU instruction ၁ ချက်</text>
-          <text x="612" y="655" class="body">တည်းနဲ့ ပြိုင်စစ်နိုင်တယ်!</text>
-
-          <rect x="1064" y="205" width="445" height="560" rx="24" fill="#111d35" stroke="#fbbf24" stroke-width="2.5"/>
-          <text x="1099" y="260" class="tag" fill="#fbbf24">03 · SIPHASH &amp; RANDOM SEEDS</text>
-          <text x="1099" y="315" class="h2" fill="#fde047">Built-In HashDoS Defense</text>
-          <text x="1099" y="375" class="body">• Python (3.3+): Process စတိုင်း</text>
-          <text x="1099" y="415" class="body">  Random SipHash-1-3 secret key သုံး</text>
-          <text x="1099" y="455" class="body">• Rust HashMap: RandomState SipHash</text>
-          <text x="1099" y="495" class="body">• Go map: Per-map random seed</text>
-          <text x="1099" y="565" class="body" fill="#fde047">Deletion Tombstone Trap:</text>
-          <text x="1099" y="610" class="body">Open Addressing မှာ Delete လုပ်ရင်</text>
-          <text x="1099" y="650" class="body">Empty မထားဘဲ DELETED marker ထား!</text>
-
-          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
-          <text x="116" y="844" class="cite">Books: CLRS 4e Ch. 11.4 (Open Addressing) · Knuth TAOCP Vol. 3 §6.4 · Skiena, Algorithm Design Manual Ch. 3.7</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none" style="display:block;width:100vw;height:100vh">
+          <title>Can the search stop here?</title>
+          <rect x="0" y="0" width="1600" height="900" rx="0" fill="#0c1521" stroke="none" stroke-width="2"/>
+          <rect x="95" y="88" width="12" height="33" rx="4" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="130" y="115" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="600" text-anchor="start">HASH TABLES</text>
+          <text x="1502" y="115" fill="#9baebf" font-family="Menlo,monospace" font-size="26" font-weight="600" text-anchor="end">ALGORITHMS    /    08    +    05</text>
+          <text x="93" y="226" fill="#eef4f5" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" text-anchor="start">Can the search stop here?</text>
+          <rect x="94" y="295" width="1412" height="209" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="324" width="7" height="151" rx="3" fill="#ff9e95" stroke="none" stroke-width="2"/>
+          <text x="150" y="412.94" fill="#ff9e95" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">Before</text>
+          <rect x="609.5" y="339.5" width="145" height="120" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="682" y="420.62" fill="#eef4f5" font-family="Menlo,monospace" font-size="64" font-weight="600" text-anchor="middle">A</text>
+          <rect x="766.5" y="339.5" width="145" height="120" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="839" y="420.62" fill="#eef4f5" font-family="Menlo,monospace" font-size="64" font-weight="600" text-anchor="middle">B</text>
+          <rect x="923.5" y="339.5" width="145" height="120" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="996" y="420.62" fill="#eef4f5" font-family="Menlo,monospace" font-size="64" font-weight="600" text-anchor="middle">C</text>
+          <rect x="1080.5" y="339.5" width="145" height="120" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1153" y="420.62" fill="#eef4f5" font-family="Menlo,monospace" font-size="64" font-weight="600" text-anchor="middle">_</text>
+          <rect x="1237.5" y="339.5" width="145" height="120" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1310" y="420.62" fill="#eef4f5" font-family="Menlo,monospace" font-size="64" font-weight="600" text-anchor="middle">_</text>
+          <rect x="94" y="527" width="1412" height="209" rx="24" fill="#152434" stroke="#304256" stroke-width="2"/>
+          <rect x="95" y="556" width="7" height="151" rx="3" fill="#6ee3c8" stroke="none" stroke-width="2"/>
+          <text x="150" y="644.94" fill="#6ee3c8" font-family="Inter,system-ui,sans-serif" font-size="42" font-weight="600" text-anchor="start">After B leaves</text>
+          <rect x="609.5" y="571.5" width="145" height="120" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="682" y="652.62" fill="#eef4f5" font-family="Menlo,monospace" font-size="64" font-weight="600" text-anchor="middle">A</text>
+          <rect x="766.5" y="571.5" width="145" height="120" rx="14" fill="#6ee3c8" stroke="#6ee3c8" stroke-width="2"/><text x="839" y="652.62" fill="#0c1521" font-family="Menlo,monospace" font-size="64" font-weight="600" text-anchor="middle">?</text>
+          <rect x="923.5" y="571.5" width="145" height="120" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="996" y="652.62" fill="#eef4f5" font-family="Menlo,monospace" font-size="64" font-weight="600" text-anchor="middle">C</text>
+          <rect x="1080.5" y="571.5" width="145" height="120" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1153" y="652.62" fill="#eef4f5" font-family="Menlo,monospace" font-size="64" font-weight="600" text-anchor="middle">_</text>
+          <rect x="1237.5" y="571.5" width="145" height="120" rx="14" fill="#0c1521" stroke="#40526a" stroke-width="2"/><text x="1310" y="652.62" fill="#eef4f5" font-family="Menlo,monospace" font-size="64" font-weight="600" text-anchor="middle">_</text>
         </svg>
-
-    - id: s4-recap
-      contentType: html
-      name: "Lesson 08 & Module 2 အနှစ်ချုပ်နဲ့ စာအုပ်ကိုးကားစာရင်း"
-      content: |
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="display:block;width:100vw;height:100vh">
-          <style>
-            .bg{fill:#090f1d}.title{font:700 44px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .h2{font:700 26px "Noto Sans Myanmar",system-ui,sans-serif;fill:#f8fafc}
-            .body{font:500 20px "Noto Sans Myanmar",system-ui,sans-serif;fill:#cbd5e1}
-            .tag{font:700 18px system-ui,sans-serif;letter-spacing:1.6px}
-            .cite{font:600 17px system-ui,sans-serif;fill:#94a3b8}
-          </style>
-          <rect width="1600" height="900" class="bg"/>
-          <text x="90" y="78" class="tag" fill="#4ade80">LESSON 08 &amp; MODULE 2 COMPLETE · RANDOMIZATION, HEAPS &amp; HASHING</text>
-          <text x="90" y="138" class="title">Lesson 08 အနှစ်ချုပ်နဲ့ Module 2 ပြီးဆုံးခြင်း</text>
-
-          <rect x="90" y="195" width="690" height="135" rx="18" fill="#111d35" stroke="#4ade80" stroke-width="2.5"/>
-          <text x="125" y="245" class="h2" fill="#86efac">၁။ Expected Chain Length ≤ α = n / m</text>
-          <text x="125" y="290" class="body">Indicator Variables + Linearity of Expectation ဖြင့် O(1) သက်သေပြ</text>
-
-          <rect x="90" y="355" width="690" height="135" rx="18" fill="#111d35" stroke="#38bdf8" stroke-width="2.5"/>
-          <text x="125" y="405" class="h2" fill="#7dd3fc">၂။ Carter–Wegman Universal Hashing</text>
-          <text x="125" y="450" class="body">((ak + b) mod p) mod m က HashDoS (Max Chain 8 → 2) ကို ဖြိုခွဲ</text>
-
-          <rect x="90" y="515" width="690" height="135" rx="18" fill="#111d35" stroke="#a78bfa" stroke-width="2.5"/>
-          <text x="125" y="565" class="h2" fill="#c4b5fd">၃။ FKS 2-Level Perfect Hashing</text>
-          <text x="125" y="610" class="body">O(n) စုစုပေါင်း Space ဖြင့် Worst-Case O(1) Static Lookup!</text>
-
-          <rect x="90" y="675" width="690" height="105" rx="18" fill="#111d35" stroke="#fbbf24" stroke-width="2.5"/>
-          <text x="125" y="720" class="h2" fill="#fde047">၄။ Production HashMaps</text>
-          <text x="125" y="758" class="body">Linear Probing Cache + SwissTable SIMD + SipHash Random Seed</text>
-
-          <rect x="820" y="195" width="690" height="585" rx="24" fill="#0f172a" stroke="#475569" stroke-width="2"/>
-          <text x="860" y="250" class="tag" fill="#fbbf24">LESSON 08 CANONICAL BOOK REFERENCES</text>
-          <text x="860" y="315" class="h2" fill="#f8fafc">• CLRS (4th ed.)</text>
-          <text x="884" y="350" class="body">Ch. 11.1–11.5 (Hash Tables, Universal &amp; Perfect Hashing)</text>
-          <text x="860" y="410" class="h2" fill="#f8fafc">• Mitzenmacher &amp; Upfal</text>
-          <text x="884" y="445" class="body">Probability and Computing (2e), Ch. 5 &amp; Ch. 15</text>
-          <text x="860" y="505" class="h2" fill="#f8fafc">• Donald E. Knuth</text>
-          <text x="884" y="540" class="body">TAOCP Vol. 3, §6.4 (Hashing &amp; Linear Probing Analysis)</text>
-          <text x="860" y="600" class="h2" fill="#f8fafc">• Steven S. Skiena</text>
-          <text x="884" y="635" class="body">The Algorithm Design Manual (3e), Ch. 3.7</text>
-          <rect x="860" y="680" width="610" height="72" rx="14" fill="#0d281f" stroke="#4ade80" stroke-width="2"/>
-          <text x="890" y="725" class="body" fill="#86efac">Module 3 Next → Lesson 09: Amortized Analysis (Tarjan's Φ)!</text>
-
-          <rect x="90" y="810" width="1420" height="54" rx="12" fill="#111827"/>
-          <text x="116" y="844" class="cite">Algorithm Analysis &amp; Design (Burmese) · Module 2 Complete — Try new (HASH_A, HASH_B) in algorithm.js!</text>
-        </svg>
-
   whiteboardAssets:
-    # Board 1 — FKS 2-Level Perfect Hashing Structure (strictly inside 250..1100, 150..650)
-    - {
-        id: f-title,
-        kind: text,
-        x: 265,
-        y: 162,
-        width: 820,
-        height: 46,
-        text: "FKS 2-Level Perfect Hashing (Worst-Case O(1))",
-        fontSize: 36,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: f-l1,
-        kind: rectangle,
-        x: 270,
-        y: 245,
-        width: 280,
-        height: 220,
-        rounded: true,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: f-l1-t,
-        kind: text,
-        align: center,
-        x: 270,
-        y: 275,
-        width: 280,
-        height: 36,
-        text: "Level 1 (m = n)",
-        fontSize: 28,
-        strokeColor: "#1971c2",
-      }
-    - {
-        id: f-l1-s,
-        kind: text,
-        align: center,
-        x: 270,
-        y: 345,
-        width: 280,
-        height: 36,
-        text: "Bucket j: n_j keys",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: f-arr,
-        kind: freedraw,
-        stroke: arrow-right,
-        x: 560,
-        y: 335,
-        width: 65,
-        height: 36,
-        strokeColor: "#f08c00",
-      }
-    - {
-        id: f-l2,
-        kind: rectangle,
-        x: 635,
-        y: 245,
-        width: 445,
-        height: 220,
-        rounded: true,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: f-l2-t,
-        kind: text,
-        align: center,
-        x: 635,
-        y: 275,
-        width: 445,
-        height: 36,
-        text: "Level 2 (m_j = n_j^2)",
-        fontSize: 28,
-        strokeColor: "#2f9e44",
-      }
-    - {
-        id: f-l2-s,
-        kind: text,
-        align: center,
-        x: 635,
-        y: 345,
-        width: 445,
-        height: 36,
-        text: "0 Collisions! Direct O(1)",
-        fontSize: 28,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: f-sp,
-        kind: rectangle,
-        x: 270,
-        y: 500,
-        width: 810,
-        height: 105,
-        rounded: true,
-        strokeColor: "#6741d9",
-      }
-    - {
-        id: f-sp-t,
-        kind: text,
-        align: center,
-        x: 270,
-        y: 535,
-        width: 810,
-        height: 38,
-        text: "Total Space: E[Sum n_j^2] < 2n = O(n)!",
-        fontSize: 30,
-        strokeColor: "#1e1e1e",
-      }
-    - {
-        id: f-chk,
-        kind: freedraw,
-        stroke: check,
-        x: 1020,
-        y: 530,
-        width: 44,
-        height: 44,
-        strokeColor: "#2f9e44",
-      }
-
+    - id: mix-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: Find the drawer for card 8
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: mix-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: 37 × 8 + 19 = 315
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: mix-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 50
+      text: Multiply
+      fontSize: 36
+      strokeColor: "#d9480f"
+    - id: mix-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: mix-step2
+      kind: text
+      x: 490
+      y: 350
+      width: 580
+      height: 50
+      text: 315 − 3 × 101 = 12
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: mix-step2-1
+      kind: text
+      x: 285
+      y: 350
+      width: 204
+      height: 50
+      text: Wrap
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: mix-step3
+      kind: text
+      x: 490
+      y: 455
+      width: 580
+      height: 50
+      text: 12 mod 8 = 4
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: mix-step3-1
+      kind: text
+      x: 285
+      y: 455
+      width: 204
+      height: 50
+      text: Drawer
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: mix-step3-2
+      kind: rectangle
+      x: 265
+      y: 443
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
+    - id: expected-title
+      kind: text
+      x: 277
+      y: 161
+      width: 805
+      height: 53
+      text: A particular card x
+      fontSize: 38
+      strokeColor: "#1971c2"
+    - id: expected-step1
+      kind: text
+      x: 490
+      y: 245
+      width: 580
+      height: 50
+      text: P(same drawer) ≤ 1/m
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: expected-step1-1
+      kind: text
+      x: 285
+      y: 245
+      width: 204
+      height: 49
+      text: One rival
+      fontSize: 35
+      strokeColor: "#d9480f"
+    - id: expected-step1-2
+      kind: freedraw
+      stroke: underline
+      x: 285
+      y: 294
+      width: 155
+      height: 9
+      strokeColor: "#d9480f"
+    - id: expected-step2
+      kind: text
+      x: 490
+      y: 335
+      width: 580
+      height: 50
+      text: n − 1 cards
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: expected-step2-1
+      kind: text
+      x: 285
+      y: 335
+      width: 204
+      height: 50
+      text: Others
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: expected-step3
+      kind: text
+      x: 490
+      y: 425
+      width: 580
+      height: 50
+      text: ≤ 1 + (n − 1) / m
+      fontSize: 36
+      strokeColor: "#1e1e1e"
+    - id: expected-step3-1
+      kind: text
+      x: 285
+      y: 425
+      width: 204
+      height: 50
+      text: Expected
+      fontSize: 36
+      strokeColor: "#1971c2"
+    - id: expected-step4
+      kind: text
+      x: 490
+      y: 515
+      width: 580
+      height: 50
+      text: O(1 + α),  α = n / m
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: expected-step4-1
+      kind: text
+      x: 285
+      y: 515
+      width: 204
+      height: 50
+      text: Lookup
+      fontSize: 36
+      strokeColor: "#087f5b"
+    - id: expected-step4-2
+      kind: rectangle
+      x: 265
+      y: 503
+      width: 811
+      height: 68
+      strokeColor: "#087f5b"
 build:
   voiceProfile: pocket-alba-v1
   seed: 9608
-
 runtime:
   kind: webcontainer
   adapterVersion: 1
@@ -824,412 +750,641 @@ runtime:
   runCommand: pnpm dev
   expectedPort: 5173
   environment: {}
-
 scenes:
-  - id: chaining-and-hashdos
-    chapter: Hash Tables — Load Factor α = n/m နဲ့ HashDoS တိုက်ခိုက်မှု (CLRS Ch. 11)
-    narration: >-
-      [[mark:s1-start]] မင်္ဂလာပါ ခင်ဗျာ။ Algorithm Analysis and Design သင်ခန်းစာ ၈ — Module 2 ရဲ့
-      နောက်ဆုံးသင်ခန်းစာကနေ ကြိုဆိုပါတယ်။ ဒီနေ့မှာတော့ developer တိုင်း နေ့တိုင်း သုံးနေပေမဲ့
-      အတွင်းက သင်္ချာကို သိသူနည်းတဲ့ Hash Tables ကို CLRS အခန်း ၁၁၊ Mitzenmacher and Upfal
-      အခန်း ၅ နဲ့ ၁၅၊ Knuth အတွဲ ၃ အခန်း ၆ ဒသမ ၄ နဲ့ Steven Skiena အခန်း ၃ ဒသမ ၇ တို့အပေါ်
-      အခြေခံပြီး သုညကနေ Production အဆင့်အထိ သက်သေပြ လေ့လာကြမယ်။
-      [[mark:s1-alpha]] Hash Table တစ်ခု ဘာလို့ O of 1 မြန်တာလဲ။ သင်ခန်းစာ ၅ က Indicator Random
-      Variables နဲ့ Linearity of Expectation ကို ပြန်သုံးကြည့်ပါ။ Bucket m ခုထဲ Key n ခု
-      ထည့်တဲ့အခါ တခြား Key y နဲ့ ကိုယ့် Key x တိုက်မိနိုင်ခြေ 1 over m ဖြစ်ရင်၊ စုစုပေါင်း
-      ပျမ်းမျှ Chain အရှည်ဟာ n minus 1 over m — Load Factor alpha equals n over m ထက် ငယ်ပါတယ်။
-      m ကို n နဲ့ အချိုးညီအောင် ထိန်းထားရင် alpha က constant ဖြစ်လို့ Expected O of 1 ဖြစ်ပါတယ်။
-      [[mark:s1-dos]] ဒါပေမဲ့ CLRS အခန်း ၁၁ ဒသမ ၃ ရဲ့ Pigeonhole သတိပေးချက်ကို ကြည့်ပါ။
-      ဘယ် Fixed Deterministic Hash function ကိုမဆို တိုက်ခိုက်သူ Adversary က Bucket 0 တစ်ခုတည်းထဲ
-      ကျမယ့် Key တွေ ရွေးပို့နိုင်ပါတယ်။ ၂၀၁၁ ခုနှစ်က Web Server တွေမှာ HTTP parameter ၆၅,၀၀၀
-      လုံး hash တူအောင် ပို့ပြီး CPU ၁၀၀ ရာခိုင်နှုန်း ရပ်သွားစေတဲ့ HashDoS တိုက်ခိုက်မှုဟာ
-      အဲဒီသင်္ချာ အားနည်းချက်ကြောင့် ဖြစ်ခဲ့တာပါ။
+  - id: shelves
+    chapter: အံဆွဲအရေအတွက် တူရင်
+    narration: |
+      [[mark:start]] စာကြည့်တိုက်မှာ ငှားထားတဲ့ စာအုပ်ကတ်တွေကို အံဆွဲ ရှစ်လုံးနဲ့ သိမ်းမယ်။ ကတ်နံပါတ်ကို ၈ နဲ့ စားပြီး အကြွင်းအတိုင်း အံဆွဲရွေးရင် လိပ်စာစာရင်း သီးသန့် ရေးဖို့ မလိုတော့ဘူး။
+      [[mark:one]] ၁၇ ကို ၈ နဲ့ စားရင် ၁ ကြွင်းလို့ အံဆွဲ ၁။ ၂၆ ဆို ၂ ကြွင်းမယ်။ အံဆွဲ နံပါတ်တွေက သုညကနေ ၇ အထိပါ။
+      [[mark:second]] ရှစ်၊ ဆယ့်ခြောက်၊ နှစ်ဆယ့်လေး၊ သုံးဆယ့်နှစ်၊ လေးဆယ်၊ လေးဆယ့်ရှစ်၊ ငါးဆယ့်ခြောက်၊ ခြောက်ဆယ့်လေး။
+      [[mark:ask]] ဒီ ၃၂ နဲ့ ၈ က ကတ်နံပါတ် မတူဘူး။ လိပ်စာရော မတူဘူးလား။ အောက်တန်းက ကတ်ရှစ်ခုလုံးအတွက် အံဆွဲ ဘယ်နှလုံး အသုံးကျမလဲ။
     sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 11.2–11.3 (Hash Tables, Chaining & Adversarial Collisions)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-      - {
-          title: "Michael Mitzenmacher & Eli Upfal — Probability and Computing, 2nd ed., Ch. 5",
-          url: "https://www.cambridge.org/core/books/probability-and-computing/149C9E549093C6198A690E7478F4258B",
-        }
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, ch. 11 · Chaining and hash functions
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
     actions:
-      - {
-          id: show-s1,
-          type: slide.show,
-          at: { mark: s1-start, offsetMs: -400 },
-          slideId: s1-chaining-and-hashdos,
-        }
+      - at:
+          mark: start
+        id: at-start
+        type: slide.show
+        slideId: drawers
       - id: start-runtime
         type: runtime.start
-        at: { mark: s1-alpha }
+        at:
+          mark: one
         timeoutMs: 45000
-        retry: { maxAttempts: 2, delayMs: 500 }
-      - { id: pt-s1-alpha, type: slide.point, at: { mark: s1-alpha }, target: { x: 0.27, y: 0.56 } }
-      - { id: pt-s1-dos, type: slide.point, at: { mark: s1-dos }, target: { x: 0.73, y: 0.56 } }
-
-  - id: modular-universal-hand-trace
-    chapter: Carter–Wegman Modular Arithmetic လက်တွက် trace နဲ့ Prime p သက်သေပြချက်
-    narration: >-
-      [[mark:s1b-open]] Universal Hashing ဖော်မြူလာ a times k plus b mod p ပြီးမှ mod m ကို
-      မသုံးခင် ဂဏန်းအစစ်တွေနဲ့ လက်တွက် ကြည့်ကြမယ်။ Prime p ၁၀၁၊ a ၃၇၊ b ၁၉ နဲ့ Bucket m ၈
-      ထားပြီး Adversary keys ၈၊ ၁၆၊ ၂၄ ကနေ ၆၄ အထိ ထည့်တွက်ကြည့်ပါ။
-      [[mark:s1b-tbl]] k ၈ မှာ ၃၇ ရှစ်လီ အပေါင်း ၁၉ ဟာ ၃၁၅ — mod ၁၀၁ ယူတော့ ၁၂ — mod ၈ ယူတော့
-      Bucket 4 ကျပါတယ်။ k ၁၆ ကျတော့ mod ၁၀၁ မှာ ၅ ဖြစ်ပြီး Bucket 5၊ k ၂၄ ကျတော့ mod ၁၀၁ မှာ
-      ၉၉ ဖြစ်ပြီး Bucket 3 ကျပါတယ်။ တစ်ဆင့်တိုးတိုင်း mod ၁၀၁ မှာ အနုတ် ၇ စီ ခုန်ပတ်သွားလို့
-      Naive မှာ Bucket 0 ထဲ ၈ လုံးစလုံး စုပုံခဲ့တဲ့ keys တွေဟာ Max Chain ၂ အထိ ပြန့်သွားပါတယ်။
-      [[mark:s1b-prime]] ဒါပေမဲ့ ဘာလို့ p ဟာ Prime number မဖြစ်မနေ ဖြစ်ရတာလဲ။ Module 0 သင်ခန်းစာ
-      00d က Modular Inverse သီအိုရီကို ပြန်သတိရပါ။ Key x နဲ့ y မတူရင် x minus y ဟာ Prime p နဲ့
-      coprime ဖြစ်လို့ modular inverse တစ်ခုတည်း ရှိပါတယ်။ ဒါကြောင့် r နဲ့ s အတွဲတိုင်းဟာ
-      လျှို့ဝှက် a နဲ့ b တစ်တွဲတည်းနဲ့ တစ်ခုချင်း ချိတ်ဆက်နေပါတယ်။
-      [[mark:s1b-bound]] ဖြစ်နိုင်တဲ့ a နဲ့ b အတွဲ စုစုပေါင်းက p times p minus 1 ရှိပြီး၊
-      r နဲ့ s မတူဘဲ mod m တူမယ့် အတွဲဟာ အများဆုံး p times p minus 1 over m ပဲ ရှိပါတယ်။
-      စားချလိုက်တာနဲ့ Collision ဖြစ်နိုင်ခြေ 1 over m ထက် မကျော်ကြောင်း CLRS Theorem 11.5
-      Q.E.D. သက်သေပြပြီးသား ဖြစ်သွားပါပြီ။
+        retry:
+          maxAttempts: 2
+          delayMs: 500
+      - at:
+          mark: one
+        id: at-one
+        type: slide.point
+        target:
+          x: 0.34125
+          y: 0.38556
+          width: 0.06375
+          height: 0.11667
+      - at:
+          mark: second
+        id: at-second
+        readUntil: ask
+        type: slide.point
+        target:
+          x: 0.34125
+          y: 0.64333
+          width: 0.5625
+          height: 0.11667
+      - at:
+          mark: ask
+        id: at-ask
+        type: slide.point
+        target:
+          x: 0.555
+          y: 0.64333
+          width: 0.06375
+          height: 0.11667
+  - id: chain
+    chapter: တစ်လုံးတည်းမှာ စုပုံသွားတဲ့အခါ
+    narration: |
+      [[mark:lab]] Preview မှာ အံဆွဲတစ်လုံးကို တိုင်တစ်တိုင်နဲ့ ပြထားတယ်။ ဒီလို key တစ်ခုကနေ ဘယ်အကွက်ကို သွားရမလဲ တွက်ပေးတဲ့နည်းကို hash function လို့ ခေါ်မယ်။
+      [[mark:oneCard]] အံဆွဲ ၁ မှာ ကတ် ၁၇ ကို ပြန်တွေ့ပြီ။ ဒီအပုံမှာ တစ်လုံးကို တစ်ကတ်စီ ကျတယ်။
+      [[mark:longest]] အရှည်ဆုံး တန်းက တစ်ကတ်တည်း။ အောက်တန်းက ကတ်တွေနဲ့ အစားထိုးရင် ကတ်ရေရော အံဆွဲရေရော မပြောင်းဘူး။ ဒီကိန်းရော ပြောင်းမလား။
+      [[mark:replace]] ၈ ရဲ့ ဆတိုးကိန်းတွေကို ပြောင်းလိုက်တယ်။ အကြွင်းအားလုံး သုညချည်းပဲ။
+      [[mark:stack]] ရှစ်ကတ်စလုံး အံဆွဲ သုညထဲ စုပြုံသွားပြီ။ မတူတဲ့ key တွေ တစ်နေရာတည်း ရောက်တာ collision ပါ။ အဲဒီကတ်တွေကို တစ်တန်းတည်း သိမ်းလိုက်တာ chaining ပါ။
+      [[mark:cost]] အရှည်ဆုံးက ၈။ လိပ်စာတွက်တာ တစ်ခါတည်းနဲ့ ပြီးပေမဲ့ အံဆွဲထဲမှာ ကိုယ်လိုချင်တဲ့ ကတ် ဟုတ်မဟုတ် ရှစ်ခါအထိ စစ်ရနိုင်တယ်။
+      [[mark:density]] အခု ကတ်နံပါတ်အစား အံဆွဲတစ်လုံးစီထဲမှာ ကတ် ဘယ်နှခု ပါလဲ ရေးထားမယ်။
+      [[mark:flat]] အပေါ်တန်းမှာ တစ်လုံးကို တစ်ခုစီ။ ကတ်စုစုပေါင်းကို အံဆွဲအရေအတွက်နဲ့ စားရင် ၁ ရတယ်။ ဒါကို load factor လို့ ခေါ်တယ်။
+      [[mark:packed]] အောက်တန်းမှာလည်း ပျမ်းမျှ ၁ ပဲ။ အံဆွဲတစ်လုံးမှာ ရှစ်ခုလုံး ရောက်နေတယ်ဆိုတာ ပျမ်းမျှကြည့်ရုံနဲ့ မမြင်ရဘူး။
     sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 11.3.3 (Theorem 11.5 Universal Hash Family Proof)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-      - {
-          title: "MIT 6.042J — Mathematics for Computer Science (Number Theory & Modular Inverses)",
-          url: "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
-        }
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, ch. 11 · Chaining and hash functions
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
     actions:
-      - { id: show-s1b, type: slide.show, at: { mark: s1b-open }, slideId: s1b-modular-hash-trace }
-      - { id: pt-s1b-tbl, type: slide.point, at: { mark: s1b-tbl }, target: { x: 0.28, y: 0.56 } }
-      - { id: pt-s1b-pr, type: slide.point, at: { mark: s1b-prime }, target: { x: 0.72, y: 0.42 } }
-      - { id: pt-s1b-bd, type: slide.point, at: { mark: s1b-bound }, target: { x: 0.72, y: 0.72 } }
-
-  - id: universal-and-fks-proof
-    chapter: Carter–Wegman Universal Hashing နဲ့ FKS 2-Level Perfect Hashing
-    narration: >-
-      [[mark:s2-open]] HashDoS Adversary ကို ဘယ်လို အနိုင်ယူမလဲ။ သင်ခန်းစာ ၅ က QuickSort လိုပဲ
-      Hash function တစ်ခုတည်း မသေချာထားဘဲ Hash Family ထဲကနေ Program စတိုင်း ကျပန်း တစ်ခု
-      ရွေးသုံးလိုက်တာပါ။ [[mark:s2-cw]] ၁၉၇၉ ခုနှစ် Larry Carter နဲ့ Mark Wegman တို့ရဲ့
-      Universal Hashing — CLRS Theorem 11.5 ကို ကြည့်ပါ။ အကြီးဆုံး Key ထက်ကြီးတဲ့ Prime number p
-      တစ်ခု ရွေးပြီး၊ ကျပန်း a နဲ့ b ဖြင့် a times k plus b mod p ပြီးမှ mod m ယူလိုက်ပါတယ်။
-      Adversary ဟာ a နဲ့ b ကို မသိလို့ ဘယ် Key ပို့ပို့ Expected O of 1 ကို အာမခံနိုင်ပါတယ်။
-      [[mark:s2-fks]] တစ်ဆင့် ထပ်မြှင့်ကြည့်မယ်။ Static Key n ခုအတွက် Expected O of 1 မဟုတ်ဘဲ
-      Worst-Case O of 1 — Collision လုံးဝ သုည ဖြစ်အောင် လုပ်နိုင်သလား။ ၁၉၈၄ ခုနှစ်
-      Fredman၊ Komlós နဲ့ Szemerédi — FKS 2-Level Perfect Hashing — CLRS အခန်း ၁၁ ဒသမ ၅ က
-      ဖြစ်နိုင်ကြောင်း သက်သေပြခဲ့ပါတယ်။
-      [[mark:wb1-open]] FKS ရဲ့ အံ့ဩစရာ 2-Level တည်ဆောက်ပုံကို Whiteboard ပေါ်မှာ ဆွဲပြမယ်။
-      [[mark:wb1-l1]] Level 1 မှာ ရိုးရိုး size m equals n ဇယားတစ်ခု သုံးပြီး Universal Hash နဲ့
-      ခွဲချလိုက်ပါ။ Bucket j ထဲကို Key n sub j ခု ကျသွားတယ် ဆိုပါစို့။
-      [[mark:wb1-l2]] Level 2 မှာ အဲဒီ Bucket j အတွက် သီးသန့် secondary table size ကို
-      n sub j squared ထားလိုက်ပါ။ size n squared ဇယားမှာ Expected collision ဟာ တစ်ဝက်အောက်
-      ငယ်လို့ ၂ ခါလောက် ကျပန်း စမ်းလိုက်တာနဲ့ Collision သုည ဖြစ်တဲ့ hash function ချက်ချင်း ရပါတယ်။
-      [[mark:wb1-sp]] နေရာအများကြီး ကုန်သွားမလား စိုးရိမ်စရာ မလိုပါဘူး။ CLRS Theorem 11.9 အရ
-      Square တွေအားလုံး ပေါင်းလဒ် E of sum n sub j squared ဟာ 2n ထက် ငယ်လို့ စုစုပေါင်း
-      Memory ဟာ O of n ပဲ ရှိပြီး၊ Lookup တိုင်းဟာ Array ၂ ချက်ဖတ်ရုံ Worst-Case O of 1 ဖြစ်သွားပါတယ်။
-    sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 11.3.3 (Universal Hashing, Thm. 11.5) & Ch. 11.5 (FKS Perfect Hashing, Thm. 11.9)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-      - {
-          title: "Michael Mitzenmacher & Eli Upfal — Probability and Computing, 2nd ed., Ch. 15 (Hashing)",
-          url: "https://www.cambridge.org/core/books/probability-and-computing/149C9E549093C6198A690E7478F4258B",
-        }
-    actions:
-      - { id: show-s2, type: slide.show, at: { mark: s2-open }, slideId: s2-universal-and-fks }
-      - { id: pt-s2-cw, type: slide.point, at: { mark: s2-cw }, target: { x: 0.27, y: 0.44 } }
-      - { id: pt-s2-fks, type: slide.point, at: { mark: s2-fks }, target: { x: 0.73, y: 0.58 } }
-      - { id: close-s2, type: slide.close, at: { mark: wb1-open } }
-      - {
-          id: wb1-open,
-          type: whiteboard.apply,
-          at: { mark: wb1-open },
-          open: true,
-          upsertIds: [f-title],
-          drawMs: 700,
-        }
-      - {
-          id: wb1-l1,
-          type: whiteboard.apply,
-          at: { mark: wb1-l1 },
-          upsertIds: [f-l1, f-l1-t, f-l1-s],
-          drawMs: 1100,
-        }
-      - {
-          id: wb1-l2,
-          type: whiteboard.apply,
-          at: { mark: wb1-l2 },
-          upsertIds: [f-arr, f-l2, f-l2-t, f-l2-s],
-          drawMs: 1400,
-        }
-      - {
-          id: wb1-sp,
-          type: whiteboard.apply,
-          at: { mark: wb1-sp },
-          upsertIds: [f-sp, f-sp-t, f-chk],
-          drawMs: 1100,
-        }
-
-  - id: fks-space-and-tombstone-clinic
-    chapter: FKS Space Proof (E[Σ n_j²] < 2n) နဲ့ Open Addressing Tombstone Deletion Bug
-    narration: >-
-      [[mark:s2b-open]] FKS ရဲ့ စုစုပေါင်း Space ဘာလို့ 2n အောက် ဖြစ်တာလဲဆိုတာ ကျော်မသွားဘဲ
-      Module 0 သင်ခန်းစာ 00c က Combinatorics နဲ့ Markov Inequality သုံးပြီး အပြည့် သက်သေပြမယ်။
-      [[mark:s2b-fks]] ဘယ်ကိန်း n sub j အတွက်မဆို n sub j squared ဟာ n sub j plus 2 times
-      n sub j choose 2 နဲ့ ညီပါတယ်။ Bucket အားလုံး ပေါင်းချလိုက်ရင် sum n sub j squared ဟာ
-      n plus 2 times Level-1 စုစုပေါင်း Collisions နဲ့ အတိအကျ ညီပါတယ်။ Universal hash ကြောင့်
-      Expected Collisions ဟာ n choose 2 times 1 over n — n minus 1 over 2 ထက် ငယ်လို့
-      ပြန်ထည့်လိုက်တာနဲ့ E of sum n sub j squared ဟာ 2n minus 1 — 2n အောက် ဖြစ်သွားပါတယ်။
-      [[mark:s2b-markov]] Markov Inequality အရ စုစုပေါင်း Memory ဟာ 4n ကျော်နိုင်ခြေ
-      တစ်ဝက်အောက်မို့ Level-1 hash ကို ပျမ်းမျှ ၂ ခါလောက် စမ်းရုံနဲ့ O of n space အာမခံရပါတယ်။
-      [[mark:s2b-tomb]] ညာဘက်မှာတော့ Senior Engineer interview တိုင်း မေးတတ်တဲ့ Open Addressing
-      Tombstone Deletion Bug ကို ကြည့်ပါ။ Slot ၅ ခုထဲ ၅၊ ၁၀၊ ၁၅ ထည့်ပြီး ၁၀ ကို ဖျက်ချိန်မှာ
-      EMPTY ထားလိုက်ရင် ၁၅ ကို ရှာတဲ့အခါ slot 1 EMPTY တွေ့ပြီး မရှိဘူးလို့ မှားပြန်ပေးပါတယ်။
-      ဒါကြောင့် DELETED tombstone အမှတ်အသား ထားပြီး search က ကျော်သွားကာ insert က ပြန်သုံးရပါတယ်။
-      [[mark:s2b-knuth]] ပြီးတော့ ၁၉၆၂ ခုနှစ် Donald Knuth ရဲ့ Linear Probing ဖော်မြူလာကို ကြည့်ပါ။
-      Load factor alpha ၀ ဒသမ ၅ မှာ ၂ ဒသမ ၅ probes၊ ၀ ဒသမ ၇ မှာ ၆ ဒသမ ၁ probes၊ ၀ ဒသမ ၉ ရောက်တာနဲ့
-      probes ၅၀ ကျော်အထိ ထိုးတက်သွားလို့ production map တိုင်း alpha ၀ ဒသမ ၇ မကျော်ခင် resize လုပ်ကြပါတယ်။
-      [[mark:open-lab]] ကဲ၊ အခု ညာဘက် Live Interactive Lab ကို ဖွင့်ပြီး Naive k mod 8 ကို Adversary
-      multiples of 8 နဲ့ တိုက်ရိုက် တိုက်ခိုက်ကြည့်ကာ၊ ခုနက လက်တွက်ပြခဲ့တဲ့ Carter-Wegman
-      Universal Hash ကို algorithm.js ထဲ ရေးထည့်ပြီး HashDoS ကို မျက်မြင် ချေဖျက်ပြမယ်။
-    sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 11.4 (Open Addressing & Deletion) & Ch. 11.5 (Thm. 11.9 Proof)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-      - {
-          title: "Donald E. Knuth — TAOCP Vol. 3, §6.4 (1962 Analysis of Linear Probing)",
-          url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html",
-        }
-    actions:
-      - { id: wb1-close, type: whiteboard.apply, at: { mark: s2b-open }, open: false }
-      - {
-          id: show-s2b,
-          type: slide.show,
-          at: { mark: s2b-open },
-          slideId: s2b-fks-and-probing-clinic,
-        }
-      - { id: pt-s2b-fks, type: slide.point, at: { mark: s2b-fks }, target: { x: 0.27, y: 0.44 } }
-      - {
-          id: pt-s2b-mkv,
-          type: slide.point,
-          at: { mark: s2b-markov },
-          target: { x: 0.27, y: 0.72 },
-        }
-      - { id: pt-s2b-tmb, type: slide.point, at: { mark: s2b-tomb }, target: { x: 0.72, y: 0.44 } }
-      - { id: pt-s2b-kn, type: slide.point, at: { mark: s2b-knuth }, target: { x: 0.72, y: 0.72 } }
-      - { id: close-s2b, type: slide.close, at: { mark: open-lab } }
+      - id: leave-lab
+        type: slide.close
+        at:
+          mark: lab
       - id: wait-ready
         type: runtime.waitForReady
-        at: { mark: open-lab }
+        at:
+          mark: lab
         timeoutMs: 30000
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: open-preview
         type: preview.open
-        at: { afterAction: wait-ready }
+        at:
+          afterAction: wait-ready
         timeoutMs: 10000
         mode: docked
-        retry: { maxAttempts: 2, delayMs: 250 }
+        retry:
+          maxAttempts: 2
+          delayMs: 250
       - id: expect-lab-title
         type: expect.preview
-        at: { afterAction: open-preview }
+        at:
+          afterAction: open-preview
         timeoutMs: 5000
-        target: { by: testId, value: lab-title }
-        textContains: "HashDoS"
-        retry: { maxAttempts: 3, delayMs: 250 }
+        target:
+          by: testId
+          value: lab-title
+        textContains: Bucket Chains
+        retry:
+          maxAttempts: 3
+          delayMs: 250
       - id: collapse-dock
         type: runtime.collapseDock
-        at: { afterAction: expect-lab-title }
-
-  - id: live-hashdos-exploration
-    chapter: လက်တွေ့ Lab အပိုင်း ၁ — Normal Keys vs HashDoS Attack ကို မျက်မြင် စမ်းသပ်မယ်
-    narration: >-
-      [[mark:l1-open]] ညာဘက် Live Lab မှာ Bucket ၈ ခု m ၈ ကို ကြည့်ပါ။ Normal Keys ၈ ခု —
-      ၁၇၊ ၂၆၊ ၃၅ ကနေ ၈၀ အထိ ဝင်နေချိန်မှာ Naive k mod 8 ဟာ Bucket တိုင်း ၁ ခုစီ ညီညာစွာ ကျနေပြီး
-      MAX CHAIN ၁ O of 1 ဖြစ်နေပါတယ်။ ဒါကြောင့် unit test ရိုးရိုးလေးတွေနဲ့ စမ်းရင် Naive hash
-      ဟာ အရမ်းကောင်းနေသယောင် ထင်ရတတ်ပါတယ်။
-      [[mark:l1-adv]] အခု Adversary times 8 ခလုတ် — ၈၊ ၁၆၊ ၂၄ ကနေ ၆၄ အထိ ၈ ရဲ့ ဆတိုးကိန်းတွေကို
-      နှိပ်ကြည့်လိုက်မယ်။ ကြည့်လိုက်ပါ — Key ၈ ခုလုံး Bucket 0 တစ်ခုတည်းထဲ အနီရောင် တိုင်ကြီး
-      စုပုံသွားပြီး MAX CHAIN 8 DOS ဖြစ်သွားပါပြီ။ ကျန် Bucket ၇ ခုလုံး လုံးဝ ဗလာ ဖြစ်နေပါတယ်။
-      Production server မှာ key ၆၅,၀၀၀ ပို့လိုက်ရင် အဲဒီလို linked-list တစ်ချောင်းတည်း ရှည်ထွက်ပြီး
-      O of n squared နဲ့ CPU ၁၀၀ ရာခိုင်နှုန်း ရပ်သွားတာပါ။
-      [[mark:l1-code]] ဘယ်ဘက် algorithm.js ကို ကြည့်ပါ — naiveHash ဟာ key mod m တစ်ကြောင်းတည်းမို့
-      Adversary က m ကို ခန့်မှန်းမိတာနဲ့ အလွယ်တကူ ဖြိုချနိုင်ပါတယ်။ အခု Carter-Wegman Universal
-      Hash နဲ့ ပြန်တိုက်ထုတ်ကြမယ်။
-    sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 11.2–11.3 (Chaining vs Adversarial Key Distribution)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - { id: open-algo, type: workspace.openFile, at: { mark: l1-open }, path: algorithm.js }
-      - {
-          id: pt-buckets,
-          type: preview.point,
-          at: { mark: l1-open },
-          target: { by: testId, value: buckets-panel },
-        }
+        at:
+          afterAction: expect-lab-title
+      - at:
+          mark: oneCard
+        id: at-oneCard
+        type: preview.point
+        target:
+          by: testId
+          value: bucket-1
+      - at:
+          mark: longest
+        id: at-longest
+        type: preview.point
+        target:
+          by: testId
+          value: health-badge
       - id: click-adv1
         type: preview.click
-        at: { mark: l1-adv }
+        at:
+          mark: replace
         timeoutMs: 5000
-        target: { by: testId, value: keys-adv-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
+        target:
+          by: testId
+          value: keys-adv-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
       - id: expect-dos
         type: expect.preview
-        at: { afterAction: click-adv1 }
+        at:
+          afterAction: click-adv1
         timeoutMs: 5000
-        target: { by: testId, value: health-badge }
+        target:
+          by: testId
+          value: health-badge
         textContains: "MAX CHAIN: 8"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - id: sel-naive
-        type: editor.select
-        at: { mark: l1-code }
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: stack
+        id: at-stack
+        type: preview.point
         target:
-          file: algorithm.js
-          text: "export function naiveHash(key, m = TABLE_M) {"
-          occurrence: 1
-
-  - id: live-universal-hash-code
-    chapter: လက်တွေ့ Lab အပိုင်း ၂ — Carter–Wegman Universal Hash ဖြည့်ရေးပြီး HashDoS ချေဖျက်မယ်
-    narration: >-
-      [[mark:l2-sel]] အခု ဘယ်ဘက် algorithm.js ထဲက universalHash ဖန်ရှင်ကို ကြည့်ပါ။ အပေါ်မှာ
-      PRIME_P ၁၀၁၊ HASH_A ၃၇ နဲ့ HASH_B ၁၉ ကို သတ်မှတ်ထားပြီးသားပါ။
-      [[mark:l2-type]] CLRS အခန်း ၁၁ ဒသမ ၃ ဒသမ ၃ အတိုင်း a times key plus b mod p ပြီးမှ mod m
-      ပြန်ပေးတဲ့ Carter-Wegman ၁ ကြောင်းတည်း ကုဒ်ကို အခုပဲ တိုက်ရိုက် ထည့်ရေးလိုက်မယ်။
-      [[mark:l2-re-adv]] Preview ပြန်တက်လာပြီဆိုတော့ ခုနက HashDoS ဖြစ်စေခဲ့တဲ့ Adversary times 8
-      keys ၈ ခုလုံးကို ပြန်ရွေးလိုက်မယ်။
-      [[mark:l2-uni]] ပြီးရင် Universal Hash ခလုတ်ကို နှိပ်ကြည့်လိုက်မယ်။ [[mark:l2-res]] ကြည့်လိုက်ပါ။
-      ခုနက Bucket 0 တစ်ခုတည်းထဲ စုပုံခဲ့တဲ့ Adversary key ၈ ခုလုံး ခုနက လက်တွက်ပြတဲ့အတိုင်း
-      Bucket 4 မှာ ၈ နဲ့ ၃၂၊ Bucket 5 မှာ ၁၆ နဲ့ ၄၀၊ ကျန်တဲ့ Bucket တွေမှာ ၁ ခုစီ ပြန့်သွားပြီး
-      MAX CHAIN ၂ — O of 1 ပြန်ဖြစ်သွားပါပြီ။
+          by: testId
+          value: bucket-0
+      - at:
+          mark: cost
+        id: at-cost
+        type: preview.point
+        target:
+          by: testId
+          value: health-badge
+      - at:
+          mark: density
+        id: at-density
+        type: slide.show
+        slideId: circle
+      - at:
+          mark: flat
+        id: at-flat
+        type: slide.point
+        target:
+          x: 0.34125
+          y: 0.38556
+          width: 0.5625
+          height: 0.11667
+      - at:
+          mark: packed
+        id: at-packed
+        type: slide.point
+        target:
+          x: 0.34125
+          y: 0.64333
+          width: 0.06375
+          height: 0.11667
+  - id: mix
+    chapter: ကတ်တွေကို မပြောင်းဘဲ နေရာပြောင်းမယ်
+    narration: |
+      [[mark:rule]] ကတ်နံပါတ်တွေ ပြောင်းပစ်လို့တော့ မရဘူး။ အံဆွဲရွေးတဲ့ စည်းကမ်းကိုပဲ ပြောင်းကြည့်မယ်။ ဒီနမူနာမှာ ကတ်နံပါတ်အားလုံး ကိန်းပြည့်ဖြစ်ပြီး သုညကနေ ၁၀၀ အတွင်းမှာ ရှိတယ်။
+      [[mark:first]] နံပါတ်ကို ၃၇ နဲ့ မြှောက်၊ ၁၉ ပေါင်းပြီး ၁၀၁ နဲ့ စားတဲ့ အကြွင်း ယူမယ်။ ၁၀၁ က ဒီနံပါတ်တွေအားလုံးထက် ကြီးတဲ့ သုဒ္ဓကိန်းပါ။
+      [[mark:then]] အဲဒီ အကြွင်းကိုမှ ၈ နဲ့ ထပ်စားပြီး ကျန်တဲ့ အကြွင်းကို အံဆွဲနံပါတ် လုပ်မယ်။ နှစ်ခါခွဲတွက်လိုက်ရင် ၈ ရဲ့ ဆတိုးကိန်းတွေကရော အတူတူပဲ ကျန်ဦးမလား။
+      [[mark:mix]] အံဆွဲ သုညမှာ ရှိခဲ့တဲ့ ကတ် ၈ ကိုပဲ အရင် လိုက်ကြည့်ပါ။
+      [[mark:multiply]] သုံးဆယ့်ခုနစ် ရှစ်လီ ၂၉၆။ ၁၉ ပေါင်းတော့ ၃၁၅။
+      [[mark:wrap]] ၁၀၁ သုံးလုံး ဖယ်လိုက်ရင် ၁၂ ကျန်မယ်။
+      [[mark:drawer]] ၁၂ ကို ၈ နဲ့ စားရင် ၄ ကြွင်းတယ်။ ဒါဆို အံဆွဲ ၄ မှာ ကတ် ၈ ကို ပြန်တွေ့ရမယ်။
+      [[mark:step]] အလယ်က ၁၀၁ နဲ့ စားတဲ့အဆင့်ကို ချန်ခဲ့ရင် ၈ ရဲ့ ဆတိုးကိန်းတွေကို မြှောက်ပြီး ၁၉ ပေါင်းထားတာတွေက ၈ နဲ့ စားတိုင်း ၃ ပဲ ကြွင်းဦးမှာ။
     sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 11.3.3 (Carter–Wegman Universal Hash Implementation)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
+      - title: Dasgupta, Papadimitriou & Vazirani — Algorithms, §1.5 · Universal hashing
+        url: https://people.eecs.berkeley.edu/~vazirani/algorithms/chap1.pdf
     actions:
-      - id: sel-uni
-        type: editor.select
-        at: { mark: l2-sel }
+      - at:
+          mark: rule
+        id: at-rule
+        type: slide.show
+        slideId: rule
+      - at:
+          mark: first
+        id: at-first
+        type: slide.point
+        target:
+          x: 0.42787
+          y: 0.55811
+          width: 0.38926
+          height: 0.08711
+      - at:
+          mark: then
+        id: at-then
+        type: slide.point
+        target:
+          x: 0.45948
+          y: 0.74922
+          width: 0.32605
+          height: 0.08711
+      - id: leave-mix
+        type: slide.close
+        at:
+          mark: mix
+      - at:
+          mark: mix
+        id: at-mix
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - mix-title
+        drawMs: 670
+      - at:
+          mark: multiply
+        id: at-multiply
+        type: whiteboard.apply
+        upsertIds:
+          - mix-step1
+          - mix-step1-1
+          - mix-step1-2
+        drawMs: 1275
+      - at:
+          mark: wrap
+        id: at-wrap
+        type: whiteboard.apply
+        upsertIds:
+          - mix-step2
+          - mix-step2-1
+        drawMs: 850
+      - at:
+          mark: drawer
+        id: at-drawer
+        type: whiteboard.apply
+        upsertIds:
+          - mix-step3
+          - mix-step3-1
+          - mix-step3-2
+        drawMs: 1275
+      - at:
+          mark: step
+        id: at-step
+        type: whiteboard.point
+        target:
+          assetId: mix-step2
+  - id: compare
+    chapter: အံဆွဲ ၄ ကို လိုက်ကြည့်မယ်
+    narration: |
+      [[mark:back]] အရင်အတိုင်း ကတ်ရှစ်ကတ်ပဲ သုံးမယ်။ code ထဲမှာ လိပ်စာထုတ်ပေးတဲ့ နေရာကို ကြည့်ပါ။
+      [[mark:direct]] အရင်က key ကို တန်းစားပြီး အကြွင်းယူတယ်။
+      [[mark:empty]] အခု ဒုတိယနည်းအတွက် ဖြေစရာ နေရာ ချန်ထားတယ်။ ပထမ အကြွင်းနဲ့ နောက်ဆုံး လိပ်စာကို ခွဲရေးမယ်။
+      [[mark:type]] မြှောက်ဖော်နဲ့ ပေါင်းဖော်ကို သတ်မှတ်ထားပြီးသား။ ကြားတန်ဖိုးကို အရင် ထုတ်လိုက်မယ်။
+      [[mark:again]] ဒီ ဒုတိယအကြွင်းကမှ ဇယားထဲ တကယ်သွားရမယ့် လိပ်စာပါ။ ကတ် ၈ အတွက် ၄ လို့ တွက်ထားတာ မှတ်မိသေးလား။
+      [[mark:same]] ဆတိုးကိန်း ရှစ်ခုကို အရင် ပြန်ရွေးမယ်။ နည်းဟောင်းနဲ့ဆို တစ်တိုင်တည်းမှာ ရှစ်ခု။
+      [[mark:switch]] အခု Mixed ကို နှိပ်ပြီး နည်းအသစ် ပြောင်းလိုက်တယ်။ အံဆွဲ ၄ ထဲမှာ ဘယ်သူတွေ ရှိသလဲ။
+      [[mark:pair]] ကတ် ၈ က တွက်ထားတဲ့အတိုင်း ဒီမှာပါ။ ကတ် ၃၂ လည်း ရောက်နေတယ်။ တိုက်ဆိုင်တာ အကုန် ပျောက်မသွားဘူး။
+      [[mark:max]] ဒီကတ်တွေ၊ ဒီစည်းကမ်းနဲ့ အရှည်ဆုံးက ၂ ဖြစ်သွားတယ်။ အမြဲ နှစ်ခါပဲ စစ်ရမယ်လို့တော့ ဒီကနေ ကောက်ချက်ချလို့ မရဘူး။
+    sources:
+      - title: MIT OpenCourseWare — 6.046J, lecture 8 · Universal and perfect hashing
+        url: https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/5e4c05ec33ad4e733c1e6a247f21d1de_MIT6_046JS15_lec08.pdf
+      - title: Dasgupta, Papadimitriou & Vazirani — Algorithms, §1.5 · Universal hashing
+        url: https://people.eecs.berkeley.edu/~vazirani/algorithms/chap1.pdf
+    actions:
+      - id: leave-back
+        type: whiteboard.apply
+        at:
+          mark: back
+        open: false
+      - at:
+          mark: direct
+        id: at-direct
+        type: editor.point
         target:
           file: algorithm.js
-          text: "export function universalHash(key, m = TABLE_M) {"
+          text: key % m;
+          occurrence: 1
+      - at:
+          mark: empty
+        id: at-empty
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: slot = null;
           occurrence: 1
       - id: type-uni
         type: editor.type
-        at: { mark: l2-type }
+        at:
+          mark: type
         cadence: block
         target:
           file: algorithm.js
-          after: "export function universalHash(key, m = TABLE_M) {\n"
+          after: |2
+              let slot = null;
           occurrence: 1
-        text: "  return ((HASH_A * key + HASH_B) % PRIME_P) % m;\n"
+        text: |2
+            const mixed = (HASH_A * key + HASH_B) % PRIME_P;
+            slot = mixed % m;
+      - id: check-edit-1
+        type: expect.file
+        at:
+          afterAction: type-uni
+        path: algorithm.js
+        contains: |-
+          const mixed = (HASH_A * key + HASH_B) % PRIME_P;
+            slot = mixed % m;
       - id: expect-reload
         type: expect.preview
-        at: { afterAction: type-uni }
+        at:
+          afterAction: check-edit-1
         timeoutMs: 8000
-        target: { by: testId, value: lab-title }
-        textContains: "HashDoS"
-        retry: { maxAttempts: 3, delayMs: 500 }
-      - id: click-adv2
-        type: preview.click
-        at: { mark: l2-re-adv }
-        timeoutMs: 5000
-        target: { by: testId, value: keys-adv-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
-      - id: click-uni
-        type: preview.click
-        at: { mark: l2-uni }
-        timeoutMs: 5000
-        target: { by: testId, value: hash-uni-btn }
-        retry: { maxAttempts: 1, delayMs: 0 }
-      - id: expect-uni-2
-        type: expect.preview
-        at: { afterAction: click-uni }
-        timeoutMs: 5000
-        target: { by: testId, value: health-badge }
-        textContains: "MAX CHAIN: 2"
-        retry: { maxAttempts: 3, delayMs: 250 }
-      - {
-          id: pt-res,
-          type: preview.point,
-          at: { mark: l2-res },
-          target: { by: testId, value: buckets-panel },
-        }
-
-  - id: open-addressing-engineering
-    chapter: Senior Engineer အမြင် — Linear Probing၊ SwissTable နဲ့ SipHash
-    narration: >-
-      [[mark:s3-open]] Python dict၊ Rust HashMap နဲ့ Go map တွေရဲ့ အတွင်းပိုင်းမှာ
-      Senior Engineer တွေ ဘယ်လို ဒီဇိုင်းထုတ်ထားသလဲ ၃ ချက် ကြည့်ကြမယ်။
-      [[mark:s3-oa]] ပထမ — CLRS အခန်း ၁၁ ဒသမ ၄ နဲ့ Knuth အတွဲ ၃ အခန်း ၆ ဒသမ ၄ က Open Addressing
-      နဲ့ Linear Probing ပါ။ Linked-List chaining ဟာ pointer လိုက်ဖတ်ရလို့ Cache miss များပြီး၊
-      Linear Probing ကတော့ ကပ်လျက် array slot တွေကို ဆက်တိုက်ဖတ်လို့ CPU L1 cache hit မြင့်ပါတယ်။
-      ဒါပေမဲ့ Load factor ၀ ဒသမ ၇ ကျော်ရင် Primary Clustering ဖြစ်လို့ table ကို နှစ်ဆ Resize
-      လုပ်ပေးရပါတယ်။
-      [[mark:s3-swiss]] ဒုတိယ — Robin Hood Hashing နဲ့ Google SwissTable — Rust hashbrown ပါ။
-      SIMD 16-byte metadata ကို သုံးပြီး Slot ၁၆ ခုကို CPU instruction တစ်ချက်တည်းနဲ့ ပြိုင်စစ်နိုင်ပါတယ်။
-      [[mark:s3-sip]] တတိယ — Python၊ Rust နဲ့ Go အားလုံးဟာ Process စတိုင်း Random secret seed
-      ပါတဲ့ SipHash ကို default သုံးပြီး HashDoS ကို အမြစ်ဖြတ် ကာကွယ်ထားကြပါတယ်။ Open Addressing
-      မှာ Delete လုပ်ရင်လည်း ဗလာမထားဘဲ DELETED tombstone marker ထားရတာကို အမြဲ သတိရပါ။
-    sources:
-      - {
-          title: "CLRS 4th ed. — Ch. 11.4 (Open Addressing & Linear Probing)",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-      - {
-          title: "Donald E. Knuth — TAOCP Vol. 3, §6.4 (Hashing & Linear Probing)",
-          url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html",
-        }
-      - {
-          title: "Steven S. Skiena — The Algorithm Design Manual, 3rd ed., Ch. 3.7 (Hashing)",
-          url: "https://www.algorist.com/",
-        }
-    actions:
-      - {
-          id: show-s3,
-          type: slide.show,
-          at: { mark: s3-open },
-          slideId: s3-open-addressing-production,
-        }
-      - { id: pt-s3-1, type: slide.point, at: { mark: s3-oa }, target: { x: 0.20, y: 0.56 } }
-      - { id: pt-s3-2, type: slide.point, at: { mark: s3-swiss }, target: { x: 0.50, y: 0.56 } }
-      - { id: pt-s3-3, type: slide.point, at: { mark: s3-sip }, target: { x: 0.80, y: 0.56 } }
-
-  - id: recap-and-handover
-    chapter: Module 2 အနှစ်ချုပ်နဲ့ ကိုယ်တိုင် စမ်းသပ်ရမယ့် လေ့ကျင့်ခန်း
-    narration: >-
-      [[mark:s4-open]] ဂုဏ်ယူပါတယ် ခင်ဗျာ။ သင်ခန်းစာ ၈ ပြီးဆုံးသွားတာနဲ့ Module 2 တစ်ခုလုံး —
-      Randomized QuickSort၊ Linear Selection၊ Binary Heaps နဲ့ Hashing Theory ကို သင်္ချာအခြေခံကနေ
-      Production အဆင့်အထိ အောင်မြင်စွာ ပြီးမြောက်သွားပါပြီ။
-      [[mark:s4-12]] ဒီနေ့ အနှစ်ချုပ် — Indicator Variables နဲ့ Expected Chain Length alpha
-      သက်သေပြချက်၊ ပြီးတော့ HashDoS ကို ဖြိုခွဲတဲ့ Carter-Wegman Universal Hashing ပါ။
-      [[mark:s4-34]] နောက်ပြီး Worst-Case O of 1 Lookup နဲ့ O of n Space ရတဲ့ FKS 2-Level Perfect
-      Hashing နဲ့ Linear Probing၊ SwissTable၊ SipHash တို့ ဖြစ်ပါတယ်။
-      [[mark:s4-try]] အခု ဒီနေရာမှာ Pause လုပ်ပြီး algorithm.js ထဲက HASH_A ၃၇ နဲ့ HASH_B ၁၉ ကို
-      တခြား ကျပန်းကိန်းတွေ ပြောင်းပြီး Adversary keys ပေါ် စမ်းကြည့်ပါ။ [[mark:s4-next]] Module 3
-      သင်ခန်းစာ ၉ မှာတော့ Robert Tarjan ရဲ့ Amortized Analysis — Aggregate၊ Accounting နဲ့
-      Potential Method Φ ကို သုညကနေ စတင် လေ့လာသွားကြမယ် ခင်ဗျာ။
-    sources:
-      - {
-          title: "CLRS 4e Ch. 11 · Mitzenmacher & Upfal Ch. 5 & 15 · Knuth TAOCP §6.4 · Skiena Ch. 3.7",
-          url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
-        }
-    actions:
-      - { id: show-s4, type: slide.show, at: { mark: s4-open }, slideId: s4-recap }
-      - { id: pt-s4-12, type: slide.point, at: { mark: s4-12 }, target: { x: 0.27, y: 0.44 } }
-      - { id: pt-s4-34, type: slide.point, at: { mark: s4-34 }, target: { x: 0.27, y: 0.72 } }
-      - { id: close-s4, type: slide.close, at: { mark: s4-try } }
-      - id: sel-try
-        type: editor.select
-        at: { mark: s4-try }
+        target:
+          by: testId
+          value: lab-title
+        textContains: Bucket Chains
+        retry:
+          maxAttempts: 3
+          delayMs: 500
+      - at:
+          mark: again
+        id: at-again
+        type: editor.point
         target:
           file: algorithm.js
-          text: "export const HASH_A = 37;"
+          text: mixed % m
           occurrence: 1
-      - id: expect-file-uni
+      - id: click-adv2
+        type: preview.click
+        at:
+          mark: same
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: keys-adv-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: click-uni
+        type: preview.click
+        at:
+          mark: switch
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: hash-uni-btn
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: expect-uni-2
+        type: expect.preview
+        at:
+          afterAction: click-uni
+        timeoutMs: 5000
+        target:
+          by: testId
+          value: health-badge
+        textContains: "MAX CHAIN: 2"
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - at:
+          mark: pair
+        id: at-pair
+        type: preview.point
+        target:
+          by: testId
+          value: bucket-4
+      - at:
+          mark: max
+        id: at-max
+        type: preview.point
+        target:
+          by: testId
+          value: health-badge
+  - id: average
+    chapter: ဘာကို ပျမ်းမျှယူတာလဲ
+    narration: |
+      [[mark:sample]] ဒီ ၃၇ ကို အမြဲထားတဲ့အခါ ဒါဟာ စည်းကမ်းတစ်ခုတည်းပဲ။ Universal hashing ရဲ့ အာမခံချက်က စည်းကမ်း အများကြီးထဲက ဘယ်လို ရွေးသလဲဆိုတာနဲ့ ဆိုင်တယ်။
+      [[mark:choose]] ကတ်နံပါတ်တွေကို အရင် သတ်မှတ်ထားမယ်။ ပြီးမှ မြှောက်ဖော်ကို ၁ ကနေ ၁၀၀၊ ပေါင်းဖော်ကို သုညကနေ ၁၀၀ အတွင်း တစ်ခုနဲ့တစ်ခု မမှီဘဲ ကျပန်း အခွင့်အရေးတူ ရွေးမယ်။
+      [[mark:rival]] အံဆွဲ m လုံး ရှိရင် ကိုယ်ရှာတဲ့ကတ်နဲ့ တခြားကတ် တစ်ခု တစ်နေရာတည်း ရောက်နိုင်ခြေ အများဆုံးက m ပုံတစ်ပုံ။ ဒီလို ကန့်ပေးနိုင်တာကို universal လို့ ခေါ်တယ်။
+      [[mark:others]] ကတ် n ကတ်မှာ ကိုယ့်ကတ် ဖယ်လိုက်ရင် ကျန်တာ n ထဲက ၁ နုတ်သလောက်။ ကိုယ်နဲ့ အတူကျမယ့် ကတ်တွေကို တစ်ကတ်ချင်း ရေကြည့်မယ်။
+      [[mark:sum]] တစ်ကတ်ချင်းစီရဲ့ ဖြစ်နိုင်ခြေ ပေါင်းပြီး ကိုယ်တိုင်အတွက် ၁ ပြန်ထည့်ပေးမယ်။ ဒါက ကိုယ်ရှာတဲ့ တန်းရဲ့ မျှော်မှန်းအရှည်ကို အပေါ်က ကန့်ပေးတယ်။
+      [[mark:constant]] Load factor ကို အကန့်အသတ်ထဲ ထားပေးနိုင်ရင် မျှော်မှန်း ရှာချိန်က ကိန်းသေအဆင့်မှာ ထိန်းလို့ရမယ်။
+      [[mark:expect]] ဒီဖြစ်နိုင်ခြေကို ဇယားအတွက် စည်းကမ်း ရွေးတဲ့အခါမှာ တွက်တာ။ ကတ်တစ်ကတ် ထုတ်တိုင်း စည်းကမ်း အသစ်ရွေးရင် အရင်က သိမ်းထားတာ ပြန်ရှာမတွေ့ဘူးလေ။
+    sources:
+      - title: Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms, 4e, ch. 11 · Chaining and hash functions
+        url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+      - title: MIT OpenCourseWare — 6.046J, lecture 8 · Universal and perfect hashing
+        url: https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/5e4c05ec33ad4e733c1e6a247f21d1de_MIT6_046JS15_lec08.pdf
+    actions:
+      - at:
+          mark: sample
+        id: at-sample
+        type: editor.point
+        target:
+          file: algorithm.js
+          text: HASH_A = 37
+          occurrence: 1
+      - at:
+          mark: choose
+        id: at-choose
+        type: whiteboard.apply
+        open: true
+        clear: true
+        upsertIds:
+          - expected-title
+        drawMs: 670
+      - at:
+          mark: rival
+        id: at-rival
+        type: whiteboard.apply
+        upsertIds:
+          - expected-step1
+          - expected-step1-1
+          - expected-step1-2
+        drawMs: 1275
+      - at:
+          mark: others
+        id: at-others
+        type: whiteboard.apply
+        upsertIds:
+          - expected-step2
+          - expected-step2-1
+        drawMs: 850
+      - at:
+          mark: sum
+        id: at-sum
+        type: whiteboard.apply
+        upsertIds:
+          - expected-step3
+          - expected-step3-1
+        drawMs: 850
+      - at:
+          mark: constant
+        id: at-constant
+        type: whiteboard.apply
+        upsertIds:
+          - expected-step4
+          - expected-step4-1
+          - expected-step4-2
+        drawMs: 1275
+      - at:
+          mark: expect
+        id: at-expect
+        type: whiteboard.point
+        target:
+          assetId: expected-step1
+  - id: static
+    chapter: ကတ်စာရင်း မပြောင်းတော့ရင်
+    narration: |
+      [[mark:fixed]] လက်ရှိ စာကြည့်တိုက်မှာ ထုတ်ပြီးသား ကတ်နံပါတ်တွေကိုပဲ အမြဲ သုံးမယ်။ အသစ်လည်း ထပ်မဝင်တော့ဘူး ဆိုပါစို့။ ဒီအခါ ကြိုတင် ပြင်ဆင်ခ ပိုပေးပြီး ရှာရတာ သက်သာအောင် လုပ်လို့ရတယ်။
+      [[mark:sameagain]] အံဆွဲ ၄ မှာ ၈ နဲ့ ၃၂ တိုက်နေတုန်း။ တွဲထားမယ့်အစား ဒီအံဆွဲအတွက်ပဲ ဒုတိယ ဇယားလေးတစ်ခု ထပ်လုပ်မယ်။
+      [[mark:space]] ကတ်နှစ်ကတ်ဆို နှစ်ရဲ့ နှစ်ထပ်၊ နေရာလေးခု ယူထားတယ်။ ဒီနှစ်ကတ်ကို အတူတူ မချပေးတဲ့ နည်းတစ်ခုကို ဇယားတည်ဆောက်ချိန်မှာ ရှာထားမယ်။
+      [[mark:address]] ဥပမာ ၈ နဲ့ အရင်စားပြီး ရလာတဲ့ ကိန်းပြည့်ကို ၄ နဲ့ စားထားတဲ့ အကြွင်း သုံးရင် ၃၂ က သုည၊ ၈ က တစ်မှာ ကျမယ်။ နောက်မှ ရှာရင် နှစ်ဆင့်ပဲ လိုတော့တယ်။
+      [[mark:name]] အဲဒီလို တစ်အုပ်ချင်း သီးသန့် နေရာချပြီး တိုက်ဆိုင်မှု မရှိအောင် လုပ်တဲ့ နည်းတစ်ခုက FKS perfect hashing ပါ။ ဇယားအသေးတွေရဲ့ စုစုပေါင်း နေရာ မကြီးလွန်းအောင် ပထမအဆင့် စည်းကမ်းကိုလည်း ရွေးရတယ်။
+    sources:
+      - title: MIT OpenCourseWare — 6.046J, lecture 8 · Universal and perfect hashing
+        url: https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/5e4c05ec33ad4e733c1e6a247f21d1de_MIT6_046JS15_lec08.pdf
+    actions:
+      - id: leave-fixed
+        type: whiteboard.apply
+        at:
+          mark: fixed
+        open: false
+      - at:
+          mark: fixed
+        id: at-fixed
+        type: slide.show
+        slideId: fixed
+      - at:
+          mark: sameagain
+        id: at-sameagain
+        type: slide.point
+        target:
+          x: 0.52812
+          y: 0.35722
+          width: 0.18875
+          height: 0.10667
+      - at:
+          mark: space
+        id: at-space
+        type: slide.point
+        target:
+          x: 0.49108
+          y: 0.55811
+          width: 0.26284
+          height: 0.08711
+      - at:
+          mark: address
+        id: at-address
+        type: slide.point
+        target:
+          x: 0.43
+          y: 0.73944
+          width: 0.385
+          height: 0.10667
+  - id: empty
+    chapter: နေရာလွတ်က ဘာပြောတာလဲ
+    narration: |
+      [[mark:linear]] တစ်တန်းတည်း မသိမ်းဘဲ နေရာ မအားရင် နောက်တစ်ကွက်ချင်း လိုက်ရှာတဲ့ နည်းလည်း ရှိတယ်။ A၊ B၊ C သုံးခုလုံး ပထမအကွက်ကနေ စ ရှာရတယ် ဆိုပါစို့။
+      [[mark:hole]] B ကို ဖျက်တော့ အလယ်က အကွက်ကို တစ်ခါမှ မသုံးဖူးတဲ့ အကွက်လို လွတ်ထားမိရင် C ကို ရှာတဲ့အခါ ဘာဖြစ်မလဲ။
+      [[mark:lost]] C က အဲဒီနောက်မှာ ကျန်ခဲ့တယ်။ အလွတ်တွေ့တာနဲ့ ရပ်ရင် လွတ်သွားမယ်။ ဒီလိုနည်းမှာ ဖျက်ပြီးသားလို့ အမှတ်အသား ထားပေးရင် ဆက်ရှာရမယ်ဆိုတာ သိတယ်။
+    sources:
+      - title: MIT OpenCourseWare — 6.046J, lecture 8 · Universal and perfect hashing
+        url: https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/5e4c05ec33ad4e733c1e6a247f21d1de_MIT6_046JS15_lec08.pdf
+    actions:
+      - at:
+          mark: linear
+        id: at-linear
+        type: slide.show
+        slideId: delete
+      - at:
+          mark: hole
+        id: at-hole
+        type: slide.point
+        target:
+          x: 0.47906
+          y: 0.635
+          width: 0.09062
+          height: 0.13333
+      - at:
+          mark: lost
+        id: at-lost
+        type: slide.point
+        target:
+          x: 0.57719
+          y: 0.635
+          width: 0.09062
+          height: 0.13333
+  - id: trial
+    chapter: အံဆွဲလိပ်စာ နှစ်ခု
+    narration: |
+      [[mark:trial]] စာကြည့်တိုက်က အံဆွဲနည်း နှစ်နည်းကို ကိုယ်တိုင် နှိုင်းကြည့်မယ်။
+      [[mark:open]] ကတ် ၃၂ ကို ရှာပါ။ ကတ် ၈ နဲ့ အံဆွဲ တူသလား။ နည်းဟောင်းနဲ့ရော နည်းအသစ်နဲ့ပါ အရင် မှန်းကြည့်ပါ။
+      [[mark:check]] ပထမ လိပ်စာက တိုက်ရိုက် စားတဲ့အကြွင်း။ ဒုတိယက နှစ်ဆင့်တွက်ထားတဲ့ လိပ်စာ။
+      [[mark:answer]] သုညနဲ့ ၄။ ဒီကတ်နှစ်ကတ်က နှစ်နည်းစလုံးမှာ အတူတူ ကျတယ်။
+      [[mark:change]] ဒီမှာ ရပ်ပြီး ၃၂ ကို ၂၄ ပြောင်းပါ။ ဘယ်လိပ်စာက ရွှေ့သွားသလဲ။ စာရင်းတစ်ခုလုံးအတွက် စဉ်းစားတဲ့အခါ ပျမ်းမျှ ဘယ်လောက်ရှိလဲဆိုတာနဲ့ ဘယ်တန်း အရှည်ဆုံးလဲဆိုတာ ခွဲကြည့်ပါ။
+    sources:
+      - title: Dasgupta, Papadimitriou & Vazirani — Algorithms, §1.5 · Universal hashing
+        url: https://people.eecs.berkeley.edu/~vazirani/algorithms/chap1.pdf
+    actions:
+      - id: leave-trial
+        type: slide.close
+        at:
+          mark: trial
+      - id: open-trial
+        type: workspace.openFile
+        path: try.js
+        at:
+          mark: trial
+          offsetMs: 1250
+      - id: click-try-case
+        type: preview.click
+        at:
+          mark: open
+        target:
+          by: testId
+          value: try-case
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-input
+        type: expect.preview
+        at:
+          afterAction: click-try-case
+        target:
+          by: testId
+          value: try-input
+        textContains: "32"
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: click-try-check
+        type: preview.click
+        at:
+          mark: check
+        target:
+          by: testId
+          value: try-check
+        timeoutMs: 5000
+        retry:
+          maxAttempts: 1
+          delayMs: 0
+      - id: verify-try-result
+        type: expect.preview
+        at:
+          afterAction: click-try-check
+        target:
+          by: testId
+          value: try-result
+        textContains: 0 / 4
+        timeoutMs: 8000
+        retry:
+          maxAttempts: 3
+          delayMs: 250
+      - id: check-input
         type: expect.file
-        at: { afterAction: sel-try }
-        path: algorithm.js
-        contains: "((HASH_A * key + HASH_B) % PRIME_P) % m;"
-
+        at:
+          afterAction: verify-try-result
+        path: try.js
+        contains: card = 32
+      - at:
+          mark: answer
+        id: at-answer
+        type: preview.point
+        target:
+          by: testId
+          value: try-result
+      - at:
+          mark: change
+        id: at-change
+        type: editor.point
+        target:
+          file: try.js
+          text: 32;
+          occurrence: 1
 checks:
-  - { type: timing.p95Ms, max: 300 }
+  - type: timing.p95Ms
+    max: 300
