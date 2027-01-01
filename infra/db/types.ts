@@ -234,8 +234,7 @@ type PlaylistCardColumns = Pick<
 
 /**
  * The public playlist card (author profile, search, gallery). Its rows count
- * published members only (PUBLISHED_LESSON_COUNT_SUBQUERY in
- * playlistQueries.ts), matching what the public playlist page shows.
+ * published members only, matching what the public playlist page shows.
  */
 export function playlistRowToPlaylistSummary(row: PlaylistCardColumns): PlaylistSummary {
   return {

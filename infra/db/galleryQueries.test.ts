@@ -63,6 +63,19 @@ async function cards(db: D1Database, page = 0, pageSize = 12): Promise<string[]>
 }
 
 describe("listGalleryCards", () => {
+  it("walks the card order index without sorting the catalog or scanning the members", async () => {
+    const statements: string[] = [];
+    const { db, sqlite } = openSqliteD1({ onStatement: (sql) => statements.push(sql) });
+    await listGalleryCards(db, 0, 12);
+    const plan = sqlite
+      .prepare(`EXPLAIN QUERY PLAN ${statements[0]}`)
+      .all()
+      .map(({ detail }) => String(detail));
+    expect(plan).toContainEqual(expect.stringContaining("idx_gallery_order"));
+    expect(plan).toContainEqual(expect.stringContaining("idx_playlist_lessons_order"));
+    expect(plan.join("\n")).not.toMatch(/TEMP B-TREE|SCAN (lessons|playlist_lessons)/);
+  });
+
   it("shows a playlist in place of the lessons it holds, and the other lessons on their own", async () => {
     const db = createDb(
       [
@@ -152,6 +165,62 @@ describe("listGalleryCards", () => {
     });
 
     expect(await cards(db)).toEqual(["playlist:list-rust", "playlist:list-basics"]);
+  });
+
+  it("keeps a draft private even if a stale gallery key points at it", async () => {
+    const db = createDb([{ id: "a", publishedAt: 0, status: "draft" }]);
+    await db.prepare("INSERT INTO gallery_cards VALUES ('lesson', 'a', 10, 1)").run();
+    expect(await cards(db)).toEqual([]);
+  });
+
+  it("updates every affected count and position on unpublish, republish and delete", async () => {
+    const db = createDb(
+      [
+        { id: "shared", publishedAt: 30 },
+        { id: "alone", publishedAt: 20 },
+        { id: "older", publishedAt: 10 },
+      ],
+      { a: ["shared", "older"], b: ["shared"] },
+    );
+    await db.prepare("UPDATE lessons SET status = 'draft' WHERE id = 'shared'").run();
+    expect(await cards(db)).toEqual(["lesson:slug-alone", "playlist:list-a"]);
+    expect((await listGalleryCards(db, 0, 12)).rows[1]).toMatchObject({
+      lesson_count: 1,
+      first_lesson_thumbnail: "media/lessons/older/thumb.webp",
+    });
+
+    await db.prepare("UPDATE lessons SET status = 'published' WHERE id = 'shared'").run();
+    expect(await cards(db)).toEqual(["playlist:list-b", "playlist:list-a", "lesson:slug-alone"]);
+    expect((await listGalleryCards(db, 0, 12)).rows[1]).toMatchObject({ lesson_count: 2 });
+    await db.prepare("UPDATE lessons SET published_at = 5 WHERE id = 'shared'").run();
+    expect(await cards(db)).toEqual(["lesson:slug-alone", "playlist:list-a", "playlist:list-b"]);
+
+    await db.prepare("DELETE FROM lessons WHERE id = 'shared'").run();
+    expect(await cards(db)).toEqual(["lesson:slug-alone", "playlist:list-a"]);
+    await db.prepare("DELETE FROM users WHERE id = 'owner'").run();
+    expect(await cards(db)).toEqual([]);
+  });
+
+  it("restores only the last membership's lesson and reads reordered covers live", async () => {
+    const db = createDb(
+      [
+        { id: "a", publishedAt: 30 },
+        { id: "b", publishedAt: 20 },
+      ],
+      { x: ["a", "b"], y: ["a"] },
+    );
+    await db.prepare("UPDATE playlist_lessons SET position = 3 WHERE lesson_id = 'a'").run();
+    await db.prepare("UPDATE lessons SET thumbnail = 'new.webp' WHERE id = 'b'").run();
+    expect((await listGalleryCards(db, 0, 12)).rows[1]).toMatchObject({
+      lesson_count: 2,
+      first_lesson_thumbnail: "new.webp",
+    });
+    await db.prepare("DELETE FROM playlist_lessons WHERE playlist_id = 'y'").run();
+    expect(await cards(db)).toEqual(["playlist:list-x"]);
+    await db.prepare("UPDATE playlist_lessons SET playlist_id = 'y' WHERE lesson_id = 'b'").run();
+    expect(await cards(db)).toEqual(["playlist:list-x", "playlist:list-y"]);
+    await db.prepare("DELETE FROM playlists WHERE id = 'x'").run();
+    expect(await cards(db)).toEqual(["lesson:slug-a", "playlist:list-y"]);
   });
 
   it("returns every card exactly once across pages, ties included", async () => {

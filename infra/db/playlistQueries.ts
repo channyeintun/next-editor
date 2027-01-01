@@ -8,29 +8,19 @@ import { MAX_PLAYLISTS_PER_OWNER } from "./ownerLimits";
 import { containsLikePattern, ownerCondition, type AuthorRef } from "./queries";
 import { isUniqueViolation } from "./uniqueViolation";
 
-// The outer playlist row's currently-published members: what every public
-// view of a playlist counts, shows and covers itself with. Exported, with the
-// count and the cover built on it, for the gallery's cards (galleryQueries.ts),
-// which show a playlist by the same rules.
-export const PUBLISHED_MEMBERS = `FROM playlist_lessons
-  JOIN lessons ON lessons.id = playlist_lessons.lesson_id
-  WHERE playlist_lessons.playlist_id = playlists.id AND lessons.status = 'published'`;
-
-// Shared subquery for PlaylistRowWithCount's first_lesson_thumbnail — the
-// lowest-position currently-published member's thumbnail, used as the
-// playlist's own cover image in the My Library card grid. Kept as one
-// constant (not copy-pasted) since every PlaylistRowWithCount producer below
-// must produce the exact same shape.
+// The cover follows the first currently published member, including after
+// a reorder or a thumbnail change. The gallery and owner views share it.
 export const FIRST_LESSON_THUMBNAIL_SUBQUERY = `(
-  SELECT lessons.thumbnail ${PUBLISHED_MEMBERS}
-  ORDER BY playlist_lessons.position ASC
+  SELECT thumbnail FROM gallery_members
+  WHERE playlist_id = playlists.id
+  ORDER BY position ASC
   LIMIT 1
 ) AS first_lesson_thumbnail`;
 
-// The public views' lesson_count, and their rule that a playlist with no
-// currently-published member is not shown at all (never an empty/all-draft card).
-export const PUBLISHED_LESSON_COUNT_SUBQUERY = `(SELECT COUNT(*) ${PUBLISHED_MEMBERS}) AS lesson_count`;
-const HAS_PUBLISHED_MEMBER = `EXISTS (SELECT 1 ${PUBLISHED_MEMBERS})`;
+// Migration 0020 keeps one card per playlist with at least one published member.
+const PUBLIC_PLAYLISTS = `SELECT playlists.*, cards.lesson_count, ${FIRST_LESSON_THUMBNAIL_SUBQUERY}
+       FROM playlists
+       JOIN gallery_cards AS cards ON cards.kind = 'playlist' AND cards.id = playlists.id`;
 
 // PlaylistRowWithCount's lesson_count for the owner's own views: every member,
 // published or not. The public profile counts published members only
@@ -199,10 +189,8 @@ export function publishedPlaylistsByOwnerStatement(
   const { sql, value } = ownerCondition(owner);
   return db
     .prepare(
-      `SELECT playlists.*, ${PUBLISHED_LESSON_COUNT_SUBQUERY},
-       ${FIRST_LESSON_THUMBNAIL_SUBQUERY}
-       FROM playlists
-       WHERE ${sql} AND ${HAS_PUBLISHED_MEMBER}
+      `${PUBLIC_PLAYLISTS}
+       WHERE ${sql}
        ORDER BY updated_at DESC`,
     )
     .bind(value);
@@ -218,11 +206,8 @@ export async function searchPublishedPlaylists(
 ): Promise<PlaylistRowWithCount[]> {
   const result = await db
     .prepare(
-      `SELECT playlists.*, ${PUBLISHED_LESSON_COUNT_SUBQUERY},
-       ${FIRST_LESSON_THUMBNAIL_SUBQUERY}
-       FROM playlists
+      `${PUBLIC_PLAYLISTS}
        WHERE (playlists.title LIKE ?1 ESCAPE '\\' OR playlists.description LIKE ?1 ESCAPE '\\')
-         AND ${HAS_PUBLISHED_MEMBER}
        ORDER BY (playlists.title LIKE ?1 ESCAPE '\\') DESC, playlists.updated_at DESC
        LIMIT ?2`,
     )

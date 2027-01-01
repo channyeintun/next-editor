@@ -94,6 +94,8 @@ authoritative schema. D1 currently holds:
 | --------------------------- | ---------------------------------------------------------------------------------------------- |
 | Identity                    | `users` (including public usernames) and revocable `sessions`                                  |
 | Published content           | `lessons`, `playlists`, and ordered `playlist_lessons` membership                              |
+| Gallery                     | `gallery_cards` holds public card sort keys and published member counts                        |
+| Upload quotas               | `media_objects` records keys and sizes, and `media_usage` totals bytes and objects per owner   |
 | Learning progress           | Private `lesson_completions` and explicitly shared snapshots in `shared_completions`           |
 | Collaboration control plane | rooms, members, invitations/claims, audit events, and asset metadata                           |
 | Studio narration            | `user_provider_credentials` (AES-256-GCM-encrypted AthanLab API keys), `provider_auth_breaker` |
@@ -101,6 +103,20 @@ authoritative schema. D1 currently holds:
 The public gallery reads only published lessons; owner-scoped routes expose
 drafts. D1 does **not** store the live Yjs update log or presence state. Room
 logs live in room-local Durable Object SQLite.
+
+Apply migrations `0019_media_usage.sql` and `0020_gallery_cards.sql` before
+deploying the Worker that reads these tables. They backfill existing data.
+Triggers keep both summaries in the same transaction as the original writes,
+including writes from the previous Worker. Bulk tools should update the base
+tables using ordinary inserts, updates, deletes or `ON CONFLICT DO UPDATE`.
+Avoid `INSERT OR REPLACE`, which can bypass delete triggers.
+
+The gallery walks `idx_gallery_order` and reads titles, author names and covers
+live. Publishing, unpublishing and membership changes update affected cards.
+Appending to a playlist increments its count and checks the new timestamp.
+Search and author profiles use the same published counts. A media reservation
+checks one owner's totals and the key being replaced, so it costs one extra
+summary write for a new object regardless of how many objects the owner holds.
 
 ## Storage model — R2
 
@@ -407,18 +423,51 @@ the client and the upload route share.
 - Users' AthanLab API keys are sealed with AES-256-GCM before they reach D1 (Worker secret `ATHANLAB_KEY_ENCRYPTION_SECRET`; the additional data binds each key to its user). The Worker decrypts a key only to call `https://api.athanlab.com` for that user, never returns or logs it, and stops sending it after AthanLab answers 401. AthanLab blocks a whole network after 20 failed authentications in 5 minutes, and every user reaches it through Cloudflare's shared egress, so two D1 guards limit ours. A key check (`PUT /api/studio/athanlab/key`) runs only after one conditional upsert on `provider_auth_breaker` has counted it as a failure in the current fixed 5-minute window, which it does only while that window holds fewer than 8, and fewer than 2 of the same user's (`provider_key_check_shares`, so one account cannot take every slot and pause key checks for everyone); the check gets its slot back only when AthanLab gives a definite answer other than 401 (a call that threw or timed out keeps it, since AthanLab may have counted the key), and is refused if D1 fails. So at most 8 failed key checks are admitted per window and 16 in any 5-minute span, each failing at most once and within about a minute of being admitted. Every call with a stored key (a route's one call, and each submit, poll and download of a synthesis, with its retries) is made under a per-user lease on its `user_provider_credentials` row, bound to the sealed key the request decrypted, released when that call is finished and otherwise lapsing 5 s after that call's own timeout; taking the lease re-checks the row, and a 401 marks the key invalid before the lease is released. So concurrent requests with a revoked key cost one failed authentication between them, not one each, whether they were about to start or already polling a job, even when the user replaces the key meanwhile (requests still holding the old key answer `key_busy` and retry with the new one); only a call still retrying transient AthanLab errors past its lease lets another request try too. Those failures count in the same window and pause key checks sooner, but are not capped by it. Per-user Rate Limiting bindings (`ATHANLAB_KEY_RATE_LIMITER`, `ATHANLAB_API_RATE_LIMITER`) fail closed. Without the secret, AthanLab narration is off; rotating it makes every user connect their key again.
 - The Realtime SFU application ID and token are Worker secrets. Every SFU operation is re-authenticated (session + D1 membership) and then authorized inside the room's voice Durable Object against per-connection capabilities and a session/track/mid ownership registry; upstream responses are sanitized before reaching the browser.
 
-## Cost / free-tier fit
+## Tracking database reads and cache use
 
-Keeping the curated seed static means the highest-traffic lesson
-(`introduction`) costs no D1 operations. Every other catalog read is one indexed
-D1 query over a small table, well inside D1's free daily row-read allowance at
-current traffic; if traffic grows by orders of magnitude, a per-location cache
-in front of those reads is the lever to revisit. Workers KV's Free plan
-currently allows 100,000 key reads and 1,000 key writes per day, which the
-playground result cache must stay inside, so production should monitor the
-`CACHE` namespace. Quota or KV availability errors make a Run go uncached
-rather than fail. Check the linked Cloudflare pricing pages again before
-changing traffic or TTL assumptions.
+[D1 counts rows scanned](https://developers.cloudflare.com/d1/platform/pricing/).
+One query can visit a table once per input row, including during a write.
+Use [D1 Insights](https://developers.cloudflare.com/d1/observability/find-expensive-queries/)
+to compare executions, total rows read and rows returned over the same window.
+Check both Worker requests and direct maintenance SQL.
+
+```sh
+DB_ID=$(bun -e 'import { databaseId } from "./infra/cloudflare.config.ts"; console.log(databaseId)')
+bunx cf d1 insights queries --database-id "$DB_ID" --order-by rows_read --limit 10
+```
+
+For bulk media checks, use a key range per lesson. Given a set of lesson ids
+`targets(id)`, the following join can use the primary key even when an id
+contains an underscore. The character after `/` is `0`. A computed `LIKE`
+pattern can scan all objects for every lesson.
+
+```sql
+SELECT t.id, m.key, m.owner_id, m.bytes
+FROM targets AS t JOIN media_objects AS m
+  ON m.key >= 'lessons/' || t.id || '/'
+ AND m.key <  'lessons/' || t.id || '0';
+```
+
+When replacing thumbnails, build a set of referenced keys once per statement.
+The following check accepts bare keys and paths with a `media/` prefix.
+Keep it inside the guarded write alongside the ownership, version and quota
+checks. The list excludes nulls so that `NOT IN` works for unused keys.
+
+```sql
+WITH paths(path) AS (
+  SELECT ltrim(thumbnail, '/') FROM lessons WHERE thumbnail IS NOT NULL
+  UNION ALL
+  SELECT ltrim(ne, '/') FROM lessons WHERE ne IS NOT NULL
+)
+SELECT oldkey FROM targets
+WHERE oldkey NOT IN (
+  SELECT CASE WHEN substr(path, 1, 6) = 'media/' THEN substr(path, 7) ELSE path END
+  FROM paths
+);
+```
+
+Monitor the playground's `CACHE` namespace separately. KV quota or availability
+errors make a Run go uncached.
 
 ## What explicitly does **not** change
 

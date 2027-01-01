@@ -14,6 +14,8 @@ import { describe, expect, it } from "vite-plus/test";
 const MIGRATIONS_DIR = fileURLToPath(new URL("./migrations/", import.meta.url));
 const RENAME_MIGRATION = "0013_rename_unreachable_slugs.sql";
 const USERNAME_MIGRATION = "0014_reachable_usernames.sql";
+const MEDIA_USAGE_MIGRATION = "0019_media_usage.sql";
+const GALLERY_MIGRATION = "0020_gallery_cards.sql";
 
 const OWNER_ID = "00000000-0000-4000-8000-000000000000";
 
@@ -324,5 +326,62 @@ describe("0014_reachable_usernames", () => {
     expect(() => applyUsernameRewrite(db)).toThrow(/UNIQUE constraint failed: users.username/);
 
     expect(accounts(db)).toEqual(before);
+  });
+});
+
+describe("0019_media_usage", () => {
+  it("backfills each owner and accounts for transfers and account deletion", () => {
+    const db = new DatabaseSync(":memory:");
+    for (const name of migrationsBefore(MEDIA_USAGE_MIGRATION)) db.exec(readMigration(name));
+    db.exec(`
+      INSERT INTO users (id, google_sub, email, created_at) VALUES
+        ('a', 'sub-a', 'a@example.com', 0), ('b', 'sub-b', 'b@example.com', 0);
+      INSERT INTO media_objects (key, owner_id, bytes, created_at, updated_at) VALUES
+        ('one', 'a', 10, 0, 0), ('two', 'a', 12, 0, 0), ('three', 'b', 20, 0, 0);
+    `);
+    db.exec(readMigration(MEDIA_USAGE_MIGRATION));
+    const usage = db.prepare(
+      "SELECT owner_id, bytes, object_count FROM media_usage ORDER BY owner_id",
+    );
+    expect(usage.all()).toEqual([
+      { owner_id: "a", bytes: 22, object_count: 2 },
+      { owner_id: "b", bytes: 20, object_count: 1 },
+    ]);
+
+    db.exec("UPDATE media_objects SET owner_id = 'b', bytes = 15 WHERE key = 'one'");
+    expect(usage.all()).toEqual([
+      { owner_id: "a", bytes: 12, object_count: 1 },
+      { owner_id: "b", bytes: 35, object_count: 2 },
+    ]);
+    db.exec("DELETE FROM users WHERE id = 'b'");
+    expect(usage.all()).toEqual([{ owner_id: "a", bytes: 12, object_count: 1 }]);
+    db.close();
+  });
+});
+
+describe("0020_gallery_cards", () => {
+  it("backfills only public cards and counts shared published members in each playlist", () => {
+    const db = new DatabaseSync(":memory:");
+    for (const name of migrationsBefore(GALLERY_MIGRATION)) db.exec(readMigration(name));
+    db.exec(`
+      INSERT INTO users (id, google_sub, email, created_at) VALUES ('u', 'sub', 'u@example.com', 0);
+      INSERT INTO lessons (id, slug, owner_id, title, ne, status, published_at, created_at, updated_at)
+      VALUES ('a', 'a', 'u', 'A', 'a.ne', 'published', NULL, 0, 0),
+             ('b', 'b', 'u', 'B', 'b.ne', 'published', 10, 0, 0),
+             ('c', 'c', 'u', 'C', 'c.ne', 'published', 20, 0, 0),
+             ('d', 'd', 'u', 'D', 'd.ne', 'draft', 30, 0, 0);
+      INSERT INTO playlists (id, slug, owner_id, title, created_at, updated_at)
+      VALUES ('a', 'first', 'u', 'First', 0, 0), ('y', 'second', 'u', 'Second', 0, 0),
+             ('z', 'hidden', 'u', 'Hidden', 0, 0);
+      INSERT INTO playlist_lessons VALUES
+        ('a', 'b', 0, 0), ('a', 'c', 1, 0), ('a', 'd', 2, 0), ('y', 'b', 0, 0), ('z', 'd', 0, 0);
+    `);
+    db.exec(readMigration(GALLERY_MIGRATION));
+    expect(db.prepare("SELECT * FROM gallery_cards ORDER BY shown_at DESC").all()).toEqual([
+      { kind: "playlist", id: "a", shown_at: 20, lesson_count: 2 },
+      { kind: "playlist", id: "y", shown_at: 10, lesson_count: 1 },
+      { kind: "lesson", id: "a", shown_at: 0, lesson_count: 1 },
+    ]);
+    db.close();
   });
 });

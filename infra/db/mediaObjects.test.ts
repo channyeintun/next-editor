@@ -21,7 +21,29 @@ function rows(sqlite: ReturnType<typeof openSqliteD1>["sqlite"]) {
   return sqlite.prepare("SELECT key, owner_id, bytes FROM media_objects ORDER BY key").all();
 }
 
+function usage(sqlite: ReturnType<typeof openSqliteD1>["sqlite"]) {
+  return sqlite
+    .prepare("SELECT owner_id, bytes, object_count FROM media_usage ORDER BY owner_id")
+    .all();
+}
+
 describe("reserveMediaObject", () => {
+  it("checks the owner's totals and the exact key without walking the owner's files", async () => {
+    const statements: string[] = [];
+    const { db, sqlite } = openSqliteD1({ onStatement: (sql) => statements.push(sql) });
+    insertSignedInUser(sqlite, "ada", "session-ada");
+    await reserveMediaObject(db, "lessons/a/a.ne", "ada", 10);
+
+    const plan = statements
+      .flatMap((sql) => sqlite.prepare(`EXPLAIN QUERY PLAN ${sql}`).all())
+      .map(({ detail }) => String(detail));
+    expect(plan).toContainEqual(expect.stringContaining("USING PRIMARY KEY (owner_id=?)"));
+    // The old SUM and COUNT each used an index too, but only on owner_id.
+    const objectReads = plan.filter((step) => step.includes("INDEX"));
+    expect(objectReads).toHaveLength(2);
+    for (const step of objectReads) expect(step).toContain("key=?");
+  });
+
   it("records an object, and a re-upload replaces its size instead of adding to it", async () => {
     const { db, sqlite } = createDb();
 
@@ -35,10 +57,32 @@ describe("reserveMediaObject", () => {
     });
 
     expect(rows(sqlite)).toEqual([{ key: "lessons/a/a.ne", owner_id: "ada", bytes: 7 }]);
+    expect(usage(sqlite)).toEqual([{ owner_id: "ada", bytes: 7, object_count: 1 }]);
+  });
+
+  it("reports the size actually replaced when another upload finishes just before the batch", async () => {
+    const { db, sqlite, beforeNextBatch } = createDb();
+    await reserveMediaObject(db, "lessons/a/a.ne", "ada", 10);
+    beforeNextBatch(() => {
+      sqlite.exec("UPDATE media_objects SET bytes = 20 WHERE key = 'lessons/a/a.ne'");
+    });
+    expect(await reserveMediaObject(db, "lessons/a/a.ne", "ada", 30)).toEqual({
+      kind: "reserved",
+      previousBytes: 20,
+    });
+    expect(usage(sqlite)).toEqual([{ owner_id: "ada", bytes: 30, object_count: 1 }]);
   });
 
   it("admits bytes only while the owner's other objects plus this one fit", async () => {
-    const { db } = createDb();
+    const { db, sqlite } = createDb();
+    const tooBig = await reserveMediaObject(
+      db,
+      "lessons/a/big.webm",
+      "ada",
+      MAX_MEDIA_BYTES_PER_OWNER + 1,
+    );
+    expect(tooBig.kind).toBe("over_quota");
+    expect(usage(sqlite)).toEqual([]);
     await reserveMediaObject(db, "lessons/a/big.webm", "ada", MAX_MEDIA_BYTES_PER_OWNER - 10);
 
     expect((await reserveMediaObject(db, "lessons/a/a.ne", "ada", 10)).kind).toBe("reserved");
@@ -71,6 +115,7 @@ describe("reserveMediaObject", () => {
 
     expect(await reserveMediaObject(db, "lessons/a/a.ne", "grace", 1)).toEqual({ kind: "taken" });
     expect(rows(sqlite)).toEqual([{ key: "lessons/a/a.ne", owner_id: "ada", bytes: 10 }]);
+    expect(usage(sqlite)).toEqual([{ owner_id: "ada", bytes: 10, object_count: 1 }]);
   });
 });
 
@@ -86,6 +131,7 @@ describe("releaseMediaObject and forgetting", () => {
     await releaseMediaObject(db, "lessons/a/b.ne", "ada", fresh.previousBytes);
 
     expect(rows(sqlite)).toEqual([{ key: "lessons/a/a.ne", owner_id: "ada", bytes: 10 }]);
+    expect(usage(sqlite)).toEqual([{ owner_id: "ada", bytes: 10, object_count: 1 }]);
   });
 
   it("forgets the owner's objects under a lesson's prefix, and nothing beside it", async () => {
@@ -110,6 +156,10 @@ describe("releaseMediaObject and forgetting", () => {
       { key: "lessons/a_1.x/x.ne", owner_id: "ada", bytes: 1 },
       { key: "lessons/a_1/g.ne", owner_id: "grace", bytes: 1 },
       { key: "lessons/a_10/x.ne", owner_id: "ada", bytes: 1 },
+    ]);
+    expect(usage(sqlite)).toEqual([
+      { owner_id: "ada", bytes: 3, object_count: 3 },
+      { owner_id: "grace", bytes: 1, object_count: 1 },
     ]);
   });
 });
