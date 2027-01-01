@@ -11,7 +11,7 @@ interface Diagram {
   code?: string;
   module?: number;
   part?: number;
-  real: string;
+  real?: string;
   lines: string[];
 }
 
@@ -21,7 +21,7 @@ interface Gallery extends Window {
   thumbReady: Promise<void>;
   setThumb(opts: { lesson: number | string }): void;
   cardProblems(): string[];
-  cardLabels(): string[];
+  cardLabels?(): string[];
 }
 
 const plain = (value: string) =>
@@ -40,13 +40,17 @@ function strings(node: unknown): string[] {
 }
 
 function lessonCode(card: Diagram) {
-  return card.code ?? String(card.number).padStart(2, "0");
+  return card.number === undefined ? card.code! : String(card.number).padStart(2, "0");
 }
 
-function titlePrefix(card: Diagram) {
-  if (card.module === 0) return "Module 0 · Lesson";
-  if (card.module !== undefined) return "Algorithm Design";
-  return card.slug.startsWith("fintech-") ? "Fintech Engineering" : "Life Mastery";
+function lessonHeading(card: Diagram) {
+  const code = lessonCode(card);
+  if (card.module === 0) return "Module 0 · Lesson " + code;
+  if (card.module !== undefined) return "Algorithm Design " + code;
+  if (card.slug.startsWith("architect-")) return "Architect Path " + code;
+  if (card.slug.startsWith("a11y-course-")) return "Accessibility course " + card.number;
+  if (card.slug.startsWith("fintech-")) return "Fintech Engineering " + code;
+  return "Life Mastery " + code;
 }
 
 // The diagrams still show the full localized title, a formula or example, and
@@ -55,12 +59,15 @@ function checkSources(card: Diagram, labels: string[], problems: string[]) {
   const source = readFileSync(lessonScriptPath(card.slug), "utf8");
   const script = parse(source);
   const title = script.lesson.title;
-  const expected = `${titlePrefix(card)} ${lessonCode(card)}: ${card.lines.join(" ")}`;
+  const expected = `${lessonHeading(card)}: ${card.lines.join(" ")}`;
   if (title !== expected) problems.push("title differs from " + title);
+  if (!card.real && !labels.length) return;
   const text = plain(source + "\n" + strings(script).join("\n"));
-  const parts = card.slug.startsWith("fintech-")
-    ? [card.real]
-    : card.real.split(/\s+·\s+|\s+vs\.\s+/);
+  const parts = !card.real
+    ? []
+    : card.slug.startsWith("fintech-")
+      ? [card.real]
+      : card.real.split(/\s+·\s+|\s+vs\.\s+/);
   for (const label of new Set([...parts, ...labels]))
     if (!text.includes(plain(label))) problems.push("missing in the lesson: " + label);
 }
@@ -84,7 +91,12 @@ function checkGuide(base: string, cards: Diagram[], parts: { name: string }[]) {
   }
 }
 
-export async function checkGallery(course: string, slugs: string[], selected: Set<string>) {
+export async function checkGallery(
+  course: string,
+  slugs: string[],
+  names: string[],
+  selected: Set<string>,
+) {
   const base = join(import.meta.dirname, "..", course);
   const browser = await chromium.launch({ channel: "chrome" });
   try {
@@ -97,23 +109,27 @@ export async function checkGallery(course: string, slugs: string[], selected: Se
     });
     if (cards.length !== slugs.length || cards.some((c, i) => c.slug !== slugs[i]))
       throw new Error("Gallery order differs from lesson scripts for " + course);
-    if (course !== "life-mastery") checkGuide(base, cards, parts);
+    if (course !== "life-mastery" && course !== "a11y-course") checkGuide(base, cards, parts);
     const failures: string[] = [];
-    for (const card of cards) {
+    for (const [index, card] of cards.entries()) {
       const code = lessonCode(card);
       if (selected.size && !selected.has(code)) continue;
-      const { problems, labels } = await page.evaluate(async (lesson) => {
-        const gallery = window as unknown as Gallery;
-        gallery.setThumb({ lesson });
-        await document.fonts.ready;
-        gallery.setThumb({ lesson });
-        const image = document.querySelector<HTMLImageElement>("#thumb > img")!;
-        await image.decode();
-        const problems = gallery.cardProblems();
-        if (image.naturalWidth !== 1280 || image.naturalHeight !== 720)
-          problems.push("incorrect dimensions");
-        return { problems, labels: gallery.cardLabels() };
-      }, card.code ?? card.number!);
+      const { problems, labels } = await page.evaluate(
+        async ({ lesson, file }) => {
+          const gallery = window as unknown as Gallery;
+          gallery.setThumb({ lesson });
+          await document.fonts.ready;
+          gallery.setThumb({ lesson });
+          const image = document.querySelector<HTMLImageElement>("#thumb > img")!;
+          await image.decode();
+          const problems = gallery.cardProblems();
+          if (!image.src.endsWith("/" + file)) problems.push("wrong thumbnail for " + file);
+          if (image.naturalWidth !== 1280 || image.naturalHeight !== 720)
+            problems.push("incorrect dimensions");
+          return { problems, labels: gallery.cardLabels?.() ?? [] };
+        },
+        { lesson: card.number ?? card.code!, file: names[index] },
+      );
       checkSources(card, labels, problems);
       for (const problem of problems) failures.push(card.slug + ": " + problem);
     }

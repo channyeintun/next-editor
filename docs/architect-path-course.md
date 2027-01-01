@@ -272,20 +272,27 @@ length-neutral.
 
 ## Thumbnails
 
-`docs/architect-path-thumbnail.html` renders all 56 cards (`bun docs/architect-path-thumbnails/render.ts`,
-PNGs in `docs/architect-path-thumbnails/`, one per lesson, named by the lesson's slug). The course has
-its own look rather than the cream page and mascot of the other courses: an ink ground like the
-lessons' whiteboard, and on it one diagram drawn for the lesson (a scale for trade-offs, a leader and
-two followers for replication, a chain with its undo arrows for sagas). The big number, the part label
-and the highlighted stretch of the route take the part's accent (yellow, teal and purple in turn), so
-the ten parts band the gallery; the route along the bottom is the course's 56 stops; the tab on the
-board names the notebook document the lesson types. Every diagram is original, drawn from the shapes
-in the template's small drawing DSL, with the colour jobs the lessons' boards use.
+The [gallery](./architect-path-thumbnail.html) shows each lesson as a miniature architectural model
+with its English title. Use the arrow keys or Previous and Next to browse. **View lesson diagram**
+opens the original whiteboard with its localized title, route through the ten parts and notebook
+tab. The [original design overview](https://claude.ai/artifact/RsF5Vid5hDeuoyMDG4jNLw) is private to Chan.
 
-The renderer checks each card before it writes it: the title lines must join to the lesson's title in
-its YAML, every shape and word must sit inside the board, and a label must fit the shape it is in
-(`--check` runs the checks alone). The card design and an overview of all 56 are also on a Claude
-Design canvas (private to Chan): <https://claude.ai/artifact/RsF5Vid5hDeuoyMDG4jNLw>.
+The [thumbnail folder](./architect-path-thumbnails/) contains a separate `course.png` and 56 lesson
+PNGs at 1280×720. Keep the full `architect-NN-topic.png` filename for Studio. Change the line breaks
+in [titles.ts](./architect-path-art/titles.ts) with `|` and adjust typography or color in
+[drawCover.ts](./architect-path-art/drawCover.ts). The [art sheets](./architect-path-art/sheets/)
+follow lesson order with the course cover last.
+
+```bash
+bun docs/architect-path-thumbnails/render.ts          # rebuild every PNG
+bun docs/architect-path-thumbnails/render.ts 3 18     # rebuild selected lessons
+bun docs/architect-path-thumbnails/render.ts course   # rebuild the course cover
+bun docs/architect-path-thumbnails/render.ts --check  # verify without writing
+```
+
+Use Chrome on macOS to reproduce the images. The check compares each PNG with a fresh render,
+checks Studio's filename matching and validates the diagrams, localized titles and course parts.
+The whiteboards load fonts from Google Fonts.
 
 ## Working files
 

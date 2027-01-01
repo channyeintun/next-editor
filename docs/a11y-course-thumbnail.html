@@ -11,14 +11,8 @@
       href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&family=Google+Sans+Code:wght@400..700&family=Noto+Sans+Myanmar:wght@400;700&display=block"
     />
     <!--
-      Accessibility course (Burmese) lesson thumbnail, 1280×720 (16:9, the lesson card ratio).
-      Same template as docs/css-course-thumbnail.html.
-      Click any text to edit it; click a progress square to load that lesson from LESSONS.
-      Screenshot the frame only (DevTools → right-click the #thumb node → Capture node
-      screenshot for an exact 1280×720 PNG), or render the whole set with
-      `bun docs/a11y-course-thumbnails/render.ts`.
-      Brand: Next Editor lesson template (cream page, ink, yellow/purple/teal,
-      Google Sans + Google Sans Code); Burmese runs are set in Noto Sans Myanmar.
+      Browse the illustrated PNGs with Previous, Next or the arrow keys.
+      The example view keeps the original editable lesson cards and mascot.
       Mascot: "Ally", an original character drawn for this course: a teal body inside a
       purple focus ring (the keyboard-focus outline the course keeps asking for), wearing
       headphones (listening the way a screen reader user does). It uses no W3C, WCAG or
@@ -461,7 +455,7 @@
       </div>
     </div>
 
-    <div class="toolbar" id="toolbar">
+    <div class="toolbar" id="toolbar" data-diagram-only>
       Ally:
       <button type="button" data-pose="happy">Happy</button>
       <button type="button" data-pose="thinking">Thinking</button>
@@ -473,19 +467,19 @@
       <button type="button" data-action="bubble">Bubble</button>
     </div>
 
-    <p class="help">
+    <p class="help" data-diagram-only>
       Click any text to edit it (including Ally's bubble) · click a square to load that lesson ·
       pick Ally's pose above · then screenshot only the 1280×720 frame.
     </p>
 
+    <script
+      src="./illustrated-thumbnails/gallery.js"
+      data-course="a11y-course"
+      data-prefix="a11y-course"
+      data-example="View lesson example"
+    ></script>
     <script>
-      /**
-       * Every lesson's thumbnail data lives here and only here; render.ts and the
-       * progress squares both read it. `slug` is the PNG name in
-       * docs/css-course-thumbnails/. `code` is one real line (or a whole rule) of
-       * that lesson's CSS, short enough to stay at the full 32px (38 characters at
-       * most); a `file` ending in .html switches the code card to HTML colours.
-       */
+      // The editable examples retain the original localized title and code.
       const LESSONS = [
         {
           number: 1,
@@ -687,7 +681,11 @@
           pose: "joy",
           tilt: 5,
         },
-      ];
+      ].map((lesson) => ({
+        ...lesson,
+        slug: "a11y-course-" + lesson.slug,
+        lines: [lesson.title],
+      }));
       window.LESSONS = LESSONS;
 
       // Parts of the course (curriculum.md): foundations 1–2 · structure 3–7 ·
@@ -1094,8 +1092,27 @@
         renderMascot();
       });
 
+      let shown = 1;
+      document.addEventListener("keydown", (event) => {
+        if (event.target.isContentEditable || event.altKey || event.metaKey || event.ctrlKey)
+          return;
+        if (event.key === "ArrowRight" && shown < LESSONS.length)
+          window.setThumb({ lesson: shown + 1 });
+        if (event.key === "ArrowLeft" && shown > 1) window.setThumb({ lesson: shown - 1 });
+      });
+
+      window.cardProblems = () => {
+        const problems = [];
+        if (title.scrollHeight > titleBox.clientHeight || title.scrollWidth > titleBox.clientWidth)
+          problems.push("title leaves the example");
+        for (const node of [code, bubble]) {
+          if (node.scrollWidth > node.clientWidth) problems.push(node.id + " overflows");
+        }
+        return problems;
+      };
+
       /**
-       * Set any part of the thumbnail at once (used to render the course set):
+       * Set any part of the editable example at once.
        * setThumb({ lesson: 3 }) loads LESSONS[2]; any other field overrides it:
        * setThumb({ lesson: 3, code: "…", pose: "thinking", mirror: true, tilt: 0, bubble: "?" })
        * Fields: number, title, file, code, pose (happy | thinking | joy), mirror, tilt,
@@ -1106,6 +1123,10 @@
           input.lesson !== undefined
             ? LESSONS.find((l) => l.number === Number(input.lesson))
             : null;
+        if (base) {
+          shown = base.number;
+          window.showIllustration(base);
+        }
         const spec = { ...(base ?? {}), ...input };
         if (base && input.mirror === undefined) spec.mirror = false;
         if (spec.number !== undefined) {

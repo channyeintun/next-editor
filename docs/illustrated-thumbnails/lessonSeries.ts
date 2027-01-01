@@ -6,11 +6,12 @@ import { renderCovers, type Design } from "./render";
 
 interface LessonSeries extends Omit<Design, "format" | "separateCover"> {
   prefix: string;
+  includeCoursePrefix?: boolean;
 }
 
-// These courses use the part of each slug after its course prefix, including
-// the algorithm primer's 00a–00n. Filtering must never renumber the artwork.
-export async function renderLessonSeries({ prefix, ...design }: LessonSeries) {
+// Lesson numbers always follow the course prefix, even when the filename
+// retains it. Filtering must never renumber the artwork.
+export async function renderLessonSeries({ prefix, includeCoursePrefix, ...design }: LessonSeries) {
   const { course, titles } = design;
   const dir = join(import.meta.dirname, "..", course + "-thumbnails");
   const args = process.argv.slice(2);
@@ -27,7 +28,7 @@ export async function renderLessonSeries({ prefix, ...design }: LessonSeries) {
     throw new Error("Duplicate lesson number in " + course);
   for (const code of selected)
     if (!folios.includes(code)) throw new Error("Unknown lesson " + code);
-  const names = stems.map((stem) => stem + ".png");
+  const names = stems.map((stem, i) => (i && includeCoursePrefix ? slugs[i - 1] : stem) + ".png");
   for (const [i, slug] of slugs.entries()) {
     if (matchThumbnail(slug, names) !== names[i + 1])
       throw new Error("No matching thumbnail for " + slug);
@@ -44,7 +45,7 @@ export async function renderLessonSeries({ prefix, ...design }: LessonSeries) {
   await renderCovers({ ...design, format: "png", separateCover: false }, outputs, { checkOnly });
   if (checkOnly) {
     const { checkGallery } = await import("./checkGallery");
-    await checkGallery(course, slugs, selected);
+    await checkGallery(course, slugs, names.slice(1), selected);
   }
   console.log(
     course,

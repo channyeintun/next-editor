@@ -134,9 +134,26 @@ real WebContainer (cold `pnpm install` ≈ 26 s).
 
 ## Thumbnails
 
-`docs/a11y-course-thumbnail.html` (same template as the CSS course card; mascot **Ally**, a
-focus-ring character with headphones) holds each lesson's title, one real code line and a bubble
-word; `bun docs/a11y-course-thumbnails/render.ts` renders `docs/a11y-course-thumbnails/NN-*.png`.
+The [gallery](./a11y-course-thumbnail.html) pairs each English title with a cut-paper illustration.
+Use the arrow keys or Previous and Next to browse. **View lesson example** opens the original
+editable card with its localized title, code sample and Ally, the course mascot.
+
+The [thumbnail folder](./a11y-course-thumbnails/) contains a separate `course.png` and 20 lesson
+PNGs at 1280×720. Keep the `NN-topic.png` filenames for Studio. Adjust the English titles and line
+breaks (`|`) in [titles.ts](./a11y-course-art/titles.ts) and the layout in
+[drawCover.ts](./a11y-course-art/drawCover.ts). The [art sheets](./a11y-course-art/sheets/) follow
+lesson order with the course cover last.
+
+```bash
+bun docs/a11y-course-thumbnails/render.ts          # rebuild every PNG
+bun docs/a11y-course-thumbnails/render.ts 3 18     # rebuild selected lessons
+bun docs/a11y-course-thumbnails/render.ts course   # rebuild the course cover
+bun docs/a11y-course-thumbnails/render.ts --check  # verify without writing
+```
+
+Use Chrome on macOS to reproduce the images. The check compares each PNG with a fresh render,
+checks Studio's filename matching and validates the examples' localized titles and text layout.
+The editable examples load fonts from Google Fonts.
 
 Working files (curriculum, glossary, platform notes, page plans, deck tooling, per-lesson design
 notes and audits) are kept outside the repo in `~/Documents/a11y-course-work/`.
