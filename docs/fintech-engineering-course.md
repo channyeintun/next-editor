@@ -183,31 +183,28 @@ the voice says the English terms.
 
 ## Thumbnails
 
-One 1280×720 PNG per lesson in `docs/fintech-engineering-thumbnails/`, named `NN-<topic>.png` (the
-end of the lesson's slug, which is how the studio workflow pairs a thumbnail with its lesson). All
-40 are drawn by one page, `docs/fintech-engineering-thumbnail.html`, in the lessons' own figure
-style: the dark ground with the dot grid, toned cards, and the three principle chips. A thumbnail
-shows the lesson number, its part (the number and the glow take the part's tone), the Burmese
-title, one small diagram drawn for the lesson, and under it one real line of the lesson (a line
-its program prints, a line of its code, or a line one of its figures shows).
+The [thumbnail folder](./fintech-engineering-thumbnails/) contains `course.png` and 40 lesson PNGs at
+1280×720. Each pairs an English title with a different banknote engraving illustration. Studio matches
+each lesson by the filename after the course prefix, for example `01-three-principles.png`.
+
+Open the [gallery](./fintech-engineering-thumbnail.html) and use ← and → to browse. You can download the
+current thumbnail, open the course cover or select **View lesson diagram** to see the localized
+title and the original example from the lesson.
+
+Edit [titles.ts](./fintech-engineering-art/titles.ts) to change the English text. A vertical bar sets a
+line break. [drawCover.ts](./fintech-engineering-art/drawCover.ts) controls the layout and the
+[art sheets](./fintech-engineering-art/sheets/) supply the illustrations in lesson order, with the cover last.
 
 ```bash
-bun docs/fintech-engineering-thumbnails/render.ts          # render all 40
-bun docs/fintech-engineering-thumbnails/render.ts 3 18     # just lessons 3 and 18
-bun docs/fintech-engineering-thumbnails/render.ts --check  # check every card, write nothing
+bun docs/fintech-engineering-thumbnails/render.ts              # rebuild all PNGs
+bun docs/fintech-engineering-thumbnails/render.ts 3 18       # rebuild selected lessons
+bun docs/fintech-engineering-thumbnails/render.ts course       # rebuild the course cover
+bun docs/fintech-engineering-thumbnails/render.ts --check      # verify without writing
 ```
 
-It needs Google Chrome and a network connection (the fonts are Inter, JetBrains Mono and Noto Sans
-Myanmar from Google Fonts). To change a card, edit its entry in `LESSONS` (title lines, real line)
-or its diagram in `GLYPHS` in the page, open the page in a browser to look (← / → or the route
-under the frame changes the lesson), then render and commit the PNG.
-
-The check fails when a card's title is not the lesson's title in its YAML, when the real line or
-any word or number in a diagram is not in the lesson's YAML, when a label is wider than its box,
-leaves the board or sits on another label, when the title or the real line does not fit, when a
-part's name or a lesson's part differs from this guide, and when a lesson has no PNG or a PNG has
-no lesson. After a lesson's title changes, change the card's title lines and render that lesson
-again.
+Use Chrome on macOS to reproduce the PNGs. The check compares them with a fresh render, verifies
+Studio's filename matching, and checks the diagrams against the lesson scripts and course guide.
+The diagrams load fonts from Google Fonts.
 
 ## Pronunciation candidates
 

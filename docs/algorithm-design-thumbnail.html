@@ -10,26 +10,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400..700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=block"
     />
-    <!--
-      Algorithm Analysis & Design (Burmese Masterclass) lesson thumbnail, 1280×720 (16:9, the
-      lesson card ratio). Click a stop on the route under the frame, or press ← / →, to load
-      another lesson from LESSONS, or render the whole set with:
-        bun docs/algorithm-design-thumbnails/render.ts
-
-      Drawn in the Next Editor Obsidian dark-figure house style (matching the course's own
-      animated SVG slides and live Vite visualizers):
-      - Dark ink ground (#0b0e14) with a subtle dot grid and corner glow in the module's tone.
-      - The 9 modules (Modules 0–8, 32 lessons) band the gallery with distinct high-contrast tones:
-        00a–00d Discrete Math Bridge (gold), 01–04 Foundations & Complexity (teal),
-        05–08 Randomization, Sorting & Hashing (blue), 09–12 Amortized & Data Structures (violet),
-        13–15 Greedy & Optimality Proofs (green), 16–19 Dynamic Programming (orange),
-        20–23 Graph Theory & Shortest Paths (sky), 24–26 Flows, Strings & Algebra (pink),
-        27–28 NP-Completeness & LP Duality (red).
-      - The right board holds a bespoke mathematical/algorithmic SVG diagram for each lesson plus
-        one real formula/line from that lesson's YAML at the bottom.
-      - Nothing on the board is invented: every title, module assignment, real line, and diagram
-        label is verified against its lesson YAML by `render.ts --check`.
-    -->
+    <!-- Use the arrow keys to browse the rendered PNGs and toggle the original lesson diagrams. -->
     <style>
       :root {
         --ground: #0b0e14;
@@ -382,6 +363,11 @@
     <svg class="route" id="route" viewBox="0 0 920 44" aria-label="Lesson in the course"></svg>
     <div class="hint">Click a stop on the route, or press ← / →, to load another lesson.</div>
 
+    <script
+      src="./illustrated-thumbnails/gallery.js"
+      data-course="algorithm-design"
+      data-prefix="algo"
+    ></script>
     <script>
       // Nine modules (Modules 0–8), matching docs/algorithm-design-course.md.
       const PARTS = [
@@ -3613,6 +3599,7 @@
         );
         if (!current) throw new Error(`no lesson ${lesson}`);
         shownIndex = current.index;
+        window.showIllustration(current);
         $("thumb").style.setProperty("--accent", accentOf(current));
         const numEl = $("num");
         numEl.textContent = current.code;

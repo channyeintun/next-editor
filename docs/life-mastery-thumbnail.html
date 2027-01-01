@@ -10,20 +10,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400..700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=block"
     />
-    <!--
-      Life & Career Mastery course (Burmese) lesson thumbnail, 1280×720 (16:9, the lesson card
-      ratio). Click a stop on the route under the frame, or press ← / →, to load another lesson
-      from LESSONS, or render the whole set with `bun docs/life-mastery-thumbnails/render.ts`.
-
-      Drawn in the Next Editor dark-figure house style (matching the lessons' own dark slides):
-      - Dark ink ground with a dot grid and a corner glow in the module's tone.
-      - The five modules band the gallery: Learning Mastery (gold), Inner Foundation (teal),
-        Mindset & Thinking (violet), People & Communication (blue), Career, Systems & Strategy (green).
-      - The right board holds a bespoke SVG diagram for each of the 19 lessons, plus one real
-        line from the lesson's YAML at the bottom.
-      - Nothing on the board is invented: every title, real line, and diagram label is checked
-        against the lesson's YAML by `bun docs/life-mastery-thumbnails/render.ts --check`.
-    -->
+    <!-- Use the arrow keys to browse the rendered PNGs and toggle the original lesson diagrams. -->
     <style>
       :root {
         --ground: #0b0e14;
@@ -362,6 +349,11 @@
     <svg class="route" id="route" viewBox="0 0 640 44" aria-label="Lesson in the course"></svg>
     <div class="hint">Click a stop on the route, or press ← / →, to load another lesson.</div>
 
+    <script
+      src="./illustrated-thumbnails/gallery.js"
+      data-course="life-mastery"
+      data-prefix="life-mastery"
+    ></script>
     <script>
       // Five modules of the course, matching each lesson YAML's module assignment.
       const PARTS = [
@@ -1522,6 +1514,7 @@
         const current = LESSONS.find((entry) => entry.number === lesson);
         if (!current) throw new Error(`no lesson ${lesson}`);
         shown = lesson;
+        window.showIllustration(current);
         $("thumb").style.setProperty("--accent", accentOf(current));
         $("num").textContent = String(current.number).padStart(2, "0");
         $("part").textContent = `Module ${current.part} · ${PARTS[current.part - 1].name}`;

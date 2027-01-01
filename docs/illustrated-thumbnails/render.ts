@@ -4,9 +4,10 @@ import { join } from "node:path";
 import { lessonScriptSlugs } from "../../scripts/lessonScriptsDir";
 import { placeArtwork, type Artwork, type Cover } from "./placeArtwork";
 
-interface Design {
+export interface Design {
   course: string;
   titles: string[];
+  preserveCase?: boolean;
   format: "png" | "jpg";
   columns: number;
   // A standalone cover is sheet zero. Otherwise its tile comes after the last lesson.
@@ -53,8 +54,9 @@ export async function render({
 
 // Each design is encoded once, even when several editions use different filenames.
 export async function renderCovers(
-  { course, titles, format, columns, separateCover, drawCover }: Design,
+  { course, titles, format, columns, separateCover, drawCover, preserveCase }: Design,
   outputs: CoverOutput[],
+  { checkOnly = false } = {},
 ) {
   if (outputs.length !== titles.length) throw new Error("Check the cover titles for " + course);
   const browser = await chromium.launch({
@@ -67,7 +69,8 @@ export async function renderCovers(
     const loaded = new Set<number>();
     for (const [index, { folio, paths }] of outputs.entries()) {
       if (!paths.length) continue;
-      const lines = titles[index].toUpperCase().split("|");
+      const title = titles[index];
+      const lines = (preserveCase ? title : title.toUpperCase()).split("|");
       if (
         !(lines.length === 2 || (!index && lines.length === 3)) ||
         !lines.every((line) => /^[\p{Script=Latin}0-9& .:?’-]+$/u.test(line))
@@ -109,7 +112,11 @@ export async function renderCovers(
           .png({ palette: true, colours: 224, dither: 0.1, effort: 2 })
           .toBuffer();
       }
-      for (const path of paths) writeFileSync(path, buffer);
+      for (const path of paths) {
+        if (!checkOnly) writeFileSync(path, buffer);
+        else if (!readFileSync(path).equals(buffer))
+          throw new Error("Rebuild the thumbnail at " + path);
+      }
     }
   } finally {
     await browser.close();

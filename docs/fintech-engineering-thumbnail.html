@@ -10,29 +10,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400..700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=block"
     />
-    <!--
-      Fintech Engineering course (Burmese) lesson thumbnail, 1280×720 (16:9, the lesson card
-      ratio). Click a stop on the route under the frame, or press ← / →, to load another lesson
-      from LESSONS, or render the whole set with `bun docs/fintech-engineering-thumbnails/render.ts`.
-
-      A thumbnail is the cover of its lesson, so it is drawn in the lessons' own figure style
-      (the figure engine's: ~/Documents/fintech-course-work/tools/fig.ts): the dark ink ground
-      with a dot grid and a corner glow, rounded cards with a toned outline, a small-caps kicker,
-      a sans face plus a mono face, and the three principle chips.
-
-      - Tones keep the one job each has on the figures: gold = money, blue = a message,
-        teal = stored facts, violet = controls, orange = pending, red = failure,
-        green = correct, gray = neutral or external.
-      - The big number, the part line and the glow take the part's tone, so the nine parts band
-        the gallery: rules violet, money gold, ledger teal, flows orange, the outside world blue,
-        controls violet, testing green, the domain gold, end to end violet.
-      - The board holds one small diagram drawn for the lesson from the shapes in the DSL below,
-        and under it one real line of the lesson: a line its program prints, a line of its code,
-        or a line one of its figures shows.
-      - Nothing on the board is invented. Every word and number in a diagram, and the line
-        under it, is in the lesson's YAML; render.ts checks that, and the title too.
-      - No people, no mascots, no logos of real companies.
-    -->
+    <!-- Use the arrow keys to browse the rendered PNGs and toggle the original lesson diagrams. -->
     <style>
       :root {
         --ground: #0b0e14;
@@ -378,6 +356,11 @@
     <svg class="route" id="route" viewBox="0 0 860 44" aria-label="Lesson in the course"></svg>
     <div class="hint">Click a stop on the route, or press ← / →, to load another lesson.</div>
 
+    <script
+      src="./illustrated-thumbnails/gallery.js"
+      data-course="fintech-engineering"
+      data-prefix="fintech"
+    ></script>
     <script>
       // The nine parts of the course, in order: the name the course guide uses, and the tone
       // the part's covers take.
@@ -2411,6 +2394,7 @@
         const current = LESSONS.find((entry) => entry.number === lesson);
         if (!current) throw new Error(`no lesson ${lesson}`);
         shown = lesson;
+        window.showIllustration(current);
         $("thumb").style.setProperty("--accent", accentOf(current));
         $("num").textContent = String(current.number).padStart(2, "0");
         $("part").textContent = `Part ${current.part} · ${PARTS[current.part - 1].name}`;

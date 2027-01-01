@@ -181,12 +181,25 @@ Every module has a dedicated Burmese + English Proof & Coding Workbook with 5 gr
 
 ## Lesson Thumbnails
 
-One 1280×720 PNG per lesson in [`docs/algorithm-design-thumbnails/`](./algorithm-design-thumbnails/), named `<code-slug>.png` (`00a-logic-if-then.png` … `28-lp-duality-approximation-randomized.png`, matching the end of each lesson slug so the Studio workflow's `matchThumbnail()` pairs every card automatically).
+The [thumbnail folder](./algorithm-design-thumbnails/) contains `course.png` and 42 lesson PNGs at
+1280×720. Each pairs an English title with a different arcade puzzle illustration. Studio matches
+each lesson by the filename after the course prefix, for example `00a-logic-if-then.png`.
 
-All 42 cards are rendered from a single interactive template, [`docs/algorithm-design-thumbnail.html`](./algorithm-design-thumbnail.html), in the Next Editor Obsidian dark-figure house style with 9 module accent bands (Modules 0–8), a bespoke mathematical/algorithmic SVG diagram per lesson, and one verified formula or real line from that lesson's YAML.
+Open the [gallery](./algorithm-design-thumbnail.html) and use ← and → to browse. You can download the
+current thumbnail, open the course cover or select **View lesson diagram** to see the localized
+title and the original example from the lesson.
+
+Edit [titles.ts](./algorithm-design-art/titles.ts) to change the English text. A vertical bar sets a
+line break. [drawCover.ts](./algorithm-design-art/drawCover.ts) controls the layout and the
+[art sheets](./algorithm-design-art/sheets/) supply the illustrations in lesson order, with the cover last.
 
 ```bash
-bun docs/algorithm-design-thumbnails/render.ts            # render all 42 PNGs
-bun docs/algorithm-design-thumbnails/render.ts 00a 01 28  # render specific lessons
-bun docs/algorithm-design-thumbnails/render.ts --check    # verify YAML grounding, module map, and layout bounds
+bun docs/algorithm-design-thumbnails/render.ts              # rebuild all PNGs
+bun docs/algorithm-design-thumbnails/render.ts 00a 01 28       # rebuild selected lessons
+bun docs/algorithm-design-thumbnails/render.ts course       # rebuild the course cover
+bun docs/algorithm-design-thumbnails/render.ts --check      # verify without writing
 ```
+
+Use Chrome on macOS to reproduce the PNGs. The check compares them with a fresh render, verifies
+Studio's filename matching, and checks the diagrams against the lesson scripts and course guide.
+The diagrams load fonts from Google Fonts.
