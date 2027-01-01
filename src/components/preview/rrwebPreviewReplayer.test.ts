@@ -1,6 +1,7 @@
 import { within } from "@testing-library/react";
 import type { eventWithTime } from "@rrweb/types";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
+import { CURSOR_LAYOUT_CHANGE } from "../../core/src/utils/cursorLayout";
 import type { PreviewDomPatchBatch, PreviewInitialDocument } from "../../types/slides";
 import { buildRrwebReplayEvents } from "./rrwebPreview";
 import { computeRrwebOffsetMs, createRrwebPreviewReplayer } from "./rrwebPreviewReplayer";
@@ -184,6 +185,8 @@ describe("RrwebPreviewReplayer", () => {
     try {
       const root = document.createElement("div");
       document.body.append(root);
+      const layout = vi.fn<() => void>();
+      root.addEventListener(CURSOR_LAYOUT_CHANGE, layout);
       const preview = await createRrwebPreviewReplayer({
         root,
         events: [
@@ -195,7 +198,10 @@ describe("RrwebPreviewReplayer", () => {
       const frame = root.querySelector("iframe")!;
       expect(getTarget()).toBe(frame);
       expect(frame).toHaveAttribute("data-cursor-replay-scale", "content");
+      expect(layout).toHaveBeenCalled();
+      layout.mockClear();
       resize(300, 400);
+      expect(layout).toHaveBeenCalled();
       expect(frame.style.transform).toBe("translate(-50%, -50%) scale(0.5)");
       resize(960, 500);
       expect(frame.style.transform).toBe("translate(-50%, -50%) scale(1.25)");

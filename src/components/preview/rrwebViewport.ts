@@ -4,6 +4,7 @@ import {
   CURSOR_REPLAY_SCALE_ATTRIBUTE,
   CURSOR_REPLAY_TARGET_ATTRIBUTE,
 } from "../../core/src/utils/cursorCoordinates";
+import { notifyCursorLayoutChange } from "../../core/src/utils/cursorLayout";
 
 export const PREVIEW_FRAME_TARGET = "preview-frame";
 
@@ -21,6 +22,7 @@ export function createRrwebViewport(root: HTMLElement) {
       ? Math.min(panel.width / viewport.width, panel.height / viewport.height)
       : 1;
     frame.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    notifyCursorLayoutChange(frame);
   };
 
   const setViewport = (size?: viewportResizeDimension) => {

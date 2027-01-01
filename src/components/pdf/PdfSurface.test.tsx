@@ -3,6 +3,7 @@ import { StrictMode } from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
 import { NextEditorActorContext } from "../../contexts/NextEditorActorContext";
 import { PDF_FIT, PDF_HIGHLIGHT_LIMIT, type PdfState } from "../../core/src/pdf";
+import { CURSOR_LAYOUT_CHANGE } from "../../core/src/utils/cursorLayout";
 import { PdfButton, PdfSurface, usePdfOpen } from "./PdfSurface";
 
 const destroy = vi.fn<() => void>();
@@ -249,6 +250,29 @@ function positionPage() {
   sheet.getBoundingClientRect = () => new DOMRect(100, -100, 400, 800);
   return sheet;
 }
+
+it("announces the new sheet to a paused reader after painting and zooming", async () => {
+  const { show } = mount();
+  const ready = vi.fn<() => void>();
+  const onLayout = (event: Event) => {
+    if (
+      (event.target as Element).closest('[data-cursor-replay-target="pdf-sheet"][data-pdf-sheet]')
+    )
+      ready();
+  };
+  window.addEventListener(CURSOR_LAYOUT_CHANGE, onLayout);
+  try {
+    show(book);
+    await painted(1, 1);
+    expect(ready).toHaveBeenCalled();
+    ready.mockClear();
+    fireEvent.click(button("Zoom in"));
+    await painted(1, 1.25);
+    expect(ready).toHaveBeenCalled();
+  } finally {
+    window.removeEventListener(CURSOR_LAYOUT_CHANGE, onLayout);
+  }
+});
 
 it("points without a click and keeps the marker tied to the full sheet through pan and zoom", async () => {
   const { show, state } = mount();

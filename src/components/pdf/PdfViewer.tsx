@@ -9,6 +9,7 @@ import {
   type PdfView,
 } from "../../core/src/pdf";
 import { isImeComposingKey } from "../../utils/keyboardPlatform";
+import { notifyCursorLayoutChange } from "../../core/src/utils/cursorLayout";
 import LessonBackdrop from "../LessonBackdrop";
 import { PdfHeader, PdfToolbar } from "./PdfControls";
 import { PdfMarks } from "./PdfMarks";
@@ -75,6 +76,12 @@ export default function PdfViewer({
   );
   const zoom = lesson && visible && paint ? paint.zoom : state.zoom;
   const y = framedPan(state.y, state.zoom, zoom);
+
+  // A seek can land in a reading sweep before PDF.js paints the sheet.
+  // Re-anchor the paused word when the page appears or its framing changes.
+  useEffect(() => {
+    if (surface.current) notifyCursorLayoutChange(surface.current);
+  }, [surface, ready, paint, x, y]);
 
   useEffect(() => {
     const observer = new ResizeObserver(([entry]) =>
@@ -248,7 +255,7 @@ export default function PdfViewer({
                 data-pdf-pan={ready ? `${state.x},${state.y}` : undefined}
                 data-pdf-sheet={ready ? "" : undefined}
                 data-pdf-tool={tools.tool}
-                data-cursor-replay-target={PDF_SHEET_TARGET}
+                data-cursor-replay-target={ready ? PDF_SHEET_TARGET : undefined}
                 data-cursor-replay-scale="content"
                 {...tools.handlers}
                 style={{

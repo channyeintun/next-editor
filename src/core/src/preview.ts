@@ -1,3 +1,5 @@
+import type { PreviewPatchReplayInput, Recording } from "./types";
+
 /**
  * Preview panel state (for code preview iframe)
  */
@@ -115,6 +117,20 @@ export function hasRrwebPreviewSeed(
   initialDocuments: readonly PreviewInitialDocument[] | undefined,
 ): boolean {
   return Boolean(initialDocuments?.some((document) => document.events?.length));
+}
+
+/** A static page may have a seed with no subsequent mutations. */
+export function previewReplayAt(
+  recording: Pick<Recording, "id" | "previewInitialDocuments" | "previewPatchBatches">,
+  currentTime: number,
+): PreviewPatchReplayInput | null {
+  if (!recording.previewInitialDocuments?.length) return null;
+  return {
+    recordingId: recording.id,
+    currentTime,
+    initialDocuments: recording.previewInitialDocuments,
+    patchBatches: recording.previewPatchBatches ?? [],
+  };
 }
 
 export interface PreviewDomPatchBatch {

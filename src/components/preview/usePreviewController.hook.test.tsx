@@ -387,6 +387,37 @@ describe("usePreviewController rrweb replay surface", () => {
 
   const rrwebEvent = (type: number, timestamp: number) => ({ type, timestamp, data: {} });
 
+  it("reapplies the paused instant when a seek opens a previously absent Preview", () => {
+    const documents = [
+      { version: 2, time: 0, documentId: "doc-1", events: [rrwebEvent(4, 0), rrwebEvent(2, 0)] },
+    ];
+    editor.metadata.currentRecording = { id: "recording-1", previewInitialDocuments: documents };
+    editor.teachingPause = 2140;
+    const { result, rerender } = renderHook(
+      () => ({
+        controller: usePreviewController(),
+        handle: usePreviewAdapterHandle(),
+        panel: usePreviewPanel(),
+      }),
+      { wrapper: Providers },
+    );
+    const apply = vi.fn<NonNullable<PreviewAdapterHandle["patchReplayApplier"]["current"]>>();
+    result.current.handle.patchReplayApplier.current = apply;
+    act(() => result.current.panel.openPreview("docked"));
+    expect(apply).toHaveBeenCalledWith({
+      recordingId: "recording-1",
+      currentTime: 2140,
+      initialDocuments: documents,
+      patchBatches: [],
+    });
+    editor.teachingPause = 5000;
+    rerender();
+    expect(apply).toHaveBeenLastCalledWith(expect.objectContaining({ currentTime: 5000 }));
+    editor.teachingPause = null;
+    rerender();
+    expect(apply).toHaveBeenCalledTimes(2);
+  });
+
   it("holds the demonstrated app state on a teaching pause and releases it on interaction", () => {
     const { result, rerender } = playRecording({
       previewInitialDocuments: [

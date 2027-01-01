@@ -241,6 +241,26 @@ describe("editor pointer recording and replay", () => {
     detach();
   });
 
+  it("reveals a paused jump to a code cell without an approach or recorded view", () => {
+    const { state, editor, capture, detach, replaceView } = mountEditor();
+    const point = { ...capture(), pointing: "rest" as const };
+    state.layout = { ...state.layout, width: 251, height: 160 };
+    replaceView(0, 0);
+    const fit = createEditorPointerViewport();
+    expect(resolveCursorViewportPosition(point)).toBeNull();
+    fit(point, point.target, editor, undefined);
+    const position = resolveCursorViewportPosition(point)!;
+    expect(position.x).toBeGreaterThan(state.layout.contentLeft);
+    expect(position.x).toBeLessThan(state.layout.width);
+    expect(position.y).toBeGreaterThan(0);
+    expect(position.y).toBeLessThan(state.layout.height);
+    // A subsequent layout signal for the same word cannot undo a manual scroll.
+    state.scrollTop = 0;
+    fit(point, point.target, editor, undefined);
+    expect(state.scrollTop).toBe(0);
+    detach();
+  });
+
   it("pans legacy offsets relative to the recorded scroll without moving for future anchors", () => {
     const { state, editor, replaceView, capture } = mountEditor();
     const point = capture();

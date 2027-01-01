@@ -8,7 +8,10 @@ import {
 import { getCursorPositionAtTime, getCursorReplaySamples } from "../core/src/utils/cursorReplay";
 import { CURSOR_LAYOUT_CHANGE } from "../core/src/utils/cursorLayout";
 import { usePausedTeachingPoint } from "../hooks/usePausedTeachingPoint";
-import { EDITOR_POINTER_TARGET } from "./codeEditor/replayPointerViewport";
+import {
+  createEditorPointerViewport,
+  EDITOR_POINTER_TARGET,
+} from "./codeEditor/replayPointerViewport";
 import "./teachingPointer.css";
 
 /** Keep the mark off the letters. Monaco aims below the first character,
@@ -52,8 +55,7 @@ export function showTeachingPoint(
   element.style.setProperty("--cue-height", `${text.height}px`);
 }
 
-/** Studio rehearsals and learners pausing to read use the same mark as
- * playback. Never drive the editor's scroll or selection from a still cue. */
+/** Studio rehearsals and learners pausing to read use the same mark as playback. */
 export function StillTeachingPointer({ hasParent }: { hasParent?: boolean }) {
   const actor = NextEditorActorContext.useActorRef();
   // Capture updates the session in place. Selecting the last sample would
@@ -78,9 +80,20 @@ export function StillTeachingPointer({ hasParent }: { hasParent?: boolean }) {
       recording && paused !== null
         ? getCursorPositionAtTime(getCursorReplaySamples(recording), paused)?.cursor
         : null;
+    // A paused seek skips the approach that normally reveals the code on a
+    // smaller screen. Only follow an anchored destination, never a live cue.
+    const fitCell =
+      !live && still?.target?.id === EDITOR_POINTER_TARGET && still.target.cell
+        ? createEditorPointerViewport()
+        : null;
     const update = () => {
       if (dismissed) return;
       const cursor = live ? actor.getSnapshot().context.session?.lastMousePosition : still;
+      if (fitCell && cursor) {
+        const { pendingPlaybackEditorSync, editorRefs } = actor.getSnapshot().context;
+        if (pendingPlaybackEditorSync) return;
+        fitCell(cursor, cursor.target, editorRefs.editor, undefined);
+      }
       const point = cursor?.pointing && resolveCursorViewportPosition(cursor);
       if (point && cursor) {
         const origin = hasParent ? element.offsetParent?.getBoundingClientRect() : undefined;
@@ -99,7 +112,7 @@ export function StillTeachingPointer({ hasParent }: { hasParent?: boolean }) {
           update();
         });
     };
-    const subscription = live ? actor.subscribe(schedule) : null;
+    const subscription = live || fitCell ? actor.subscribe(schedule) : null;
     update();
     const controller = new AbortController();
     if (!live) {

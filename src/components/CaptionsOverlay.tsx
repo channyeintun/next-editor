@@ -42,6 +42,7 @@ const CaptionsOverlay: React.FC = () => {
     <div className="absolute bottom-32 z-101 flex justify-center pointer-events-none px-4 inset-x-0 group-has-[.lesson-media]/surface:bottom-[5%] group-has-[[data-teaching-board]]/surface:bottom-3 group-has-[[data-teaching-preview]]/surface:bottom-3">
       <div
         ref={captionRef}
+        data-lesson-caption=""
         // So screen readers voice, and the browser picks fonts for, the captions' language.
         lang={activeTrack.language || undefined}
         dir={isRtl ? "rtl" : undefined}

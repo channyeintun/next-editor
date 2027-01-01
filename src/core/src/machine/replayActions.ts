@@ -1,4 +1,5 @@
 import { replayPdf } from "./pdfTrack";
+import { previewReplayAt } from "../preview";
 import type { EditorActionArgs, EditorContextUpdate, EditorMachineContext } from "./types";
 import type { Recording, RecordingStreamDelta } from "../types";
 import type { WorkspaceRecordingSnapshot } from "../workspace";
@@ -601,21 +602,9 @@ const applyPreviewEventsAtTime = ({ context, event }: EditorActionArgs): EditorC
 const applyPreviewPatchBatchesAtTime = ({ context, event }: EditorActionArgs): void => {
   const { recording, applyPreviewPatchReplay } = context;
 
-  // An initial document alone is a complete replayable stream (Meta +
-  // FullSnapshot), so requiring patch batches too meant a preview that was
-  // opened and never mutated replayed as an empty box. Batches without an
-  // initial document are not replayable, so that half stays required.
-  if (!recording?.previewInitialDocuments?.length || !applyPreviewPatchReplay) {
-    return;
-  }
-
-  // rrweb replay is driven by time alone, so no cursor comes back to keep.
-  applyPreviewPatchReplay({
-    recordingId: recording.id,
-    currentTime: resolveBoundedReplayTime(context, event),
-    initialDocuments: recording.previewInitialDocuments,
-    patchBatches: recording.previewPatchBatches ?? [],
-  });
+  if (!recording || !applyPreviewPatchReplay) return;
+  const input = previewReplayAt(recording, resolveBoundedReplayTime(context, event));
+  if (input) applyPreviewPatchReplay(input);
 };
 
 const applyWorkspaceEventsAtTime = ({ context, event }: EditorActionArgs): EditorContextUpdate => {

@@ -44,7 +44,7 @@ import {
   storeResultToRecorded,
   toRecordedApiRequest,
 } from "../../stores/apiClientRecordingAdapter";
-import { hasRrwebPreviewSeed } from "../../core/src/preview";
+import { hasRrwebPreviewSeed, previewReplayAt } from "../../core/src/preview";
 import { RUNTIME_TAKE_SNAPSHOT_MESSAGE_TYPE } from "./rrwebPreview";
 import { useApiClient } from "./useApiClient";
 import { usePreviewInteractionCapture } from "./usePreviewInteractionCapture";
@@ -714,6 +714,14 @@ export function usePreviewController(): PreviewController {
       };
     },
   });
+
+  // A seek can open Preview before its replay container has mounted. While
+  // paused there is no next playback tick to paint the missed frame.
+  useEffect(() => {
+    if (!isOpen || !isRrwebReplayActive || pausedAt === null || !currentRecording) return;
+    const input = previewReplayAt(currentRecording, pausedAt);
+    if (input) previewHandle.patchReplayApplier.current?.(input);
+  }, [currentRecording, isOpen, isRrwebReplayActive, pausedAt, previewHandle]);
 
   usePreviewInteractionCapture({
     iframeRef,
