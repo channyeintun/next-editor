@@ -55,12 +55,16 @@ header). Each runs in one of three places:
   - workspace snapshots, with each binary asset stored once
   - runtime dock state, with terminal output stored as deltas
   - the preview as rrweb events, plus preview and API-client interactions
-  - slide changes, whiteboard changes, and the coding agent's chat
+  - slide changes, whiteboard changes, PDF views and marks, and the coding agent's chat
   - chapters and captions
   - narration and optional camera video, kept as sibling media files rather than inside the `.ne`
 - A microphone check before a take picks the input (remembered per browser) and shows its live
   level with a plain-language verdict; during the take, a meter beside the timer warns when no
   sound has arrived.
+- During a take, choose **Teaching pointer** and move to the detail you're explaining.
+  Hold still while the learner reads. Press Esc, click or type to return to normal input.
+  In the PDF viewer, use **Point** (P) to guide the eye and **Highlight** (H) to mark
+  a phrase. Alt-drag to highlight a region of a diagram.
 - A take can pause and resume, or be retaken from its last safe point. Every take stays a
   recoverable draft in IndexedDB until it is saved, so a closed tab or a crash does not lose it.
 - A finished take can be edited: cut or mute stretches on the narration waveform, or let the
@@ -146,7 +150,12 @@ header). Each runs in one of three places:
 ### Studio
 
 - `/studio` renders a narrated lesson from a LessonScript: YAML whose narration carries
-  `[[mark:…]]` anchors for editor, runtime, preview, slide, and whiteboard actions.
+  `[[mark:…]]` anchors for editor, PDF, runtime, preview, slide, and whiteboard actions.
+  A point can rest at the named detail or follow a spoken phrase with
+  `readUntil`. The temporary highlight follows the words without selecting text.
+  Choose **Test without audio** to rehearse with estimated caption timing and
+  no speech synthesis. With the dev server running, use
+  `bun scripts/studio-render.ts <slug> --no-audio --runs=1` for a single test.
 - English narration is synthesized in the browser (Kyutai Pocket TTS on ONNX Runtime Web, with
   optional local voice cloning). Burmese narration uses AthanLab with the user's own API key: any
   signed-in user can connect a key, which the Worker stores encrypted and never shows again. Each
@@ -218,8 +227,13 @@ header). Each runs in one of three places:
 - `infra/db`: D1 queries and migrations
 - `integrations/modal`: the VoxCPM2 narration service on Modal
 - `scripts`: the Studio command-line tools, the WASM build, and benchmarks
-- `share/lesson-script-skill`: the lesson-script agent skill, generated from `docs/` by
-  `scripts/build-lesson-script-skill.ts`
+- [LessonScript skill](.agents/skills/lesson-script/SKILL.md) for narrated lessons,
+  [teaching with pointers](docs/teaching-with-pointers.md) and three runnable
+  examples, [slide to live preview](.agents/skills/lesson-script/examples/follow-the-count.yaml),
+  [whiteboard to console](.agents/skills/lesson-script/examples/which-quotes.yaml)
+  and [PDF to output](.agents/skills/lesson-script/examples/point-and-highlight.yaml).
+  Run `bun scripts/build-lesson-script-skill.ts` to export a standalone
+  `studio-out/lesson-script.zip` for use outside the repo.
 - `public`: static assets, fonts, and the sample lesson
 
 ## Local Development

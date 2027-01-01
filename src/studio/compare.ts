@@ -29,7 +29,7 @@ export interface RenderSemantics {
   actionDriftsMs?: Record<string, number>;
   finalWorkspaceHash: string;
   captionText: string;
-  audioSha256: string;
+  audioSha256: string | null;
   consoleLines: string[];
   previewState: {
     finalRoute: string | null;
@@ -139,7 +139,7 @@ export async function extractRenderSemantics(
     planSha256,
     dependencies,
   }: {
-    audioSha256: string;
+    audioSha256: string | null;
     planSha256: string;
     /** The plan's afterAction dependencies (dependent id → predecessor id). */
     dependencies?: Readonly<Record<string, string>>;
@@ -228,9 +228,11 @@ export function compareRenderSemantics(
     id: "repeat.audio",
     ok: first.audioSha256 === second.audioSha256,
     detail:
-      first.audioSha256 === second.audioSha256
-        ? `audio ${first.audioSha256.slice(0, 12)}…`
-        : "audio bytes differ",
+      first.audioSha256 !== second.audioSha256
+        ? "audio bytes differ"
+        : first.audioSha256 === null
+          ? "both are silent test renders"
+          : `audio ${first.audioSha256.slice(0, 12)}…`,
   });
 
   const consoleEqual =

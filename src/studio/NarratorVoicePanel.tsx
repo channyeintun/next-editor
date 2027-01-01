@@ -280,7 +280,6 @@ export default function NarratorVoicePanel({
   const [voiceRecording, setVoiceRecording] = useState(false);
   const [useCalibrationTranscript, setUseCalibrationTranscript] = useState(false);
   const useCalibrationRef = useRef(false);
-  useCalibrationRef.current = useCalibrationTranscript;
   const [recognizer, setRecognizer] = useState<ReferenceRecognizer>("tinyasr");
   const recognizerLabel = recognizer === "raj" ? "Raj" : "TinyASR";
   const [transcriptDraft, setTranscriptDraft] = useState("");
@@ -607,7 +606,10 @@ export default function NarratorVoicePanel({
                   <input
                     type="checkbox"
                     checked={useCalibrationTranscript}
-                    onChange={(event) => setUseCalibrationTranscript(event.target.checked)}
+                    onChange={(event) => {
+                      useCalibrationRef.current = event.target.checked;
+                      setUseCalibrationTranscript(event.target.checked);
+                    }}
                     className="size-3 accent-sky-500"
                   />
                   Save this line as the voice&apos;s transcript

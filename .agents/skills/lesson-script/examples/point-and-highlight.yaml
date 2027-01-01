@@ -1,0 +1,94 @@
+# The embedded one-page worksheet is 800 × 440. Coordinates are page fractions.
+schemaVersion: 1
+lesson:
+  slug: point-and-highlight
+  title: Which stop comes second?
+  locale: en-US
+  workspace:
+    lessonType: python
+    name: Bus stops
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        stops = ["Oak", "Pine", "Elm"]
+        print(stops[1])
+  pdf:
+    name: indices.pdf
+    base64: JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIgL0Y0IDUgMCBSCj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMSAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EtQm9sZCAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjIgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago0IDAgb2JqCjw8Ci9CYXNlRm9udCAvQ291cmllci1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMyAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0Jhc2VGb250IC9Db3VyaWVyIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GNCAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0NvbnRlbnRzIDEwIDAgUiAvTWVkaWFCb3ggWyAwIDAgODAwIDQ0MCBdIC9QYXJlbnQgOSAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgL1RyYW5zIDw8Cgo+PiAKICAvVHlwZSAvUGFnZQo+PgplbmRvYmoKNyAwIG9iago8PAovUGFnZU1vZGUgL1VzZU5vbmUgL1BhZ2VzIDkgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9BdXRob3IgKGFub255bW91cykgL0NyZWF0aW9uRGF0ZSAoRDoyMDAwMDEwMTAwMDAwMCswMCcwMCcpIC9DcmVhdG9yIChhbm9ueW1vdXMpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDAwMDEwMTAwMDAwMCswMCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0ICh1bnNwZWNpZmllZCkgL1RpdGxlIChMaXN0IHBvc2l0aW9ucykgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNiAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjEwIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDcxMgo+PgpzdHJlYW0KR2F0biRoaSNySyZCRV0iPHQnTio2aFlcOHAvYDsnJjVHQUpdXTBuQSZLYDpNZz0pbzZsW3NdJDQxIWBpZTpLJmkkY3Q/TmM/Q1csZmtfNzpyaDNacSFUOCkqUVohRnNUTl9JWWouTyM4WDAwaXEhWHEtSSlWV0xWKV5tYFhgZT9OIShmJEIkSnRIQnIiU18/IyFsbDlBXnBDWTZoN01HOStRSEEnMnFSWT1yWiZMZmNzOT0jWiJBIz1hY3FURTZfNXVyRWBSWjYkIUMhbkBKLzlWQC8iSTYiOF9EaGZZTUlRRGA4MzFyXz1bPTktRXNOOEkudFBIKyNxcSttb2ZDMlwxaSgnMVw2aUJkVDR1TEQ3JGFiOy4iRGRwUVkjQk9QU0FVVC9JU05mOW0zOltEVU0iLHAzJGIoKEYuJ1pzVFY/SiFkZ1AuOWoqcEtmWTtxSTVFSyw+VDBQJjZINkFidDlhbU1xWz9yRURmVDdbcjU8bG8mO3BmLjptO0NuVT1yKkQ4PXI2QlJOS0M5ZD5OQmA8MXRPMEFoZ1ZuMSFbUVRITWtLYEZ0ZzJnOEMrbD1AbWI7LFdxLDU0SENhZS5nXSgsNnJCZVUyLDYxYURNPGFTLW1VZDIsV0xgLk1VbzIvUCMsLyY1VCEpQkhJInBwallPY15pSUtxVUVPLlYwJGNjMF1wZiYibTwjLSZyTWIjKE44MFxNbWIhSyc5OyxsZG9OS1tcLD5AQVptJDRIO20oPmIqJ01VbzJMWjs9UXFKMC5xREhJJ0dQZk9QV0JKXTYvYzMhWT0rO1xWJlcmUi5TbyYsa1ErPW1pLTFxbVhnPiVebHBWSkVUdDZAOXVRRlxLdVBpVSdcNDE2QiIzOk8nN25NSEFwI147MSU7TTgkLCZlcClVZiE6VUJ1XGNYK0NcRytJRlspcF5dRCRBQE9QW0xkM0R+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDExCjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTIyIDAwMDAwIG4gCjAwMDAwMDAyMjkgMDAwMDAgbiAKMDAwMDAwMDM0MSAwMDAwMCBuIAowMDAwMDAwNDUxIDAwMDAwIG4gCjAwMDAwMDA1NTYgMDAwMDAgbiAKMDAwMDAwMDc1MCAwMDAwMCBuIAowMDAwMDAwODE4IDAwMDAwIG4gCjAwMDAwMDEwODUgMDAwMDAgbiAKMDAwMDAwMTE0NCAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzw3ZmE2YzY1ZTU3NTFkODRlNTIyNTM3MjkwNTJlYmJhOD48N2ZhNmM2NWU1NzUxZDg0ZTUyMjUzNzI5MDUyZWJiYTg+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDggMCBSCi9Sb290IDcgMCBSCi9TaXplIDExCj4+CnN0YXJ0eHJlZgoxOTQ3CiUlRU9GCg==
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 33
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: false
+  fixture:
+    latencyMs: 300
+    result: { status: success, exitCode: 0, output: "Pine\n" }
+scenes:
+  - id: find-index
+    narration: >
+      [[mark:question]] Which stop comes second? [[mark:think]] Take a look at the three names.
+      [[mark:pine]] Pine is second. Should we ask Python for index one or index two?
+      [[mark:zero]] Zero sits under Oak. That's where Python starts counting.
+      [[mark:one]] One sits under Pine. It's one step from the start.
+      [[mark:read]] Let's find the same pair in the code.
+    sources:
+      - title: Python sequence operations
+        url: https://docs.python.org/3/library/stdtypes.html#common-sequence-operations
+    actions:
+      - { id: sheet, type: pdf.show, at: { scene: start, offsetMs: -1400 }, page: 1 }
+      - id: read-question
+        type: surface.point
+        at: { mark: question }
+        readUntil: think
+        target:
+          id: pdf-sheet
+          region: { x: 0.073, y: 0.196, width: 0.602, height: 0.104 }
+      - id: name
+        type: pdf.highlight
+        at: { mark: pine }
+        target: { x: 0.505, y: 0.45, width: 0.115, height: 0.09 }
+      - id: first
+        type: pdf.point
+        at: { mark: zero }
+        target: { x: 0.325, y: 0.8 }
+      - id: second
+        type: pdf.point
+        at: { mark: one }
+        target: { x: 0.5625, y: 0.8 }
+      - { id: lift, type: pdf.clear, at: { mark: read }, what: point }
+  - id: check
+    narration: >
+      [[mark:items]] Pine is in the middle of our list, between Oak and Elm.
+      [[mark:index]] One goes inside the brackets. Which name will Python print?
+      [[mark:predict]] Make your guess.
+      [[mark:run]] Let's run the program to check.
+      [[mark:result]] Pine. That's the stop one step from the start.
+      [[mark:try]] Change the one in the brackets to a two. Which stop do you get now?
+    sources:
+      - title: Python lists
+        url: https://docs.python.org/3/tutorial/introduction.html#lists
+    actions:
+      - { id: close, type: pdf.close, at: { scene: start, offsetMs: -350 } }
+      - { id: open, type: workspace.openFile, at: { afterAction: close }, path: main.py }
+      - id: list
+        type: editor.point
+        at: { mark: items }
+        target: { file: main.py, text: Pine }
+      - id: number
+        type: editor.point
+        at: { mark: index }
+        target: { file: main.py, text: "1" }
+      # The click approach begins during the pause after the prediction.
+      # Leave the last part of this phrase for the output to appear.
+      - { id: run, type: runtime.run, at: { mark: run, offsetMs: 925 } }
+      - { id: check-output, type: expect.output, at: { afterAction: run }, contains: Pine }
+      - { id: answer, type: console.point, at: { mark: result }, target: { text: Pine } }
+      - id: hand-off
+        type: editor.point
+        at: { mark: try }
+        target: { file: main.py, text: "1" }
+checks:
+  - { type: timing.p95Ms, max: 300 }

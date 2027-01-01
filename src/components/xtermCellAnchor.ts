@@ -74,7 +74,7 @@ export function createXtermCellAnchor(
         dy: roundFraction(rowF - Math.floor(rowF)),
       };
     },
-    toClient(cell: CursorCellAnchor) {
+    toClient(cell: CursorCellAnchor, emphasize) {
       const g = grid();
       if (!g.ok) return null;
       const buffer = terminal.buffer.active;
@@ -82,9 +82,22 @@ export function createXtermCellAnchor(
       if (firstRow === null) return null;
       const viewRow = firstRow + Math.floor(cell.offset / g.cols) - buffer.viewportY;
       if (viewRow < 0 || viewRow >= g.rows) return null;
-      return {
-        x: g.left + ((cell.offset % g.cols) + cell.dx) * g.cellWidth,
+      const column = cell.offset % g.cols;
+      const point = {
+        x: g.left + (column + cell.dx) * g.cellWidth,
         y: g.top + (viewRow + cell.dy) * g.cellHeight,
+      };
+      if (!emphasize || !column) return point;
+      // The console tip is just past the last character. Use the viewer's
+      // current row, so a rewrapped line never paints across another line.
+      return {
+        ...point,
+        emphasis: {
+          left: g.left - point.x,
+          top: -cell.dy * g.cellHeight,
+          width: column * g.cellWidth,
+          height: g.cellHeight,
+        },
       };
     },
     dispose() {

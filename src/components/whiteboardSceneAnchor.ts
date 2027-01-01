@@ -70,12 +70,22 @@ export function createWhiteboardSceneAnchor(
         y: (clientY - rect.top) / view.zoom - view.scrollY,
       });
     },
-    toClient(cell) {
+    toClient(cell, _emphasize, reading) {
       const measured = measure();
       if (!measured) return null;
       const { view, rect } = measured;
       const x = rect.left + (cell.offset + cell.dx + view.scrollX) * view.zoom;
       const y = rect.top + (cell.line + cell.dy + view.scrollY) * view.zoom;
+      if (reading?.width && reading.height) {
+        const width = reading.width * view.zoom;
+        const height = reading.height * view.zoom;
+        if (!(width > 0 && height > 0 && width <= rect.width && height <= rect.height)) return null;
+        return {
+          x,
+          y,
+          emphasis: { left: -width / 2, top: -height, width, height },
+        };
+      }
       // A viewer who panned the point off their board still sees which way it
       // went: the pointer waits at the nearest edge instead of leaving the board.
       return {

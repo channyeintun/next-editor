@@ -19,6 +19,9 @@ const metadata = vi.hoisted(() => ({
   },
 }));
 
+const teaching = vi.hoisted(() => ({ time: null as number | null }));
+vi.mock("./usePausedTeachingPoint", () => ({ usePausedTeachingPoint: () => teaching.time }));
+
 const actions = vi.hoisted(() => ({
   handleViewerPanelViewChange: vi.fn<NextEditorActions["handleViewerPanelViewChange"]>(),
 }));
@@ -56,6 +59,7 @@ function replaying(runtimeSnapshot: RuntimeRecordingSnapshot) {
 
 describe("useRuntimeDockLayout", () => {
   beforeEach(() => {
+    teaching.time = null;
     actions.handleViewerPanelViewChange.mockClear();
     metadata.current = {
       currentRecording: null,
@@ -228,6 +232,18 @@ describe("useRuntimeDockLayout", () => {
       expect(actions.handleViewerPanelViewChange).toHaveBeenCalledExactlyOnceWith("runtimeDock");
       // The recording's own frame is not changed, only the copy on screen.
       expect(recorded.isCollapsed).toBe(false);
+    });
+
+    it("preserves the recorded layout only until the learner takes over a teaching pause", () => {
+      replaying({ ...recorded, isCollapsed: true });
+      teaching.time = 5200;
+      metadata.current = { ...metadata.current, isPlaying: false };
+      const { result, rerender } = renderLayout();
+      expect(result.current.layout.displayIsCollapsed).toBe(true);
+      expect(result.current.layout.isPlaybackSnapshotActive).toBe(false);
+      teaching.time = null;
+      rerender();
+      expect(result.current.layout.displayIsCollapsed).toBe(false);
     });
 
     it("keeps the dock collapsed when playback pauses, where the live dock shows", () => {

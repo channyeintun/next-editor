@@ -69,12 +69,12 @@ export function useRuntimeDockLayout(): RuntimeDockLayout {
   const hasViewerFullHeight = viewerFullHeight !== null && !isRecording;
   const displayIsFullHeight = hasViewerFullHeight
     ? viewerFullHeight
-    : isPlaybackSnapshotActive
-      ? (recordedRuntimeSnapshot?.isFullHeight ?? false)
+    : recordedRuntimeSnapshot
+      ? (recordedRuntimeSnapshot.isFullHeight ?? false)
       : isFullHeight;
 
-  const displayIsCollapsed = isPlaybackSnapshotActive
-    ? (recordedRuntimeSnapshot?.isCollapsed ?? false)
+  const displayIsCollapsed = recordedRuntimeSnapshot
+    ? (recordedRuntimeSnapshot.isCollapsed ?? false)
     : isCollapsed;
 
   const toggleFullHeight = () => {
@@ -108,8 +108,8 @@ export function useRuntimeDockLayout(): RuntimeDockLayout {
     isFullHeight,
     recordedRuntimeSnapshot,
     isPlaybackSnapshotActive,
-    displayActiveTab: isPlaybackSnapshotActive
-      ? (recordedRuntimeSnapshot?.activeTab ?? "runner")
+    displayActiveTab: recordedRuntimeSnapshot
+      ? (recordedRuntimeSnapshot.activeTab ?? "runner")
       : activeTab,
     displayIsCollapsed,
     displayIsFullHeight,

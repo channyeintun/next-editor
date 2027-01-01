@@ -1,6 +1,7 @@
 import { useSelector } from "@xstate/store-react";
 import { useRuntimePanelStore } from "../contexts/RuntimePanelStoreContext";
 import { selectPlaybackSnapshot } from "../stores/runtimePanelStore";
+import { usePausedTeachingPoint } from "./usePausedTeachingPoint";
 import { useNextEditorMetadata } from "./useNextEditorContext";
 import { resolveRuntimeSnapshotAt } from "../core/src/runtimeTrack";
 import type { RuntimeRecordingSnapshot } from "../types/runtime";
@@ -22,11 +23,15 @@ export function useRuntimeDockRecordedSnapshot(): RuntimeDockRecordedSnapshotRes
   );
   const { currentRecording, isPlaying, isRecording } = useNextEditorMetadata();
 
+  // While pausing on a subject, display the exact layout and output the
+  // learner was looking at. Leave live control actions (including Run)
+  // available. Taking over releases the borrowed display.
+  const pausedAt = usePausedTeachingPoint();
   const recordedRuntimeSnapshot =
-    isPlaying && !isRecording
+    (isPlaying || pausedAt !== null) && !isRecording
       ? (playbackRuntimeSnapshot ??
         (currentRecording?.runtimeEvents
-          ? resolveRuntimeSnapshotAt(currentRecording.runtimeEvents, 0)
+          ? resolveRuntimeSnapshotAt(currentRecording.runtimeEvents, pausedAt ?? 0)
           : null) ??
         currentRecording?.runtimeSnapshot ??
         null)
@@ -34,6 +39,6 @@ export function useRuntimeDockRecordedSnapshot(): RuntimeDockRecordedSnapshotRes
 
   return {
     recordedRuntimeSnapshot,
-    isPlaybackSnapshotActive: Boolean(recordedRuntimeSnapshot),
+    isPlaybackSnapshotActive: isPlaying && Boolean(recordedRuntimeSnapshot),
   };
 }

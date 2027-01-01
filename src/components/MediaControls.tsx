@@ -30,6 +30,7 @@ import type { RecordingChapter } from "../core/src/types";
 import { resumeSharedAudioContext } from "../core/src/utils/audioContext";
 import RecordButton from "./mediaControls/RecordButton";
 import ScreenClipButton from "./mediaControls/ScreenClipButton";
+import RecordingPointerButton from "./mediaControls/RecordingPointerButton";
 import RecordingTransportControls from "./mediaControls/RecordingTransportControls";
 import RecordingOptionToggle from "./mediaControls/RecordingOptionToggle";
 import CaptionsMenuButton from "./mediaControls/CaptionsMenuButton";
@@ -454,6 +455,9 @@ const MediaControls: React.FC<MediaControlsProps> = ({
         {effectiveRecordMode && isRecording ? (
           <>
             <RecordingTransportControls iconSize={controlIconSize} className={controlButtonClass} />
+            {!isRecordingPaused && (
+              <RecordingPointerButton iconSize={controlIconSize} className={controlButtonClass} />
+            )}
             {isScreenSupported && typeof MediaRecorder !== "undefined" ? (
               <ScreenClipButton paused={isRecordingPaused} iconSize={controlIconSize} />
             ) : null}

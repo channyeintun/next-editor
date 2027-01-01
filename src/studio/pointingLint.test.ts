@@ -140,3 +140,62 @@ describe("pointingGaps", () => {
     ]);
   });
 });
+
+describe("reading guidance", () => {
+  const page = {
+    ...base,
+    id: "read",
+    at: 1000,
+    type: "pdf.show",
+    page: 3,
+    x: 0.5,
+    y: 0.5,
+    zoom: 1,
+  } as const;
+  const file = {
+    ...base,
+    id: "open",
+    at: 1000,
+    type: "workspace.openFile",
+    path: "main.py",
+  } as const;
+
+  it("suggests a point on a long static view and skips short views", () => {
+    expect(pointingGaps(planOf([file]))[0]).toContain("editor.point");
+    expect(pointingGaps(planOf([page]))[0]).toContain("pdf.point or pdf.highlight on page 3");
+    expect(pointingGaps(planOf([page], 3000))).toEqual([]);
+  });
+
+  it("recognizes a resting pointer and a passage already marked on a return visit", () => {
+    expect(
+      pointingGaps(
+        planOf([
+          file,
+          {
+            ...base,
+            id: "point",
+            at: 2500,
+            type: "editor.point",
+            durationMs: 800,
+            target: { file: file.path, text: "stops", occurrence: 1 },
+          },
+        ]),
+      ),
+    ).toEqual([]);
+    expect(
+      pointingGaps(
+        planOf([
+          page,
+          {
+            ...base,
+            id: "mark",
+            at: 2500,
+            type: "pdf.highlight",
+            target: { x: 0.1, y: 0.2, width: 0.3, height: 0.1 },
+          },
+          { ...page, id: "revisit", at: 3500 },
+        ]),
+      ),
+    ).toEqual([]);
+  });
+});

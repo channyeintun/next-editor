@@ -9,6 +9,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { useNextEditorActions, useNextEditorMetadata } from "../../hooks/useNextEditorContext";
+import { usePausedTeachingPoint } from "../../hooks/usePausedTeachingPoint";
 import { usePreviewAdapterHandle } from "../../contexts/PreviewAdapterHandleContext";
 import { useRuntimePanelStore } from "../../contexts/RuntimePanelStoreContext";
 import { usePreviewPanel } from "../../contexts/PreviewPanelContext";
@@ -308,22 +309,19 @@ export function usePreviewController(): PreviewController {
   } = useNodeRuntimeMetadata();
 
   const { currentRecording, isPlaying, isRecording, usesPlaybackModel } = useNextEditorMetadata();
-  const isPlaybackPreviewActive = shouldUsePlaybackPreview({
-    currentRecording,
-    isPlaying,
-    isRecording,
-    usesPlaybackModel,
-  });
   // One predicate for both "render the replay surface" and "build a Replayer":
   // the recording has an rrweb seed. A seed alone (a preview that was opened and
   // never mutated) is a complete stream; patch batches without one cannot be
   // replayed, so such a recording keeps the iframe and its snapshot-HTML fallback.
   const hasPreviewPatchReplay = hasRrwebPreviewSeed(currentRecording?.previewInitialDocuments);
+  // Pausing to read a demonstration must not reset the app underneath
+  // the pointer. Keep the recorded frame until the learner takes over.
+  const pausedAt = usePausedTeachingPoint();
+  const isPlaybackPreviewActive =
+    shouldUsePlaybackPreview({ currentRecording, isPlaying, isRecording, usesPlaybackModel }) ||
+    (pausedAt !== null && hasPreviewPatchReplay && lessonRunsInNodeRuntime(lessonType));
   const isRuntimePlaybackPreviewActive =
     lessonRunsInNodeRuntime(lessonType) && isPlaybackPreviewActive;
-  // The rrweb replay preview is shown ONLY while the recording is actively playing.
-  // When paused/ended (or never started) — even with a recording loaded — the live
-  // runtime preview is shown instead (see `isLiveRuntimePreviewActive`).
   const isRrwebReplayActive = isRuntimePlaybackPreviewActive && hasPreviewPatchReplay;
   const recordedRuntimeSnapshot = isRuntimePlaybackPreviewActive
     ? (currentRecording?.runtimeSnapshot ?? null)

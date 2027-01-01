@@ -42,7 +42,7 @@ function editorCells(editor: Editor): CursorCellAnchorProvider {
       if (dy < 0 || dy >= 1 || (hit.type === CONTENT_EMPTY && Math.abs(dx) > 1)) return null;
       return { line: hit.position.lineNumber, offset: hit.position.column, dx, dy };
     },
-    toClient(cell) {
+    toClient(cell, emphasize, reading) {
       if (!validEditorCell(editor, cell)) return null;
       const { line, offset, dx, dy } = cell;
       const grid = metrics();
@@ -55,7 +55,47 @@ function editorCells(editor: Editor): CursorCellAnchorProvider {
       const left = caret.left + dx * grid.advance;
       const top = caret.top + dy * caret.height;
       if (left < contentLeft - 1 || left >= width || top < 0 || top >= height) return null;
-      return { x: grid.rect.left + left * grid.sx, y: grid.rect.top + top * grid.sy };
+      const point = { x: grid.rect.left + left * grid.sx, y: grid.rect.top + top * grid.sy };
+      if (!emphasize) return point;
+
+      // Emphasize the word starting at the tip. Match context after the
+      // token disambiguates the target and should never light up a paragraph.
+      const model = editor.getModel()!;
+      if (offset >= model.getLineMaxColumn(line)) return point;
+      const word = model.getWordAtPosition({ lineNumber: line, column: offset });
+      if (
+        reading &&
+        (!Number.isInteger(reading.characters) ||
+          !reading.characters ||
+          reading.characters < 1 ||
+          offset + reading.characters > model.getLineMaxColumn(line))
+      )
+        return null;
+      const end = editor.getScrolledVisiblePosition({
+        lineNumber: line,
+        column: reading?.characters
+          ? offset + reading.characters
+          : word?.startColumn === offset
+            ? word.endColumn
+            : offset + 1,
+      });
+      // A wrapped or clipped phrase no longer has one honest horizontal
+      // extent on this display. Never sweep through the adjacent row.
+      if (reading && (!end || end.top !== caret.top || end.left <= caret.left || end.left > width))
+        return null;
+      const right =
+        end && end.top === caret.top && end.left > caret.left
+          ? end.left
+          : caret.left + grid.advance;
+      return {
+        ...point,
+        emphasis: {
+          left: (caret.left - left) * grid.sx,
+          top: (caret.top - top) * grid.sy,
+          width: (Math.min(width, right) - caret.left) * grid.sx,
+          height: caret.height * grid.sy,
+        },
+      };
     },
   };
 }

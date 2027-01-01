@@ -2,8 +2,6 @@ import { base64ToBytes, bytesToBase64 } from "../shared/base64";
 import { canonicalJson } from "./hash";
 import type { NarrationCoverage } from "./narrationPack/coverage";
 import { isPaidNarrationProvider, type StudioNarrationProvider } from "./narrationLanguage";
-import type { StudioRuntimeMode } from "./plan";
-import type { RenderSpeed } from "./renderClock";
 import { parseRenderSpeedParam, parseRuntimeModeParam } from "./renderLaunch";
 import type { StudioBuildManifest, StudioRenderReport } from "./report";
 import type { StudioRunArtifacts } from "./runStudioRender";
@@ -47,6 +45,8 @@ export interface StudioAutomationRun {
 export interface StudioAutomationDeps {
   /** What a start still waits for (studioWaitingFor); null when the studio is ready. */
   waitingFor: string | null;
+  /** A silent test needs the lesson list and account state, without voice setup. */
+  noAudioWaitingFor: string | null;
   /**
    * A render or a workflow is running, read when asked: a start made a moment
    * ago counts although React has not rendered it yet.
@@ -55,7 +55,7 @@ export interface StudioAutomationDeps {
   /** Why Start render is disabled for the selected lesson, as its tooltip says. */
   renderBlockedReason: string | null;
   /** The same for any lesson, with the conditions the button is disabled for without saying so. */
-  renderBlockedReasonOf: (slug: string) => string | null;
+  renderBlockedReasonOf: (slug: string, noAudio?: boolean) => string | null;
   /** Why Start workflow is disabled, as the panel says. */
   workflowBlockedReason: string | null;
   /** Why Resume is disabled, as the panel says. */
@@ -70,7 +70,7 @@ export interface StudioAutomationDeps {
   /** A listed lesson's title from the lesson list; null when the list does not name it. */
   titleOf: (slug: string) => string | null;
   /** Select the lesson (and the mode and speed when given) and start the render Start render starts, with no screen stream. */
-  render: (input: { slug: string; runtimeMode?: StudioRuntimeMode; speed?: RenderSpeed }) => void;
+  render: (input: Parameters<StudioAutomation["startRender"]>[0]) => void;
   /** The newest run in this page, or null before the first. */
   latestRun: () => StudioAutomationRun | null;
   /** The studio's narration coverage for these lessons with the selected voice; throws naming lessons it cannot narrate. */
@@ -122,10 +122,11 @@ export interface StudioReadiness {
  * reason a start is blocked, and resuming a workflow is allowed on an empty
  * balance where starting one is not.
  */
-export function studioWaitingFor(readiness: StudioReadiness): string | null {
+export function studioWaitingFor(readiness: StudioReadiness, noAudio = false): string | null {
   if (readiness.lessons === "loading") return "the list of published lessons";
   if (readiness.authLoading) return "the sign-in state";
   if (readiness.capabilitiesLoading) return "this account's studio capabilities";
+  if (noAudio) return null;
   // The console moves off VoxCPM2 for an account without it on the next render.
   if (readiness.provider === "voxcpm2" && !readiness.voxCpm2Enabled) {
     return "the switch from VoxCPM2, which this account cannot use, to the English voice";
@@ -146,16 +147,17 @@ export function studioWaitingFor(readiness: StudioReadiness): string | null {
   return null;
 }
 
-/** A run's bundle: the four files Download bundle saves, under the names it saves them as. */
+/** The files Download bundle saves, under the names it saves them as. */
 export function runBundleFilesOf(run: {
   report: StudioRenderReport;
   manifest: StudioBuildManifest;
   artifacts: StudioRunArtifacts;
 }): { name: string; blob: Blob }[] {
-  const base = `lesson-${run.report.planSlug}`;
+  const base = `${run.report.noAudio ? "test" : "lesson"}-${run.report.planSlug}`;
+  const { audioBlob, audioFileName } = run.artifacts;
   return [
     { name: `${base}.ne`, blob: run.artifacts.neBlob },
-    { name: run.artifacts.audioFileName || `${base}.m4a`, blob: run.artifacts.audioBlob },
+    ...(audioBlob ? [{ name: audioFileName || `${base}.m4a`, blob: audioBlob }] : []),
     {
       name: "build-manifest.json",
       blob: new Blob([canonicalJson(run.manifest)], { type: "application/json" }),
@@ -185,10 +187,10 @@ async function fileOf(name: string, blob: Blob): Promise<StudioAutomationFile> {
  */
 export function createStudioAutomation(deps: () => StudioAutomationDeps): StudioAutomation {
   /** Why nothing can start now, before any rule of a particular button. */
-  const notReady = (studio: StudioAutomationDeps): string | null =>
-    studio.waitingFor === null
-      ? null
-      : `The studio is not ready: waiting for ${studio.waitingFor}.`;
+  const notReady = (studio: StudioAutomationDeps, noAudio = false): string | null => {
+    const pending = noAudio ? studio.noAudioWaitingFor : studio.waitingFor;
+    return pending === null ? null : `The studio is not ready: waiting for ${pending}.`;
+  };
 
   /** Hand the start to the runner and answer once it has begun or said why not. */
   const startRunner = (
@@ -213,6 +215,9 @@ export function createStudioAutomation(deps: () => StudioAutomationDeps): Studio
     if (run.report.outcome !== "passed" || !run.artifacts) {
       return { refused: `The newest run (${run.slug}) did not pass: render it again.` };
     }
+    if (run.report.noAudio || run.manifest.noAudio || !run.artifacts.audioBlob) {
+      return { refused: "Render with narration before replacing a published lesson." };
+    }
     if (!run.current) {
       return {
         refused: `The newest run was made from an older version of "${run.slug}": render it again.`,
@@ -227,6 +232,7 @@ export function createStudioAutomation(deps: () => StudioAutomationDeps): Studio
       return {
         ready: studio.waitingFor === null,
         waitingFor: studio.waitingFor,
+        noAudioWaitingFor: studio.noAudioWaitingFor,
         renderBlockedReason: studio.renderBlockedReason,
         workflowBlockedReason: studio.workflowBlockedReason,
         signedIn: studio.signedIn,
@@ -238,9 +244,12 @@ export function createStudioAutomation(deps: () => StudioAutomationDeps): Studio
       };
     },
 
-    startRender({ slug, runtimeMode, speed }) {
+    startRender({ slug, runtimeMode, speed, noAudio }) {
       const studio = deps();
-      const waiting = notReady(studio);
+      if (noAudio !== undefined && typeof noAudio !== "boolean") {
+        return { refused: "noAudio must be a boolean." };
+      }
+      const waiting = notReady(studio, noAudio);
       if (waiting) return { refused: waiting };
       // The harness's values arrive untyped; the URL's parsers say what is valid.
       if (runtimeMode !== undefined && parseRuntimeModeParam(runtimeMode).mode === null) {
@@ -252,9 +261,9 @@ export function createStudioAutomation(deps: () => StudioAutomationDeps): Studio
         return { refused: `Unknown speed "${String(speed)}": expected full or real.` };
       }
       if (studio.busy) return { refused: "A render or a workflow is running." };
-      const blocked = studio.renderBlockedReasonOf(slug);
+      const blocked = studio.renderBlockedReasonOf(slug, noAudio);
       if (blocked) return { refused: blocked };
-      studio.render({ slug, runtimeMode, speed });
+      studio.render({ slug, runtimeMode, speed, noAudio });
       return { started: true };
     },
 

@@ -1,5 +1,9 @@
+import type { Reading } from "../reading";
 import { pdfCommands } from "./pdf";
-import type { PdfDocument, PdfView } from "../../core/src/pdf";
+import { surfaceCommands } from "./surface";
+import type { SurfacePointTarget } from "../focusArea";
+import type { PdfCue } from "../pdfCues";
+import type { PdfDocument } from "../../core/src/pdf";
 import type { EditorActorRef } from "../../core/src/useNextEditor";
 import type { monaco } from "../../monaco";
 import type { WorkspaceActions } from "../../stores/workspaceActions";
@@ -21,6 +25,7 @@ import type {
 import type { StudioPreviewCommand } from "../../utils/iframeStudioCommandBridge";
 import type {
   ConsoleLineTarget,
+  EditorPointTarget,
   SelectionAnchor,
   SlidePointTarget,
   WhiteboardPointTarget,
@@ -62,6 +67,8 @@ export { cursorDispatchTarget } from "./pointer";
  */
 
 export interface StudioDriverDeps {
+  /** Origin of aligned narration on the render clock. */
+  sessionStartPerf?: number;
   pdfActor?: EditorActorRef;
   pdfSource?: PdfDocument;
   getEditor: () => monaco.editor.IStandaloneCodeEditor | null;
@@ -124,7 +131,18 @@ export interface StudioDriver {
     selection: SelectionAnchor;
     durationMs: number;
   }): Promise<Record<string, unknown>>;
+  pointEditor(input: {
+    reading?: Reading;
+    target: EditorPointTarget;
+    durationMs: number;
+  }): Promise<Record<string, unknown>>;
+  pointSurface(input: {
+    reading?: Reading;
+    target: SurfacePointTarget;
+    durationMs: number;
+  }): Promise<Record<string, unknown>>;
   pointConsole(input: {
+    reading?: Reading;
     target: ConsoleLineTarget;
     durationMs: number;
     timeoutMs: number;
@@ -145,18 +163,21 @@ export interface StudioDriver {
   }): Promise<Record<string, unknown>>;
   /** Points at an element of the running app and rests there (`preview.point`). */
   pointPreview(input: {
+    reading?: Reading;
     target: StudioPreviewTarget;
     durationMs: number;
     timeoutMs: number;
   }): Promise<Record<string, unknown>>;
   /** Points at a spot on the slide that is showing (`slide.point`). */
   pointSlide(input: {
+    reading?: Reading;
     target: SlidePointTarget;
     durationMs: number;
     timeoutMs: number;
   }): Promise<Record<string, unknown>>;
   /** Points at an asset drawn on the whiteboard (`whiteboard.point`). */
   pointWhiteboard(input: {
+    reading?: Reading;
     target: WhiteboardPointTarget;
     durationMs: number;
     timeoutMs: number;
@@ -170,8 +191,7 @@ export interface StudioDriver {
     attribute?: { name: string; value: string };
     timeoutMs: number;
   }): Promise<Record<string, unknown>>;
-  showPdf(input: Omit<PdfView, "isOpen">): Promise<Record<string, unknown>>;
-  closePdf(): Promise<Record<string, unknown>>;
+  applyPdf(action: PdfCue): Promise<Record<string, unknown>>;
   showSlide(input: { slideId: string; maximized: boolean }): Promise<Record<string, unknown>>;
   closeSlide(): Promise<Record<string, unknown>>;
   applyWhiteboard(input: {
@@ -219,7 +239,7 @@ export interface ObservedStudioDriver extends StudioDriver {
  * stage); only the pointer is shared, and only through its own controller.
  */
 export function createStudioDriver(deps: StudioDriverDeps): ObservedStudioDriver {
-  const pointer = createStudioPointer(deps.clock);
+  const pointer = createStudioPointer(deps.clock, deps.sessionStartPerf);
   const { deps: stageDeps, sends: stageSends } = logStageSends(deps);
   const readActionEnd = (): StudioActionEndReading => ({
     editor: readEditor(deps),
@@ -227,11 +247,12 @@ export function createStudioDriver(deps: StudioDriverDeps): ObservedStudioDriver
   });
   return {
     ...editorCommands(deps, pointer),
+    ...surfaceCommands(deps, pointer),
     moveCursor: (input) => moveCursor(deps, pointer, input),
     ...consoleCommands(deps, pointer),
     ...nodeRuntimeCommands(deps, pointer),
     ...stageCommands(stageDeps, pointer),
-    ...pdfCommands(deps.pdfActor, deps.pdfSource, pointer, deps.signal),
+    ...pdfCommands(deps, pointer),
     readActionEnd,
     readPage: () => ({
       ...readActionEnd(),

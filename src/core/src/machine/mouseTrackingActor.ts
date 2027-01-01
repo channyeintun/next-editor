@@ -4,6 +4,7 @@ import {
   createCursorPositionFromClientPoint,
   findCursorReplayRoot,
 } from "../utils/cursorCoordinates";
+import { freehandPoint, teachingPointOf, withTeachingPoint } from "../utils/teachingPointer";
 import { CURSOR_LAYOUT_CHANGE } from "../utils/cursorLayout";
 import {
   isRecordedCursorVisibilityDetail,
@@ -144,15 +145,19 @@ export const mouseTrackingActor = fromTypedCallback<
       angle: getPointerAngle(e),
       pressure: getPointerPressure(e),
     };
-    if (!forceRecordedCursorHidden && e.target !== rootElement) parked = point;
-    reportMousePosition(
-      createCursorPositionFromClientPoint({
-        ...point,
-        visible: !forceRecordedCursorHidden,
-        eventTarget: e.target,
-        rootElement,
-      }),
-    );
+    // A teaching point belongs to the word or object it names. Keep its
+    // content anchor if a layout change puts something else under the pixel.
+    const pointing =
+      teachingPointOf(e) ??
+      (e.type === pointerEventTypes[0] ? freehandPoint(e.target, point.flags) : undefined);
+    if (!pointing && !forceRecordedCursorHidden && e.target !== rootElement) parked = point;
+    const position = createCursorPositionFromClientPoint({
+      ...point,
+      visible: !forceRecordedCursorHidden,
+      eventTarget: e.target,
+      rootElement,
+    });
+    reportMousePosition(withTeachingPoint(position, pointing));
   };
 
   const handleMouseLeave = (event: Event) => {
@@ -192,14 +197,14 @@ export const mouseTrackingActor = fromTypedCallback<
     }),
     onPoint: ({ iframe, ...point }) => {
       parked = null;
-      reportMousePosition(
-        createCursorPositionFromClientPoint({
-          ...point,
-          visible: !forceRecordedCursorHidden,
-          targetElement: iframe,
-          rootElement: getRootElement(),
-        }),
-      );
+      const position = createCursorPositionFromClientPoint({
+        ...point,
+        visible: !forceRecordedCursorHidden,
+        targetElement: iframe,
+        rootElement: getRootElement(),
+      });
+      const pointing = freehandPoint(iframe, point.flags);
+      reportMousePosition(withTeachingPoint(position, pointing));
     },
   });
   for (const type of pointerEventTypes) {

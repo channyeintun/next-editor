@@ -31,7 +31,14 @@ export type { EditorActorRef } from "./useNextEditor";
 export type { EditorMachineContext, EditorMachineEvent, EditorMachineInput } from "./machine/types";
 
 // Slide type exports
-export type { PdfDocument, PdfState, PdfRecordingEvent, PdfView } from "./pdf";
+export type {
+  PdfDocument,
+  PdfHighlight,
+  PdfPoint,
+  PdfState,
+  PdfRecordingEvent,
+  PdfView,
+} from "./pdf";
 export type { Slide, SlidePreviewState, SlideEvent } from "./slides";
 
 // Preview type exports

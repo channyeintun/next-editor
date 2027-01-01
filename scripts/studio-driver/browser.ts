@@ -10,15 +10,15 @@
 import { mkdirSync } from "node:fs";
 import { chromium, type BrowserContext, type Page } from "playwright-core";
 import type { StudioAutomation, StudioWindowHandle } from "../../src/studio/studioWindowHandle.ts";
+import type { SharedOptions } from "./args.ts";
 import type { PageEnvironment } from "./guards.ts";
 import { authMeUrl, isLoopbackUrl, studioPageUrl } from "./site.ts";
 import { HOST_SESSION_COOKIE, SESSION_COOKIE } from "./localSession.ts";
 import { EVALUATE_TIMEOUT_MS, PAGE_LOAD_TIMEOUT_MS, POLL_MS } from "./waits.ts";
 
 /**
- * Every driven launch uses these, so `login`'s check, `render` and `workflow`
- * lay the studio out alike and like earlier recordings: Playwright's own
- * default viewport is 1280×720. Narration starts without a click.
+ * Preserve the layout of earlier recordings unless the author frames a
+ * render for a specific size. Narration starts without a click.
  */
 export const LAUNCH_OPTIONS = {
   channel: "chrome",
@@ -41,17 +41,16 @@ function profileInUse(error: unknown): boolean {
 }
 
 /** Launch Chrome on the profile. Call it once per process. */
-export async function launchStudioBrowser(input: {
-  profile: string;
-  headed: boolean;
-}): Promise<BrowserContext> {
+export async function launchStudioBrowser(
+  input: Pick<SharedOptions, "profile" | "headed" | "viewport">,
+): Promise<BrowserContext> {
   if (launched) throw new Error("the driver launches Chrome once per process");
   launched = true;
   mkdirSync(input.profile, { recursive: true });
   try {
     return await chromium.launchPersistentContext(input.profile, {
       ...LAUNCH_OPTIONS,
-      viewport: { ...LAUNCH_OPTIONS.viewport },
+      viewport: { ...(input.viewport ?? LAUNCH_OPTIONS.viewport) },
       args: [...LAUNCH_OPTIONS.args],
       headless: !input.headed,
     });

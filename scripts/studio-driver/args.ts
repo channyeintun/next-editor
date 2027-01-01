@@ -23,6 +23,8 @@ export interface SharedOptions {
   /** The browser profile directory, absolute. */
   profile: string;
   headed: boolean;
+  /** Optional recording size in CSS pixels, offered by render only. */
+  viewport?: { width: number; height: number };
   /** The output folder, absolute. */
   out: string;
 }
@@ -49,6 +51,8 @@ export type Command =
       slugs: string[];
       /** Null renders each lesson in its own default mode. */
       runtime: StudioRuntimeMode | null;
+      /** Test the performance without requesting narration. */
+      noAudio: boolean;
       runs: number;
     }
   | {
@@ -97,8 +101,8 @@ const COMMAND_FLAGS: Record<
   login: { values: ["chrome"], switches: ["local"] },
   status: { values: [], switches: [] },
   render: {
-    values: ["runtime", "runs", ...GUARD_VALUE_FLAGS],
-    switches: GUARD_BOOLEAN_FLAGS,
+    values: ["runtime", "runs", "viewport", ...GUARD_VALUE_FLAGS],
+    switches: ["no-audio", ...GUARD_BOOLEAN_FLAGS],
   },
   workflow: {
     values: ["playlist", "thumbnails", ...GUARD_VALUE_FLAGS],
@@ -133,6 +137,8 @@ time: a second command on the same profile is refused while one runs.
 Commands
   <slug…>                 the same as "render <slug…>"
   render <slug…>          render each lesson and save its reports and bundle
+      --no-audio               test with estimated speech timing, saving .ne and reports without synthesis
+      --viewport=WIDTHxHEIGHT  set the recording window in CSS pixels, e.g. 1240x562
       --runtime=fixture|live   default: the lesson's own mode
       --runs=N                 renders per lesson (default ${DEFAULT_RUNS}); two give a repeatability check
   workflow <slug…>        take the lessons through the studio workflow
@@ -325,6 +331,15 @@ export function parseArgs(argv: readonly string[], env: ArgsEnvironment): Parsed
       if (!slugs.length) return { error: "name at least one lesson: render <slug…>" };
       const guards = guardsOf(values, switches);
       if ("error" in guards) return guards;
+      const viewport = values.get("viewport");
+      if (viewport !== undefined) {
+        const match = /^([1-9]\d{0,3})[x×]([1-9]\d{0,3})$/i.exec(viewport);
+        if (!match)
+          return {
+            error: "--viewport needs WIDTHxHEIGHT in CSS pixels (1–9999 each), e.g. 1240x562",
+          };
+        shared.viewport = { width: Number(match[1]), height: Number(match[2]) };
+      }
       let runtime: StudioRuntimeMode | null = null;
       const runtimeValue = values.get("runtime");
       if (runtimeValue !== undefined) {
@@ -341,7 +356,17 @@ export function parseArgs(argv: readonly string[], env: ArgsEnvironment): Parsed
         runs = Number(runsValue);
         if (runs < 1 || runs > MAX_RUNS) return { error: `--runs must be 1 to ${MAX_RUNS}` };
       }
-      return { command: { kind: "render", shared, guards, slugs, runtime, runs } };
+      return {
+        command: {
+          kind: "render",
+          shared,
+          guards,
+          slugs,
+          runtime,
+          runs,
+          noAudio: switches.has("no-audio"),
+        },
+      };
     }
     case "workflow": {
       const guards = guardsOf(values, switches);

@@ -1,11 +1,11 @@
-# Studio Persona Guide — v2
+# Studio Persona Guide — v3
 
 The versioned editorial contract for studio-produced lessons
 ([agent-lesson-production.md](./agent-lesson-production.md) §8). Scripts are the
 highest-leverage artifact; this guide is what the advisory critic
 (`src/studio/script/critic.ts`) lints against and what human reviewers judge
 drafts by. The two carry separate versions: the critic's notes cite this guide's
-version (`PERSONA_GUIDE_VERSION`, currently 2), while the critic's own output
+version (`PERSONA_GUIDE_VERSION`, currently 3), while the critic's own output
 carries `CRITIC_VERSION` (currently 3), bumped whenever a rule is added, removed,
 or changes what it reports. A change to this guide bumps the version here and
 `PERSONA_GUIDE_VERSION` together.
@@ -103,32 +103,37 @@ plain words — if a phrase would need a dictionary or is an idiom, rewrite it:
   ("Chapter four of the Rust Book…") — citations live in each scene's
   `sources`, not in the audio.
 
-## Code on screen
+## Guiding attention on screen
 
 - Narrate _why_, show _what_: the typed code is visible — read out only the part
   the concept hinges on (the type set, the extra multiply), not every token.
-- Point with the mouse, not with words: when the narration explains code that is
-  already on screen, `editor.select` drag-highlights those lines so the eye lands
-  where the words do. Highlight the token the concept hinges on, and say what is
-  highlighted — never "this line here" with nothing marked.
-- Let the pointer move like a hand: a drag-select sweeps across the code and the
-  highlight grows with it — character by character on one line, line by line
-  across several — then **rests** while you keep talking about it, modelled on a
-  real person's recorded pointer and selection. The pointer only ever moves to
-  do something — drag a selection, click a file, Run, the dock's chevron, a
-  preview element, draw on the whiteboard — or to show what the words are
-  about, and hides while code is typed. Time the highlight to land as the
-  words name the code, and give it a beat to sit before moving on; don't
-  re-select on every clause.
+- Guide the learner's eye as you explain. Say the name of the object and
+  point as you reach that phrase. Let the learner read it. Move again when
+  the subject changes. Leave space for a prediction or a pause.
+- While reading a short phrase aloud, use `readUntil` if its wording matters.
+  Stop at the end of the phrase. When explaining it, rest on the detail that
+  carries the meaning. For example, follow `count += 1` as you read it,
+  then point to the one as you explain who it represents. Let the learner
+  look around on their own while answering a question.
+- Use `editor.point` for a quick reference to an operator, value or name.
+  Use `editor.select` when a range needs to stay highlighted. For example,
+  select the definition once and point to its use while explaining the link.
+  A code point leaves the selection intact.
+- On a PDF, frame the passage first. Use `pdf.highlight` to keep one premise
+  visible while `pdf.point` moves between the parts it explains. Use
+  `pdf.clear` when those marks have served their purpose. Refer to the
+  actual label in the narration so the learner can find it again later.
 - Point at the output you read: when the narration explains what a run printed,
   `console.point` each line as the words reach it ("the first line… then…"), so
   the eye follows the voice down the console instead of hunting for the line.
-- Point at everything else the same way. A learner who hears "this button", "the
-  second reason" or "that box again" with nothing moving on screen has no clue
-  where to look: `preview.point` the element in the running app, `slide.point`
-  the bullet the narration has reached, `whiteboard.point` the thing drawn
-  earlier that the words return to. One point per thing, where the words about
-  it begin — and none where the words are not about a particular thing.
+- Carry the same idea through a change of view. Show capacity and attendance
+  on the slide. Find attendance again in the running app. After a check-in,
+  return to the changed number and then to the code responsible. Let the
+  learner predict the next value.
+- Use `slide.point` on a label or region, `whiteboard.point` on an earlier
+  drawing, `preview.point` on an app element and `surface.point` when the
+  control itself is the subject. Skip a cue if the learner already knows
+  where to look. Hold the view still while they think.
 - Draw the board, don't paste it: give a diagram enough `drawMs` (300 ms or more
   per asset) for the pointer to draw it as a pen, in the order the narration
   builds it, so the board grows with the explanation instead of appearing ahead

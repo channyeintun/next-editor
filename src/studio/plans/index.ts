@@ -242,21 +242,22 @@ export function missingLessonReason(lessons: StudioLessons, slug: string): strin
 /**
  * Whether the lesson `slug` can be narrated in `language`, from what the
  * lesson list knows without loading the script: it is listed, an imported
- * script parses, and its locale is one the narration speaks. The render, its
+ * script parses, and its locale is one the narration speaks. A null provider
+ * means a test without audio, which can perform any locale. The render, its
  * Start button and the workflow all ask this, so they refuse a lesson for the
  * same reason in the same words.
  */
 export function lessonUsabilityOf(
   lessons: StudioLessons,
   slug: string,
-  languageOrProvider: StudioNarrationLanguage | StudioNarrationProvider,
+  languageOrProvider: StudioNarrationLanguage | StudioNarrationProvider | null,
 ): { source: StudioLessonSource } | { error: string } {
   const source = lessons.sources[slug];
   if (!source) return { error: missingLessonReason(lessons, slug) };
   if (source.problem) return { error: source.problem };
   // A locale the list does not know is checked once the script is loaded.
   const mismatch =
-    source.locale === null
+    source.locale === null || languageOrProvider === null
       ? null
       : languageOrProvider === "en" || languageOrProvider === "my"
         ? validateNarrationLanguage(source.locale, languageOrProvider)

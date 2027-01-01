@@ -1,38 +1,17 @@
 /**
- * Regenerate the distributable `share/lesson-script-skill/` bundle from the
- * canonical in-repo sources instead of hand-maintaining a fork (SKILL-01):
- *
- *   docs/lesson-script-authoring.md  → references/lesson-script-authoring.md
- *   docs/studio-persona.md           → references/studio-persona.md
- *   <lesson scripts folder>/rust-borrow.yaml → examples/rust-borrow.yaml
- *
- * Only a small, fixed set of framing edits differ (the bundle drops repo/CLI
- * specifics for the nexteditor.dev/studio website toolchain); every normative
- * section — schema, runtime matrix, action catalog, fixtures, failure table —
- * is copied verbatim. Each edit asserts its anchor is present and unique, so a
- * canonical change that moves an anchor fails loudly here rather than silently
- * leaving stale (forked) text behind. `src/studio/lessonScriptSkillBundle.test.ts`
- * fails when the checked-in bundle drifts from this generator's output or from
- * the schema.
- *
- * The distributable archive is built here too. It used to be zipped by hand,
- * which is how it ended up three days behind the directory — advertising an
- * action catalog the importer had already moved past.
- *
- *   bun scripts/build-lesson-script-skill.ts            # write the bundle + zip
- *   bun scripts/build-lesson-script-skill.ts --check    # verify both are current
+ * Optional standalone export of the repository skill for website authors.
+ * Read the same skill, docs and examples on each build. No generated copy in
+ * the checkout. Run with --check to verify a previously exported archive.
  */
-
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
 import { unzipSync, zipSync } from "fflate";
 import { lessonScriptPath } from "./lessonScriptsDir.ts";
 
 const ROOT = resolve(__dirname, "..");
-const BUNDLE_DIR = "share/lesson-script-skill";
-export const ZIP_PATH = "share/lesson-script-skill.zip";
-/** Directory the archive unpacks to — what "Use it with…" in the README assumes. */
-const ZIP_ROOT = "lesson-script-skill";
+export const SKILL_DIR = ".agents/skills/lesson-script";
+export const ZIP_PATH = "studio-out/lesson-script.zip";
+const ZIP_ROOT = "lesson-script";
 /** Pinned so the archive is byte-reproducible across machines and runs. */
 const ZIP_MTIME = new Date("2020-01-01T00:00:00Z");
 
@@ -109,94 +88,11 @@ export function buildReference(canonical: string): string {
     "  voiceProfile: pocket-alba-v1 # the built-in narrator voice",
   );
 
-  // T4 — Workflow: replace the in-repo agent CLI procedure with the website one.
-  out = replaceOnce(
-    out,
-    lines(
-      "**Agents working in this repo**:",
-      "",
-      "```text",
-      "1. Write    src/studio/scripts/<slug>.yaml     # file name = lesson.slug",
-      "2. Validate bun scripts/studio-director.ts     # optional preflight, all scripts",
-      "                                               # (or pass one path)",
-      "   → fix schema/marker errors; weigh critic notes (advisory);",
-      "     writes <slug>.critique.json next to the YAML",
-      "   Check    bun scripts/studio-compile-check.ts src/studio/scripts/<slug>.yaml",
-      "   → timeline at real narration rates, dialog limits, whiteboard ink/sizes",
-      "   Replay   bun scripts/studio-verify-lesson.ts src/studio/scripts/<slug>.yaml",
-      "   → Node.js (Vite) lessons only: every action against real Vite + Chrome",
-      "3. Render   bun run dev   (separate terminal, keep running)",
-      "            open /studio?plan=<slug> in a real Chrome (reload it after an",
-      "            edit), press Start render,",
-      '            watch the performance, confirm "Checks (N/N ok)" + receipts',
-      "   → agents with browser access drive the user's Chrome and watch live;",
-      "     do not verify with the headless harness",
-      "     (bun scripts/studio-render.ts is for unattended renders, workflows and",
-      "     replacing a published lesson, not this verify step; see",
-      "     studio-m0-runbook.md)",
-      "   → for a JS/TS preview fixture, repeat from a clean page and require both",
-      "     renders to pass normalized repeatability before claiming support",
-      "4. A human watches the full replay (/studio?plan=<slug>) and decides on a draft.",
-      "5. Publish  commit and push the YAML and its sidecar as one commit, then",
-      "            bun scripts/lesson-scripts.ts publish --remote",
-      "   → production: a person runs it, or an agent on their word",
-      "```",
-      "",
-      "Step 2 is convenience — the Director's validation runs in the page too — but",
-      "it catches errors before a render. Renders need Chrome and network for the",
-      "one-time TTS bundle download and, for JS/TS, the pinned dependency install. If",
-      "your environment cannot run a browser, stop after step 2 and report that the",
-      "two Chrome renders and human replay review are pending.",
-      "",
-      "`studio-compile-check` compiles each script it is given at narration rates",
-      "estimated by characters: 55, 70 and 95 ms per character by default",
-      "(`--rates=`), around the ~14 characters a second VoxCPM2 speaks Burmese. The",
-      "registry test (`npx vp test run src/studio/plans/index.test.ts`) estimates by",
-      "whitespace tokens, which badly underestimates Burmese, so a timeline that only",
-      "breaks with real audio fails here first, before any synthesis is paid for. It",
-      "exits 1 on an error: a compile failure at any rate, a Burmese dialog over the",
-      "2,000 characters VoxCPM2 speaks per request, pale whiteboard ink, or a label",
-      "under 28px. Warnings are advisory — fix each one or keep it on purpose: a long",
-      "dialog, a Burmese dialog that stops mid-clause instead of at `။` or `၊`,",
-      "code-like characters in narration, a box outside the visible area, a board",
-      "whose shapes share one colour, a slide that stays up more than 8 seconds with",
-      "no `slide.point` on it, a `slide.point` on a markdown slide, a preview whose",
-      "elements the lesson checks but never points at (see The pointer), or a",
-      "`preview.open` with less than 5 seconds before the next narrated action (see",
-      "Opening the preview).",
-      "",
-      "`studio-verify-lesson` is for Node.js (Vite) lessons. It replays every",
-      "action in plan order through the Performer's own dispatch, against the pinned",
-      "workspace running its own Vite and the studio's real preview bridge in",
-      "headless Chrome. `editor.type` lands chunk by chunk at the studio's cadence,",
-      "so half-typed JSX in a live module shows up the way a learner would see it —",
-      "as a Vite overlay or a console error — and `preview.*`, `expect.preview` and",
-      "`expect.file` run as they do in a render. Any console error, uncaught error,",
-      "overlay or failed action fails the lesson (exit 1). Pass several YAMLs to check",
-      "a whole course; `--only-scene=<id>` fast-forwards to one scene, `--bail` stops",
-      "at the first failure, `--headed` shows the browser, and",
-      "`--screenshot-dir=<dir>` saves the final preview and every failed expectation.",
-      "It needs system Chrome and node, plus network the first time it meets a",
-      "dependency set (installed once into `node_modules/.cache/studio-verify-lesson/`).",
-      "Pointer, slides, whiteboard and console runs are not checked, except that",
-      "typing or highlighting code, a maximized slide and an opening whiteboard clear",
-      "focus in the preview, as the studio does (see Preview focus). A pass is a",
-      "preflight, not a render: step 3 is still the gate.",
-    ),
-    lines(
-      "**Workflow for authors and agents**:",
-      "",
-      "```text",
-      "1. Write   <slug>.yaml            # anywhere on disk; the YAML is the artifact",
-      "2. Import  nexteditor.dev/studio  # Import… validates + critiques in the page",
-      "   → fix every schema/marker error; fix critic notes of the kinds",
-      "     sources.missing, banned phrases, and register.read-aloud",
-      "3. Render  press Start render, watch the performance,",
-      '           confirm "Checks (N/N ok)" in the panel',
-      "4. A human watches the lesson and decides on Create draft… (sign-in).",
-      "```",
-    ),
-  );
+  // The website workflow precedes the repo runbook in the canonical guide.
+  const start = out.indexOf("**Agents working in this repo**");
+  const end = out.indexOf("## Schema reference");
+  if (start < 0 || end <= start) throw new Error("Cannot locate the repository workflow");
+  out = out.slice(0, start) + out.slice(end);
 
   // T5 — Google decks resolve during the render build; frame that truth around
   // website import instead of the optional in-repo Director CLI.
@@ -255,7 +151,7 @@ export function buildPersona(canonical: string): string {
       "highest-leverage artifact; this guide is what the advisory critic",
       "(`src/studio/script/critic.ts`) lints against and what human reviewers judge",
       "drafts by. The two carry separate versions: the critic's notes cite this guide's",
-      "version (`PERSONA_GUIDE_VERSION`, currently 2), while the critic's own output",
+      "version (`PERSONA_GUIDE_VERSION`, currently 3), while the critic's own output",
       "carries `CRITIC_VERSION` (currently 3), bumped whenever a rule is added, removed,",
       "or changes what it reports. A change to this guide bumps the version here and",
       "`PERSONA_GUIDE_VERSION` together.",
@@ -278,132 +174,61 @@ export function buildPersona(canonical: string): string {
   return out;
 }
 
-export interface BundleArtifact {
-  path: string;
-  content: string;
-}
-
-/** The generated bundle artifacts, derived purely from the canonical sources. */
-export function buildBundle(): BundleArtifact[] {
-  const canonicalReference = readFileSync(resolve(ROOT, "docs/lesson-script-authoring.md"), "utf8");
-  const canonicalPersona = readFileSync(resolve(ROOT, "docs/studio-persona.md"), "utf8");
-  const exampleYaml = readFileSync(lessonScriptPath("rust-borrow"), "utf8");
-
-  return [
-    {
-      path: `${BUNDLE_DIR}/references/lesson-script-authoring.md`,
-      content: buildReference(canonicalReference),
-    },
-    {
-      path: `${BUNDLE_DIR}/references/studio-persona.md`,
-      content: buildPersona(canonicalPersona),
-    },
-    { path: `${BUNDLE_DIR}/examples/rust-borrow.yaml`, content: exampleYaml },
-  ];
-}
-
-/**
- * Everything the archive ships: the three generated documents above plus the two
- * authored ones. SKILL.md and README.md are written by hand — they are the
- * website-facing procedure, not a transform of an in-repo document — but they
- * still have to be packaged from their current contents, never from whatever was
- * on disk the last time someone ran `zip` manually.
- */
-export function bundleFiles(): BundleArtifact[] {
-  const authored = [`${BUNDLE_DIR}/SKILL.md`, `${BUNDLE_DIR}/README.md`].map((path) => ({
-    path,
-    content: readFileSync(resolve(ROOT, path), "utf8"),
-  }));
-  return [...authored, ...buildBundle()].sort((left, right) =>
-    left.path < right.path ? -1 : left.path > right.path ? 1 : 0,
-  );
-}
-
-function zipEntryName(bundlePath: string): string {
-  return bundlePath.replace(`${BUNDLE_DIR}/`, `${ZIP_ROOT}/`);
+/** Keys are relative to the skill in the archive. */
+export function buildBundle(): Record<string, string> {
+  const read = (path: string) => readFileSync(resolve(ROOT, path), "utf8");
+  const entry = read(`${SKILL_DIR}/SKILL.md`)
+    .replaceAll("../../../docs/", "references/")
+    .replaceAll("../../../src/studio/scripts/", "examples/");
+  return {
+    "SKILL.md": entry,
+    "agents/openai.yaml": read(`${SKILL_DIR}/agents/openai.yaml`),
+    "references/lesson-script-authoring.md": buildReference(
+      read("docs/lesson-script-authoring.md"),
+    ),
+    "references/studio-persona.md": buildPersona(read("docs/studio-persona.md")),
+    "references/teaching-with-pointers.md": read("docs/teaching-with-pointers.md"),
+    "examples/rust-borrow.yaml": readFileSync(lessonScriptPath("rust-borrow"), "utf8"),
+    "examples/follow-the-count.yaml": read(`${SKILL_DIR}/examples/follow-the-count.yaml`),
+    "examples/which-quotes.yaml": read(`${SKILL_DIR}/examples/which-quotes.yaml`),
+    "examples/point-and-highlight.yaml": read(`${SKILL_DIR}/examples/point-and-highlight.yaml`),
+  };
 }
 
 export function buildZip(): Uint8Array {
   const encoder = new TextEncoder();
   const entries: Record<string, [Uint8Array, { mtime: Date }]> = {};
-  for (const artifact of bundleFiles()) {
-    entries[zipEntryName(artifact.path)] = [encoder.encode(artifact.content), { mtime: ZIP_MTIME }];
+  for (const [path, content] of Object.entries(buildBundle())) {
+    entries[`${ZIP_ROOT}/${path}`] = [encoder.encode(content), { mtime: ZIP_MTIME }];
   }
   return zipSync(entries, { level: 9 });
 }
 
-/**
- * Archive entries that disagree with the current bundle. An absent archive is not
- * drift — it is gitignored, so a fresh clone simply has not built it yet.
- */
 export function zipDrift(): string[] {
   const absolute = resolve(ROOT, ZIP_PATH);
-  if (!existsSync(absolute)) {
-    return [];
-  }
-
-  const decoder = new TextDecoder();
+  if (!existsSync(absolute)) return [];
   const current = unzipSync(new Uint8Array(readFileSync(absolute)));
-  const drift: string[] = [];
-  const expected = new Set<string>();
-
-  for (const artifact of bundleFiles()) {
-    const name = zipEntryName(artifact.path);
-    expected.add(name);
-    const bytes = current[name];
-    if (!bytes) {
-      drift.push(`${name} (missing)`);
-    } else if (decoder.decode(bytes) !== artifact.content) {
-      drift.push(name);
-    }
-  }
-
-  for (const name of Object.keys(current)) {
-    if (!name.endsWith("/") && !expected.has(name)) {
-      drift.push(`${name} (unexpected)`);
-    }
-  }
-
-  return drift;
+  const expected = unzipSync(buildZip());
+  const paths = new Set([...Object.keys(current), ...Object.keys(expected)]);
+  const decoder = new TextDecoder();
+  return [...paths].filter(
+    (path) =>
+      !current[path] ||
+      !expected[path] ||
+      decoder.decode(current[path]) !== decoder.decode(expected[path]),
+  );
 }
 
-// CLI: write the bundle, or (with --check) verify it is current and exit non-zero
-// if not. The test harness imports buildBundle directly, so this block only runs
-// when the file is executed as a script.
 if (import.meta.main) {
-  const check = process.argv.includes("--check");
-  let drifted = false;
-  for (const artifact of buildBundle()) {
-    const absolute = resolve(ROOT, artifact.path);
-    if (check) {
-      const current = readFileSync(absolute, "utf8");
-      if (current !== artifact.content) {
-        drifted = true;
-        console.error(`build-lesson-script-skill: OUT OF DATE ${artifact.path}`);
-      }
-    } else {
-      writeFileSync(absolute, artifact.content);
-      console.log(`build-lesson-script-skill: wrote ${artifact.path}`);
-    }
-  }
-
-  // The archive is what people actually download, so it is rebuilt (or verified)
-  // from the same file set rather than zipped by hand.
-  if (check) {
-    for (const entry of zipDrift()) {
-      drifted = true;
-      console.error(`build-lesson-script-skill: OUT OF DATE ${ZIP_PATH} → ${entry}`);
-    }
+  const absolute = resolve(ROOT, ZIP_PATH);
+  if (process.argv.includes("--check")) {
+    if (!existsSync(absolute)) throw new Error(`Build ${ZIP_PATH} before checking it`);
+    const stale = zipDrift();
+    if (stale.length) throw new Error(`Rebuild ${ZIP_PATH}. Changed entries: ${stale.join(", ")}`);
+    console.log(`${ZIP_PATH} is current`);
   } else {
-    writeFileSync(resolve(ROOT, ZIP_PATH), buildZip());
-    console.log(`build-lesson-script-skill: wrote ${ZIP_PATH}`);
-  }
-
-  if (check && drifted) {
-    console.error("Run: bun scripts/build-lesson-script-skill.ts");
-    process.exit(1);
-  }
-  if (check) {
-    console.log("build-lesson-script-skill: bundle is current");
+    mkdirSync(dirname(absolute), { recursive: true });
+    writeFileSync(absolute, buildZip());
+    console.log(`Wrote ${ZIP_PATH}`);
   }
 }

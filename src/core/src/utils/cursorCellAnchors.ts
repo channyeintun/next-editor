@@ -1,4 +1,11 @@
-import type { CursorCellAnchor } from "../cursor";
+import type { CursorReading, CursorCellAnchor, CursorTargetRect } from "../cursor";
+
+export interface CursorCellPosition {
+  x: number;
+  y: number;
+  /** Visible text relative to the pointer tip, measured on this viewer's grid. */
+  emphasis?: CursorTargetRect;
+}
 
 /**
  * Replay targets whose content can scroll or reflow under a still pointer —
@@ -12,7 +19,11 @@ import type { CursorCellAnchor } from "../cursor";
 export interface CursorCellAnchorProvider {
   toCell(clientX: number, clientY: number): CursorCellAnchor | null;
   /** A null result falls back to the pixel offset unless the provider opts out. */
-  toClient(cell: CursorCellAnchor): { x: number; y: number } | null;
+  toClient(
+    cell: CursorCellAnchor,
+    emphasize?: boolean,
+    reading?: CursorReading,
+  ): CursorCellPosition | null;
   hideWhenUnresolved?: boolean;
 }
 

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 import type { Recording } from "../core/src";
 import { encodeRecordingToStream } from "../storage/recordingCodec";
 import { parseStudioPlan, type StudioPlan } from "./plan";
+import { pointingChecks } from "./qaPointing";
 import { runArtifactChecks } from "./qa";
 
 const DURATION_MS = 5_000;
@@ -304,6 +305,31 @@ describe("runArtifactChecks", () => {
     const plan = makePlan();
     const checks = await checksFor(makeRecording(plan), plan);
     expect(failedIds(checks)).toEqual([]);
+  });
+
+  it("requires silence only on test renders and still fails missing caption or runtime data", async () => {
+    const plan = makePlan();
+    const narrated = makeRecording(plan);
+    const silent = {
+      ...narrated,
+      tracks: narrated.tracks!.filter((track) => track.kind !== "audio"),
+      audioSource: undefined,
+      audioFile: undefined,
+      audioStartOffsetMs: undefined,
+    };
+    const silentFailures = async (recording: Recording) => {
+      const neBytes = await encodeRecordingToStream(recording);
+      return failedIds(
+        (await runArtifactChecks({ recording: silent, neBytes, plan, noAudio: true })).checks,
+      );
+    };
+    expect(await silentFailures(silent)).toEqual([]);
+    expect(await silentFailures(narrated)).toEqual(["audio.silent"]);
+    expect(await silentFailures({ ...silent, audioFile: "stray.ogg" })).toEqual(["audio.silent"]);
+    expect(await silentFailures({ ...silent, captions: [], runtimeEvents: [] })).toEqual(
+      expect.arrayContaining(["captions.attached", "runtime.monotonic"]),
+    );
+    expect(failedIds(await checksFor(silent, plan))).toEqual(["tracks.required", "audio.external"]);
   });
 
   it("ignores defects present only in the in-memory recording (reads the decoded artifact)", async () => {
@@ -766,5 +792,164 @@ describe("runArtifactChecks decoded-artifact authority (STUDIO-01)", () => {
     const failed = failedIds(await checksForMismatch(good, erroredConsole, plan));
     expect(failed).toContain("runtime.noErrors");
     expect(failed).toContain("checkpoint.output.out");
+  });
+});
+
+describe("recorded teaching cues", () => {
+  function point({
+    landing = 1480,
+    release = 3000,
+    show = true,
+    pdf = false,
+    offset = 0,
+    priorRest = false,
+    travelMs,
+  }: {
+    landing?: number;
+    release?: number;
+    show?: boolean;
+    pdf?: boolean;
+    offset?: number;
+    priorRest?: boolean;
+    travelMs?: number;
+  } = {}) {
+    const plan = makePlan();
+    const timing = { id: "answer", at: 1020, arriveByMs: 1500, durationMs: 800, timeoutMs: 1000 };
+    const action = pdf
+      ? { ...timing, type: "pdf.point" as const, target: { x: 0.5, y: 0.25 } }
+      : {
+          ...timing,
+          type: "editor.point" as const,
+          target: { file: "main.go", text: "main", occurrence: 1 },
+        };
+    plan.actions = [action];
+    plan.narration.captions.cues[1].words = [{ start: 1500, end: 2000, text: "world" }];
+    const recording = makeRecording(plan);
+    recording.audioStartOffsetMs = offset;
+    if (pdf) {
+      const page = { sourceIndex: 0, isOpen: true, page: 1, zoom: 1, x: 0.5, y: 0.5 };
+      recording.pdfEvents = [
+        { ...page, timestamp: 1020, point: { x: 0.45, y: 0.25 } },
+        { ...page, timestamp: landing, point: { x: show ? 0.5 : 0.4, y: 0.25 } },
+        { ...page, timestamp: release },
+      ];
+    } else {
+      const pos = { visible: true, x: 12, y: 43 };
+      recording.cursorEvents = [
+        { ...pos, timestamp: 1020, pointing: "moving" },
+        { ...pos, timestamp: landing, pointing: show ? "rest" : undefined },
+        { ...pos, timestamp: release, pointing: "moving" },
+      ];
+      if (priorRest) {
+        recording.cursorEvents.splice(0, 2, { ...pos, timestamp: 600, pointing: "rest" });
+      }
+    }
+    return pointingChecks(plan, recording, [
+      {
+        actionId: "answer",
+        actionType: action.type,
+        status: "ok",
+        plannedAtMs: 1020,
+        startedAtMs: 1020,
+        endedAtMs: landing + 10,
+        detail: { travelMs },
+      },
+    ])[0];
+  }
+
+  it("keeps the end of a reading when the next move starts on the same tick", () => {
+    const plan = makePlan();
+    plan.actions = [
+      {
+        id: "label",
+        type: "surface.point",
+        target: { id: "preview-browser-tab" },
+        at: 1000,
+        durationMs: 800,
+        timeoutMs: 3000,
+        arriveByMs: 1500,
+        reading: [{ startMs: 1500, endMs: 2400, edge: 1 }],
+      },
+    ];
+    const target = {
+      id: "preview-browser-tab",
+      x: 0,
+      y: 20,
+      rect: { left: 0, top: 0, width: 80, height: 20 },
+      focusArea: { left: 0, top: 0, width: 1, height: 1 },
+    };
+    const pos = { visible: true, x: 0, y: 20 };
+    const recording = makeRecording(plan);
+    const check = (progress: number, id = target.id) => {
+      recording.cursorEvents = [
+        {
+          ...pos,
+          timestamp: 1480,
+          pointing: "rest",
+          target: { ...target, id, reading: { progress: 0 } },
+        },
+        {
+          ...pos,
+          timestamp: 2010,
+          pointing: "rest",
+          target: { ...target, id, reading: { progress: 0.6 } },
+        },
+        {
+          ...pos,
+          timestamp: 2400,
+          pointing: "rest",
+          target: { ...target, id, reading: { progress } },
+        },
+        { ...pos, timestamp: 2400.5, pointing: "moving" },
+      ];
+      return pointingChecks(plan, recording, [
+        {
+          actionId: "label",
+          actionType: "surface.point",
+          status: "ok",
+          plannedAtMs: 1000,
+          startedAtMs: 1000,
+          endedAtMs: 2400.3,
+          detail: { travelMs: 480 },
+        },
+      ])[0];
+    };
+    expect(check(1).ok).toBe(true);
+    expect(check(0.95)).toMatchObject({
+      ok: false,
+      detail: expect.stringContaining("complete phrase"),
+    });
+    expect(check(1, "other").ok).toBe(false);
+  });
+
+  it("does not pass a lost gesture on the strength of a previous rest", () => {
+    expect(point({ priorRest: true, travelMs: 460 })).toMatchObject({
+      ok: false,
+      detail: expect.stringContaining("no recorded rest"),
+    });
+    expect(point({ priorRest: true, travelMs: 0 }).ok).toBe(true);
+  });
+
+  it.each([false, true])("checks the rest in the decoded track (PDF %s)", (pdf) => {
+    expect(point({ pdf, landing: 1680, offset: 200 }).ok).toBe(true);
+    expect(point({ pdf, release: 2050, offset: 200 }).ok).toBe(false);
+    expect(point({ pdf })).toMatchObject({
+      id: "pointing.arrival",
+      ok: true,
+      advisory: true,
+      detail: expect.stringContaining("1520 ms"),
+    });
+    expect(point({ pdf, show: false })).toMatchObject({
+      ok: false,
+      detail: expect.stringContaining("no recorded rest"),
+    });
+    expect(point({ pdf, landing: 2100 })).toMatchObject({
+      ok: false,
+      detail: expect.stringContaining("600 ms late"),
+    });
+    expect(point({ pdf, release: 1750 })).toMatchObject({
+      ok: false,
+      detail: expect.stringContaining("left before"),
+    });
   });
 });

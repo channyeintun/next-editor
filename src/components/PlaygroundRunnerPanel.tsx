@@ -144,12 +144,9 @@ function PlaygroundRunnerPanel<Client, ErrorKind extends string, RunResult>({
   // renders as the runner tab.
   const displayActiveTab: RuntimeDockTab = rawActiveTab === "agent" ? "agent" : "runner";
   const canFormatWorkspace = !collaboration?.provider || collaboration.canWrite;
-  const effectiveConsoleLines = isPlaybackSnapshotActive
-    ? (recordedRuntimeSnapshot?.consoleLines ?? [])
+  const effectiveConsoleLines = recordedRuntimeSnapshot
+    ? (recordedRuntimeSnapshot.consoleLines ?? [])
     : consoleLines;
-  const effectiveScrollLines = isPlaybackSnapshotActive
-    ? (recordedRuntimeSnapshot?.terminalScrollLines ?? {})
-    : terminalScrollLines;
 
   useEffect(() => {
     // The runtime panel store is shared by the browser and playground
@@ -402,9 +399,7 @@ function PlaygroundRunnerPanel<Client, ErrorKind extends string, RunResult>({
               output={consoleContent}
               interactive={false}
               label={`${runnerTab.label} output`}
-              scrollLine={
-                isPlaybackSnapshotActive ? effectiveScrollLines[scrollSurface] : undefined
-              }
+              scrollLine={recordedRuntimeSnapshot?.terminalScrollLines?.[scrollSurface]}
               onScroll={updateScrollLine}
             />
           </div>

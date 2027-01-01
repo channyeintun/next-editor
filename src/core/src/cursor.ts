@@ -31,6 +31,17 @@ export interface CursorCellAnchor {
   dy: number;
 }
 
+/** Distance along one spoken phrase. The text grid or board supplies the
+ * visible extent on replay, so no screen pixels are baked into the cue. */
+export interface CursorReading {
+  progress: number;
+  /** Number of UTF-16 columns for one line in the editor. */
+  characters?: number;
+  /** Width and height of a text label in whiteboard scene units. */
+  width?: number;
+  height?: number;
+}
+
 /**
  * Cursor coordinates relative to a stable UI region. Playback can use this
  * to remap a recorded position onto the current layout.
@@ -40,6 +51,10 @@ export interface CursorTargetSnapshot {
   rect: CursorTargetRect;
   x: number;
   y: number;
+  /** A single subject to keep readable while pointing. Fractions of this
+   * replay surface, so a fitted slide or preview can change size. */
+  focusArea?: CursorTargetRect;
+  reading?: CursorReading;
   /** Replay resolves a content anchor before the pixel offset. */
   cell?: CursorCellAnchor;
 }
@@ -69,6 +84,8 @@ export interface MouseCursorPosition {
   y: number;
   visible: boolean; // Whether cursor is within editor bounds
   coordinateSpace?: CursorCoordinateSpace;
+  /** Deliberate, button-up guidance, distinct from hovering or operating controls. */
+  pointing?: "moving" | "rest" | "ring";
   flags?: number;
   hover?: string | null;
   angle?: number;

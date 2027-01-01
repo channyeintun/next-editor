@@ -76,6 +76,12 @@ describe("createXtermCellAnchor", () => {
 
     expect(cell).toEqual({ line: 2, offset: 8, dx: 0.6, dy: 0.5 });
     expect(anchor.toClient(cell!)).toEqual({ x: 100 + 8.6 * 8, y: 50 + 2.5 * 20 });
+    expect(anchor.toClient(cell!, true)?.emphasis).toMatchObject({
+      left: expect.closeTo(-68.8),
+      top: -10,
+      width: 64,
+      height: 20,
+    });
   });
 
   it("finds the same line on a console that fits a different number of rows", () => {

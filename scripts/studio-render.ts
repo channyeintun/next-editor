@@ -2,6 +2,7 @@
  * The unattended studio driver (docs/agent-lesson-production.md §12 M2/M3).
  *
  *   bun scripts/studio-render.ts <slug…>              render, as "render <slug…>"
+ *   bun scripts/studio-render.ts <slug> --no-audio   test with estimated narration timing
  *   bun scripts/studio-render.ts render|workflow|update|status|login …
  *   bun scripts/studio-render.ts --help               every command and option
  *

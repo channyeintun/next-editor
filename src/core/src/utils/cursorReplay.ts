@@ -23,6 +23,8 @@ const SPARSE_GAP_MS = 100;
 export interface CursorReplayPositionResult {
   cursor: MouseCursorPosition;
   index: number;
+  /** The settled subject of a deliberate move between surfaces. */
+  destination?: CursorTargetSnapshot;
 }
 
 const hasFiniteCursorPosition = (cursor: MouseCursorPosition): boolean =>
@@ -43,6 +45,8 @@ const copyCursorTarget = (
           height: target.rect.height,
         },
         ...(target.cell ? { cell: { ...target.cell } } : {}),
+        ...(target.reading ? { reading: { ...target.reading } } : {}),
+        ...(target.focusArea ? { focusArea: { ...target.focusArea } } : {}),
       }
     : undefined;
 
@@ -76,6 +80,7 @@ const copyCursorPosition = (cursor: MouseCursorPosition): MouseCursorPosition =>
     y: cursor.y,
     visible: cursor.visible,
     ...(cursor.coordinateSpace ? { coordinateSpace: cursor.coordinateSpace } : {}),
+    ...(cursor.pointing ? { pointing: cursor.pointing } : {}),
     ...(typeof cursor.flags === "number" ? { flags: cursor.flags } : {}),
     ...(cursor.hover !== undefined ? { hover: cursor.hover } : {}),
     ...(typeof cursor.angle === "number" ? { angle: cursor.angle } : {}),
@@ -280,6 +285,7 @@ const blendCursors = (
     ...(previous.coordinateSpace === next.coordinateSpace && previous.coordinateSpace
       ? { coordinateSpace: previous.coordinateSpace }
       : {}),
+    ...(previous.pointing ? { pointing: previous.pointing } : {}),
     ...(typeof flags === "number" ? { flags } : {}),
     ...(hover !== undefined ? { hover } : {}),
     ...(typeof next.angle === "number" ? { angle: next.angle } : {}),
@@ -291,6 +297,46 @@ const blendCursors = (
     },
   };
 };
+
+/** A teaching stroke can cross many unrelated elements on its way to a
+ * new subject. Those elements move independently on a smaller screen. Fit
+ * the single stroke to its two real anchors, keeping the recorded timing.
+ * Human moves, clicks, drags and incomplete streamed strokes keep their
+ * original samples. */
+function teachingTravel(
+  samples: CursorRecordingEvent[],
+  index: number,
+  time: number,
+): CursorReplayPositionResult | null {
+  let first = index;
+  let landing = index + 1;
+  // A Studio approach takes at most 800 ms at 60 Hz. Bound the scan even
+  // for a malformed recording containing an unbroken stream of moves.
+  const maxSamples = 120;
+  while (first > 0 && samples[first - 1].pointing === "moving" && index - first < maxSamples)
+    first--;
+  while (samples[landing]?.pointing === "moving" && landing - first < maxSamples) landing++;
+  const from = samples[first - 1];
+  const to = samples[landing];
+  if (
+    !from?.visible ||
+    !from.target ||
+    from.pointing === "moving" ||
+    !to?.visible ||
+    to.pointing !== "rest" ||
+    !to.target ||
+    (from.target.id === to.target.id && !from.target.reading && !to.target.reading)
+  )
+    return null;
+  const start = samples[first].timestamp;
+  if (to.timestamp <= start) return null;
+  const progress = easePointerAim((time - start) / (to.timestamp - start));
+  return {
+    cursor: { ...blendCursors(from, to, progress, 0), pointing: "moving" },
+    index,
+    destination: to.target,
+  };
+}
 
 export const getCursorPositionAtTime = (
   samples: CursorRecordingEvent[],
@@ -309,8 +355,21 @@ export const getCursorPositionAtTime = (
   // Hold at `previous` when there is nothing to glide to: no next sample, a
   // hidden cursor on either side, or samples that share a timestamp.
   const duration = next ? next.timestamp - previous.timestamp : 0;
-  if (!next || !previous.visible || !next.visible || duration <= 0) {
+  // Authored rests have an explicit release. Do not start a synthetic
+  // approach to the next control while the learner is still reading.
+  if (
+    !next ||
+    !previous.visible ||
+    !next.visible ||
+    duration <= 0 ||
+    previous.pointing === "rest"
+  ) {
     return { cursor: copyCursorPosition(previous), index };
+  }
+
+  if (previous.pointing === "moving") {
+    const stroke = teachingTravel(samples, index, time);
+    if (stroke) return stroke;
   }
 
   // The button state is a step: it holds from the sample where it changed

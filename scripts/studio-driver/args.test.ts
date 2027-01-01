@@ -29,6 +29,7 @@ describe("parseArgs", () => {
       guards: { speed: "full", allowSynthesis: false, published: false },
       slugs: ["rust-borrow"],
       runtime: null,
+      noAudio: false,
       runs: 2,
     });
     expect(command(["--runs=1", "a", "b"])).toMatchObject({
@@ -42,6 +43,42 @@ describe("parseArgs", () => {
       runtime: "live",
       guards: { speed: "real" },
     });
+  });
+
+  it("accepts --no-audio only for render and its bare-slug form", () => {
+    expect(command(["rust-borrow", "--no-audio", "--runs=1"])).toMatchObject({
+      kind: "render",
+      noAudio: true,
+      runs: 1,
+    });
+    expect(command(["render", "a", "--no-audio", "--runtime=fixture"])).toMatchObject({
+      kind: "render",
+      noAudio: true,
+      runtime: "fixture",
+    });
+    expect(error(["a", "--no-audio=false"])).toContain("takes no value");
+    expect(error(["workflow", "a", "--no-audio"])).toContain("takes no option --no-audio");
+    expect(error(["update", "a", "--replace", "--no-audio"])).toContain(
+      "takes no option --no-audio",
+    );
+  });
+
+  it("uses the same framing for a rehearsal and narrated render without changing defaults", () => {
+    const viewport = { width: 1240, height: 562 };
+    expect(command(["demo", "--viewport=1240x562", "--no-audio"])).toMatchObject({
+      shared: { viewport },
+      noAudio: true,
+    });
+    expect(command(["render", "demo", "--viewport=1240×562"])).toMatchObject({
+      shared: { viewport },
+      noAudio: false,
+    });
+    for (const size of ["-1x720", "1240", "0x720", "1240x0", "1240x56.2", "10000x900"]) {
+      expect(error(["demo", "--viewport=" + size])).toContain("--viewport");
+    }
+    expect(error(["workflow", "demo", "--viewport=1240x562"])).toContain(
+      "takes no option --viewport",
+    );
   });
 
   it("shows the help for no arguments or --help anywhere", () => {

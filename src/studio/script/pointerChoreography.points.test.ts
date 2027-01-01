@@ -113,6 +113,24 @@ function compileErrorOf(run: () => unknown): string | null {
 }
 
 describe("planPointerChoreography point targets", () => {
+  it("requires the active editor and no board or maximized slide over it", () => {
+    const script = goCubeTour();
+    const point: ScriptAction = {
+      id: "code",
+      type: "editor.point",
+      at,
+      timeoutMs: 10_000,
+      target: { file: "main.go", text: "main", occurrence: 1 },
+    };
+    const wrongFile = { ...point, target: { ...point.target, file: "square.go" } };
+    expect(() => choreograph(script, placed(wrongFile))).toThrow(/workspace.openFile/);
+    expect(() => choreograph(script, placed(showSlide, point))).toThrow(/maximized slide/);
+    expect(() => choreograph(script, placed(apply("open", { open: true }), point))).toThrow(
+      /whiteboard/,
+    );
+    expect(() => choreograph(script, placed(showSlide, closeSlide, point))).not.toThrow();
+  });
+
   it("rejects a whiteboard.point before any apply opens the board", () => {
     expect(compileErrorOf(() => choreograph(goCubeTour(), placed(pointBoard("p", "a"))))).toMatch(
       /while it is closed/,

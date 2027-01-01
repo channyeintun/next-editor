@@ -4,13 +4,14 @@ import { POINTER_SETTLE_MS, easePointerDrag } from "../../core/src/utils/pointer
 import { isWorkspaceTextFile, type WorkspaceFile } from "../../types/workspace";
 import { StudioActionError, resolveAnchorOffset, tween, waitUntil } from "../async";
 import { chunkPlacements, easeInOutCubic } from "../cadence";
+import { resolveEditorPoint } from "../editorPoint";
 import { createStepSeries } from "../renderClock";
 import type { StudioDriver, StudioDriverDeps } from "./index";
-import { roundPoint, type StudioPointer } from "./pointer";
+import { isCoveredAt, pointAndRest, roundPoint, type StudioPointer } from "./pointer";
 
 /**
  * The editor commands: opening a file, typing into the live Monaco model,
- * drag-selecting a range, and asserting a file's content.
+ * pointing at code, drag-selecting a range, and asserting a file's content.
  */
 
 // How long a drag-select holds the button on its first character before the
@@ -95,7 +96,7 @@ export function editorCommands(
     "getEditor" | "workspace" | "notifyWorkspaceEvent" | "signal" | "clock"
   >,
   pointer: StudioPointer,
-): Pick<StudioDriver, "openFile" | "typeText" | "selectRange" | "expectFile"> {
+): Pick<StudioDriver, "openFile" | "typeText" | "pointEditor" | "selectRange" | "expectFile"> {
   const { signal, clock } = deps;
 
   // Monaco applies a horizontal reveal (typing past the right edge) only when
@@ -184,6 +185,9 @@ export function editorCommands(
         throw new StudioActionError(`Workspace has no file "${path}"`);
       }
 
+      // A direct switch with the tree closed must not carry a code pointer
+      // to the same line in a different file.
+      if (activeModelPath() !== path) pointer.hideOver(deps.getEditor()?.getDomNode() ?? null);
       deps.workspace.setActiveFilePath(path);
       deps.notifyWorkspaceEvent();
 
@@ -295,6 +299,84 @@ export function editorCommands(
       deps.notifyWorkspaceEvent();
 
       return { path, insertedChars: expected.length };
+    },
+
+    async pointEditor({ target, reading, durationMs }) {
+      const { editor, model } = requireEditorForPath(target.file);
+      const { error, offset } = resolveEditorPoint(model.getValue(), target);
+      if (offset === undefined) throw new StudioActionError(error);
+      const position = model.getPositionAt(offset);
+      const characters = reading ? target.text.trim().length : 0;
+      const { lineNumber, column } = position;
+      const surface = editor.getDomNode();
+      if (!surface) throw new StudioActionError("No editor on screen to point at");
+
+      // Only move the viewport. Focus, caret and selection belong to the last
+      // interaction, which may still be a focused control in the preview.
+      const gap = scrollGapForRange(
+        editor,
+        new monaco.Range(lineNumber, column, lineNumber, column),
+      );
+      const scrollMs = gap.needed ? Math.round(durationMs * 0.4) : 0;
+      if (gap.needed) {
+        // Leave the pointer at rest while the previous line scrolls away.
+        pointer.pinToApp();
+        await smoothScrollTo(editor, gap.target, scrollMs);
+      }
+      // Monaco computes horizontal reveal when the line has rendered.
+      editor.revealPositionInCenterIfOutsideViewport(position, monaco.editor.ScrollType.Immediate);
+      editor.render();
+
+      const aim = () => {
+        const cell = editor.getScrolledVisiblePosition(position);
+        const rect = surface.getBoundingClientRect();
+        const { width, height, contentLeft, verticalScrollbarWidth } = editor.getLayoutInfo();
+        if (
+          !cell ||
+          !rect.width ||
+          !rect.height ||
+          cell.left < contentLeft ||
+          cell.left >= width - verticalScrollbarWidth ||
+          cell.top < 0 ||
+          cell.top + cell.height > height
+        )
+          throw new StudioActionError(
+            `Code at ${target.file}:${lineNumber}:${column} is off screen`,
+          );
+        if (characters) {
+          const end = editor.getScrolledVisiblePosition({
+            lineNumber,
+            column: column + characters,
+          });
+          if (
+            !end ||
+            end.top !== cell.top ||
+            end.left <= cell.left ||
+            end.left > width - verticalScrollbarWidth
+          )
+            throw new StudioActionError(
+              `Keep the whole reading on one visible line at ${target.file}:${lineNumber}`,
+            );
+        }
+        // Stay inside the target's line so replay can pin the tip to that
+        // character even when the learner changes font size or wraps the line.
+        return {
+          x: rect.left + cell.left * (rect.width / width),
+          y: rect.top + (cell.top + cell.height * 0.85) * (rect.height / height),
+        };
+      };
+      if (isCoveredAt(roundPoint(aim()), surface))
+        throw new StudioActionError(`Code at ${target.file}:${lineNumber}:${column} is covered`);
+      const { travelMs } = await pointAndRest(pointer, {
+        reading,
+        extent: reading ? { characters } : undefined,
+        aim,
+        surface,
+        durationMs: durationMs - scrollMs,
+        signal,
+        clock,
+      });
+      return { path: target.file, lineNumber, column, scrollMs, travelMs };
     },
 
     async selectRange({ path, selection, durationMs }) {

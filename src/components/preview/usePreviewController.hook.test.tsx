@@ -36,6 +36,7 @@ import { RuntimePreviewRenderer } from "./RuntimePreviewRenderer";
 import { usePreviewController } from "./usePreviewController";
 
 const editor = vi.hoisted(() => ({
+  teachingPause: null as number | null,
   metadata: {
     currentRecording: null as unknown,
     isPlaying: false,
@@ -46,6 +47,9 @@ const editor = vi.hoisted(() => ({
   handleWorkspaceEvent: vi.fn<(event?: { previewDockWidthDelta?: number }) => void>(),
 }));
 
+vi.mock("../../hooks/usePausedTeachingPoint", () => ({
+  usePausedTeachingPoint: () => editor.teachingPause,
+}));
 vi.mock("../../hooks/useNextEditorContext", () => ({
   useNextEditorActions: () => ({
     handlePreviewEvent: editor.handlePreviewEvent,
@@ -150,6 +154,7 @@ afterEach(() => {
   editor.handlePreviewEvent.mockClear();
   editor.handleWorkspaceEvent.mockClear();
   controllerRenders = 0;
+  editor.teachingPause = null;
   runtimeMetadata = idleRuntimeMetadata;
   editor.metadata = {
     currentRecording: null,
@@ -381,6 +386,22 @@ describe("usePreviewController rrweb replay surface", () => {
   }
 
   const rrwebEvent = (type: number, timestamp: number) => ({ type, timestamp, data: {} });
+
+  it("holds the demonstrated app state on a teaching pause and releases it on interaction", () => {
+    const { result, rerender } = playRecording({
+      previewInitialDocuments: [
+        { version: 2, time: 0, documentId: "doc-1", events: [rrwebEvent(4, 0), rrwebEvent(2, 0)] },
+      ],
+    });
+    editor.metadata.isPlaying = false;
+    editor.metadata.usesPlaybackModel = false;
+    editor.teachingPause = 2140;
+    rerender();
+    expect(result.current.isRrwebReplayActive).toBe(true);
+    editor.teachingPause = null;
+    rerender();
+    expect(result.current.isRrwebReplayActive).toBe(false);
+  });
 
   it("replaces the iframe with the rrweb replay when the recording has a seed", () => {
     const { result } = playRecording({

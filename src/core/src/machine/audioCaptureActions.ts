@@ -76,6 +76,9 @@ export const getKeptExternalAudioDurationMs = (event: EditorMachineEvent): numbe
     ? event.externalAudioDurationMs
     : null;
 
+export const isMicrophoneEnabled = ({ context, event }: EditorActionArgs): boolean =>
+  event.type === "START_RECORDING" && context.enableAudioRecording && !event.skipMicrophone;
+
 /** The take's microphone, per take like the camera: a start that names none uses the default. */
 export const setMicrophoneDevice = ({ event }: EditorActionArgs): EditorContextUpdate => {
   if (event.type !== "START_RECORDING") return {};

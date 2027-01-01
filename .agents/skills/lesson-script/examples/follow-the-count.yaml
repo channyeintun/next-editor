@@ -1,0 +1,234 @@
+# This example runs a local Vite app in the browser. The preview checks use the
+# same test IDs as the teaching cues so the lesson can verify what changed.
+schemaVersion: 1
+lesson:
+  slug: follow-the-count
+  title: One guest arrives. Which number changes?
+  locale: en-US
+  workspace:
+    lessonType: javascript
+    name: Check in
+    entryFilePath: main.js
+    files:
+      package.json: |
+        {
+          "name": "check-in",
+          "private": true,
+          "version": "1.0.0",
+          "type": "module",
+          "scripts": { "dev": "vite --host 0.0.0.0 --port 5173 --strictPort" },
+          "devDependencies": { "vite": "5.4.21" }
+        }
+      main.js: |
+        const display = document.querySelector("output");
+        const button = document.querySelector("button");
+        let count = 4;
+
+        button.addEventListener("click", () => {
+          count += 1;
+          display.textContent = count;
+        });
+      index.html: |
+        <!doctype html>
+        <html lang="en">
+          <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width,initial-scale=1">
+            <title>Check in</title>
+            <link rel="icon" href="data:,">
+            <link rel="stylesheet" href="/style.css">
+          </head>
+          <body>
+            <main>
+              <small>STUDIO 02 &nbsp; / &nbsp; DOORS OPEN</small>
+              <h1>Evening workshop</h1>
+              <section>
+                <div>Checked in<output data-testid="count">4</output></div>
+                <div>Capacity<strong data-testid="limit">12</strong></div>
+              </section>
+              <button type="button" data-testid="admit"><span data-testid="label">Check in</span></button>
+            </main>
+            <script type="module" src="/main.js"></script>
+          </body>
+        </html>
+      style.css: |
+        * { box-sizing: border-box }
+        body { margin: 0; color: #f6f7ff; background: #101922; min-height: 100vh;
+               display: grid; place-items: center; font: 600 clamp(15px, 3.3vw, 20px) system-ui }
+        main { width: min(88vw, 440px); padding: 18px 0 }
+        h1 { font-size: clamp(24px, 7.2vw, 38px); letter-spacing: -.04em; margin: .3em 0 .95em }
+        small { color: #74e5bb; font-size: .72em; letter-spacing: .14em }
+        section { display: flex; gap: 12px; text-align: center; color: #bfccde }
+        section div { flex: 1; border-radius: 16px; background: #1e2f40; padding: 20px 0 26px }
+        output, strong { display: table; margin: 12px auto 0; font-size: clamp(42px, 11vw, 66px);
+                         font-weight: 700; line-height: 1.1; color: #fff }
+        button { margin-top: 24px; width: 100%; background: #74e5bb; color: #0c2c2a;
+                 border: none; font: inherit; border-radius: 12px; padding: 16px; cursor: pointer }
+  slides:
+    - id: predict
+      contentType: html
+      name: One more guest
+      content: |
+        <style>
+          * { box-sizing: border-box }
+          body { margin: 0; background: #101922; font-family: system-ui }
+          main { position: absolute; left: 9vw; right: 9vw; top: 12vh; color: #f6f7ff }
+          small { color: #74e5bb; font-size: 1.8vw; font-weight: 650; letter-spacing: .14em }
+          h1 { margin: 1.1vh 0 0; font-size: 5vw; line-height: 1.18; letter-spacing: -.04em }
+          section { position: absolute; top: 37vh; left: 9vw; width: 82vw; height: 48vh;
+                    display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; color: #bfccde }
+          section div { text-align: center; border-radius: 2vw; background: #1e2f40;
+                        font: 600 3vw/8vh system-ui; padding-top: 5vh }
+          b { display:block; font-size: 10vw; line-height: 24vh; color: #fff }
+        </style>
+        <main><small>EVENING WORKSHOP</small><h1>One more guest walks in.</h1></main>
+        <section><div>Checked in<b>4</b></div><div>Capacity<b>12</b></div></section>
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 39
+runtime:
+  kind: webcontainer
+  adapterVersion: 1
+  defaultMode: live
+  initCommand: pnpm install
+  runCommand: pnpm dev
+  expectedPort: 5173
+  environment: {}
+scenes:
+  - id: predict
+    narration: >
+      [[mark:headline]] One more guest walks in. [[mark:question]] Her name is Jo. Which number should change?
+      [[mark:four]] Four people have checked in.
+      [[mark:limit]] Twelve is how many the room holds.
+      [[mark:open]] Pick one. What do you expect each number to say after we check Jo in? Hold that thought as we open the app.
+    sources:
+      - title: Event listeners
+        url: https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener
+    actions:
+      - { id: slide, type: slide.show, slideId: predict, at: { scene: start, offsetMs: -1200 } }
+      - id: start
+        type: runtime.start
+        at: { scene: start, offsetMs: -500 }
+        timeoutMs: 45000
+        retry: { maxAttempts: 2, delayMs: 500 }
+      - id: read-heading
+        type: slide.point
+        at: { mark: headline }
+        readUntil: question
+        target: { x: 0.089, y: 0.18, width: 0.526, height: 0.098 }
+      - {
+          id: first,
+          type: slide.point,
+          at: { mark: four },
+          target: { x: 0.2475, y: 0.54, width: 0.08, height: 0.166 },
+        }
+      - {
+          id: seats,
+          type: slide.point,
+          at: { mark: limit },
+          target: { x: 0.646, y: 0.54, width: 0.133, height: 0.166 },
+        }
+      - { id: leave, type: slide.close, at: { mark: open, offsetMs: 850 } }
+      - id: ready
+        type: runtime.waitForReady
+        at: { afterAction: leave }
+        timeoutMs: 30000
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: app
+        type: preview.open
+        at: { afterAction: ready }
+        timeoutMs: 10000
+        mode: docked
+        retry: { maxAttempts: 2, delayMs: 250 }
+      - id: verify
+        type: expect.preview
+        at: { afterAction: app }
+        target: { by: testId, value: count }
+        textContains: "4"
+        timeoutMs: 5000
+        retry: { maxAttempts: 3, delayMs: 300 }
+      - { id: quiet, type: runtime.collapseDock, at: { afterAction: verify } }
+  - id: trace
+    narration: >
+      [[mark:screen]] Preview shows the same two numbers.
+      [[mark:before]] Four is the count on the left.
+      [[mark:button]] Check in [[mark:ready-to-click]] is the button Jo needs.
+      [[mark:click]] Let's press it once.
+      [[mark:after]] Five people have checked in.
+      [[mark:same]] Twelve stayed the same. The room didn't get bigger.
+      [[mark:source]] Which line changed the count?
+      [[mark:line]] Count plus equals one. [[mark:one]] That one stands for Jo.
+      [[mark:again]] Check in is ready again. What will five become on the next click?
+    sources:
+      - title: Addition assignment
+        url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Addition_assignment
+    actions:
+      - {
+          id: screen,
+          type: surface.point,
+          at: { mark: screen },
+          target: { id: preview-browser-tab },
+        }
+      - {
+          id: before,
+          type: preview.point,
+          at: { mark: before },
+          target: { by: testId, value: count },
+        }
+      - {
+          id: button,
+          type: preview.point,
+          at: { mark: button },
+          readUntil: ready-to-click,
+          target: { by: testId, value: label },
+        }
+      - id: press
+        type: preview.click
+        at: { mark: click, offsetMs: 700 }
+        target: { by: testId, value: admit }
+        retry: { maxAttempts: 1, delayMs: 0 }
+      - {
+          id: five,
+          type: expect.preview,
+          at: { afterAction: press },
+          target: { by: testId, value: count },
+          textContains: "5",
+          retry: { maxAttempts: 3, delayMs: 300 },
+        }
+      - {
+          id: after,
+          type: preview.point,
+          at: { mark: after },
+          target: { by: testId, value: count },
+        }
+      - { id: same, type: preview.point, at: { mark: same }, target: { by: testId, value: limit } }
+      - {
+          id: capacity,
+          type: expect.preview,
+          at: { afterAction: five },
+          target: { by: testId, value: limit },
+          textContains: "12",
+          retry: { maxAttempts: 3, delayMs: 300 },
+        }
+      - { id: code, type: workspace.openFile, at: { mark: source }, path: main.js }
+      - {
+          id: read-code,
+          type: editor.point,
+          at: { mark: line },
+          readUntil: one,
+          target: { file: main.js, text: "count += 1" },
+        }
+      - {
+          id: increment,
+          type: editor.point,
+          at: { mark: one },
+          target: { file: main.js, text: "1;" },
+        }
+      - {
+          id: invite,
+          type: preview.point,
+          at: { mark: again },
+          target: { by: testId, value: admit },
+        }
+checks:
+  - { type: timing.p95Ms, max: 500 }

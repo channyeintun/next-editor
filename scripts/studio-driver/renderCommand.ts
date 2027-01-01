@@ -114,6 +114,7 @@ async function renderLessonRuns(input: {
   slug: string;
   runtime: StudioRuntimeMode | null;
   speed: RenderSpeed;
+  noAudio?: boolean;
   runs: number;
   folder: string;
 }): Promise<LessonRenderResult> {
@@ -121,8 +122,11 @@ async function renderLessonRuns(input: {
   // Sized from the local script when there is one; the studio renders the
   // site's, which the published check has already said is the same or chosen.
   const limits = renderWatchLimitsFor(localScriptText(slug));
+  const narration = input.noAudio
+    ? "No audio. Speech timing is estimated."
+    : "Narration may run longer while its phase keeps changing.";
   console.log(
-    `${slug}: ${input.runtime ?? "default runtime"}, ${input.speed} speed, ×${input.runs} → ${folder} (up to ${Math.round(limits.takeMs / 60_000)} min per take; the narration before it may run long while its phase keeps changing)`,
+    `${slug}: ${input.runtime ?? "default runtime"}, ${input.speed} speed, ×${input.runs} → ${folder} (up to ${Math.round(limits.takeMs / 60_000)} min per take). ${narration}`,
   );
   await recordPageEnvironment(page, folder);
 
@@ -134,6 +138,7 @@ async function renderLessonRuns(input: {
       slug,
       ...(input.runtime ? { runtimeMode: input.runtime } : {}),
       speed: input.speed,
+      ...(input.noAudio ? { noAudio: true } : {}),
     });
     if ("refused" in started)
       throw new DriverError(`${slug}: the studio did not start: ${started.refused}`);
@@ -212,8 +217,9 @@ export async function runRenderCommand(
   });
   const page = await firstPage(context);
   await openStudio(page, shared.url);
-  const status = await waitForReady(page, NO_PAGE_WIDE_REASON);
-  await guardStart(page, status, command.slugs, guards.allowSynthesis);
+  const status = await waitForReady(page, NO_PAGE_WIDE_REASON, command.noAudio);
+  // A silent test opens no screen picker and requests no narration.
+  if (!command.noAudio) await guardStart(page, status, command.slugs, guards.allowSynthesis);
 
   let passed = true;
   for (const [position, slug] of command.slugs.entries()) {
@@ -221,7 +227,7 @@ export async function runRenderCommand(
     // are then this lesson's alone.
     if (position > 0) {
       await openStudio(page, shared.url);
-      await waitForReady(page, NO_PAGE_WIDE_REASON);
+      await waitForReady(page, NO_PAGE_WIDE_REASON, command.noAudio);
     }
     const folder = outputFolder(shared.out, slug);
     writeRenderedScript(
@@ -235,6 +241,7 @@ export async function runRenderCommand(
         slug,
         runtime: command.runtime,
         speed: guards.speed,
+        noAudio: command.noAudio,
         runs: command.runs,
         folder,
       });

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 import type { EditorFrame, Recording } from "../types";
 import { compressFrames } from "./frameStreamEncoder";
 import { getCursorPositionAtTime, getCursorReplaySamples } from "./cursorReplay";
-import { POINTER_SETTLE_MS, pointerAimDurationMs } from "./pointerMotion";
+import { easePointerAim, POINTER_SETTLE_MS, pointerAimDurationMs } from "./pointerMotion";
 
 const createFrame = (
   timestamp: number,
@@ -38,6 +38,60 @@ const createRecording = (frames: EditorFrame[]): Recording => ({
 });
 
 describe("cursorReplay", () => {
+  it("travels between the two subjects even when a different layout moves everything in between", () => {
+    const pos = { visible: true, y: 50, x: 80 };
+    const target = (id: string) => ({
+      id,
+      x: 80,
+      y: 50,
+      rect: { left: 0, top: 0, width: 200, height: 100 },
+    });
+    const area = { left: 0.25, top: 0.25, width: 0.3, height: 0.25 };
+    const recording = createRecording([createFrame(0, pos)]);
+    recording.cursorEvents = [
+      { ...pos, target: target("code-editor"), timestamp: 100, pointing: "rest" },
+      { ...pos, target: target("preview-frame"), timestamp: 1000, pointing: "moving" },
+      { ...pos, target: target("divider"), x: 180, timestamp: 1200, pointing: "moving" },
+      {
+        ...pos,
+        target: { ...target("preview-frame"), focusArea: area },
+        x: 280,
+        timestamp: 1400,
+        pointing: "rest",
+      },
+    ];
+    const samples = getCursorReplaySamples(recording);
+    const travel = getCursorPositionAtTime(samples, 1200)!;
+    expect(travel.destination).toBe(samples[3].target);
+    expect(travel.cursor.tween).toMatchObject({
+      from: { target: { id: "code-editor" } },
+      to: { target: { id: "preview-frame", focusArea: area } },
+      progress: easePointerAim(0.5),
+    });
+    expect(getCursorPositionAtTime(samples, 999)?.cursor.pointing).toBe("rest");
+    expect(getCursorPositionAtTime(samples, 1400)?.cursor.target?.focusArea).toEqual(area);
+    expect(getCursorPositionAtTime(samples.slice(0, 3), 1200)?.destination).toBeUndefined();
+  });
+
+  it("keeps a deliberate landing at the same pixel and holds it until the next gesture", () => {
+    const pos = { x: 85, y: 125, visible: true };
+    const recording = createRecording([createFrame(0, pos)]);
+    recording.cursorEvents = [
+      { ...pos, x: 15, timestamp: 0, pointing: "moving" },
+      { ...pos, timestamp: 16, pointing: "moving" },
+      { ...pos, timestamp: 32, pointing: "rest" },
+      { ...pos, x: 640, timestamp: 2000 },
+    ];
+    const samples = getCursorReplaySamples(recording);
+    expect(samples).toHaveLength(4);
+    expect(getCursorPositionAtTime(samples, 8)?.cursor).toMatchObject({
+      x: 50,
+      pointing: "moving",
+    });
+    expect(getCursorPositionAtTime(samples, 1999)?.cursor).toEqual({ ...pos, pointing: "rest" });
+    expect(getCursorPositionAtTime(samples, 2000)?.cursor.pointing).toBeUndefined();
+  });
+
   it("interpolates cursor positions by timestamp", () => {
     const samples = [
       { timestamp: 0, x: 0, y: 0, visible: true },

@@ -45,5 +45,5 @@ export function fitSidebarPointer(
     if (after !== before) pointerScrolls.set(container, after);
     y -= after - before;
   }
-  return { x: point.x, y: Math.max(top, Math.min(y, bottom - 1)) };
+  return { ...point, y: Math.max(top, Math.min(y, bottom - 1)) };
 }

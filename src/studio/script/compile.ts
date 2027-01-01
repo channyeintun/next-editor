@@ -1,9 +1,11 @@
+import { alignReading } from "./reading";
 import type { z } from "zod";
 import {
   isTimelineIssue,
   parseStudioPlan,
   STUDIO_PLAN_SCHEMA_VERSION,
   StudioPlanError,
+  planActionBusyMs,
   type StudioPlan,
   type StudioSlide,
   type studioPlanActionSchema,
@@ -25,6 +27,7 @@ import { consoleTargetIssuesInOrder } from "./consolePoints";
 import { CompileError } from "./errors";
 import type { ExtractedNarration } from "./markers";
 import { requireMarker } from "./markers";
+import { pointArrivals } from "./pointTiming";
 import { planPointerChoreography } from "./pointerChoreography";
 import type { LessonScript, ScriptAction } from "./schema";
 
@@ -100,6 +103,7 @@ export function compileLessonScript({
   const resolvedEndAt = new Map<string, number>();
   const typingSeed = typingSeedsOf(script);
   const busyById = actionBusyMsById(script);
+  const readings = new Map<string, ReturnType<typeof alignReading>>();
   // dependent id → predecessor id, for every `afterAction`-anchored action. Emitted
   // into the plan so the timing gate measures a dependent's drift relative to its
   // predecessor's acknowledgement rather than a placeholder planned time (STUDIO-03).
@@ -114,6 +118,19 @@ export function compileLessonScript({
       if ("mark" in anchor) {
         const marker = requireMarker(extracted, anchor.mark);
         entry.at = Math.max(0, markerTimeMs(alignment, marker) + anchor.offsetMs);
+        if ("readUntil" in action && action.readUntil) {
+          const reading = alignReading(action, extracted, alignment);
+          readings.set(action.id, reading);
+          busyById.set(
+            action.id,
+            planActionBusyMs({
+              type: action.type,
+              durationMs: pointDurationOf(action),
+              at: entry.at,
+              reading,
+            }),
+          );
+        }
         authored.push(entry);
         resolvedEndAt.set(action.id, entry.at + busyById.get(action.id)!);
       } else if ("scene" in anchor) {
@@ -187,9 +204,16 @@ export function compileLessonScript({
     throw new CompileError(consoleIssues.join("; "));
   }
 
-  // A closing shares its select's instant, so it is placed right before that
-  // select: the sort below keeps ties in array order.
+  // A closing shares the editor gesture's instant. The sort preserves their order.
   const closingBefore = new Map(dockClosings.map((closing) => [closing.beforeActionId, closing]));
+
+  const arrivals = pointArrivals(
+    authored,
+    busyById,
+    extracted,
+    alignment,
+    new Set(dependencies.values()),
+  );
 
   // ---- Assemble the plan ---------------------------------------------------
   const planActions: StudioPlanActionInput[] = [
@@ -221,7 +245,7 @@ export function compileLessonScript({
             chunks: typingChunksOf(action, typingSeed.get(action.id)!),
           };
         case "editor.select": {
-          const select: StudioPlanActionInput = {
+          const gesture: StudioPlanActionInput = {
             id: action.id,
             type: action.type,
             at,
@@ -234,17 +258,29 @@ export function compileLessonScript({
           return closing
             ? [
                 { id: closing.id, type: "runtime.collapseDock", at: closing.at, timeoutMs: 2_000 },
-                select,
+                gesture,
               ]
-            : select;
+            : gesture;
         }
+        case "editor.point":
+        case "surface.point":
         case "console.point":
         case "preview.point":
         case "slide.point":
         case "whiteboard.point": {
-          // A point carries its authored target as it is, plus its travel budget.
+          const { at: _anchor, readUntil: _until, ...fields } = action;
+          const reading = readings.get(action.id);
+          return {
+            ...fields,
+            at,
+            durationMs: pointDurationOf(action),
+            ...arrivals.get(action.id),
+            ...(reading ? { reading } : {}),
+          };
+        }
+        case "pdf.point": {
           const { at: _anchor, ...fields } = action;
-          return { ...fields, at, durationMs: pointDurationOf(action) };
+          return { ...fields, at, durationMs: pointDurationOf(action), ...arrivals.get(action.id) };
         }
         default: {
           // Every other action carries its authored fields into the plan as

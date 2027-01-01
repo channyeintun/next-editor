@@ -357,6 +357,8 @@ export type StartRecordingEvent = {
   enableCamera?: boolean;
   /** Pre-acquired display capture stream (opt-in screen recording); undefined when off. */
   screenStream?: MediaStream;
+  /** Opt this take out of microphone capture without changing the host's recording defaults. */
+  skipMicrophone?: boolean;
   /** The microphone to narrate with (a `deviceId`); the default one when absent. */
   microphoneDeviceId?: string;
   /** Where the take reads time (timeSource.ts); the page's own clock when absent. */

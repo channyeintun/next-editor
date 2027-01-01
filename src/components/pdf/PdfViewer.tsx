@@ -1,11 +1,21 @@
 import { useEffect, useRef, useState, type Ref } from "react";
 import { FileWarning, LoaderCircle } from "lucide-react";
 import type { PDFDocumentProxy, PDFDocumentLoadingTask } from "pdfjs-dist";
-import { PDF_FIT, type PdfDocument, type PdfState, type PdfView } from "../../core/src/pdf";
+import {
+  PDF_FIT,
+  type PdfDocument,
+  type PdfHighlight,
+  type PdfState,
+  type PdfView,
+} from "../../core/src/pdf";
 import { isImeComposingKey } from "../../utils/keyboardPlatform";
 import LessonBackdrop from "../LessonBackdrop";
 import { PdfHeader, PdfToolbar } from "./PdfControls";
+import { PdfMarks } from "./PdfMarks";
+import { PDF_SHEET_TARGET } from "./pdfAnnotations";
+import { PdfTextLayer } from "./PdfTextLayer";
 import { clampPan, framedPan } from "./pdfViewport";
+import { usePdfAnnotations } from "./usePdfAnnotations";
 import { usePdfCanvas } from "./usePdfCanvas";
 import "./pdfViewer.css";
 
@@ -37,10 +47,12 @@ function useDocument(source: PdfDocument) {
 export default function PdfViewer({
   state,
   change,
+  passage,
   pick,
   ref,
 }: {
   state: PdfState;
+  passage?: PdfHighlight;
   change: (state: PdfState) => void;
   pick?: () => void;
   ref: Ref<HTMLDivElement>;
@@ -77,10 +89,16 @@ export default function PdfViewer({
     if (source.excerpt) setManualView(next);
     change(next);
   };
-  const close = () => change({ ...state, isOpen: false });
+  const tools = usePdfAnnotations(state, !!ready, (marks) => {
+    // Marking an excerpt doesn't change its automatic fit or the reader's manual zoom.
+    const next = { ...state, ...marks };
+    if (source.excerpt && !lesson) setManualView(next);
+    change(next);
+  });
+  const close = () => change({ ...state, isOpen: false, point: undefined });
   const go = (number: number) => {
     if (pdf && Number.isInteger(number) && number > 0 && number <= pdf.numPages && number !== page)
-      update({ page: number, ...PDF_FIT });
+      update({ page: number, point: undefined, ...PDF_FIT });
   };
   const fit = () => {
     if (pdf && zoom !== 1) update(PDF_FIT);
@@ -133,7 +151,9 @@ export default function PdfViewer({
           if (event.defaultPrevented || isImeComposingKey(event.nativeEvent)) return;
           if (event.key === "Escape") {
             event.stopPropagation();
-            close();
+            event.preventDefault();
+            if (tools.tool) tools.toggle();
+            else close();
             return;
           }
           if (event.target instanceof HTMLInputElement) {
@@ -141,6 +161,11 @@ export default function PdfViewer({
             return;
           }
           if (event.metaKey || event.ctrlKey || event.altKey) return;
+          if (tools.shortcut(event)) {
+            event.stopPropagation();
+            event.preventDefault();
+            return;
+          }
           if (zoom > 1 && event.key.startsWith("Arrow")) {
             event.preventDefault();
             const horizontal =
@@ -187,15 +212,16 @@ export default function PdfViewer({
           expanded={expanded}
           toggleExpanded={() => setExpanded(!expanded)}
           close={close}
+          hint={tools.hint}
         />
         <span className="sr-only" aria-live="polite">
           {pdf && `Page ${page} of ${pdf.numPages}, ${Math.round(zoom * 100)}%`}
         </span>
         <div className="flex min-h-0 flex-1 flex-col gap-2 pb-2">
           <div
-            className={`relative min-h-0 flex-1 touch-none overflow-hidden select-none ${zoom > 1 ? "cursor-grab active:cursor-grabbing" : ""}`}
+            className={`relative min-h-0 flex-1 touch-none overflow-hidden select-none ${zoom > 1 && !tools.tool ? "cursor-grab active:cursor-grabbing" : ""}`}
             onPointerDown={(event) => {
-              if (zoom <= 1 || !event.isPrimary || event.button !== 0) return;
+              if (tools.tool || zoom <= 1 || !event.isPrimary || event.button !== 0) return;
               event.currentTarget.setPointerCapture(event.pointerId);
               drag.current = { left: event.clientX + x * dx, top: event.clientY + y * dy };
             }}
@@ -210,22 +236,52 @@ export default function PdfViewer({
               if (zoom > 1 && !event.ctrlKey) pan(x * dx + event.deltaX, y * dy + event.deltaY);
             }}
           >
-            <div ref={area} className="absolute inset-0">
+            <div ref={area} className="absolute inset-0" data-pdf-viewport="">
               <div
-                ref={surface}
                 hidden={!visible}
-                className="w-fit transition-none"
+                className="relative w-fit transition-none"
                 role="img"
                 aria-label={`${source.name} · Page ${paint?.page ?? page}`}
                 aria-busy={!ready}
                 data-pdf-page={ready ? page : undefined}
                 data-pdf-zoom={ready ? state.zoom : undefined}
                 data-pdf-pan={ready ? `${state.x},${state.y}` : undefined}
+                data-pdf-sheet={ready ? "" : undefined}
+                data-pdf-tool={tools.tool}
+                data-cursor-replay-target={PDF_SHEET_TARGET}
+                data-cursor-replay-scale="content"
+                {...tools.handlers}
                 style={{
                   transform: `translate(${Math.round(-dx * (dx > 0 ? x : 0.5))}px,${Math.round(-dy * (dy > 0 ? y : 0.5))}px)`,
                 }}
-              />
+              >
+                <div ref={surface} />
+                {visible && paint?.page === page && (
+                  <>
+                    {ready && tools.tool === "highlight" && (
+                      <PdfTextLayer sheet={paint.sheet} scale={paint.scale} />
+                    )}
+                    <PdfMarks
+                      view={state}
+                      transient={
+                        tools.draft ??
+                        (!tools.tool && !state.point && passage?.page === page
+                          ? passage
+                          : undefined)
+                      }
+                    />
+                  </>
+                )}
+              </div>
             </div>
+            {tools.error && (
+              <div
+                role="alert"
+                className="absolute inset-x-2 bottom-2 mx-auto w-fit rounded bg-slate-900 px-3 py-2 text-xs text-white"
+              >
+                {tools.error}
+              </div>
+            )}
             {error ? (
               <div
                 role="alert"
@@ -253,6 +309,7 @@ export default function PdfViewer({
             go={go}
             zoomBy={zoomBy}
             fit={fit}
+            tools={tools}
           />
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { easePointerDrag } from "../core/src/utils/pointerMotion";
 import { excalidrawFontString, type MeasureTextLine } from "../utils/whiteboardTextFit";
+import { isReadingLabel } from "./reading";
 import type { StudioWhiteboardAsset } from "./plan";
 import {
   WHITEBOARD_TEXT_FONT_FAMILY,
@@ -184,4 +185,15 @@ export function whiteboardPointAim(
   const lastLine = lines[lines.length - 1];
   const [left, right] = lineSpan(asset, measure(lastLine) ?? asset.width);
   return { x: (left + right) / 2, y: asset.y + lines.length * lineHeight + 3 };
+}
+
+/** One line per sweep. Project from the same measured baseline as a
+ * whiteboard point, including its 3-unit gap below the letters. */
+export function whiteboardReadingExtent(
+  asset: StudioWhiteboardAsset,
+  measureLine?: MeasureTextLine,
+) {
+  if (!isReadingLabel(asset)) return;
+  const { measure, lineHeight } = textLayout(asset, measureLine);
+  return { width: measure(asset.text) ?? asset.width, height: lineHeight + 3 };
 }

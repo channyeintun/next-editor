@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
+import { teachingPointOf } from "../core/src/utils/teachingPointer";
 import { createWhiteboardSceneAnchor } from "../components/whiteboardSceneAnchor";
 import {
   registerCursorCellAnchor,
@@ -183,6 +184,32 @@ describe("StudioDriver point actions and the whiteboard pen", () => {
   });
 
   describe("pointWhiteboard", () => {
+    it("keeps the advancing edge tied to a label and refuses a non-text shape", async () => {
+      const { board } = mountStage();
+      const { driver } = makeDriver();
+      const reading = [{ startMs: 15, endMs: 100, edge: 1 }];
+      await driver.applyWhiteboard({ open: true, upsertIds: ["label", "box"] });
+      const markers: unknown[] = [];
+      board.addEventListener("pointermove", (e) => markers.push(teachingPointOf(e)));
+      await driver.pointWhiteboard({
+        target: { assetId: "label" },
+        reading,
+        durationMs: 800,
+        timeoutMs: 1000,
+      });
+      expect(markers.at(-1)).toMatchObject({
+        reading: { progress: 1, width: expect.any(Number), height: expect.any(Number) },
+      });
+      await expect(
+        driver.pointWhiteboard({
+          target: { assetId: "box" },
+          reading,
+          durationMs: 800,
+          timeoutMs: 1000,
+        }),
+      ).rejects.toThrow(/text/);
+    });
+
     it("reveals a hidden pointer under the asset, on the canvas itself", async () => {
       const { board } = mountStage();
       const { driver } = makeDriver();
@@ -405,6 +432,19 @@ describe("StudioDriver point actions and the whiteboard pen", () => {
   });
 
   describe("pointSlide", () => {
+    it("approaches the lower edge of an authored slide region", async () => {
+      const { slide } = mountStage();
+      const { driver } = makeDriver();
+      await driver.showSlide({ slideId: SLIDE_ID, maximized: true });
+      resetSamples();
+      await driver.pointSlide({
+        target: { x: 0.25, y: 0.5, width: 0.25, height: 0.2 },
+        durationMs: 800,
+        timeoutMs: 1_000,
+      });
+      expect(moves.at(-1)).toMatchObject({ target: slide, x: 560, y: 478, buttons: 0 });
+    });
+
     it("reveals the pointer at the fraction of the slide's box, on the slide itself", async () => {
       const { slide } = mountStage();
       const { driver } = makeDriver();

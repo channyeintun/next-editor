@@ -1,10 +1,10 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { pdfReadingStops, type PdfReadingStop } from "./pdfReading";
 import type { PdfState } from "../core/src/pdf";
 import { chooseBook, forgetBook } from "./localBook";
 import { prepareScriptPdf } from "./pdfRender";
 import type { StudioLessonSource } from "./plans";
-import { extractScriptNarration } from "./script/markers";
 
 const PdfViewer = lazy(() => import("../components/pdf/PdfViewer"));
 
@@ -19,34 +19,10 @@ async function readingOf(source: StudioLessonSource) {
     throw new Error("The lesson's source changed. Reload Studio.");
   const document = await prepareScriptPdf(script);
   if (!document) throw new Error("Missing lesson PDF.");
-  const narration = extractScriptNarration(script);
-  const stops = script.scenes.flatMap((scene, i) => {
-    const text = narration.scenes[i];
-    return scene.actions.flatMap((action) => {
-      if (action.type !== "pdf.show") return [];
-      const { page, x, y, zoom, at } = action;
-      const first =
-        "mark" in at ? narration.markers.get(at.mark)?.beforeTokenIndex : text.firstTokenIndex;
-      const start = first ?? text.firstTokenIndex;
-      const end =
-        text.markers.find((m) => m.beforeTokenIndex > start)?.beforeTokenIndex ??
-        text.firstTokenIndex + text.tokens.length;
-      return [
-        {
-          view: { document, isOpen: true, page, x, y, zoom },
-          heading: scene.chapter ?? `PDF · ${(pin.pages?.[0] ?? 1) + page - 1}`,
-          text: narration.tokens.slice(start, end).join(" "),
-        },
-      ];
-    });
-  });
-  if (!stops.length) throw new Error("This lesson has no PDF views.");
-  return stops;
+  return pdfReadingStops(script, document);
 }
 
-type Reading = Awaited<ReturnType<typeof readingOf>>;
-
-function BookReader({ stops, close }: { stops: Reading; close: () => void }) {
+function BookReader({ stops, close }: { stops: PdfReadingStop[]; close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
   const [view, setView] = useState<PdfState>(stops[0].view);
@@ -72,6 +48,7 @@ function BookReader({ stops, close }: { stops: Reading; close: () => void }) {
             <PdfViewer
               ref={null}
               state={view}
+              passage={stops[index].passage}
               change={(next) => {
                 if (!next.isOpen) return close();
                 if (next.page !== view.page) {
@@ -133,7 +110,7 @@ export default function LocalBookPanel({
   ready: boolean;
   disabled: boolean;
 }) {
-  const [reading, setReading] = useState<Reading>();
+  const [reading, setReading] = useState<PdfReadingStop[]>();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   async function run(task: () => Promise<void>) {
@@ -143,9 +120,8 @@ export default function LocalBookPanel({
       await task();
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
-    } finally {
-      setPending(false);
     }
+    setPending(false);
   }
   return (
     <section className="mt-2 rounded-md bg-slate-800 p-3 text-xs leading-relaxed text-slate-200">

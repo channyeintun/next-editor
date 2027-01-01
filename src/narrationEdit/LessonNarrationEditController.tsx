@@ -362,6 +362,7 @@ export default function LessonNarrationEditController({
   const [ttsSeed, setTtsSeed] = useState<number>(DEFAULT_SEGMENT_TTS_SEED);
 
   // Loaded narration baseline + waveform state.
+  const [loadedDurationMs, setLoadedDurationMs] = useState<number>();
   const [narrationState, setNarrationState] = useState<NarrationLoadState>("loading");
   const [peaks, setPeaks] = useState<AudioPeaks | null>(null);
   const originalRecordingRef = useRef<Recording | null>(null);
@@ -440,9 +441,9 @@ export default function LessonNarrationEditController({
   const reportAthanLabVoice = (voiceId: string | null, voiceName: string | null) => {
     setAthanLab((current) => {
       const nextVoice = voiceId === null ? null : { id: voiceId, name: voiceName ?? voiceId };
-      if (current.voice?.id === nextVoice?.id && current.voice?.name === nextVoice?.name) {
-        return current;
-      }
+      const sameId = current.voice?.id === nextVoice?.id;
+      const sameName = current.voice?.name === nextVoice?.name;
+      if (sameId && sameName) return current;
       return { ...current, voice: nextVoice };
     });
   };
@@ -498,6 +499,7 @@ export default function LessonNarrationEditController({
 
     loadedNarrationForIdRef.current = recordingId;
     originalRecordingRef.current = currentRecording;
+    setLoadedDurationMs(currentRecording.duration);
     originalAudioFileRef.current = currentRecording.audioFile ?? null;
     let cancelled = false;
     setNarrationState("loading");
@@ -589,7 +591,7 @@ export default function LessonNarrationEditController({
   }, []);
 
   // Derive pending change metrics and variable-length timeline edits.
-  const baseDurationMs = originalRecordingRef.current?.duration ?? durationMs;
+  const baseDurationMs = loadedDurationMs ?? durationMs;
   const spanEdits = spanEditsFromSegments(segments);
   const effectiveDurationMs =
     spanEdits.length > 0
@@ -983,9 +985,11 @@ export default function LessonNarrationEditController({
     // Advance the in-memory baseline to the newly saved state so subsequent
     // edits in the same session diff cleanly against what's now persisted.
     originalRecordingRef.current = recordingToSave;
+    setLoadedDurationMs(recordingToSave.duration);
     originalAudioFileRef.current = outcome.audioFile;
     originalAudioBlobRef.current = audioBlob;
     baseSamplesRef.current = currentSplicedSamplesRef.current;
+    setNarrationState(baseSamplesRef.current ? "ready" : "none");
     originalPeaksRef.current = peaks;
     originalBaseTrackRef.current = updatedTrack;
     lastAudioBuildKeyRef.current = "";
@@ -1150,7 +1154,7 @@ export default function LessonNarrationEditController({
           {/* Interactive waveform + manual range selector */}
           <NarrationWaveform
             peaks={peaks}
-            narrationState={narrationState}
+            narrationState={peaks ? "ready" : narrationState}
             durationMs={effectiveDurationMs}
             audioOffsetMs={audioOffsetMs}
             segments={segments}
@@ -1261,7 +1265,7 @@ export default function LessonNarrationEditController({
                 updateSegments((current) => current.filter((item) => item.id !== segmentId));
                 setSelectedSegmentId(null);
               }}
-              onPlayOriginalSlice={baseSamplesRef.current ? handlePlayOriginalSlice : undefined}
+              onPlayOriginalSlice={narrationState === "ready" ? handlePlayOriginalSlice : undefined}
             />
           ) : null}
 

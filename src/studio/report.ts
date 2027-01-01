@@ -73,6 +73,8 @@ export interface TimingStats {
 
 export interface StudioRenderReport {
   outcome: StudioRenderOutcome;
+  /** Test render with estimated narration timing and no audio track. */
+  noAudio?: true;
   planSlug: string;
   runtimeMode: StudioRuntimeMode;
   /**
@@ -94,6 +96,7 @@ export interface StudioRenderReport {
 
 export interface StudioBuildManifest {
   manifestVersion: 2;
+  noAudio?: true;
   planSlug: string;
   planTitle: string;
   planHash: string;
@@ -102,9 +105,10 @@ export interface StudioBuildManifest {
   /**
    * SHA-256 and type of the PCM16 WAV narration the render played — the
    * timing master, not what the bundle ships (see `artifact.audioMimeType`).
+   * Both are null for a test render on estimated timing.
    */
-  narrationAudioHash: string;
-  narrationMimeType: string;
+  narrationAudioHash: string | null;
+  narrationMimeType: string | null;
   captionsHash: string;
   runtimeKind: StudioRuntimeKind;
   runtimeMode: StudioRuntimeMode;
@@ -132,9 +136,9 @@ export interface StudioBuildManifest {
   artifact: {
     neBytes: number;
     neHash: string;
-    audioFileName: string;
+    audioFileName: string | null;
     /** Type of the audio file the bundle actually ships (Ogg/Opus). */
-    audioMimeType: string;
+    audioMimeType: string | null;
     recordingDurationMs: number;
     finalWorkspaceHash: string;
   } | null;

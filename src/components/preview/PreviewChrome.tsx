@@ -1,3 +1,4 @@
+import "./teachingPreview.css";
 import {
   useRef,
   useState,
@@ -37,6 +38,7 @@ interface PreviewChromeProps {
   size: PreviewSize;
   mode: PreviewPanelMode;
   dockWidth: number;
+  teaching?: boolean;
   /** Docked-only: whether the panel is at full width (false collapses it to 0). */
   dockExpanded?: boolean;
   /** Docked-only: enables the width transition during an open/close slide. */
@@ -550,6 +552,7 @@ export function PreviewChrome({
   size,
   mode,
   dockWidth,
+  teaching,
   dockExpanded = true,
   dockAnimating = false,
   onClose,
@@ -622,6 +625,7 @@ export function PreviewChrome({
       className={rootClassName}
       style={rootStyle}
       data-cursor-replay-target="preview"
+      data-teaching-preview={isDocked && dockExpanded && teaching ? "" : undefined}
       data-cursor-replay-scale="content"
       onTransitionStart={(event) => {
         if (event.target === event.currentTarget) {

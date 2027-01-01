@@ -1,0 +1,126 @@
+# The two possible outputs stay still while the learner chooses.
+schemaVersion: 1
+lesson:
+  slug: which-quotes
+  title: Will Python print the quotation marks?
+  locale: en-US
+  workspace:
+    lessonType: python
+    name: Guest list
+    entryFilePath: main.py
+    sidebarStartsCollapsed: true
+    files:
+      main.py: |
+        print("One more guest")
+  whiteboardAssets:
+    - {
+        id: top,
+        kind: rectangle,
+        x: 250,
+        y: 155,
+        width: 468,
+        height: 100,
+        rounded: true,
+        strokeColor: "#1971c2",
+      }
+    - {
+        id: quoted,
+        kind: text,
+        x: 266,
+        y: 181,
+        width: 436,
+        height: 48,
+        fontSize: 36,
+        align: center,
+        text: '"One more guest"',
+      }
+    - {
+        id: bottom,
+        kind: rectangle,
+        x: 250,
+        y: 295,
+        width: 468,
+        height: 100,
+        rounded: true,
+        strokeColor: "#e8590c",
+      }
+    - {
+        id: words,
+        kind: text,
+        x: 266,
+        y: 321,
+        width: 436,
+        height: 48,
+        fontSize: 36,
+        align: center,
+        text: "One more guest",
+      }
+build:
+  voiceProfile: pocket-alba-v1
+  seed: 31
+runtime:
+  kind: python-playground
+  defaultMode: fixture
+  dockStartsCollapsed: false
+  fixture:
+    latencyMs: 300
+    result: { status: success, exitCode: 0, output: "One more guest\n" }
+scenes:
+  - id: predict
+    narration: >
+      Which version will Python print?
+      [[mark:top]] The top line has quotation marks.
+      [[mark:read]] One more guest.
+      [[mark:choice]] The bottom line has just the words.
+      [[mark:code]] Look at the code.
+      [[mark:quote]] There's a quote before the word One. Will it show up in the output?
+      [[mark:predict]] Pick the top or the bottom line.
+      [[mark:run]] Let's run the program to find out.
+      [[mark:result]] One more guest.
+      [[mark:answer]] Just the words. The quotes tell Python where the text starts and ends.
+      [[mark:try]] Add an exclamation mark after guest, inside the quotes. What will print now?
+    sources:
+      - title: Printing strings in Python
+        url: https://docs.python.org/3/tutorial/introduction.html#text
+    actions:
+      - id: board
+        type: whiteboard.apply
+        at: { scene: start, offsetMs: -900 }
+        open: true
+        clear: true
+        upsertIds: [top, quoted, bottom, words]
+      - { id: quoted, type: whiteboard.point, at: { mark: top }, target: { assetId: quoted } }
+      - {
+          id: read,
+          type: whiteboard.point,
+          at: { mark: read },
+          readUntil: choice,
+          target: { assetId: words },
+        }
+      - {
+          id: leave,
+          type: whiteboard.apply,
+          at: { mark: code },
+          open: false,
+          clear: true,
+          upsertIds: [],
+        }
+      - { id: open, type: workspace.openFile, at: { afterAction: leave }, path: main.py }
+      - {
+          id: quote,
+          type: editor.point,
+          at: { mark: quote },
+          target: { file: main.py, text: '"One' },
+        }
+      - { id: run, type: runtime.run, at: { mark: run, offsetMs: 940 } }
+      - { id: check, type: expect.output, at: { afterAction: run }, contains: One more guest }
+      - {
+          id: answer,
+          type: console.point,
+          at: { mark: result },
+          readUntil: answer,
+          target: { text: One more guest },
+        }
+      - { id: end, type: editor.point, at: { mark: try }, target: { file: main.py, text: '")' } }
+checks:
+  - { type: timing.p95Ms, max: 300 }

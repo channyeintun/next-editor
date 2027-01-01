@@ -92,6 +92,8 @@ export interface StudioAutomationStatus {
   ready: boolean;
   /** What the studio is still loading; null when nothing. */
   waitingFor: string | null;
+  /** A test render skips voice setup. Absent on sites that cannot skip synthesis. */
+  noAudioWaitingFor?: string | null;
   /** Why Start render is disabled for the selected lesson, in the words its tooltip uses; null when it is not. */
   renderBlockedReason: string | null;
   /** The same for the workflow's Start. */
@@ -198,10 +200,12 @@ export interface StudioAutomation {
     slug: string;
     runtimeMode?: StudioRuntimeMode;
     speed?: RenderSpeed;
+    /** Test with estimated narration timing and no audio file. */
+    noAudio?: boolean;
   }): StudioAutomationStart;
   /**
-   * The newest passing run's files: the lesson (.ne), its narration, the build
-   * manifest and the render report. Null when the newest run did not pass.
+   * The newest passing run's lesson (.ne), narration when present, build
+   * manifest and render report. Null when the newest run did not pass.
    */
   latestBundle(): Promise<StudioAutomationFile[] | null>;
   /** How much narration the selected voice would have to synthesize for these lessons. */

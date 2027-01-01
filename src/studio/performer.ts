@@ -4,8 +4,10 @@ import {
   type StudioPlanAction,
   type StudioPlanActionType,
 } from "./plan";
+import { POINTER_AIM_MIN_MS } from "../core/src/utils/pointerMotion";
 import type { StudioDriver } from "./driver";
 import {
+  CURSOR_STEP_MS,
   RENDER_CANCELLED_MESSAGE,
   StudioActionError,
   abortableSleep,
@@ -84,8 +86,21 @@ export async function invokeAction(
         selection: action.selection,
         durationMs: action.durationMs,
       });
+    case "editor.point":
+      return driver.pointEditor({
+        reading: action.reading,
+        target: action.target,
+        durationMs: action.durationMs,
+      });
+    case "surface.point":
+      return driver.pointSurface({
+        reading: action.reading,
+        target: action.target,
+        durationMs: action.durationMs,
+      });
     case "console.point":
       return driver.pointConsole({
+        reading: action.reading,
         target: action.target,
         durationMs: action.durationMs,
         timeoutMs: action.timeoutMs,
@@ -133,26 +148,31 @@ export async function invokeAction(
       });
     case "preview.point":
       return driver.pointPreview({
+        reading: action.reading,
         target: action.target,
         durationMs: action.durationMs,
         timeoutMs: action.timeoutMs,
       });
     case "pdf.show":
-      return driver.showPdf(action);
+    case "pdf.point":
+    case "pdf.highlight":
+    case "pdf.clear":
     case "pdf.close":
-      return driver.closePdf();
+      return driver.applyPdf(action);
     case "slide.show":
       return driver.showSlide({ slideId: action.slideId, maximized: action.maximized });
     case "slide.close":
       return driver.closeSlide();
     case "slide.point":
       return driver.pointSlide({
+        reading: action.reading,
         target: action.target,
         durationMs: action.durationMs,
         timeoutMs: action.timeoutMs,
       });
     case "whiteboard.point":
       return driver.pointWhiteboard({
+        reading: action.reading,
         target: action.target,
         durationMs: action.durationMs,
         timeoutMs: action.timeoutMs,
@@ -290,7 +310,12 @@ export function actionAwaitsRuntimeStart(action: StudioPlanAction): boolean {
     case "workspace.openFile":
     case "editor.type":
     case "editor.select":
+    case "editor.point":
+    case "surface.point":
     case "pdf.show":
+    case "pdf.point":
+    case "pdf.highlight":
+    case "pdf.clear":
     case "pdf.close":
     case "slide.show":
     case "slide.close":
@@ -475,10 +500,24 @@ export async function performPlan({
     // travel goes first — so its click still lands as close to the action it
     // performs as the driver can make it, instead of pushing that action later.
     const lateMs = Math.max(0, startedAtMs - action.at);
-    const performed =
-      action.type === "cursor.moveTo" && lateMs > 0
-        ? { ...action, durationMs: Math.max(1, action.durationMs - lateMs) }
-        : action;
+    let performed = action;
+    if (action.type === "cursor.moveTo" && lateMs > 0) {
+      performed = { ...action, durationMs: Math.max(1, action.durationMs - lateMs) };
+    } else if (
+      "arriveByMs" in action &&
+      action.arriveByMs !== undefined &&
+      action.arriveByMs > action.at
+    ) {
+      // Leave a step for the tween's final sample and one for painting it.
+      // With no lead, retain the ordinary approach instead of teleporting.
+      const remaining = action.arriveByMs - startedAtMs - 2 * CURSOR_STEP_MS;
+      // A late result can consume the pause. Keep a followable approach
+      // and let the arrival check flag the delay rather than jump in one frame.
+      performed = {
+        ...action,
+        durationMs: Math.min(action.durationMs, Math.max(POINTER_AIM_MIN_MS, remaining)),
+      };
+    }
     try {
       const detail = await invokeWithDeadline(performed, driver, signal);
       record(index, {

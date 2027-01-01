@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+import { PREVIEW_FRAME_TARGET } from "./preview/rrwebViewport";
 import { PreviewChrome } from "./preview/PreviewChrome";
 import { RuntimePreviewRenderer } from "./preview/RuntimePreviewRenderer";
 import { usePreviewController } from "./preview/usePreviewController";
@@ -9,7 +11,13 @@ const ApiClientPanel = lazyWithRecovery(() => import("./preview/ApiClientPanel")
 
 function Preview() {
   const controller = usePreviewController();
-  const isPlaying = useNextEditorMetadata((m) => m.isPlaying);
+  const { isPlaying, currentRecording, isRecording } = useNextEditorMetadata();
+  const samples = currentRecording?.cursorEvents;
+  const teaching = useMemo(
+    () =>
+      samples?.some((sample) => sample.target?.id === PREVIEW_FRAME_TARGET && !!sample.pointing),
+    [samples, samples?.length],
+  );
   const isDocked = controller.panelMode === "docked";
 
   // Slide the docked panel open/closed. Floating is fixed (out of layout flow),
@@ -49,6 +57,7 @@ function Preview() {
       size={controller.size}
       mode={controller.panelMode}
       dockWidth={controller.dockWidth}
+      teaching={teaching && !isRecording}
       // The transition hook intentionally lags expansion by one animation frame.
       // Honor the controlled open state immediately so runtime startup cannot
       // leave the first click mounted at width 0. The retained transition state

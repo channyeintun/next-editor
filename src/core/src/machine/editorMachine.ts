@@ -36,6 +36,7 @@ import {
 } from "./captureActions";
 import {
   getExternalAudioBlob,
+  isMicrophoneEnabled,
   setMicrophoneDevice,
   startMicrophoneRecorder,
   prepareExternalAudioRecording,
@@ -233,7 +234,7 @@ export const editorMachine = setup({
     canPlay: ({ context }) =>
       context.recording !== null && (context.recording.frames?.length ?? 0) > 0,
     hasExternalAudioBlob: ({ event }) => getExternalAudioBlob(event) !== null,
-    isMicrophoneEnabled: ({ context }) => context.enableAudioRecording,
+    isMicrophoneEnabled,
     // The finalize join: the lesson media have all finished recording, so every file the
     // take waits for has arrived (or will never come). stoppingRecording finalizes on it.
     areRecordersDrained: ({ context }) => {

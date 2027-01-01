@@ -139,11 +139,11 @@ with an ungated fixture.
 
 The shared skill advertises Rust, Go, Kotlin, Python, JavaScript, and TypeScript
 and calls its bundled reference "the complete contract"
-([SKILL.md](../share/lesson-script-skill/SKILL.md#L1),
-[SKILL.md](../share/lesson-script-skill/SKILL.md#L13)). Its runtime matrix says
+([SKILL.md](https://github.com/channyeintun/next-editor/blob/aa344160135cae1043dd0858475db051df0ad0af/share/lesson-script-skill/SKILL.md#L1),
+[SKILL.md](https://github.com/channyeintun/next-editor/blob/aa344160135cae1043dd0858475db051df0ad0af/share/lesson-script-skill/SKILL.md#L13)). Its runtime matrix says
 JavaScript and TypeScript require `kind: none`, and then says kind-none lessons
 may omit `runtime` entirely
-([lesson-script-authoring.md](../share/lesson-script-skill/references/lesson-script-authoring.md#L101)).
+([lesson-script-authoring.md](https://github.com/channyeintun/next-editor/blob/aa344160135cae1043dd0858475db051df0ad0af/share/lesson-script-skill/references/lesson-script-authoring.md#L101)).
 
 The implementation requires:
 
@@ -217,7 +217,7 @@ the query parsing independently from the controller.
 
 The in-repo skill correctly says scripts auto-register and the Director writes
 only a critique sidecar
-([SKILL.md](../.claude/skills/lesson-script/SKILL.md#L36)). The authoring
+([SKILL.md](https://github.com/channyeintun/next-editor/blob/aa344160135cae1043dd0858475db051df0ad0af/.claude/skills/lesson-script/SKILL.md#L36)). The authoring
 contract links the operational runbook, however, and that runbook still tells
 agents that the Director emits a compiled plan, to edit
 `src/studio/plans/index.ts`, and that it writes

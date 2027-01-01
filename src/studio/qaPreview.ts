@@ -67,10 +67,15 @@ function actionNeedsWallClock(action: StudioPlanAction, runtimeMode: StudioRunti
     case "workspace.openFile":
     case "editor.type":
     case "editor.select":
+    case "editor.point":
+    case "surface.point":
     case "console.point":
     case "runtime.collapseDock":
     case "runtime.expandDock":
     case "pdf.show":
+    case "pdf.point":
+    case "pdf.highlight":
+    case "pdf.clear":
     case "pdf.close":
     case "slide.show":
     case "slide.close":

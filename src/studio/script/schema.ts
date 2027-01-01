@@ -1,7 +1,11 @@
+import { readingIssue } from "./reading";
 import { studioPdfSchema, usesPdf } from "../pdf";
+import { surfacePointTargetSchema } from "../focusArea";
 import * as z from "zod";
 import {
   consoleLineTargetSchema as planConsoleLineTargetSchema,
+  editorPointTargetSchema,
+  selectionAnchorSchema,
   slidePointTargetSchema as planSlidePointTargetSchema,
   whiteboardPointTargetSchema as planWhiteboardPointTargetSchema,
   studioActionFieldShapes,
@@ -129,11 +133,11 @@ const scriptTextTargetSchema = z.strictObject({
  * byte-for-byte match of `text` in the file's current content becomes the
  * selected range (same exact-substring rule as `editor.type`'s `after`).
  */
-const scriptSelectTargetSchema = z.strictObject({
-  file: z.string().min(1),
-  text: z.string().min(1),
-  occurrence: z.number().int().min(1).default(1),
-});
+const scriptSelectTargetSchema = selectionAnchorSchema
+  .extend({
+    file: z.string().min(1),
+  })
+  .strict();
 
 const scriptActionBase = z.strictObject({
   id: z.string().min(1),
@@ -171,29 +175,42 @@ const scriptEditorSelectSchema = scriptActionBase.extend({
   target: scriptSelectTargetSchema,
 });
 
+const readingPoint = scriptActionBase.extend({
+  // End mark is exclusive, immediately after the last spoken word.
+  readUntil: z.string().min(1).optional(),
+});
+
+const scriptEditorPointSchema = readingPoint.extend({
+  type: z.literal("editor.point"),
+  target: editorPointTargetSchema.strict(),
+});
+
 // Points at a line of the program's output while the narration reads it: the
 // latest run's `occurrence`-th console line containing `text`.
-const scriptConsolePointSchema = scriptActionBase.extend({
+const scriptConsolePointSchema = readingPoint.extend({
   type: z.literal("console.point"),
   target: planConsoleLineTargetSchema.strict(),
 });
 
-// The other three points work the same way on their own surfaces: the pointer
-// travels to what the narration is about and rests there, with no click.
 // An element of the running app, by its data-testid.
-const scriptPreviewPointSchema = scriptActionBase.extend({
+const scriptPreviewPointSchema = readingPoint.extend({
   type: z.literal("preview.point"),
   target: studioPreviewTargetSchema,
 });
 
 // A spot on the slide that is showing, as fractions of its width and height.
-const scriptSlidePointSchema = scriptActionBase.extend({
+const scriptSlidePointSchema = readingPoint.extend({
   type: z.literal("slide.point"),
-  target: planSlidePointTargetSchema.strict(),
+  target: planSlidePointTargetSchema,
+});
+
+const scriptSurfacePointSchema = readingPoint.extend({
+  type: z.literal("surface.point"),
+  target: surfacePointTargetSchema,
 });
 
 // An asset already drawn on the whiteboard.
-const scriptWhiteboardPointSchema = scriptActionBase.extend({
+const scriptWhiteboardPointSchema = readingPoint.extend({
   type: z.literal("whiteboard.point"),
   target: planWhiteboardPointTargetSchema.strict(),
 });
@@ -247,6 +264,18 @@ const scriptPdfShowSchema = scriptActionBase.extend({
   type: z.literal("pdf.show"),
   ...fields["pdf.show"],
 });
+const scriptPdfPointSchema = scriptActionBase.extend({
+  type: z.literal("pdf.point"),
+  ...fields["pdf.point"],
+});
+const scriptPdfHighlightSchema = scriptActionBase.extend({
+  type: z.literal("pdf.highlight"),
+  ...fields["pdf.highlight"],
+});
+const scriptPdfClearSchema = scriptActionBase.extend({
+  type: z.literal("pdf.clear"),
+  ...fields["pdf.clear"],
+});
 const scriptPdfCloseSchema = scriptActionBase.extend({ type: z.literal("pdf.close") });
 const scriptSlideShowSchema = scriptActionBase.extend({
   type: z.literal("slide.show"),
@@ -284,6 +313,8 @@ const scriptActionSchema = z.discriminatedUnion("type", [
   scriptOpenFileSchema,
   scriptEditorTypeSchema,
   scriptEditorSelectSchema,
+  scriptEditorPointSchema,
+  scriptSurfacePointSchema,
   scriptConsolePointSchema,
   scriptRuntimeRunSchema,
   scriptRuntimeStartSchema,
@@ -296,6 +327,9 @@ const scriptActionSchema = z.discriminatedUnion("type", [
   scriptPreviewRouteSchema,
   scriptPreviewPointSchema,
   scriptPdfShowSchema,
+  scriptPdfPointSchema,
+  scriptPdfHighlightSchema,
+  scriptPdfClearSchema,
   scriptPdfCloseSchema,
   scriptSlideShowSchema,
   scriptSlideCloseSchema,
@@ -317,6 +351,8 @@ function scriptPinnedReferences(action: ScriptAction): PinnedReference[] {
       return [{ id: action.id, kind: "file", value: action.target.file, verb: "types into" }];
     case "editor.select":
       return [{ id: action.id, kind: "file", value: action.target.file, verb: "selects in" }];
+    case "editor.point":
+      return [{ id: action.id, kind: "file", value: action.target.file, verb: "points into" }];
     case "expect.file":
       return [{ id: action.id, kind: "file", value: action.path, verb: "checks" }];
     case "slide.show":
@@ -414,8 +450,15 @@ export const lessonScriptSchema = z
   })
   .superRefine((script, ctx) => {
     const actions = script.scenes.flatMap((scene) => scene.actions);
-    if (!script.lesson.pdf && usesPdf(actions))
-      ctx.addIssue({ code: "custom", message: "PDF actions require lesson.pdf" });
+    if (usesPdf(actions)) {
+      if (!script.lesson.pdf)
+        ctx.addIssue({ code: "custom", message: "PDF actions require lesson.pdf" });
+      if (!actions.some((action) => action.type === "pdf.show"))
+        ctx.addIssue({
+          code: "custom",
+          message: "Open the handout with pdf.show before using PDF actions",
+        });
+    }
     for (const message of runtimeContractIssues(script.lesson.workspace, script.runtime, actions)) {
       ctx.addIssue({ code: "custom", message });
     }
@@ -490,6 +533,15 @@ export const lessonScriptSchema = z
     if (extracted) {
       script.scenes.forEach((scene, sceneIndex) => {
         scene.actions.forEach((action, actionIndex) => {
+          if ("readUntil" in action) {
+            const message = readingIssue(action, extracted, script.lesson.whiteboardAssets);
+            if (message)
+              ctx.addIssue({
+                code: "custom",
+                message,
+                path: ["scenes", sceneIndex, "actions", actionIndex, "readUntil"],
+              });
+          }
           if (!("mark" in action.at)) return;
           try {
             requireMarker(extracted, action.at.mark);

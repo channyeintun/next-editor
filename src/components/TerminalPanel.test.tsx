@@ -18,6 +18,7 @@ import TerminalPanel from "./TerminalPanel";
 
 // The Node.js runtime dock with its runtime given through the real contexts; the
 // editor session, the xterm surfaces and the agent are stand-ins.
+vi.mock("../hooks/usePausedTeachingPoint", () => ({ usePausedTeachingPoint: () => null }));
 vi.mock("../hooks/useNextEditorContext", () => ({
   useNextEditorActions: () => ({ handleRuntimeEvent: () => {} }),
   useNextEditorMetadata: () => ({

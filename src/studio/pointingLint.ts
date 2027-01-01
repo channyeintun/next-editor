@@ -1,3 +1,5 @@
+import type { PdfView } from "../core/src/pdf";
+import { isPdfCue, pdfViewAfter } from "./pdfCues";
 import type { StudioPlan } from "./plan";
 
 /**
@@ -8,8 +10,8 @@ import type { StudioPlan } from "./plan";
  * author keeps a slide that is one sentence, or a preview that is only
  * operated, on purpose.
  *
- * The editor and the whiteboard are not checked. Code is pointed at by
- * `editor.select`, which authors already lean on, and the board has the pen.
+ * A pen stroke already guides attention on the board. In the editor a
+ * selection, a point and live typing can all identify the subject.
  */
 
 /**
@@ -17,7 +19,8 @@ import type { StudioPlan } from "./plan";
  * narration is on it: about two sentences. A shorter slide is a title or a
  * single statement, read at a glance.
  */
-export const SLIDE_UNPOINTED_MAX_MS = 8_000;
+const UNPOINTED_MAX_MS = 8_000;
+export const SLIDE_UNPOINTED_MAX_MS = UNPOINTED_MAX_MS;
 
 const seconds = (ms: number): string => `${Math.round(ms / 1000)}s`;
 
@@ -28,7 +31,7 @@ const seconds = (ms: number): string => `${Math.round(ms / 1000)}s`;
  * the narration's.
  */
 export function pointingGaps(plan: Pick<StudioPlan, "actions" | "narration" | "slides">): string[] {
-  const warnings: string[] = [];
+  const warnings: string[] = readingGaps(plan);
   const endMs = plan.narration.expectedDurationMs;
   // A markdown slide's text keeps its size while the slide's box scales, so a
   // fraction of the box is a different word on a smaller screen.
@@ -94,4 +97,39 @@ export function pointingGaps(plan: Pick<StudioPlan, "actions" | "narration" | "s
   }
 
   return warnings;
+}
+
+// Report only the longest quiet view of each kind. A passage may already
+// be isolated by a zoom, or an exercise may deliberately leave thinking time.
+function readingGaps({ actions, narration }: Pick<StudioPlan, "actions" | "narration">) {
+  const longest = new Map<string, { id: string; ms: number; suggestion: string }>();
+  let pdf: PdfView | undefined;
+  for (const [index, action] of actions.entries()) {
+    if (isPdfCue(action)) pdf = pdfViewAfter(pdf, action);
+    if (action.type !== "workspace.openFile" && action.type !== "pdf.show") continue;
+    if (action.type === "pdf.show" && pdf?.highlights?.some((mark) => mark.page === action.page))
+      continue;
+    // The next visible gesture ends this reading interval. Checks do not.
+    let next = index + 1;
+    while (actions[next]?.type.startsWith("expect.")) next++;
+    const following = actions[next];
+    if (
+      following &&
+      ["pdf.point", "pdf.highlight", "editor.point", "editor.select", "editor.type"].includes(
+        following.type,
+      )
+    )
+      continue;
+    const ms = (following?.at ?? narration.expectedDurationMs) - action.at;
+    if (ms <= (longest.get(action.type)?.ms ?? UNPOINTED_MAX_MS)) continue;
+    const suggestion =
+      action.type === "pdf.show"
+        ? `pdf.point or pdf.highlight on page ${action.page}`
+        : `editor.point at a token in ${action.path}`;
+    longest.set(action.type, { id: action.id, ms, suggestion });
+  }
+  return [...longest.values()].map(
+    ({ id, ms, suggestion }) =>
+      `"${id}" stays on screen for ${seconds(ms)} without a cue. If explaining a detail, consider ${suggestion} as you name it.`,
+  );
 }

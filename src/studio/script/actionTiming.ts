@@ -111,8 +111,11 @@ function actionTimingOf(action: ScriptAction, seed: number): StudioActionTiming 
       return { type: action.type, chunks: typingChunksOf(action, seed) };
     case "editor.select":
       return { type: action.type, durationMs: selectDurationOf(action, seed) };
+    case "editor.point":
+    case "surface.point":
     case "console.point":
     case "preview.point":
+    case "pdf.point":
     case "slide.point":
     case "whiteboard.point":
       return { type: action.type, durationMs: pointDurationOf(action) };

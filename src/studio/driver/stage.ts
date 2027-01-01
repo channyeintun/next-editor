@@ -21,9 +21,12 @@ import {
 } from "../whiteboardAssets";
 import { penDrawProgress, penDrawsApply } from "../whiteboardPen";
 import type { StudioDriver, StudioDriverDeps } from "./index";
-import { isCoveredAt, pointAndRest, roundPoint, type StudioPointer } from "./pointer";
+import { areaAim, isCoveredAt, pointAndRest, roundPoint, type StudioPointer } from "./pointer";
 import { RECORDER_ASSIGNS_TIMESTAMP } from "./recorderTimestamp";
 import { createWhiteboardPen, resolveBoardSurface } from "./whiteboardPen";
+import { measureLineWithCanvas } from "../../utils/whiteboardTextFit";
+import { whiteboardReadingExtent } from "../whiteboardPen";
+import { focusArea } from "../focusArea";
 
 /**
  * The stage over the editor: showing and closing a slide, drawing on the
@@ -185,7 +188,7 @@ export function stageCommands(
       return {};
     },
 
-    async pointSlide({ target, durationMs, timeoutMs }) {
+    async pointSlide({ target, reading, durationMs, timeoutMs }) {
       // The slide's box is on screen a frame or two after slide.show returns.
       await waitUntil(
         () =>
@@ -199,30 +202,35 @@ export function stageCommands(
       }
       // A deck page is scaled to fill this box, so a fraction of the box is the
       // same spot on the page at any size — here, and on the viewer's screen.
-      const aim = () => {
-        const rect = surface.getBoundingClientRect();
-        return {
-          x: rect.left + target.x * rect.width,
-          y: rect.top + target.y * rect.height,
-        };
-      };
-      if (isCoveredAt(roundPoint(aim()), surface)) {
+      const area = "width" in target ? focusArea(target) : undefined;
+      const aim = area
+        ? areaAim(surface, area, "The slide")
+        : () => {
+            const rect = surface.getBoundingClientRect();
+            return {
+              x: rect.left + Math.min(rect.width - 1, target.x * rect.width),
+              y: rect.top + Math.min(rect.height - 1, target.y * rect.height),
+            };
+          };
+      if (!area && isCoveredAt(roundPoint(aim()), surface)) {
         throw new StudioActionError(
           `The slide is covered at (${target.x}, ${target.y}) — is the whiteboard open over it?`,
         );
       }
       const { travelMs } = await pointAndRest(pointer, {
+        reading,
         aim,
         surface,
         durationMs,
         signal,
         clock,
         exact: true,
+        area,
       });
       return { x: target.x, y: target.y, travelMs };
     },
 
-    async pointWhiteboard({ target, durationMs, timeoutMs }) {
+    async pointWhiteboard({ target, reading, durationMs, timeoutMs }) {
       const asset = requireAsset(target.assetId);
       await waitUntil(
         () => {
@@ -243,11 +251,18 @@ export function stageCommands(
       if (!hasSize(surface)) {
         throw new StudioActionError("The whiteboard is not on screen to point at");
       }
+      const extent = reading ? whiteboardReadingExtent(asset, measureLineWithCanvas) : undefined;
+      if (reading && !extent)
+        throw new StudioActionError(
+          `A reading needs a single line of whiteboard text. Check "${asset.id}".`,
+        );
       const aim = () => pen.pointAim(surface, asset);
       if (isCoveredAt(roundPoint(aim()), surface)) {
         throw new StudioActionError(`Whiteboard asset "${asset.id}" is covered on screen`);
       }
       const { travelMs } = await pointAndRest(pointer, {
+        reading,
+        extent,
         aim,
         surface,
         durationMs,

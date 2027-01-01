@@ -106,7 +106,7 @@ export function consoleCommands(
   const pinnedFailureLines = new Set<string>();
 
   return {
-    async pointConsole({ target, durationMs, timeoutMs }) {
+    async pointConsole({ target, reading, durationMs, timeoutMs }) {
       // Wait for the line to be printed (a point lands while the output is still
       // arriving), then point at it. A line that scrolled out of view, or never
       // appears, fails the render: pointing at nothing would teach nothing.
@@ -162,6 +162,7 @@ export function consoleCommands(
       }
 
       const { travelMs } = await pointAndRest(pointer, {
+        reading,
         aim: () => aim,
         surface: container,
         durationMs,

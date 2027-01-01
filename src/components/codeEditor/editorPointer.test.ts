@@ -28,7 +28,11 @@ function mountEditor() {
     scrollLeft: 24,
     advance: 8,
     lineHeight: 20,
-    model: { getLineCount: () => 100, getLineMaxColumn: () => 80 },
+    model: {
+      getLineCount: () => 100,
+      getLineMaxColumn: () => 80,
+      getWordAtPosition: () => ({ word: "Pine", startColumn: 41, endColumn: 45 }),
+    },
     hit: { type: 6, position: { lineNumber: 16, column: 41 } },
   };
   const replaceView = (left: number, top: number, scale = 1) => {
@@ -85,6 +89,45 @@ afterEach(() => {
 });
 
 describe("editor pointer recording and replay", () => {
+  it("sweeps the exact span by character count without changing the captured caret", () => {
+    const { capture, state, detach } = mountEditor();
+    const cursor = capture();
+    const target = cursor.target!;
+    const read = (characters: number, progress: number) =>
+      resolveCursorViewportPosition({
+        ...cursor,
+        pointing: "rest",
+        target: { ...target, reading: { characters, progress } },
+      });
+    const first = read(10, 0)!;
+    const part = read(10, 0.6)!;
+    expect(part.x - first.x).toBe(48);
+    expect(part.emphasis).toMatchObject({ left: -48, width: 48, height: 20 });
+    state.advance = 10;
+    expect(read(10, 1)?.emphasis?.width).toBe(100);
+    expect(read(50, 1)).toBeNull();
+    expect(read(0, 0.4)).toBeNull();
+    expect(cursor.target?.reading).toBeUndefined();
+    detach();
+  });
+
+  it("emphasizes only the resting word and measures it again after a zoom", () => {
+    const { capture, state, replaceView, detach } = mountEditor();
+    const cursor = capture();
+    const look = () => resolveCursorViewportPosition({ ...cursor, pointing: "rest" });
+    expect(
+      resolveCursorViewportPosition({ ...cursor, pointing: "moving" })?.emphasis,
+    ).toBeUndefined();
+    expect(look()?.emphasis).toEqual({ left: 2, top: -10, width: 32, height: 20 });
+    state.advance = 10;
+    replaceView(0, 0, 0.75);
+    expect(look()?.emphasis).toEqual({ left: 1.875, top: -7.5, width: 30, height: 15 });
+    // A symbol beside an earlier word gets its own cell.
+    state.model.getWordAtPosition = () => ({ word: "Oak", startColumn: 38, endColumn: 41 });
+    expect(look()?.emphasis?.width).toBe(7.5);
+    detach();
+  });
+
   it("tracks the same character through model replacement, font, zoom, scroll and gutter changes", () => {
     const { state, surface, replaceView, capture, detach } = mountEditor();
     const point = capture();
@@ -174,6 +217,28 @@ describe("editor pointer recording and replay", () => {
     state.scrollTop += state.lineHeight;
     const after = getCursorPositionAtTime(samples, 32)!;
     expect(resolveCursorViewportPosition(after.cursor)).toEqual({ x: 480, y: 342 });
+  });
+
+  it("keeps the code still while travelling across blank space to another surface", () => {
+    const { state, editor, capture, detach } = mountEditor();
+    const point = capture();
+    const empty = { ...point, target: { ...point.target!, cell: undefined } };
+    const fit = createEditorPointerViewport([point, empty]);
+    const view = {
+      firstPosition: { lineNumber: 3, column: 1 },
+      firstPositionDeltaTop: -8,
+      scrollLeft: 24,
+    };
+    state.layout = { ...state.layout, width: 251, height: 160 };
+    fit(empty, empty.target, editor, view);
+    fit({ ...point, pointing: "moving" }, point.target, editor, view);
+    expect(state.scrollTop).toBe(60);
+    expect(state.scrollLeft).toBe(24);
+    // The actual handoff still reveals an offscreen word.
+    fit({ ...point, pointing: "rest" }, { ...point.target! }, editor, view);
+    expect(state.scrollTop).toBeGreaterThan(60);
+    expect(state.scrollLeft).toBeGreaterThan(24);
+    detach();
   });
 
   it("pans legacy offsets relative to the recorded scroll without moving for future anchors", () => {

@@ -28,6 +28,7 @@ const harness = vi.hoisted(() => {
     // sign-in gate added back to the dock would see these states in tests.
     auth: { isSignedIn: true, isLoading: false },
     metadata: { currentRecording: null as unknown, isRecording: false, isPlaying: false },
+    teachingPause: null as number | null,
     project: { id: "project-1", files: {} as Record<string, { path: string; content: string }> },
     // The workspace's loadVersion: only a load (a lesson, or a replayed
     // snapshot) bumps it.
@@ -84,6 +85,9 @@ vi.mock("@next-editor/infra", async () => {
     },
   };
 });
+vi.mock("../hooks/usePausedTeachingPoint", () => ({
+  usePausedTeachingPoint: () => harness.state.teachingPause,
+}));
 vi.mock("../hooks/useNextEditorContext", async () => {
   const { useSyncExternalStore } = await import("react");
   return {
@@ -543,6 +547,7 @@ describe("playground runner panels", () => {
     harness.terminals.length = 0;
     harness.state.auth = { isSignedIn: true, isLoading: false };
     harness.state.metadata = { currentRecording: null, isRecording: false, isPlaying: false };
+    harness.state.teachingPause = null;
     harness.state.loadVersion = 1;
     harness.state.collaboration = null;
     harness.client.run.mockReturnValue(new Promise(() => {}));
@@ -1382,6 +1387,34 @@ describe("playground runner panels", () => {
     ).toBeEnabled();
     expect(screen.getByRole("button", { name: "Runtime dock", expanded: true })).toBeEnabled();
     expect(screen.queryByRole("button", { name: /^sign in/i })).toBeNull();
+  });
+
+  it("keeps the pointed result readable on pause without replacing the learner's own output", async () => {
+    const panel = CASES[0];
+    harness.state.metadata.currentRecording = { id: "stops" };
+    await renderPanel(panel);
+    act(() => {
+      store.trigger.setConsoleLines({ consoleLines: ["my own output"] });
+      store.trigger.setPlaybackSnapshot({
+        snapshot: {
+          mode: "single-file",
+          status: "idle",
+          activeTab: "runner",
+          consoleLines: ["Pine"],
+          terminalScrollLines: { [panel.surface]: 4 },
+        },
+      });
+    });
+    expect(screen.getByTestId("console")).toHaveTextContent("my own output");
+    harness.state.teachingPause = 4200;
+    act(() => harness.reactive.notify());
+    expect(screen.getByTestId("console")).toHaveTextContent("Pine");
+    expect(screen.getByTestId("console")).toHaveAttribute("data-scroll-line", "4");
+    expect(screen.getByRole("button", { name: "Run" })).toBeEnabled();
+    expect(consoleLines()).toEqual(["my own output"]);
+    harness.state.teachingPause = null;
+    act(() => harness.reactive.notify());
+    expect(screen.getByTestId("console")).toHaveTextContent("my own output");
   });
 
   it.each(CASES)("$kind: stops a pending run when playback takes over", async (panel) => {

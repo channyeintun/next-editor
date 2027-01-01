@@ -1,3 +1,5 @@
+import { readingProgress, type Reading } from "../reading";
+import type { CursorReading, CursorTargetRect } from "../../core/src/cursor";
 import { findCursorReplayRoot } from "../../core/src/utils/cursorCoordinates";
 import {
   POINTER_PRESS_MS,
@@ -5,8 +7,13 @@ import {
   easePointerAim,
   pointerAimDurationMs,
 } from "../../core/src/utils/pointerMotion";
+import {
+  markTeachingPoint,
+  resolveTeachingArea,
+  type TeachingPoint,
+} from "../../core/src/utils/teachingPointer";
 import { dispatchRecordedCursorVisibility } from "../../core/src/utils/recordedCursorVisibility";
-import { StudioActionError, throwIfAborted, tween, waitUntil } from "../async";
+import { CURSOR_STEP_MS, StudioActionError, throwIfAborted, tween, waitUntil } from "../async";
 import type { RenderClock } from "../renderClock";
 import { describeStudioTarget, resolveStudioTarget, studioTargetAimPoint } from "../targets";
 import type { StudioDriver, StudioDriverDeps } from "./index";
@@ -71,7 +78,40 @@ export function isCoveredAt(point: PointerPoint, element: Element): boolean {
   return top !== null && top !== element && !element.contains(top);
 }
 
+/** Use the same bottom edge on approach and at rest. Check visibility at
+ * the subject, not just outside it (where another control may start). */
+export function areaAim(surface: Element, area: CursorTargetRect, description: string) {
+  return () => {
+    const rect = surface.getBoundingClientRect();
+    const point = resolveTeachingArea(rect, area);
+    if (
+      !point ||
+      !surface.isConnected ||
+      surface.checkVisibility?.({ checkOpacity: true, checkVisibilityCSS: true }) === false
+    ) {
+      throw new StudioActionError(`${description} is no longer visible`);
+    }
+    const {
+      x,
+      y,
+      emphasis: { height, width },
+    } = point;
+    if (
+      x - width / 2 < -1 ||
+      y - height < -1 ||
+      x + width / 2 > window.innerWidth + 1 ||
+      y > window.innerHeight + 1 ||
+      isCoveredAt(roundPoint({ x, y: y - height / 2 }), surface)
+    ) {
+      throw new StudioActionError(`${description} is covered or off screen. Reveal it first.`);
+    }
+    return { x, y: Math.min(y, rect.top + rect.height - 1) };
+  };
+}
+
 export interface StudioPointer {
+  /** Current position on the lesson timeline. */
+  nowMs(): number;
   /** Hide the pointer where it rests until its next gesture (idempotent). */
   hide(): void;
   /** Show a hidden pointer at `point`; a visible pointer is left alone. */
@@ -79,7 +119,13 @@ export interface StudioPointer {
   /** Re-record a resting pointer against the app root (no-op while hidden). */
   pinToApp(): void;
   /** Dispatch one synthetic pointer sample at (x, y), `buttons` 1 while held. */
-  dispatch(x: number, y: number, element: Element, buttons?: number): void;
+  dispatch(
+    x: number,
+    y: number,
+    element: Element,
+    buttons?: number,
+    pointing?: TeachingPoint,
+  ): void;
   /**
    * The same sample, dispatched on `element` itself rather than on whatever is
    * topmost at the point. For a surface that reacts to pointer events of its
@@ -87,7 +133,13 @@ export interface StudioPointer {
    * gesture — the sample goes to the surface's container: it is still recorded
    * against that surface, and nothing inside it hears it.
    */
-  dispatchOn(x: number, y: number, element: Element, buttons?: number): void;
+  dispatchOn(
+    x: number,
+    y: number,
+    element: Element,
+    buttons?: number,
+    pointing?: TeachingPoint,
+  ): void;
   isHidden(): boolean;
   /** Where the last sample landed, or null before the first one. */
   lastPoint(): PointerPoint | null;
@@ -102,37 +154,51 @@ export interface StudioPointer {
  * on the render's clock, so the pen's lead-in decision (whiteboardPen.ts) reads
  * the same time the recorded samples are stamped with.
  */
-export function createStudioPointer(clock: Pick<RenderClock, "perfNow">): StudioPointer {
+export function createStudioPointer(
+  clock: Pick<RenderClock, "perfNow">,
+  sessionStartPerf = clock.perfNow(),
+): StudioPointer {
   let lastCursorPoint: PointerPoint | null = null;
   // Whether the recorded pointer is hidden right now (mouseTrackingActor records
   // every sample hidden until it is shown again).
   let pointerHidden = false;
   let lastSampleAt = Number.NEGATIVE_INFINITY;
 
-  const dispatchOn = (x: number, y: number, element: Element, buttons = 0) => {
+  const dispatchOn = (
+    x: number,
+    y: number,
+    element: Element,
+    buttons = 0,
+    pointing?: TeachingPoint,
+  ) => {
     // Synthetic pointer input rides the exact capture path human input uses:
     // the mouse-tracking actor listens on the document in the capture phase,
     // so dispatching on the element under the point yields target-aware
     // samples (`createCursorPositionFromClientPoint` walks up from `target`).
     // `buttons` is 1 while the button is held — a click's press, or a select
     // drag — and 0 otherwise, so the recorded cursor shows the press.
-    element.dispatchEvent(
-      new PointerEvent("pointermove", {
-        clientX: x,
-        clientY: y,
-        bubbles: true,
-        cancelable: true,
-        composed: true,
-        pointerType: "mouse",
-        buttons,
-      }),
-    );
+    const event = new PointerEvent("pointermove", {
+      clientX: x,
+      clientY: y,
+      bubbles: true,
+      cancelable: true,
+      composed: true,
+      pointerType: "mouse",
+      buttons,
+    });
+    if (pointing) markTeachingPoint(event, pointing);
+    element.dispatchEvent(event);
     lastCursorPoint = { x, y };
     lastSampleAt = clock.perfNow();
   };
 
-  const dispatch = (x: number, y: number, element: Element, buttons = 0) =>
-    dispatchOn(x, y, cursorDispatchTarget(x, y, element), buttons);
+  const dispatch = (
+    x: number,
+    y: number,
+    element: Element,
+    buttons = 0,
+    pointing?: TeachingPoint,
+  ) => dispatchOn(x, y, cursorDispatchTarget(x, y, element), buttons, pointing);
 
   // Hands off the mouse. The pointer disappears where it rests — at the start,
   // before it has anything to point at; while typing, as the OS hides it; under
@@ -195,6 +261,7 @@ export function createStudioPointer(clock: Pick<RenderClock, "perfNow">): Studio
   hide();
 
   return {
+    nowMs: () => clock.perfNow() - sessionStartPerf,
     hide,
     revealAt,
     pinToApp,
@@ -229,6 +296,9 @@ export async function pointAndRest(
     signal,
     clock,
     exact = false,
+    area,
+    reading,
+    extent,
   }: {
     aim: () => PointerPoint;
     surface: Element;
@@ -236,32 +306,67 @@ export async function pointAndRest(
     signal: AbortSignal;
     clock: RenderClock;
     exact?: boolean;
+    area?: CursorTargetRect;
+    reading?: Reading;
+    extent?: Omit<CursorReading, "progress">;
   },
 ): Promise<{ travelMs: number }> {
   const send = exact ? pointer.dispatchOn : pointer.dispatch;
+  const rest: TeachingPoint = reading
+    ? { area, reading: { progress: 0, ...extent } }
+    : area
+      ? { area }
+      : "rest";
+  // Approach the start of the phrase and leave from the last word. Text
+  // grids keep their original cell as the anchor for the whole phrase.
+  const destination = (progress: number) => {
+    const at = aim();
+    if (!reading || !area) return at;
+    const width = surface.getBoundingClientRect().width * area.width;
+    return { x: at.x + (progress - 0.5) * width, y: at.y };
+  };
   const from = pointer.isHidden() ? null : pointer.lastPoint();
+  let travelMs = 0;
   if (!from) {
-    const at = roundPoint(aim());
+    const at = roundPoint(destination(0));
     pointer.revealAt(at);
-    // The reveal's own sample is placed by plain hit-testing, which can find
-    // an overlay outside the recorded app; record the rest again through the
-    // surface so it is anchored to what is pointed at, as every move is.
-    send(at.x, at.y, surface);
-    return { travelMs: 0 };
-  }
-  const first = aim();
-  const travelMs = Math.min(
-    durationMs,
-    pointerAimDurationMs(Math.hypot(first.x - from.x, first.y - from.y)),
-  );
-  await tween(clock, travelMs, easePointerAim, signal, (eased) => {
-    const to = aim();
-    send(
-      Math.round(from.x + (to.x - from.x) * eased),
-      Math.round(from.y + (to.y - from.y) * eased),
-      surface,
+    // Re-anchor the reveal through the surface, clear of recorder controls.
+    send(at.x, at.y, surface, 0, rest);
+  } else {
+    const first = destination(0);
+    travelMs = Math.min(
+      durationMs,
+      pointerAimDurationMs(Math.hypot(first.x - from.x, first.y - from.y)),
     );
-  });
+    await tween(clock, travelMs, easePointerAim, signal, (eased, progress) => {
+      const to = destination(0);
+      send(
+        Math.round(from.x + (to.x - from.x) * eased),
+        Math.round(from.y + (to.y - from.y) * eased),
+        surface,
+        0,
+        progress < 1 ? "moving" : rest,
+      );
+    });
+  }
+  if (reading) {
+    // Stamp only the advancing edge. Pauses cost no extra recording
+    // samples. The final sample holds the whole phrase until the next cue.
+    const end = reading.at(-1)!.endMs;
+    let last = 0;
+    while (last < 1) {
+      throwIfAborted(signal);
+      const time = pointer.nowMs();
+      const progress = readingProgress(reading, time);
+      if (progress > last) {
+        const at = roundPoint(destination(progress));
+        send(at.x, at.y, surface, 0, { area, reading: { progress, ...extent } });
+        last = progress;
+      }
+      if (time >= end) break;
+      await clock.sleep(Math.max(1, Math.min(CURSOR_STEP_MS, end - time)), signal);
+    }
+  }
   return { travelMs };
 }
 

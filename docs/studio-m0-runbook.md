@@ -15,6 +15,7 @@ adds the editorial/critic loop and in-page pocket-tts synthesis.
 ```text
 bun run dev                       # in one terminal (and bun run dev:worker for anything signed in)
 bun scripts/studio-render.ts rust-borrow             # render twice + comparison, as "render rust-borrow"
+bun scripts/studio-render.ts rust-borrow --no-audio --runs=1  # one visual test with estimated timing
 bun scripts/studio-render.ts render <slug…> --runtime=live --runs=2 --speed=real --out=studio-out
 bun scripts/studio-render.ts status                  # sign-in, narration provider and voice, lesson index
 bun scripts/studio-render.ts login --local           # sign the dev server in as a fixed test user
@@ -26,7 +27,7 @@ bun scripts/studio-render.ts --help                  # every command and option
 ```
 
 Drives `/studio` in system Chrome (playwright-core, no browser download),
-headless unless `--headed`, at 1440×900. It launches Chrome once per command on
+headless unless `--headed`, at 1440×900 by default. It launches Chrome once per command on
 a browser profile of its own, outside the repository (`--profile`, else
 `STUDIO_PROFILE`, else `~/.next-editor/studio-profile`), so a sign-in, the
 narration cache, the Pocket bundle and the narration settings outlast one
@@ -34,12 +35,27 @@ command. One command per profile at a time: a second one is refused with
 "in use". State in the profile is kept **per site**: what `--url=http://localhost:5173`
 signed in, narrated or stored is not there for `--url=https://nexteditor.dev`.
 
+For an audio-free rehearsal, choose **Test without audio** or pass
+`--no-audio` to `render`. The test skips voice setup and synthesis, mic,
+camera and screen capture. It records a captioned `.ne` with estimated
+timing, a manifest and a report. Test runs compare only with other tests.
+They cannot create a draft or replace a published lesson in Studio. Runtime
+mode and access to PDFs or slide decks still apply. Use a narrated render
+for a final check against speech.
+
+For a small app with a lot of empty space, try a shorter capture window.
+Run `bun scripts/studio-render.ts <slug> --no-audio --runs=1 --viewport=1240x562`
+and replay it at the learner's screen size. The option sets the Chrome
+viewport in CSS pixels for the entire take. Use it on `render` or the bare
+slug command. Keep the same dimensions for the voiced render. Check that
+controls are still visible and words stay on their intended lines.
+
 The driver never clicks. It opens a bare `/studio` and calls the studio's
 automation surface (`window.__NEXT_EDITOR_STUDIO__.automation`, typed in
 `src/studio/studioWindowHandle.ts`), which the studio offers only when
 `navigator.webdriver` is true and which applies the same start rules as the
 buttons. Before it starts anything it waits for the studio to say it is ready
-and fails at once with the reason it gives; it refuses a profile that records
+and fails at once with the reason it gives. For narrated renders it refuses a profile that records
 the screen (no one can answer the picker); and with a paid narration provider
 (VoxCPM2, AthanLab) it refuses dialogs the profile has not kept, printing how
 many, unless `--allow-synthesis` is given. Against a site that is not this
@@ -241,11 +257,10 @@ or offline for checked-in scripts with
 `npx vp test run src/studio/plans/index.test.ts`, which compiles every script
 against estimated dialog lengths.
 
-**Agents author lessons too**: the complete authoring contract is
-[lesson-script-authoring.md](./lesson-script-authoring.md), and Claude Code
-sessions in this repo have the `lesson-script` skill
-(`.claude/skills/lesson-script/`) that wraps it — ask for a lesson on a
-concept and the agent writes, compiles, and renders the script.
+**Authoring with an agent** uses the repository’s
+[lesson-script skill](../.agents/skills/lesson-script/SKILL.md) and the
+[authoring contract](./lesson-script-authoring.md). Ask for a lesson on a
+concept and the agent writes, compiles and renders the script.
 
 Narration is produced **in the page** at render time by the in-page Director
 (`src/studio/inPageDirector.ts`): the narration splits at every `[[mark:…]]`

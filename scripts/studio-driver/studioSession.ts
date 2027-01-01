@@ -17,10 +17,22 @@ import { COVERAGE_TIMEOUT_MS, POLL_MS, READY_GRACE_MS } from "./waits.ts";
 export async function waitForReady(
   page: Page,
   blockedOf: (status: StudioAutomationStatus) => string | null,
+  noAudio = false,
 ): Promise<StudioAutomationStatus> {
   const deadline = Date.now() + READY_GRACE_MS;
   for (;;) {
-    const status = await callAutomation(page, "status", undefined);
+    let status = await callAutomation(page, "status", undefined);
+    // An older site ignores unknown startRender fields and would synthesize
+    // narration. Require explicit support before skipping the cost check.
+    if (noAudio) {
+      const waitingFor = status.noAudioWaitingFor;
+      if (waitingFor === undefined) {
+        throw new DriverError(
+          "This Studio version does not support --no-audio. Use an updated Studio.",
+        );
+      }
+      status = { ...status, waitingFor, ready: waitingFor === null };
+    }
     if (status.lessons.status === "error") {
       throw new DriverError(notReadyReason(status, blockedOf(status)));
     }

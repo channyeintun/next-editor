@@ -1,5 +1,5 @@
 import * as z from "zod";
-import { PDF_BYTE_LIMIT, PDF_FIT } from "../core/src/pdf";
+import { isPdfHighlight, PDF_BYTE_LIMIT, PDF_FIT } from "../core/src/pdf";
 
 const inlinePdfSchema = z.strictObject({
   name: z.string().min(1).max(255),
@@ -33,16 +33,39 @@ export function sharedPdfByteLimit(pin: SharedPdf) {
   return pin.pages ? 32 * 1024 * 1024 : PDF_BYTE_LIMIT;
 }
 
+const fraction = z.number().min(0).max(1);
+const point = z.strictObject({ x: fraction, y: fraction });
+const region = point
+  .extend({ width: fraction.positive(), height: fraction.positive() })
+  .refine((target) => isPdfHighlight({ page: 1, ...target }), "Highlight must fit on the page");
+
 export const pdfActionFields = {
   "pdf.show": {
     page: pageNumber,
     zoom: z.number().min(1).max(4).default(PDF_FIT.zoom),
-    x: z.number().min(0).max(1).default(PDF_FIT.x),
-    y: z.number().min(0).max(1).default(PDF_FIT.y),
+    x: fraction.default(PDF_FIT.x),
+    y: fraction.default(PDF_FIT.y),
   },
+  "pdf.point": { target: point },
+  "pdf.highlight": { target: region },
+  "pdf.clear": { what: z.enum(["point", "highlights", "all"]).default("all") },
   "pdf.close": {},
 };
 
-export function usesPdf(actions: readonly { type: string }[]) {
-  return actions.some((action) => action.type === "pdf.show" || action.type === "pdf.close");
+export function isPdfSurface(action: { type: string; target?: unknown }) {
+  const target = action.target;
+  return (
+    action.type === "surface.point" &&
+    target !== null &&
+    typeof target === "object" &&
+    "id" in target &&
+    typeof target.id === "string" &&
+    target.id.startsWith("pdf-")
+  );
+}
+
+export function usesPdf(actions: readonly { type: string; target?: unknown }[]) {
+  return actions.some(
+    (action) => Object.hasOwn(pdfActionFields, action.type) || isPdfSurface(action),
+  );
 }

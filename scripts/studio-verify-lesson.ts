@@ -65,6 +65,7 @@ import {
   loadRrwebRecorderBundle,
 } from "../build/rrwebRecorderBundlePlugin.ts";
 import { StudioActionError, resolveAnchorOffset } from "../src/studio/async.ts";
+import { resolveEditorPoint } from "../src/studio/editorPoint.ts";
 import { chunkPlacements } from "../src/studio/cadence.ts";
 import type { StudioDriver } from "../src/studio/driver/index.ts";
 import {
@@ -927,6 +928,14 @@ async function verifyLesson(lessonPath: string, options: Options): Promise<Lesso
       return { path, typed: expectedText.length };
     },
 
+    async pointEditor({ target }) {
+      requireActive(target.file);
+      const { error } = resolveEditorPoint(files[target.file], target);
+      if (error) throw new StudioActionError(error);
+      note(`${target.file} ${clip(target.text, 60)}`);
+      return { path: target.file };
+    },
+
     async selectRange({ path, selection }) {
       requireActive(path);
       await clearPreviewFocus();
@@ -1040,14 +1049,17 @@ async function verifyLesson(lessonPath: string, options: Options): Promise<Lesso
     moveCursor: async () => skip("pointer moves are not checked"),
     pointConsole: async () => skip("console actions are not checked"),
     pointPreview: async () => skip("pointer moves are not checked"),
+    pointSurface: async () => skip("visible controls need a browser render"),
     pointSlide: async () => skip("pointer moves are not checked"),
     pointWhiteboard: async () => skip("pointer moves are not checked"),
     runWorkspace: async () => skip("console runs are not checked"),
     waitForOutput: async () => skip("console output is not checked"),
     collapseRuntimeDock: async () => skip("dock state is not checked"),
     expandRuntimeDock: async () => skip("dock state is not checked"),
-    showPdf: async () => coverWorkspace("PDF pages are not checked"),
-    closePdf: async () => skip("PDF pages are not checked"),
+    applyPdf: async ({ type }) =>
+      type === "pdf.show"
+        ? coverWorkspace("PDF pages are not checked")
+        : skip("PDF cues are not checked"),
     showSlide: async ({ maximized }) =>
       maximized ? coverWorkspace("slides are not checked") : skip("slides are not checked"),
     closeSlide: async () => skip("slides are not checked"),

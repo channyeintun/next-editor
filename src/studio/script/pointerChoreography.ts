@@ -9,12 +9,13 @@ import { CompileError } from "./errors";
 import type { LessonScript, ScriptAction } from "./schema";
 
 /**
- * Pointer choreography (docs/agent-lesson-production.md §7): each pointer move
+ * Pointer choreography (docs/agent-lesson-production.md §7). A derived move
  * ends in a click on the real control an action belongs to — a file row, the
  * Run button, the dock's chevron, a preview element — released just before the
  * action fires, the way a hand operates the UI. The compiler hands over the
  * authored actions at their resolved times and turns the moves and dock
- * openings returned here into plan actions.
+ * openings returned here into plan actions. Authored points travel on their
+ * own and leave the button up.
  */
 
 /** How long before an action the click that performs it releases. */
@@ -52,7 +53,7 @@ export interface DockOpening {
   at: number;
 }
 
-/** A dock closing at the instant of the `editor.select` it clears the editor for. */
+/** A dock closing at the instant of the editor gesture it clears the editor for. */
 export interface DockClosing {
   id: string;
   at: number;
@@ -78,7 +79,7 @@ export interface PointerChoreography {
 interface PointerUiState {
   activeFile: string;
   dockOpen: boolean;
-  slideShowing: boolean;
+  slide: "maximized" | "docked" | null;
   boardOpen: boolean;
   /** Ids of the assets on the whiteboard (closing the board keeps them; `clear` removes them). */
   boardAssets: Set<string>;
@@ -134,9 +135,9 @@ function advancePointerUiState(action: ScriptAction, ui: PointerUiState): void {
   } else if (action.type === "runtime.collapseDock") {
     ui.dockOpen = false;
   } else if (action.type === "slide.show") {
-    ui.slideShowing = true;
+    ui.slide = action.maximized ? "maximized" : "docked";
   } else if (action.type === "slide.close") {
-    ui.slideShowing = false;
+    ui.slide = null;
   } else if (action.type === "preview.open") {
     ui.previewOpen = true;
   } else if (action.type === "whiteboard.apply") {
@@ -153,8 +154,14 @@ function advancePointerUiState(action: ScriptAction, ui: PointerUiState): void {
  */
 function pointTargetIssue(action: ScriptAction, ui: PointerUiState): string | null {
   switch (action.type) {
+    case "editor.point":
+      if (action.target.file !== ui.activeFile)
+        return `editor.point "${action.id}" targets "${action.target.file}" while "${ui.activeFile}" is open — add a workspace.openFile of "${action.target.file}" before it`;
+      if (ui.boardOpen || ui.slide === "maximized")
+        return `editor.point "${action.id}" targets covered code — close the ${ui.boardOpen ? "whiteboard" : "maximized slide"} first`;
+      return null;
     case "slide.point":
-      if (!ui.slideShowing) {
+      if (!ui.slide) {
         return `slide.point "${action.id}" points at a slide while none is showing — put it after the slide.show and before the slide.close`;
       }
       return ui.boardOpen
@@ -179,7 +186,7 @@ function pointTargetIssue(action: ScriptAction, ui: PointerUiState): string | nu
 /**
  * Derive the click before every action that has a control on screen, the dock
  * opening before a run whose dock is shut, and the dock closing before a
- * select while it is open. A click that has no room is
+ * code point or selection while it is open. A click that has no room is
  * skipped with a warning; a point with nothing on screen to land on (a
  * `console.point` with no output or with the dock shut, a `slide.point` with no
  * slide showing, a `whiteboard.point` at an asset that is not on the open
@@ -199,7 +206,7 @@ export function planPointerChoreography({
     activeFile: script.lesson.workspace.entryFilePath,
     // A lesson with no runtime renders no dock at all.
     dockOpen: script.runtime.kind !== "none" && !runtimeDockStartsCollapsed(script.runtime),
-    slideShowing: false,
+    slide: null,
     boardOpen: false,
     boardAssets: new Set(),
     previewOpen: false,
@@ -294,8 +301,9 @@ export function planPointerChoreography({
     // How many editor rows the open dock covers depends on the viewer's
     // screen, so code that is clear of it here can sit under it on a shorter
     // display, and the select would sweep and point at code nobody sees. The
-    // hand shuts the dock first, as an authored runtime.collapseDock does;
-    // only console.point ever aims inside the dock.
+    // hand shuts the dock first, as an authored runtime.collapseDock does.
+    // A single editor.point reveals its cell in the remaining space instead.
+    // Keep the output visible so a learner can follow it back to its source.
     if (entry.action.type === "editor.select" && ui.dockOpen) {
       const closing = {
         id: `collapse-dock-${entry.action.id}`,

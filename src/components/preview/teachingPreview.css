@@ -1,0 +1,17 @@
+/* A 320px dock alongside Monaco can leave fewer than four characters on
+   a phone. Keep both subjects on screen for the entire demonstration and
+   let the fitted replay frame below the toolbar retain its own aspect ratio. */
+@media (max-width: 540px) and (min-height: 560px) {
+  [data-cursor-replay-target="editor-and-preview"]:has(> [data-teaching-preview]) {
+    flex-direction: column-reverse;
+  }
+
+  [data-teaching-preview] {
+    width: 100% !important;
+    height: 60%;
+  }
+
+  [data-teaching-preview] [data-cursor-replay-target="preview-docked-resize"] {
+    display: none;
+  }
+}

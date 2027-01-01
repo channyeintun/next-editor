@@ -120,6 +120,83 @@ function selectScript(): LessonScript {
 }
 
 describe("compileLessonScript", () => {
+  it("requires visible code and a pinned file for editor.point", () => {
+    const script = selectScript();
+    const withTarget = (target: unknown) =>
+      parseLessonScript({
+        ...script,
+        scenes: [
+          {
+            ...script.scenes[0],
+            actions: [{ id: "code", type: "editor.point", at: { mark: "point" }, target }],
+          },
+        ],
+      });
+    const target = { file: "main.go", text: "main" };
+    expect(withTarget(target).scenes[0].actions[0]).toMatchObject({ target: { occurrence: 1 } });
+    expect(() => withTarget({ ...target, file: "missing.go" })).toThrow(/pinned workspace/);
+    expect(() => withTarget({ ...target, text: "\t\n " })).toThrow(/visible character/);
+    expect(() => withTarget({ ...target, occurrence: 0 })).toThrow(/occurrence/);
+    expect(() => withTarget({ ...target, column: 2 })).toThrow(/column/);
+  });
+
+  it("points at the named occurrence without deriving a selection or an editor click", () => {
+    const script = selectScript();
+    script.scenes[0].actions[1] = {
+      id: "point",
+      type: "editor.point",
+      at: { mark: "point", offsetMs: 0 },
+      target: { file: "main.go", text: "main", occurrence: 2 },
+      timeoutMs: 1000,
+    };
+    const { plan } = compileLessonScript(scheduledInputFor(parseLessonScript(script)));
+    const index = plan.actions.findIndex(({ id }) => id === "point");
+    expect(plan.actions[index]).toMatchObject({
+      type: "editor.point",
+      durationMs: POINTER_AIM_MAX_MS,
+      target: { file: "main.go", text: "main", occurrence: 2 },
+    });
+    expect(plan.actions.some(({ type }) => type === "runtime.collapseDock")).toBe(false);
+    expect(plan.actions.some(({ id }) => id === "cursor-point")).toBe(false);
+  });
+
+  it("checks an editor.point against the text after earlier typing and reserves its travel", () => {
+    const script = selectScript();
+    script.scenes[0].actions = [
+      {
+        id: "type",
+        type: "editor.type",
+        at: { mark: "point", offsetMs: 0 },
+        target: { file: "main.go", after: "", occurrence: 1 },
+        text: "// Hello\n",
+        cadence: "natural",
+        timeoutMs: 1000,
+      },
+      {
+        id: "point",
+        type: "editor.point",
+        at: { afterAction: "type" },
+        target: { file: "main.go", text: "Hello", occurrence: 1 },
+        timeoutMs: 1000,
+      },
+      {
+        id: "check",
+        type: "expect.file",
+        at: { afterAction: "point" },
+        path: "main.go",
+        contains: "Hello",
+        timeoutMs: 1000,
+      },
+    ];
+    const { plan } = compileLessonScript(scheduledInputFor(script));
+    const cue = plan.actions.find(({ id }) => id === "point")!;
+    expect(plan.actions.at(-1)?.at).toEqual(cue.at + POINTER_AIM_MAX_MS);
+    const typing = script.scenes[0].actions[0];
+    if (typing.type !== "editor.type") throw new Error("Missing typing action");
+    typing.text = "// Hi\n";
+    expect(() => compileLessonScript(scheduledInputFor(script))).toThrow(/occurrence 1 of "Hello"/);
+  });
+
   it("shuts the open runner dock right before a select, clicking its chevron", () => {
     const { plan } = compileLessonScript(scheduledInputFor(selectScript()));
 

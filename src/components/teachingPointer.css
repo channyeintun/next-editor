@@ -1,0 +1,210 @@
+.teaching-pointer {
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 9999;
+}
+
+.teaching-mark {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+  color: #f43f5e;
+}
+
+[data-pointing]:not([data-pointing=""]) > .teaching-mark {
+  display: block;
+}
+
+/* Replace the arrow and press feedback together. There is only one cue. */
+[data-pointing]:not([data-pointing=""]) > .teaching-mark ~ * {
+  visibility: hidden;
+}
+
+.teaching-mark::before,
+.teaching-mark::after {
+  content: "";
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.teaching-mark::before {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 25%, rgb(244 63 94 / 12%) 38%, transparent 70%);
+}
+
+[data-pointing="spot"] > .teaching-mark::after,
+.pdf-point {
+  /* Fixed-layout slides shrink with the player in both orientations. */
+  width: clamp(12px, min(2.7cqw, 4.8cqh), 26px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: clamp(2px, 0.4cqw, 3px) solid #f43f5e;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 90%),
+    0 1px 5px rgb(60 0 18 / 38%),
+    inset 0 0 0 1px rgb(255 255 255 / 80%);
+}
+
+/* Fit the ring to small pages. A desktop-sized stroke below a label
+   would cross its baseline when the entire sheet shrinks on a phone. */
+.pdf-point {
+  width: clamp(14px, 3.4%, 26px);
+}
+
+[data-pointing="moving"] > .teaching-mark::after {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow:
+    0 0 0 2px white,
+    0 1px 5px rgb(60 0 18 / 45%);
+}
+
+/* The triangle fits between baselines. A second triangle supplies its
+   keyline without adding a blurred layer over the code being explained. */
+:is(
+    [data-pointing="code"],
+    [data-pointing="line"],
+    [data-pointing="area"],
+    [data-pointing="reading"]
+  )
+  > .teaching-mark {
+  --tip: 15px;
+  --depth: 7px;
+}
+
+:is(
+    [data-pointing="code"],
+    [data-pointing="line"],
+    [data-pointing="area"],
+    [data-pointing="reading"]
+  )
+  > .teaching-mark::before,
+:is(
+    [data-pointing="code"],
+    [data-pointing="line"],
+    [data-pointing="area"],
+    [data-pointing="reading"]
+  )
+  > .teaching-mark::after {
+  width: var(--tip);
+  height: var(--depth);
+  transform: translate(-50%, 0);
+  background: white;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+:is(
+    [data-pointing="code"],
+    [data-pointing="line"],
+    [data-pointing="area"],
+    [data-pointing="reading"]
+  )
+  > .teaching-mark::after {
+  top: 1px;
+  width: calc(var(--tip) - 4px);
+  height: calc(var(--depth) - 2px);
+  background: currentColor;
+}
+
+[data-pointing="code"] > .teaching-mark {
+  transform: translate(4px, 0);
+  filter: drop-shadow(0 1px 2px rgb(120 16 40 / 60%));
+}
+
+[data-pointing="area"] > .teaching-mark {
+  --tip: 18px;
+  --depth: 10px;
+  transform: translateY(4px);
+  filter: drop-shadow(0 1px 2px rgb(120 16 40 / 60%));
+}
+
+[data-pointing="line"] > .teaching-mark {
+  --tip: 17px;
+  --depth: 10px;
+  transform: rotate(-90deg);
+  filter: drop-shadow(0 1px 2px rgb(120 16 40 / 60%));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-pointing="moving"] > .teaching-mark::before {
+    transform: translate(-50%, -50%) scale(1.4);
+  }
+
+  [data-pointing="spot"] > .teaching-mark::before {
+    transition: transform 170ms ease-out;
+  }
+}
+
+/* A temporary wash backs the subject of the explanation. No text selection
+   is made. Its bounds come from Monaco or xterm on this display. */
+.teaching-text {
+  display: none;
+}
+
+[data-cue-text] > .teaching-text {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  transform: translate(calc(var(--cue-x) - 2px), var(--cue-y));
+  width: calc(var(--cue-width) + 4px);
+  height: var(--cue-height);
+  background: rgb(251 191 36 / 14%);
+  border-bottom: 2px solid #fbbf24;
+  border-radius: 3px;
+}
+
+/* A single sweep under one phrase, with a trailing wash that stays
+   readable on light paper and dark workspaces. */
+[data-pointing="reading"] > .teaching-text {
+  transform: translate(var(--cue-x), var(--cue-y));
+  width: var(--cue-width);
+  border-radius: 2px;
+  background: rgb(250 204 21 / 23%);
+  border-bottom: 2px solid #efac15;
+  animation: none;
+}
+
+[data-pointing="reading"] > .teaching-mark {
+  filter: drop-shadow(0 1px 2px rgb(120 16 40 / 60%));
+}
+
+/* A frame guides the eye to a label, button or diagram without putting
+   the cursor on its letters. Measure against the replayed content box. */
+[data-pointing="area"] > .teaching-text {
+  transform: translate(calc(var(--cue-x) - 5px), calc(var(--cue-y) - 4px));
+  width: calc(var(--cue-width) + 10px);
+  height: calc(var(--cue-height) + 8px);
+  border-radius: 7px;
+  border: 2px solid #fbbf24;
+  background: rgb(251 191 36 / 9%);
+  box-shadow: 0 0 0 1px rgb(40 23 2 / 44%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-cue-text]:not([data-pointing="reading"]) > .teaching-text {
+    animation: notice-subject 220ms ease-out;
+  }
+}
+
+@keyframes notice-subject {
+  from {
+    box-shadow: 0 0 0 9px rgb(251 191 36 / 18%);
+  }
+
+  to {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* Let the teacher see the same single target as the learner. */
+.teaching-by-hand,
+.teaching-by-hand * {
+  cursor: none !important;
+}

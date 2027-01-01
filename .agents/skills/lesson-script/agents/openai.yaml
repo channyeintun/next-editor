@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lesson Script"
+  short_description: "Guide attention in interactive Next Editor lessons"
+  default_prompt: "Use $lesson-script to build an interactive lesson that guides the learner across the workspace and test it without audio."

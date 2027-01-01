@@ -81,10 +81,17 @@ function reveal(
 
 /**
  * The recorded viewport can be larger than the viewer's. Follow only the
- * current sample, never a future tween endpoint or a learner's own caret.
+ * current sample or the explicit destination of a teaching stroke.
+ * Never scroll for a passing hover or over a learner's own caret.
  * A parked pointer doesn't keep pulling the view back on manual scroll.
  */
-export function createEditorPointerViewport() {
+export function createEditorPointerViewport(samples: readonly MouseCursorPosition[] = []) {
+  // When a take has text anchors, a sample over the editor without one is
+  // blank space. Crossing it en route to a control must not scroll the
+  // lesson away. Only old offset-only takes need the pixel fallback.
+  const offsetOnly = !samples.some(
+    (sample) => sample.target?.id === EDITOR_POINTER_TARGET && sample.target.cell,
+  );
   let lastTarget: CursorTargetSnapshot | undefined;
   let lastLayout: monaco.editor.EditorLayoutInfo | undefined;
   let lastModel: monaco.editor.ITextModel | undefined;
@@ -94,7 +101,11 @@ export function createEditorPointerViewport() {
     current: CursorTargetSnapshot | undefined,
     editor: Editor | null,
     view: View | undefined,
+    destination?: CursorTargetSnapshot,
   ): MouseCursorPosition => {
+    // An approaching subject may be just off the edge in a narrow editor.
+    // Reveal that one cell at the start of the trip, never the cells crossed.
+    if (destination) current = destination;
     if (
       !cursor.visible ||
       !editor ||
@@ -122,7 +133,9 @@ export function createEditorPointerViewport() {
     if (
       current?.id === EDITOR_POINTER_TARGET &&
       (current !== lastTarget || layout !== lastLayout || model !== lastModel) &&
-      (current.cell || (view && (width < current.rect.width || height < current.rect.height))) &&
+      (cursor.pointing !== "moving" || !!destination) &&
+      (current.cell ||
+        (offsetOnly && view && (width < current.rect.width || height < current.rect.height))) &&
       !isLearnerCaretHeld(editor)
     ) {
       reveal(editor, current, recorded);

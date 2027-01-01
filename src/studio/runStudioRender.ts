@@ -49,8 +49,8 @@ import {
 
 /**
  * One end-to-end studio render (docs/agent-lesson-production.md §4.1): pin the
- * workspace, start the recorder with the pre-generated narration, perform the
- * compiled plan, wait for the audio-driven finalize, attach captions, encode
+ * workspace, start a narrated take or a silent test, perform the
+ * compiled plan, finalize the recording, attach captions, encode
  * the bundle, and run the mechanical QA gates. Fails closed: any perform or
  * gate failure stops the performance, keeps the diagnostic report, and never
  * yields a downloadable lesson bundle. An advisory check only warns.
@@ -85,13 +85,11 @@ export interface StudioRunDeps {
   onPhase?: (phase: string) => void;
 }
 
-export interface StudioRunArtifacts {
+export type StudioRunArtifacts = {
   neBlob: Blob;
-  audioBlob: Blob;
-  audioFileName: string;
   /** The finalized in-memory recording — the draft-upload flow consumes it. */
   recording: Recording;
-}
+} & ({ audioBlob: Blob; audioFileName: string } | { audioBlob?: never; audioFileName?: never });
 
 export interface StudioRunResult {
   report: StudioRenderReport;
@@ -135,14 +133,8 @@ const AUDIO_DURATION_TOLERANCE_MS = 1_500;
 const WHITEBOARD_WARM_UP_MS = 400;
 const WHITEBOARD_FONT_WAIT_MS = 2_000;
 
-export interface StudioRenderOptions {
+export type StudioRenderOptions = {
   pdfSource?: import("../core/src/pdf").PdfDocument;
-  /**
-   * In-memory narration from the in-page Director (per-dialog synthesis,
-   * stitched): the studio synthesized these exact bytes for this plan. The
-   * plan's audioPath is only an identity key, never fetched.
-   */
-  narration: { blob: Blob; bytes: Uint8Array; audioSha256: string };
   /**
    * Optional opt-in screen capture, pre-acquired in the "Start render" click
    * handler (`getDisplayMedia` needs transient user activation). The recorder
@@ -163,7 +155,14 @@ export interface StudioRenderOptions {
    * (renderClockFor); "real", the default, performs the lesson in real time.
    */
   speed?: RenderSpeed;
-}
+} & (
+  | {
+      noAudio?: false;
+      /** The in-page Director synthesized these bytes. The plan's audioPath is never fetched. */
+      narration: { blob: Blob; bytes: Uint8Array; audioSha256: string };
+    }
+  | { noAudio: true; narration?: null }
+);
 
 /**
  * The clock a render performs on (renderClock.ts). Virtual only when every
@@ -213,7 +212,7 @@ export async function runStudioRender(
   // on any clock.
   let performedOn: RenderClockKind | null = null;
 
-  let audioHash: string | null = null;
+  let audioHash: string | null = options.noAudio ? null : "unfetched";
   // Hashed once: the plan embeds slides and word-level captions, and both the
   // manifest and the repeatability semantics carry this hash.
   const planHash = await sha256HexOfJson(plan);
@@ -239,6 +238,7 @@ export async function runStudioRender(
     return {
       report: {
         outcome: "failed",
+        noAudio: options.noAudio || undefined,
         planSlug: plan.lesson.slug,
         runtimeMode,
         clock: performedOn,
@@ -258,6 +258,9 @@ export async function runStudioRender(
 
   // ---- Preflight -----------------------------------------------------------
   phase("preflight");
+  if (options.noAudio && options.screenStream) {
+    return failedResult("A silent test render cannot record the screen.");
+  }
   // No session check: a live Playground render works signed out, because the
   // proxies serve signed-out callers too.
   if (plan.runtime.kind === "webcontainer" && runtimeMode !== "live") {
@@ -315,9 +318,7 @@ export async function runStudioRender(
     }
   }
 
-  const audioBytes = options.narration.bytes;
-  const audioBlob = options.narration.blob;
-  audioHash = options.narration.audioSha256;
+  if (!options.noAudio) audioHash = options.narration.audioSha256;
 
   // ---- Hold for a visible tab ------------------------------------------------
   // A first render synthesizes narration for minutes, so by now the studio tab
@@ -449,24 +450,24 @@ export async function runStudioRender(
   const heldBeforeRecording = await holdForVisibleTab();
   if (heldBeforeRecording !== null) return failedResult(heldBeforeRecording);
 
-  // ---- Start recording with the external narration -------------------------
+  // ---- Start recording ----------------------------------------------------
   phase("start-recording");
   const clockKind = renderClockFor({
     plan,
     runtimeMode,
     speed: options.speed ?? "real",
     recordsScreen: options.screenStream !== undefined,
-    // The studio never asks for the camera, so the take uses the recorder's
-    // default.
-    cameraOn: deps.actor.getSnapshot().context.defaultEnableCameraRecording === true,
+    // Test takes turn off the camera and microphone regardless of user defaults.
+    cameraOn:
+      !options.noAudio && deps.actor.getSnapshot().context.defaultEnableCameraRecording === true,
   });
   // A virtual take keeps the narration but does not play it (nothing would
   // end it in time), so its length is read from the WAV itself — not copied
   // from the plan, or the mismatch check below would pass by construction.
-  let silentNarrationMs: number | null = null;
+  let keptNarrationMs: number | undefined;
   if (clockKind === "virtual") {
     try {
-      silentNarrationMs = wavDurationMs(audioBytes);
+      if (!options.noAudio) keptNarrationMs = wavDurationMs(options.narration.bytes);
     } catch (error) {
       return failedResult(
         `The narration could not be read for a full-speed render: ${error instanceof Error ? error.message : String(error)}`,
@@ -477,16 +478,27 @@ export async function runStudioRender(
   // From here the recorder machine owns any screenStream (it stops the tracks on
   // the recording-state exit that every finalize path — pass or fail — takes).
   screenHandedOff = true;
-  deps.nextEditor.startRecording(
-    silentNarrationMs === null
-      ? { audioBlob, screenStream: options.screenStream }
-      : { audioBlob, timeSource: renderClock, externalAudioDurationMs: silentNarrationMs },
-  );
+  if (options.noAudio) {
+    deps.nextEditor.startRecording({
+      timeSource: renderClock,
+      skipMicrophone: true,
+      enableCamera: false,
+    });
+  } else {
+    const audioBlob = options.narration.blob;
+    deps.nextEditor.startRecording(
+      keptNarrationMs === undefined
+        ? { audioBlob, screenStream: options.screenStream }
+        : { audioBlob, timeSource: renderClock, externalAudioDurationMs: keptNarrationMs },
+    );
+  }
   try {
     await waitUntil(
       () => {
         const snapshot = deps.actor.getSnapshot();
         if (snapshot.context.error) {
+          if (options.noAudio)
+            throw new StudioActionError(`Recording did not start: ${snapshot.context.error}`);
           throw new StudioActionError(
             `Recording did not start: ${snapshot.context.error} (browser autoplay policy blocks unattended audio unless the run is started from a click or the browser allows autoplay)`,
           );
@@ -494,13 +506,15 @@ export async function runStudioRender(
         return (
           snapshot.matches("recording") &&
           snapshot.context.session !== null &&
-          snapshot.context.audio.externalDurationMs !== null
+          (options.noAudio || snapshot.context.audio.externalDurationMs !== null)
         );
       },
       {
         timeoutMs: RECORDING_START_TIMEOUT_MS,
         signal,
-        description: "the recorder to start with external narration",
+        description: options.noAudio
+          ? "the silent test recording to start"
+          : "the recorder to start with external narration",
       },
     );
   } catch (error) {
@@ -510,12 +524,17 @@ export async function runStudioRender(
   performedOn = renderClock.kind;
   const startSnapshot = deps.actor.getSnapshot();
   const sessionStartPerf = startSnapshot.context.session!.startedAtPerf;
-  const measuredAudioMs = startSnapshot.context.audio.externalDurationMs!;
-  if (Math.abs(measuredAudioMs - plan.narration.expectedDurationMs) > AUDIO_DURATION_TOLERANCE_MS) {
+  const takeDurationMs = options.noAudio
+    ? plan.narration.expectedDurationMs
+    : startSnapshot.context.audio.externalDurationMs!;
+  if (
+    !options.noAudio &&
+    Math.abs(takeDurationMs - plan.narration.expectedDurationMs) > AUDIO_DURATION_TOLERANCE_MS
+  ) {
     abortController.abort();
     await deps.nextEditor.stopRecording();
     return failedResult(
-      `Narration duration mismatch: fetched audio is ${Math.round(measuredAudioMs)}ms, plan pins ${plan.narration.expectedDurationMs}ms — wrong or stale audio asset`,
+      `Narration duration mismatch: fetched audio is ${Math.round(takeDurationMs)}ms, plan pins ${plan.narration.expectedDurationMs}ms — wrong or stale audio asset`,
     );
   }
 
@@ -526,6 +545,7 @@ export async function runStudioRender(
   // ---- Perform -------------------------------------------------------------
   phase("perform");
   const driver = createStudioDriver({
+    sessionStartPerf,
     getEditor: deps.getEditor,
     workspace: deps.workspace,
     notifyWorkspaceEvent: () => deps.nextEditor.handleWorkspaceEvent(),
@@ -597,6 +617,7 @@ export async function runStudioRender(
 
   // ---- Finalize ------------------------------------------------------------
   phase("finalize");
+  const stopManually = options.noAudio || renderClock.kind === "virtual";
   if (performOutcome.status === "failed") {
     // Fail closed: stop audio + performance immediately, keep diagnostics only.
     try {
@@ -604,13 +625,13 @@ export async function runStudioRender(
     } catch {
       // The machine may already have left `recording` via an audio error.
     }
-  } else if (renderClock.kind === "virtual") {
-    // No narration plays to end the take: the lesson's time runs on to the
-    // narration's end, and the render stops the take there itself.
+  } else if (stopManually) {
+    // No narration plays to end the take. Preserve the full caption timeline
+    // and the recording tail even on a real-time test run.
     // A fresh signal, as for finalize: nothing cancels a performance that has
     // completed, and the take must be stopped either way.
     await renderClock.sleep(
-      Math.max(0, measuredAudioMs - clock.nowMs()),
+      Math.max(0, takeDurationMs - clock.nowMs()),
       new AbortController().signal,
     );
     endOfTake = readOrNull(driver.readPage);
@@ -625,11 +646,8 @@ export async function runStudioRender(
     endOfTake = readOrNull(driver.readPage);
   }
 
-  // Real time the take still has to run: the rest of the narration as it
-  // plays. A virtual take was stopped above and has none, whatever its own
-  // clock says.
-  const remainingMs =
-    renderClock.kind === "virtual" ? 0 : Math.max(0, measuredAudioMs - clock.nowMs());
+  // Only a real-time narrated take can still be playing at this point.
+  const remainingMs = stopManually ? 0 : Math.max(0, takeDurationMs - clock.nowMs());
   try {
     // Deliberately not the perform signal: finalize must still be awaited (and
     // diagnostics collected) after a failed performance aborted that signal.
@@ -676,8 +694,6 @@ export async function runStudioRender(
 
   const baseFilename = `lesson-${plan.lesson.slug}`;
   let checks: StudioCheckResult[] = [];
-  let neBlob: Blob;
-  let audioFileName = "";
   try {
     // The render itself plays the PCM16 WAV, because timing, `audioHash`, and
     // the repeatability semantics are all anchored to its exact sample count.
@@ -685,20 +701,26 @@ export async function runStudioRender(
     // minute, which puts a lesson of any real length past the upload's request
     // body cap and makes every viewer download it. Encoding failing is fatal —
     // falling back to the WAV would just ship the unpublishable bundle.
-    const publishedAudioBlob = new Blob([await encodeWavToOggOpus(audioBytes, { signal })], {
-      type: OGG_OPUS_MIME,
-    });
-    const publishedRecording: Recording = { ...recording, audioBlob: publishedAudioBlob };
+    const publishedAudioBlob = options.noAudio
+      ? null
+      : new Blob([await encodeWavToOggOpus(options.narration.bytes, { signal })], {
+          type: OGG_OPUS_MIME,
+        });
+    const publishedRecording = publishedAudioBlob
+      ? { ...recording, audioBlob: publishedAudioBlob }
+      : recording;
 
     const files = await buildRecordingFiles(publishedRecording, baseFilename);
-    neBlob = files.ne;
-    audioFileName = files.audio?.name ?? "";
+    if (Boolean(files.audio) !== Boolean(publishedAudioBlob)) {
+      return failedResult("Exported audio does not match the selected render mode.");
+    }
     const neBytes = new Uint8Array(await files.ne.arrayBuffer());
     // The QA gates decode `neBytes` and hand back the recording they vouched for.
     // The manifest's final-workspace hash and the repeatability semantics must be
     // derived from that same decoded artifact — never the in-memory recording —
     // so a passing bundle can never advertise state absent from the encoded `.ne`.
     const { checks: artifactChecks, artifactRecording } = await runArtifactChecks({
+      noAudio: options.noAudio,
       recording: publishedRecording,
       neBytes,
       pdfSource,
@@ -732,15 +754,21 @@ export async function runStudioRender(
     const manifest = await baseManifest(plan, runtimeMode, renderClock.kind, audioHash, planHash, {
       neBytes: neBytes.byteLength,
       neHash: await sha256Hex(neBytes),
-      audioFileName,
-      audioMimeType: publishedAudioBlob.type,
+      audioFileName: files.audio?.name ?? null,
+      audioMimeType: publishedAudioBlob?.type ?? null,
       recordingDurationMs: artifactRecording.duration,
       finalWorkspaceHash: semantics.finalWorkspaceHash,
     });
+    const bundle = { neBlob: files.ne, recording: publishedRecording };
+    const artifacts: StudioRunArtifacts =
+      publishedAudioBlob && files.audio
+        ? { ...bundle, audioBlob: publishedAudioBlob, audioFileName: files.audio.name }
+        : bundle;
 
     return {
       report: {
         outcome,
+        noAudio: options.noAudio || undefined,
         planSlug: plan.lesson.slug,
         runtimeMode,
         clock: renderClock.kind,
@@ -754,9 +782,7 @@ export async function runStudioRender(
       },
       manifest,
       semantics,
-      artifacts: passed
-        ? { neBlob, audioBlob: publishedAudioBlob, audioFileName, recording: publishedRecording }
-        : null,
+      artifacts: passed ? artifacts : null,
     };
   } catch (error) {
     const failed = await failedResult(
@@ -839,13 +865,14 @@ async function baseManifest(
 
   return {
     manifestVersion: 2,
+    noAudio: audioHash === null || undefined,
     planSlug: plan.lesson.slug,
     planTitle: plan.lesson.title,
     planHash,
     seed: plan.seed,
     workspaceHash: await hashWorkspaceFiles(plan.workspace.files),
-    narrationAudioHash: audioHash ?? "unfetched",
-    narrationMimeType: plan.narration.mimeType,
+    narrationAudioHash: audioHash,
+    narrationMimeType: audioHash === null ? null : plan.narration.mimeType,
     captionsHash: await sha256HexOfJson(plan.narration.captions),
     runtimeKind: plan.runtime.kind,
     runtimeMode,

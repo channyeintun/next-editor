@@ -8,7 +8,7 @@ import type { StudioRuntime } from "../plan";
 import { previewCommandTarget, previewExpectationMismatches } from "../previewExpectation";
 import { resolveStudioTarget } from "../targets";
 import type { StudioDriver, StudioDriverDeps } from "./index";
-import { isCoveredAt, pointAndRest, roundPoint, type StudioPointer } from "./pointer";
+import { areaAim, pointAndRest, type StudioPointer } from "./pointer";
 import { RECORDER_ASSIGNS_TIMESTAMP } from "./recorderTimestamp";
 
 /**
@@ -86,38 +86,37 @@ export async function previewAimPoint(
   };
 }
 
-// An element at most this tall is a line of something — a heading, a label, a
-// button, a field — and is pointed at from underneath. Taller, it is a region
-// (a card, a list, an image), and the pointer goes to the middle of it.
-const PREVIEW_LINE_MAX_HEIGHT_PX = 64;
-
 // How long a preview.point waits between looks for an element that is not
 // mounted yet.
 const PREVIEW_POINT_RETRY_MS = 100;
 
-/**
- * Where the pointer rests to point at a preview element (`preview.point`), in
- * the preview's own viewport, or null when none of the element is on screen.
- *
- * The arrow's tip is its top-left corner and its body hangs down and to the
- * right, so a line is pointed at from just under the middle of its words: the
- * words stay readable. A region taller than a line is pointed at in the middle
- * of the part of it that is in view.
- */
-export function previewPointAim(box: StudioPreviewTargetBox): { x: number; y: number } | null {
+/** Keep the visible part of the subject in preview viewport units. Use
+ * actual words instead of outlining the entire column around a heading. */
+export function previewPointArea(box: StudioPreviewTargetBox, requireWhole = false) {
   const content = box.content ?? box;
   const left = Math.max(0, content.left);
   const top = Math.max(0, content.top);
   const right = Math.min(box.viewportWidth, content.left + content.width);
   const bottom = Math.min(box.viewportHeight, content.top + content.height);
+  // A frame can identify a partly visible subject. A reading would pass
+  // over the wrong words if we stretched it across just the visible part.
+  if (
+    requireWhole &&
+    (left !== content.left ||
+      top !== content.top ||
+      right < content.left + content.width ||
+      bottom < content.top + content.height)
+  )
+    return null;
   if (right <= left || bottom <= top) {
     return null;
   }
-  const x = (left + right) / 2;
-  const under = content.top + content.height + 2;
-  return content.height <= PREVIEW_LINE_MAX_HEIGHT_PX && under <= box.viewportHeight
-    ? { x, y: under }
-    : { x, y: (top + bottom) / 2 };
+  return {
+    left: left / box.viewportWidth,
+    top: top / box.viewportHeight,
+    width: (right - left) / box.viewportWidth,
+    height: (bottom - top) / box.viewportHeight,
+  };
 }
 
 export function nodeRuntimeCommands(
@@ -294,7 +293,7 @@ export function nodeRuntimeCommands(
       return { acknowledgement };
     },
 
-    async pointPreview({ target, durationMs, timeoutMs }) {
+    async pointPreview({ target, reading, durationMs, timeoutMs }) {
       requireNodeRuntime("preview.point");
       const described = `preview element "${target.value}"`;
       const deadlineAt = performance.now() + timeoutMs;
@@ -337,8 +336,12 @@ export function nodeRuntimeCommands(
         }
       }
 
-      const inFrame = previewPointAim(box);
-      if (!frame || !inFrame) {
+      const area = previewPointArea(box, !!reading);
+      if (!frame || !area) {
+        if (reading)
+          throw new StudioActionError(
+            `Reveal the whole phrase in the ${described} with preview.scroll before reading it.`,
+          );
         // Pointing at something the viewer cannot see teaches nothing, so this
         // fails the render rather than skipping, the way a console line that
         // scrolled away does.
@@ -346,24 +349,16 @@ export function nodeRuntimeCommands(
           `The ${described} is hidden or scrolled out of the preview's view — add a preview.scroll before the point so it is on screen`,
         );
       }
-      const surface = frame;
-      const scaleX = box.viewportWidth > 0 ? 1 / box.viewportWidth : 0;
-      const scaleY = box.viewportHeight > 0 ? 1 / box.viewportHeight : 0;
-      // The frame can still be settling into its dock, so its box is read on
-      // every step; the element's place inside it was measured once.
-      const aim = () => {
-        const rect = surface.getBoundingClientRect();
-        return {
-          x: rect.left + inFrame.x * scaleX * rect.width,
-          y: rect.top + inFrame.y * scaleY * rect.height,
-        };
-      };
-      if (isCoveredAt(roundPoint(aim()), surface)) {
-        throw new StudioActionError(
-          `The ${described} is covered on screen — is a slide or the whiteboard open over the preview?`,
-        );
-      }
-      const { travelMs } = await pointAndRest(pointer, { aim, surface, durationMs, signal, clock });
+      const { travelMs } = await pointAndRest(pointer, {
+        reading,
+        aim: areaAim(frame, area, `The ${described}`),
+        surface: frame,
+        durationMs,
+        signal,
+        clock,
+        exact: true,
+        area,
+      });
       return { testId: target.value, travelMs };
     },
 

@@ -6,7 +6,10 @@ import type {
   Recording,
 } from "../core/src";
 import { editScreenClips, withScreenTrack } from "../core/src/screenClips";
-import type { RecordingTrackName } from "../core/src/machine/recordingAssembly";
+import {
+  buildMediaTrackMetadata,
+  type RecordingTrackName,
+} from "../core/src/machine/recordingAssembly";
 import { getRrwebReplayLead } from "../core/src/utils/previewReplayLead";
 import { buildRecordingClusters } from "../core/src/utils/recordingClusters";
 
@@ -249,11 +252,26 @@ export function retimeRecordingForSpanEdits(
       )
     : recording.screenClips;
   const audioBlob = options.audioBlob ?? recording.audioBlob;
-  const tracks = recording.tracks?.map((track) => ({
+  const tracks: Recording["tracks"] = recording.tracks?.map((track) => ({
     ...track,
     durationMs: duration,
     ...(track.kind === "audio" && options.audioBlob ? { mimeType: options.audioBlob.type } : {}),
   }));
+  // A silent rehearsal can already have an explicit track list. The codec
+  // derives missing tracks only when that list is absent or empty.
+  if (
+    options.audioBlob?.size &&
+    tracks?.length &&
+    !tracks.some((track) => track.kind === "audio")
+  ) {
+    tracks.push(
+      buildMediaTrackMetadata("audio", duration, {
+        mimeType: options.audioBlob.type,
+        startOffsetMs: recording.audioStartOffsetMs ?? 0,
+        source: recording.audioSource,
+      }),
+    );
+  }
 
   return {
     ...recording,

@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vite-plus/test";
 import type { Recording } from "../core/src";
+import { PDF_SHEET_TARGET } from "../core/src/pdf";
 import { getRrwebReplayLead } from "../core/src/utils/previewReplayLead";
 import {
   mapTimeThroughSpanEdits,
@@ -118,6 +119,46 @@ function makeRecording(): Recording {
 }
 
 describe("retimeRecording", () => {
+  it("keeps a reading pointer and its PDF highlight together when voicing a silent rehearsal", () => {
+    const recording = makeRecording();
+    recording.tracks = [{ id: "editor", kind: "editor", durationMs: recording.duration }];
+    const area = { left: 0.1, top: 0.2, width: 0.4, height: 0.05 };
+    const target = {
+      id: PDF_SHEET_TARGET,
+      rect: { left: 0, top: 0, width: 500, height: 800 },
+      x: 150,
+      y: 180,
+      focusArea: area,
+      reading: { progress: 0.5 },
+    };
+    recording.cursorEvents = [
+      { timestamp: 2000, x: 150, y: 180, visible: true, pointing: "rest", target },
+    ];
+    const highlights = [
+      { page: 1, x: area.left, y: area.top, width: area.width, height: area.height },
+    ];
+    const view = { isOpen: true, page: 1, zoom: 1, x: 0, y: 0, sourceIndex: 0 };
+    recording.pdfEvents = [
+      { ...view, timestamp: 2000, highlights },
+      { ...view, timestamp: 4000, zoom: 2, highlightsIndex: 0 },
+    ];
+    const retimed = retimeRecordingForSpanEdits(
+      recording,
+      [{ oldStart: 1000, oldEnd: 3000, newDurationMs: 2600 }],
+      { audioBlob: new Blob(["voice"], { type: "audio/ogg" }) },
+    );
+    expect(retimed.cursorEvents).toEqual([{ ...recording.cursorEvents[0], timestamp: 2300 }]);
+    expect(retimed.pdfEvents).toEqual([
+      { ...view, timestamp: 2300, highlights },
+      { ...view, timestamp: 4600, zoom: 2, highlightsIndex: 0 },
+    ]);
+    expect(recording.cursorEvents[0].timestamp).toBe(2000);
+    expect(retimed.tracks).toEqual([
+      { id: "editor", kind: "editor", durationMs: 10600 },
+      { id: "audio", kind: "audio", durationMs: 10600, startOffsetMs: 0, mimeType: "audio/ogg" },
+    ]);
+  });
+
   it("maps and unmaps timestamps cleanly across longer and shorter replacements", () => {
     const edits: TimelineSpanEdit[] = [
       { oldStart: 1000, oldEnd: 3000, newDurationMs: 3000 }, // +1000ms

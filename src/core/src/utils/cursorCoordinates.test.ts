@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
+import { withTeachingPoint } from "./teachingPointer";
 import { registerCursorCellAnchor } from "./cursorCellAnchors";
 import {
   CURSOR_REPLAY_SCALE_ATTRIBUTE,
@@ -58,6 +59,62 @@ describe("cursorCoordinates", () => {
         rect: { left: 100, top: 50, width: 400, height: 300 },
       },
     });
+  });
+
+  it("fits an outlined subject to the learner's control and hides it when the control goes away", () => {
+    const label = document.createElement("button");
+    label.setAttribute("data-cursor-replay-target", "preview-browser-tab");
+    document.body.append(label);
+    mockRect(label, { left: 100, top: 50, width: 100, height: 50 });
+    const pointer = createCursorPositionFromClientPoint({
+      clientX: 135,
+      clientY: 85,
+      visible: true,
+      targetElement: label,
+    });
+    const area = { left: 0.1, top: 0.2, width: 0.5, height: 0.5 };
+    const rest = withTeachingPoint(pointer, { area });
+    mockRect(label, { left: 40, top: 20, width: 200, height: 80 });
+    expect(resolveCursorViewportPosition(rest)).toEqual({
+      x: 110,
+      y: 76,
+      emphasis: { left: -50, top: -40, width: 100, height: 40 },
+    });
+    for (const invalid of [{ left: -1 }, { width: 1 }, { top: NaN }, { height: 0 }]) {
+      expect(
+        resolveCursorViewportPosition(
+          withTeachingPoint(pointer, { area: { ...area, ...invalid } }),
+        ),
+      ).toBeNull();
+    }
+    label.remove();
+    expect(resolveCursorViewportPosition(rest)).toBeNull();
+  });
+
+  it("moves only the right edge of a reading and recomputes it after a resize", () => {
+    const slide = document.createElement("div");
+    slide.setAttribute("data-cursor-replay-target", "slide-content");
+    document.body.append(slide);
+    mockRect(slide, { left: 100, top: 50, width: 800, height: 400 });
+    const anchor = createCursorPositionFromClientPoint({
+      clientX: 380,
+      clientY: 210,
+      visible: true,
+      targetElement: slide,
+    });
+    const resolve = (progress: number) =>
+      resolveCursorViewportPosition(
+        withTeachingPoint(anchor, {
+          area: { left: 0.125, top: 0.25, width: 0.5, height: 0.125 },
+          reading: { progress },
+        }),
+      );
+    expect(resolve(0)).toMatchObject({ x: 200, y: 200, emphasis: { width: 0 } });
+    expect(resolve(0.75)).toMatchObject({ x: 500, y: 200, emphasis: { left: -300, width: 300 } });
+    mockRect(slide, { left: 20, top: 30, width: 400, height: 200 });
+    expect(resolve(0.75)).toMatchObject({ x: 220, y: 105, emphasis: { left: -150, width: 150 } });
+    expect(resolve(1)).toMatchObject({ x: 270, y: 105, emphasis: { left: -200, width: 200 } });
+    for (const bad of [NaN, -0.4, 1.1, Infinity]) expect(resolve(bad)).toBeNull();
   });
 
   it("resolves a recorded relative point against the current target size", () => {

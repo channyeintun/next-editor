@@ -81,14 +81,21 @@ describe("loadLessonNarration", () => {
     const narration = await loadLessonNarration(NE_URL, new AbortController().signal);
 
     expect(narration).toEqual(decoded(24_000));
-    expect(fetchMock).toHaveBeenCalledWith("blob:next-editor/audio");
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual(["blob:next-editor/audio"]);
     expect(bytesOf(0)).toBe("sibling");
   });
 
-  it("is null when the lesson has no narration", async () => {
-    loaderSettles({ recording: {} });
+  it("skips audio requests and decoding for a captioned test render without narration", async () => {
+    const fetchMock = vi.fn<typeof fetch>();
+    vi.stubGlobal("fetch", fetchMock);
+    loaderSettles({
+      recording: {
+        captions: [{ id: "en", language: "en", cues: [{ start: 10, end: 100, text: "Pine." }] }],
+      },
+    });
 
     expect(await loadLessonNarration(NE_URL, new AbortController().signal)).toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
     expect(decodeVoiceAudio).not.toHaveBeenCalled();
   });
 

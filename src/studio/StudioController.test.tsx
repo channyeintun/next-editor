@@ -122,6 +122,13 @@ vi.mock("./inPageDirector", () => ({
   },
   synthesizeNarrationAhead: studio.narrateAhead,
 }));
+vi.mock("./buildTestRender", () => ({
+  buildTestRender: async (script: { lesson: unknown; runtime: unknown }) => ({
+    plan: { lesson: script.lesson, runtime: script.runtime },
+    narration: null,
+    warnings: [],
+  }),
+}));
 vi.mock("./runStudioRender", () => ({
   runStudioRender: studio.runRender,
   WAITING_FOR_VISIBLE_TAB_PHASE: "waiting-for-visible-tab",
@@ -765,6 +772,44 @@ describe("StudioController run history", () => {
       },
     } as unknown as Awaited<ReturnType<typeof runStudioRender>>;
   }
+
+  it("tests any language without a voice, screen capture, or a draft action", async () => {
+    studio.searchParams = new URLSearchParams("plan=burmese-script");
+    studio.screenCapture = true;
+    const run = passingRun("silent");
+    run.report.noAudio = true;
+    run.artifacts = { neBlob: new Blob(), recording: run.artifacts!.recording };
+    studio.runRender.mockResolvedValueOnce(run);
+    try {
+      renderController(await freshStudioController());
+      expect(startButton()).toBeDisabled();
+      fireEvent.click(screen.getByRole("button", { name: "Test without audio" }));
+      await waitFor(() =>
+        expect(screen.getByRole("button", { name: "Download test bundle" })).toBeEnabled(),
+      );
+      expect(studio.runRender.mock.calls[0]?.[3]).toMatchObject({ noAudio: true });
+      expect(studio.loadScript).toHaveBeenCalledWith("burmese-script", { latest: true });
+      expect(studio.acquireDisplay).not.toHaveBeenCalled();
+      expect(studio.synthesizePocket).not.toHaveBeenCalled();
+      expect(screen.queryByRole("button", { name: /create draft|replace published/i })).toBeNull();
+    } finally {
+      studio.screenCapture = false;
+    }
+  });
+
+  it("keeps estimated timing out of the next narrated comparison", async () => {
+    const run = passingRun("silent");
+    run.report.noAudio = true;
+    studio.runRender.mockResolvedValueOnce(run).mockResolvedValueOnce(passingRun("spoken"));
+    renderController(await freshStudioController());
+    fireEvent.click(screen.getByRole("button", { name: "Test without audio" }));
+    await waitFor(() => expect(window.__NEXT_EDITOR_STUDIO__?.runs).toHaveLength(1));
+    fireEvent.click(startButton());
+    await waitFor(() => expect(window.__NEXT_EDITOR_STUDIO__?.runs).toHaveLength(2));
+    expect(window.__NEXT_EDITOR_STUDIO__?.comparison).toBeNull();
+    expect(studio.runRender.mock.calls[1]?.[3]).toHaveProperty("narration");
+    expect(screen.getByRole("button", { name: /Create draft/ })).toBeEnabled();
+  });
 
   it("offers the newest run's bundle and keeps the earlier run's report and semantics", async () => {
     const first = passingRun("first");

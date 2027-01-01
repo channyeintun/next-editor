@@ -1,3 +1,6 @@
+import { readingSchema, type Reading } from "./reading";
+import { pdfSequenceIssue } from "./pdfCues";
+import { focusSpotSchema, focusRegionSchema, surfacePointTargetSchema } from "./focusArea";
 import { pdfActionFields, studioPdfSchema, usesPdf } from "./pdf";
 import * as z from "zod";
 import { parseAsmPlaygroundRunResult } from "../runtime/asmPlayground/types";
@@ -9,6 +12,7 @@ import { parsePythonPlaygroundRunResult } from "../runtime/pythonPlayground/type
 import { parseRustPlaygroundRunResult } from "../runtime/rustPlayground/types";
 import { parseZigPlaygroundRunResult } from "../runtime/zigPlayground/types";
 import { totalTypingDurationMs } from "./cadence";
+import { editorPointIssues } from "./editorPoint";
 import { pinnedRunFixtureShapeIssue } from "./fixtureRuns";
 import {
   actionContractIssues,
@@ -113,6 +117,16 @@ export const selectionAnchorSchema = z.object({
   occurrence: z.number().int().min(1).default(1),
 });
 export type SelectionAnchor = z.infer<typeof selectionAnchorSchema>;
+
+/** A point lands at the first visible character of the exact match. */
+export const editorPointTargetSchema = selectionAnchorSchema.extend({
+  file: z.string().min(1),
+  text: selectionAnchorSchema.shape.text.regex(
+    /\S/,
+    "Point at code containing a visible character",
+  ),
+});
+export type EditorPointTarget = z.infer<typeof editorPointTargetSchema>;
 
 /**
  * One pre-compiled typing burst: wait `delayMs` since the previous chunk, then
@@ -275,6 +289,27 @@ const editorTypeActionSchema = planActionBase.extend({
   chunks: z.array(typingChunkSchema).min(1),
 });
 
+const pointTiming = {
+  /** Maximum travel time, including any approach during a pause in speech. */
+  durationMs: positiveMs,
+  /** Word onset. Equal to the start when there is no room for an approach. */
+  arriveByMs: nonNegativeMs.optional(),
+};
+
+const readingPointTiming = { ...pointTiming, reading: readingSchema.optional() };
+
+const editorPointActionSchema = planActionBase.extend({
+  type: z.literal("editor.point"),
+  target: editorPointTargetSchema,
+  ...readingPointTiming,
+});
+
+const surfacePointActionSchema = planActionBase.extend({
+  type: z.literal("surface.point"),
+  target: surfacePointTargetSchema,
+  ...readingPointTiming,
+});
+
 /**
  * A console line to point at: the `occurrence`-th line containing `text` in
  * the latest run's output (one line — the text never spans a line break).
@@ -296,14 +331,11 @@ const consolePointActionSchema = planActionBase.extend({
   type: z.literal("console.point"),
   target: consoleLineTargetSchema,
   /** Travel budget toward the line; the driver moves for what the distance needs. */
-  durationMs: positiveMs,
+  ...readingPointTiming,
 });
 
 /** A spot on the slide that is showing, as fractions of its width and height. */
-export const slidePointTargetSchema = z.object({
-  x: z.number().finite().min(0).max(1),
-  y: z.number().finite().min(0).max(1),
-});
+export const slidePointTargetSchema = z.union([focusSpotSchema, focusRegionSchema]);
 export type SlidePointTarget = z.infer<typeof slidePointTargetSchema>;
 
 /** An asset on the whiteboard, by its id in `whiteboardAssets`. */
@@ -314,19 +346,19 @@ const previewPointActionSchema = planActionBase.extend({
   type: z.literal("preview.point"),
   target: studioPreviewTargetSchema,
   /** Travel budget toward the element, as for `console.point`. */
-  durationMs: positiveMs,
+  ...readingPointTiming,
 });
 
 const slidePointActionSchema = planActionBase.extend({
   type: z.literal("slide.point"),
   target: slidePointTargetSchema,
-  durationMs: positiveMs,
+  ...readingPointTiming,
 });
 
 const whiteboardPointActionSchema = planActionBase.extend({
   type: z.literal("whiteboard.point"),
   target: whiteboardPointTargetSchema,
-  durationMs: positiveMs,
+  ...readingPointTiming,
 });
 
 const editorSelectActionSchema = planActionBase.extend({
@@ -395,6 +427,19 @@ const pdfShowActionSchema = planActionBase.extend({
   type: z.literal("pdf.show"),
   ...fields["pdf.show"],
 });
+const pdfPointActionSchema = planActionBase.extend({
+  type: z.literal("pdf.point"),
+  ...fields["pdf.point"],
+  ...pointTiming,
+});
+const pdfHighlightActionSchema = planActionBase.extend({
+  type: z.literal("pdf.highlight"),
+  ...fields["pdf.highlight"],
+});
+const pdfClearActionSchema = planActionBase.extend({
+  type: z.literal("pdf.clear"),
+  ...fields["pdf.clear"],
+});
 const pdfCloseActionSchema = planActionBase.extend({ type: z.literal("pdf.close") });
 const slideShowActionSchema = planActionBase.extend({
   type: z.literal("slide.show"),
@@ -433,6 +478,8 @@ export const studioPlanActionSchema = z.discriminatedUnion("type", [
   cursorMoveActionSchema,
   editorTypeActionSchema,
   editorSelectActionSchema,
+  editorPointActionSchema,
+  surfacePointActionSchema,
   consolePointActionSchema,
   runtimeRunActionSchema,
   runtimeStartActionSchema,
@@ -446,6 +493,9 @@ export const studioPlanActionSchema = z.discriminatedUnion("type", [
   previewRouteActionSchema,
   previewPointActionSchema,
   pdfShowActionSchema,
+  pdfPointActionSchema,
+  pdfHighlightActionSchema,
+  pdfClearActionSchema,
   pdfCloseActionSchema,
   slideShowActionSchema,
   slideCloseActionSchema,
@@ -459,19 +509,13 @@ export const studioPlanActionSchema = z.discriminatedUnion("type", [
 export type StudioPlanAction = z.infer<typeof studioPlanActionSchema>;
 export type StudioPlanActionType = StudioPlanAction["type"];
 
-/**
- * The fields that decide how long an action keeps the Performer busy. Every
- * plan action is one; the Director builds one from a script action's
- * materialized chunks/durations (script/actionTiming.ts) before the plan exists.
- */
-/**
- * The gestures an author writes for the pointer itself: it travels to what the
- * narration is about — a line of output, an element in the preview, a spot on
- * a slide, an asset on the whiteboard — and rests there. No click.
- */
+/** Authored points travel to the subject of the narration and rest without clicking. */
 export const STUDIO_POINT_ACTION_TYPES = [
+  "editor.point",
+  "surface.point",
   "console.point",
   "preview.point",
+  "pdf.point",
   "slide.point",
   "whiteboard.point",
 ] as const;
@@ -483,9 +527,19 @@ export function isPointActionType(type: string): type is StudioPointActionType {
   return POINT_ACTION_TYPES.has(type);
 }
 
+/**
+ * The fields that decide how long an action keeps the Performer busy. Every
+ * plan action is one. The Director builds one from a script action's
+ * materialized chunks/durations (script/actionTiming.ts) before the plan exists.
+ */
 export type StudioActionTiming =
   | { type: "editor.type"; chunks: readonly TypingChunk[] }
-  | { type: "editor.select" | StudioPointActionType; durationMs: number }
+  | {
+      type: "editor.select" | StudioPointActionType;
+      durationMs: number;
+      reading?: Reading;
+      at?: number;
+    }
   | { type: "whiteboard.apply"; upsertIds: readonly string[]; drawMs: number }
   | {
       type: Exclude<
@@ -498,7 +552,7 @@ export type StudioActionTiming =
  * How long an action keeps the sequential Performer busy before it can
  * acknowledge — the one rule behind the overlap gate, the Performer's
  * deadline and the Director's busy windows. Typing spends its chunk delays, a
- * select its drag-glide duration, pointing at a console line its travel
+ * select its drag-glide duration, a point its travel
  * budget, and a drawn whiteboard apply one 20 fps frame per drawn step;
  * every other action owns its waits inside its timeout.
  */
@@ -507,11 +561,16 @@ export function planActionBusyMs(action: StudioActionTiming): number {
     case "editor.type":
       return totalTypingDurationMs(action.chunks);
     case "editor.select":
+    case "editor.point":
+    case "surface.point":
     case "console.point":
     case "preview.point":
+    case "pdf.point":
     case "slide.point":
     case "whiteboard.point":
-      return action.durationMs;
+      return action.reading?.length && action.at !== undefined
+        ? Math.max(action.durationMs, action.reading.at(-1)!.endMs - action.at)
+        : action.durationMs;
     case "whiteboard.apply":
       return whiteboardDrawDurationMs(action.upsertIds.length, action.drawMs);
     default:
@@ -1131,6 +1190,8 @@ function planPinnedReferences(action: StudioPlanAction): PinnedReference[] {
       return [{ id: action.id, kind: "file", value: action.path, verb: "types into" }];
     case "editor.select":
       return [{ id: action.id, kind: "file", value: action.path, verb: "selects in" }];
+    case "editor.point":
+      return [{ id: action.id, kind: "file", value: action.target.file, verb: "points into" }];
     case "slide.show":
       return [{ id: action.id, kind: "slide", value: action.slideId }];
     case "whiteboard.apply":
@@ -1187,12 +1248,19 @@ export const studioPlanSchema = z
     actions: z.array(studioPlanActionSchema).min(1),
   })
   .superRefine((plan, ctx) => {
-    if (!plan.pdf && usesPdf(plan.actions))
-      ctx.addIssue({ code: "custom", message: "PDF actions require a pinned PDF" });
+    if (usesPdf(plan.actions)) {
+      const message = plan.pdf
+        ? pdfSequenceIssue(plan.actions)
+        : "PDF actions require a pinned PDF";
+      if (message) ctx.addIssue({ code: "custom", message });
+    }
     for (const message of runtimeContractIssues(plan.workspace, plan.runtime, plan.actions)) {
       ctx.addIssue({ code: "custom", message });
     }
     for (const message of actionContractIssues(plan.actions)) {
+      ctx.addIssue({ code: "custom", message });
+    }
+    for (const message of editorPointIssues(plan.workspace.files, plan.actions)) {
       ctx.addIssue({ code: "custom", message });
     }
 
@@ -1256,6 +1324,28 @@ export const studioPlanSchema = z
     // can finish is an impossible overlap (§5).
     for (let i = 0; i < plan.actions.length; i++) {
       const action = plan.actions[i];
+      if (
+        "arriveByMs" in action &&
+        action.arriveByMs !== undefined &&
+        (action.arriveByMs < action.at || action.arriveByMs > action.at + action.durationMs)
+      ) {
+        ctx.addIssue({
+          code: "custom",
+          message: `Point "${action.id}" must arrive within its travel budget`,
+          params: { timeline: true },
+        });
+      }
+      if (
+        "reading" in action &&
+        action.reading?.length &&
+        (action.arriveByMs !== action.reading[0].startMs ||
+          action.reading.at(-1)!.endMs > plan.narration.expectedDurationMs)
+      ) {
+        ctx.addIssue({
+          code: "custom",
+          message: `Reading "${action.id}" must start on the marked word and end during the narration`,
+        });
+      }
       const busyMs = planActionBusyMs(action);
       if (busyMs === 0) continue;
       const next = plan.actions[i + 1];

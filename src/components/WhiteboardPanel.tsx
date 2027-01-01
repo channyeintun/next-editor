@@ -19,6 +19,8 @@ import {
 } from "../core/src/utils/cursorCellAnchors";
 import LessonPanel from "./LessonPanel";
 import { WHITEBOARD_CANVAS_TARGET_ID, createWhiteboardSceneAnchor } from "./whiteboardSceneAnchor";
+import { useWhiteboardTeachingView } from "./useWhiteboardTeachingView";
+import { notifyCursorLayoutChange } from "../core/src/utils/cursorLayout";
 
 // Before any canvas mounts: Excalidraw reads where its fonts are, and which
 // faces each family has, when it first loads a scene's fonts.
@@ -116,10 +118,20 @@ export default function WhiteboardPanel({
     handleExcalidrawChange,
     markCanvasSynced,
   } = useWhiteboardContext();
-  const { usesPlaybackModel, isInPlaybackSession } = useNextEditorMetadata((m) => ({
+  const { usesPlaybackModel, isInPlaybackSession, recording } = useNextEditorMetadata((m) => ({
     usesPlaybackModel: m.usesPlaybackModel,
     isInPlaybackSession: m.isInPlaybackSession,
+    recording: m.isInPlaybackSession ? m.currentRecording : null,
   }));
+  const canvasSurfaceRef = useRef<HTMLDivElement>(null);
+  // On a seek, the panel can be measured before Excalidraw has loaded
+  // its initial view. Fit only once the canvas can accept the adjustment.
+  const [loadedSurface, setLoadedSurface] = useState<HTMLDivElement | null>(null);
+  const { view: teachingView, guided } = useWhiteboardTeachingView(
+    loadedSurface,
+    recording,
+    scene.view,
+  );
   const collaboration = useOptionalCollaboration();
   // The viewer's playback view is read without subscribing: a pan fires onChange every frame,
   // and nothing needs to re-render when it is taken over. It is released only when the
@@ -135,7 +147,7 @@ export default function WhiteboardPanel({
   const [initialView] = useState(
     () =>
       planWhiteboardCanvasView(
-        scene.view,
+        teachingView,
         store.getSnapshot().context.playbackViewerView,
         isInPlaybackSession,
       ).view,
@@ -155,7 +167,7 @@ export default function WhiteboardPanel({
   useEffect(() => {
     if (!apiRef.current || (!usesPlaybackModel && sceneUpdateSource === "canvas")) return;
     const { view, applyView } = planWhiteboardCanvasView(
-      scene.view,
+      teachingView,
       store.getSnapshot().context.playbackViewerView,
       isInPlaybackSession,
     );
@@ -175,7 +187,15 @@ export default function WhiteboardPanel({
         scene.elements,
       );
     }
-  }, [scene, sceneUpdateSource, usesPlaybackModel, isInPlaybackSession, store, markCanvasSynced]);
+  }, [
+    scene,
+    teachingView,
+    sceneUpdateSource,
+    usesPlaybackModel,
+    isInPlaybackSession,
+    store,
+    markCanvasSynced,
+  ]);
 
   // Fit the text the canvas holds, for text that never passed through
   // toExcalidrawElements at its current measurement: text fitted before
@@ -241,7 +261,6 @@ export default function WhiteboardPanel({
   // effect, so the cleanup runs after CodeEditor has dropped `inert`.
   // A pointer recorded over the board is kept as a point of the drawing, not a
   // pixel offset (whiteboardSceneAnchor), so it needs the canvas's live view.
-  const canvasSurfaceRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const surface = canvasSurfaceRef.current;
     if (!isOpen || !surface) return;
@@ -302,6 +321,7 @@ export default function WhiteboardPanel({
         role="region"
         aria-label="Whiteboard drawing"
         data-cursor-replay-target={WHITEBOARD_CANVAS_TARGET_ID}
+        data-teaching-board={guided || undefined}
         className="relative isolate flex-1 [&_.default-sidebar-trigger]:hidden"
         onPointerDownCapture={() => collaboration?.stopFollowing("local-whiteboard-input")}
         onWheelCapture={() => collaboration?.stopFollowing("local-whiteboard-input")}
@@ -345,6 +365,7 @@ export default function WhiteboardPanel({
             };
             const isLoadReport = !canvasLoadedRef.current;
             canvasLoadedRef.current = true;
+            if (isLoadReport) setLoadedSurface(canvasSurfaceRef.current);
             scheduleCanvasRefit();
             if (isInPlaybackSession) {
               store.trigger.observePlaybackCanvasView({
@@ -367,6 +388,7 @@ export default function WhiteboardPanel({
               // records whiteboard events only while recording.
               return;
             }
+            if (guided && loadedSurface) notifyCursorLayoutChange(loadedSurface);
             if (isLoadReport) {
               // Loading tidies the scene the same way updateScene does (see
               // markCanvasSynced), so it is the baseline, not an edit.
@@ -375,7 +397,9 @@ export default function WhiteboardPanel({
             }
             handleExcalidrawChange(
               elements as unknown as WhiteboardElementJSON[],
-              view,
+              // A fit on pause is local to this display. Feeding it back
+              // as an edit would prevent fitting the next screen size.
+              guided && !store.getSnapshot().context.playbackViewerView ? scene.view : view,
               contentReadOnly,
             );
           }}

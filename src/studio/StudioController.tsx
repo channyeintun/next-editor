@@ -42,6 +42,7 @@ import {
   type StudioAutomationDeps,
 } from "./automation";
 import { describeDraftDescription, describeDraftProvenance } from "./draftProvenance";
+import { buildTestRender } from "./buildTestRender";
 import { buildPlanFromScript, synthesizeNarrationAhead } from "./inPageDirector";
 import { importNarrationAudio } from "./narrationPack/audioImport";
 import {
@@ -617,13 +618,14 @@ export default function StudioController() {
    * parse, a locale the provider cannot speak, and the provider's own
    * requirements.
    */
-  const narrationVoiceOf = (slug: string) => {
-    const usable = lessonUsabilityOf(lessons, slug, provider);
+  const renderSetupOf = (slug: string, noAudio = false) => {
+    const usable = lessonUsabilityOf(lessons, slug, noAudio ? null : provider);
     if ("error" in usable) throw new Error(usable.error);
     const { source } = usable;
     let voiceProfile: VoiceProfile | undefined;
     let voiceName: string | null = null;
     let voiceKind: StudioRunEntry["voiceKind"] = null;
+    if (noAudio) return { source, voiceProfile, voiceName, voiceKind };
     if (provider === "voxcpm2") {
       if (!studioCapabilities.burmeseVoxCpm2) {
         throw new Error("Burmese · VoxCPM2 (Modal) is not enabled for this user");
@@ -690,7 +692,7 @@ export default function StudioController() {
 
   /** A lesson's script and its voice, for the passes that may wait for the script first. */
   const narrationSetupOf = async (slug: string, options?: StudioLessonLoadOptions) => {
-    const { source, voiceProfile } = narrationVoiceOf(slug);
+    const { source, voiceProfile } = renderSetupOf(slug);
     const { script } = await loadLessonScript(source, options);
     return { script, voiceProfile };
   };
@@ -706,7 +708,12 @@ export default function StudioController() {
   const renderLesson = async (
     slug: string,
     screenStream?: MediaStream | null,
-    options: { runtimeMode?: StudioRuntimeMode; speed?: RenderSpeed; ownLaunch?: boolean } = {},
+    options: {
+      runtimeMode?: StudioRuntimeMode;
+      speed?: RenderSpeed;
+      ownLaunch?: boolean;
+      noAudio?: boolean;
+    } = {},
   ): Promise<LessonRenderAttempt> => {
     if (runningRef.current) {
       return {
@@ -721,7 +728,8 @@ export default function StudioController() {
     let warnings: string[] = [];
     // Captured once: the provider select is disabled while rendering, but the
     // finally below must refresh the account this render actually used.
-    const renderProvider = provider;
+    const noAudio = options.noAudio === true;
+    const renderProvider = noAudio ? null : provider;
     // The report's wall time covers synthesis and compilation, not just the performance.
     const startedAt = { iso: new Date().toISOString(), performanceNowMs: performance.now() };
     setRunning(true);
@@ -748,7 +756,7 @@ export default function StudioController() {
     try {
       // Everything checkable without a network round trip fails here, before
       // the screen picker below opens for a render that cannot run.
-      const { source, voiceProfile, voiceName, voiceKind } = narrationVoiceOf(slug);
+      const { source, voiceProfile, voiceName, voiceKind } = renderSetupOf(slug, noAudio);
       setBuildWarnings([]);
 
       // Opt-in screen capture must be acquired here — the FIRST await in the
@@ -760,7 +768,7 @@ export default function StudioController() {
       // saves the video via onScreenRecordingReady (saveScreenRecordingLocally).
       if (screenStream !== undefined) {
         acquiredScreenStream = screenStream ?? undefined;
-      } else if (screenRecordingEnabled && isScreenSupported) {
+      } else if (!noAudio && screenRecordingEnabled && isScreenSupported) {
         try {
           acquiredScreenStream = await acquireDisplayStream(true);
         } catch (error) {
@@ -773,18 +781,22 @@ export default function StudioController() {
       // open performs the script as it is published now. Its identity is the
       // one this render performs, whatever the lesson list names by the time
       // it ends.
-      const { id: loadedId, script } = await loadLessonScript(source, { latest: true });
+      const { id: loadedId, script } = noAudio
+        ? await source.load({ latest: true })
+        : await loadLessonScript(source, { latest: true });
       const sourceRevision = sourceRevisionOf(slug, importedScripts, loadedId);
 
       // The in-page Director: per-dialog synthesis (cached; seeded where the
       // provider allows), joint scheduling, stitching, compilation.
-      const built = await buildPlanFromScript(script, {
-        onPhase: reportPhase,
-        voiceProfile,
-        audioVerifier: audioVerifierOf(audioVerification, script.lesson.locale),
-      });
+      const built = noAudio
+        ? await buildTestRender(script, { onPhase: reportPhase })
+        : await buildPlanFromScript(script, {
+            onPhase: reportPhase,
+            voiceProfile,
+            audioVerifier: audioVerifierOf(audioVerification, script.lesson.locale),
+          });
       const plan = built.plan;
-      const narrationProvider = narrationProviderLabel(renderProvider);
+      const narrationProvider = renderProvider ? narrationProviderLabel(renderProvider) : null;
       warnings = built.warnings;
       setBuildWarnings(built.warnings);
       const mode: StudioRuntimeMode =
@@ -834,7 +846,9 @@ export default function StudioController() {
         },
         {
           startedAt,
-          narration: built.narration,
+          ...(built.narration === null
+            ? { noAudio: true as const }
+            : { narration: built.narration }),
           pdfSource: built.pdfSource,
           screenStream: acquiredScreenStream,
           speed: options.speed ?? (options.ownLaunch ? checkboxSpeed : requestedSpeed),
@@ -860,20 +874,25 @@ export default function StudioController() {
       // a repeatability baseline and must never overwrite the last passing one.
       if (result.semantics && result.report.outcome === "passed") {
         // Baseline selection and the same-plan rule (STUDIO-04) live in checkRepeatability.
+        // Estimated timings have their own baseline. A rehearsal cannot replace a narrated take.
+        const baselineKey = noAudio ? `test:${plan.lesson.slug}` : plan.lesson.slug;
         const repeatability = checkRepeatability(
-          runHistory.slice(0, -1).map((run) => ({
-            mode: run.mode,
-            outcome: run.result.report.outcome,
-            semantics: run.result.semantics,
-          })),
+          runHistory
+            .slice(0, -1)
+            .filter((run) => !!run.result.report.noAudio === noAudio)
+            .map((run) => ({
+              mode: run.mode,
+              outcome: run.result.report.outcome,
+              semantics: run.result.semantics,
+            })),
           mode,
           result.semantics,
-          readStoredSemantics(plan.lesson.slug, mode),
+          readStoredSemantics(baselineKey, mode),
         );
         nextComparison = repeatability.comparison;
         setComparison(repeatability.comparison);
         setBaselineNote(repeatability.baselineNote);
-        storeSemantics(plan.lesson.slug, mode, result.semantics);
+        storeSemantics(baselineKey, mode, result.semantics);
       }
       patchStudioWindowHandle({
         runs: handleRunsOf(runHistory),
@@ -1025,7 +1044,7 @@ export default function StudioController() {
   // ready panel. Before that, renderLesson would read the mount-time defaults.
   // It also waits for the lesson list to be read or to fail, never for a
   // script: an unknown lesson or an unreadable list then fails at once.
-  const waitingFor = studioWaitingFor({
+  const readiness = {
     lessons: lessons.status,
     authLoading,
     capabilitiesLoading: studioCapabilitiesLoading,
@@ -1036,7 +1055,9 @@ export default function StudioController() {
     howardServerReported: howardServer !== HOWARD_SERVER_NOT_REPORTED,
     voxCpm2LocalServerReported: voxCpm2LocalServer !== VOXCPM2_LOCAL_SERVER_NOT_REPORTED,
     rajVerificationWaiting: verification.waitingForRaj,
-  });
+  };
+  const waitingFor = studioWaitingFor(readiness);
+  const noAudioWaitingFor = studioWaitingFor(readiness, true);
   // A render, unlike a resume, also needs AthanLab able to buy narration now:
   // its Start stays disabled until then. Howard's stays disabled until its
   // server has named a model, and Raj verification waits for its model too.
@@ -1080,16 +1101,16 @@ export default function StudioController() {
   // From the lesson list, never from the script: Start render stays enabled
   // for a published script that will not parse, and the click reports why.
   // An imported one that does not parse is known not to, and says so here.
-  const lessonErrorOf = (slug: string): string | null => {
-    const usable = lessonUsabilityOf(lessons, slug, provider);
-    return "error" in usable ? usable.error : null;
+  const lessonErrorOf = (slug: string, noAudio = false): string | null => {
+    const usable = lessonUsabilityOf(lessons, slug, noAudio ? null : provider);
+    if ("error" in usable) return usable.error;
+    return usable.source.localPdf && usable.source.localPdf !== localBookDigest
+      ? "Choose the original PDF in the Render tab."
+      : null;
   };
   const startBlockedReasonOf = (slug: string) => {
     return (
       lessonErrorOf(slug) ??
-      (sources[slug]?.localPdf && sources[slug].localPdf !== localBookDigest
-        ? "Choose the original PDF in the Render tab."
-        : null) ??
       (narrationImportRunning ? NARRATION_IMPORT_RUNNING : null) ??
       (provider === "athanlab" && !athanLabReadiness.ready
         ? (athanLabReadiness.reason ?? ATHANLAB_NOT_REPORTED.reason)
@@ -1101,6 +1122,10 @@ export default function StudioController() {
     );
   };
   const startBlockedReason = startBlockedReasonOf(planSlug);
+  const testBlockedReasonOf = (slug: string) =>
+    lessonErrorOf(slug, true) ??
+    (voiceTask.recording ? "Finish recording the narrator voice first." : null);
+  const testBlockedReason = testBlockedReasonOf(planSlug);
   // What also keeps Start render disabled, without a line of its own under it:
   // the narrator voice panel says these itself.
   const voiceBlockedReason =
@@ -1149,7 +1174,7 @@ export default function StudioController() {
   // balance stops it too. One that already ran may have every lesson narrated
   // (its own narration pass can be what emptied the balance): resuming it buys
   // nothing for those, and narration it does still need fails at its first
-  // dialog with AthanLab's own refusal (narrationVoiceOf). Likewise a new
+  // dialog with AthanLab's own refusal (renderSetupOf). Likewise a new
   // workflow needs the Howard server (and Raj when selected)
   // answering, where a resumed one may find its narration kept.
   const workflowBlockedReason =
@@ -1176,13 +1201,15 @@ export default function StudioController() {
   useLayoutEffect(() => {
     automationDepsRef.current = {
       waitingFor,
+      noAudioWaitingFor,
       // Read when asked: a render or a workflow started a moment ago has not
       // re-rendered yet.
       get busy() {
         return runningRef.current || workflow.isRunning();
       },
       renderBlockedReason: startBlockedReason ?? voiceBlockedReason,
-      renderBlockedReasonOf: (slug) => startBlockedReasonOf(slug) ?? voiceBlockedReason,
+      renderBlockedReasonOf: (slug, noAudio) =>
+        noAudio ? testBlockedReasonOf(slug) : (startBlockedReasonOf(slug) ?? voiceBlockedReason),
       workflowBlockedReason,
       workflowResumeBlockedReason,
       signedIn: userId !== null,
@@ -1201,10 +1228,10 @@ export default function StudioController() {
       // Each call says its own launch: what it leaves out is the lesson's
       // default mode and the checkbox's speed, not what an earlier call put
       // in the URL.
-      render: ({ slug, runtimeMode, speed }) => {
+      render: ({ slug, runtimeMode, speed, noAudio }) => {
         selectLesson(slug, { runtimeMode, speed });
         // Null: nobody is at the page to answer the screen picker.
-        void renderLesson(slug, null, { runtimeMode, speed, ownLaunch: true });
+        void renderLesson(slug, null, { runtimeMode, speed, ownLaunch: true, noAudio });
       },
       latestRun: () => {
         const entry = runHistory.at(-1);
@@ -1276,7 +1303,8 @@ export default function StudioController() {
 
   // One surface at a time: while the draft upload is open, the render console
   // steps aside entirely instead of stacking a modal on top of a panel.
-  if (showDraftModal && artifacts && activeRun) {
+  const canUpload = !!artifacts && !report?.noAudio;
+  if (showDraftModal && canUpload && activeRun) {
     // The standard authenticated upload flow: R2 media + a D1 draft row.
     // Publishing remains a separate owner action in the lessons UI
     // (docs/agent-lesson-production.md §10). The description pre-fills only
@@ -1478,6 +1506,20 @@ export default function StudioController() {
               disabled={busy}
             />
           )}
+          <div className="mt-3 flex items-center gap-3 border-b border-slate-700 pb-3">
+            <button
+              type="button"
+              onClick={() => void renderLesson(planSlug, null, { noAudio: true })}
+              disabled={busy || !!testBlockedReason}
+              aria-describedby="studio-test-description"
+              className="shrink-0 rounded-md bg-[#222d3b] px-3 py-1.5 text-[12px] font-semibold text-[#8db8ef] transition-colors hover:bg-[#2a3a4d] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Test without audio
+            </button>
+            <p id="studio-test-description" className="text-[12px] leading-4 text-slate-400">
+              {testBlockedReason ?? "Uses estimated timing. Skips narration and screen capture."}
+            </p>
+          </div>
           <div className="mt-2">
             <select
               value={provider}
@@ -1627,6 +1669,12 @@ export default function StudioController() {
             </p>
           ) : null}
 
+          {report?.noAudio && (
+            <p className="mt-3 text-[12px] text-sky-200">
+              Test render without audio. Render with narration to check spoken timing or create a
+              draft.
+            </p>
+          )}
           <div className="mt-3 flex flex-wrap gap-2">
             <button
               type="button"
@@ -1639,7 +1687,7 @@ export default function StudioController() {
               }
               className="rounded-md bg-[#173925] px-3 py-1.5 font-bold uppercase tracking-[0.04em] text-[#58d88d] transition-colors hover:bg-[#1f4a31] disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {runHistory.length === 0 ? "Start render" : "Render again"}
+              {runHistory.length === 0 || report?.noAudio ? "Start render" : "Render again"}
             </button>
             <button
               type="button"
@@ -1647,9 +1695,9 @@ export default function StudioController() {
               disabled={!artifacts}
               className="rounded-md bg-[#222d3b] px-3 py-1.5 font-bold uppercase tracking-[0.04em] text-[#8db8ef] transition-colors hover:bg-[#2a3a4d] disabled:cursor-not-allowed disabled:opacity-50"
             >
-              Download bundle
+              {report?.noAudio ? "Download test bundle" : "Download bundle"}
             </button>
-            {artifacts && activeRun ? (
+            {canUpload && activeRun ? (
               <ReplacePublishedLesson title={activeRun.title} artifacts={artifacts} />
             ) : null}
             {report && !artifacts ? (
@@ -1661,7 +1709,7 @@ export default function StudioController() {
                 Download report
               </button>
             ) : null}
-            {artifacts ? (
+            {canUpload ? (
               <button
                 ref={draftButtonRef}
                 type="button"

@@ -1,35 +1,22 @@
-import { existsSync, readFileSync } from "node:fs";
+import { unzipSync } from "fflate";
+import { compileWithEstimatedNarration, estimateByTokens } from "./script/estimatedCompile";
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import YAML from "yaml";
 import { describe, expect, it } from "vite-plus/test";
-import { buildBundle, zipDrift } from "../../scripts/build-lesson-script-skill";
+import { buildBundle, buildZip, SKILL_DIR } from "../../scripts/build-lesson-script-skill";
 import { CRITIC_VERSION, PERSONA_GUIDE_VERSION } from "./script/critic";
 import { parseLessonScript } from "./script/schema";
 import { studioPlanActionSchema, type StudioLessonType, type StudioRuntimeKind } from "./plan";
 import { RUNTIME_KIND_FOR_LESSON } from "./runtimeContract";
 
-/**
- * The distributed `share/lesson-script-skill/` bundle is a self-contained
- * contract external agents follow without the repo. This test is the anti-fork
- * guard the review (SKILL-01) asked for: it proves every advertised lesson type
- * is authorable, that the reference's runtime matrix and action catalog are
- * derived from the schema, and that the checked-in bundle equals the generator's
- * output (so no one hand-edits it back into a stale fork).
- */
-
 const ROOT = resolve(__dirname, "../..");
-const readBundle = (relative: string) =>
-  readFileSync(resolve(ROOT, "share/lesson-script-skill", relative), "utf8");
-const reference = readBundle("references/lesson-script-authoring.md");
-const persona = readBundle("references/studio-persona.md");
-const distributedSkill = readBundle("SKILL.md");
+const bundle = buildBundle();
+const reference = bundle["references/lesson-script-authoring.md"];
+const persona = bundle["references/studio-persona.md"];
+const inRepoSkill = readFileSync(resolve(ROOT, SKILL_DIR, "SKILL.md"), "utf8");
 const canonicalReference = readFileSync(resolve(ROOT, "docs/lesson-script-authoring.md"), "utf8");
 const canonicalPersona = readFileSync(resolve(ROOT, "docs/studio-persona.md"), "utf8");
-// The Claude Code skill is local to installations that still carry it.
-const localPath = resolve(ROOT, ".claude/skills/lesson-script/SKILL.md");
-const inRepoSkill = existsSync(localPath) ? readFileSync(localPath, "utf8") : undefined;
-const agentSkills =
-  inRepoSkill === undefined ? [distributedSkill] : [inRepoSkill, distributedSkill];
 
 /** The action types agents author. The compiler derives cursor.moveTo and runtime.expandDock. */
 const schemaActionTypes = studioPlanActionSchema.options.map(
@@ -292,6 +279,15 @@ function parseActionCatalog(markdown: string): string[] {
 }
 
 describe("lesson-script skill bundle contract (SKILL-01)", () => {
+  it("distinguishes a silent test from narrated review in the skill and the exported guide", () => {
+    for (const guide of [inRepoSkill, bundle["SKILL.md"], canonicalReference, reference]) {
+      expect(guide).toContain("Test without audio");
+      expect(guide).toContain("Start render");
+      expect(guide).toMatch(/estimat/i);
+    }
+    expect(inRepoSkill).toContain("--no-audio");
+  });
+
   it("parses one minimal example per advertised lesson type", () => {
     const lessonTypes = Object.keys(RUNTIME_KIND_FOR_LESSON) as StudioLessonType[];
     const failed = lessonTypes.filter((lessonType) => {
@@ -306,7 +302,7 @@ describe("lesson-script skill bundle contract (SKILL-01)", () => {
   });
 
   it("parses the bundled rust-borrow.yaml example", () => {
-    const yaml = YAML.parse(readBundle("examples/rust-borrow.yaml"));
+    const yaml = YAML.parse(bundle["examples/rust-borrow.yaml"]);
     expect(() => parseLessonScript(yaml)).not.toThrow();
   });
 
@@ -364,44 +360,110 @@ describe("lesson-script skill bundle contract (SKILL-01)", () => {
     expect(persona).not.toMatch(/\b(?:docs|src|scripts)\//);
   });
 
-  it.runIf(inRepoSkill !== undefined)(
-    "never instructs the in-repo agent to launch a background dev server",
-    () => {
-      expect(inRepoSkill).not.toMatch(/bun run dev.*\(background\)/);
-      expect(inRepoSkill).toMatch(/Never launch `bun run dev` in the background/);
-    },
-  );
-
-  it("documents Studio's automatic recording buffers in the available agent skills", () => {
-    for (const skill of agentSkills) {
-      expect(skill).toMatch(/two quiet seconds before the first dialog/);
-      expect(skill).toMatch(/after the final dialog\/action/);
+  it("resolves every local skill link in the checkout and the portable ZIP", () => {
+    const files = unzipSync(buildZip());
+    const links = (text: string) =>
+      Array.from(text.matchAll(/\]\(([^)]+)\)/g), (match) => match[1]);
+    for (const path of links(inRepoSkill)) {
+      expect(readFileSync(resolve(ROOT, SKILL_DIR, path), "utf8").length).toBeGreaterThan(0);
     }
+    const entry = new TextDecoder().decode(files["lesson-script/SKILL.md"]);
+    expect(entry).toBe(bundle["SKILL.md"]);
+    for (const path of links(entry)) expect(files[`lesson-script/${path}`]).toBeDefined();
   });
 
-  it("documents editor.select in the available agent skills", () => {
-    for (const skill of agentSkills) {
-      expect(skill).toMatch(/`editor\.select` drag-highlights/);
-      expect(skill).toMatch(/matched byte-for-byte/);
-    }
+  it("guides attention from a slide to a workspace control, app state, code and back", () => {
+    const script = parseLessonScript(YAML.parse(bundle["examples/follow-the-count.yaml"]));
+    const { plan } = compileWithEstimatedNarration(script, estimateByTokens);
+    const gestures = plan.actions.filter((action) => "arriveByMs" in action);
+    expect(gestures.map((action) => action.type)).toEqual([
+      "slide.point",
+      "slide.point",
+      "slide.point",
+      "surface.point",
+      "preview.point",
+      "preview.point",
+      "preview.point",
+      "preview.point",
+      "editor.point",
+      "editor.point",
+      "preview.point",
+    ]);
+    const readings = gestures.filter((a) => "reading" in a && a.reading);
+    expect(readings.map((a) => a.id)).toEqual(["read-heading", "button", "read-code"]);
+    expect(gestures[1]).toMatchObject({ target: { width: 0.08, height: 0.166 } });
+    expect(gestures[3]).toMatchObject({ target: { id: "preview-browser-tab" } });
+    expect(
+      gestures.every(
+        (action) =>
+          "arriveByMs" in action &&
+          action.arriveByMs !== undefined &&
+          action.at < action.arriveByMs,
+      ),
+    ).toBe(true);
+    expect(plan.actions.filter((a) => a.type === "preview.click")).toHaveLength(1);
+    expect(
+      plan.actions.filter((a) => a.type === "expect.preview").map((a) => a.textContains),
+    ).toEqual(["4", "5", "12"]);
+  });
+
+  it("follows the same phrase from the board into console output", () => {
+    const script = parseLessonScript(YAML.parse(bundle["examples/which-quotes.yaml"]));
+    const { plan } = compileWithEstimatedNarration(script, estimateByTokens);
+    const readings = plan.actions.filter((action) => "reading" in action && action.reading);
+    expect(readings.map((action) => action.type)).toEqual(["whiteboard.point", "console.point"]);
+    expect(readings[0]).toMatchObject({ target: { assetId: "words" } });
+    expect(readings[1]).toMatchObject({ target: { text: "One more guest" } });
+    expect(plan.actions.at(-1)).toMatchObject({ type: "editor.point", target: { text: '")' } });
+  });
+
+  it("compiles the skill's walkthrough from a PDF to code and printed output", () => {
+    const script = parseLessonScript(YAML.parse(bundle["examples/point-and-highlight.yaml"]));
+    const { plan } = compileWithEstimatedNarration(script, estimateByTokens);
+    const gestures = plan.actions.filter((a) => "arriveByMs" in a);
+    expect(gestures.map((action) => action.id)).toEqual([
+      "read-question",
+      "first",
+      "second",
+      "list",
+      "number",
+      "answer",
+      "hand-off",
+    ]);
+    expect(
+      gestures.every(
+        (action) =>
+          "arriveByMs" in action &&
+          action.arriveByMs !== undefined &&
+          action.at < action.arriveByMs,
+      ),
+    ).toBe(true);
+    expect(plan.actions.some((action) => action.type === "runtime.collapseDock")).toBe(false);
+    const prediction = plan.narration.captions.cues.find((cue) => cue.text === "Make your guess.");
+    const runClick = plan.actions.find((action) => action.id === "cursor-run");
+    expect(runClick?.at).toBeGreaterThan(prediction!.end);
+    expect(plan.actions.map((action) => action.type)).toEqual(
+      expect.arrayContaining([
+        "pdf.show",
+        "pdf.point",
+        "pdf.highlight",
+        "pdf.clear",
+        "pdf.close",
+        "editor.point",
+        "console.point",
+      ]),
+    );
+  });
+
+  it("documents Studio's recording buffers and distinguishes pointing from selection", () => {
+    expect(inRepoSkill).toMatch(/two quiet seconds before the first dialog/);
+    expect(inRepoSkill).toMatch(/after the final dialog\/action/);
+    expect(inRepoSkill).toContain("`editor.point`");
+    expect(inRepoSkill).toContain("`editor.select` drag-highlights");
+    expect(inRepoSkill).toContain("matched byte-for-byte");
   });
 
   it("gives the long authoring reference a contents index", () => {
     expect(reference).toMatch(/^## Contents$/m);
-  });
-
-  it("matches the generator output — the bundle is regenerated, not hand-forked", () => {
-    const stale = buildBundle()
-      .filter((artifact) => readFileSync(resolve(ROOT, artifact.path), "utf8") !== artifact.content)
-      .map((artifact) => artifact.path);
-    // Stale entries mean: run bun scripts/build-lesson-script-skill.ts
-    expect(stale).toEqual([]);
-  });
-
-  // The archive is the artifact people actually download. Hand-zipping let it fall
-  // three days behind the directory, shipping an action catalog the importer had
-  // already moved past. It is gitignored, so an absent archive is not drift.
-  it("ships an archive that matches the bundle", () => {
-    expect(zipDrift()).toEqual([]);
   });
 });

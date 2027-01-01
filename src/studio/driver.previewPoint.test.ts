@@ -3,7 +3,8 @@ import { RECORDED_CURSOR_VISIBILITY_EVENT } from "../core/src/utils/recordedCurs
 import type { StudioPreviewTargetBox } from "../utils/iframeStudioCommandBridge";
 import { createStudioDriver, type StudioDriverDeps } from "./driver";
 import { REAL_RENDER_CLOCK } from "./renderClock";
-import { previewPointAim } from "./driver/nodeRuntime";
+import { teachingPointOf } from "../core/src/utils/teachingPointer";
+import { previewPointArea } from "./driver/nodeRuntime";
 
 vi.mock("../monaco", () => ({
   monaco: {},
@@ -12,10 +13,10 @@ vi.mock("../monaco", () => ({
 
 const VIEWPORT = { viewportWidth: 800, viewportHeight: 600 };
 
-describe("previewPointAim", () => {
-  it("points from just under the middle of a line's words", () => {
+describe("previewPointArea", () => {
+  it("outlines the words and leaves the rest of the line alone", () => {
     expect(
-      previewPointAim({
+      previewPointArea({
         left: 0,
         top: 100,
         width: 600,
@@ -23,40 +24,50 @@ describe("previewPointAim", () => {
         ...VIEWPORT,
         content: { left: 20, top: 104, width: 200, height: 32 },
       }),
-    ).toEqual({ x: 120, y: 138 });
+    ).toEqual({ left: 20 / 800, top: 104 / 600, width: 200 / 800, height: 32 / 600 });
   });
 
   it("uses the element's own box when it reports no content box", () => {
-    expect(previewPointAim({ left: 100, top: 100, width: 200, height: 40, ...VIEWPORT })).toEqual({
-      x: 200,
-      y: 142,
+    expect(previewPointArea({ left: 100, top: 100, width: 200, height: 40, ...VIEWPORT })).toEqual({
+      left: 100 / 800,
+      top: 100 / 600,
+      width: 200 / 800,
+      height: 40 / 600,
     });
   });
 
-  it("points at the middle of a region taller than a line", () => {
-    expect(previewPointAim({ left: 100, top: 100, width: 400, height: 300, ...VIEWPORT })).toEqual({
-      x: 300,
-      y: 250,
+  it("keeps the entire region for a taller target", () => {
+    expect(previewPointArea({ left: 100, top: 100, width: 400, height: 300, ...VIEWPORT })).toEqual(
+      {
+        left: 100 / 800,
+        top: 100 / 600,
+        width: 400 / 800,
+        height: 300 / 600,
+      },
+    );
+  });
+
+  it("clips a region at the fold", () => {
+    expect(previewPointArea({ left: 0, top: 400, width: 800, height: 600, ...VIEWPORT })).toEqual({
+      left: 0,
+      top: 400 / 600,
+      width: 800 / 800,
+      height: 200 / 600,
     });
   });
 
-  it("points at the middle of the visible part of a region below the fold", () => {
-    expect(previewPointAim({ left: 0, top: 400, width: 800, height: 600, ...VIEWPORT })).toEqual({
-      x: 400,
-      y: 500,
-    });
-  });
-
-  it("points at the middle of a line whose underside would leave the viewport", () => {
-    expect(previewPointAim({ left: 0, top: 570, width: 100, height: 30, ...VIEWPORT })).toEqual({
-      x: 50,
-      y: 585,
+  it("includes the last line at the edge of a viewport", () => {
+    expect(previewPointArea({ left: 0, top: 570, width: 100, height: 30, ...VIEWPORT })).toEqual({
+      left: 0,
+      top: 570 / 600,
+      width: 100 / 800,
+      height: 30 / 600,
     });
   });
 
   it("has no aim for an element off screen or without size", () => {
-    expect(previewPointAim({ left: 0, top: 700, width: 100, height: 30, ...VIEWPORT })).toBeNull();
-    expect(previewPointAim({ left: 100, top: 100, width: 0, height: 0, ...VIEWPORT })).toBeNull();
+    expect(previewPointArea({ left: 0, top: 700, width: 100, height: 30, ...VIEWPORT })).toBeNull();
+    expect(previewPointArea({ left: 100, top: 100, width: 0, height: 0, ...VIEWPORT })).toBeNull();
   });
 });
 
@@ -184,7 +195,9 @@ describe("StudioDriver pointPreview", () => {
   });
 
   it("asks the bridge where the element is and reveals the pointer under its words", async () => {
-    mountPreviewFrame();
+    const frame = mountPreviewFrame();
+    const rest = vi.fn<(point: ReturnType<typeof teachingPointOf>) => void>();
+    frame.addEventListener("pointermove", (event) => rest(teachingPointOf(event)));
     const { driver, executeCommand } = makeDriver();
 
     const result = await driver.pointPreview({ ...POINT, timeoutMs: 1_000 });
@@ -193,10 +206,11 @@ describe("StudioDriver pointPreview", () => {
       { type: "inspect", target: { testId: "title" } },
       expect.anything(),
     );
-    // (120, 138) in the 800×600 page, scaled into the 400×300 frame at (500, 100).
+    // (120, 136) in the 800×600 page, scaled into the 400×300 frame at (500, 100).
     expect(visibility.filter((entry) => entry.visible)).toEqual([
-      { x: 560, y: 169, visible: true },
+      { x: 560, y: 168, visible: true },
     ]);
+    expect(rest).toHaveBeenLastCalledWith({ area: previewPointArea(TITLE_BOX) });
     expect(result).toEqual({ testId: "title", travelMs: 0 });
   });
 
@@ -208,6 +222,24 @@ describe("StudioDriver pointPreview", () => {
     await expect(driver.pointPreview({ ...POINT, timeoutMs: 1_000 })).rejects.toThrow(
       /scrolled out of the preview's view/,
     );
+  });
+
+  it("asks the author to reveal a clipped phrase before sweeping across it", async () => {
+    mountPreviewFrame();
+    const { driver, executeCommand } = makeDriver();
+    executeCommand.mockResolvedValue(
+      inspected({
+        ...TITLE_BOX,
+        content: { left: 10, top: 580, width: 200, height: 50 },
+      }),
+    );
+    await expect(
+      driver.pointPreview({
+        ...POINT,
+        timeoutMs: 1000,
+        reading: [{ startMs: 30, endMs: 120, edge: 1 }],
+      }),
+    ).rejects.toThrow(/whole phrase.*preview.scroll/);
   });
 
   it("keeps looking for a missing element, then fails with the bridge's reason", async () => {

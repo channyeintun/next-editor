@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vite-plus/test";
+import { POINTER_AIM_MIN_MS } from "../core/src/utils/pointerMotion";
 import type { StudioDriver } from "./driver";
-import { RENDER_CANCELLED_MESSAGE, StudioActionError, abortableSleep } from "./async";
+import {
+  CURSOR_STEP_MS,
+  RENDER_CANCELLED_MESSAGE,
+  StudioActionError,
+  abortableSleep,
+} from "./async";
 import { parseStudioPlan, type StudioPlan, type StudioPlanAction } from "./plan";
 import { actionAwaitsRuntimeStart, performPlan, performsInBackground } from "./performer";
 import { createVirtualRenderClock } from "./renderClock";
@@ -27,6 +33,14 @@ function makePlan(overrides?: { failRun?: boolean }): {
     async selectRange({ path, selection }) {
       calls.push(`select:${path}:${selection.text}`);
       return { path };
+    },
+    async pointEditor({ target }) {
+      calls.push(`point-editor:${target.file}:${target.text}:${target.occurrence}`);
+      return {};
+    },
+    async pointSurface({ target }) {
+      calls.push(`point-surface:${target.id}`);
+      return {};
     },
     async pointConsole({ target }) {
       calls.push(`point:${target.text}`);
@@ -79,10 +93,8 @@ function makePlan(overrides?: { failRun?: boolean }): {
       calls.push(`preview-expect:${actionId}`);
       return { actionId };
     },
-    async showPdf({ page }) {
-      return { page };
-    },
-    async closePdf() {
+    async applyPdf(action) {
+      calls.push(action.type);
       return {};
     },
     async showSlide({ slideId }) {
@@ -281,7 +293,49 @@ describe("performPlan", () => {
     expect(moves[0].durationMs).toBeGreaterThan(500);
   });
 
-  it("dispatches an editor.select through the driver with its resolved range", async () => {
+  it("aims for the marked word even after a delay, keeping normal motion without a lead", async () => {
+    const { plan: base, driver } = makePlan();
+    const durations: number[] = [];
+    driver.pointEditor = async ({ durationMs }) => {
+      durations.push(durationMs);
+      return {};
+    };
+    const gesture = {
+      type: "editor.point",
+      durationMs: 800,
+      target: { file: "main.go", text: "main" },
+    };
+    const plan = parseStudioPlan({
+      ...base,
+      actions: [
+        { ...gesture, id: "lead", at: 0, arriveByMs: 480 },
+        { ...gesture, id: "onset", at: 900, arriveByMs: 900 },
+        { ...gesture, id: "rush", at: 1800, arriveByMs: 1810 },
+      ],
+    });
+    const renderClock = createVirtualRenderClock();
+    const controller = new AbortController();
+    const origin = renderClock.perfNow();
+    await renderClock.sleep(100, controller.signal);
+    const result = await performPlan({
+      plan,
+      driver,
+      renderClock,
+      clock: { nowMs: () => renderClock.perfNow() - origin },
+      signal: controller.signal,
+      abort: () => controller.abort(),
+    });
+    expect(result.status).toBe("completed");
+    expect(durations).toEqual([480 - 100 - 2 * CURSOR_STEP_MS, 800, POINTER_AIM_MIN_MS]);
+    expect(() =>
+      parseStudioPlan({
+        ...base,
+        actions: [{ ...gesture, id: "impossible", at: 0, arriveByMs: 900 }],
+      }),
+    ).toThrow(/within its travel budget/);
+  });
+
+  it("dispatches a selection and a separate point at code to the driver", async () => {
     const { calls, driver } = makePlan();
     const plan = parseStudioPlan({
       schemaVersion: 1,
@@ -315,6 +369,13 @@ describe("performPlan", () => {
           selection: { text: "func main()", occurrence: 1 },
           durationMs: 400,
         },
+        {
+          id: "entry",
+          type: "editor.point",
+          at: 500,
+          target: { file: "main.go", text: "main", occurrence: 2 },
+          durationMs: 800,
+        },
       ],
     });
     const controller = new AbortController();
@@ -328,7 +389,11 @@ describe("performPlan", () => {
     });
 
     expect(result.status).toBe("completed");
-    expect(calls).toEqual(["open:main.go", "select:main.go:func main()"]);
+    expect(calls).toEqual([
+      "open:main.go",
+      "select:main.go:func main()",
+      "point-editor:main.go:main:2",
+    ]);
   });
 
   it("fails closed: a failing action aborts and skips the rest", async () => {
@@ -853,6 +918,7 @@ describe("actionAwaitsRuntimeStart", () => {
       "workspace.openFile",
       "editor.type",
       "editor.select",
+      "editor.point",
       "slide.show",
       "slide.close",
       "whiteboard.apply",

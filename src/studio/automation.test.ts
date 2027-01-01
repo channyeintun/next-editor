@@ -38,6 +38,7 @@ function fakeStudio(overrides: Partial<StudioAutomationDeps> = {}) {
   const starts: { fresh?: NewWorkflowInput; options?: WorkflowStartOptions }[] = [];
   const studio: StudioAutomationDeps = {
     waitingFor: null,
+    noAudioWaitingFor: null,
     busy: false,
     renderBlockedReason: null,
     renderBlockedReasonOf: () => null,
@@ -134,6 +135,21 @@ describe("studioWaitingFor", () => {
     howardServerReported: false,
   };
 
+  it("skips only narration setup for a test without audio", () => {
+    const pending: StudioReadiness = {
+      ...ready,
+      provider: "athanlab",
+      narratorVoiceReported: false,
+      rajVerificationWaiting: true,
+    };
+    expect(studioWaitingFor(pending, true)).toBeNull();
+    expect(studioWaitingFor({ ...pending, lessons: "loading" }, true)).toContain("lessons");
+    expect(studioWaitingFor({ ...pending, authLoading: true }, true)).toContain("sign-in");
+    expect(studioWaitingFor({ ...pending, capabilitiesLoading: true }, true)).toContain(
+      "capabilities",
+    );
+  });
+
   it("names what the studio still waits for, and nothing once ready", () => {
     expect(studioWaitingFor(ready)).toBeNull();
     expect(studioWaitingFor({ ...ready, lessons: "loading" })).toBe(
@@ -190,6 +206,35 @@ describe("createStudioAutomation", () => {
   });
 
   describe("startRender", () => {
+    it("tests without waiting for a provider and keeps normal starts blocked", () => {
+      const { studio, automation } = fakeStudio({
+        waitingFor: "your AthanLab setup",
+        renderBlockedReasonOf: (slug, noAudio) =>
+          slug === "missing" ? "Unknown lesson" : noAudio ? null : "Voice required",
+      });
+      expect(automation.status()).toMatchObject({ ready: false, noAudioWaitingFor: null });
+      expect(automation.startRender({ slug: "a", noAudio: true })).toEqual({ started: true });
+      expect(studio.render).toHaveBeenCalledWith(
+        expect.objectContaining({ slug: "a", noAudio: true }),
+      );
+      expect(automation.startRender({ slug: "a" })).toEqual({
+        refused: expect.stringContaining("AthanLab"),
+      });
+      expect(automation.startRender({ slug: "missing", noAudio: true })).toEqual({
+        refused: "Unknown lesson",
+      });
+      studio.busy = true;
+      expect(automation.startRender({ slug: "a", noAudio: true })).toEqual({
+        refused: expect.stringContaining("running"),
+      });
+      studio.busy = false;
+      studio.noAudioWaitingFor = "the lesson list";
+      expect(automation.startRender({ slug: "a", noAudio: true })).toEqual({
+        refused: expect.stringContaining("lesson list"),
+      });
+      expect(studio.render).toHaveBeenCalledTimes(1);
+    });
+
     it("starts the render the button starts", () => {
       const { studio, automation } = fakeStudio();
       expect(
@@ -221,6 +266,9 @@ describe("createStudioAutomation", () => {
       });
 
       const odd = fakeStudio();
+      expect(
+        odd.automation.startRender({ slug: "a", noAudio: "true" as unknown as boolean }),
+      ).toEqual({ refused: "noAudio must be a boolean." });
       expect(odd.automation.startRender({ slug: "a", speed: "warp" as unknown as "full" })).toEqual(
         { refused: 'Unknown speed "warp": expected full or real.' },
       );
@@ -235,6 +283,26 @@ describe("createStudioAutomation", () => {
   });
 
   describe("latestBundle", () => {
+    it("downloads only the recording and QA files for a silent test and refuses replacement", async () => {
+      const testRun = run();
+      testRun.report.noAudio = true;
+      testRun.manifest.noAudio = true;
+      testRun.artifacts = { neBlob: ARTIFACTS.neBlob, recording: ARTIFACTS.recording };
+      const { studio, automation } = fakeStudio({ latestRun: () => testRun });
+      const files = await automation.latestBundle();
+      expect(files?.map(({ name }) => name)).toEqual([
+        "test-go-error-values.ne",
+        "build-manifest.json",
+        "render-report.json",
+      ]);
+      for (const replace of [false, true]) {
+        expect(await automation.replacePublishedLesson({ lessonId: "l1", replace })).toEqual({
+          refused: expect.stringContaining("Render with narration"),
+        });
+      }
+      expect(studio.replacePublishedLesson).not.toHaveBeenCalled();
+    });
+
     it("hands over the newest passing run's four files as bytes", async () => {
       const { automation } = fakeStudio({ latestRun: () => run() });
       const files = await automation.latestBundle();

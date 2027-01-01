@@ -63,6 +63,8 @@ function checkEventTrack(
 
 export interface ArtifactCheckInput {
   pdfSource?: PdfDocument;
+  /** Silent test renders must have no narration or external media dependency. */
+  noAudio?: boolean;
   recording: Recording;
   /** The encoded `.ne` stream, decoded again to prove the artifact round-trips. */
   neBytes: Uint8Array;
@@ -92,6 +94,7 @@ export async function runArtifactChecks({
   plan,
   capturePreviewScreenshot,
   pdfSource,
+  noAudio,
   capture,
 }: ArtifactCheckInput): Promise<ArtifactCheckOutput> {
   const results: StudioCheckResult[] = [];
@@ -180,7 +183,8 @@ export async function runArtifactChecks({
 
   // tracks.required
   const trackKinds = new Set((artifactRecording.tracks ?? []).map((track) => track.kind));
-  const requiredKinds: RecordingTrackKind[] = ["editor", "audio", "workspace", "runtime", "cursor"];
+  const requiredKinds: RecordingTrackKind[] = ["editor", "workspace", "runtime", "cursor"];
+  if (!noAudio) requiredKinds.push("audio");
   if (usesPreview) {
     requiredKinds.push("preview");
   }
@@ -198,8 +202,8 @@ export async function runArtifactChecks({
       id: "pdf.views",
       ok,
       detail: ok
-        ? "PDF pages match the script"
-        : "Recorded PDF or navigation differs from the script",
+        ? "PDF pages, highlights and pointer positions match the script"
+        : "Recorded PDF, navigation or page cues differ from the script",
     });
   }
   const missingKinds = requiredKinds.filter((kind) => !trackKinds.has(kind));
@@ -212,19 +216,37 @@ export async function runArtifactChecks({
         : `missing tracks: ${missingKinds.join(", ")}`,
   });
 
-  // audio.external — the encoded stream externalizes the blob to `audioFile`, so
-  // the decoded artifact proves external audio by `audioSource` + the reference.
-  const hasAudio =
-    artifactRecording.audioSource === "external" &&
-    (artifactRecording.audioBlob instanceof Blob || Boolean(artifactRecording.audioFile));
-  const audioOffset = artifactRecording.audioStartOffsetMs ?? 0;
-  results.push({
-    id: "audio.external",
-    ok: hasAudio && Number.isFinite(audioOffset) && audioOffset >= 0,
-    detail: hasAudio
-      ? `external audio attached, startOffset ${audioOffset}ms`
-      : "external audio missing from the recording",
-  });
+  if (noAudio) {
+    // A stale file reference would make the player look for a sibling on import.
+    const silent = !(
+      trackKinds.has("audio") ||
+      artifactRecording.audioSource ||
+      artifactRecording.audioBlob ||
+      artifactRecording.audioFile ||
+      artifactRecording.audioUrl
+    );
+    results.push({
+      id: "audio.silent",
+      ok: silent,
+      detail: silent
+        ? "Silent test render with estimated caption timing"
+        : "Test recording contains audio or a reference to external narration",
+    });
+  } else {
+    // The encoded stream externalizes the blob to `audioFile`, so
+    // the decoded artifact proves external audio by `audioSource` + the reference.
+    const hasAudio =
+      artifactRecording.audioSource === "external" &&
+      (artifactRecording.audioBlob instanceof Blob || Boolean(artifactRecording.audioFile));
+    const audioOffset = artifactRecording.audioStartOffsetMs ?? 0;
+    results.push({
+      id: "audio.external",
+      ok: hasAudio && Number.isFinite(audioOffset) && audioOffset >= 0,
+      detail: hasAudio
+        ? `external audio attached, startOffset ${audioOffset}ms`
+        : "external audio missing from the recording",
+    });
+  }
 
   // captions.attached — cue times monotonic and inside the recording
   const track = (artifactRecording.captions ?? []).find(
@@ -274,7 +296,7 @@ export async function runArtifactChecks({
   );
   if (capture) {
     results.push(
-      ...captureGateChecks({ recording, decoded, artifactRecording, observations: capture }),
+      ...captureGateChecks({ plan, recording, decoded, artifactRecording, observations: capture }),
     );
   }
 

@@ -223,6 +223,31 @@ describe("a take that uses a real-time device", () => {
     expect(sessionOf(actor).timeSource).toBe(time.source);
     actor.stop();
   });
+
+  it("skips the microphone for a silent take only and records no audio metadata", async () => {
+    const onMic = vi.fn<() => void>();
+    const machine = deviceMachine.provide({
+      actors: { audioRecording: fromCallback(() => onMic()) },
+    });
+    const time = createManualTimeSource();
+    const actor = startTake(new RecordingEditor(), { enableAudioRecording: true }, machine, {
+      skipMicrophone: true,
+      timeSource: time.source,
+    });
+    time.advance(1_200);
+    actor.send({ type: "STOP_RECORDING" });
+    await vi.waitFor(() => expect(actor.getSnapshot().matches("playback")).toBe(true));
+    const recording = actor.getSnapshot().context.recording!;
+    expect(recording.duration).toBe(1_200);
+    expect(recording.tracks?.some((track) => track.kind === "audio")).toBe(false);
+    expect(recording.audioSource).toBeUndefined();
+    expect(recording.audioBlob).toBeUndefined();
+    expect(onMic).not.toHaveBeenCalled();
+    actor.send({ type: "UNLOAD" });
+    actor.send({ type: "START_RECORDING" });
+    expect(onMic).toHaveBeenCalledOnce();
+    actor.stop();
+  });
 });
 
 describe("a narration file kept but not played", () => {

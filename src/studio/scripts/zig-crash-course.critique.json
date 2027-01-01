@@ -5,13 +5,13 @@
       "id": "register.read-aloud",
       "severity": "note",
       "sceneId": "slices",
-      "message": "Scene \"slices\" reads instead of talks — contract: \"it is\" → \"it's\" (persona guide v2)"
+      "message": "Scene \"slices\" reads instead of talks — contract: \"it is\" → \"it's\" (persona guide v3)"
     },
     {
       "id": "register.read-aloud",
       "severity": "note",
       "sceneId": "shapes",
-      "message": "Scene \"shapes\" reads instead of talks — contract: \"it is\" → \"it's\" (persona guide v2)"
+      "message": "Scene \"shapes\" reads instead of talks — contract: \"it is\" → \"it's\" (persona guide v3)"
     }
   ]
 }

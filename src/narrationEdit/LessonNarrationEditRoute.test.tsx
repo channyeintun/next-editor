@@ -291,7 +291,10 @@ describe("LessonNarrationEditRoute", () => {
     expect(screen.getByText(/Cannot edit this lesson/i)).toBeInTheDocument();
   });
 
-  it("updates lesson duration and retimes cues when regenerated audio is longer than the original slot", async () => {
+  it.each([true, false])("retimes a longer take (had narration %s)", async (hadNarration) => {
+    if (!hadNarration) {
+      state.recording = makeRecording({ audioBlob: undefined, audioFile: undefined });
+    }
     // 2.6s replacement on a 2.0s slot (+0.6s) should succeed and ripple the timeline!
     state.synthesizeTake.mockResolvedValue({
       samples: new Float32Array(24_000 * 2.6),
@@ -308,6 +311,9 @@ describe("LessonNarrationEditRoute", () => {
 
     const textarea = await screen.findByLabelText(/Narration script & subtitle/i);
     expect(textarea).toHaveValue("Original line one");
+    await waitFor(() =>
+      expect(Boolean(screen.queryByText(/No narration track yet/i))).toBe(!hadNarration),
+    );
 
     fireEvent.change(textarea, { target: { value: "Corrected longer narration line" } });
     expect(state.actions.addCaptionTrack).toHaveBeenCalled();
@@ -321,6 +327,8 @@ describe("LessonNarrationEditRoute", () => {
     await waitFor(() => {
       expect(state.actions.loadRecording).toHaveBeenCalled();
     });
+    expect(screen.queryByText(/No narration track yet/i)).not.toBeInTheDocument();
+    expect(Boolean(screen.queryByRole("button", { name: "Original audio" }))).toBe(hadNarration);
 
     const saveButton = screen.getByRole("button", { name: /Save changes/i });
     await waitFor(() => expect(saveButton).toBeEnabled());
@@ -333,6 +341,7 @@ describe("LessonNarrationEditRoute", () => {
 
     const savedArg = state.replaceLessonMedia.mock.calls[0][0];
     expect(savedArg.lessonId).toBe("lesson-1");
+    expect(savedArg.previousAudioFile).toBe(hadNarration ? "lesson-1-aaaa1111.ogg" : null);
     expect(savedArg.recording.captionFiles).toBeUndefined();
     expect(savedArg.recording.cameraBlob).toBeUndefined();
     // Lesson duration increased from 10_000ms to 10_600ms (+600ms).

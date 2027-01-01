@@ -16,7 +16,7 @@ import type { LessonScript } from "./schema";
 export const CRITIC_VERSION = 3;
 
 /** The docs/studio-persona.md version the notes cite. */
-export const PERSONA_GUIDE_VERSION = 2;
+export const PERSONA_GUIDE_VERSION = 3;
 
 export type CritiqueSeverity = "note" | "suggestion";
 
@@ -188,6 +188,7 @@ export function critiqueScript(
   const referencedMarks = new Set<string>();
   for (const scene of script.scenes) {
     for (const action of scene.actions) {
+      if ("readUntil" in action && action.readUntil) referencedMarks.add(action.readUntil);
       if ("mark" in action.at) {
         referencedMarks.add(action.at.mark);
       }

@@ -1,3 +1,4 @@
+import { followReading, resolveTeachingArea } from "./teachingPointer";
 import type {
   CursorCellAnchor,
   CursorTargetRect,
@@ -5,7 +6,7 @@ import type {
   CursorTweenEndpoint,
   MouseCursorPosition,
 } from "../cursor";
-import { getCursorCellAnchor } from "./cursorCellAnchors";
+import { getCursorCellAnchor, type CursorCellPosition } from "./cursorCellAnchors";
 
 export const CURSOR_REPLAY_TARGET_ATTRIBUTE = "data-cursor-replay-target";
 const CURSOR_REPLAY_VIEWPORT_TARGET_ID = "viewport";
@@ -48,10 +49,7 @@ interface CreateCursorPositionOptions {
   targetElement?: Element | null;
 }
 
-export interface CursorViewportPosition {
-  x: number;
-  y: number;
-}
+export type CursorViewportPosition = CursorCellPosition;
 
 function toFiniteNumber(value: number, fallback = 0): number {
   return Number.isFinite(value) ? value : fallback;
@@ -151,7 +149,7 @@ function findClosestReplayTarget(element: Element | null): ReplayTargetMatch | n
  * capture. Recorded ids come from loaded files, so a malformed one resolves to
  * no target instead of throwing inside that frame.
  */
-function findReplayTargetById(id: string, ownerDocument: Document): Element | null {
+export function findReplayTargetById(id: string, ownerDocument: Document): Element | null {
   try {
     return ownerDocument.querySelector(`[${CURSOR_REPLAY_TARGET_ATTRIBUTE}="${CSS.escape(id)}"]`);
   } catch {
@@ -250,6 +248,11 @@ function areCursorTargetsEqual(
     previous.x === next.x &&
     previous.y === next.y &&
     areTargetRectsEqual(previous.rect, next.rect) &&
+    areTargetRectsEqual(previous.focusArea, next.focusArea) &&
+    previous.reading?.progress === next.reading?.progress &&
+    previous.reading?.characters === next.reading?.characters &&
+    previous.reading?.width === next.reading?.width &&
+    previous.reading?.height === next.reading?.height &&
     areCellsEqual(previous.cell, next.cell)
   );
 }
@@ -266,6 +269,7 @@ export function areMouseCursorPositionsEqual(
     previous.y === next.y &&
     previous.visible === next.visible &&
     previous.coordinateSpace === next.coordinateSpace &&
+    previous.pointing === next.pointing &&
     previous.flags === next.flags &&
     previous.hover === next.hover &&
     previous.angle === next.angle &&
@@ -394,15 +398,33 @@ function resolveEndpointToViewport(
       ? null
       : findReplayTargetById(target.id, ownerDocument);
 
+  // A named surface may be hidden in the viewer's layout. Never paint
+  // the same rectangle over whatever has taken its place.
+  if (target.focusArea) {
+    return targetElement
+      ? followReading(
+          resolveTeachingArea(getRectSnapshot(targetElement), target.focusArea),
+          target.reading,
+        )
+      : null;
+  }
+
   // Where the content has moved, the anchor wins over the pixel offset.
   if (target.cell && targetElement) {
     const provider = getCursorCellAnchor(targetElement);
     if (provider) {
-      const point = provider.toClient(target.cell);
+      if (target.reading) {
+        return followReading(provider.toClient(target.cell, true, target.reading), target.reading);
+      }
+      const point =
+        "pointing" in cursor && cursor.pointing === "rest"
+          ? provider.toClient(target.cell, true)
+          : provider.toClient(target.cell);
       if (point || provider.hideWhenUnresolved) return point;
     }
   }
 
+  if (target.reading) return null;
   const currentRect =
     target.id === CURSOR_REPLAY_VIEWPORT_TARGET_ID
       ? getViewportRect(ownerDocument)

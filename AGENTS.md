@@ -15,8 +15,8 @@ Structure code to mirror who changes it. This repository is changed by one autho
 When asked to create or fix a narrated studio lesson (a "LessonScript"),
 follow `docs/lesson-script-authoring.md` — the complete authoring contract
 (YAML at `src/studio/scripts/<slug>.yaml` → `bun scripts/studio-director.ts`
-→ `bun scripts/studio-render.ts <slug>`). Claude Code sessions also have the
-`lesson-script` skill for this. Never hand-edit the emitted JSON under
+→ `bun scripts/studio-render.ts <slug>`). Use the repository skill at
+`.agents/skills/lesson-script/SKILL.md` for the workflow and examples. Never hand-edit the emitted JSON under
 `src/studio/plans/scripts/`.
 
 Commit and push a lesson's YAML and its Director sidecar as one commit; under

@@ -5,6 +5,7 @@ import { IFRAME_INTERACTION_MESSAGE_TYPE } from "../utils/iframeInteractionProto
 import { registerCursorCellAnchor } from "../utils/cursorCellAnchors";
 import { notifyCursorLayoutChange } from "../utils/cursorLayout";
 import { RECORDED_CURSOR_VISIBILITY_EVENT } from "../utils/recordedCursorVisibility";
+import { markTeachingPoint, startTeachingPointer } from "../utils/teachingPointer";
 import { mouseTrackingActor, type MouseTrackingEmit } from "./mouseTrackingActor";
 
 function startMouseTracker(
@@ -86,6 +87,50 @@ describe("mouseTrackingActor", () => {
     mockRect(editor, { left: 150, top: 75, width: 400, height: 300 });
     return { line };
   };
+
+  it("records a manual ring only on the enabled surface with the button up", () => {
+    const { line } = renderApp();
+    const samples: MouseCursorPosition[] = [];
+    const tracker = startMouseTracker((sample) => samples.push(sample));
+    const stop = startTeachingPointer(line);
+    try {
+      firePointer(line);
+      firePointer(line.parentElement!);
+      line.dispatchEvent(new MouseEvent(pointerMoveType, { buttons: 1, bubbles: true }));
+      stop();
+      firePointer(line);
+      expect(samples.map((sample) => sample.pointing)).toEqual([
+        "ring",
+        undefined,
+        undefined,
+        undefined,
+      ]);
+    } finally {
+      stop();
+      tracker.stop();
+    }
+  });
+
+  it("records only the tagged teaching movement and releases on normal input", () => {
+    const { line } = renderApp();
+    const samples: MouseCursorPosition[] = [];
+    const tracker = startMouseTracker((sample) => samples.push(sample));
+    try {
+      const EventType = window.PointerEvent ?? MouseEvent;
+      const marked = new EventType(pointerMoveType, { clientX: 205, clientY: 98, bubbles: true });
+      markTeachingPoint(marked, "rest");
+      line.dispatchEvent(marked);
+      firePointer(line);
+      expect(samples[0]).toMatchObject({
+        pointing: "rest",
+        visible: true,
+        target: { id: "code-editor" },
+      });
+      expect(samples[1].pointing).toBeUndefined();
+    } finally {
+      tracker.stop();
+    }
+  });
 
   // jsdom gives an attached iframe a same-origin about:blank document and a
   // 1024x768 window, so the frame below shows it at half size.

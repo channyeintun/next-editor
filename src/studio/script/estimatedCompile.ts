@@ -11,8 +11,8 @@ import type { LessonScript } from "./schema";
  * Compiling a LessonScript without synthesizing its narration — what the
  * registry test and the offline lesson checks (scripts/studio-compile-check.ts,
  * scripts/studio-verify-lesson.ts) do. Each dialog gets an estimated length in
- * place of its measured take, and published-deck slides compile against an
- * empty SVG in place of the fetched page. Everything else — dialog split,
+ * place of its measured take. Offline checks can use an empty SVG in place
+ * of each published slide. Everything else — dialog split,
  * lexicon, scheduling, marker resolution, seeded typing chunks and the plan's
  * own validation — is the in-page Director's code, so the plan has the action
  * order and gates a render would have, timed by the estimate.
@@ -52,6 +52,11 @@ export function estimateByCharacters(msPerChar: number): DialogLengthEstimate {
   return (_dialog, speechText) => Math.round(400 + speechText.length * msPerChar);
 }
 
+/** Guided PDF reading and test renders should place the same mark at the same time. */
+export function estimateForLocale(locale: string): DialogLengthEstimate {
+  return isBurmeseLocale(locale) ? estimateByCharacters(70) : estimateByTokens;
+}
+
 export interface EstimatedCompile {
   narration: ScriptNarration;
   schedule: DialogSchedule;
@@ -60,21 +65,8 @@ export interface EstimatedCompile {
   warnings: string[];
 }
 
-/** Throws whatever scheduling or compiling throws, exactly as a render would. */
-export function compileWithEstimatedNarration(
-  script: LessonScript,
-  estimate: DialogLengthEstimate,
-  narration: ScriptNarration = narrationOf(script),
-): EstimatedCompile {
-  const { extracted, dialogs, lexicon, speechTexts } = narration;
-  const schedule = scheduleDialogs({
-    script,
-    extracted,
-    dialogs,
-    durationsMs: dialogs.map((dialog, index) => estimate(dialog, speechTexts[index])),
-    lexicon,
-  });
-  const resolvedSlides: StudioSlide[] = script.lesson.slides.map((slide) =>
+function offlineSlides(script: LessonScript): StudioSlide[] {
+  return script.lesson.slides.map((slide) =>
     slide.contentType === "google"
       ? {
           id: slide.id,
@@ -85,6 +77,23 @@ export function compileWithEstimatedNarration(
         }
       : slide,
   );
+}
+
+/** Throws whatever scheduling or compiling throws, exactly as a render would. */
+export function compileWithEstimatedNarration(
+  script: LessonScript,
+  estimate: DialogLengthEstimate,
+  narration: ScriptNarration = narrationOf(script),
+  resolvedSlides: StudioSlide[] = offlineSlides(script),
+): EstimatedCompile {
+  const { extracted, dialogs, lexicon, speechTexts } = narration;
+  const schedule = scheduleDialogs({
+    script,
+    extracted,
+    dialogs,
+    durationsMs: dialogs.map((dialog, index) => estimate(dialog, speechTexts[index])),
+    lexicon,
+  });
   const { plan, warnings } = compileLessonScript({
     script,
     extracted,

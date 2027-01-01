@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import { NextEditorActorContext } from "../contexts/NextEditorActorContext";
+import { hasPdfPointer } from "./pdf/pdfAnnotations";
 import { selectIsPlaying, selectRecording } from "../core/src/useNextEditor";
 import { resolveCursorViewportPosition } from "../core/src/utils/cursorCoordinates";
 import { getCursorPositionAtTime, getCursorReplaySamples } from "../core/src/utils/cursorReplay";
+import { StillTeachingPointer, TeachingMark, showTeachingPoint } from "./TeachingPointer";
 import IconCursor from "./icon/IconCursor";
 import { createEditorPointerViewport } from "./codeEditor/replayPointerViewport";
 import { fitSidebarPointer } from "./fileSidebar/sidebarPointer";
@@ -91,7 +93,7 @@ const CursorComponent: React.FC<{
 
     let animationFrameId = 0;
     let cursorSampleIndex = 0;
-    const fitEditorPointer = createEditorPointerViewport();
+    const fitEditorPointer = createEditorPointerViewport(cursorSamples);
     let isPressedGlyph = false;
     // Where the previous frame was, to tell a press crossed during playback
     // from a seek or a resume landing mid-press.
@@ -163,11 +165,14 @@ const CursorComponent: React.FC<{
           cursorSamples[result.index].target,
           snapshot.context.pendingPlaybackEditorSync ? null : snapshot.context.editorRefs.editor,
           snapshot.context.currentFrame?.state.viewState?.viewState,
+          result.destination,
         );
-        cursorPosition = fitSidebarPointer(resolveCursorViewportPosition(cursor), cursor);
+        if (!hasPdfPointer(snapshot.context.pdf, cursorSamples[result.index].target?.id))
+          cursorPosition = fitSidebarPointer(resolveCursorViewportPosition(cursor), cursor);
       }
 
       if (!cursorPosition) {
+        if (element.dataset.pointing) element.dataset.pointing = "";
         element.style.opacity = "0";
         showPressed(false);
       } else {
@@ -176,6 +181,7 @@ const CursorComponent: React.FC<{
         const x = offsetRect ? cursorPosition.x - offsetRect.left : cursorPosition.x;
         const y = offsetRect ? cursorPosition.y - offsetRect.top : cursorPosition.y;
 
+        showTeachingPoint(element, result!.cursor, cursorPosition);
         element.style.opacity = "1";
         element.style.transform = `translate3d(${x}px, ${y}px, 0)`;
         showPressed(isButtonDown(result!.cursor) || time < pressedUntil);
@@ -193,7 +199,8 @@ const CursorComponent: React.FC<{
     };
   }, [actorRef, cursorSamples, hasParent, isCursorSuppressed, isPlaying]);
 
-  if (!isPlaying || isCursorSuppressed || cursorSamples.length === 0) {
+  if (!isPlaying) return <StillTeachingPointer hasParent={hasParent} />;
+  if (isCursorSuppressed || cursorSamples.length === 0) {
     return null;
   }
 
@@ -216,6 +223,7 @@ const CursorComponent: React.FC<{
         contain: "layout style",
       }}
     >
+      <TeachingMark {...CURSOR_HOTSPOT} />
       <div
         ref={ringRef}
         style={{

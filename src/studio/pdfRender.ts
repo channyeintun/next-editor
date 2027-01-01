@@ -4,7 +4,8 @@ import { pdfObjectId, publishedScriptObjectPath } from "./plans/publishedScripts
 import { isPrivateBook, privateBookPath } from "./plans/privateBooks";
 import { selectedBook } from "./localBook";
 import { sharedPdfByteLimit, type StudioPdf, type SharedPdf } from "./pdf";
-import type { PdfDocument } from "../core/src/pdf";
+import { isPdfCue, pdfFrames } from "./pdfCues";
+import type { PdfDocument, PdfView } from "../core/src/pdf";
 import type { LessonScript } from "./script/schema";
 import type { StudioPlan } from "./plan";
 import type { Recording } from "../core/src/types";
@@ -116,16 +117,22 @@ export function pdfMatchesPlan(plan: StudioPlan, recording: Recording, prepared?
   const document = "base64" in plan.pdf ? unpack(plan.pdf) : prepared;
   if (!document) return false;
   const events = recording.pdfEvents ?? [];
-  let previous = { page: 1, zoom: 1, x: 0.5, y: 0.5, isOpen: false };
+  let previous: PdfView | undefined;
   let index = 0;
+  // The bytes are pinned once. Compare the resolved document once per
+  // source, even when a stroke records many positions over a large excerpt.
+  let checked: PdfDocument | undefined;
   for (const action of plan.actions) {
-    if (action.type === "pdf.show") {
-      const { page, zoom, x, y } = action;
-      previous = { page, zoom, x, y, isOpen: true };
-    } else if (action.type === "pdf.close") previous = { ...previous, isOpen: false };
-    else continue;
-    const state = recordedPdf(events, index++);
-    if (!state || firstValueDifference({ ...previous, document }, state)) return false;
+    if (!isPdfCue(action)) continue;
+    for (const frame of pdfFrames(previous, action)) {
+      const state = recordedPdf(events, index++);
+      if (!state) return false;
+      const { document: recorded, ...view } = state;
+      if (checked !== recorded && firstValueDifference(document, recorded)) return false;
+      checked = recorded;
+      if (firstValueDifference(frame, view)) return false;
+      previous = frame;
+    }
   }
   return index === events.length;
 }

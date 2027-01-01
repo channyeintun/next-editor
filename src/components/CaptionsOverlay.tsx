@@ -1,3 +1,4 @@
+import { useCaptionPlacement } from "./useCaptionPlacement";
 import { useNextEditorMetadata, useLiveTimeValue } from "../hooks/useNextEditorContext";
 import { useCaptionStore } from "../hooks/useCaptionStore";
 import { selectCaptionTrack } from "../captions/captionTracks";
@@ -32,13 +33,15 @@ const CaptionsOverlay: React.FC = () => {
     enabled && activeTrack ? findActiveCue(activeTrack.cues, time) : null,
   );
 
+  const captionRef = useCaptionPlacement(activeCue);
   if (!enabled || !activeTrack || !activeCue) return null;
 
   const isRtl = RTL_LANGUAGES.has(activeTrack.language.split("-")[0]);
 
   return (
-    <div className="absolute bottom-32 z-101 flex justify-center pointer-events-none px-4 inset-x-0 group-has-[.lesson-media]/surface:bottom-[5%]">
+    <div className="absolute bottom-32 z-101 flex justify-center pointer-events-none px-4 inset-x-0 group-has-[.lesson-media]/surface:bottom-[5%] group-has-[[data-teaching-board]]/surface:bottom-3 group-has-[[data-teaching-preview]]/surface:bottom-3">
       <div
+        ref={captionRef}
         // So screen readers voice, and the browser picks fonts for, the captions' language.
         lang={activeTrack.language || undefined}
         dir={isRtl ? "rtl" : undefined}

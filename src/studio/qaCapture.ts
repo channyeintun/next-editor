@@ -1,3 +1,5 @@
+import { POINTING_CHECK_ID, pointingChecks } from "./qaPointing";
+import type { StudioPlan } from "./plan";
 import type { EditorFrame, Recording } from "../core/src";
 import { latestEditorModelBoundaryTime } from "../core/src/machine/frameReplay";
 import { RECORDING_TRACK_NAMES } from "../core/src/machine/recordingAssembly";
@@ -84,6 +86,7 @@ export interface CaptureObservations {
 }
 
 export interface CaptureGateInput {
+  plan?: StudioPlan;
   /** The recording that was encoded, compared with the decoded one track by track. */
   recording: Recording;
   /** The decoded artifact, or null when it did not decode. */
@@ -123,6 +126,7 @@ function guarded(ids: readonly string[], run: () => CaptureCheck[]): CaptureChec
 }
 
 export function captureGateChecks({
+  plan,
   recording,
   decoded,
   artifactRecording,
@@ -145,6 +149,9 @@ export function captureGateChecks({
         describeWhiteboardEvent,
       ),
     ]),
+    ...guarded([POINTING_CHECK_ID], () =>
+      plan ? pointingChecks(plan, artifactRecording, observations.receipts) : [],
+    ),
     ...guarded([ROUND_TRIP_ID], () => [roundTripCheck(recording, decoded)]),
     ...guarded(END_OF_TAKE_IDS, () => endOfTakeChecks(artifactRecording, observations)),
     ...guarded(ACTION_END_IDS, () => actionEndChecks(artifactRecording, observations)),

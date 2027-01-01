@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { PDFDocumentProxy, RenderTask } from "pdfjs-dist";
+import type { PDFDocumentProxy, PDFPageProxy, RenderTask } from "pdfjs-dist";
 import { pageScale, type PdfSize } from "./pdfViewport";
 
 /** Keep the previous sheet of this document visible until the next frame is painted. */
@@ -13,6 +13,8 @@ export function usePdfCanvas(
   const surface = useRef<HTMLDivElement>(null);
   const [paint, setPaint] = useState<{
     pdf: PDFDocumentProxy;
+    sheet: PDFPageProxy;
+    scale: number;
     page: number;
     zoom: number;
     requestedZoom: number;
@@ -51,7 +53,19 @@ export function usePdfCanvas(
         task = sheet.render({ canvas, viewport });
         await task.promise;
         if (!current) return;
-        setPaint({ canvas, width, height, page, pdf, zoom, requestedZoom, lesson, box });
+        setPaint({
+          canvas,
+          width,
+          height,
+          page,
+          pdf,
+          sheet,
+          scale,
+          zoom,
+          requestedZoom,
+          lesson,
+          box,
+        });
       })
       .catch(() => {
         if (current) setFailed(true);
